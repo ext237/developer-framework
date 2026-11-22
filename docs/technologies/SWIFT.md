@@ -67,6 +67,30 @@
 
 [Swift documentation](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Follow the Swift API Design Guidelines for declarations and external argument labels.
+- Use `UpperCamelCase` for types and protocols. Use `lowerCamelCase` for other declarations.
+- Preserve protocol requirements, overrides, Objective-C selectors, and published API names.
+
+### Project conventions
+
+- Name methods so their meaning is clear at each call site. Omit redundant type words.
+- Use `lowerCamelCase` for functions, parameters, properties, local variables, and enum cases.
+- Use `is`, `has`, or `can` for Boolean conditions when the name reads naturally.
+- Name constants in `lowerCamelCase`, not all capitals.
+- Prefer meaningful parameter labels; omit a label only when the API reads better without it.
+- Use four-space indentation in this template unless an approved Xcode project selects another style.
+- Keep line wrapping and trailing-comma decisions in one approved swift-format configuration.
+
+### Verification
+
+Run the approved `swift-format lint --strict` check and Swift compiler tests for affected targets.
+
+**Reference:** https://www.swift.org/documentation/api-design-guidelines/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

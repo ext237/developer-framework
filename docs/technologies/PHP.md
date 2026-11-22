@@ -185,6 +185,30 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Follow the approved PHP-FIG PSR-12 or PER coding style, unless a framework has its own approved formatter.
+- Use four spaces for indentation in PSR-based PHP. Do not use tabs for indentation.
+- Keep PSR-4 class, interface, trait, and enum names consistent with their namespaces and source paths.
+- Preserve identifier names imposed by an implemented interface, trait contract, or external API.
+
+### Project conventions
+
+- Name classes, interfaces, traits, enums, and methods in `PascalCase` or `camelCase` as appropriate to their role.
+- Use `PascalCase` for type names, `camelCase` for methods and variables, and `UPPER_SNAKE_CASE` for constants.
+- Name Boolean values by their true condition, such as `$isApproved` or `$hasPermission`.
+- Use meaningful action verbs for commands and precise nouns for returned values.
+- Do not introduce Hungarian notation, redundant type suffixes, or single-letter domain names.
+- Keep brace, import ordering, line wrapping, and quote style under the approved PHP formatter.
+
+### Verification
+
+Run the existing approved PHP formatter in check mode. Use PHPStan or Psalm only when approved and configured.
+
+**Reference:** https://www.php-fig.org/psr/psr-12/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

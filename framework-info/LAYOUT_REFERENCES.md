@@ -43,3 +43,27 @@ The generic script detects common conflicts but cannot prove full layout complia
 - Existing approved names remain in use when they meet platform requirements.
 - Native route, package, migration, and resource names require independent review.
 - The layout checker does not validate all native filename rules.
+
+## Identifier and formatter references
+
+- PHP-FIG PSR-12: https://www.php-fig.org/psr/psr-12/
+- Laravel Pint: https://laravel.com/docs/12.x/pint
+- Python PEP 8: https://peps.python.org/pep-0008/
+- Python Ruff formatter: https://docs.astral.sh/ruff/formatter/
+- JavaScript ESLint naming: https://eslint.org/docs/latest/rules/camelcase
+- TypeScript ESLint naming: https://typescript-eslint.io/rules/naming-convention/
+- Prettier options: https://prettier.io/docs/options
+- React Hooks: https://react.dev/reference/rules/rules-of-hooks
+- Swift API naming: https://www.swift.org/documentation/api-design-guidelines/
+- Swift format configuration: https://github.com/swiftlang/swift-format
+- C# identifier names: https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names
+- .NET naming analyzer: https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/naming-rules
+- PowerShell verbs: https://learn.microsoft.com/en-us/powershell/scripting/developer/cmdlet/approved-verbs-for-windows-powershell-commands
+- Shell style: https://google.github.io/styleguide/shellguide.html
+- Shell formatter: https://github.com/mvdan/sh
+- CSS Stylelint: https://stylelint.io/user-guide/rules/
+- HTML naming and style: https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/HTML
+- OpenAPI unique operation IDs: https://spec.openapis.org/oas/v3.1.2.html
+- Windows XAML names: https://learn.microsoft.com/en-us/windows/apps/develop/platform/xaml/x-name-attribute
+
+Use approved formatter versions rather than assuming these pages fix a tool version.

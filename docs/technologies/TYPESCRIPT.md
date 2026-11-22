@@ -132,6 +132,29 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Preserve runtime wire field names, generated declarations, library interfaces, and mapped type keys.
+- Use the configured TypeScript compiler and type-aware lint rules for approved source.
+
+### Project conventions
+
+- Use `camelCase` for functions, variables, parameters, properties, and ordinary constants.
+- Use `PascalCase` for classes, type aliases, interfaces, and enum type names.
+- Do not prefix interfaces with `I`; TypeScript interfaces are named like other types.
+- Use `UPPER_SNAKE_CASE` only for deliberately shared fixed configuration constants.
+- Name Boolean fields for their true state and use clear unit suffixes, such as `timeoutMs`.
+- Use the checked-in `.prettierrc.json`; do not choose a different quote style between sessions.
+- Preserve public discriminant values when they cross a data or protocol boundary.
+
+### Verification
+
+Run `tsc --noEmit`, approved type-aware ESLint rules, and a formatter check on changed TypeScript.
+
+**Reference:** https://typescript-eslint.io/rules/naming-convention/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

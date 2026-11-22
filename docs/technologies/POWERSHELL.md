@@ -63,6 +63,28 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 
 [PowerShell analyzer rules](https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules-recommendations)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Use approved `Verb-Noun` names for exported commands. Validate verbs with `Get-Verb`.
+- Use `PascalCase` for public command parameters and preserve PowerShell automatic variables.
+- Preserve mandatory parameter names, positional contracts, and pipeline-binding names.
+
+### Project conventions
+
+- Use `PascalCase` for exported command nouns and parameter names.
+- Use descriptive `camelCase` for local variables, with native automatic variable names unchanged.
+- Name Boolean parameters for their effect and use `[switch]` where the API requires a switch.
+- Use four spaces for indentation, consistent braces, and approved PowerShell casing.
+- Do not create aliases or abbreviations for published commands without an approved compatibility need.
+
+### Verification
+
+Run PSScriptAnalyzer and Pester with project rules and review formatting in a supported PowerShell host.
+
+**Reference:** https://learn.microsoft.com/en-us/powershell/scripting/developer/cmdlet/approved-verbs-for-windows-powershell-commands
+
 ## File names and file placement
 
 ### Platform and toolchain rules

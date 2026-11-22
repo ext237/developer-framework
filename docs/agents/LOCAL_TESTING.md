@@ -65,3 +65,13 @@ Do not run destructive tests against production systems.
 4. Confirm that runtime data cannot be served from the public directory.
 5. Record the native layout review as PASS, FAIL, or NOT VERIFIED.
 6. Do not treat a passing generic checker as proof of native project layout.
+
+## Code formatting and identifier checks
+
+1. Read the technology guide to select each required native tool.
+2. Confirm that its version and configuration match the approved project.
+3. Run formatting in check mode. Do not silently rewrite unrelated files.
+4. Run native naming and lint checks for the modified language.
+5. Verify any allowed identifier exception against the approved contract.
+6. Record a mandatory tool that cannot run as FAIL at the acceptance gate.
+7. Never claim the generic structure checker verifies naming or formatting.

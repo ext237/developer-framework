@@ -117,6 +117,29 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Preserve names and values of published wire fields, paths, headers, and version identifiers.
+- Keep each OpenAPI `operationId` unique when it is present.
+- Preserve generated schema names required by the approved client generator.
+
+### Project conventions
+
+- Use a stable action-plus-resource pattern for operation IDs, such as `listOrders` or `createOrder`.
+- Use lowercase kebab-case for new URL path segments when contracts permit it.
+- Use a single schema field naming convention, such as `camelCase`, for each newly approved API contract.
+- Name error codes for stable failure categories rather than transient implementation messages.
+- Avoid changing public names to follow a new agent session preference.
+- Use two spaces in YAML or JSON and the approved OpenAPI formatter settings.
+
+### Verification
+
+Run the approved OpenAPI schema validator and a compatibility check for renamed public fields.
+
+**Reference:** https://spec.openapis.org/oas/v3.1.2.html
+
 ## File names and file placement
 
 ### Platform and toolchain rules

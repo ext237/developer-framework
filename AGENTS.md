@@ -110,3 +110,18 @@ Include independent findings, open defects, remaining risks, and the authorized 
 8. Run `python3 tools/check_project_layout.py` after path changes.
 9. Have an independent reviewer confirm native conventions and all file moves.
 10. Stop when a required path check fails or a structural decision lacks approval.
+
+## Stable coding style across agent sessions
+
+1. Read the selected technology guide's identifier and formatting rules before writing code.
+2. Read `.editorconfig`, `.prettierrc.json` where applicable, and the approved native tool configuration.
+3. Preserve existing public contracts and use the approved project terms.
+4. Use the same indentation, naming, imports, and formatting settings for every task.
+5. Do not introduce a new formatter or style tool without human approval.
+6. Do not alter formatter configuration during a feature task without approval.
+7. Run approved format and lint checks on the changed code before review.
+8. Stop acceptance if a required native formatting or naming check cannot run.
+9. Record actual commands, versions, results, and any approved style exceptions.
+10. Reject unrelated formatting changes in a narrowly scoped task.
+
+Do not substitute an agent's personal preferences for the repository rules.

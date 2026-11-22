@@ -40,8 +40,9 @@ Do not copy `framework-info/` into the working project.
 The technology directory has guides for PHP, JavaScript, TypeScript, Python, SQL, HTML, CSS, and other platforms.
 
 File ownership rules are in [`CODING.md`](docs/standards/CODING.md).
-Each technology guide defines the applicable directories, filenames, and file locations.
+Each technology guide defines file locations, identifier names, and language-specific formatting.
 Use `python3 tools/check_project_layout.py` to detect common layout conflicts.
+Use `.editorconfig`, `.prettierrc.json`, and approved native formatters for repeatable source style.
 An agent should read only the guides relevant to its assigned work.
 
 ## How a development task works

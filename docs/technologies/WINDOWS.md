@@ -59,6 +59,27 @@ Read `CSHARP_DOTNET.md` for C#. Read `POWERSHELL.md` or `CLI.md` for installed t
 
 [Windows application best practices](https://learn.microsoft.com/en-us/windows/apps/get-started/best-practices)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Use the C# naming rules for code-behind, view models, services, and public APIs.
+- Keep XAML `x:Class`, event-handler names, and code-behind class names consistent.
+- Preserve control identifiers and resource keys referenced by XAML or generated code.
+
+### Project conventions
+
+- Use `PascalCase` for XAML views, view models, and named user controls.
+- Use an action-oriented event handler name, such as `SaveButton_Click`, when the UI framework uses that pattern.
+- Use role-based resource names, such as `PrimaryButtonStyle`, rather than color-only names.
+- Use four spaces in C# and XAML for the default template style.
+
+### Verification
+
+Run `dotnet format --verify-no-changes`, the native XAML build, and UI tests.
+
+**Reference:** https://learn.microsoft.com/en-us/windows/apps/develop/platform/xaml/x-name-attribute
+
 ## File names and file placement
 
 ### Platform and toolchain rules

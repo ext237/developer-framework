@@ -104,6 +104,29 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Follow the selected Laravel version and its installed Pint preset for PHP style.
+- Preserve Laravel method contracts, relationship method names, route placeholders, and model binding keys.
+- Use the exact framework-defined magic method, lifecycle hook, and configuration key names.
+
+### Project conventions
+
+- Name controllers, models, policies, jobs, requests, and actions by their domain role.
+- Use singular `PascalCase` model names and descriptive `camelCase` relationship methods.
+- Name policy methods after their authorized action, such as `view`, `create`, or `update`.
+- Use explicit route names such as `orders.show`; preserve public names when they already exist.
+- Keep database column, foreign-key, and table naming consistent with the selected Laravel migration conventions.
+- Use four spaces in PHP and two spaces in Blade, CSS, and JavaScript in this template.
+
+### Verification
+
+Run the installed Laravel Pint check command and framework tests. Do not install Pint without approval.
+
+**Reference:** https://laravel.com/docs/12.x/pint
+
 ## File names and file placement
 
 ### Platform and toolchain rules

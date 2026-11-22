@@ -63,6 +63,29 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 
 [GNU Bash manual](https://www.gnu.org/software/bash/manual/)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Keep POSIX shell syntax separate from Bash or Zsh-only features when portability is required.
+- Preserve exported environment variable names and command-line option names as contracts.
+- Keep shell interpreter directives and required variable names valid for the selected shell.
+
+### Project conventions
+
+- Use `snake_case` for function names and local variables in shell scripts.
+- Use `UPPER_SNAKE_CASE` for exported environment variables and fixed global values.
+- Keep loop variables concise only when their scope and purpose are clear.
+- Use two-space indentation and braces consistently for variable expansion.
+- Quote variable expansions unless the command requires deliberate splitting or globbing.
+- Do not use uppercase for ordinary mutable variables solely because the language permits it.
+
+### Verification
+
+Run the approved `shfmt -d -i 2` format check and ShellCheck, if installed and approved.
+
+**Reference:** https://google.github.io/styleguide/shellguide.html
+
 ## File names and file placement
 
 ### Platform and toolchain rules

@@ -68,3 +68,10 @@ List every proposed new directory and its purpose.
 List new files, filenames, and the technology rules that control their placement.
 Identify existing locations that could serve the same purpose.
 Record the human approval for any structural exception.
+
+## Language style and naming
+
+List affected languages and the relevant technology guides.
+Record the approved formatter, linter, version, configuration, and check commands.
+Identify public identifier changes and approved exceptions.
+Do not create source files when an essential style decision remains unresolved.

@@ -208,6 +208,29 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Preserve standard CSS property names, syntax, selector semantics, and tool-generated CSS Module identifiers.
+- Do not rename public selectors referenced by JavaScript, templates, tests, or third-party integrations without migration.
+
+### Project conventions
+
+- Use lowercase kebab-case for hand-authored class names, IDs, and CSS custom properties.
+- Use purpose-based component names, such as `.order-summary` or `.form-field`.
+- Name design tokens for their role, such as `--space-field` or `--color-danger`, not one theme color value.
+- Use a single approved prefix for project-specific CSS hooks when names could collide.
+- Avoid redundant synonyms, short aliases, and selectors named for incidental layout positions.
+- Use two-space indentation and the approved formatter for spacing, braces, and declarations.
+- Keep CSS-in-JS and CSS Module naming aligned with their owning build tool.
+
+### Verification
+
+Run the approved Stylelint and CSS formatter checks. Use configured class and custom-property naming patterns.
+
+**Reference:** https://stylelint.io/user-guide/rules/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

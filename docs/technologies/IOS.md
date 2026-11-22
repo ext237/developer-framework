@@ -59,6 +59,27 @@ Read `SWIFT.md` for Swift code. Read `SWIFTUI.md` when the UI uses SwiftUI.
 
 [Apple app security documentation](https://developer.apple.com/documentation/security/)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Apply the Swift guide to Swift source and the selected Apple UI framework to interface names.
+- Preserve storyboard identifiers, asset catalog names, target names, and resource lookup strings.
+
+### Project conventions
+
+- Name features, view models, and controllers for their function, not their screen position.
+- Use `PascalCase` for Swift and Objective-C-visible type names where the native tool requires them.
+- Use clear action names for user events, such as `confirmPurchase` or `dismissSheet`.
+- Keep names for accessibility identifiers stable after tests depend on them.
+- Use the target Swift formatter settings; never apply a different session indentation style.
+
+### Verification
+
+Run the native Swift and Xcode format, build, and test checks for touched targets.
+
+**Reference:** https://www.swift.org/documentation/api-design-guidelines/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

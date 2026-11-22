@@ -85,3 +85,13 @@ Required build, route, package, and migration names take precedence.
 Existing approved layouts remain valid when they meet native requirements.
 Code review checks both required names and selected conventions.
 No new agent-facing standards document was added.
+
+## Identifier and formatting conventions
+
+Version 1.4 documents language-specific identifiers and formatting in all nineteen guides.
+Each guide distinguishes native requirements from project conventions.
+The default `.editorconfig` selects spaces and indentation by language.
+Makefiles retain tabs where required.
+The agent preflight and delivery gates require approved native format and naming checks.
+A checked-in Prettier configuration and approved native tool versions reduce session drift.
+No new formatting dependency is installed by this template.

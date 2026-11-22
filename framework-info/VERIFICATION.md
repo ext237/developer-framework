@@ -93,3 +93,16 @@ Full ASD-STE100 dictionary and grammar review remains open.
 - The writing checker passed 48 Markdown files without mechanical violations.
 - Native build and package checks still require the corresponding tools.
 - Full ASD-STE100 vocabulary and grammar review remains unverified.
+
+## Identifier and formatting verification
+
+- Confirm that all nineteen guides contain identifier and formatting guidance.
+- Confirm that `.editorconfig` sets language-appropriate indentation and preserves Makefile tabs.
+- Confirm that agent preflight and delivery gates require native style checks.
+- Confirm that the checks fail when a mandatory approved tool cannot run.
+- Confirm that no unapproved formatter dependency was added.
+- Confirm that native naming rules remain necessary after framework setup is removed.
+- Verify the official reference list in `framework-info/LAYOUT_REFERENCES.md`.
+
+The package tests do not execute native formatters for all nineteen technologies.
+A project must install only its approved tools and run native checks.

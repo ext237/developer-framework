@@ -101,6 +101,28 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Preserve documented command names, switches, exit codes, and environment variable names.
+- Keep interpreter-specific command entry points and case behavior compatible with supported systems.
+
+### Project conventions
+
+- Use lowercase kebab-case for public commands and long options when the platform supports them.
+- Name flags by their enabled behavior, such as `--dry-run` or `--include-archived`.
+- Use short flags only for common, unambiguous operations and keep them stable.
+- Use `UPPER_SNAKE_CASE` for environment variables, with a product prefix when collision risk exists.
+- Do not make shell scripts, Python commands, and PowerShell cmdlets share one generic naming pattern.
+- Use the selected implementation language indentation and formatter configuration.
+
+### Verification
+
+Run CLI help or snapshot tests and the native formatter for the implementation language.
+
+**Reference:** https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html
+
 ## File names and file placement
 
 ### Platform and toolchain rules

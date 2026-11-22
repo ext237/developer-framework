@@ -125,6 +125,29 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Start a React component name with an uppercase letter so JSX can distinguish it from an HTML element.
+- Prefix custom Hook functions with `use` and obey the Rules of Hooks.
+- Preserve the reserved exports, route names, and file suffixes of the selected React framework.
+
+### Project conventions
+
+- Use `PascalCase` for components, `useCamelCase` for custom Hooks, and `camelCase` for callbacks and props.
+- Name event handlers by action and trigger, such as `handleSaveClick` or `handleSubmit`.
+- Name callback props after actions, such as `onSave` or `onClose`.
+- Name Boolean props for their true state, such as `isExpanded` or `canDelete`.
+- Use the checked-in `.prettierrc.json` for TSX, JSX, CSS, and other supported frontend files.
+- Do not rename a component or Hook only to satisfy a new session preference.
+
+### Verification
+
+Run the approved React Hooks ESLint rules and the project formatter in check mode.
+
+**Reference:** https://react.dev/reference/rules/rules-of-hooks
+
 ## File names and file placement
 
 ### Platform and toolchain rules

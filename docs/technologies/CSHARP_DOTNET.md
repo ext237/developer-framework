@@ -59,6 +59,29 @@
 
 [.NET documentation](https://learn.microsoft.com/en-us/dotnet/)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Use valid C# identifiers and preserve names required by overrides, interfaces, and serialization contracts.
+- Keep accessible public names compatible with existing callers and the approved .NET API surface.
+
+### Project conventions
+
+- Use `PascalCase` for namespaces, types, methods, properties, events, and public constants.
+- Use `camelCase` for local variables and parameters.
+- Use `_camelCase` for private instance fields and `s_camelCase` for private static fields.
+- Prefix interface names with `I`, followed by a descriptive PascalCase name.
+- Use `Async` for methods returning asynchronous work, except established framework overrides.
+- Name Boolean properties and variables by their true state, such as `IsEnabled` or `hasAccess`.
+- Use four spaces, Allman braces, and the approved `.editorconfig` for formatting and symbol naming.
+
+### Verification
+
+Run `dotnet format --verify-no-changes`, build analyzers, and project tests with approved configuration.
+
+**Reference:** https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names
+
 ## File names and file placement
 
 ### Platform and toolchain rules

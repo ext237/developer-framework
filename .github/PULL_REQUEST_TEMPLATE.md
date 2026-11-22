@@ -86,3 +86,13 @@ No unchecked box or comment is a substitute for real execution evidence. Do not 
 - [ ] The layout checker ran and relevant native paths received independent review.
 - [ ] All approved moves updated imports, links, build rules, and tests.
 - [ ] All structural exceptions received human approval.
+
+## Source identifier and formatting review
+
+- [ ] Each changed language follows its approved identifier naming rules.
+- [ ] The checked-in formatting configuration matches the selected tool version.
+- [ ] Native formatter checks ran on the changed files without modifying source.
+- [ ] Language naming and lint checks ran with recorded commands and results.
+- [ ] No unrelated source was reformatted.
+- [ ] Public symbol renames and exceptions received human approval.
+- [ ] Unavailable mandatory checks remain blocking failures.

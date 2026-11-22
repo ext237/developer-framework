@@ -77,3 +77,13 @@ Do not treat a passing script as permission to start coding.
 8. Ask the project manager to approve a rename or structural exception.
 9. Run `python3 tools/check_project_layout.py` after changing the file tree.
 10. Return any blocking path findings for correction before acceptance.
+
+## Coding style preflight
+
+1. Identify the task's implementation languages and their relevant technology guides.
+2. Read the project `.editorconfig` and approved native formatter settings.
+3. Confirm the approved formatting and identifier checking tools are available.
+4. Preserve existing published symbols and field names.
+5. Flag conflicting project style rules for human resolution before coding.
+6. Record any required exception and its approving reviewer.
+7. Include the format and naming checks in the task acceptance plan.

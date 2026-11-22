@@ -152,6 +152,28 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Preserve standard HTML element and attribute names and framework-defined template directives.
+- Keep HTML ID references, form names, ARIA relationships, and URL contracts valid when renaming identifiers.
+
+### Project conventions
+
+- Use lowercase kebab-case for new `id` and `class` values when the selected framework permits it.
+- Name form fields after their approved data purpose rather than their visual position.
+- Use one stable ID per document when an element needs an ID.
+- Use semantic `data-*` names for non-sensitive behavior hooks, not identifiers that encode permissions.
+- Prefer semantic elements over adding arbitrary identifiers or wrapper classes.
+- Use two spaces for standalone HTML and the approved template formatter for embedded markup.
+
+### Verification
+
+Run the approved HTML formatter, template parser, accessibility checks, and duplicate-ID tests.
+
+**Reference:** https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/HTML
+
 ## File names and file placement
 
 ### Platform and toolchain rules

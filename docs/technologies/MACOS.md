@@ -59,6 +59,26 @@ Read `CLI.md` and `SHELL.md` when the application installs command-line helpers.
 
 [macOS security documentation](https://developer.apple.com/documentation/security/)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Apply the Swift naming guide and preserve AppKit or SwiftUI protocol names and selectors.
+- Preserve target identifiers, menu action selectors, accessibility keys, and referenced resource names.
+
+### Project conventions
+
+- Use descriptive `PascalCase` type names and `lowerCamelCase` operations and properties.
+- Name window and command handlers for their actual action, not their display location.
+- Keep menu titles and accessibility labels separate from programmatic identifiers.
+- Use the owning Swift target formatter and indentation settings.
+
+### Verification
+
+Run the native formatter, Xcode build, and applicable AppKit or SwiftUI tests.
+
+**Reference:** https://www.swift.org/documentation/api-design-guidelines/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

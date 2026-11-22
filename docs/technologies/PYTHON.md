@@ -125,6 +125,30 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Follow PEP 8 and the selected formatter configuration for Python source.
+- Use four spaces for each indentation level. Do not mix tabs and spaces in Python indentation.
+- Preserve Python special method names such as `__init__` and public protocol method names.
+
+### Project conventions
+
+- Use `snake_case` for functions, methods, variables, modules, and parameters.
+- Use `PascalCase` for classes, `UPPER_SNAKE_CASE` for module constants, and `snake_case` for packages.
+- Prefix a non-public implementation name with one underscore. Do not use double underscores without a specific need.
+- Name tests `test_<behavior>` and fixtures for the behavior they represent.
+- Name Boolean values with `is_`, `has_`, or `can_` when this improves their meaning.
+- Use informative exception class names with the `Error` suffix when appropriate.
+- Keep import order, quote style, wrapping, and trailing commas under one approved formatter.
+
+### Verification
+
+Run the project-pinned Ruff or Black formatter check and approved Python lint checks.
+
+**Reference:** https://peps.python.org/pep-0008/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

@@ -126,6 +126,31 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 8. Flag security-sensitive HTML for the full applicable security test suite.
 9. Flag nonconforming HTML for rejection when applicable WCAG tests fail.
 
+## Reproducible naming and formatting
+
+1. Use the native language rules in the selected technology guide before applying template preferences.
+2. Use one approved coding style for each language in the repository.
+3. Match `.editorconfig`, `.prettierrc.json` where applicable, and the native formatter configuration.
+4. Preserve required framework identifiers, published APIs, database names, and wire field names.
+5. Use approved domain terms for functions, variables, parameters, types, and components.
+6. Name Boolean values for their true state and include units in names when useful.
+7. Name operations for their observable effect and values for the data they represent.
+8. Avoid temporary names, personal initials, unexplained abbreviations, and redundant type prefixes.
+9. Do not mix conflicting quote, brace, semicolon, import, or indentation styles within one language.
+10. Keep formatter and linter versions stable through an approved project toolchain and lockfile.
+11. Commit formatter and linter configuration before agents perform application development.
+12. Do not install a new formatter, linter, or plug-in without human project manager approval.
+13. Run each installed approved formatter in check mode on the changed files.
+14. Run native identifier and quality lint checks on the changed code.
+15. Treat an unavailable mandatory check as not verified and block acceptance.
+16. Record approved project exceptions before coding. Do not invent exceptions per session.
+17. Do not reformat unrelated code during a bounded change.
+18. Require reviewer approval before renaming an established public symbol or adopting a new style.
+
+A formatting check verifies syntax layout, not the quality or meaning of identifiers.
+A generic source checker cannot replace each language's native naming analyzer.
+Use the approved project configuration, not personal style or an agent's previous session.
+
 ## File ownership, naming, and placement
 
 1. Inspect the repository tree before creating or moving a file or directory.

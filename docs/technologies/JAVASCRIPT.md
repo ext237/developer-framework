@@ -117,6 +117,29 @@ A missing parser or manual review is NOT VERIFIED, not PASS.
 
 https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Preserve required ECMAScript keywords, module exports, DOM properties, and framework-reserved names.
+- Do not rename public JSON fields or callback names without an approved compatibility change.
+
+### Project conventions
+
+- Use `camelCase` for functions, methods, variables, properties, and parameters.
+- Use `PascalCase` for classes and constructor functions; use `UPPER_SNAKE_CASE` for module-level fixed configuration constants.
+- Use `camelCase` for ordinary `const` variables, even when their bindings cannot be reassigned.
+- Name predicates `isReady`, `hasAccess`, or `canEdit` when the name describes a Boolean result.
+- Give async functions an action name that matches the effect or returned data.
+- Use the checked-in `.prettierrc.json` for indentation, quotes, semicolons, and line wrapping.
+- Avoid ambiguous acronyms, hidden prefixes, and event handlers named only `handler`.
+
+### Verification
+
+Run the approved ESLint and Prettier checks using the checked-in project configuration.
+
+**Reference:** https://eslint.org/docs/latest/rules/camelcase
+
 ## File names and file placement
 
 ### Platform and toolchain rules

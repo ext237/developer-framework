@@ -62,3 +62,14 @@ Every implementation Issue moves through the following stages. Each stage has an
 8. Obtain human approval for exceptions or directory migrations.
 9. Block acceptance when a mandatory file organization check fails.
 10. Check imports and runtime behavior after an approved move or rename.
+
+## Code style acceptance gate
+
+1. Confirm that each changed language uses its approved style and naming rules.
+2. Check `.editorconfig`, the native formatter configuration, and pinned tool versions.
+3. Run the approved formatting check without changing source files.
+4. Run the applicable language naming and lint checks.
+5. Review public identifier changes and affected callers independently.
+6. Reject unrelated formatting changes in a narrowly scoped task.
+7. Block acceptance when a mandatory formatter or linter is unavailable.
+8. Record the checked commit, tool versions, commands, and results.

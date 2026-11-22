@@ -55,3 +55,14 @@ Check imports, routes, build metadata, and public contracts before a file move.
 Do not add competing asset directories or generic utility folders.
 Run `python3 tools/check_project_layout.py` after changing the file tree.
 Review the native filenames manually. The generic checker cannot verify them.
+
+## Source naming and formatting
+
+Every technology guide identifies native identifier rules and project conventions.
+Read `docs/standards/CODING.md` for the shared style acceptance rules.
+Use `.editorconfig` for indentation and `.prettierrc.json` for supported web formats.
+Use approved native formatter settings for braces, quotes, and line wrapping.
+Run the language formatter and naming linter in check mode before review.
+Keep framework and generated symbol names unchanged without approved migration.
+Do not use style preferences from a previous agent session.
+A formatter pass does not prove that a name describes the correct behavior.

@@ -109,6 +109,29 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Preserve identifiers, case folding, reserved words, and quoting rules of the selected database engine.
+- Do not rename schema objects referenced by deployed queries without an approved migration.
+
+### Project conventions
+
+- Use `lowercase_snake_case` for tables, columns, indexes, aliases, and view names when supported.
+- Use plural table names only when that convention matches the approved schema dictionary.
+- Name foreign keys with the referenced entity and `_id` when the chosen schema uses that pattern.
+- Use descriptive constraint names, such as `orders_customer_id_fkey`, when manual naming is allowed.
+- Use uppercase SQL keywords, two-space indentation, and one approved line-breaking style.
+- Do not abbreviate domain entities differently in separate tables or reporting queries.
+- Preserve engine-specific schema migration ordering and naming requirements.
+
+### Verification
+
+Use the approved SQL formatter or linter for the target dialect and verify migration scripts with the native runner.
+
+**Reference:** https://www.postgresql.org/docs/current/sql-syntax-lexical.html
+
 ## File names and file placement
 
 ### Platform and toolchain rules

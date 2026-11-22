@@ -66,6 +66,27 @@
 
 [SwiftUI documentation](https://developer.apple.com/documentation/swiftui/)
 
+## Identifier naming and code formatting
+
+### Platform and toolchain rules
+
+- Follow Swift naming and API rules for all view and model declarations.
+- Preserve SwiftUI property-wrapper syntax, protocol requirements, and view-builder signatures.
+
+### Project conventions
+
+- Use `PascalCase` for view types and `lowerCamelCase` for properties, actions, and binding names.
+- Name reusable views by their purpose, such as `AccountSummaryView` or `DeleteConfirmationView`.
+- Name actions for the operation, such as `saveChanges`, and Boolean state for the true condition.
+- Use role-based names rather than visual names such as `blueButton` or `leftPanel`.
+- Use the owning Swift target indentation and formatter configuration.
+
+### Verification
+
+Run the native Swift formatter and required preview, accessibility, and compiler checks.
+
+**Reference:** https://www.swift.org/documentation/api-design-guidelines/
+
 ## File names and file placement
 
 ### Platform and toolchain rules

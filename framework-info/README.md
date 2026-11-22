@@ -6,7 +6,7 @@ Normal coding agents do not need to read this directory.
 ## Install in a new repository
 
 1. Copy the package files into the repository root.
-2. Keep `AGENTS.md`, `docs/`, `.github/`, `.gitignore`, `.gitattributes`, `.editorconfig`, and `tools/`.
+2. Keep `AGENTS.md`, `docs/`, `.github/`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.prettierrc.json`, and `tools/`.
 3. Delete the complete root `framework-info/` directory.
 4. Add the project's approved requirements and actual application code.
 5. Read `AGENTS.md` to start a development task.
