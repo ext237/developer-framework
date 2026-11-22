@@ -1,0 +1,63 @@
+---
+name: Implementation task
+about: One approved, scoped, testable development result
+---
+
+# Implementation Task
+
+## Approved result
+
+Describe one result that an independent reviewer can verify.
+
+## Work estimate
+
+Estimated human work: 0 minutes
+
+State the reason for the estimate. Include implementation and tests.
+Return the task for splitting if the estimate exceeds 60 minutes.
+
+## Requirement authority
+
+Provide source paths, revisions, and requirement IDs.
+
+## Scope and prerequisites
+
+List dependencies, allowed files, and work that is excluded.
+
+## Expected behavior
+
+State successful behavior, errors, and forbidden operations.
+
+## Performance impact
+
+Describe expected effects on latency, data access, memory, network requests, and UI rendering.
+Record `NO MATERIAL IMPACT EXPECTED` or `MEASUREMENT REQUIRED` with a reason.
+For measurable work, state the benchmark workload, baseline or target, and acceptance limit.
+
+## Testing and QA
+
+List required automated tests, permanent QA case IDs, and human checks.
+
+## Security and diagnostics
+
+Identify affected trust boundaries, protected data, and safe log events.
+
+Record the expected Host, local bind address, and relevant permissions.
+
+List required injection, field manipulation, CORS, and DNS rebinding tests.
+
+Identify any security-sensitive HTML and the required WCAG review.
+
+Record each proposed dependency and its required human project manager approval.
+
+## Completion evidence
+
+Record the final commit, actual test results, reviewer findings, defects, and owner decision.
+
+## Risk and browser resource impact
+
+- Risk category and required independent checks:
+- New or changed data cache, retention, or secret exposure:
+- Web resource loading, fonts, prefetch, and partial-page state, if affected:
+- CPU, memory, database, and network limits, if affected:
+- Migration, recovery, or SBOM checks required for release:

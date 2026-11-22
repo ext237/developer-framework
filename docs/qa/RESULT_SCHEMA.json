@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Test execution result",
+  "description": "The real test runner fills this record. A case definition is separate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "qa_case_id",
+    "case_revision",
+    "commit_sha",
+    "environment",
+    "runner",
+    "started_at",
+    "outcome",
+    "actual_result",
+    "evidence"
+  ],
+  "properties": {
+    "qa_case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "outcome": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_VERIFIED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "actual_result": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defect_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_review": {
+      "type": "string"
+    }
+  }
+}

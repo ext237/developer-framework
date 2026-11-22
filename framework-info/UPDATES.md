@@ -1,0 +1,60 @@
+# Package Maintenance and Updates
+
+**Scope:** Maintainers of the reusable development instruction collection.
+
+## Update a published instruction
+
+1. Identify the current wording and the behavior that needs correction.
+2. Confirm the rule with official technical references when applicable.
+3. Preserve approved security, accessibility, and test requirements.
+4. Change the relevant standard or technology guide.
+5. Keep technology-specific rules out of universal standards.
+6. Keep package setup instructions in `framework-info/`.
+7. Run the documentation checker and inspect unresolved warnings.
+8. Run an independent editorial and technical review.
+9. Update the package version after approval.
+
+## Apply an update to an existing repository
+
+1. Compare the new standard with the repository's approved rules.
+2. Check for application-specific exceptions and contracts.
+3. Import applicable changes in a small pull request.
+4. Run affected tests and independent code or documentation review.
+5. Do not overwrite project requirements with a generic instruction.
+
+Template repository copies are independent. They do not receive automatic updates.
+
+## Security guide revision
+
+The update adds HTML and CSS technology guides.
+It strengthens zero-trust boundaries and security test requirements.
+It requires human approval of every new dependency or imported project component.
+Local development network services must use `127.0.0.1` unless the project owner approves a revised rule.
+The required ZAP setup procedure stays in `docs/agents/` because QA agents need it during normal work.
+
+## Task preflight and source checks
+
+Version 0.6 adds local task readiness and PHP function size checks.
+The task estimate must not exceed 60 minutes of human implementation work.
+A reviewer must confirm the estimate and approved work scope.
+PHP functions above 60 lines need review.
+PHP functions above 120 lines block acceptance without a recorded exception.
+The new checks cannot certify ASD-STE100 compliance or complete code quality.
+
+## Desktop, mobile, and command-line guides
+
+Version 0.9 adds Swift, SwiftUI, iOS, macOS, C#/.NET, and Windows guidance.
+It adds POSIX shell, Bash, Zsh, and PowerShell guidance.
+The agent selects only the guides relevant to the assigned files.
+The code structure checker marks unhandled native source files NOT VERIFIED.
+Native platform tools and independent review are required before acceptance.
+
+## Security, release, and browser guidance
+
+Version 1.0 adds agent trust boundaries and hostile-source testing.
+It adds secret and data lifecycle requirements, recovery checks, and provenance rules.
+It adds risk-based QA without reducing any mandatory security gate.
+It adds CPU, memory, request, and data budgets to performance review.
+It adds explicit browser CSS, script, font, cache, and partial-update rules.
+It adds a JavaScript guide for projects that do not use TypeScript.
+All setup and maintenance instructions remain inside `framework-info/`.

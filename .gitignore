@@ -1,0 +1,41 @@
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets/
+
+# Dependency caches and build outputs
+node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.dist/
+dist/
+build/
+
+# Testing and diagnostic results
+coverage/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+allure-results/
+.artifacts/
+artifacts/
+*.log
+junit.xml
+
+# Editors and local platform state
+.DS_Store
+.idea/
+.vscode/*.local.json
+*.swp

@@ -1,0 +1,51 @@
+# Development Delivery Gates (G0 to G8)
+
+Every implementation Issue must pass the task preflight before G0.
+Run the document and task checks before implementation.
+Return tasks above 60 estimated human minutes for approved splitting.
+
+Every implementation Issue moves through the following stages. Each stage has an accountable owner, an observable decision and evidence tied to the exact Git commit. A human or authorized project owner selects the required gates and grants acceptance. Product-specific release gates may be stricter.
+
+| Gate | Required evidence | Failure behavior |
+| --- | --- | --- |
+| G0: Requirement ready | Approved current source requirements, IDs, exact scoped goal and unresolved-decision audit | Stop feature coding if approval or source is missing |
+| G1: Plan and tests | Small plan, contracts, risk tests, performance impact and measurement plan, scope and reviewer | Correct plan before implementation |
+| G2: Implement | Isolated branch/worktree, reviewed dependencies, readable code, updated tests and contracts | Return to worker if incomplete |
+| G3: Deterministic local QA | Real lint, type/static, unit/integration and required performance results | Block on failure or unavailable runner |
+| G4: Independent specification review | Requirement-to-diff/test matrix and explicit PASS, FAIL or NOT VERIFIED | Block on uncovered or failed requirements |
+| G5: Security review | Independent threat-boundary review, applicable negative tests, SAST/SCA/secrets evidence | Block on unresolved material findings |
+| G6: Dynamic security QA | Authenticated scanner/API evidence in disposable authorized environment when applicable | Block on skipped applicable scanning or inadequate route coverage |
+| G7: User-facing and regression QA | Browser/CLI/API, accessibility and affected interface performance evidence | Block on unverified required user flows |
+| G8: Acceptance and integration | Final SHA, current checks, performance verdict, writing review and authorized merge decision | Do not merge without recorded approval |
+
+**Worktree commits versus release:** A developer must commit a feature branch to obtain a stable SHA and run PR checks. This does not authorize merging or deploying the work. When code, tests, fixtures or generated contracts change after review, rerun affected gates on the new final SHA.
+
+**Honest outcomes:** Record PASS, FAIL, NOT VERIFIED, and NOT APPLICABLE with a justified applicability rule. Never turn missing infrastructure into an implicit pass. A scanner with zero coverage is not a security pass. Human QA and independent reviewer approval cannot be replaced by an implementer's own generated summary.
+
+**Local-first:** The primary execution target is a disposable local environment. GitHub Actions and cloud CI are optional. Projects must document actual runner/branch-protection availability and implement a supervised acceptance procedure where platform enforcement is absent.
+
+## Risk and release evidence
+
+1. Record the change's risk level before selecting the QA plan.
+2. Keep every mandatory applicable gate, even for a small change.
+3. Add independent negative testing when a protected boundary changes.
+4. Check resource budgets for affected client, server, and data paths.
+5. Verify recovery and release integrity when deployed state can change.
+6. Treat missing required provenance or recovery evidence as a failed release gate.
+7. Check `docs/agents/AGENT_SECURITY.md` when an agent uses untrusted sources.
+8. Do not accept a reviewer summary without matching test and tool evidence.
+
+## Mandatory approval and security failure rules
+
+1. G1 must identify every new package, library, tool, image, and imported project component.
+2. G2 must wait for explicit human project manager approval of each new dependency.
+3. G5 must include a complete review of direct and transitive dependency risks.
+4. G5 must verify server-side read and write authorization for affected operations.
+5. G6 must include the applicable injection, tampering, CORS, and rebinding tests.
+6. G6 must fail when a required scanner cannot run or lacks required route coverage.
+7. G7 must reject HTML that cannot meet the applicable WCAG criteria.
+8. G8 must reject a change with missing required test results or dependency approval.
+9. G1 must assess performance for each source change, including CSS and HTML.
+10. G3 and G7 must execute applicable measurements and record their outcomes.
+11. G8 must reject an unapproved material performance regression.
+12. A missing required performance measurement must block acceptance.

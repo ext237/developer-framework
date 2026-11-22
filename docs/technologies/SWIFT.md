@@ -1,0 +1,68 @@
+# Swift Code Standard
+
+**Use when:** Work includes Swift source, Swift packages, Apple applications, or Swift command-line programs.
+
+## Language and API design
+
+1. Set the approved Swift version and minimum supported platform versions.
+2. Use descriptive `UpperCamelCase` type names and `lowerCamelCase` members.
+3. Name Boolean values for the condition that makes them true.
+4. Use `struct` for value semantics when identity is not required.
+5. Use `class` when shared identity or reference behavior is necessary.
+6. Use `enum` for a closed set of named cases.
+7. Make access control explicit. Expose only required public interfaces.
+8. Use typed request values when several independent arguments form one operation.
+9. Do not expose a large positional parameter list as a public contract.
+10. Prefer immutable values. Keep shared mutable state inside an approved owner.
+
+## Functions and documentation
+
+1. Give each named function one observable responsibility.
+2. Use names that describe the result or effect of an operation.
+3. Add Swift documentation comments to public and nontrivial named functions.
+4. Describe important input rules, return values, errors, and side effects.
+5. Document authorization and data-exposure rules at service boundaries.
+6. Use `throws` for failures that the caller must handle.
+7. Do not use `try!` or force unwraps on values controlled by external input.
+8. Return a typed result instead of hiding a failure in an empty value.
+9. Keep side effects and external I/O outside pure data calculations.
+
+## Concurrency and state
+
+1. Use structured concurrency for new asynchronous operations where supported.
+2. Isolate shared mutable state with an actor or another approved mechanism.
+3. Use `@MainActor` for state that must be changed on the main UI actor.
+4. Do not block the main actor with file, network, or database work.
+5. Pass cancellation through asynchronous work when cancellation is supported.
+6. Make retries safe for operations that can write or create records.
+7. Treat `Sendable` and isolation warnings as issues to resolve, not suppress.
+8. Define ownership and cleanup for tasks that can outlive a view or request.
+
+## Security and dependencies
+
+1. Treat network data, file content, URLs, and command arguments as untrusted.
+2. Validate data before use. Check authorization before protected reads and writes.
+3. Apply field-level authorization to data returned from remote services.
+4. Store secrets through an approved secure storage service, such as Keychain.
+5. Do not put credentials in source, user defaults, logs, or diagnostic traces.
+6. Use approved TLS and server trust validation for remote connections.
+7. Review each Swift package and its dependencies before installation.
+8. Obtain human project manager approval before adding a package.
+9. Do not introduce arbitrary executable plug-ins without an approved trust model.
+
+## Tests and performance
+
+1. Run the approved Swift compiler checks and tests for changed targets.
+2. Use Swift Testing or XCTest according to the approved project test plan.
+3. Test success, invalid input, denied access, failures, cancellation, and retries.
+4. Measure main-actor blocking, memory growth, allocations, and repeated work.
+5. Check large value copies and repeated object creation in hot paths.
+6. Use Instruments or approved profiling tools when measurements are required.
+7. Record the tested toolchain, platform, commit, and actual test results.
+8. Run the shared performance impact assessment on every code change.
+9. Run `tools/check_code_structure.py` and record Swift as NOT VERIFIED until a reviewed Swift analyzer executes.
+10. Require an independent review of function length, branching, and cohesion.
+
+## Official reference
+
+[Swift documentation](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)

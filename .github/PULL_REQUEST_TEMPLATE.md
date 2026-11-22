@@ -1,0 +1,78 @@
+# Pull Request Review
+
+## Goal and traceability
+
+- GitHub Issue:
+- Approved specification revisions and requirement IDs:
+- QA case IDs and case revisions:
+- Explicitly out of scope:
+
+## Code, contracts and operations
+
+- Changed files and reason:
+- API/database/schema or dependency changes:
+- Logging and safe diagnostic behavior:
+- Security, privacy and accessibility impact:
+- New dependencies and imported project components:
+- Human project manager dependency approval link:
+- HTML security and WCAG review findings:
+- Local listener and Host header verification:
+
+## Task and code preflight
+
+- Task writing check result:
+- Task-readiness check result and estimated human work:
+- Cross-language structure checks, when applicable:
+- Oversized function or module exceptions and human approval:
+
+## Performance impact and priority review
+
+- Performance impact: NO MATERIAL IMPACT EXPECTED / MEASUREMENT REQUIRED / NOT VERIFIED
+- Reason and affected user actions, endpoints, jobs, or interfaces:
+- Baseline or new-feature target, with measurement conditions:
+- Actual before/after results, including resource use where applicable:
+- CSS/HTML load, layout, and rendering results when affected:
+- Regression findings, approved tradeoffs, and performance reviewer:
+- Confirm security, correctness, accessibility, and reliability were preserved:
+
+## Data, agent, and release safety
+
+- Risk level, review depth, and required negative tests:
+- Agent trust-boundary and tool-action review, if applicable:
+- Secrets scan, retention, and backup impact:
+- SSRF, traversal, deserialization, concurrency, and failure tests, if applicable:
+- Performance budgets and cold/warm measurement results:
+- Critical CSS, script loading order, and font requests, if web UI changes:
+- Prefetch, protected client caches, partial updates, and state recovery:
+- Migration compatibility, rollback, restore, and tested artifact ID:
+- SBOM, build provenance, and dependency release evidence when required:
+
+## Local execution evidence
+
+- Exact commit SHA:
+- Tool versions and isolated environment:
+- Commands and actual outcomes:
+- Automated QA results:
+- Human QA results:
+- Redacted artifact references:
+- Required security scans and penetration tests (with route coverage):
+- CORS, form manipulation, SQL injection, and DNS rebinding tests:
+- Missing security tooling and blocking FAIL gates:
+- NOT VERIFIED / inapplicable checks (with reasons):
+
+## Review and acceptance
+
+- Independent code/spec reviewer:
+- Security reviewer:
+- Defect links and retest evidence:
+- Authorized approval:
+
+No unchecked box or comment is a substitute for real execution evidence. Do not merge a failing or missing required gate.
+
+## Documentation writing review
+
+- [ ] Apply ASD-STE100 Issue 9 to new human-readable text.
+- [ ] Run `python3 tools/check_documentation.py`.
+- [ ] Check technical words against the project glossary.
+- [ ] Complete an independent manual writing and meaning review.
+- [ ] Preserve all security rules, failure conditions, and approved behavior.

@@ -1,0 +1,58 @@
+# Local Test Execution
+
+**Scope:** Local automated tests, security checks, QA evidence, and failure diagnosis.
+
+## Prepare a safe test run
+
+1. Identify the test commands published by the active project build system.
+2. Confirm that the required runtimes, databases, and dependencies are installed.
+3. Use synthetic data and credentials with no production privileges.
+4. Confirm that a failing command returns a nonzero exit code.
+5. Confirm the test target, active Git branch, and exact commit.
+6. Keep each concurrent run in an isolated worktree and data environment.
+
+## Execute and record results
+
+1. Run the direct tests for the assigned change.
+2. Run affected integration, security, and regression tests.
+3. Run the applicable review and acceptance gates in `DELIVERY_GATES.md`.
+4. Record each command, tool version, start time, and observed exit status.
+5. Record redacted logs and relevant correlation IDs for failed operations.
+6. Link the test results to permanent QA case IDs and the tested commit.
+7. Record human QA separately from automated QA.
+8. Mark a missing runner or unexecuted test NOT VERIFIED.
+
+## After failure
+
+1. Save the observed error and the conditions that reproduce it.
+2. Check the relevant application log through an approved reader.
+3. Confirm that diagnostics do not expose protected values.
+4. Create a blocking review finding or a linked defect Issue.
+5. Fix the cause and add a regression test when appropriate.
+6. Reset the disposable test environment.
+7. Rerun the affected tests against the new final commit.
+
+Do not change an expected result to match an incorrect implementation.
+Do not run destructive tests against production systems.
+
+## Adversarial and resource checks
+
+1. Include concurrency, stale state, and timeout cases when the work affects them.
+2. Test untrusted files and URLs without using production data or external targets.
+3. Verify client cache isolation and permission-based invalidation when applicable.
+4. Record the approved CPU, memory, and network limits for affected operations.
+5. Check real browser loading and state preservation for changed web flows.
+6. Run agent prompt-injection tests when tools process external task data.
+7. Keep active scans within the approved disposable environment.
+
+## Security prerequisites and failure gates
+
+1. Confirm that local HTTP services bind only to `127.0.0.1`.
+2. Confirm that internal services reject unexpected Host authority values.
+3. Verify internal-tool authentication and denied access before security scans.
+4. Run the approved CORS, CSRF, form-tampering, injection, and penetration checks.
+5. Follow `SECURITY_TEST_SETUP.md` when OWASP ZAP is missing or cannot run.
+6. Request human approval before installing the missing security tool.
+7. Mark a required but unavailable security test as FAIL at its acceptance gate.
+8. Stop acceptance until the required check executes successfully.
+9. Never change a service to `0.0.0.0` solely to make a scanner reach it.

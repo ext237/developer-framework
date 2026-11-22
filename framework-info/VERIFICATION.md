@@ -1,0 +1,53 @@
+# Package Verification Record
+
+**Version:** 1.0-review
+
+## Verified file checks
+
+1. Extract the complete package into a clean test directory.
+2. Delete the root `framework-info/` directory in the test copy.
+3. Confirm that the remaining files contain the required agent and coding rules.
+4. Check references to deleted setup documents and obsolete catalog names.
+5. Parse the QA result JSON schema.
+6. Run the Markdown writing checker on the remaining documents.
+7. Confirm that an overlong procedural step causes a failing check.
+8. Confirm that an em dash causes a failing check.
+9. Confirm that HTML and CSS guides remain available without an initializer.
+10. Confirm that the security test setup guide remains available for QA work.
+11. Run the task preflight on valid and overlong task examples.
+12. Run PHP, Python, and JavaScript/TypeScript source checks on short and oversized functions.
+13. Confirm unsupported source formats and missing analyzers are NOT VERIFIED.
+14. Check that new tools remain after `framework-info/` is deleted.
+15. Confirm every source change requires a performance impact assessment.
+16. Confirm each technology guide has specific performance review rules.
+17. Confirm code review and delivery gates block unapproved regressions.
+18. Confirm CSS performance guidance survives `framework-info/` removal.
+19. Confirm Apple, Windows, and shell guides have complete security and QA sections.
+20. Confirm the technology index and AGENTS.md select the correct platform rules.
+21. Confirm unsupported Swift, C#, shell, PowerShell, and UI sources yield NOT VERIFIED.
+22. Confirm the remaining instructions work after deleting `framework-info/`.
+
+## Limits
+
+The checker does not establish complete ASD-STE100 conformity.
+The official dictionary and grammar require independent editorial review.
+No executable application security scan, penetration test, or human QA ran during this package check.
+No dependency approval or production deployment is implied.
+The package contains instructions, not an installed security test environment.
+
+## Local verification results
+
+- The Python unit test suite passed 27 tests.
+- The writing checker passed 44 active Markdown files without warnings.
+- A clean copy without `framework-info/` passed direct tool checks.
+- The native source gate marked Swift, C#, PowerShell, shell, XAML, and Apple UI formats NOT VERIFIED.
+- The agent task steps remained in the correct sequence.
+- All nineteen technology guides were linked from the technology index.
+- The JavaScript guide has explicit script loading, cache, and partial-update rules.
+- The agent trust policy rejects instructions in untrusted project content.
+- The test suite verifies that core hardening rules cannot be silently removed.
+- A no-setup project copy contains the required files and runs its writing checker.
+
+No Xcode, Windows application, or PowerShell project was built in this check.
+No OS-specific security or accessibility tests ran.
+Full ASD-STE100 dictionary and grammar review remains open.
