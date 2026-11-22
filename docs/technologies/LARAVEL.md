@@ -119,4 +119,3 @@ Refactor oversized functions or components before accepting the change.
 - Use `storage/app/` for writable application data; keep private files out of public access.
 - Name PHP classes to match their class and namespace. Preserve Laravel migration conventions.
 - Do not add duplicate `src/`, `views/`, `logs/`, or `assets/` folders at the project root.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared path controls.

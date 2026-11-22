@@ -100,10 +100,10 @@ Include independent findings, open defects, remaining risks, and the authorized 
 
 ## File and directory controls
 
-1. Read `docs/standards/FILE_ORGANIZATION.md` before creating or moving a file.
+1. Read the file ownership rules in `docs/standards/CODING.md`.
 2. Inspect the existing project tree and choose its approved owner.
 3. Apply the selected technology guides' exact folder and filename rules.
-4. Record the proposed path and purpose for every new file or directory.
+4. Record the proposed path and purpose before creating a new file or directory.
 5. Do not introduce duplicate asset, image, source, helper, or log directories.
 6. Obtain human approval before changing established directory structures.
 7. Run `python3 tools/check_project_layout.py` after path changes.

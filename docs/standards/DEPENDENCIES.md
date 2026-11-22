@@ -84,4 +84,4 @@ Do not use an unanswered request as approval.
 3. Do not introduce a new package directory to bypass review of an existing dependency.
 4. Keep generated clients and build output separate from hand-edited source.
 5. Preserve native dependency files such as `composer.json`, `package.json`, or `pyproject.toml`.
-6. Review `docs/standards/FILE_ORGANIZATION.md` when adopting new build tools.
+6. Confirm each approved build tool uses the selected technology's output and cache locations.

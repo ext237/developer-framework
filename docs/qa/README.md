@@ -24,4 +24,4 @@ Store a test where the selected technology and test runner expect it.
 Use one test owner for each feature or application target.
 Keep synthetic fixture files under the related tests.
 Store temporary test output outside tracked source directories.
-See `../standards/FILE_ORGANIZATION.md` for shared file placement rules.
+Apply the file ownership rules in `../standards/CODING.md` and the selected technology guide.

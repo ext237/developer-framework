@@ -198,4 +198,5 @@ Refactor oversized functions or components before accepting the change.
 - Send service logs to the approved collector. Use a private runtime state path if files are required.
 - Never create a second `classes/`, `includes/`, or `lib/` tree for PSR-4 classes.
 - Use the Laravel guide instead of this generic layout when working in Laravel.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for assets and logs.
+- When serving assets directly, use `public/assets/images/` and `public/assets/fonts/`.
+- Keep user uploads in a private storage owner rather than with versioned assets.

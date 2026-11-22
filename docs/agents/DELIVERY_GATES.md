@@ -59,3 +59,4 @@ Every implementation Issue moves through the following stages. Each stage has an
 5. Require an independent review for native platform file conventions.
 6. Obtain human approval for exceptions or directory migrations.
 7. Block acceptance when a mandatory file organization check fails.
+8. Check imports and runtime behavior after an approved move or rename.

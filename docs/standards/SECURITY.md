@@ -218,4 +218,6 @@ Do not use NOT VERIFIED as an acceptance result for a mandatory security gate.
 6. Ensure logs, uploads, and generated data are excluded from version control.
 7. Use the approved platform location for credentials, logs, and writable data.
 8. Review path changes and web-server exposure when files are moved.
-9. Apply `docs/standards/FILE_ORGANIZATION.md` to new path decisions.
+9. Separate private uploads from published static assets by default.
+10. Keep runtime data and generated reports outside public paths and tracked source.
+11. Confirm file permissions and public exposure after a path or storage change.

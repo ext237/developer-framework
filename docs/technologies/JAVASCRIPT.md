@@ -132,4 +132,3 @@ https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 - Keep generated bundles in `dist/` or the selected tool's output directory.
 - Never commit `node_modules/`, runtime logs, or generated temporary files.
 - Do not add `js/`, `scripts/`, and `src/` as competing application-code owners.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) before adding new paths.

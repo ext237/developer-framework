@@ -76,4 +76,3 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 - Use platform-approved application state or log destinations for runtime diagnostics.
 - Do not create duplicate `Functions/`, `Commands/`, and `Public/` trees for exported commands.
 - Preserve the manifest's declared file paths and validate them before release.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared rules.

@@ -76,4 +76,3 @@
 - Use the application target's `Assets.xcassets` for named images and colors.
 - Do not create competing `UI/`, `Views/`, and `Screens/` roots for the same views.
 - Use native Xcode file locations for app resources and localization.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for naming and assets.

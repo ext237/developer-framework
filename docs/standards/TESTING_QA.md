@@ -196,3 +196,6 @@ Automated QA cannot replace required human review.
 6. Do not create competing `test/`, `tests/`, and `specs/` trees for the same purpose.
 7. Run `python3 tools/check_project_layout.py` after adding files or directories.
 8. Require an independent check of filename and file placement conventions.
+9. Keep synthetic fixtures under the tests that own them.
+10. Store disposable test reports outside tracked source files.
+11. Verify that generated output is not edited as if it were source.

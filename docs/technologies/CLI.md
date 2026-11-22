@@ -115,5 +115,5 @@ Refactor oversized functions or components before accepting the change.
 - On macOS, use the application's support or cache directory as applicable.
 - On Windows, use the approved application-data path rather than the install folder.
 - Never create a `logs/` folder beside an executable to hold real user logs.
+- Do not duplicate a published command in `bin/`, `scripts/`, and a source directory.
 - Keep generated reports in a user-selected output destination, not the source tree.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) before new paths.

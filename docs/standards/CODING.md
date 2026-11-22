@@ -126,14 +126,35 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 8. Flag security-sensitive HTML for the full applicable security test suite.
 9. Flag nonconforming HTML for rejection when applicable WCAG tests fail.
 
-## File ownership and naming
+## File ownership, naming, and placement
 
-1. Inspect the existing directory tree before creating code or test files.
-2. Read `docs/standards/FILE_ORGANIZATION.md` and the selected technology guides.
-3. Place each function, type, asset, and test in its approved owner.
-4. Use the language-specific naming rule for every new path.
-5. Avoid duplicate directories for the same responsibility.
-6. Require human approval before changing an established layout.
-7. Update imports, builds, tests, and documentation when an approved file moves.
-8. Run the layout checker and record unresolved review findings.
-9. Do not accept new unapproved folders, ambiguous names, or tracked runtime logs.
+1. Inspect the repository tree before creating or moving a file or directory.
+2. Identify the runtime, build system, package manager, and deployment model.
+3. Apply the exact path and filename rules in the selected technology guides.
+4. Preserve an approved project layout when it meets the native tool requirements.
+5. Give each source file, test, document, asset, and generated file one owner.
+6. Use one directory for each responsibility. Do not add competing owner directories.
+7. Create a directory only when its first approved file needs that directory.
+8. Do not create a directory for work that is not in the approved task.
+9. Keep entry points small. Place reusable behavior with its owning feature.
+10. Keep HTTP transport, domain rules, authorization, and storage in their approved owners.
+11. Place shared code in one approved owner. Avoid competing `common/`, `helpers/`, and `utils/` trees.
+12. Keep tests with their owning feature or in the native test directory.
+13. Keep developer scripts separate from published command entry points.
+14. Keep configuration files in the native tool location. Do not commit live secrets.
+15. Keep generated output separate from source. Do not edit generated files by hand.
+16. Keep public assets separate from private uploads and runtime state.
+17. Name files for their purpose. Do not use `new`, `temp`, `final2`, or arbitrary dates.
+18. Follow the native naming and case rules for types, modules, assets, and tool files.
+19. Check for filename case conflicts before committing cross-platform source.
+20. Do not copy a file into several directories to avoid fixing an incorrect reference.
+21. Obtain human approval before changing a published path or established layout.
+22. Do not reorganize unrelated files as part of a small assigned task.
+23. Update imports, build settings, tests, and documentation after an approved move.
+24. Run `python3 tools/check_project_layout.py` after changing the file tree.
+25. Have an independent reviewer confirm native paths and unresolved findings.
+
+The selected technology guide controls native paths and filenames.
+An approved project directory map controls optional examples in a guide.
+Do not change required tool filenames to match a generic naming pattern.
+The layout checker cannot prove compliance with every native platform convention.

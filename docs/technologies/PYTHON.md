@@ -139,4 +139,3 @@ Refactor oversized functions or components before accepting the change.
 - Keep wheels, caches, virtual environments, and generated reports outside tracked source.
 - Send server logs to a collector and desktop or CLI logs to an OS state directory.
 - Use the active framework's native paths instead of these package defaults when required.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared path controls.

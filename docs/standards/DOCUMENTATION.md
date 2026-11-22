@@ -83,4 +83,4 @@ Use `docs/standards/TECHNICAL_TERMS.md` for project terminology.
 5. Keep the root `README.md` focused on human project use.
 6. Keep agent task instructions in `AGENTS.md` and the approved agent documents.
 7. Do not create competing `documentation/`, `doc/`, and `docs/` directories.
-8. Refer to `FILE_ORGANIZATION.md` before documenting a new path.
+8. Use the selected technology guide to document each new file's location and owner.

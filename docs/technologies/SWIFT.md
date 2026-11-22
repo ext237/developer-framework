@@ -80,4 +80,3 @@
 - Keep `.build/`, derived data, and compiled artifacts out of tracked source.
 - For Apple application targets, follow the iOS or macOS project layout instead.
 - Use unified logging or the approved OS data directory, not project-root log files.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared ownership.

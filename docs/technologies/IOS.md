@@ -73,4 +73,3 @@ Read `SWIFT.md` for Swift code. Read `SWIFTUI.md` when the UI uses SwiftUI.
 - Use OS logging; do not write runtime logs into the application bundle or repository.
 - Do not make a new asset folder beside `Assets.xcassets` for equivalent images.
 - Keep Xcode's project groups aligned with actual disk paths where possible.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared rules.

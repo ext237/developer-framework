@@ -139,4 +139,3 @@ Refactor oversized functions or components before accepting the change.
 - Keep tests beside the components or in `tests/`; do not mix strategies per feature.
 - Keep `dist/`, `build/`, and framework-generated directories out of hand-edited source.
 - Avoid both `common/` and `shared/` when they contain equivalent components.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) before new folders.

@@ -74,4 +74,3 @@ Read `CSHARP_DOTNET.md` for C#. Read `POWERSHELL.md` or `CLI.md` for installed t
 - Store logs in a managed system facility or private application-data location.
 - Do not put runtime logs or writable data inside the installed program folder.
 - Do not create a second `images/` folder when the app already uses `Assets/`.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared rules.

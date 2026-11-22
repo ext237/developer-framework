@@ -76,4 +76,3 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 - On Unix, use XDG user directories or the service manager for state and logs.
 - Keep each published command small; move shared work into approved source modules.
 - Never create `shell/`, `bash/`, and `scripts/` as competing maintenance owners.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for directory ownership.

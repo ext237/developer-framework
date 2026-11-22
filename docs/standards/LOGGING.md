@@ -67,4 +67,7 @@ A log message does not prove that a database transaction completed.
 6. Do not put logs in the web root, source directories, or tracked project files.
 7. Use a stable service identifier with the native log facility when supported.
 8. Define retention, rotation, access rules, and redaction for each file destination.
-9. Review `docs/standards/FILE_ORGANIZATION.md` before adding a log directory.
+9. Do not create a directory for runtime logs when a native log service is available.
+10. For local Unix user tools, use the applicable XDG state directory.
+11. Create a private log directory only if a file-based destination is required.
+12. Keep real runtime logs out of version control and published source files.

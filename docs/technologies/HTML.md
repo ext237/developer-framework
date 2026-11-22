@@ -162,4 +162,5 @@ Refactor oversized functions or components before accepting the change.
 - Keep template partials with their owning template group, not in a new public HTML folder.
 - Do not put private templates, configuration, logs, or server code under `public/`.
 - For a build tool, use its approved source tree. Keep its output separate from source.
-- Review [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) before creating a folder.
+- Do not duplicate an asset across `images/`, `img/`, and `media/` directories.
+- Keep uploaded user files outside published static asset directories by default.

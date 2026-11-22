@@ -127,7 +127,7 @@ Refactor oversized functions or components before accepting the change.
 - Do not place server business logic inside `api/` contract files.
 - Keep API integration and authorization tests in the established `tests/` tree.
 - Keep generated clients under a dedicated generated-output owner, not beside hand-written code.
+- Put runtime API logs in the server technology's approved private log destination.
 - Do not create parallel `swagger/`, `openapi/`, and `api/` contract trees.
 - Preserve established public contract names and version paths without unapproved renames.
 - Follow the server technology's native route and handler naming requirements.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) to generated output and logs.

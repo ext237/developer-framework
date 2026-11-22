@@ -74,4 +74,3 @@ Read `CLI.md` and `SHELL.md` when the application installs command-line helpers.
 - Store discardable caches in the approved cache directory.
 - Use OS logging or a managed private log destination outside the application bundle.
 - Do not store user data, logs, or writable state inside `.app` resources.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for ownership rules.

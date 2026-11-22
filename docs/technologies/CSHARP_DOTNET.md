@@ -73,4 +73,3 @@
 - Keep `bin/`, `obj/`, test results, and generated files out of version control.
 - Use structured console or approved provider logs, not tracked root log files.
 - Do not create competing `source/`, `src/`, and `lib/` trees for the same projects.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared rules.

@@ -61,9 +61,17 @@ All setup and maintenance instructions remain inside `framework-info/`.
 
 ## File layout and naming update
 
-Version 1.1 adds one common file organization standard.
+Version 1.1 added common file organization guidance.
 Each of the nineteen technology guides specifies its native file locations.
 The new generic checker finds duplicate folder roles and case conflicts.
 It also checks selected runtime log and secret file locations.
 Native project layouts still need independent inspection.
 Research notes remain inside `framework-info/`.
+
+## File organization simplification
+
+Version 1.2 removes the separate file organization document.
+Common file ownership and naming rules now appear in `docs/standards/CODING.md`.
+Security and log locations are controlled by `SECURITY.md` and `LOGGING.md`.
+Technology guides remain the source for native paths and filenames.
+Existing layout checks continue to run without a separate organization document.

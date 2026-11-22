@@ -43,7 +43,7 @@ The independent reviewer must assess cohesion, nesting, duplicate logic, and cod
 
 ## File layout requirements
 
-Read `docs/standards/FILE_ORGANIZATION.md` before placing new files.
+Read the file ownership rules in `docs/standards/CODING.md` before placing new files.
 Each technology guide defines its preferred paths, names, and runtime data owners.
 Use the active platform's required layout when it differs from a generic example.
 Do not add competing asset directories or generic utility folders.

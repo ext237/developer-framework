@@ -84,6 +84,21 @@ class LayoutChecks(unittest.TestCase):
             self.assertEqual([], errors)
             self.assertTrue(any('asset owners' in warning for warning in warnings))
 
+    def test_file_placement_rules_have_single_owner(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        self.assertFalse((root / 'docs/standards/FILE_ORGANIZATION.md').exists())
+        coding = (root / 'docs/standards/CODING.md').read_text()
+        self.assertIn('## File ownership, naming, and placement', coding)
+        for path in root.rglob('*.md'):
+            self.assertNotIn('FILE_ORGANIZATION.md', path.read_text(), str(path))
+        technology_guides = [
+            path for path in (root / 'docs/technologies').glob('*.md')
+            if path.name != 'README.md'
+        ]
+        self.assertEqual(19, len(technology_guides))
+        for path in technology_guides:
+            self.assertIn('## File placement, directory layout, and naming', path.read_text())
+
     def test_env_file_fails(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

@@ -144,4 +144,3 @@ Refactor oversized functions or components before accepting the change.
 - Put generated JavaScript and declarations in the approved build output.
 - Never create parallel `src/`, `source/`, and `lib/` trees for the same code.
 - Use native route and file conventions before applying these general rules.
-- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for logs and assets.

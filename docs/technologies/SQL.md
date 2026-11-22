@@ -122,5 +122,5 @@ Refactor oversized functions or components before accepting the change.
 - Do not edit an applied migration; add a new migration with an approved order.
 - Keep test database fixtures under the test owner, never beside live user data.
 - Keep database data files, dumps, transaction logs, and backups outside the repository.
+- Keep generated migration reports in disposable test output, not migration source directories.
 - Record the DB engine and migration runner before choosing a filename extension.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) to all database paths.

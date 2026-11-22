@@ -221,4 +221,6 @@ Refactor oversized functions or components before accepting the change.
 - Keep generated CSS in the build output. Never edit compiled CSS by hand.
 - Keep source maps and development artifacts out of public release output unless approved.
 - Select a file by ownership and loading needs, not by a new folder name.
-- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) to images, fonts, and build output.
+- Use `public/assets/images/` and `public/assets/fonts/` for directly served static files.
+- Use the bundler's imported asset owner when assets are part of a compiled bundle.
+- Name each asset for its purpose. Do not add numbered copies of the same image or font.
