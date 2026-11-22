@@ -27,11 +27,12 @@ Use these stable check names when configuring the project. Each named check must
 | --- | --- |
 | `ci/tests` | Execute applicable unit, integration, regression, and required acceptance tests. Record failed and unexecuted cases. |
 | `ci/type-and-static` | Execute approved type checks and static analysis for each changed language. Record an approved non-applicable reason if the task has no type-checkable source. |
-| `ci/code-standards` | Execute native formatter, naming, lint, structure, and file-layout checks. |
+| `ci/code-standards` | Execute native formatter, naming, structure, file-layout, and project-map consistency checks. |
+| `ci/lint` | Execute the approved native linters for all applicable changed languages and project sources. Reject errors and unapproved warning suppressions. |
 | `ci/security` | Execute the approved automated security tests with authorized target coverage and findings. Obtain separate independent security review. |
 | `ci/performance` | Execute required measurements and report targets and regressions. Obtain separate independent performance review. |
 | `ci/secret-scan` | Scan the proposed commit, diff, and applicable history for credentials and exposed sensitive values. |
-| `ci/dependency-scan` | Recheck direct and transitive dependencies against current vulnerability advisories, even when no manifest changed. |
+| `ci/dependency-scan` | Recheck direct and transitive dependencies against current vulnerability advisories on every PR. Reconcile direct dependencies in the root `DEPENDENCY_REGISTER.md` with manifests, resolved lockfiles, and scan evidence. |
 
 Every check must execute its evaluation step for every pull request. A check may report no relevant source only with a documented, independently reviewed reason. Never mark an unavailable runner, an unexecuted test, or a failed scan as not applicable.
 
@@ -51,6 +52,9 @@ A required check is complete only when its tools executed, evaluated the require
 10. Keep check configuration and workflow changes subject to independent review.
 11. Run a deliberate failure test to confirm that the protected branch rejects the merge.
 12. Block merges if the platform cannot enforce all required checks.
+13. Require `ci/lint` as its own protected status check. A passing formatting job cannot stand in for a skipped linter.
+14. Verify that mapped paths exist. Block unauthorized changes to restricted paths.
+15. Make the dependency check verify register coverage, resolved versions, and approved review evidence after additions, updates, or removals.
 
 GitHub can treat a skipped job as a successful status. A status is not sufficient without execution evidence. Use distinct, stable job names to avoid ambiguous protection rules.
 
@@ -60,7 +64,7 @@ GitHub can treat a skipped job as a successful status. A status is not sufficien
 2. Assign an independent code reviewer and the required security, performance, and QA reviewers.
 3. Use different agent instances and different models for independent reviews when available.
 4. Do not treat an agent's own report as an independent review.
-5. Confirm that all seven required check jobs passed on the current merge candidate.
+5. Confirm that all eight required check jobs passed on the current merge candidate.
 6. Confirm that all required independent reviews and human approvals are complete.
 7. Allow only the assigned orchestration agent to merge an approved pull request.
 8. If there is no orchestration agent, only the authorized human can perform the merge.
@@ -68,6 +72,9 @@ GitHub can treat a skipped job as a successful status. A status is not sufficien
 10. Do not accept a direct push to `main`, including a push by an orchestration agent.
 11. Refuse a merge request from any person or agent when required QA has not passed.
 12. State the missing tests or reviews and request their execution before proceeding.
+13. After successful CI and QA, the orchestration agent reviews both project records. Verify paths, scope, versions, and approvals against the final commit.
+14. A wrong map or stale dependency register blocks merge. Correct the PR and rerun checks on its new commit.
+15. Use an authorized human for the same final review when there is no orchestration agent.
 
 Human authorization does not replace the required checks. A project manager cannot request an agent to record missing QA as passed. Stop instead.
 

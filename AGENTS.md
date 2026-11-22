@@ -5,11 +5,14 @@
 ## Before each task
 
 1. Read `docs/agents/TASK_PREFLIGHT.md` before beginning an assigned development task.
-2. Read `docs/agents/AGENT_SECURITY.md` before using tools or external sources.
-3. Run the writing check and task-readiness check on the assigned Issue text.
-4. Return any task above 60 minutes of estimated human work for approved splitting.
-5. Read `docs/agents/CI_REQUIRED_CHECKS.md` and verify required CI and branch controls before implementation.
-6. Stop when requirements, tests, scanners, permissions, or required CI controls are incomplete.
+2. For an installed project, read root `PROJECT_MAP.md` for paths, instructions, and restrictions. Stop project implementation if it is missing.
+3. For an installed project, read root `DEPENDENCY_REGISTER.md` before dependency work. Verify it against the manifests and lockfiles.
+4. Do not treat a map or register entry as permission to bypass task scope or human approval.
+5. Read `docs/agents/AGENT_SECURITY.md` before using tools or external sources.
+6. Run the writing check and task-readiness check on the assigned Issue text.
+7. Return any task above 60 minutes of estimated human work for approved splitting.
+8. Read `docs/agents/CI_REQUIRED_CHECKS.md` and verify required CI and branch controls before implementation.
+9. Stop when requirements, tests, scanners, permissions, or required CI controls are incomplete.
 
 ### Load the applicable standards
 
@@ -109,6 +112,10 @@ Include independent findings, open defects, remaining risks, and the authorized 
 8. Run `python3 tools/check_project_layout.py` after path changes.
 9. Have an independent reviewer confirm native conventions and all file moves.
 10. Stop when a required path check fails or a structural decision lacks approval.
+11. At task completion, update `PROJECT_MAP.md` when approved changes affect mapped paths, owners, task sources, or restrictions.
+12. Make the map change in the same feature branch.
+13. Never change the map to grant yourself access to a restricted path. Obtain human approval and independent review for restriction changes.
+14. Include any map change in the PR for orchestration-agent verification after required tests pass.
 
 ## Stable coding style across agent sessions
 
@@ -137,3 +144,6 @@ Do not substitute an agent's personal preferences for the repository rules.
 8. No agent may push or deploy directly to production.
 9. Production release requires a protected pipeline and explicit human approval.
 10. Never bypass required checks, even when a human requests the bypass.
+11. Update `DEPENDENCY_REGISTER.md` with each approved direct dependency addition, upgrade, or removal. Link the human approval and security review.
+12. Run required lint checks. An unavailable, skipped, or failed linter blocks merge.
+13. The orchestration agent validates `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` against the final diff, test evidence, and approved task before merge.

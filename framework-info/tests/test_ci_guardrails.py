@@ -4,7 +4,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKS = (
-    'ci/tests', 'ci/type-and-static', 'ci/code-standards',
+    'ci/tests', 'ci/type-and-static', 'ci/code-standards', 'ci/lint',
     'ci/security', 'ci/performance', 'ci/secret-scan', 'ci/dependency-scan',
 )
 
@@ -15,7 +15,7 @@ def document(path: str) -> str:
 
 
 class RequiredGateRules(unittest.TestCase):
-    def test_seven_required_status_checks(self) -> None:
+    def test_eight_required_status_checks(self) -> None:
         policy = document('docs/agents/CI_REQUIRED_CHECKS.md')
         for name in CHECKS:
             with self.subTest(check=name):

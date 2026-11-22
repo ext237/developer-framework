@@ -67,16 +67,19 @@ Do not treat a passing script as permission to start coding.
 
 ## File placement preflight
 
-1. Inspect the current source, test, asset, and configuration directories.
-2. Read the file ownership rules in `docs/standards/CODING.md` and the applicable technology guides.
-3. Record the full path, file owner, and filename rule for each planned file.
-4. Check required toolchain filenames and paths before applying project conventions.
-5. Search for existing files and folders with the same responsibility.
-6. Do not add a folder with a competing name or an unrelated file owner.
-7. Confirm that existing imports, routes, and public paths remain valid.
-8. Ask the project manager to approve a rename or structural exception.
-9. Run `python3 tools/check_project_layout.py` after changing the file tree.
-10. Return any blocking path findings for correction before acceptance.
+1. Read the approved root `PROJECT_MAP.md`. Confirm that listed paths exist and no assigned file is restricted.
+3. Inspect the current source, test, asset, and configuration directories.
+3. Read the file ownership rules in `docs/standards/CODING.md` and the applicable technology guides.
+4. Record the full path, file owner, and filename rule for each planned file.
+5. Check required toolchain filenames and paths before applying project conventions.
+6. Search for existing files and folders with the same responsibility.
+7. Do not add a folder with a competing name or an unrelated file owner.
+8. Confirm that existing imports, routes, and public paths remain valid.
+9. Ask the project manager to approve a rename or structural exception.
+10. Run `python3 tools/check_project_layout.py` after changing the file tree.
+11. Return any blocking path findings for correction before acceptance.
+12. At task completion, propose a map update if the approved change affects mapped paths or owners. Include it in the same PR.
+13. Do not edit map restrictions to authorize changes. Human approval is required for a restriction change.
 
 ## Coding style preflight
 
@@ -87,6 +90,7 @@ Do not treat a passing script as permission to start coding.
 5. Flag conflicting project style rules for human resolution before coding.
 6. Record any required exception and its approving reviewer.
 7. Include the format and naming checks in the task acceptance plan.
+8. Confirm that the approved language linter runs in required CI and will reject lint errors.
 
 ## Required CI and security preflight
 
@@ -99,3 +103,14 @@ Do not treat a passing script as permission to start coding.
 7. Request permission before installing a missing scanner or dependency.
 8. Do not begin feature implementation without an approved CI and security test environment.
 9. Never treat a planned check or unchecked PR box as an executed test.
+
+## Dependency inventory preflight
+
+1. Read `DEPENDENCY_REGISTER.md` and the selected technology's manifests and lockfiles.
+2. Confirm the proposed library is not already approved under a different name.
+3. Record the exact resolved version, purpose, official upstream URL, and planned security review.
+4. Obtain human project manager approval before adding or installing the dependency.
+5. Update the register in the feature branch when an approved direct dependency is added, changed, or removed.
+6. Check generated direct and transitive inventory against the resolved build.
+7. Do not claim that a passing vulnerability scan proves a library is free of malicious code.
+8. Include the register change and scan evidence in the PR.

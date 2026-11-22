@@ -63,6 +63,8 @@ Every implementation Issue moves through the following stages. Each stage has an
 8. Obtain human approval for exceptions or directory migrations.
 9. Block acceptance when a mandatory file organization check fails.
 10. Check imports and runtime behavior after an approved move or rename.
+11. Compare changed paths and file owners with the proposed `PROJECT_MAP.md` update.
+12. Reject a map change that adds unapproved permissions or removes restricted paths.
 
 ## Code style acceptance gate
 
@@ -74,10 +76,11 @@ Every implementation Issue moves through the following stages. Each stage has an
 6. Reject unrelated formatting changes in a narrowly scoped task.
 7. Block acceptance when a mandatory formatter or linter is unavailable.
 8. Record the checked commit, tool versions, commands, and results.
+9. Require a dedicated lint CI status for all applicable source. Do not count a formatter pass as a lint pass.
 
 ## Mandatory CI and release stop
 
-1. Confirm real CI jobs for tests, type checks, code standards, security, performance, secrets, and dependencies.
+1. Confirm real CI jobs for tests, type checks, code standards, lint, security, performance, secrets, and dependencies.
 2. Confirm that every required check evaluated the current pull request and commit.
 3. Reject any failed, skipped, unavailable, stale, or unverified required check.
 4. Confirm independent code, QA, security, and performance reviews.
@@ -87,5 +90,8 @@ Every implementation Issue moves through the following stages. Each stage has an
 8. Use an authorized human as merger if no orchestration agent is assigned.
 9. Refuse any merge request until all acceptance tests and required QA are complete.
 10. No agent may push directly to production. Use a protected release pipeline.
+11. Verify `PROJECT_MAP.md` updates against the final tree after CI and QA pass.
+12. Verify `DEPENDENCY_REGISTER.md` changes, versions, approvals, and latest review evidence against the manifest and lockfile.
+13. Reject outdated or unapproved register entries. Request a corrected commit and rerun required checks before merging.
 
 The full check definitions and required evidence are in `docs/agents/CI_REQUIRED_CHECKS.md`.

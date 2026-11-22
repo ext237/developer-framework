@@ -143,3 +143,15 @@ They do not run a production build or prove full native formatter behavior.
 - Confirm that a project copy without `framework-info/` retains every required instruction.
 
 These checks inspect the instructions. They do not verify live branch protection, installed scanners, or running CI in a new project.
+
+## Project records and required lint gate review
+
+- The local Python test suite passed 76 tests.
+- The active Markdown writing check passed 46 files with no mechanical violations.
+- The generic project layout scan passed.
+- Project setup creates `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` only for an actual project.
+- Implementers may update the map in their task branch after completing approved work.
+- The orchestration agent verifies map and register changes after CI and QA pass.
+- The new required `ci/lint` check is specified but not installed in a CI provider.
+- Branch protection and the required live scans have not been verified.
+- Native lint execution, independent review, and security test coverage remain unverified.

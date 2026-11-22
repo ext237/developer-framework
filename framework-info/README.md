@@ -10,7 +10,9 @@ Normal coding agents do not need to read this directory.
 3. Delete the complete root `framework-info/` directory.
 4. Select the relevant technology guides and configure their native formatters.
 5. Add the project's approved requirements and actual application code.
-6. Read `AGENTS.md` to start a development task.
+6. Have the orchestration agent, or an authorized human when none exists, create `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` at the root. Verify their actual contents and owner approval.
+7. Configure required lint, vulnerability, and other CI checks before feature implementation.
+8. Read `AGENTS.md` to start a development task.
 
 You do not have to run an initializer. You do not have to configure a special project manifest.
 The instructions do not depend on a framework installation script after you delete this directory.
@@ -21,7 +23,9 @@ The instructions do not depend on a framework installation script after you dele
 2. Preserve product-specific requirements and existing tested build commands.
 3. Add the applicable standards and QA rules through a reviewed pull request.
 4. Resolve conflicting terminology before accepting the changes.
-5. Delete this directory after installation.
+5. Create or reconcile the root `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` against the existing project.
+6. Require an authorized owner to approve restricted paths and current dependency evidence.
+7. Delete this directory after installation.
 
 ## Technology selection
 

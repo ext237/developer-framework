@@ -117,3 +117,13 @@ The verification suite checks this separation and tests removal of optional tech
 - Moves optional HTTP scanner selection into the API technology guide.
 - Does not claim to enable GitHub branch protection or install missing CI tools.
 - Leaves the additional human setup and orchestration maintenance documentation for a later task.
+
+## Project map, dependency register, and lint review
+
+- Require a concise root `PROJECT_MAP.md` at project setup.
+- Implementers may update the map in their feature PR when approved paths or owners change.
+- Require orchestration or authorized human verification of the map after CI and QA pass.
+- Require a human-readable root `DEPENDENCY_REGISTER.md` for approved direct dependencies.
+- Use resolved lockfiles and a generated SBOM for transitive inventory.
+- Add an independent required `ci/lint` status. Keep merge protection fail-closed.
+- Do not copy uninitialized project records into the reusable template.
