@@ -51,7 +51,7 @@ Do not run destructive tests against production systems.
 2. Confirm that internal services reject unexpected Host authority values.
 3. Verify internal-tool authentication and denied access before security scans.
 4. Run the approved CORS, CSRF, form-tampering, injection, and penetration checks.
-5. Follow `SECURITY_TEST_SETUP.md` when OWASP ZAP is missing or cannot run.
+5. Follow `SECURITY_TEST_SETUP.md` when a required security framework or scanner is missing or cannot run.
 6. Request human approval before installing the missing security tool.
 7. Mark a required but unavailable security test as FAIL at its acceptance gate.
 8. Stop acceptance until the required check executes successfully.
@@ -75,3 +75,14 @@ Do not run destructive tests against production systems.
 5. Verify any allowed identifier exception against the approved contract.
 6. Record a mandatory tool that cannot run as FAIL at the acceptance gate.
 7. Never claim the generic structure checker verifies naming or formatting.
+
+## Pre-merge verification
+
+1. Confirm the test job ran against the exact pull request commit.
+2. Recheck all direct and transitive dependencies against fresh vulnerability advisories.
+3. Run the approved secret scan on the diff and applicable tracked history.
+4. Confirm independent security and performance review evidence is linked.
+5. Reject skipped tests and false success statuses from tools that never executed.
+6. Record each required status check outcome using `CI_REQUIRED_CHECKS.md`.
+7. Do not mark any required job as passed from a proposed command alone.
+8. Stop merging if the security test tool is not installed, configured, or usable.

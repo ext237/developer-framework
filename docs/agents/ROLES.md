@@ -40,6 +40,7 @@
 5. Run the required local checks and record actual outcomes.
 6. Submit the final commit and relevant evidence for review.
 7. Do not approve or merge your own work.
+8. Do not write or push to `main` or directly to production.
 
 ## Independent reviewers
 
@@ -71,3 +72,20 @@ Use separate credentials for different privilege levels when required.
 5. The QA reviewer checks the source and test file relationship.
 6. The project manager approves structural exceptions and migrations.
 7. A worker cannot approve an invented directory pattern.
+
+## Separation of duties and orchestration
+
+1. Keep writing, independent review, acceptance, and integration as separate assignments.
+2. Do not assign the author as the final approver of the same change.
+3. Prefer different agents and different models for code, security, performance, and QA review when available.
+4. Give the reviewer the actual diff, requirements, and independent test evidence.
+5. The orchestration agent verifies required status checks and approvals before merging.
+6. The orchestration agent must not merge changes it authored or approved itself.
+7. If the orchestration agent was the author, assign integration to an authorized human.
+8. If there is no orchestration agent, an authorized human handles the merge.
+9. Only the assigned integration authority may merge a fully approved pull request.
+10. No agent may push directly to `main` or production.
+11. A human request cannot authorize a bypass of missing mandatory testing or QA.
+12. Do not claim that distinct agent names prove independent review.
+
+The orchestration agent can coordinate a release, but it cannot deploy directly to production. A human must approve the protected release pipeline.

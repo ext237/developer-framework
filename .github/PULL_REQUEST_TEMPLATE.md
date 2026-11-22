@@ -96,3 +96,26 @@ No unchecked box or comment is a substitute for real execution evidence. Do not 
 - [ ] No unrelated source was reformatted.
 - [ ] Public symbol renames and exceptions received human approval.
 - [ ] Unavailable mandatory checks remain blocking failures.
+
+## Required CI and independent approval
+
+- [ ] No implementing or reviewing agent wrote to `main` or production.
+- [ ] The branch is protected and this PR is the only merge path.
+- [ ] All seven required CI status checks ran on the current merge candidate.
+- [ ] The CI execution evidence was inspected, not only the green status indicators.
+- [ ] Independent code, QA, security, and performance review passed.
+- [ ] The final approver is independent of the implementer.
+- [ ] The assigned orchestration agent or authorized human will merge only after approval.
+- [ ] Production release uses an approved pipeline and separate human authorization.
+
+| Required status | Result | Evidence link |
+| --- | --- | --- |
+| `ci/tests` | | |
+| `ci/type-and-static` | | |
+| `ci/code-standards` | | |
+| `ci/security` | | |
+| `ci/performance` | | |
+| `ci/secret-scan` | | |
+| `ci/dependency-scan` | | |
+
+**STOP:** If a required check is missing, skipped, failed, or unverified, refuse merge and request the missing QA. No person or agent may waive that requirement.

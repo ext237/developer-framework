@@ -128,3 +128,18 @@ They do not run a production build or prove full native formatter behavior.
 - The relative link scan found no unresolved local Markdown links.
 - All nineteen technology guides retain their naming and file placement sections.
 - Full native formatter and end-to-end application builds remain unverified.
+
+## Version 1.6 required CI and merge controls
+
+- Confirm that the seven named status checks are listed in one authoritative document.
+- Confirm that all implementing and reviewing agents are prohibited from pushing to `main`.
+- Confirm that only the assigned orchestration agent, or an authorized human fallback, can merge.
+- Confirm that the writer cannot approve the same change and independent models are preferred.
+- Confirm that no agent can push directly to production.
+- Confirm that a human request cannot override missing mandatory testing or QA.
+- Confirm that a missing security framework blocks work until approval and installation.
+- Confirm that secret scans and current dependency vulnerability scans are mandatory on every pull request.
+- Confirm that missing CI or branch protection blocks integration.
+- Confirm that a project copy without `framework-info/` retains every required instruction.
+
+These checks inspect the instructions. They do not verify live branch protection, installed scanners, or running CI in a new project.

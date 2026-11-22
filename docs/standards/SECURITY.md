@@ -221,3 +221,14 @@ Do not use NOT VERIFIED as an acceptance result for a mandatory security gate.
 9. Separate private uploads from published static assets by default.
 10. Keep runtime data and generated reports outside public paths and tracked source.
 11. Confirm file permissions and public exposure after a path or storage change.
+
+## Secrets and dependency scans for each pull request
+
+1. Run an approved secret scanner before every merge.
+2. Scan changed files and the relevant commit history for passwords, keys, and tokens.
+3. Do not rely only on a list of ignored paths to prevent secret exposure.
+4. Treat detected real secrets as compromised and follow the rotation plan.
+5. Require a fresh vulnerability scan of direct and transitive dependencies.
+6. Confirm that both scans evaluated the reviewed commit and required scope.
+7. Fail the merge when either mandatory scan cannot execute or finds a blocking problem.
+8. Do not expose sensitive scanner findings in public CI output.

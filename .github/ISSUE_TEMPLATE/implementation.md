@@ -75,3 +75,13 @@ List affected languages and the relevant technology guides.
 Record the approved formatter, linter, version, configuration, and check commands.
 Identify public identifier changes and approved exceptions.
 Do not create source files when an essential style decision remains unresolved.
+
+## CI readiness before implementation
+
+- [ ] Protected branch and required checks are configured.
+- [ ] Approved test runner, type/static checker, and code formatter are available.
+- [ ] Approved security framework is installed and can reach the isolated target.
+- [ ] Secret scanner and fresh dependency vulnerability scanner can execute.
+- [ ] Independent reviewers and the final integration authority are identified.
+
+If any required tool or branch control is unavailable, stop and request the human project manager's decision before starting code work. See `docs/agents/CI_REQUIRED_CHECKS.md`.

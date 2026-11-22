@@ -161,3 +161,21 @@ Run the approved OpenAPI schema validator and a compatibility check for renamed 
 - Keep generated clients in a dedicated generated output directory.
 - Use the server platform's private log destination for API diagnostics.
 - Do not add parallel `swagger/`, `openapi/`, and `api/` contract roots.
+
+## Web API dynamic security testing
+
+1. Select an approved scanner for the API protocol, authentication flow, and deployment model.
+2. OWASP ZAP is an option for authorized HTTP and browser-backed API security tests.
+3. Use an approved authenticated scan plan with safe test actors and routes.
+4. Run active tests only against an explicitly authorized disposable target.
+5. Keep scanner control interfaces private and confirm actual endpoint coverage.
+6. A scanner in a container does not share the host loopback network automatically.
+7. Keep local service bindings on `127.0.0.1` and use an approved isolated connection method.
+8. Do not treat a successful scanner exit as proof of per-record authorization.
+9. Run explicit allowed and denied API tests in addition to the scanner.
+10. Obtain approval before installing ZAP, its runtimes, containers, or other new tools.
+
+**Official sources:**
+
+- https://www.zaproxy.org/download/
+- https://www.zaproxy.org/docs/automate/automation-framework/

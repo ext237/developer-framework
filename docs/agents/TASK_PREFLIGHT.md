@@ -87,3 +87,15 @@ Do not treat a passing script as permission to start coding.
 5. Flag conflicting project style rules for human resolution before coding.
 6. Record any required exception and its approving reviewer.
 7. Include the format and naming checks in the task acceptance plan.
+
+## Required CI and security preflight
+
+1. Read `docs/agents/CI_REQUIRED_CHECKS.md` before accepting an implementation task.
+2. Confirm protected `main` and the real required status checks are configured.
+3. Check that tests, type checks, code checks, and security scanners can run.
+4. Check that secret and dependency scanning use current approved sources.
+5. Confirm that the approved test framework supports this project's technologies.
+6. Stop and notify the project manager when a required runner or tool is missing.
+7. Request permission before installing a missing scanner or dependency.
+8. Do not begin feature implementation without an approved CI and security test environment.
+9. Never treat a planned check or unchecked PR box as an executed test.

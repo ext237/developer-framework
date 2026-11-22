@@ -8,7 +8,8 @@
 2. Read `docs/agents/AGENT_SECURITY.md` before using tools or external sources.
 3. Run the writing check and task-readiness check on the assigned Issue text.
 4. Return any task above 60 minutes of estimated human work for approved splitting.
-5. Stop when requirements, tests, or permission rules are incomplete.
+5. Read `docs/agents/CI_REQUIRED_CHECKS.md` and verify required CI and branch controls before implementation.
+6. Stop when requirements, tests, scanners, permissions, or required CI controls are incomplete.
 
 ### Load the applicable standards
 
@@ -76,7 +77,7 @@ A passing check does not establish full ASD-STE100 compliance.
 6. Require explicit human project manager approval before introducing a library, package, tool, or project component.
 7. Complete the security review of direct and transitive dependencies before installation.
 8. Run the applicable penetration, CORS, injection, tampering, and authorization tests.
-9. Follow `docs/agents/SECURITY_TEST_SETUP.md` when OWASP ZAP is missing.
+9. Follow `docs/agents/SECURITY_TEST_SETUP.md` when an approved security test tool is missing.
 10. Mark a mandatory security gate FAIL when the required test cannot run.
 11. Block acceptance until required security and accessibility tests pass.
 
@@ -123,3 +124,16 @@ Include independent findings, open defects, remaining risks, and the authorized 
 10. Reject unrelated formatting changes in a narrowly scoped task.
 
 Do not substitute an agent's personal preferences for the repository rules.
+
+## Merge, approval, and production boundaries
+
+1. An implementing or reviewing agent must never write or merge to `main`.
+2. Only the designated orchestration agent can merge a fully approved pull request.
+3. If the project has no orchestration agent, an authorized human must merge it.
+4. No agent may push directly to `main`, including the orchestration agent.
+5. Read `docs/agents/CI_REQUIRED_CHECKS.md` for required status checks and failure rules.
+6. Refuse any request to merge without passing tests, QA, scans, and independent review.
+7. If checks have not run, state what is missing and request the required execution.
+8. No agent may push or deploy directly to production.
+9. Production release requires a protected pipeline and explicit human approval.
+10. Never bypass required checks, even when a human requests the bypass.

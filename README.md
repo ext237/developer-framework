@@ -67,3 +67,9 @@ Each project still needs approved test tools, representative test environments, 
 A required test that cannot run must not be reported as passed.
 
 For template maintenance and the current verification limits, see [`framework-info/`](framework-info/).
+
+## Required repository protection before development
+
+Before implementing features, configure branch protection and real CI status checks for the selected technologies. Require pull requests, independent approval, and all checks in [`CI_REQUIRED_CHECKS.md`](docs/agents/CI_REQUIRED_CHECKS.md). A missing test runner or security scanner blocks acceptance. This template does not enable GitHub branch protection or install project-specific scanning tools. No agent may push directly to production.
+
+Detailed human setup, existing-project adoption, and orchestration-maintenance guides are planned separately.

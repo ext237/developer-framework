@@ -1,6 +1,7 @@
 # Development Delivery Gates (G0 to G8)
 
 Every implementation Issue must pass the task preflight before G0.
+Read `docs/agents/CI_REQUIRED_CHECKS.md` before work. Its seven status checks are mandatory.
 Run the document and task checks before implementation.
 Return tasks above 60 estimated human minutes for approved splitting.
 
@@ -22,7 +23,7 @@ Every implementation Issue moves through the following stages. Each stage has an
 
 **Honest outcomes:** Record PASS, FAIL, NOT VERIFIED, and NOT APPLICABLE with a justified applicability rule. Never turn missing infrastructure into an implicit pass. A scanner with zero coverage is not a security pass. Human QA and independent reviewer approval cannot be replaced by an implementer's own generated summary.
 
-**Local-first:** The primary execution target is a disposable local environment. GitHub Actions and cloud CI are optional. Projects must document actual runner/branch-protection availability and implement a supervised acceptance procedure where platform enforcement is absent.
+**Local-first testing:** Run local tests in a disposable environment. A protected integration branch also requires enforceable CI status checks. GitHub Actions is one possible runner. If required CI or branch enforcement is absent, stop the merge and request setup. A manual review cannot replace missing required CI.
 
 ## Risk and release evidence
 
@@ -73,3 +74,18 @@ Every implementation Issue moves through the following stages. Each stage has an
 6. Reject unrelated formatting changes in a narrowly scoped task.
 7. Block acceptance when a mandatory formatter or linter is unavailable.
 8. Record the checked commit, tool versions, commands, and results.
+
+## Mandatory CI and release stop
+
+1. Confirm real CI jobs for tests, type checks, code standards, security, performance, secrets, and dependencies.
+2. Confirm that every required check evaluated the current pull request and commit.
+3. Reject any failed, skipped, unavailable, stale, or unverified required check.
+4. Confirm independent code, QA, security, and performance reviews.
+5. Confirm the human project manager approved changes that need human authorization.
+6. Do not allow a writer or reviewer to approve and merge their own work.
+7. Let only the designated orchestration agent merge a fully approved pull request.
+8. Use an authorized human as merger if no orchestration agent is assigned.
+9. Refuse any merge request until all acceptance tests and required QA are complete.
+10. No agent may push directly to production. Use a protected release pipeline.
+
+The full check definitions and required evidence are in `docs/agents/CI_REQUIRED_CHECKS.md`.
