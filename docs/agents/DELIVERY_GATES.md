@@ -43,9 +43,9 @@ Every implementation Issue moves through the following stages. Each stage has an
 4. G5 must verify server-side read and write authorization for affected operations.
 5. G6 must include the applicable injection, tampering, CORS, and rebinding tests.
 6. G6 must fail when a required scanner cannot run or lacks required route coverage.
-7. G7 must reject HTML that cannot meet the applicable WCAG criteria.
+7. G7 must reject user interfaces that fail applicable accessibility requirements.
 8. G8 must reject a change with missing required test results or dependency approval.
-9. G1 must assess performance for each source change, including CSS and HTML.
+9. G1 must assess performance for each source change, including interface changes.
 10. G3 and G7 must execute applicable measurements and record their outcomes.
 11. G8 must reject an unapproved material performance regression.
 12. A missing required performance measurement must block acceptance.

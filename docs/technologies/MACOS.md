@@ -101,3 +101,11 @@ Run the native formatter, Xcode build, and applicable AppKit or SwiftUI tests.
 - Put disposable data in the approved cache directory.
 - Use OS logging or a private managed log destination.
 - Never write runtime files inside an installed `.app` bundle.
+
+## Technology terms
+
+| Term | Type | Meaning |
+| --- | --- | --- |
+| AppKit | Noun | A framework for native macOS interfaces. |
+| XPC | Noun | An Apple system for communication between processes. |
+| Notarization | Noun | Apple's review service for eligible signed software distribution. |

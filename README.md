@@ -42,7 +42,9 @@ The technology directory has guides for PHP, JavaScript, TypeScript, Python, SQL
 File ownership rules are in [`CODING.md`](docs/standards/CODING.md).
 Each technology guide defines file locations, identifier names, and language-specific formatting.
 Use `python3 tools/check_project_layout.py` to detect common layout conflicts.
-Use `.editorconfig`, `.prettierrc.json`, and approved native formatters for repeatable source style.
+Use the retained technology guides to configure native formatters and language-specific indentation.
+The root `.editorconfig` sets common text properties only.
+Commit formatter settings for the technologies selected for your project.
 An agent should read only the guides relevant to its assigned work.
 
 ## How a development task works

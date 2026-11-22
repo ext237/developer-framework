@@ -49,10 +49,10 @@ class PerformanceRulesTests(unittest.TestCase):
 
     def test_web_targets_and_css_review(self) -> None:
         """Require measurable web targets and CSS-specific checks."""
-        performance = read("docs/standards/PERFORMANCE.md")
+        html = read("docs/technologies/HTML.md")
         css = read("docs/technologies/CSS.md")
         for item in ("2.5 seconds", "200 milliseconds", "0.1"):
-            self.assertIn(item, performance)
+            self.assertIn(item, html)
         for item in ("blocking requests", "layout", "paint", "will-change", "CSS coverage"):
             self.assertIn(item, css)
 

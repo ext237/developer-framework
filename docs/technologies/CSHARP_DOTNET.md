@@ -74,7 +74,7 @@
 - Prefix interface names with `I`, followed by a descriptive PascalCase name.
 - Use `Async` for methods returning asynchronous work, except established framework overrides.
 - Name Boolean properties and variables by their true state, such as `IsEnabled` or `hasAccess`.
-- Use four spaces, Allman braces, and the approved `.editorconfig` for formatting and symbol naming.
+- Use four spaces and Allman braces. Commit C#-specific EditorConfig rules for symbols and formatting.
 
 ### Verification
 
@@ -106,3 +106,9 @@ Run `dotnet format --verify-no-changes`, build analyzers, and project tests with
 - Keep generated `bin/`, `obj/`, and test results out of tracked source.
 - Use structured logs or the approved platform log destination.
 - Do not duplicate one project across `src/`, `source/`, and `lib/`.
+
+## .NET generated paths
+
+Ignore generated project `bin/` and `obj/` directories in .NET projects.
+Preserve project, solution, and approved package dependency files.
+Keep test results and local build caches out of tracked source.

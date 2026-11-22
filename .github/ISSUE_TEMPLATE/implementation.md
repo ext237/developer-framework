@@ -46,7 +46,7 @@ Record the expected Host, local bind address, and relevant permissions.
 
 List required injection, field manipulation, CORS, and DNS rebinding tests.
 
-Identify any security-sensitive HTML and the required WCAG review.
+Identify security-sensitive interface content and applicable accessibility review.
 
 Record each proposed dependency and its required human project manager approval.
 

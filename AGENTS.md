@@ -16,12 +16,10 @@
 2. Read `docs/standards/DOCUMENTATION.md` before writing prose or code comments.
 3. Read `docs/standards/CODING.md`, `docs/standards/SECURITY.md`, `docs/standards/LOGGING.md`, and `docs/standards/TESTING_QA.md` before coding.
 4. Read the applicable technology guides in `docs/technologies/`.
-5. Read `docs/technologies/HTML.md` and `docs/technologies/CSS.md` when a task affects markup or styles.
-   - For browser JavaScript, select `JAVASCRIPT.md` and the relevant UI guides.
-   - For Apple work, select `SWIFT.md`, `SWIFTUI.md`, `IOS.md`, and `MACOS.md` as applicable.
-   - For Windows work, select `CSHARP_DOTNET.md` and `WINDOWS.md` as applicable.
-   - For shell commands, read `SHELL.md` or `POWERSHELL.md` with `CLI.md`.
-   - Do not load platform guides unrelated to the assigned files.
+5. Read every retained technology guide required by the files and active toolchain.
+   - Follow dependency notes in the selected technology guides.
+   - Do not load guides for technologies that the project does not use.
+   - Stop if a required technology guide is missing or conflicts with approved project rules.
 6. Read `docs/standards/ACCESSIBILITY.md` when work affects user-facing content or controls.
 7. Read `docs/standards/PERFORMANCE.md` before every source-code change.
 8. Read `docs/standards/DEPENDENCIES.md` before adding, updating, or installing a component.
@@ -45,7 +43,7 @@ Stop affected work when a required specification is missing or contradictory.
 6. Use a separate Git branch or worktree for each writing agent.
 7. Write readable code and maintain its required documentation.
 8. Run `python3 tools/check_code_structure.py <changed-source-paths>` when source code changes.
-9. Run the approved native checks for Swift, C#, shell, PowerShell, and platform UI when those files change.
+9. Run approved native checks for source types unsupported by the generic source checker.
 10. Stop when required language checks fail or cannot be verified.
 11. Add tests for success, failure, and denied operations where applicable.
 12. Run relevant tests, abuse cases, and required performance measurements in isolation.
@@ -114,7 +112,7 @@ Include independent findings, open defects, remaining risks, and the authorized 
 ## Stable coding style across agent sessions
 
 1. Read the selected technology guide's identifier and formatting rules before writing code.
-2. Read `.editorconfig`, `.prettierrc.json` where applicable, and the approved native tool configuration.
+2. Read the generic `.editorconfig` and the approved formatter configuration of the selected technologies.
 3. Preserve existing public contracts and use the approved project terms.
 4. Use the same indentation, naming, imports, and formatting settings for every task.
 5. Do not introduce a new formatter or style tool without human approval.

@@ -111,3 +111,15 @@ Run the approved `swift-format lint --strict` check and Swift compiler tests for
 - Keep `.build/` and other generated output out of tracked source.
 - For an app target, follow the iOS or macOS guide instead of this package layout.
 - Use OS logging or approved app state paths, not repository log files.
+
+## Swift generated paths
+
+Ignore locally generated Swift Package Manager `.build/` output.
+Keep `Package.swift` and required resolved dependency records in their native paths.
+Keep generated Apple build products and derived data outside tracked package source.
+
+## Technology terms
+
+| Term | Type | Meaning |
+| --- | --- | --- |
+| Swift | Noun | A programming language used for Apple apps and other programs. |

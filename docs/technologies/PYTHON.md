@@ -171,3 +171,10 @@ Run the project-pinned Ruff or Black formatter check and approved Python lint ch
 - Keep wheels, virtual environments, caches, and reports out of tracked source.
 - Use the approved service collector or OS state directory for runtime logs.
 - Follow the selected Python framework's native paths when it prescribes them.
+
+## Python dependency and ignore paths
+
+Keep `pyproject.toml` and any approved lockfile under the selected packaging tool's rules.
+Exclude locally generated `__pycache__/`, `*.pyc`, `.venv/`, `.pytest_cache/`, and `.mypy_cache/`.
+Exclude locally generated `build/`, `dist/`, and Python test coverage outputs when applicable.
+Do not remove the dependency manifest or checked-in test fixtures.

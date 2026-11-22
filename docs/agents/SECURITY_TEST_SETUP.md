@@ -33,8 +33,8 @@ Official Automation Framework: https://www.zaproxy.org/docs/automate/automation-
 ## 3. Prepare the approved local scanner
 
 1. Install the approved ZAP release using its official installer or approved container image.
-2. On macOS, use the official installer that includes the required Java runtime.
-3. On Windows or Linux, install the supported Java runtime when the installer requires it.
+2. Use the approved scanner distribution for the selected test platform.
+3. Verify all required scanner runtimes before executing a scan.
 4. Use a pinned container digest when the project approves a container-based scanner.
 5. Restrict scanner API access to the local test operator.
 6. Do not expose the scanner control API to untrusted networks.

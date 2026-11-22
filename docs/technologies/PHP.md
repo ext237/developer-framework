@@ -185,6 +185,15 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
+## PHP logging levels
+
+Use PSR-3 levels in an application that uses a PSR-compatible logger.
+The defined levels are EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFO, and DEBUG.
+Preserve level meaning across application components and map levels to project incident policy.
+Do not add a second incompatible PHP logging vocabulary.
+
+**Reference:** https://www.php-fig.org/psr/psr-3/
+
 ## Identifier naming and code formatting
 
 ### Platform and toolchain rules
@@ -231,3 +240,9 @@ Run the existing approved PHP formatter in check mode. Use PHPStan or Psalm only
 - Send server logs to the selected collector or private storage path.
 - Do not create parallel `classes/`, `includes/`, and `lib/` source roots.
 - Keep generated files and caches outside tracked application source.
+
+## PHP dependency and ignore paths
+
+Use the Composer manifest `composer.json` and the approved lockfile at the package root.
+Ignore `vendor/` and PHP test output when they are generated locally.
+Do not ignore dependency manifests or required lockfiles.

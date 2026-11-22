@@ -117,6 +117,7 @@ Refactor oversized functions or components before accepting the change.
 - Do not make shell scripts, Python commands, and PowerShell cmdlets share one generic naming pattern.
 - Use the selected implementation language indentation and formatter configuration.
 
+- Preserve literal tab indentation for Makefile recipe lines when the project uses Make.
 ### Verification
 
 Run CLI help or snapshot tests and the native formatter for the implementation language.

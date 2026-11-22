@@ -12,19 +12,10 @@ A diagnostic message cannot replace a required business audit record.
 
 ## Severity levels
 
-| Level | Purpose |
-| --- | --- |
-| DEBUG | Detailed safe information for controlled troubleshooting. |
-| INFO | An important normal system event. |
-| NOTICE | A notable expected condition. |
-| WARNING | An unexpected condition that permits continued work. |
-| ERROR | An operation that failed. |
-| CRITICAL | A severe service or integrity failure. |
-| ALERT | A condition that needs immediate response. |
-| EMERGENCY | A severe incident that needs immediate response. |
-
-Use a standard logger when one is available.
-Use PSR-3 levels in a PHP application.
+Use the approved native logging levels for the active runtime.
+Use one severity policy across components that share a log destination.
+Record how the selected platform maps its levels to the project's incident policy.
+Do not mix severity names with incompatible meanings.
 
 ## Structured fields
 
@@ -61,13 +52,10 @@ A log message does not prove that a database transaction completed.
 
 1. Select the destination from the active platform and deployment model.
 2. Use stdout or stderr with a log collector for managed server processes.
-3. Use Laravel's `storage/logs/` only for file-based Laravel log channels.
-4. Use an OS-managed destination for Apple, Windows, and local CLI applications.
-5. Use a private state directory for files that require local persistence.
-6. Do not put logs in the web root, source directories, or tracked project files.
-7. Use a stable service identifier with the native log facility when supported.
-8. Define retention, rotation, access rules, and redaction for each file destination.
-9. Do not create a directory for runtime logs when a native log service is available.
-10. For local Unix user tools, use the applicable XDG state directory.
-11. Create a private log directory only if a file-based destination is required.
-12. Keep real runtime logs out of version control and published source files.
+3. Follow the selected technology guide for exact log paths and facility names.
+4. Use an approved private state directory when file persistence is required.
+5. Do not put logs in browser-served, source, or version-controlled paths.
+6. Use a stable service identifier with the native log facility when supported.
+7. Define retention, rotation, access rules, and redaction for each destination.
+8. Do not create a log directory when an approved native facility exists.
+9. Keep runtime logs out of version control and published source files.

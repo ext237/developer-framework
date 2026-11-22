@@ -1,4 +1,4 @@
-# Local credentials and environment
+# Do not commit credentials, private records, or live runtime output.
 .env
 .env.*
 !.env.example
@@ -8,34 +8,15 @@
 *.pfx
 *.secret
 secrets/
+*.log
 
-# Dependency caches and build outputs
-node_modules/
-vendor/
-.venv/
-venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-.mypy_cache/
-.dist/
-dist/
-build/
-
-# Testing and diagnostic results
-coverage/
-.coverage
-htmlcov/
-test-results/
-playwright-report/
-allure-results/
+# Common disposable editor and test output.
 .artifacts/
 artifacts/
-*.log
-junit.xml
-
-# Editors and local platform state
+test-results/
+*.swp
 .DS_Store
 .idea/
 .vscode/*.local.json
-*.swp
+
+# Add toolchain-specific ignores from retained technology guides.

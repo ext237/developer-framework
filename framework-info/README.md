@@ -6,10 +6,11 @@ Normal coding agents do not need to read this directory.
 ## Install in a new repository
 
 1. Copy the package files into the repository root.
-2. Keep `AGENTS.md`, `docs/`, `.github/`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.prettierrc.json`, and `tools/`.
+2. Keep `AGENTS.md`, `docs/`, `.github/`, `.gitignore`, `.gitattributes`, `.editorconfig`, and `tools/`.
 3. Delete the complete root `framework-info/` directory.
-4. Add the project's approved requirements and actual application code.
-5. Read `AGENTS.md` to start a development task.
+4. Select the relevant technology guides and configure their native formatters.
+5. Add the project's approved requirements and actual application code.
+6. Read `AGENTS.md` to start a development task.
 
 You do not have to run an initializer. You do not have to configure a special project manifest.
 The instructions do not depend on a framework installation script after you delete this directory.
@@ -27,6 +28,9 @@ The instructions do not depend on a framework installation script after you dele
 The package includes nineteen technology guides, including mobile, desktop, and CLI guides.
 Ordinary agents read only the guides that apply to their current task.
 You may delete guides for technologies that the project does not use.
+Remove unrelated technology build settings and ignore rules too.
+Use the selected technology guides to create approved project-local formatter configuration.
+Do not copy a language-wide formatter configuration into an unrelated project.
 Do not remove a relevant security, QA, or documentation standard.
 
 ## Package maintenance

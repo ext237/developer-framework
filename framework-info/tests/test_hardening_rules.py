@@ -76,7 +76,11 @@ class HardeningRulesTests(unittest.TestCase):
         """Keep cache isolation and interaction performance requirements."""
         require(read("docs/standards/PERFORMANCE.md"), (
             "## Resource budgets", "CPU", "memory", "network",
-            "selective prefetch", "partial-page updates", "critical styles",
+            "Apply the selected interface technology guides",
+        ))
+        require(read("docs/technologies/HTML.md"), (
+            "Prefetch only likely next resources", "first-view styles",
+            "partial-page updates",
         ))
         for path in ("docs/technologies/JAVASCRIPT.md", "docs/technologies/TYPESCRIPT.md", "docs/technologies/REACT.md"):
             with self.subTest(path=path):

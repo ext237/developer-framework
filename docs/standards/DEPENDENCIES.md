@@ -83,5 +83,5 @@ Do not use an unanswered request as approval.
 2. Keep dependency source caches and installed packages outside tracked application source.
 3. Do not introduce a new package directory to bypass review of an existing dependency.
 4. Keep generated clients and build output separate from hand-edited source.
-5. Preserve native dependency files such as `composer.json`, `package.json`, or `pyproject.toml`.
+5. Preserve native manifest and lockfile names defined by the selected technology guide.
 6. Confirm each approved build tool uses the selected technology's output and cache locations.

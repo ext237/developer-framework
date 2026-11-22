@@ -117,6 +117,16 @@ A missing parser or manual review is NOT VERIFIED, not PASS.
 
 https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 
+## Browser cache and partial-update performance
+
+1. Use client caching only with approved scope, size, age, and invalidation rules.
+2. Clear protected client caches after logout, role changes, or denied access.
+3. Use partial-page updates only when they reduce work and preserve state.
+4. Keep direct navigation available for recovery, history, and accessible routing.
+5. Cancel obsolete requests and bound retries, concurrency, and background refresh.
+6. Measure main-thread cost, requests, memory, and transferred bytes.
+7. Reject faster code that breaks authorization or keyboard access.
+
 ## Identifier naming and code formatting
 
 ### Platform and toolchain rules
@@ -131,12 +141,29 @@ https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 - Use `camelCase` for ordinary `const` variables, even when their bindings cannot be reassigned.
 - Name predicates `isReady`, `hasAccess`, or `canEdit` when the name describes a Boolean result.
 - Give async functions an action name that matches the effect or returned data.
-- Use the checked-in `.prettierrc.json` for indentation, quotes, semicolons, and line wrapping.
+- Use the approved project-local Prettier settings when the project uses that formatter.
+- Select two-space indentation, double quotes, semicolons, and a 100-column print width for new JavaScript projects.
 - Avoid ambiguous acronyms, hidden prefixes, and event handlers named only `handler`.
 
 ### Verification
 
-Run the approved ESLint and Prettier checks using the checked-in project configuration.
+For a JavaScript project using Prettier, commit this configuration at the project root.
+Pin the approved Prettier version before writing application code.
+
+```json
+{
+  "useTabs": false,
+  "tabWidth": 2,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "endOfLine": "lf"
+}
+```
+
+Save the selected values in `.prettierrc.json` only when Prettier is approved.
+Run the approved ESLint and formatter checks using the project's checked-in configuration.
 
 **Reference:** https://eslint.org/docs/latest/rules/camelcase
 
@@ -163,3 +190,10 @@ Run the approved ESLint and Prettier checks using the checked-in project configu
 - Use `public/assets/` for URL-served assets and `src/assets/` for imported assets.
 - Keep generated bundles in `dist/` or the configured build output.
 - Do not commit `node_modules/`, generated bundles, or runtime logs.
+
+## JavaScript dependencies and generated files
+
+Keep `package.json` and the selected lockfile at the package root.
+Ignore locally installed `node_modules/` and generated `dist/` or `build/` output as applicable.
+Commit approved formatter, linter, and module configuration with the application.
+Do not commit private runtime state, test reports, or local secrets.

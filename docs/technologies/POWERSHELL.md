@@ -107,3 +107,11 @@ Run PSScriptAnalyzer and Pester with project rules and review formatting in a su
 - Keep module help and formatting files with their owning module.
 - Use native state and log destinations. Do not store runtime logs in source.
 - Do not create parallel `Public/`, `Commands/`, and `Functions/` owners.
+
+## Technology terms
+
+| Term | Type | Meaning |
+| --- | --- | --- |
+| PowerShell | Noun | A command shell and scripting language from Microsoft. |
+| Pester | Noun | A test framework for PowerShell scripts and modules. |
+| PSScriptAnalyzer | Noun | A static analyzer for PowerShell code. |

@@ -1,6 +1,6 @@
 # Performance and Reliability Standard
 
-**Scope:** All source changes, including code, HTML, CSS, SQL, APIs, and background work.
+**Scope:** All source changes, including applications, interfaces, data operations, and background work.
 
 Performance is a design requirement, not a final optional optimization.
 Use current supported platform features when they meet compatibility and project needs.
@@ -19,7 +19,7 @@ Do not claim performance gains without measured evidence.
 9. Do not report a theoretical optimization as a measured improvement.
 
 A change to documentation alone can have no source-code performance impact.
-A CSS or HTML change does not automatically qualify for that result.
+A presentation change does not automatically qualify for that result.
 
 ## 2. Decision priorities
 
@@ -59,56 +59,16 @@ Do not use it as proof of production capacity.
 9. Keep network work outside durable database transactions where possible.
 10. Check error rate and data integrity alongside latency.
 
-## 5. Interface and CSS efficiency
+## 5. Interface performance
 
-1. Measure important page loads and user interactions at supported viewports.
-2. Review HTML size, DOM growth, critical requests, images, and font loading.
-3. Inspect shipped CSS bytes, unused rules, and render-blocking stylesheets.
-4. Keep essential first-view styles available without loading unused page styles.
-5. Avoid costly layout and paint work during frequent interactions.
-6. Prefer `transform` or `opacity` for motion when they fit the required behavior.
-7. Do not add `will-change` without an observed performance need.
-8. Avoid layout shifts from images, fonts, dynamic content, and delayed assets.
-9. Inspect the effect of shared selectors, tokens, and layout changes across screens.
-10. Preserve keyboard access, text zoom, reflow, contrast, and reduced motion.
-11. Check CSS coverage across relevant routes and states before deleting rules.
-12. Test on representative lower-power devices when interface costs may be material.
-
-For applicable web experiences, use these initial Core Web Vitals targets:
-
-| Metric | Initial good target |
-| --- | --- |
-| Largest Contentful Paint (LCP) | At most 2.5 seconds |
-| Interaction to Next Paint (INP) | At most 200 milliseconds |
-| Cumulative Layout Shift (CLS) | At most 0.1 |
-
-Use the 75th percentile of real-user data when enough valid field data exists.
-Use repeatable laboratory tests when field data is not yet available.
-Label laboratory values as laboratory measurements, not real-user results.
-Record any approved project-specific limits that replace these initial targets.
-
-## Browser resource delivery and interaction
-
-1. Load critical styles in the document head so the first view renders correctly.
-2. Do not move required CSS to the footer to reduce a blocking-request count.
-3. Load optional CSS only on routes that need it. Check the first render for missing styles.
-4. Use `defer` for ordered classic scripts that need a parsed document.
-5. Use `type="module"` for approved modules. Module scripts defer by default.
-6. Use `async` only when a script does not depend on execution order.
-7. Avoid synchronous classic scripts that block HTML parsing unless justified.
-8. Preload only measured critical assets. Do not preload every font or script.
-9. Prefer a system font when the design permits it. Limit font files and weights.
-10. Apply a reviewed `font-display` strategy and reserve space for font changes.
-11. Use selective prefetch only when the next resource is likely to be needed.
-12. Do not prefetch protected responses or state-changing URLs without review.
-13. Use client-side data caching only with scope, size, age, and invalidation rules.
-14. Clear sensitive client caches after logout, role changes, or denied access.
-15. Use partial-page updates for small actions when they reduce work and preserve state.
-16. Keep full navigation available for deep links, history, recovery, and accessibility.
-17. Use a dialog only for a focused task. Use a full page when the workflow needs one.
-18. Cancel obsolete requests and bound retries, concurrency, and background refresh work.
-19. Measure main-thread cost, transferred bytes, requests, memory, and layout stability.
-20. Reject a faster implementation that breaks server authorization or keyboard access.
+1. Measure important user actions with representative data and devices.
+2. Review rendering cost, startup time, memory, and transferred bytes as applicable.
+3. Measure visible shifts and input responsiveness when the platform supports them.
+4. Review repeated work and unnecessary resource delivery to user interfaces.
+5. Preserve accessibility, correct navigation, and recovery during optimization.
+6. Apply the selected interface technology guides for exact loading and rendering rules.
+7. Set project targets from the active platform's supported performance metrics.
+8. Test affected flows before accepting a material performance change.
 
 ## Resource budgets
 
@@ -136,14 +96,9 @@ Record any approved project-specific limits that replace these initial targets.
 1. Require an impact assessment for every source-code pull request.
 2. Require measurements when the assessment identifies material possible impact.
 3. Review latency, error rate, memory, CPU, I/O, queries, and UI metrics as applicable.
-4. Check affected screens and workflows after shared style or component changes.
+4. Check affected screens and workflows after shared interface changes.
 5. Reject an unapproved material regression or a missed mandatory performance target.
 6. Reject a required measurement that did not run; record NOT VERIFIED.
 7. Require reviewer approval for a justified no-impact assessment.
 8. Record the reviewer, tested commit, results, and any authorized exception.
 
-**References:**
-
-- https://web.dev/articles/vitals
-- https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS
-- https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path

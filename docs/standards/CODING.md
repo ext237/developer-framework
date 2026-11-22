@@ -61,7 +61,7 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 
 ## Performance and maintainability
 
-1. Assess performance for every source-code change, including HTML and CSS.
+1. Assess performance for every source-code change, including presentation files.
 2. Record the expected impact and the reason for that assessment.
 3. Measure before and after when a change can affect response time or resource use.
 4. Use an approved target when a new feature has no existing baseline.
@@ -92,8 +92,8 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 3. Do not move code into meaningless helper functions only to meet a line limit.
 4. Review high branch counts, deep nesting, repeated logic, and large functions.
 5. Use available language tools to detect large functions before review.
-6. Apply function-size and complexity checks to PHP, Python, JavaScript, TypeScript, and other function-based languages.
-7. Review oversized classes, components, template blocks, CSS rules, and SQL operations for their actual risks.
+6. Apply function-size and complexity checks to each applicable source language.
+7. Review large source units, components, templates, styles, and data operations for their actual risks.
 8. Run `python3 tools/check_code_structure.py` on the changed source paths.
 9. Review authored source files above 600 lines for mixed responsibilities.
 10. Block authored source files above 2,000 lines without an approved exception.
@@ -116,21 +116,21 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 
 ## Presentation and server trust boundaries
 
-1. Read `docs/technologies/HTML.md` when a task changes markup or forms.
-2. Read `docs/technologies/CSS.md` when a task changes layout or visual styles.
+1. Read the applicable technology guides when a task changes markup or forms.
+2. Read the applicable interface guide when a task changes layout or visual styles.
 3. Keep presentation separate from server validation and business decisions.
 4. Authorize each protected read, write, record, and field at the server boundary.
 5. Treat valid data as untrusted until the actor has permission to use it.
 6. Filter outgoing records and field values before rendering or serialization.
 7. Apply the same authentication standards to internal tools and services.
-8. Flag security-sensitive HTML for the full applicable security test suite.
-9. Flag nonconforming HTML for rejection when applicable WCAG tests fail.
+8. Flag security-sensitive markup for the applicable security tests.
+9. Reject nonconforming interfaces when applicable accessibility tests fail.
 
 ## Reproducible naming and formatting
 
 1. Use the native language rules in the selected technology guide before applying template preferences.
 2. Use one approved coding style for each language in the repository.
-3. Match `.editorconfig`, `.prettierrc.json` where applicable, and the native formatter configuration.
+3. Follow the selected guide and approved checked-in formatter configuration.
 4. Preserve required framework identifiers, published APIs, database names, and wire field names.
 5. Use approved domain terms for functions, variables, parameters, types, and components.
 6. Name Boolean values for their true state and include units in names when useful.
@@ -187,7 +187,7 @@ A filename or path required by the selected tool has priority over our naming pr
 **Project conventions:** These rules choose a consistent name when several names are valid.
 Use the technology guide's stated convention for every new file or directory.
 An existing approved project layout takes priority over a different optional example.
-Do not apply a generic pattern to a native name, such as `Package.swift` or `App.xaml`.
+Do not apply a generic pattern to a name required by the native toolchain.
 
 Before creating or moving a file, record its full path, owner, purpose, and naming rule.
 Check the actual build and import configuration, not only the apparent folder names.

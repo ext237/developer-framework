@@ -7,7 +7,7 @@ Use a stronger requirement when the approved project specification requires it.
 
 ## Interface rules
 
-1. Use native HTML controls where possible.
+1. Use native accessible controls where the active platform supports them.
 2. Give each control an accessible name.
 3. Make each required action available with a keyboard.
 4. Keep the keyboard focus visible.
@@ -42,10 +42,10 @@ An automated scan cannot prove complete WCAG conformance.
 
 **Official source:** https://www.w3.org/TR/WCAG22/
 
-## HTML and CSS acceptance
+## Interface acceptance
 
-1. Apply `docs/technologies/HTML.md` to semantic markup and forms.
-2. Apply `docs/technologies/CSS.md` to spacing, focus, responsive layout, and input sizing.
-3. Flag HTML that cannot meet an applicable WCAG requirement for rejection.
+1. Apply the relevant technology guide to markup and input controls.
+2. Apply the relevant interface guide to spacing, focus, layout, and sizing.
+3. Flag any interface that cannot meet an applicable accessibility requirement.
 4. Do not use a passing automated scanner as the only accessibility evidence.
 5. Record failed criteria and require correction before acceptance.

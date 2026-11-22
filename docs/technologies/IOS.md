@@ -102,3 +102,11 @@ Run the native Swift and Xcode format, build, and test checks for touched target
 - Store user data and caches in separate app sandbox locations.
 - Use OS logging. Do not write logs into the app bundle or repository.
 - Do not create a second image directory beside the asset catalog.
+
+## Technology terms
+
+| Term | Type | Meaning |
+| --- | --- | --- |
+| UIKit | Noun | A framework for iOS and iPadOS interfaces. |
+| Keychain | Noun | An Apple service for protected storage of small secret values. |
+| Entitlement | Noun | A signed declaration of an app capability or protected resource access. |

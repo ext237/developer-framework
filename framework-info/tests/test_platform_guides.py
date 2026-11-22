@@ -25,7 +25,8 @@ class PlatformGuideTests(unittest.TestCase):
         for filename in GUIDES:
             with self.subTest(guide=filename):
                 guide = (ROOT / "docs/technologies" / filename).read_text(encoding="utf-8")
-                self.assertIn(f"`{filename}`", index)
+                self.assertIn('Select retained guides', index)
+                self.assertNotIn(f"`{filename}`", index)
                 self.assertGreaterEqual(len(guide.splitlines()), 55)
                 self.assertRegex(guide.lower(), r"(?m)^## .*?(?:test|review).*?$")
                 self.assertIn("performance impact assessment", guide.lower())
@@ -37,9 +38,10 @@ class PlatformGuideTests(unittest.TestCase):
     def test_agent_instruction_selection(self) -> None:
         """Require task-specific Apple, Windows, and shell guide selection."""
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("Read every retained technology guide", agents)
+        self.assertIn("Do not load guides for technologies", agents)
         for name in ("SWIFT.md", "IOS.md", "MACOS.md", "WINDOWS.md", "SHELL.md", "POWERSHELL.md"):
-            self.assertIn(name, agents)
-        self.assertIn("Do not load platform guides unrelated", agents)
+            self.assertNotIn(name, agents)
 
     def test_unsupported_languages_do_not_pass(self) -> None:
         """Treat unconfigured native analyzers as NOT VERIFIED."""

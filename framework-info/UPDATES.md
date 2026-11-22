@@ -90,8 +90,19 @@ No new agent-facing standards document was added.
 
 Version 1.4 documents language-specific identifiers and formatting in all nineteen guides.
 Each guide distinguishes native requirements from project conventions.
-The default `.editorconfig` selects spaces and indentation by language.
+The default `.editorconfig` selects spaces and indentation by language. This earlier preset was replaced by the technology-neutral file in version 1.5.
 Makefiles retain tabs where required.
 The agent preflight and delivery gates require approved native format and naming checks.
 A checked-in Prettier configuration and approved native tool versions reduce session drift.
 No new formatting dependency is installed by this template.
+
+## Technology ownership and separation update
+
+Generic standards now describe cross-platform behavior only.
+Language-specific indentation, formatter choices, native file locations, logging levels, and dependency filenames are defined in their technology guides.
+The root `.editorconfig` contains shared text properties without language overrides.
+Frontend projects create and pin their own formatter config from the selected guide.
+The template no longer ships a root Prettier configuration.
+The root Git ignore rules exclude generic protected and temporary output only.
+Unneeded technology guides can be removed without stale links in the index or agent instructions.
+The verification suite checks this separation and tests removal of optional technology guides.

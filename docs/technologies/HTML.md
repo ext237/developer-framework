@@ -145,6 +145,33 @@ Do not claim that a safe-looking element is exempt when it participates in a pro
 
 https://web.dev/learn/performance/optimize-web-fonts
 
+## Browser resource and navigation review
+
+1. Keep required first-view styles in the document head.
+2. Load optional styles only on routes that need them.
+3. Preload only measured critical resources, not every font or script.
+4. Use preconnect only for an important required external origin.
+5. Prefetch only likely next resources. Do not prefetch state-changing URLs.
+6. Preserve deep links, history, recovery, and keyboard access during partial-page updates.
+7. Use a focused accessible dialog for a short workflow, not as a replacement for every page.
+8. Measure critical requests, layout stability, and main-thread interaction costs.
+
+## Web performance acceptance targets
+
+Use these initial web performance targets unless the project approves stricter limits:
+
+| Metric | Initial good target |
+| --- | --- |
+| Largest Contentful Paint (LCP) | At most 2.5 seconds |
+| Interaction to Next Paint (INP) | At most 200 milliseconds |
+| Cumulative Layout Shift (CLS) | At most 0.1 |
+
+Use the 75th percentile of real-user measurements when enough valid field data exists.
+Label local laboratory results as laboratory measurements.
+Record approved project targets and the tested browser and device.
+
+**Reference:** https://web.dev/articles/vitals
+
 ## Source structure check
 
 Run `python3 tools/check_code_structure.py <changed-source-paths>` after code changes.

@@ -7,10 +7,11 @@
 1. Copy the package contents into the new repository root.
 2. Delete `framework-info/` after the required installation checks.
 3. Keep `AGENTS.md`, `docs/`, `.github/`, and the complete `tools/` directory.
-4. Keep the root Git configuration files when they do not conflict with the project.
-5. Add the real product requirements before assigning implementation work.
-6. Add the actual application build and test commands to project documentation.
-7. Configure the agent's tool permissions and isolated test environment.
+4. Keep the root technology-neutral Git and editor configuration.
+5. Set up the selected technologies' native formatter, linter, and ignore rules.
+6. Add the real product requirements before assigning implementation work.
+7. Add the actual application build and test commands to project documentation.
+8. Configure the agent's tool permissions and isolated test environment.
 
 Do not run an initializer. Do not generate a project manifest.
 Agents select technology guides from the files affected by each task.

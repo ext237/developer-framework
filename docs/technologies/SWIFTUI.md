@@ -106,3 +106,9 @@ Run the native Swift formatter and required preview, accessibility, and compiler
 - Keep view-specific previews next to source and tests in the native test target.
 - Store named images and colors in the target's `Assets.xcassets`.
 - Do not add duplicate `UI/`, `Views/`, and `Screens/` roots.
+
+## Technology terms
+
+| Term | Type | Meaning |
+| --- | --- | --- |
+| SwiftUI | Noun | A framework for declarative interfaces on Apple platforms. |

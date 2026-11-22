@@ -15,7 +15,7 @@
 - Security, privacy and accessibility impact:
 - New dependencies and imported project components:
 - Human project manager dependency approval link:
-- HTML security and WCAG review findings:
+- Interface security and accessibility review findings:
 - Local listener and Host header verification:
 
 ## Task and code preflight
@@ -31,7 +31,7 @@
 - Reason and affected user actions, endpoints, jobs, or interfaces:
 - Baseline or new-feature target, with measurement conditions:
 - Actual before/after results, including resource use where applicable:
-- CSS/HTML load, layout, and rendering results when affected:
+- Interface loading, layout, and rendering results when affected:
 - Regression findings, approved tradeoffs, and performance reviewer:
 - Confirm security, correctness, accessibility, and reliability were preserved:
 
@@ -42,7 +42,7 @@
 - Secrets scan, retention, and backup impact:
 - SSRF, traversal, deserialization, concurrency, and failure tests, if applicable:
 - Performance budgets and cold/warm measurement results:
-- Critical CSS, script loading order, and font requests, if web UI changes:
+- Critical resource delivery and interaction costs, if the interface changes:
 - Prefetch, protected client caches, partial updates, and state recovery:
 - Migration compatibility, rollback, restore, and tested artifact ID:
 - SBOM, build provenance, and dependency release evidence when required:

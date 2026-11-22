@@ -47,7 +47,7 @@
 2. The code reviewer checks naming, design, error behavior, documentation, and tests.
 3. The security reviewer checks trust boundaries, permissions, data disclosure, and dependencies.
 4. The security reviewer tests Host, CORS, injection, and field manipulation risks when applicable.
-5. The accessibility reviewer rejects HTML that fails applicable WCAG acceptance criteria.
+5. The accessibility reviewer rejects interfaces that fail applicable accessibility criteria.
 6. Each reviewer records concrete findings with file, line, or test references.
 7. A reviewer must not accept an unverified claim from the implementer.
 8. A failed review blocks acceptance until a verified correction exists.

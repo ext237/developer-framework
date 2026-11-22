@@ -32,27 +32,30 @@ class CodingStyleRules(unittest.TestCase):
                 self.assertGreaterEqual(rule.count('\n- '), 5)
                 self.assertIn('**Reference:** https://', rule)
 
-    def test_indentation_is_not_assumed_identical(self) -> None:
-        source = (ROOT / '.editorconfig').read_text()
-        for expected in ('[*.{php,py,cs,csx,swift,ps1,psm1,psd1,xaml}]',
-                         '[*.{sh,bash,zsh,sql}]', '[*.blade.php]',
-                         '[Makefile]', 'indent_style = tab'):
-            self.assertIn(expected, source)
+    def test_indentation_is_owned_by_each_language(self) -> None:
+        editor = (ROOT / '.editorconfig').read_text()
+        self.assertNotIn('indent_style', editor)
+        self.assertNotIn('indent_size', editor)
+        self.assertNotIn('*.{', editor)
         self.assertIn('four spaces', (ROOT / 'docs/technologies/PHP.md').read_text())
         self.assertIn('four spaces', (ROOT / 'docs/technologies/PYTHON.md').read_text())
         self.assertIn('two-space', (ROOT / 'docs/technologies/SHELL.md').read_text())
+        self.assertIn('tab indentation for Makefile', (ROOT / 'docs/technologies/CLI.md').read_text())
 
-    def test_template_editorconfig_sections_parse(self) -> None:
+    def test_shared_editorconfig_contains_only_text_invariants(self) -> None:
         config = configparser.ConfigParser(interpolation=None)
         config.read_string('[DEFAULT]\n' + (ROOT / '.editorconfig').read_text())
-        self.assertEqual('space', config['*']['indent_style'])
-        self.assertEqual('4', config['*.{php,py,cs,csx,swift,ps1,psm1,psd1,xaml}']['indent_size'])
-        self.assertEqual('2', config['*.{sh,bash,zsh,sql}']['indent_size'])
-        self.assertEqual('2', config['*.blade.php']['indent_size'])
-        self.assertEqual('tab', config['Makefile']['indent_style'])
+        self.assertEqual('utf-8', config['*']['charset'])
+        self.assertEqual('lf', config['*']['end_of_line'])
+        self.assertEqual('true', config['*']['insert_final_newline'])
+        self.assertEqual('true', config['*']['trim_trailing_whitespace'])
+        self.assertEqual({'*'}, set(config.sections()))
 
-    def test_prettier_is_deterministic_without_dependency_install(self) -> None:
-        data = json.loads((ROOT / '.prettierrc.json').read_text())
+    def test_formatter_values_are_located_in_selected_technology(self) -> None:
+        self.assertFalse((ROOT / '.prettierrc.json').exists())
+        source = (ROOT / 'docs/technologies/JAVASCRIPT.md').read_text()
+        value = source.split('```json', 1)[1].split('```', 1)[0]
+        data = json.loads(value)
         self.assertEqual(False, data['useTabs'])
         self.assertEqual(2, data['tabWidth'])
         self.assertEqual(True, data['semi'])
@@ -60,7 +63,6 @@ class CodingStyleRules(unittest.TestCase):
         self.assertEqual('lf', data['endOfLine'])
         self.assertEqual('all', data['trailingComma'])
         self.assertFalse((ROOT / 'node_modules').exists())
-        self.assertIn('.prettierrc.json', (ROOT / 'framework-info/README.md').read_text())
 
     def test_language_contracts_remain_distinct(self) -> None:
         samples = {
@@ -93,7 +95,7 @@ class CodingStyleRules(unittest.TestCase):
             shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('__pycache__'))
             shutil.rmtree(copy / 'framework-info')
             self.assertTrue((copy / '.editorconfig').exists())
-            self.assertTrue((copy / '.prettierrc.json').exists())
+            self.assertFalse((copy / '.prettierrc.json').exists())
             self.assertIn('## Identifier naming and code formatting',
                           (copy / 'docs/technologies/SWIFT.md').read_text())
             self.assertIn('Stable coding style across agent sessions',

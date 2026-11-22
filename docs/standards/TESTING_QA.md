@@ -10,7 +10,7 @@ Keep permanent QA definitions separate from test execution results.
 1. Give each requirement, QA case, and defect a stable ID.
 2. Keep one Markdown definition for each independent QA case.
 3. Store QA definitions in `docs/qa/cases/`.
-4. Store executable tests in `tests/` or the applicable source package.
+4. Store executable tests in the owner defined by the active technology guide.
 5. State actor identity, permissions, conditions, input data, and expected results.
 6. State the expected result for denied or failed operations.
 7. Link each QA case to approved requirements and executable tests.
@@ -31,7 +31,7 @@ Every coding Issue must state these items:
 - Approved requirements and source revisions.
 - Bounded implementation scope and dependencies.
 - QA case IDs and expected allowed and denied outcomes.
-- A performance impact assessment for each source change, including CSS and HTML.
+- A performance impact assessment for each source change, including presentation changes.
 - A benchmark plan and approved targets when performance may change.
 - Applicable code, security, accessibility, and performance checks.
 - Required human QA and independent security review.
@@ -58,7 +58,7 @@ Do not describe a partial run as complete regression testing.
 2. Record why no material effect is expected when measurements are not required.
 3. Compare baseline and changed measurements for performance-sensitive operations.
 4. Use an approved target for a new operation without a baseline.
-5. Test affected HTML and CSS for loading, rendering, and layout costs.
+5. Test affected interfaces for loading, rendering, and interaction costs.
 6. Check data size, network requests, query counts, and memory where applicable.
 7. Record the actual benchmark command, environment, data, and tested commit.
 8. Mark missing required measurements NOT VERIFIED and block acceptance.
@@ -94,7 +94,7 @@ Do not describe a partial run as complete regression testing.
 ## Web delivery acceptance checks
 
 1. Inspect the critical network path and render-blocking resources.
-2. Check which CSS loads in `head` and whether first-view content has styles.
+2. Check that the selected interface loads critical resources before first use.
 3. Check module, deferred, and asynchronous script order for correct behavior.
 4. Measure critical font requests, text visibility, and layout shifts.
 5. Test selective prefetch for waste, private data leaks, and unexpected writes.
@@ -129,8 +129,8 @@ Do not describe a partial run as complete regression testing.
 | Penetration review | Targeted abuse tests and independent human review when required |
 | Accessibility | WCAG checks and required manual keyboard and screen-reader QA |
 
-HTML that contains security-sensitive fields or attributes requires applicable full security review.
-HTML that cannot meet the required WCAG criteria must be flagged for rejection.
+Markup with security-sensitive fields requires the applicable security review.
+An interface that fails required accessibility criteria must be rejected.
 An automated scanner cannot replace direct authorization or field-level tests.
 
 ## 5. Missing tools and failed execution
@@ -180,8 +180,8 @@ Automated QA cannot replace required human review.
 ## 8. Source structure verification
 
 1. Run the shared source structure check on changed code.
-2. Apply the approved language analyzer for PHP, Python, JavaScript, and TypeScript.
-3. Inspect HTML, CSS, SQL, and unrecognized languages with their approved checks.
+2. Apply the approved language analyzer for each changed source type.
+3. Inspect source types not supported by the generic tool using native checks.
 4. Mark missing parsers and skipped language checks NOT VERIFIED.
 5. Require independent review for long functions, complex components, and large query operations.
 6. Block acceptance on hard failures or missing required verification.
@@ -193,7 +193,7 @@ Automated QA cannot replace required human review.
 3. Use matching feature or module names to locate related tests.
 4. Name test files according to the selected test runner, not an invented project convention.
 5. Keep synthetic fixtures under the owning test directory.
-6. Do not create competing `test/`, `tests/`, and `specs/` trees for the same purpose.
+6. Do not create competing directories for the same test responsibility.
 7. Run `python3 tools/check_project_layout.py` after adding files or directories.
 8. Require an independent check of filename and file placement conventions.
 9. Keep synthetic fixtures under the tests that own them.

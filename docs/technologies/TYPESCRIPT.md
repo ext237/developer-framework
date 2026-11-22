@@ -146,7 +146,8 @@ Refactor oversized functions or components before accepting the change.
 - Do not prefix interfaces with `I`; TypeScript interfaces are named like other types.
 - Use `UPPER_SNAKE_CASE` only for deliberately shared fixed configuration constants.
 - Name Boolean fields for their true state and use clear unit suffixes, such as `timeoutMs`.
-- Use the checked-in `.prettierrc.json`; do not choose a different quote style between sessions.
+- Use the approved project-local formatter configuration for indentation, quotes, and semicolons.
+- For TypeScript in a JavaScript toolchain, follow the formatter values in `JAVASCRIPT.md`.
 - Preserve public discriminant values when they cross a data or protocol boundary.
 
 ### Verification

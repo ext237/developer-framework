@@ -151,3 +151,11 @@ Run the installed Laravel Pint check command and framework tests. Do not install
 - Keep writable private data in the approved `storage/app/` location.
 - Do not add root `src/`, `views/`, `logs/`, or duplicate asset directories.
 - Preserve public route names, view names, and file paths when changing code.
+
+## Laravel log destination
+
+Use `storage/logs/` only when the configured Laravel channel writes file logs.
+Use the selected log channel's rotation and retention configuration.
+Do not create a second project-root log directory.
+
+**Reference:** https://laravel.com/docs/logging

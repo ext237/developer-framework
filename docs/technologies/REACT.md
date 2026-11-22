@@ -139,7 +139,8 @@ Refactor oversized functions or components before accepting the change.
 - Name event handlers by action and trigger, such as `handleSaveClick` or `handleSubmit`.
 - Name callback props after actions, such as `onSave` or `onClose`.
 - Name Boolean props for their true state, such as `isExpanded` or `canDelete`.
-- Use the checked-in `.prettierrc.json` for TSX, JSX, CSS, and other supported frontend files.
+- Commit the approved frontend formatter configuration before writing components.
+- Follow the JavaScript or TypeScript guide for shared formatter values when it applies.
 - Do not rename a component or Hook only to satisfy a new session preference.
 
 ### Verification

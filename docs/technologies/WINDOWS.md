@@ -101,3 +101,10 @@ Run `dotnet format --verify-no-changes`, the native XAML build, and UI tests.
 - Put matching test projects in `tests/<Product>.Desktop.Tests/`.
 - Keep user data and persistent logs in approved Windows application-data locations.
 - Do not create a second `images/` folder when `Assets/` already owns those files.
+
+## Technology terms
+
+| Term | Type | Meaning |
+| --- | --- | --- |
+| MSIX | Noun | A Windows application packaging and deployment format. |
+| WinUI | Noun | A Microsoft user interface technology for Windows applications. |

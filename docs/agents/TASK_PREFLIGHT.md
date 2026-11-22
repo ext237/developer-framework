@@ -37,7 +37,7 @@ The reviewer must check whether the estimate is realistic.
 - Flag cross-service or cross-module changes for separate scope review.
 - Flag authentication, permission, database, and public contract changes for expanded testing.
 - Flag any dependency addition for security review and human approval.
-- Record performance impact for every source-code change, including CSS.
+- Record performance impact for every source-code change, including presentation code.
 - Define baseline measurements or targets when performance can be affected.
 - Require a direct test for each expected success and denied result.
 - Do not start feature coding when the task depends on an unapproved decision.
@@ -45,9 +45,9 @@ The reviewer must check whether the estimate is realistic.
 ## 4. Check source structure after implementation
 
 1. Run `python3 tools/check_code_structure.py <changed-source-paths>` on changed application code.
-2. Check PHP, Python, JavaScript, and TypeScript functions for length and branch count.
-3. Run approved native analyzers for Swift, C#, shell, PowerShell, and platform project files.
-4. Use the applicable technology guide for HTML, CSS, SQL, XAML, and other source types.
+2. Check supported source functions for length and branch count.
+3. Run native analyzers for source types unsupported by the generic tool.
+4. Use the applicable technology guide for each changed source type.
 5. Return oversized code for refactoring or a recorded human exception.
 6. Do not mark unsupported analyzers or pending manual review as passed.
 

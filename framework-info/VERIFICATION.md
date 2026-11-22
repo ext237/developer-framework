@@ -1,6 +1,6 @@
 # Package Verification Record
 
-**Version:** 1.1-review
+**Version:** 1.5-review
 
 ## Verified file checks
 
@@ -97,7 +97,7 @@ Full ASD-STE100 dictionary and grammar review remains open.
 ## Identifier and formatting verification
 
 - Confirm that all nineteen guides contain identifier and formatting guidance.
-- Confirm that `.editorconfig` sets language-appropriate indentation and preserves Makefile tabs.
+- Check the selected technology guides for indentation and Makefile syntax.
 - Confirm that agent preflight and delivery gates require native style checks.
 - Confirm that the checks fail when a mandatory approved tool cannot run.
 - Confirm that no unapproved formatter dependency was added.
@@ -106,3 +106,25 @@ Full ASD-STE100 dictionary and grammar review remains open.
 
 The package tests do not execute native formatters for all nineteen technologies.
 A project must install only its approved tools and run native checks.
+
+## Technology separation verification
+
+- Generic `.editorconfig` keeps common text attributes without indentation defaults.
+- The root no longer includes technology-specific Prettier configuration.
+- The active web technology guide contains the example formatter settings.
+- Native log levels, dependency filenames, and path rules remain with their technologies.
+- The generic performance standard no longer defines web-only metrics or browser syntax.
+- Test installation without `framework-info/` and with unused technology guides removed.
+- Confirm that retained guides supply the required language instructions.
+
+The included tests verify policy text and simulated installation.
+They do not run a production build or prove full native formatter behavior.
+
+## Version 1.5 verification results
+
+- The Python test suite passed 57 tests after the technology separation changes.
+- The writing checker passed 45 active Markdown files without warnings.
+- The generic file layout checker found no blocking issues in the package.
+- The relative link scan found no unresolved local Markdown links.
+- All nineteen technology guides retain their naming and file placement sections.
+- Full native formatter and end-to-end application builds remain unverified.

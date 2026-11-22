@@ -197,6 +197,11 @@ Measure first. Do not optimize selector syntax for tiny unmeasured gains.
 14. Avoid large font files when system fonts meet the visual requirement.
 15. Test cold-load text visibility, font swapping, and real layout shifts.
 
+For an affected web interface, inspect DOM growth, unused CSS, rendering cost, and layout shifts.
+Use `transform` or `opacity` for motion when the behavior allows it.
+Do not add `will-change` without a measured reason.
+Inspect CSS coverage across the affected routes before deleting shared rules.
+
 **References:** https://web.dev/articles/font-best-practices
 
 https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading

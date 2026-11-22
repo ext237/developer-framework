@@ -29,19 +29,6 @@ Use one definition for each term. Do not use a technical noun as an unrelated ve
 | Requirement | Noun | A condition or behavior approved by the project authority. |
 | Schema | Noun | A declared structure and constraints for data or an interface. |
 | Worktree | Noun | An independent Git working directory for a branch. |
-| Swift | Noun | A programming language used for Apple apps and other programs. |
-| SwiftUI | Noun | A framework for declarative interfaces on Apple platforms. |
-| AppKit | Noun | A framework for native macOS interfaces. |
-| UIKit | Noun | A framework for iOS and iPadOS interfaces. |
-| Keychain | Noun | An Apple service for protected storage of small secret values. |
-| Entitlement | Noun | A signed declaration of an app capability or protected resource access. |
-| XPC | Noun | An Apple system for communication between processes. |
-| Notarization | Noun | Apple's review service for eligible signed software distribution. |
-| MSIX | Noun | A Windows application packaging and deployment format. |
-| WinUI | Noun | A Microsoft user interface technology for Windows applications. |
-| PowerShell | Noun | A command shell and scripting language from Microsoft. |
-| Pester | Noun | A test framework for PowerShell scripts and modules. |
-| PSScriptAnalyzer | Noun | A static analyzer for PowerShell code. |
 
 ## Application and data
 
