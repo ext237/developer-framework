@@ -131,3 +131,17 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- Keep TypeScript source under `src/` unless the selected platform prescribes another path.
+- Use `src/features/<feature>/` for feature code and one approved shared-code owner.
+- Keep `tsconfig.json` at the package root or in a deliberate multi-package structure.
+- Configure `rootDir` and `outDir` so compiled files cannot overwrite source files.
+- Use lowercase kebab-case for ordinary `.ts` filenames.
+- Use `PascalCase.tsx` for React component files and keep tests with their feature or in `tests/`.
+- Keep `.d.ts` files next to their owning package or under one approved `types/` directory.
+- Put generated JavaScript and declarations in the approved build output.
+- Never create parallel `src/`, `source/`, and `lib/` trees for the same code.
+- Use native route and file conventions before applying these general rules.
+- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for logs and assets.

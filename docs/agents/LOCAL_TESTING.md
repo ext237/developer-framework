@@ -56,3 +56,12 @@ Do not run destructive tests against production systems.
 7. Mark a required but unavailable security test as FAIL at its acceptance gate.
 8. Stop acceptance until the required check executes successfully.
 9. Never change a service to `0.0.0.0` solely to make a scanner reach it.
+
+## File placement verification
+
+1. Run `python3 tools/check_project_layout.py` after adding or moving paths.
+2. Check that tests are stored with their owning source or test project.
+3. Confirm that generated outputs and log files are not tracked.
+4. Confirm that runtime data cannot be served from the public directory.
+5. Record the native layout review as PASS, FAIL, or NOT VERIFIED.
+6. Do not treat a passing generic checker as proof of native project layout.

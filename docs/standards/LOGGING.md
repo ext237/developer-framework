@@ -56,3 +56,15 @@ Use PSR-3 levels in a PHP application.
 5. Record the tested commit and the observed results.
 
 A log message does not prove that a database transaction completed.
+
+## Log storage and file naming
+
+1. Select the destination from the active platform and deployment model.
+2. Use stdout or stderr with a log collector for managed server processes.
+3. Use Laravel's `storage/logs/` only for file-based Laravel log channels.
+4. Use an OS-managed destination for Apple, Windows, and local CLI applications.
+5. Use a private state directory for files that require local persistence.
+6. Do not put logs in the web root, source directories, or tracked project files.
+7. Use a stable service identifier with the native log facility when supported.
+8. Define retention, rotation, access rules, and redaction for each file destination.
+9. Review `docs/standards/FILE_ORGANIZATION.md` before adding a log directory.

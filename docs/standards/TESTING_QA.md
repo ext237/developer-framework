@@ -185,3 +185,14 @@ Automated QA cannot replace required human review.
 4. Mark missing parsers and skipped language checks NOT VERIFIED.
 5. Require independent review for long functions, complex components, and large query operations.
 6. Block acceptance on hard failures or missing required verification.
+
+## Test directories and filenames
+
+1. Follow the selected technology guide for test project and file locations.
+2. Keep QA case definitions under `docs/qa/cases/` and executable tests under their native test owner.
+3. Use matching feature or module names to locate related tests.
+4. Name test files according to the selected test runner, not an invented project convention.
+5. Keep synthetic fixtures under the owning test directory.
+6. Do not create competing `test/`, `tests/`, and `specs/` trees for the same purpose.
+7. Run `python3 tools/check_project_layout.py` after adding files or directories.
+8. Require an independent check of filename and file placement conventions.

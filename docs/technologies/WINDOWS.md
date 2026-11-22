@@ -58,3 +58,20 @@ Read `CSHARP_DOTNET.md` for C#. Read `POWERSHELL.md` or `CLI.md` for installed t
 ## Official reference
 
 [Windows application best practices](https://learn.microsoft.com/en-us/windows/apps/get-started/best-practices)
+
+## File placement, directory layout, and naming
+
+- Put the desktop application in one project, such as `src/<Product>.Desktop/`.
+- Keep `App.xaml` and its code-behind in the native WinUI project location.
+- Keep each `*.xaml` view with its matching `*.xaml.cs` code-behind file.
+- Use project `Views/`, `ViewModels/`, and `Services/` only when those roles exist.
+- Put native images and app icons under the generated `Assets/` owner.
+- Keep resource dictionaries in `Themes/` when required by the selected UI stack.
+- Put Windows packaging manifests with the owning desktop project.
+- Put corresponding test projects under `tests/` with matching project names.
+- Use PascalCase for C# and XAML filenames and preserve Windows project conventions.
+- Store persistent user data in the appropriate application-data location.
+- Store logs in a managed system facility or private application-data location.
+- Do not put runtime logs or writable data inside the installed program folder.
+- Do not create a second `images/` folder when the app already uses `Assets/`.
+- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared rules.

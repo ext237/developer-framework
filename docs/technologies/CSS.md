@@ -207,3 +207,18 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- For directly served CSS, use `public/assets/styles/`. Do not also create `public/css/`.
+- For bundled CSS, use `src/styles/` with one entry stylesheet for each approved bundle.
+- Put design tokens in `tokens.css` and shared resets or foundations in `base.css`.
+- Put shared component styles in `components/<component-name>.css` only when they need separate files.
+- Put route-only styles in `pages/<route-name>.css` only when the route has distinct styles.
+- Use lowercase kebab-case for stylesheet names. Do not use `style-new.css` or numbered copies.
+- Keep component CSS next to the component when the chosen UI build system uses colocation.
+- Do not create both `styles/` and `css/` as parallel owners for the same files.
+- Keep generated CSS in the build output. Never edit compiled CSS by hand.
+- Keep source maps and development artifacts out of public release output unless approved.
+- Select a file by ownership and loading needs, not by a new folder name.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) to images, fonts, and build output.

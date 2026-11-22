@@ -108,3 +108,19 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- Keep standalone SQL migrations in `database/migrations/`, unless a framework owns them.
+- Use sortable migration names: `YYYYMMDDHHMMSS_change_description.sql`.
+- Use lowercase snake_case for migration name descriptions and SQL objects by default.
+- Keep seed data in `database/seeds/` only when the project needs repeatable seeds.
+- Keep checked-in shared queries in `database/queries/`, with names based on intent.
+- Keep schema-as-code in one approved `database/schema/` owner when this model applies.
+- Do not create `sql/`, `db/`, and `database/` as competing roots for the same purpose.
+- Follow Laravel's native migrations when working in Laravel.
+- Do not edit an applied migration; add a new migration with an approved order.
+- Keep test database fixtures under the test owner, never beside live user data.
+- Keep database data files, dumps, transaction logs, and backups outside the repository.
+- Record the DB engine and migration runner before choosing a filename extension.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) to all database paths.

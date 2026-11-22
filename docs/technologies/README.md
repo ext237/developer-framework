@@ -40,3 +40,12 @@ Do not install a new parser without the human project manager's approval.
 The command marks unhandled source types for separate review.
 A missing checker is NOT VERIFIED, not PASS.
 The independent reviewer must assess cohesion, nesting, duplicate logic, and code ownership.
+
+## File layout requirements
+
+Read `docs/standards/FILE_ORGANIZATION.md` before placing new files.
+Each technology guide defines its preferred paths, names, and runtime data owners.
+Use the active platform's required layout when it differs from a generic example.
+Do not add competing asset directories or generic utility folders.
+Run `python3 tools/check_project_layout.py` after changing the file tree.
+The generic checker does not replace native layout inspection.

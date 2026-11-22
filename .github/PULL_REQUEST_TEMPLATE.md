@@ -76,3 +76,11 @@ No unchecked box or comment is a substitute for real execution evidence. Do not 
 - [ ] Check technical words against the project glossary.
 - [ ] Complete an independent manual writing and meaning review.
 - [ ] Preserve all security rules, failure conditions, and approved behavior.
+
+## File organization
+
+- [ ] New files follow the selected technology's naming and location rules.
+- [ ] No duplicate source, test, asset, or log directory was introduced.
+- [ ] The layout checker ran and relevant native paths received independent review.
+- [ ] All approved moves updated imports, links, build rules, and tests.
+- [ ] All structural exceptions received human approval.

@@ -116,3 +116,20 @@ A missing parser or manual review is NOT VERIFIED, not PASS.
 **References:** https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script
 
 https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+
+## File placement, directory layout, and naming
+
+- Put JavaScript source under `src/` unless the selected framework requires another owner.
+- Use `src/main.js` for a single application entry when applicable.
+- Put feature-specific behavior in `src/features/<feature>/`.
+- Keep network clients in an approved service owner, such as `src/services/`.
+- Put genuinely shared logic in one `src/shared/` owner, not in several utility folders.
+- Name ordinary JavaScript files in lowercase kebab-case, such as `order-status.js`.
+- Put direct browser scripts under `public/assets/scripts/` only when there is no bundler.
+- Use `public/assets/` for URL-served static assets and `src/assets/` for imported assets.
+- Keep `package.json` and the approved lockfile at the package root.
+- Put tests beside their feature or in `tests/`. Use one convention across the project.
+- Keep generated bundles in `dist/` or the selected tool's output directory.
+- Never commit `node_modules/`, runtime logs, or generated temporary files.
+- Do not add `js/`, `scripts/`, and `src/` as competing application-code owners.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) before adding new paths.

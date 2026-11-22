@@ -125,3 +125,15 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 7. Apply the same authentication standards to internal tools and services.
 8. Flag security-sensitive HTML for the full applicable security test suite.
 9. Flag nonconforming HTML for rejection when applicable WCAG tests fail.
+
+## File ownership and naming
+
+1. Inspect the existing directory tree before creating code or test files.
+2. Read `docs/standards/FILE_ORGANIZATION.md` and the selected technology guides.
+3. Place each function, type, asset, and test in its approved owner.
+4. Use the language-specific naming rule for every new path.
+5. Avoid duplicate directories for the same responsibility.
+6. Require human approval before changing an established layout.
+7. Update imports, builds, tests, and documentation when an approved file moves.
+8. Run the layout checker and record unresolved review findings.
+9. Do not accept new unapproved folders, ambiguous names, or tracked runtime logs.

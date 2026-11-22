@@ -124,3 +124,19 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- For an installable package, use `pyproject.toml` at the root and `src/<package_name>/`.
+- Use lowercase snake_case for Python packages and module files.
+- Put application features in subpackages with clear domain names.
+- Use `__init__.py` where the selected package structure requires it.
+- Put tests under `tests/` with `test_<behavior>.py` names and matching feature ownership.
+- Keep executable entry points under `src/<package_name>/__main__.py` or configured scripts.
+- Put command wrappers under `bin/` only when the packaging system requires them.
+- Store test fixture data under `tests/fixtures/` and never include production credentials.
+- Do not keep an additional importable package copy at the repository root.
+- Keep wheels, caches, virtual environments, and generated reports outside tracked source.
+- Send server logs to a collector and desktop or CLI logs to an OS state directory.
+- Use the active framework's native paths instead of these package defaults when required.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared path controls.

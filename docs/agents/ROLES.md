@@ -61,3 +61,13 @@
 5. No agent may invent an approval or convert a missing test into PASS.
 
 Use separate credentials for different privilege levels when required.
+
+## File structure review responsibilities
+
+1. The planner lists intended new paths and checks existing owners.
+2. The implementer uses the selected technology's naming and location rules.
+3. The code reviewer inspects new directories and renamed files.
+4. The security reviewer checks public and private file boundaries.
+5. The QA reviewer checks the source and test file relationship.
+6. The project manager approves structural exceptions and migrations.
+7. A worker cannot approve an invented directory pattern.

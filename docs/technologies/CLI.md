@@ -100,3 +100,20 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- Use `bin/` for distributed executable entry points when the runtime supports that layout.
+- Keep business logic in the language's approved source directory, not in a large launcher.
+- Use `scripts/` for build, maintenance, and developer-only commands.
+- Name cross-platform command entry points in lowercase kebab-case when supported.
+- Keep command tests under `tests/` with fixtures limited to a disposable test area.
+- Store command defaults in versioned non-secret config files with clear ownership.
+- Send routine command diagnostics to stderr and results to stdout.
+- Store persistent CLI logs and state in the OS-approved user or service directory.
+- On Linux, use XDG config, cache, and state locations where applicable.
+- On macOS, use the application's support or cache directory as applicable.
+- On Windows, use the approved application-data path rather than the install folder.
+- Never create a `logs/` folder beside an executable to hold real user logs.
+- Keep generated reports in a user-selected output destination, not the source tree.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) before new paths.

@@ -207,3 +207,15 @@ Do not use NOT VERIFIED as an acceptance result for a mandatory security gate.
 - https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
 - https://wstg.owasp.org/latest/15-Client-side/19-DNS_Rebinding/
 - https://www.zaproxy.org/docs/automate/automation-framework/
+
+## Filesystem ownership and sensitive paths
+
+1. Keep application secrets, private uploads, and user records outside public directories.
+2. Apply least-privilege file and directory permissions to writable paths.
+3. Do not write logs, session files, or caches to a browser-served path.
+4. Verify the final resolved path before reading or writing user-supplied filenames.
+5. Reject path traversal and unsafe symbolic links for sensitive file operations.
+6. Ensure logs, uploads, and generated data are excluded from version control.
+7. Use the approved platform location for credentials, logs, and writable data.
+8. Review path changes and web-server exposure when files are moved.
+9. Apply `docs/standards/FILE_ORGANIZATION.md` to new path decisions.

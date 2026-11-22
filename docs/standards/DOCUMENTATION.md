@@ -73,3 +73,14 @@ The independent reviewer must confirm the meaning of the text.
 
 Use the approved document format for each new specification or procedure.
 Use `docs/standards/TECHNICAL_TERMS.md` for project terminology.
+
+## File references and document locations
+
+1. Use the repository's canonical path for every referenced file.
+2. Update links when an approved file move changes its location.
+3. Use the exact spelling and case of filenames in examples and commands.
+4. Keep user-facing documents in the approved `docs/` owner.
+5. Keep the root `README.md` focused on human project use.
+6. Keep agent task instructions in `AGENTS.md` and the approved agent documents.
+7. Do not create competing `documentation/`, `doc/`, and `docs/` directories.
+8. Refer to `FILE_ORGANIZATION.md` before documenting a new path.

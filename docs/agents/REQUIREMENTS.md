@@ -32,3 +32,11 @@ A task with more than 60 minutes of estimated human work must be split and appro
 3. Check both expected success and forbidden behavior where applicable.
 4. Use NOT VERIFIED when a required implementation or test does not exist.
 5. Get independent review of requirement coverage before acceptance.
+
+## Source location authority
+
+1. Keep approved public API and storage paths stable until a change is authorized.
+2. Treat an established file owner as part of the project contract.
+3. Document approved changes to imports, namespaces, routes, or deployed paths.
+4. Require human project manager approval for new structural exceptions.
+5. Do not infer a new directory structure from an unrelated example.

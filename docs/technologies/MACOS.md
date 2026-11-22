@@ -58,3 +58,20 @@ Read `CLI.md` and `SHELL.md` when the application installs command-line helpers.
 ## Official reference
 
 [macOS security documentation](https://developer.apple.com/documentation/security/)
+
+## File placement, directory layout, and naming
+
+- Keep each macOS application target under one owner, such as `<AppName>/`.
+- Place the app entry and windows under the established application target source tree.
+- Group feature files under `<AppName>/Features/<FeatureName>/` when needed.
+- Put reusable UI controls in one approved `Shared/` owner.
+- Store app icons, named images, and colors in `Assets.xcassets`.
+- Keep menu definitions and command handlers with the application layer.
+- Put each extension or helper in its own Xcode target. Do not mix target sources.
+- Put unit and UI tests in the corresponding Xcode test targets.
+- Use PascalCase for Swift source files and preserve native project filenames.
+- Store application support files under the approved Application Support location.
+- Store discardable caches in the approved cache directory.
+- Use OS logging or a managed private log destination outside the application bundle.
+- Do not store user data, logs, or writable state inside `.app` resources.
+- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for ownership rules.

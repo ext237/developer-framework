@@ -66,3 +66,18 @@
 ## Official reference
 
 [Swift documentation](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)
+
+## File placement, directory layout, and naming
+
+- For a Swift package, keep `Package.swift` at the package root.
+- Put target sources in `Sources/<TargetName>/` with the target name's exact case.
+- Put target tests in `Tests/<TargetName>Tests/` and name test files `<Type>Tests.swift`.
+- Keep bundled package resources under `Sources/<TargetName>/Resources/`.
+- Declare package resources using the active `Package.swift` target rules.
+- Use PascalCase for type filenames, such as `OrderRepository.swift`.
+- Group implementation by target and feature, not by several generic helper trees.
+- Keep one source owner for each package target. Do not duplicate target names.
+- Keep `.build/`, derived data, and compiled artifacts out of tracked source.
+- For Apple application targets, follow the iOS or macOS project layout instead.
+- Use unified logging or the approved OS data directory, not project-root log files.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared ownership.

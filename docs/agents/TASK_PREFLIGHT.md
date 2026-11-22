@@ -64,3 +64,14 @@ Provide the following information to the task owner:
 
 Do not silently reduce the assigned scope.
 Do not treat a passing script as permission to start coding.
+
+## File placement preflight
+
+1. Inspect the current source, test, asset, and configuration directories.
+2. Read `docs/standards/FILE_ORGANIZATION.md` and the applicable technology guides.
+3. List each new file's path and responsibility before implementation.
+4. Search for existing files and folders with the same responsibility.
+5. Do not add a folder with a competing name or an unrelated file owner.
+6. Ask the project manager to approve any structural exception.
+7. Run `python3 tools/check_project_layout.py` after changing the file tree.
+8. Return any blocking path findings for correction before acceptance.

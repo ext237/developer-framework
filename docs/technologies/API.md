@@ -116,3 +116,18 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- Use one root `api/` directory for standalone versioned API contracts.
+- Put the primary OpenAPI contract in `api/openapi.yaml` when OpenAPI is used.
+- Put reusable external schemas in `api/schemas/` and safe examples in `api/examples/`.
+- Use lowercase kebab-case for contract filenames, such as `order-response.yaml`.
+- Keep handlers, policy checks, and serializers in the native server source tree.
+- Do not place server business logic inside `api/` contract files.
+- Keep API integration and authorization tests in the established `tests/` tree.
+- Keep generated clients under a dedicated generated-output owner, not beside hand-written code.
+- Do not create parallel `swagger/`, `openapi/`, and `api/` contract trees.
+- Preserve established public contract names and version paths without unapproved renames.
+- Follow the server technology's native route and handler naming requirements.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) to generated output and logs.

@@ -103,3 +103,20 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- Preserve the Laravel application skeleton. Do not replace its native folders with generic `src/`.
+- Keep controllers in `app/Http/Controllers/` and request validators in `app/Http/Requests/`.
+- Keep models in `app/Models/` and authorization policies in `app/Policies/`.
+- Put services or actions under an approved `app/` owner based on their responsibility.
+- Use `routes/` for route declarations and `resources/views/` for Blade templates.
+- Put source CSS and JavaScript in `resources/css/` and `resources/js/` respectively.
+- Use `public/` for public entry files and approved static output, not for private storage.
+- Put database migrations in `database/migrations/` and seeders in `database/seeders/`.
+- Put unit tests in `tests/Unit/` and request or feature tests in `tests/Feature/`.
+- Use `storage/logs/` for file-based Laravel log channels.
+- Use `storage/app/` for writable application data; keep private files out of public access.
+- Name PHP classes to match their class and namespace. Preserve Laravel migration conventions.
+- Do not add duplicate `src/`, `views/`, `logs/`, or `assets/` folders at the project root.
+- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared path controls.

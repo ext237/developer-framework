@@ -76,3 +76,12 @@ Do not use an unanswered request as approval.
 9. Reject unrelated upgrades without a documented task requirement.
 
 **Official source:** https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html
+
+## Dependency file locations
+
+1. Use the approved dependency manifest and lockfile locations of the package manager.
+2. Keep dependency source caches and installed packages outside tracked application source.
+3. Do not introduce a new package directory to bypass review of an existing dependency.
+4. Keep generated clients and build output separate from hand-edited source.
+5. Preserve native dependency files such as `composer.json`, `package.json`, or `pyproject.toml`.
+6. Review `docs/standards/FILE_ORGANIZATION.md` when adopting new build tools.

@@ -151,3 +151,15 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- Store standalone served pages under `public/`. Use `public/index.html` for the entry page.
+- Put directly served styles under `public/assets/styles/` and scripts under `public/assets/scripts/`.
+- Put directly served images under `public/assets/images/` and fonts under `public/assets/fonts/`.
+- Name page files with lowercase kebab-case, such as `account-settings.html`.
+- Keep reusable server-rendered templates in the server technology's template directory.
+- Keep template partials with their owning template group, not in a new public HTML folder.
+- Do not put private templates, configuration, logs, or server code under `public/`.
+- For a build tool, use its approved source tree. Keep its output separate from source.
+- Review [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) before creating a folder.

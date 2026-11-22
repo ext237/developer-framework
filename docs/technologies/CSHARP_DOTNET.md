@@ -58,3 +58,19 @@
 ## Official reference
 
 [.NET documentation](https://learn.microsoft.com/en-us/dotnet/)
+
+## File placement, directory layout, and naming
+
+- Keep the `.sln` or `.slnx` solution file at the repository root.
+- Put each application or library project under `src/<Product>.<Role>/`.
+- Put matching test projects under `tests/<Product>.<Role>.Tests/`.
+- Keep each `.csproj` inside its owning project directory.
+- Use PascalCase for namespaces, type names, folders that mirror namespaces, and `.cs` filenames.
+- Keep the main program entry in the native `Program.cs` file when applicable.
+- Place feature-owned services, models, and adapters inside the owning project.
+- Keep ASP.NET controllers and endpoints in their selected server project.
+- Store non-secret settings in the native `appsettings.json` owner when applicable.
+- Keep `bin/`, `obj/`, test results, and generated files out of version control.
+- Use structured console or approved provider logs, not tracked root log files.
+- Do not create competing `source/`, `src/`, and `lib/` trees for the same projects.
+- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared rules.

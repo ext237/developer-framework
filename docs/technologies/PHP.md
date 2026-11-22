@@ -184,3 +184,18 @@ Run `python3 tools/check_code_structure.py <changed-source-paths>` after code ch
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
+
+## File placement, directory layout, and naming
+
+- Use `src/` for PSR-4 autoloaded application classes in a standalone Composer project.
+- Map each namespace to one base path in `composer.json`.
+- Match each class name and file path, such as `src/Orders/OrderService.php`.
+- Put the web entry point in `public/index.php`. Keep the web root limited to `public/`.
+- Put server templates under `templates/` and approved non-secret config under `config/`.
+- Use `database/migrations/` for ordered SQL migrations when no framework owns them.
+- Put PHP tests under `tests/` with a matching feature or namespace path.
+- Keep build or generated data outside `src/` and `public/`.
+- Send service logs to the approved collector. Use a private runtime state path if files are required.
+- Never create a second `classes/`, `includes/`, or `lib/` tree for PSR-4 classes.
+- Use the Laravel guide instead of this generic layout when working in Laravel.
+- Follow [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for assets and logs.

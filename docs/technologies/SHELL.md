@@ -62,3 +62,18 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 ## Official reference
 
 [GNU Bash manual](https://www.gnu.org/software/bash/manual/)
+
+## File placement, directory layout, and naming
+
+- Put distributable command entry points in `bin/` and name them in lowercase kebab-case.
+- Keep maintenance-only shell scripts in `scripts/` with `.sh` extensions.
+- Put reusable sourced shell functions in one `lib/` owner when needed.
+- Keep safe shell test scripts in `tests/` and test fixtures under that owner.
+- Use `lowercase-kebab-case.sh` for sourced libraries and maintenance scripts.
+- Preserve a native interpreter extension when the chosen platform requires it.
+- Keep secrets out of tracked config and scripts.
+- Create temporary files in a secure OS temporary directory, never beside source.
+- On Unix, use XDG user directories or the service manager for state and logs.
+- Keep each published command small; move shared work into approved source modules.
+- Never create `shell/`, `bash/`, and `scripts/` as competing maintenance owners.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for directory ownership.

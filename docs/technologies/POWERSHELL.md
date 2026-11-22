@@ -62,3 +62,18 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 ## Official reference
 
 [PowerShell analyzer rules](https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules-recommendations)
+
+## File placement, directory layout, and naming
+
+- For modules, use one directory named `<ModuleName>/` for the module's sources.
+- Put `<ModuleName>.psm1` and `<ModuleName>.psd1` inside that module directory.
+- Keep exported functions in one `Public/` owner and private helpers in `Private/`.
+- Name exported function files using approved `Verb-Noun.ps1` names.
+- Put standalone maintenance commands under `scripts/` if they are not module commands.
+- Keep Pester tests under `tests/`, using `<Behavior>.Tests.ps1` names.
+- Keep manifest metadata, formatting definitions, and help files with the owning module.
+- Keep generated module packages and reports out of tracked source files.
+- Use platform-approved application state or log destinations for runtime diagnostics.
+- Do not create duplicate `Functions/`, `Commands/`, and `Public/` trees for exported commands.
+- Preserve the manifest's declared file paths and validate them before release.
+- Apply [`FILE_ORGANIZATION.md`](../standards/FILE_ORGANIZATION.md) for shared rules.

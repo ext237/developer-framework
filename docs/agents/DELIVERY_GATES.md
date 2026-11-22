@@ -49,3 +49,13 @@ Every implementation Issue moves through the following stages. Each stage has an
 10. G3 and G7 must execute applicable measurements and record their outcomes.
 11. G8 must reject an unapproved material performance regression.
 12. A missing required performance measurement must block acceptance.
+
+## File structure acceptance gate
+
+1. Confirm that each new file follows its technology naming and location rules.
+2. Reject duplicate folders that perform the same role.
+3. Reject new tracked logs, private uploads, or secrets in published paths.
+4. Run `python3 tools/check_project_layout.py` on the final tree.
+5. Require an independent review for native platform file conventions.
+6. Obtain human approval for exceptions or directory migrations.
+7. Block acceptance when a mandatory file organization check fails.

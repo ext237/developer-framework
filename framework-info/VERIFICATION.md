@@ -1,6 +1,6 @@
 # Package Verification Record
 
-**Version:** 1.0-review
+**Version:** 1.1-review
 
 ## Verified file checks
 
@@ -37,8 +37,8 @@ The package contains instructions, not an installed security test environment.
 
 ## Local verification results
 
-- The Python unit test suite passed 27 tests.
-- The writing checker passed 44 active Markdown files without warnings.
+- The Python unit test suite passed 36 tests.
+- The writing checker passed all 46 active Markdown files without warnings.
 - A clean copy without `framework-info/` passed direct tool checks.
 - The native source gate marked Swift, C#, PowerShell, shell, XAML, and Apple UI formats NOT VERIFIED.
 - The agent task steps remained in the correct sequence.
@@ -51,3 +51,14 @@ The package contains instructions, not an installed security test environment.
 No Xcode, Windows application, or PowerShell project was built in this check.
 No OS-specific security or accessibility tests ran.
 Full ASD-STE100 dictionary and grammar review remains open.
+
+## File organization update
+
+- All nineteen technology guides now identify native file and directory locations.
+- Shared rules cover names, images, fonts, tests, data, and log destinations.
+- Each technology guide identifies its source and test naming conventions.
+- The generic layout checker detects duplicate folder roles and case conflicts.
+- The checker blocks tracked runtime logs and real environment files.
+- Mixed native source owners require human review rather than automatic rejection.
+- Nine new layout tests cover valid and invalid directory layouts.
+- Native project layout still requires independent manual review.

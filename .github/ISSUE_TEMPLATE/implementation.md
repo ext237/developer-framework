@@ -61,3 +61,10 @@ Record the final commit, actual test results, reviewer findings, defects, and ow
 - Web resource loading, fonts, prefetch, and partial-page state, if affected:
 - CPU, memory, database, and network limits, if affected:
 - Migration, recovery, or SBOM checks required for release:
+
+## Planned file locations
+
+List every proposed new directory and its purpose.
+List new files, filenames, and the technology rules that control their placement.
+Identify existing locations that could serve the same purpose.
+Record the human approval for any structural exception.

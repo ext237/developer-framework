@@ -58,3 +58,12 @@ It adds CPU, memory, request, and data budgets to performance review.
 It adds explicit browser CSS, script, font, cache, and partial-update rules.
 It adds a JavaScript guide for projects that do not use TypeScript.
 All setup and maintenance instructions remain inside `framework-info/`.
+
+## File layout and naming update
+
+Version 1.1 adds one common file organization standard.
+Each of the nineteen technology guides specifies its native file locations.
+The new generic checker finds duplicate folder roles and case conflicts.
+It also checks selected runtime log and secret file locations.
+Native project layouts still need independent inspection.
+Research notes remain inside `framework-info/`.
