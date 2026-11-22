@@ -59,17 +59,27 @@
 
 [.NET documentation](https://learn.microsoft.com/en-us/dotnet/)
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Keep the `.sln` or `.slnx` solution file at the repository root.
-- Put each application or library project under `src/<Product>.<Role>/`.
-- Put matching test projects under `tests/<Product>.<Role>.Tests/`.
-- Keep each `.csproj` inside its owning project directory.
-- Use PascalCase for namespaces, type names, folders that mirror namespaces, and `.cs` filenames.
-- Keep the main program entry in the native `Program.cs` file when applicable.
-- Place feature-owned services, models, and adapters inside the owning project.
-- Keep ASP.NET controllers and endpoints in their selected server project.
-- Store non-secret settings in the native `appsettings.json` owner when applicable.
-- Keep `bin/`, `obj/`, test results, and generated files out of version control.
-- Use structured console or approved provider logs, not tracked root log files.
-- Do not create competing `source/`, `src/`, and `lib/` trees for the same projects.
+### Platform and toolchain rules
+
+- Keep each `.csproj` with its owning .NET project files.
+- Preserve names referenced by project files, MSBuild imports, namespaces, and resource metadata.
+- Use the exact `Directory.Build.props` or `Directory.Build.targets` names if those files exist.
+- Preserve native `.sln` or `.slnx` names when the solution uses them.
+- Follow the selected .NET application template and SDK output rules.
+- For a file-based .NET app, use its native entry-point form rather than inventing a `.csproj`.
+
+### Project conventions
+
+- Keep the solution file at the repository root when the project has one.
+- Place applications and libraries in `src/<Product>.<Role>/`.
+- Place tests in `tests/<Product>.<Role>.Tests/`.
+- Use PascalCase for type filenames, such as `OrderService.cs`.
+- Make namespace components match the approved project and folder names.
+- Keep the `Program.cs` entry point in its owning project when it exists.
+- Place web controllers and endpoint handlers in the server project.
+- Keep `appsettings.json` with the project that reads it. Never commit secrets.
+- Keep generated `bin/`, `obj/`, and test results out of tracked source.
+- Use structured logs or the approved platform log destination.
+- Do not duplicate one project across `src/`, `source/`, and `lib/`.

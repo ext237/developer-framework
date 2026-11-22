@@ -70,3 +70,26 @@ Full ASD-STE100 dictionary and grammar review remains open.
 - Confirm protected paths use the security and logging standards.
 - Confirm all nineteen technology guides retain their native layout rules.
 - Confirm layout checks pass with the maintenance directory removed.
+
+## Version 1.3 filename and placement checks
+
+- Confirm all nineteen guides distinguish platform rules from project conventions.
+- Confirm each guide defines specific filenames and file locations.
+- Confirm tool-owned files are not renamed to match a generic pattern.
+- Confirm native names for Laravel, Swift, PowerShell, and Windows UI.
+- Confirm React and Python conventions do not claim toolchain mandates.
+- Confirm no new agent-facing file organization document was created.
+- Confirm the generic checker still detects duplicate folder roles and case conflicts.
+- Confirm the project works without `framework-info/`.
+- Record tests run and the limits of native filename verification.
+
+## Version 1.3 verification results
+
+- All nineteen technology guides contain both filename rule types.
+- Every technology guide gives explicit file locations and naming examples.
+- The shared coding and delivery rules select the correct authority.
+- The checker flags an unclear filename suffix without blocking `New-Item.ps1`.
+- The complete Python test suite passed 43 tests.
+- The writing checker passed 48 Markdown files without mechanical violations.
+- Native build and package checks still require the corresponding tools.
+- Full ASD-STE100 vocabulary and grammar review remains unverified.

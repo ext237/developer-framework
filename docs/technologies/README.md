@@ -43,9 +43,15 @@ The independent reviewer must assess cohesion, nesting, duplicate logic, and cod
 
 ## File layout requirements
 
-Read the file ownership rules in `docs/standards/CODING.md` before placing new files.
-Each technology guide defines its preferred paths, names, and runtime data owners.
-Use the active platform's required layout when it differs from a generic example.
+Read the file ownership rules in `docs/standards/CODING.md` before placing files.
+Every technology guide has two file-placement sections:
+
+- **Platform and toolchain rules:** Follow required names, paths, and file formats.
+- **Project conventions:** Use these names when the toolchain permits a choice.
+
+For every new file, identify its owner, full path, and applicable naming rule.
+Preserve approved paths in an existing project when they meet native requirements.
+Check imports, routes, build metadata, and public contracts before a file move.
 Do not add competing asset directories or generic utility folders.
 Run `python3 tools/check_project_layout.py` after changing the file tree.
-The generic checker does not replace native layout inspection.
+Review the native filenames manually. The generic checker cannot verify them.

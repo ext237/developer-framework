@@ -152,15 +152,23 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Store standalone served pages under `public/`. Use `public/index.html` for the entry page.
-- Put directly served styles under `public/assets/styles/` and scripts under `public/assets/scripts/`.
-- Put directly served images under `public/assets/images/` and fonts under `public/assets/fonts/`.
-- Name page files with lowercase kebab-case, such as `account-settings.html`.
-- Keep reusable server-rendered templates in the server technology's template directory.
-- Keep template partials with their owning template group, not in a new public HTML folder.
-- Do not put private templates, configuration, logs, or server code under `public/`.
-- For a build tool, use its approved source tree. Keep its output separate from source.
-- Do not duplicate an asset across `images/`, `img/`, and `media/` directories.
-- Keep uploaded user files outside published static asset directories by default.
+### Platform and toolchain rules
+
+- The configured server or static site generator controls page routes and document entry points.
+- Preserve reserved filenames required by the configured server, such as `index.html` when used.
+- Preserve the template extension and placement required by the selected server renderer.
+- A build tool may place HTML entry files outside `public/`. Follow its approved configuration.
+
+### Project conventions
+
+- For a directly served site, place public pages under `public/`.
+- Use `public/index.html` as the site entry when that matches server configuration.
+- Name other static pages in lowercase kebab-case, such as `account-settings.html`.
+- Put directly served CSS in `public/assets/styles/` and JS in `public/assets/scripts/`.
+- Put directly served images in `public/assets/images/` and fonts in `public/assets/fonts/`.
+- Keep server-rendered templates and partials in the server technology's private template owner.
+- Keep application secrets, logs, server logic, and private uploads out of `public/`.
+- Keep generated HTML in the selected build output instead of source folders.
+- Do not add competing `img/`, `images/`, and `media/` asset folders.

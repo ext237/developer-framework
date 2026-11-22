@@ -125,17 +125,25 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- For an installable package, use `pyproject.toml` at the root and `src/<package_name>/`.
-- Use lowercase snake_case for Python packages and module files.
-- Put application features in subpackages with clear domain names.
-- Use `__init__.py` where the selected package structure requires it.
-- Put tests under `tests/` with `test_<behavior>.py` names and matching feature ownership.
-- Keep executable entry points under `src/<package_name>/__main__.py` or configured scripts.
-- Put command wrappers under `bin/` only when the packaging system requires them.
-- Store test fixture data under `tests/fixtures/` and never include production credentials.
-- Do not keep an additional importable package copy at the repository root.
-- Keep wheels, caches, virtual environments, and generated reports outside tracked source.
-- Send server logs to a collector and desktop or CLI logs to an OS state directory.
-- Use the active framework's native paths instead of these package defaults when required.
+### Platform and toolchain rules
+
+- Use `pyproject.toml` for modern Python packaging metadata when the selected build backend uses it.
+- Keep importable package and module names valid Python identifiers.
+- Name modules in lowercase, with underscores when needed, following PEP 8.
+- Keep required `__init__.py` files and package resource declarations consistent with packaging.
+- Preserve command entry points declared in project packaging metadata.
+
+### Project conventions
+
+- For installable packages, prefer `src/<package_name>/` over a second root package copy.
+- Use snake_case module files, such as `order_service.py`.
+- Group related features inside the package that owns them.
+- Put tests in `tests/` using `test_<behavior>.py`, such as `test_order_service.py`.
+- Keep safe fixtures in `tests/fixtures/`.
+- Use `<package_name>/__main__.py` for `python -m` entry when required.
+- Use package entry points instead of copied executable wrappers when possible.
+- Keep wheels, virtual environments, caches, and reports out of tracked source.
+- Use the approved service collector or OS state directory for runtime logs.
+- Follow the selected Python framework's native paths when it prescribes them.

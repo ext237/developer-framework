@@ -75,3 +75,13 @@ Common file ownership and naming rules now appear in `docs/standards/CODING.md`.
 Security and log locations are controlled by `SECURITY.md` and `LOGGING.md`.
 Technology guides remain the source for native paths and filenames.
 Existing layout checks continue to run without a separate organization document.
+
+## File naming and placement authority
+
+Version 1.3 separates platform requirements from project conventions.
+All nineteen technology guides now label these two rule types.
+The guides give concrete filenames and file locations for each role.
+Required build, route, package, and migration names take precedence.
+Existing approved layouts remain valid when they meet native requirements.
+Code review checks both required names and selected conventions.
+No new agent-facing standards document was added.

@@ -109,18 +109,24 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Keep standalone SQL migrations in `database/migrations/`, unless a framework owns them.
-- Use sortable migration names: `YYYYMMDDHHMMSS_change_description.sql`.
-- Use lowercase snake_case for migration name descriptions and SQL objects by default.
-- Keep seed data in `database/seeds/` only when the project needs repeatable seeds.
-- Keep checked-in shared queries in `database/queries/`, with names based on intent.
-- Keep schema-as-code in one approved `database/schema/` owner when this model applies.
-- Do not create `sql/`, `db/`, and `database/` as competing roots for the same purpose.
-- Follow Laravel's native migrations when working in Laravel.
-- Do not edit an applied migration; add a new migration with an approved order.
-- Keep test database fixtures under the test owner, never beside live user data.
-- Keep database data files, dumps, transaction logs, and backups outside the repository.
-- Keep generated migration reports in disposable test output, not migration source directories.
-- Record the DB engine and migration runner before choosing a filename extension.
+### Platform and toolchain rules
+
+- The chosen database engine controls identifier limits, quoting, and case behavior.
+- The selected migration runner controls recognized migration filenames and locations.
+- Preserve applied migration filenames and order. Never rename an applied migration.
+- Do not impose a generic timestamp pattern on Laravel, Flyway, or other migration runners.
+- Preserve schema object names used by approved public contracts.
+
+### Project conventions
+
+- For standalone SQL work without a native migration runner, use `database/migrations/`.
+- Name migrations with an ordered timestamp and purpose, such as `20261122143000_add_order_status.sql`.
+- Use lowercase snake_case for new SQL objects when the selected database permits it.
+- Put reusable queries in `database/queries/`, such as `recent_orders.sql`.
+- Put repeatable seed data in `database/seeds/` only when approved.
+- Use one schema owner, such as `database/schema/`, when schema-as-code applies.
+- Keep synthetic database fixtures with the owning test suite.
+- Keep database files, dumps, logs, and backups outside the source repository.
+- Avoid parallel `sql/`, `db/`, and `database/` owners.

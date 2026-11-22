@@ -117,17 +117,24 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Use one root `api/` directory for standalone versioned API contracts.
-- Put the primary OpenAPI contract in `api/openapi.yaml` when OpenAPI is used.
-- Put reusable external schemas in `api/schemas/` and safe examples in `api/examples/`.
-- Use lowercase kebab-case for contract filenames, such as `order-response.yaml`.
-- Keep handlers, policy checks, and serializers in the native server source tree.
-- Do not place server business logic inside `api/` contract files.
-- Keep API integration and authorization tests in the established `tests/` tree.
-- Keep generated clients under a dedicated generated-output owner, not beside hand-written code.
-- Put runtime API logs in the server technology's approved private log destination.
-- Do not create parallel `swagger/`, `openapi/`, and `api/` contract trees.
-- Preserve established public contract names and version paths without unapproved renames.
-- Follow the server technology's native route and handler naming requirements.
+### Platform and toolchain rules
+
+- An OpenAPI contract must use fields and references supported by its selected OpenAPI version.
+- Keep external paths and version identifiers unchanged unless the approved API contract permits a change.
+- A generator may require exact schema and output names. Check its configuration before renaming files.
+- Server routing systems may prescribe handler paths. Apply the server technology guide first.
+
+### Project conventions
+
+- Keep hand-authored API contracts in `api/`. Use one contract owner.
+- Name the primary contract `api/openapi.yaml` when the project uses OpenAPI.
+- Put shared schemas in `api/schemas/`, such as `order-response.yaml`.
+- Put safe examples in `api/examples/`, such as `create-order.json`.
+- Use lowercase kebab-case for hand-authored contract filenames.
+- Keep HTTP handlers and authorization code in the server source tree.
+- Keep API contract tests in the existing `tests/` owner.
+- Keep generated clients in a dedicated generated output directory.
+- Use the server platform's private log destination for API diagnostics.
+- Do not add parallel `swagger/`, `openapi/`, and `api/` contract roots.

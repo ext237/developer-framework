@@ -117,18 +117,26 @@ A missing parser or manual review is NOT VERIFIED, not PASS.
 
 https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Put JavaScript source under `src/` unless the selected framework requires another owner.
-- Use `src/main.js` for a single application entry when applicable.
-- Put feature-specific behavior in `src/features/<feature>/`.
-- Keep network clients in an approved service owner, such as `src/services/`.
-- Put genuinely shared logic in one `src/shared/` owner, not in several utility folders.
-- Name ordinary JavaScript files in lowercase kebab-case, such as `order-status.js`.
-- Put direct browser scripts under `public/assets/scripts/` only when there is no bundler.
-- Use `public/assets/` for URL-served static assets and `src/assets/` for imported assets.
-- Keep `package.json` and the approved lockfile at the package root.
-- Put tests beside their feature or in `tests/`. Use one convention across the project.
-- Keep generated bundles in `dist/` or the selected tool's output directory.
-- Never commit `node_modules/`, runtime logs, or generated temporary files.
-- Do not add `js/`, `scripts/`, and `src/` as competing application-code owners.
+### Platform and toolchain rules
+
+- Keep `package.json` at the package root when using a Node-compatible package manager.
+- Preserve the selected lockfile and the module format used by the runtime.
+- Use `.mjs` or `.cjs` when needed for explicit Node module formats.
+- Preserve entry-point filenames and export paths declared by the package or build tool.
+- Follow reserved route names and file suffixes of the active web framework.
+
+### Project conventions
+
+- Put hand-written application source in `src/` unless the platform owns another path.
+- Use `src/main.js` as the entry for a simple, standalone bundled app.
+- Place feature logic in `src/features/<feature>/`.
+- Keep HTTP clients in one `src/services/` owner when needed.
+- Keep reusable logic in one `src/shared/` owner, not competing helper folders.
+- Use lowercase kebab-case for ordinary files, such as `order-status.js`.
+- Name tests `order-status.test.js` beside the source or in `tests/`, per project policy.
+- Keep directly served scripts in `public/assets/scripts/` only for unbundled sites.
+- Use `public/assets/` for URL-served assets and `src/assets/` for imported assets.
+- Keep generated bundles in `dist/` or the configured build output.
+- Do not commit `node_modules/`, generated bundles, or runtime logs.

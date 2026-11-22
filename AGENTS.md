@@ -102,10 +102,11 @@ Include independent findings, open defects, remaining risks, and the authorized 
 
 1. Read the file ownership rules in `docs/standards/CODING.md`.
 2. Inspect the existing project tree and choose its approved owner.
-3. Apply the selected technology guides' exact folder and filename rules.
-4. Record the proposed path and purpose before creating a new file or directory.
-5. Do not introduce duplicate asset, image, source, helper, or log directories.
-6. Obtain human approval before changing established directory structures.
-7. Run `python3 tools/check_project_layout.py` after path changes.
-8. Have an independent reviewer confirm native conventions and all file moves.
-9. Stop when a required path check fails or a structural decision lacks approval.
+3. Identify required toolchain filenames and paths in the selected technology guides.
+4. Apply the guides' project naming conventions when the toolchain permits them.
+5. Record the proposed path, owner, and filename rule before creating a file.
+6. Do not introduce duplicate asset, image, source, helper, or log directories.
+7. Obtain human approval before changing established directory structures.
+8. Run `python3 tools/check_project_layout.py` after path changes.
+9. Have an independent reviewer confirm native conventions and all file moves.
+10. Stop when a required path check fails or a structural decision lacks approval.

@@ -79,7 +79,9 @@ No unchecked box or comment is a substitute for real execution evidence. Do not 
 
 ## File organization
 
-- [ ] New files follow the selected technology's naming and location rules.
+- [ ] Required toolchain filenames and paths remain valid.
+- [ ] New files use the technology guide's project naming conventions.
+- [ ] File moves update imports, routes, builds, and affected tests.
 - [ ] No duplicate source, test, asset, or log directory was introduced.
 - [ ] The layout checker ran and relevant native paths received independent review.
 - [ ] All approved moves updated imports, links, build rules, and tests.

@@ -59,17 +59,25 @@ Read `SWIFT.md` for Swift code. Read `SWIFTUI.md` when the UI uses SwiftUI.
 
 [Apple app security documentation](https://developer.apple.com/documentation/security/)
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Keep the application target in one project owner, such as `<AppName>/`.
-- Put the app entry in `<AppName>/<AppName>App.swift` when using SwiftUI.
-- Use `<AppName>/Features/<FeatureName>/` for feature-owned source files.
-- Put cross-feature components in `<AppName>/Shared/` only when needed.
-- Keep images and colors in the target's `Assets.xcassets` catalog.
-- Keep app resources, localization, and entitlements with the owning Xcode target.
+### Platform and toolchain rules
+
+- Preserve the Xcode target membership, build paths, app identifiers, and signing references.
+- Keep asset catalog set names stable when source code refers to them.
+- Keep localization resources and entitlements in the owning Xcode target.
+- Use the generated app entry and project file names required by the active target template.
+- Do not move files without checking Xcode project references and build results.
+
+### Project conventions
+
+- Place one app target under `<AppName>/` when starting a new project.
+- For SwiftUI apps, use `<AppName>/<AppName>App.swift` as the app entry convention.
+- Put feature sources in `<AppName>/Features/<FeatureName>/`.
+- Place reused components in `<AppName>/Shared/` only when reuse exists.
+- Use PascalCase for Swift type filenames, such as `OrderView.swift`.
+- Store named images and colors in the target's `Assets.xcassets`.
 - Put unit tests in `<AppName>Tests/` and UI tests in `<AppName>UITests/`.
-- Use PascalCase for Swift type filenames. Keep native asset names stable.
-- Store user documents, application data, and caches in their separate sandbox locations.
-- Use OS logging; do not write runtime logs into the application bundle or repository.
-- Do not make a new asset folder beside `Assets.xcassets` for equivalent images.
-- Keep Xcode's project groups aligned with actual disk paths where possible.
+- Store user data and caches in separate app sandbox locations.
+- Use OS logging. Do not write logs into the app bundle or repository.
+- Do not create a second image directory beside the asset catalog.

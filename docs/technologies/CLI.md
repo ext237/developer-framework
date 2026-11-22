@@ -101,19 +101,26 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Use `bin/` for distributed executable entry points when the runtime supports that layout.
-- Keep business logic in the language's approved source directory, not in a large launcher.
-- Use `scripts/` for build, maintenance, and developer-only commands.
-- Name cross-platform command entry points in lowercase kebab-case when supported.
-- Keep command tests under `tests/` with fixtures limited to a disposable test area.
-- Store command defaults in versioned non-secret config files with clear ownership.
-- Send routine command diagnostics to stderr and results to stdout.
-- Store persistent CLI logs and state in the OS-approved user or service directory.
-- On Linux, use XDG config, cache, and state locations where applicable.
-- On macOS, use the application's support or cache directory as applicable.
-- On Windows, use the approved application-data path rather than the install folder.
-- Never create a `logs/` folder beside an executable to hold real user logs.
-- Do not duplicate a published command in `bin/`, `scripts/`, and a source directory.
-- Keep generated reports in a user-selected output destination, not the source tree.
+### Platform and toolchain rules
+
+- The operating system and package manager control how published entry points are invoked.
+- Use the interpreter, entry-point metadata, or executable format required by the selected runtime.
+- Keep the approved command name stable because users and scripts may depend on it.
+- Use the native operating system locations for writable user or service state.
+
+### Project conventions
+
+- Place published wrapper commands in `bin/` only when the runtime uses that layout.
+- Place development and maintenance commands in `scripts/`.
+- Use lowercase kebab-case for portable command names when supported.
+- Keep business logic in the language's approved source owner.
+- Keep command tests in `tests/` and safe fixtures under that owner.
+- Store non-secret default settings with the selected package or app configuration.
+- Keep persistent logs outside the install directory and source tree.
+- Use XDG state and cache locations on Linux when applicable.
+- Use the app's support or cache directory on macOS when applicable.
+- Use the approved application-data directory on Windows.
+- Put generated reports in the user-selected output location.
+- Do not publish duplicate commands from `bin/`, `scripts/`, and source files.

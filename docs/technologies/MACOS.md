@@ -59,18 +59,25 @@ Read `CLI.md` and `SHELL.md` when the application installs command-line helpers.
 
 [macOS security documentation](https://developer.apple.com/documentation/security/)
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Keep each macOS application target under one owner, such as `<AppName>/`.
-- Place the app entry and windows under the established application target source tree.
-- Group feature files under `<AppName>/Features/<FeatureName>/` when needed.
-- Put reusable UI controls in one approved `Shared/` owner.
-- Store app icons, named images, and colors in `Assets.xcassets`.
-- Keep menu definitions and command handlers with the application layer.
-- Put each extension or helper in its own Xcode target. Do not mix target sources.
-- Put unit and UI tests in the corresponding Xcode test targets.
-- Use PascalCase for Swift source files and preserve native project filenames.
-- Store application support files under the approved Application Support location.
-- Store discardable caches in the approved cache directory.
-- Use OS logging or a managed private log destination outside the application bundle.
-- Do not store user data, logs, or writable state inside `.app` resources.
+### Platform and toolchain rules
+
+- Preserve Xcode target membership, bundle identifiers, signing references, and resource build settings.
+- Keep generated asset catalog names and resource references consistent with the target.
+- Keep each helper, extension, and app target separate when the Xcode project defines them.
+- Do not rename native project files, entitlements, or localization resources without updating build references.
+
+### Project conventions
+
+- Give each app target a single owner, such as `<AppName>/`.
+- Group workflow code under `<AppName>/Features/<FeatureName>/`.
+- Keep shared controls in one `Shared/` owner when needed.
+- Use PascalCase for Swift type filenames, such as `SettingsWindow.swift`.
+- Put named images and colors in the target's `Assets.xcassets`.
+- Keep menu and command code in the application layer.
+- Keep test source in the corresponding Xcode test target.
+- Put persistent data in the approved Application Support directory.
+- Put disposable data in the approved cache directory.
+- Use OS logging or a private managed log destination.
+- Never write runtime files inside an installed `.app` bundle.

@@ -63,16 +63,25 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 
 [PowerShell analyzer rules](https://learn.microsoft.com/en-us/powershell/utility-modules/psscriptanalyzer/rules-recommendations)
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- For modules, use one directory named `<ModuleName>/` for the module's sources.
-- Put `<ModuleName>.psm1` and `<ModuleName>.psd1` inside that module directory.
-- Keep exported functions in one `Public/` owner and private helpers in `Private/`.
-- Name exported function files using approved `Verb-Noun.ps1` names.
-- Put standalone maintenance commands under `scripts/` if they are not module commands.
-- Keep Pester tests under `tests/`, using `<Behavior>.Tests.ps1` names.
-- Keep manifest metadata, formatting definitions, and help files with the owning module.
-- Keep generated module packages and reports out of tracked source files.
-- Use platform-approved application state or log destinations for runtime diagnostics.
-- Do not create duplicate `Functions/`, `Commands/`, and `Public/` trees for exported commands.
-- Preserve the manifest's declared file paths and validate them before release.
+### Platform and toolchain rules
+
+- Use `.psm1` for a PowerShell script module and `.psd1` for a module manifest.
+- When a manifest is present, give it the same base name as its module directory.
+- Preserve file references declared inside the module manifest.
+- Use approved PowerShell verbs for published commands and exported functions.
+- Keep module imports compatible with the configured module path and naming.
+
+### Project conventions
+
+- Put each module in a single `<ModuleName>/` owner.
+- Name the script module `<ModuleName>.psm1`.
+- Add `<ModuleName>.psd1` only when module metadata or packaging needs it.
+- Use `Public/` for exported functions and `Private/` for internal helpers.
+- Name published function files `Get-Order.ps1` or another approved `Verb-Noun.ps1`.
+- Keep maintenance-only scripts in `scripts/`.
+- Place Pester tests in `tests/`, such as `Get-Order.Tests.ps1`.
+- Keep module help and formatting files with their owning module.
+- Use native state and log destinations. Do not store runtime logs in source.
+- Do not create parallel `Public/`, `Commands/`, and `Functions/` owners.

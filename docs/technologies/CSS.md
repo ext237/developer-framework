@@ -208,19 +208,26 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- For directly served CSS, use `public/assets/styles/`. Do not also create `public/css/`.
-- For bundled CSS, use `src/styles/` with one entry stylesheet for each approved bundle.
-- Put design tokens in `tokens.css` and shared resets or foundations in `base.css`.
-- Put shared component styles in `components/<component-name>.css` only when they need separate files.
-- Put route-only styles in `pages/<route-name>.css` only when the route has distinct styles.
-- Use lowercase kebab-case for stylesheet names. Do not use `style-new.css` or numbered copies.
-- Keep component CSS next to the component when the chosen UI build system uses colocation.
-- Do not create both `styles/` and `css/` as parallel owners for the same files.
-- Keep generated CSS in the build output. Never edit compiled CSS by hand.
-- Keep source maps and development artifacts out of public release output unless approved.
-- Select a file by ownership and loading needs, not by a new folder name.
-- Use `public/assets/images/` and `public/assets/fonts/` for directly served static files.
-- Use the bundler's imported asset owner when assets are part of a compiled bundle.
-- Name each asset for its purpose. Do not add numbered copies of the same image or font.
+### Platform and toolchain rules
+
+- The browser loads CSS from the URLs declared by HTML or the active build tool.
+- Preserve the exact filenames and import paths used by the approved build and page entry points.
+- CSS Modules and other tooling may prescribe filename suffixes. Use the selected tool's rule.
+- Generated CSS filenames belong to the build process. Do not edit them by hand.
+
+### Project conventions
+
+- For a site without a bundler, keep styles in `public/assets/styles/`.
+- For bundled styles, keep shared sources in `src/styles/`.
+- Use `tokens.css` for shared tokens and `base.css` for common foundations.
+- Use `components/<component-name>.css` for reusable component styles when needed.
+- Use `pages/<route-name>.css` for page-only styles when they need a separate file.
+- Name ordinary stylesheets in lowercase kebab-case, such as `order-form.css`.
+- Keep component CSS beside its owner when the UI project uses colocation.
+- Load critical CSS from the head and route-specific CSS as required by the performance standard.
+- Put directly served images and fonts in `public/assets/images/` and `public/assets/fonts/`.
+- Use the bundler's imported asset owner for compiled assets.
+- Avoid parallel `styles/` and `css/` folders serving the same purpose.
+- Do not create numbered copies such as `layout-final2.css`.

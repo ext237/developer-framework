@@ -185,18 +185,25 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Use `src/` for PSR-4 autoloaded application classes in a standalone Composer project.
-- Map each namespace to one base path in `composer.json`.
-- Match each class name and file path, such as `src/Orders/OrderService.php`.
-- Put the web entry point in `public/index.php`. Keep the web root limited to `public/`.
-- Put server templates under `templates/` and approved non-secret config under `config/`.
-- Use `database/migrations/` for ordered SQL migrations when no framework owns them.
-- Put PHP tests under `tests/` with a matching feature or namespace path.
-- Keep build or generated data outside `src/` and `public/`.
-- Send service logs to the approved collector. Use a private runtime state path if files are required.
-- Never create a second `classes/`, `includes/`, or `lib/` tree for PSR-4 classes.
-- Use the Laravel guide instead of this generic layout when working in Laravel.
-- When serving assets directly, use `public/assets/images/` and `public/assets/fonts/`.
-- Keep user uploads in a private storage owner rather than with versioned assets.
+### Platform and toolchain rules
+
+- Use the class-to-path and case mapping declared by PSR-4 when Composer autoloading uses PSR-4.
+- Name an autoloaded class file for its class, such as `OrderService.php`.
+- Preserve the namespace prefix and base directory configured in `composer.json`.
+- Keep `composer.json` at the Composer package root.
+- Follow framework-specific paths when a framework, such as Laravel, owns the file.
+
+### Project conventions
+
+- For standalone Composer applications, put autoloaded application classes in `src/`.
+- Put a public web entry in `public/index.php` when using a front controller.
+- Store private server templates in `templates/` and non-secret settings in `config/`.
+- Put independent SQL migrations in `database/migrations/` when no tool owns them.
+- Keep matching tests in `tests/`, such as `tests/Orders/OrderServiceTest.php`.
+- Keep static images and fonts in `public/assets/images/` and `public/assets/fonts/`.
+- Keep user uploads and runtime state in approved private storage.
+- Send server logs to the selected collector or private storage path.
+- Do not create parallel `classes/`, `includes/`, and `lib/` source roots.
+- Keep generated files and caches outside tracked application source.

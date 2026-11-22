@@ -63,16 +63,25 @@ Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
 
 [GNU Bash manual](https://www.gnu.org/software/bash/manual/)
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Put distributable command entry points in `bin/` and name them in lowercase kebab-case.
-- Keep maintenance-only shell scripts in `scripts/` with `.sh` extensions.
-- Put reusable sourced shell functions in one `lib/` owner when needed.
-- Keep safe shell test scripts in `tests/` and test fixtures under that owner.
-- Use `lowercase-kebab-case.sh` for sourced libraries and maintenance scripts.
-- Preserve a native interpreter extension when the chosen platform requires it.
-- Keep secrets out of tracked config and scripts.
-- Create temporary files in a secure OS temporary directory, never beside source.
-- On Unix, use XDG user directories or the service manager for state and logs.
-- Keep each published command small; move shared work into approved source modules.
-- Never create `shell/`, `bash/`, and `scripts/` as competing maintenance owners.
+### Platform and toolchain rules
+
+- Use the shell interpreter supported by the target operating system.
+- Keep the shebang consistent with the script's actual syntax and interpreter.
+- A published executable command does not require a `.sh` extension.
+- Preserve filenames referenced by launch scripts, packages, or service configuration.
+- Use native file permissions where scripts execute directly.
+
+### Project conventions
+
+- Place distributed command entry points in `bin/`.
+- Name published commands in lowercase kebab-case, such as `sync-orders`.
+- Put developer-only scripts in `scripts/`, such as `check-release.sh`.
+- Put reusable sourced functions in one `lib/` owner when needed.
+- Name sourced libraries in lowercase kebab-case, such as `log-output.sh`.
+- Put shell tests and synthetic fixtures under `tests/`.
+- Use secure OS temporary directories instead of writing temporary files in source.
+- Keep secrets out of scripts and tracked configuration.
+- Use XDG or service-managed locations for persistent state and logs on Unix.
+- Do not add competing `shell/`, `bash/`, and `scripts/` owners.

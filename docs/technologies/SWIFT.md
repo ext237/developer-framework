@@ -67,16 +67,23 @@
 
 [Swift documentation](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- For a Swift package, keep `Package.swift` at the package root.
-- Put target sources in `Sources/<TargetName>/` with the target name's exact case.
-- Put target tests in `Tests/<TargetName>Tests/` and name test files `<Type>Tests.swift`.
-- Keep bundled package resources under `Sources/<TargetName>/Resources/`.
-- Declare package resources using the active `Package.swift` target rules.
-- Use PascalCase for type filenames, such as `OrderRepository.swift`.
-- Group implementation by target and feature, not by several generic helper trees.
-- Keep one source owner for each package target. Do not duplicate target names.
-- Keep `.build/`, derived data, and compiled artifacts out of tracked source.
-- For Apple application targets, follow the iOS or macOS project layout instead.
-- Use unified logging or the approved OS data directory, not project-root log files.
+### Platform and toolchain rules
+
+- A Swift package uses a `Package.swift` manifest at the package root.
+- Swift Package Manager looks for target code in `Sources/<TargetName>/` by default.
+- Swift Package Manager looks for tests in `Tests/<TargetName>Tests/` by default.
+- If a target declares a custom path, use that declared path instead of the default.
+- Preserve target names and declared resource paths in `Package.swift`.
+
+### Project conventions
+
+- Use PascalCase type filenames, such as `OrderRepository.swift`.
+- Name a matching test file `OrderRepositoryTests.swift`.
+- Group code by feature inside each target rather than by generic helper folders.
+- Put package resources in `Sources/<TargetName>/Resources/` when configured there.
+- Declare resource processing or copying in the package manifest.
+- Keep `.build/` and other generated output out of tracked source.
+- For an app target, follow the iOS or macOS guide instead of this package layout.
+- Use OS logging or approved app state paths, not repository log files.

@@ -66,13 +66,22 @@
 
 [SwiftUI documentation](https://developer.apple.com/documentation/swiftui/)
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Keep SwiftUI views in the feature that owns their workflow.
-- Use `<Feature>View.swift` for feature views and `<Feature>ViewModel.swift` for approved view models.
-- Put shared controls in one `Shared/Components/` owner only when several features use them.
-- Keep state models, services, and persistence outside the view file when they contain business logic.
-- Keep view previews and snapshot tests with their source or native test target.
-- Use the application target's `Assets.xcassets` for named images and colors.
-- Do not create competing `UI/`, `Views/`, and `Screens/` roots for the same views.
-- Use native Xcode file locations for app resources and localization.
+### Platform and toolchain rules
+
+- SwiftUI does not require a filename ending in `View.swift` or `ViewModel.swift`.
+- Preserve actual Swift type, module, and Xcode target references when moving views.
+- Use the app target's asset and localization settings for referenced resources.
+- Follow the selected iOS or macOS target's native resource locations.
+
+### Project conventions
+
+- Keep each SwiftUI view with the feature that owns its user workflow.
+- Name feature views `<Feature>View.swift`, such as `OrderDetailView.swift`.
+- Name a view model `<Feature>ViewModel.swift` only when a view model is needed.
+- Put reusable controls in one `Shared/Components/` owner after actual reuse.
+- Keep domain rules, persistence, and permission checks outside presentation views.
+- Keep view-specific previews next to source and tests in the native test target.
+- Store named images and colors in the target's `Assets.xcassets`.
+- Do not add duplicate `UI/`, `Views/`, and `Screens/` roots.

@@ -52,11 +52,13 @@ Every implementation Issue moves through the following stages. Each stage has an
 
 ## File structure acceptance gate
 
-1. Confirm that each new file follows its technology naming and location rules.
-2. Reject duplicate folders that perform the same role.
-3. Reject new tracked logs, private uploads, or secrets in published paths.
-4. Run `python3 tools/check_project_layout.py` on the final tree.
-5. Require an independent review for native platform file conventions.
-6. Obtain human approval for exceptions or directory migrations.
-7. Block acceptance when a mandatory file organization check fails.
-8. Check imports and runtime behavior after an approved move or rename.
+1. Confirm each new path against required platform and toolchain rules.
+2. Confirm project naming conventions control optional names and locations.
+3. Check moved paths against imports, routes, build settings, and public contracts.
+4. Reject duplicate folders that perform the same role.
+5. Reject new tracked logs, private uploads, or secrets in published paths.
+6. Run `python3 tools/check_project_layout.py` on the final tree.
+7. Require an independent review for native platform file conventions.
+8. Obtain human approval for exceptions or directory migrations.
+9. Block acceptance when a mandatory file organization check fails.
+10. Check imports and runtime behavior after an approved move or rename.

@@ -24,6 +24,7 @@ ALIASES = (
     frozenset({'test', 'tests', '__tests__'}),
 )
 SUSPICIOUS_FILES = re.compile(r'(^|[-_.])(copy|final[0-9]*|old|temp|backup)([-_.]|$)', re.I)
+SUSPICIOUS_SUFFIX = re.compile(r'[-_.](new|tmp)$', re.I)
 
 
 def scan(root: Path) -> tuple[list[str], list[str], int]:
@@ -54,7 +55,8 @@ def scan(root: Path) -> tuple[list[str], list[str], int]:
                 failures.append(f'Case collision: {rel_dir / lower_names[key]} and {rel}')
             lower_names[key] = name
             checked += 1
-            if SUSPICIOUS_FILES.search(Path(name).stem) and name not in {'README.md'}:
+            if (SUSPICIOUS_FILES.search(Path(name).stem) or
+                    SUSPICIOUS_SUFFIX.search(Path(name).stem)) and name not in {'README.md'}:
                 reviews.append(f'Unclear filename: {rel}')
             if name in filenames and name.endswith('.log'):
                 if 'tests' not in rel_dir.parts and 'fixtures' not in rel_dir.parts:

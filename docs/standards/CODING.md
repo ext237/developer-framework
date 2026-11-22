@@ -130,31 +130,42 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 
 1. Inspect the repository tree before creating or moving a file or directory.
 2. Identify the runtime, build system, package manager, and deployment model.
-3. Apply the exact path and filename rules in the selected technology guides.
-4. Preserve an approved project layout when it meets the native tool requirements.
-5. Give each source file, test, document, asset, and generated file one owner.
-6. Use one directory for each responsibility. Do not add competing owner directories.
-7. Create a directory only when its first approved file needs that directory.
-8. Do not create a directory for work that is not in the approved task.
-9. Keep entry points small. Place reusable behavior with its owning feature.
-10. Keep HTTP transport, domain rules, authorization, and storage in their approved owners.
-11. Place shared code in one approved owner. Avoid competing `common/`, `helpers/`, and `utils/` trees.
-12. Keep tests with their owning feature or in the native test directory.
-13. Keep developer scripts separate from published command entry points.
-14. Keep configuration files in the native tool location. Do not commit live secrets.
-15. Keep generated output separate from source. Do not edit generated files by hand.
-16. Keep public assets separate from private uploads and runtime state.
-17. Name files for their purpose. Do not use `new`, `temp`, `final2`, or arbitrary dates.
-18. Follow the native naming and case rules for types, modules, assets, and tool files.
-19. Check for filename case conflicts before committing cross-platform source.
-20. Do not copy a file into several directories to avoid fixing an incorrect reference.
-21. Obtain human approval before changing a published path or established layout.
-22. Do not reorganize unrelated files as part of a small assigned task.
-23. Update imports, build settings, tests, and documentation after an approved move.
-24. Run `python3 tools/check_project_layout.py` after changing the file tree.
-25. Have an independent reviewer confirm native paths and unresolved findings.
+3. Read the selected technology guide before choosing a new filename or location.
+4. Apply the platform and toolchain rules before any project convention.
+5. Use the project convention when no platform rule controls the path.
+6. Preserve an approved layout when it meets the native tool requirements.
+7. Give each source file, test, document, asset, and generated file one owner.
+8. Use one directory for each responsibility. Do not add competing owner directories.
+9. Create a directory only when its first approved file needs that directory.
+10. Do not create a directory for work that is not in the approved task.
+11. Keep entry points small. Place reusable behavior with its owning feature.
+12. Keep HTTP transport, domain rules, authorization, and storage in their approved owners.
+13. Place shared code in one approved owner. Avoid competing `common/`, `helpers/`, and `utils/` trees.
+14. Keep tests with their owning feature or in the native test directory.
+15. Keep developer scripts separate from published command entry points.
+16. Keep configuration files in the native tool location. Do not commit live secrets.
+17. Keep generated output separate from source. Do not edit generated files by hand.
+18. Keep public assets separate from private uploads and runtime state.
+19. Name files for their purpose. Do not use `new`, `temp`, `final2`, or arbitrary dates.
+20. Follow the native naming and case rules for types, modules, assets, and tool files.
+21. Check for filename case conflicts before committing cross-platform source.
+22. Do not copy a file into several directories to avoid fixing an incorrect reference.
+23. Obtain human approval before changing a published path or established layout.
+24. Do not reorganize unrelated files as part of a small assigned task.
+25. Update imports, build settings, tests, and documentation after an approved move.
+26. Run `python3 tools/check_project_layout.py` after changing the file tree.
+27. Have an independent reviewer confirm native paths and unresolved findings.
 
-The selected technology guide controls native paths and filenames.
-An approved project directory map controls optional examples in a guide.
-Do not change required tool filenames to match a generic naming pattern.
-The layout checker cannot prove compliance with every native platform convention.
+**Platform and toolchain rules:** These rules keep builds, imports, routes, and package loading valid.
+A filename or path required by the selected tool has priority over our naming preference.
+
+**Project conventions:** These rules choose a consistent name when several names are valid.
+Use the technology guide's stated convention for every new file or directory.
+An existing approved project layout takes priority over a different optional example.
+Do not apply a generic pattern to a native name, such as `Package.swift` or `App.xaml`.
+
+Before creating or moving a file, record its full path, owner, purpose, and naming rule.
+Check the actual build and import configuration, not only the apparent folder names.
+Preserve public paths and applied migration filenames without an approved migration plan.
+The layout checker cannot prove native filename or path compliance.
+Request independent review of toolchain rules and project naming conventions.

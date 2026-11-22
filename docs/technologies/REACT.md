@@ -125,17 +125,26 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- For a standalone React application, keep application code under `src/`.
-- Use `src/features/<feature>/` for feature-owned components, state, queries, and tests.
-- Put reusable visual components in `src/components/` only when several features use them.
-- Keep local styles with their owning component or in the single approved styles owner.
-- Name component files in PascalCase, such as `OrderSummary.tsx`.
-- Name hooks with the `use` prefix and place them with their owning feature.
-- Keep route definitions in one approved routing owner; do not create competing `pages/` trees.
-- Follow the selected router's file-based conventions when it prescribes route locations.
-- Put URL-only static assets in `public/assets/` and imported assets under `src/assets/`.
-- Keep tests beside the components or in `tests/`; do not mix strategies per feature.
-- Keep `dist/`, `build/`, and framework-generated directories out of hand-edited source.
-- Avoid both `common/` and `shared/` when they contain equivalent components.
+### Platform and toolchain rules
+
+- React itself does not require particular folder names or component filenames.
+- Preserve reserved filenames and paths required by the selected router or build tool.
+- For Next.js App Router, keep route entry files named `page` and `layout` with approved extensions.
+- For Next.js Pages Router, follow the active `pages/` routes and their filenames.
+- Do not rename route files without checking URLs, imports, and build results.
+
+### Project conventions
+
+- For standalone React applications, put application code in `src/`.
+- Keep feature-owned components and state in `src/features/<feature>/`.
+- Put reused components in `src/components/` only after real cross-feature use.
+- Name component files in PascalCase, such as `OrderSummary.tsx` or `OrderSummary.jsx`.
+- Name hooks with `use`, such as `useOrderStatus.ts`.
+- Place tests beside the owner, such as `OrderSummary.test.tsx`, or in `tests/`.
+- Use one test-placement strategy throughout a feature.
+- Keep component-specific styles with the component or in the approved style owner.
+- Keep URL-served assets in `public/assets/` and imported assets in `src/assets/`.
+- Do not add a competing `pages/` tree when the router already owns routes.
+- Keep generated build files out of the authored `src/` tree.

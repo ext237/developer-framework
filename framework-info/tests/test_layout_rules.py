@@ -97,7 +97,9 @@ class LayoutChecks(unittest.TestCase):
         ]
         self.assertEqual(19, len(technology_guides))
         for path in technology_guides:
-            self.assertIn('## File placement, directory layout, and naming', path.read_text())
+            self.assertIn('## File names and file placement', path.read_text())
+            self.assertIn('### Platform and toolchain rules', path.read_text())
+            self.assertIn('### Project conventions', path.read_text())
 
     def test_env_file_fails(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

@@ -69,9 +69,11 @@ Do not treat a passing script as permission to start coding.
 
 1. Inspect the current source, test, asset, and configuration directories.
 2. Read the file ownership rules in `docs/standards/CODING.md` and the applicable technology guides.
-3. List each new file's path and responsibility before implementation.
-4. Search for existing files and folders with the same responsibility.
-5. Do not add a folder with a competing name or an unrelated file owner.
-6. Ask the project manager to approve any structural exception.
-7. Run `python3 tools/check_project_layout.py` after changing the file tree.
-8. Return any blocking path findings for correction before acceptance.
+3. Record the full path, file owner, and filename rule for each planned file.
+4. Check required toolchain filenames and paths before applying project conventions.
+5. Search for existing files and folders with the same responsibility.
+6. Do not add a folder with a competing name or an unrelated file owner.
+7. Confirm that existing imports, routes, and public paths remain valid.
+8. Ask the project manager to approve a rename or structural exception.
+9. Run `python3 tools/check_project_layout.py` after changing the file tree.
+10. Return any blocking path findings for correction before acceptance.

@@ -132,15 +132,24 @@ Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
 
-## File placement, directory layout, and naming
+## File names and file placement
 
-- Keep TypeScript source under `src/` unless the selected platform prescribes another path.
-- Use `src/features/<feature>/` for feature code and one approved shared-code owner.
-- Keep `tsconfig.json` at the package root or in a deliberate multi-package structure.
-- Configure `rootDir` and `outDir` so compiled files cannot overwrite source files.
-- Use lowercase kebab-case for ordinary `.ts` filenames.
-- Use `PascalCase.tsx` for React component files and keep tests with their feature or in `tests/`.
-- Keep `.d.ts` files next to their owning package or under one approved `types/` directory.
-- Put generated JavaScript and declarations in the approved build output.
-- Never create parallel `src/`, `source/`, and `lib/` trees for the same code.
-- Use native route and file conventions before applying these general rules.
+### Platform and toolchain rules
+
+- Keep `tsconfig.json` in the configured TypeScript project root when it is used.
+- Use `.ts` for TypeScript modules and `.tsx` for files that contain JSX.
+- Use `.d.ts` for declaration files and preserve package type entry paths.
+- Configure `rootDir` and `outDir` to keep generated files out of source.
+- Preserve source paths referenced by import aliases and package export mappings.
+- Apply framework-reserved route filenames before generic naming preferences.
+
+### Project conventions
+
+- Put authored TypeScript code in `src/` unless a selected framework owns the files.
+- Group feature code in `src/features/<feature>/`.
+- Use lowercase kebab-case for ordinary modules, such as `order-status.ts`.
+- Name React components in PascalCase, such as `OrderSummary.tsx`.
+- Name tests `order-status.test.ts` or `OrderSummary.test.tsx` beside their owner.
+- Keep hand-authored declarations with their package or one approved `types/` owner.
+- Keep generated JavaScript and declarations in approved build output.
+- Do not duplicate source trees across `src/`, `source/`, and `lib/`.
