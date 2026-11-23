@@ -106,3 +106,24 @@ The template no longer ships a root Prettier configuration.
 The root Git ignore rules exclude generic protected and temporary output only.
 Unneeded technology guides can be removed without stale links in the index or agent instructions.
 The verification suite checks this separation and tests removal of optional technology guides.
+
+## Version 1.6 guarded integration proposal
+
+- Defines seven mandatory CI check names, required evidence, and fail-closed behavior.
+- Restricts `main` integration to a verified pull request merged by an independent orchestration agent or an authorized human.
+- Blocks direct agent pushes to production and requires separate release approval.
+- Requires an approved, installed security testing framework before implementation.
+- Requires fresh secret and direct/transitive dependency scans on every pull request.
+- Moves optional HTTP scanner selection into the API technology guide.
+- Does not claim to enable GitHub branch protection or install missing CI tools.
+- Leaves the additional human setup and orchestration maintenance documentation for a later task.
+
+## Project map, dependency register, and lint review
+
+- Require a concise root `PROJECT_MAP.md` at project setup.
+- Implementers may update the map in their feature PR when approved paths or owners change.
+- Require orchestration or authorized human verification of the map after CI and QA pass.
+- Require a human-readable root `DEPENDENCY_REGISTER.md` for approved direct dependencies.
+- Use resolved lockfiles and a generated SBOM for transitive inventory.
+- Add an independent required `ci/lint` status. Keep merge protection fail-closed.
+- Do not copy uninitialized project records into the reusable template.

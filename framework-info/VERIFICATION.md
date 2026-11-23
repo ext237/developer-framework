@@ -128,3 +128,30 @@ They do not run a production build or prove full native formatter behavior.
 - The relative link scan found no unresolved local Markdown links.
 - All nineteen technology guides retain their naming and file placement sections.
 - Full native formatter and end-to-end application builds remain unverified.
+
+## Version 1.6 required CI and merge controls
+
+- Confirm that the seven named status checks are listed in one authoritative document.
+- Confirm that all implementing and reviewing agents are prohibited from pushing to `main`.
+- Confirm that only the assigned orchestration agent, or an authorized human fallback, can merge.
+- Confirm that the writer cannot approve the same change and independent models are preferred.
+- Confirm that no agent can push directly to production.
+- Confirm that a human request cannot override missing mandatory testing or QA.
+- Confirm that a missing security framework blocks work until approval and installation.
+- Confirm that secret scans and current dependency vulnerability scans are mandatory on every pull request.
+- Confirm that missing CI or branch protection blocks integration.
+- Confirm that a project copy without `framework-info/` retains every required instruction.
+
+These checks inspect the instructions. They do not verify live branch protection, installed scanners, or running CI in a new project.
+
+## Project records and required lint gate review
+
+- The local Python test suite passed 76 tests.
+- The active Markdown writing check passed 46 files with no mechanical violations.
+- The generic project layout scan passed.
+- Project setup creates `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` only for an actual project.
+- Implementers may update the map in their task branch after completing approved work.
+- The orchestration agent verifies map and register changes after CI and QA pass.
+- The new required `ci/lint` check is specified but not installed in a CI provider.
+- Branch protection and the required live scans have not been verified.
+- Native lint execution, independent review, and security test coverage remain unverified.

@@ -13,9 +13,10 @@ You supply the project requirements, source code, and build environment.
 3. Delete `framework-info/` **from the new repository only**. Keep it in this master template.
 4. Add your project's requirements, source code, test commands, and deployment procedures.
 5. Review the standards and remove unused technology guides if you prefer a smaller repository.
-6. Give your coding agent a bounded task with clear acceptance criteria. Direct it to [`AGENTS.md`](AGENTS.md).
+6. Set up root `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` for the new project, and configure required CI checks.
+7. Give your coding agent a bounded task with clear acceptance criteria. Direct it to [`AGENTS.md`](AGENTS.md).
 
-No initializer or project-specific configuration file is required to use these instructions.
+No special initializer is required. Project setup still requires the map, dependency register, and approved native tool configuration.
 
 ### Adding the standards to an existing project
 
@@ -23,6 +24,7 @@ Copy the applicable files into your repository and compare them with your curren
 Resolve conflicts with established project rules before using the new standards.
 Keep the root `AGENTS.md`, relevant guides, review procedures, and tools.
 Do not copy `framework-info/` into the working project.
+Create or reconcile `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` before assigning coding tasks.
 
 ## What's included
 
@@ -67,3 +69,9 @@ Each project still needs approved test tools, representative test environments, 
 A required test that cannot run must not be reported as passed.
 
 For template maintenance and the current verification limits, see [`framework-info/`](framework-info/).
+
+## Required repository protection before development
+
+Before implementing features, configure branch protection and real CI status checks for the selected technologies. Require pull requests, independent approval, and all checks in [`CI_REQUIRED_CHECKS.md`](docs/agents/CI_REQUIRED_CHECKS.md). A missing test runner or security scanner blocks acceptance. This template does not enable GitHub branch protection or install project-specific scanning tools. No agent may push directly to production.
+
+Detailed human setup, existing-project adoption, and orchestration-maintenance guides are planned separately.

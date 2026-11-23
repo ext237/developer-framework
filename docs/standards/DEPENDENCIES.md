@@ -38,6 +38,30 @@ Document each proposed addition in its GitHub Issue or an attached review record
 
 Do not use an unanswered request as approval.
 
+## Project dependency register
+
+1. During project setup, the orchestration agent creates `DEPENDENCY_REGISTER.md` at the project root. An authorized human does this when no orchestration agent exists.
+2. Start the file with a short explanation of its purpose, the source-of-truth lockfiles, and the limits of security review.
+3. List each approved direct third-party dependency, including build tools, external scripts, CI actions, and container images.
+4. Include development and test dependencies as well as runtime dependencies.
+5. For each entry, record the exact resolved version, scope, purpose, and official upstream URL. Record the last security review date in `YYYY-MM-DD` format (UTC), outcome, and evidence.
+6. Use an explicit `None` entry if the project has no approved direct third-party dependencies. Do not invent placeholder packages.
+7. Keep the register consistent with the selected technology's manifests and committed lockfiles. A version range alone is not a resolved installed version.
+8. Update affected register entries in the same feature PR as each approved addition, update, replacement, or removal. Remove obsolete entries when the dependency is removed.
+9. Keep the security review date tied to a real completed review. Do not advance the date solely because an unrelated PR ran.
+10. Run current vulnerability scans on every PR, regardless of whether the register changed. Keep actual scan time and evidence in CI results.
+11. Generate a machine-readable SBOM for the resolved dependency graph to cover transitive packages and verify that it matches the build.
+12. Use the lockfile and generated SBOM for the full installed inventory. Do not manually copy every transitive package into the human register.
+13. Never claim that a passing scan proves a package is virus-free or free of unknown vulnerabilities.
+14. Require the independent reviewer to compare affected entries with manifests, approvals, provenance, and scan evidence before merge.
+
+Use these column headings in the root register:
+
+| Name | Resolved version | Scope | Why needed | Official upstream URL | Last security review (UTC) | Result and evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+
+Use the review record or PR to retain detailed decisions. Link to it from the register.
+
 ## 3. Pin versions and restrict installation
 
 1. Pin dependencies with the selected lockfile method.
@@ -68,12 +92,13 @@ Do not use an unanswered request as approval.
 1. Review new versions for security impact before adoption.
 2. Record each added, removed, or upgraded package in the PR.
 3. Run approved dependency, static, and secret scans after changes.
-4. Test application behavior, authorization, and deployment compatibility.
-5. Record the actual scanner results and tested commit.
-6. Block a material vulnerability without an approved risk decision.
-7. Require new human approval for a material permission, scope, or package change.
-8. Prepare recovery before changing a database or cryptographic dependency.
-9. Reject unrelated upgrades without a documented task requirement.
+5. Update `DEPENDENCY_REGISTER.md` and the approved lockfiles in the same PR.
+5. Test application behavior, authorization, and deployment compatibility.
+6. Record the actual scanner results and tested commit.
+7. Block a material vulnerability without an approved risk decision.
+8. Require new human approval for a material permission, scope, or package change.
+9. Prepare recovery before changing a database or cryptographic dependency.
+10. Reject unrelated upgrades without a documented task requirement.
 
 **Official source:** https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html
 
@@ -85,3 +110,18 @@ Do not use an unanswered request as approval.
 4. Keep generated clients and build output separate from hand-edited source.
 5. Preserve native manifest and lockfile names defined by the selected technology guide.
 6. Confirm each approved build tool uses the selected technology's output and cache locations.
+
+## Recheck vulnerability disclosures before each merge
+
+1. Run the approved dependency vulnerability scanner for every pull request.
+2. Scan all direct and transitive dependencies, not only newly added packages.
+3. Include applicable build tools, runtime libraries, images, and CI actions.
+4. Refresh vulnerability intelligence during the run and record its source and age.
+5. Confirm that manifests, lockfiles, and deployed versions are represented.
+6. Review newly disclosed advisories even when no dependency file changed.
+7. Fail the required CI job on scanner errors, stale data, missing coverage, or blocking findings.
+8. Correct blocking findings and rerun the scan against the reviewed commit.
+9. Do not treat a dependency manifest diff review as a full current-vulnerability scan.
+10. Record the scan time, advisory source, tool version, findings, and review outcome.
+
+See `docs/agents/CI_REQUIRED_CHECKS.md` for the required job contract.

@@ -43,3 +43,15 @@ python3 tools/check_documentation.py AGENTS.md docs .github
 
 The checker detects selected mechanical writing problems.
 Independent review must check wording, technical meaning, and the official ASD-STE100 dictionary.
+
+## Mandatory merge protection setup
+
+1. Protect `main` before assigning any implementation task when the provider supports it. Otherwise, document the limitation and require supervised human integration.
+2. Require pull requests and an independent approval for the current changes.
+3. Configure all jobs in `docs/agents/CI_REQUIRED_CHECKS.md` as required status checks.
+4. Install and configure the approved test and security tools for the retained technologies.
+5. Run a deliberate failing pull request to verify branch protection or the supervised human rejection procedure.
+6. Keep production credentials behind a separate approved release pipeline.
+7. Stop implementation until all mandatory CI checks run and either platform protection or the documented supervised human integration process is verified.
+
+This package cannot enable branch protection automatically. A human administrator must confirm that the repository's GitHub plan and settings support the required rules. Do not use a manual checklist as a replacement for missing required status checks.
