@@ -30,8 +30,9 @@ class EnvironmentChecks(unittest.TestCase):
 
     def test_local_project_does_not_require_git(self) -> None:
         code, report = self.run_check("--workflow", "local")
-        self.assertEqual(code, 0)
-        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(code, 2)
+        self.assertEqual(report["status"], "NOT_VERIFIED")
+        self.assertFalse(any(item["check"] == "git" for item in report["checks"]))
 
     def test_missing_required_tool_is_not_verified(self) -> None:
         code, report = self.run_check("--require-tool", "missing-test-executable-xyz")

@@ -30,6 +30,9 @@ def inspect(root: Path, workflow: str, commands: list[str], paths: list[str],
         return results
     record("project", "PASS", f"Directory accessible: {root}")
 
+    if workflow == "local" and not (commands or paths or check_write or check_layout):
+        record("scope", "NOT_VERIFIED", "Select the project tools, installed paths, or checks to verify")
+
     if check_write:
         try:
             with tempfile.TemporaryFile(dir=root) as sample:
