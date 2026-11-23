@@ -7,7 +7,7 @@ This document defines the required checks. A project must connect each check to 
 ## 1. Verify the checks before starting work
 
 1. Identify the target repository, protected branch, CI provider, and required check names.
-2. Confirm that branch protection requires pull requests, independent approval, and all checks below.
+2. Confirm that branch protection requires pull requests, independent approval, and all checks below when the provider supports it. Otherwise, document the platform limitation and supervised gate.
 3. Confirm that each check has an installed, approved runner and the required test data.
 4. Confirm that the latest security, dependency, and secret scan tools can execute.
 5. Confirm that scans cover the actual project and selected technology dependencies.
@@ -50,9 +50,9 @@ A required check is complete only when its tools executed, evaluated the require
 8. Restrict CI tokens and secrets to the minimum permissions required for each job.
 9. Prevent an untrusted pull request from gaining deployment credentials or write access.
 10. Keep check configuration and workflow changes subject to independent review.
-11. Run a deliberate failure test to confirm that the protected branch rejects the merge.
+11. Run a deliberate failure test to confirm that the configured enforcement blocks acceptance. Where platform protection is unavailable, verify the supervised human rejection procedure.
 12. When server-side protection is unavailable, require a documented supervised human acceptance gate, verify all eight CI results, and record that direct pushes remain technically possible. Do not claim that agent instructions enforce branch protection.
-13. Require `ci/lint` as its own protected status check. A passing formatting job cannot stand in for a skipped linter.
+13. Require `ci/lint` as its own status check and protect it when the provider supports that control. A passing formatting job cannot stand in for a skipped linter.
 14. Verify that mapped paths exist. Block unauthorized changes to restricted paths.
 15. Make the dependency check verify register coverage, resolved versions, and approved review evidence after additions, updates, or removals.
 
