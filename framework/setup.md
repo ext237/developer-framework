@@ -22,6 +22,18 @@ Preserve valid answers and recorded decisions.
 Save the next action after each completed step.
 Resume there after side questions or a new session.
 
+## Adopt an existing project
+
+Use the same setup questionnaire and installation plan as for a new project, but begin with the existing project's evidence.
+
+1. Read existing `AGENTS.md`, local contributor instructions, layouts, language versions, formatter and linter settings, dependencies, build and test commands, and Git or release controls.
+2. Compare existing practices with applicable framework guidance. Preserve working platform-specific conventions, required filenames, public contracts, and current approval restrictions.
+3. Identify only the missing or useful guidance. Include the exact proposed file changes, overlaps with existing instructions, and any risks in the installation plan. Recommend gradual improvements for inconsistent legacy code, not a wholesale rewrite.
+4. Obtain approval for the plan before copying or editing files. Merge selected guidance with existing `AGENTS.md` deliberately; do not overwrite project policy or tooling by default.
+5. Verify selected installed files, links, executable prerequisites, and the project's own approved checks. Keep unresolved conflicts visible and do not claim the framework certifies existing code quality.
+
+A read-only adoption assessment stops after presenting the plan. The source repository's `maintenance/` directory is never part of a target-project installation.
+
 ## Validate answers
 
 Empty answers are unanswered. Choices marked none or human-only must appear alone.
