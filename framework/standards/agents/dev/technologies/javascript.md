@@ -108,7 +108,7 @@ Read `../security.md` and `../../../shared/performance.md`.
 
 ## Source structure check
 
-Run `python3 tools/check_code_structure.py <changed-source-paths>` after code changes.
+Run `python3 standards/shared/tools/check_code_structure.py <changed-source-paths>` after code changes.
 JavaScript function checks require the approved TypeScript parser.
 Do not install a parser without human project manager approval.
 A missing parser or manual review is NOT VERIFIED, not PASS.

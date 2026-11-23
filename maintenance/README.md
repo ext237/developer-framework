@@ -9,6 +9,7 @@ Start at [START_HERE](../START_HERE.md) and follow [selective setup](../framewor
 Reusable material belongs under framework:
 
 - [Configuration templates](../framework/config/README.md) support optional project-root settings.
+- [Shared tool catalog](../framework/standards/shared/tools/README.md) provides selectable checks and their prerequisites.
 - [Technology guide template](../framework/templates/technology-guide.md) supports setup for an unsupported technology.
 - [Architecture decision template](../framework/standards/shared/templates/architecture-decision.md) supports project technical decisions.
 

@@ -72,7 +72,7 @@ No unchecked box or comment is a substitute for real execution evidence. Do not 
 ## Documentation writing review
 
 - [ ] Apply ASD-STE100 Issue 9 to new human-readable text.
-- [ ] Run `python3 tools/check_documentation.py`.
+- [ ] Run `python3 framework/standards/shared/tools/check_documentation.py`.
 - [ ] Check technical words against the project glossary.
 - [ ] Complete an independent manual writing and meaning review.
 - [ ] Preserve all security rules, failure conditions, and approved behavior.

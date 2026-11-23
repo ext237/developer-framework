@@ -58,7 +58,8 @@ Split a complex requirement into separate statements without changing its meanin
 1. Read the shared documentation guide and approved project terminology.
    Consult the official standard when formal conformance is required.
 2. Run the selected documentation checker on changed documents from the project root.
-   In this source repository, use `python3 tools/check_documentation.py <paths>`.
+   In an installed project, use `python3 standards/shared/tools/check_documentation.py <paths>`.
+   In this source repository, use `python3 framework/standards/shared/tools/check_documentation.py <paths>`.
 3. Do a manual check of word choice, sentence structure, grammar, and technical terms.
 4. Compare all requirements with their approved source documents.
 5. Confirm that error cases, permissions, and exceptions did not change.

@@ -31,7 +31,7 @@ final class PhpStructureCheck
             if (!$entry->isFile() || !str_ends_with($path, '.php')) {
                 continue;
             }
-            if (preg_match('~/(vendor|node_modules|build|dist|\.git)/~', $path)) {
+            if (preg_match('~(^|/)(vendor|node_modules|build|dist|\.git)(/|$)~', str_replace('\\', '/', $path))) {
                 continue;
             }
             $files[] = $path;
@@ -49,7 +49,7 @@ final class PhpStructureCheck
         for ($i = $start + 1; $i < count($tokens); $i++) {
             $token = $tokens[$i];
             $value = self::text($token);
-            if (!$parameterOpened && is_array($token) && $token[0] === T_STRING) {
+            if (!$parameterOpened && is_array($token) && $token[0] === T_STRING && $name === '(anonymous)') {
                 $name = $value;
             }
             if ($value === '(') {

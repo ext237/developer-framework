@@ -13,7 +13,7 @@ GUIDES = (
     "swift.md", "swiftui.md", "ios.md", "macos.md",
     "csharp-dotnet.md", "windows.md", "shell.md", "powershell.md",
 )
-STRUCTURE = ROOT / "tools" / "check_code_structure.py"
+STRUCTURE = ROOT / "framework" / "standards" / "shared" / "tools" / "check_code_structure.py"
 
 
 class PlatformGuideTests(unittest.TestCase):

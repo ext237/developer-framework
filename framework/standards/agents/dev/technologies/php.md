@@ -113,7 +113,7 @@ Do not put trusted actor identity or permission decisions in an untrusted reques
 
 ## Function-size review
 
-1. Run `php tools/check_php_structure.php <changed-php-path>` before submitting a PHP change.
+1. Run `php standards/shared/tools/check_php_structure.php <changed-php-path>` before submitting a PHP change.
 2. Review a function that exceeds 60 physical source lines.
 3. Block acceptance when a function exceeds 120 lines without approved exception.
 4. Review functions with more than 15 detected branch points.
@@ -180,7 +180,7 @@ Use the approved static analyzer and independent human review as additional chec
 
 ## Source structure check
 
-Run `python3 tools/check_code_structure.py <changed-source-paths>` after code changes.
+Run `python3 standards/shared/tools/check_code_structure.py <changed-source-paths>` after code changes.
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.

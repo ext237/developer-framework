@@ -52,7 +52,7 @@
 7. Measure memory, CPU, latency, and thread pool pressure as applicable.
 8. Record SDK version, environment, exact commit, and observed results.
 9. Run the shared performance impact assessment on every source change.
-10. Run `tools/check_code_structure.py` and record C# as NOT VERIFIED without an approved analyzer.
+10. Run `standards/shared/tools/check_code_structure.py` and record C# as NOT VERIFIED without an approved analyzer.
 11. Require a separate review of method complexity and file responsibilities.
 
 ## Official reference

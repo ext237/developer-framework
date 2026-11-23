@@ -60,7 +60,7 @@
 6. Use Instruments or approved profiling tools when measurements are required.
 7. Record the tested toolchain, platform, commit, and actual test results.
 8. Run the shared performance impact assessment on every code change.
-9. Run `tools/check_code_structure.py` and record Swift as NOT VERIFIED until a reviewed Swift analyzer executes.
+9. Run `standards/shared/tools/check_code_structure.py` and record Swift as NOT VERIFIED until a reviewed Swift analyzer executes.
 10. Require an independent review of function length, branching, and cohesion.
 
 ## Official reference

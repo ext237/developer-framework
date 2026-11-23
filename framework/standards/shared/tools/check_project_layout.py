@@ -13,9 +13,9 @@ from pathlib import Path
 SKIP_DIRS = {
     '.git', '.venv', '.tox', '.mypy_cache', '.pytest_cache', '__pycache__',
     'node_modules', 'vendor', '.build', '.next', '.nuxt', '.idea', '.vscode',
-    'bin', 'obj', 'dist', 'build', 'DerivedData', 'coverage', '.turbo',
+    'obj', 'dist', 'build', 'DerivedData', 'coverage', '.turbo',
 }
-# Do not skip a root bin/ directory. It can contain reviewed CLI source.
+# Check bin/ directories because they may contain first-party CLI source.
 ALIASES = (
     frozenset({'img', 'images', 'image', 'pics', 'pictures'}),
     frozenset({'css', 'styles', 'style'}),
@@ -38,13 +38,8 @@ def scan(root: Path) -> tuple[list[str], list[str], int]:
     for dirpath, dirs, filenames in os.walk(root, followlinks=False):
         here = Path(dirpath)
         rel_dir = here.relative_to(root)
-        # Keep project bin/ and build-system project files when they are source.
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS or
-                   (d == 'bin' and here == root)]
-        # Keep Xcode resources, not build outputs.
-        if rel_dir.parts and rel_dir.parts[0] == 'maintenance':
-            continue
-        dirs[:] = [d for d in dirs if d != 'maintenance']
+        # Do not hide generic project directories based on a framework-specific name.
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
 
         names = dirs + filenames
         for name in names:
@@ -62,8 +57,11 @@ def scan(root: Path) -> tuple[list[str], list[str], int]:
                 if 'tests' not in rel_dir.parts and 'fixtures' not in rel_dir.parts:
                     if tracked is None or Path(rel) in tracked:
                         failures.append(f'Runtime log in source tree: {rel}')
-            if name in filenames and name == '.env' and (tracked is None or Path(rel) in tracked):
-                failures.append(f'Credentials file in source tree: {rel}')
+            if name in filenames and name == '.env':
+                if tracked is not None and Path(rel) in tracked:
+                    failures.append(f'Credentials file tracked in source tree: {rel}')
+                else:
+                    reviews.append(f'Review local credentials file: {rel}; confirm it is not published')
         parents[rel_dir] += dirs
 
     for parent, names in parents.items():
@@ -71,7 +69,7 @@ def scan(root: Path) -> tuple[list[str], list[str], int]:
         for aliases in ALIASES:
             overlap = lowercase & aliases
             if len(overlap) > 1:
-                failures.append(f'Duplicate directory roles under {parent}: {", ".join(sorted(overlap))}')
+                reviews.append(f'Review duplicate directory roles under {parent}: {", ".join(sorted(overlap))}')
         # Similar owners can be valid in a mixed-language workspace.
         for aliases in (
             {'src', 'source', 'sources'},

@@ -29,6 +29,8 @@ The writing agent cannot approve its own implementation.
 
 ## Supporting guides
 
+- [Shared tool catalog](../../shared/tools/README.md) for selected script checks and helper dependencies.
+
 Read [agent trust rules](../../shared/agent-security.md) before using tools or external sources.
 Read the applicable supporting guides before the assigned work.
 

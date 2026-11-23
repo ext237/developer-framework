@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-CHECKER = Path(__file__).resolve().parents[2] / 'tools' / 'check_project_layout.py'
+CHECKER = Path(__file__).resolve().parents[2] / 'framework' / 'standards' / 'shared' / 'tools' / 'check_project_layout.py'
 SPEC = importlib.util.spec_from_file_location('check_project_layout', CHECKER)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -26,13 +26,14 @@ class LayoutChecks(unittest.TestCase):
             self.assertEqual([], warnings)
             self.assertGreater(count, 0)
 
-    def test_two_image_folders_fail(self) -> None:
+    def test_two_image_folders_require_review(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / 'public' / 'img').mkdir(parents=True)
             (root / 'public' / 'images').mkdir()
-            errors, _, _ = MODULE.scan(root)
-            self.assertTrue(any('Duplicate directory' in error for error in errors))
+            errors, warnings, _ = MODULE.scan(root)
+            self.assertEqual([], errors)
+            self.assertTrue(any('duplicate directory roles' in finding for finding in warnings))
 
     def test_case_collision_fails(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -55,6 +56,16 @@ class LayoutChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / 'runtime.log').write_text('private')
+            errors, _, _ = MODULE.scan(root)
+            self.assertTrue(any('Runtime log' in error for error in errors))
+
+    def test_maintenance_named_directory_is_not_hidden(self) -> None:
+        """A generic checker must not skip user source named maintenance."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            folder_path = root / 'maintenance'
+            folder_path.mkdir()
+            (folder_path / 'runtime.log').write_text('private')
             errors, _, _ = MODULE.scan(root)
             self.assertTrue(any('Runtime log' in error for error in errors))
 
@@ -101,12 +112,13 @@ class LayoutChecks(unittest.TestCase):
             self.assertIn('### Platform and toolchain rules', path.read_text())
             self.assertIn('### Project conventions', path.read_text())
 
-    def test_env_file_fails(self) -> None:
+    def test_untracked_env_requires_review(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / '.env').write_text('NOT_A_REAL_SECRET=sample')
-            errors, _, _ = MODULE.scan(root)
-            self.assertTrue(any('Credentials' in error for error in errors))
+            errors, warnings, _ = MODULE.scan(root)
+            self.assertEqual([], errors)
+            self.assertTrue(any('local credentials file' in note for note in warnings))
 
 
 if __name__ == '__main__':

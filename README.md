@@ -29,7 +29,7 @@ Do not copy `maintenance/` into a working project. Existing code is not reformat
 | [`framework/standards/shared/templates/`](framework/standards/shared/templates/) | Document templates for requirements, tasks, QA, and security. |
 | [`framework/standards/shared/schemas/`](framework/standards/shared/schemas/) | Structured execution result formats. |
 | [`framework/standards/shared/`](framework/standards/shared/) | Shared trust, documentation, traceability, and testing instructions. |
-| [`tools/`](tools/) | Reusable project checks. |
+| [`framework/standards/shared/tools/`](framework/standards/shared/tools/) | Selectable shared checkers and their approved dependencies. |
 | [`.github/`](.github/) | Repository-maintenance workflows and reusable GitHub examples where applicable. |
 | [`framework/config/`](framework/config/) | Optional project-root configuration templates. |
 | [`maintenance/`](maintenance/) | Framework-maintenance instructions, tests, and records. |

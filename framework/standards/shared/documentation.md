@@ -13,7 +13,8 @@ Paths below are relative to the installed project root.
 | Implementation tasks | `docs/tasks/` | Document writer |
 | QA cases and regression suites | `docs/qa/` | Writer drafts; QA refines and executes |
 | Security checks and findings | `docs/security/` | Writer drafts; security refines and executes |
-| Agent instructions and reusable tools | `standards/agents/` | Supervisor coordinates setup |
+| Agent instructions | `standards/agents/` | Supervisor coordinates setup |
+| Reusable checkers | `standards/shared/tools/` | Supervisor selects them for each assigned role |
 | Shared guidance and templates | `standards/shared/` | Supervisor coordinates setup |
 
 Create a document folder when its first document is needed.

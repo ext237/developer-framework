@@ -10,14 +10,12 @@ import re
 import sys
 
 SECTION_NAMES = (
-    "Approved result",
-    "Requirement authority",
-    "Scope and prerequisites",
-    "Expected behavior",
-    "Testing and QA",
-    "Security and diagnostics",
-    "Completion evidence",
+    "Record",
+    "Scope",
+    "Dependencies",
     "Work estimate",
+    "Verification and handoff",
+    "Open Items",
 )
 PLACEHOLDER = re.compile(
     r"\b(?:TODO|TBD|TBC|fill\s+in|to\s+be\s+decided|not\s+yet\s+defined)\b",
@@ -32,9 +30,20 @@ def get_sections(content: str) -> dict[str, str]:
     """Return content under each second-level Markdown heading."""
     sections: dict[str, str] = {}
     current: str | None = None
+    fence: str | None = None
     for line in content.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(("```", "~~~")):
+            marker = stripped[:3]
+            if fence is None:
+                fence = marker
+            elif fence == marker:
+                fence = None
+            continue
+        if fence is not None:
+            continue
         if line.startswith("## "):
-            current = line[3:].strip()
+            current = line[3:].strip().casefold()
             sections[current] = ""
         elif current is not None:
             sections[current] += line + "\n"
@@ -46,12 +55,12 @@ def check_task(content: str) -> dict[str, object]:
     sections = get_sections(content)
     problems: list[str] = []
     for name in SECTION_NAMES:
-        text = sections.get(name, "").strip()
+        text = sections.get(name.casefold(), "").strip()
         if not text:
             problems.append(f"Missing or empty section: {name}")
         elif PLACEHOLDER.search(text):
             problems.append(f"Unresolved placeholder in: {name}")
-    estimate_section = sections.get("Work estimate", "")
+    estimate_section = sections.get("work estimate", "")
     found = ESTIMATE.search(estimate_section)
     estimate = int(found.group(1)) if found else None
     if estimate is None:
@@ -84,7 +93,12 @@ def main() -> int:
     if not args.task.is_file():
         print(f"TASK CHECK FAIL: file does not exist: {args.task}", file=sys.stderr)
         return 2
-    result = check_task(args.task.read_text(encoding="utf-8"))
+    try:
+        content = args.task.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as error:
+        print(f"TASK CHECK NOT VERIFIED: cannot read {args.task}: {error}", file=sys.stderr)
+        return 2
+    result = check_task(content)
     if args.json:
         print(json.dumps(result, indent=2))
     else:

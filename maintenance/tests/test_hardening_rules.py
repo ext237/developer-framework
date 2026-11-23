@@ -97,18 +97,23 @@ class HardeningRulesTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "Missing required instruction"):
             require("Only general advice remains.", ("human approval", "rollback"))
 
-    def test_project_copy_without_maintenance_folder(self) -> None:
-        """Check the actual copy-delete-use installation sequence."""
+    def test_selected_check_runs_without_framework_maintenance(self) -> None:
+        """Install one selected script without copying the complete catalog."""
         with tempfile.TemporaryDirectory() as temporary_directory:
             installed = Path(temporary_directory) / "project"
-            shutil.copytree(ROOT, installed, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-            shutil.rmtree(installed / "maintenance")
+            tool_dir = installed / "standards/shared/tools"
+            tool_dir.mkdir(parents=True)
+            shutil.copy2(
+                ROOT / "framework/standards/shared/tools/check_documentation.py",
+                tool_dir / "check_documentation.py",
+            )
+            docs = installed / "docs"
+            docs.mkdir()
+            (docs / "spec.md").write_text("# Simple specification\n\nDescribe one result.\n", encoding="utf-8")
             self.assertFalse((installed / "maintenance").exists())
-            self.assertTrue((installed / "tools/check_documentation.py").exists())
-            self.assertTrue((installed / "framework/standards/shared/agent-security.md").exists())
-            self.assertTrue((installed / "framework/standards/agents/dev/technologies/javascript.md").exists())
+            self.assertFalse((installed / "tools").exists())
             outcome = subprocess.run(
-                ["python3", "tools/check_documentation.py", "AGENTS.md", "framework/standards/agents/dev/technologies/javascript.md"],
+                ["python3", "standards/shared/tools/check_documentation.py", "docs/spec.md"],
                 cwd=installed, capture_output=True, text=True, check=False,
             )
             self.assertEqual(outcome.returncode, 0, outcome.stdout + outcome.stderr)
