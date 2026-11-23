@@ -33,7 +33,7 @@ class PlatformGuideTests(unittest.TestCase):
                 self.assertTrue(any(term in guide.lower() for term in ("authorize", "authorization", "permission")))
                 self.assertTrue(any(term in guide.lower() for term in ("approval", "approved")))
                 self.assertNotIn("profile-catalog", guide)
-                self.assertNotIn("framework-info", guide)
+                self.assertNotIn("maintenance", guide)
 
     def test_agent_instruction_selection(self) -> None:
         """Require task-specific Apple, Windows, and shell guide selection."""

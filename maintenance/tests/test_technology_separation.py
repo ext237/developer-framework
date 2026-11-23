@@ -69,7 +69,7 @@ class TechnologySeparationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             project = Path(folder) / 'project'
             shutil.copytree(ROOT, project, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-            shutil.rmtree(project / 'framework-info')
+            shutil.rmtree(project / 'maintenance')
             for path in (project / 'framework/standards/agents/dev/technologies').glob('*.md'):
                 if path.name not in ('python.md', 'README.md'):
                     path.unlink()

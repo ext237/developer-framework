@@ -94,7 +94,7 @@ class CodingStyleRules(unittest.TestCase):
             copy = Path(folder) / 'project'
             shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('__pycache__'))
             shutil.copy2(copy / 'framework/config/.editorconfig', copy / '.editorconfig')
-            shutil.rmtree(copy / 'framework-info')
+            shutil.rmtree(copy / 'maintenance')
             self.assertTrue((copy / '.editorconfig').exists())
             self.assertFalse((copy / '.prettierrc.json').exists())
             self.assertIn('## Identifier naming and code formatting',

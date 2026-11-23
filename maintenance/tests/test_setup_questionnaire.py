@@ -44,7 +44,7 @@ class SetupQuestionnaire(unittest.TestCase):
         for phrase in ('local-directory', 'Git', 'Git-with-CI', 'security', 'qa', 'doc-writer',
                        'human owners', 'transitive document', 'material plan changes', 'next action'):
             self.assertIn(phrase, setup)
-        self.assertFalse((ROOT / 'framework-info/PROJECT_SETUP.md').exists())
+        self.assertFalse((ROOT / 'maintenance/PROJECT_SETUP.md').exists())
 
     def test_referenced_markdown_files_exist(self):
         for path in (ROOT / 'framework').rglob('*.md'):

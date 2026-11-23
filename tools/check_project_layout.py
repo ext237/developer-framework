@@ -42,9 +42,9 @@ def scan(root: Path) -> tuple[list[str], list[str], int]:
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS or
                    (d == 'bin' and here == root)]
         # Keep Xcode resources, not build outputs.
-        if rel_dir.parts and rel_dir.parts[0] == 'framework-info':
+        if rel_dir.parts and rel_dir.parts[0] == 'maintenance':
             continue
-        dirs[:] = [d for d in dirs if d != 'framework-info']
+        dirs[:] = [d for d in dirs if d != 'maintenance']
 
         names = dirs + filenames
         for name in names:
