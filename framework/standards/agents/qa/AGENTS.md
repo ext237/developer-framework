@@ -38,3 +38,12 @@ Verify the source and test file relationship after path changes.
 Report an unapproved resource regression or failed accessibility criterion as a blocking finding.
 
 Use [authorization test data](../security/authorization-test-data.md) when testing permissions or protected data.
+
+## Select task guidance
+
+- Read [Testing and regression](testing.md) for test planning and acceptance.
+- Read [Accessibility](../../shared/accessibility.md) for user-facing checks.
+- Read [Performance](../../shared/performance.md) for performance-sensitive checks.
+
+Read the selected [technology guides](../dev/technologies/README.md) for the assigned implementation, contract, or test boundary.
+Use the handoff reading list to select relevant sections. Do not load the entire catalog.

@@ -2,7 +2,7 @@
 
 **Use when:** The PHP project uses Laravel.
 
-**Depends on:** `PHP.md` and the applicable `API.md` or `SQL.md` guidance.
+**Depends on:** `php.md` and the applicable `api.md` or `sql.md` guidance.
 
 ## Laravel component boundaries
 
@@ -73,8 +73,8 @@
 
 ## Trusted request and view boundaries
 
-1. Read `HTML.md` when Laravel views or forms are changed.
-2. Read `CSS.md` when Blade or frontend templates affect shared styles.
+1. Read `html.md` when Laravel views or forms are changed.
+2. Read `css.md` when Blade or frontend templates affect shared styles.
 3. Keep domain decisions in server services, not in Blade templates.
 4. Use trusted guards and policies before protected model reads and writes.
 5. Check the actor's capability for each target record and field separately.

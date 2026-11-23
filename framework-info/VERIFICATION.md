@@ -66,7 +66,7 @@ Full ASD-STE100 dictionary and grammar review remains open.
 ## Version 1.2 file placement checks
 
 - Confirm the removed organization document has no remaining references.
-- Confirm shared ownership controls exist in `docs/standards/CODING.md`.
+- Confirm shared ownership controls exist in `framework/standards/agents/dev/coding.md`.
 - Confirm protected paths use the security and logging standards.
 - Confirm all nineteen technology guides retain their native layout rules.
 - Confirm layout checks pass with the maintenance directory removed.

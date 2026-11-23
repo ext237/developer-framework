@@ -6,6 +6,12 @@ Performance is a design requirement, not a final optional optimization.
 Use current supported platform features when they meet compatibility and project needs.
 Do not claim performance gains without measured evidence.
 
+Use only sections applicable to the task and approved project policy.
+Record excluded checks with reasons in the verification plan.
+Git evidence uses commits and PRs. Directory evidence uses saved review records and manifests with content hashes.
+Run selected tools in the recorded environment, working directory, and installed location.
+Reuse existing approvals within their recorded scope.
+
 ## 1. Required impact assessment
 
 1. Assess performance before each source change and during independent code review.

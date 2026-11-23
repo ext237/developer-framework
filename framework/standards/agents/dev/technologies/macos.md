@@ -2,8 +2,8 @@
 
 **Use when:** Work changes a native Mac application, menu bar utility, extension, or helper process.
 
-Read `SWIFT.md` for Swift code. Read `SWIFTUI.md` for SwiftUI presentation.
-Read `CLI.md` and `SHELL.md` when the application installs command-line helpers.
+Read `swift.md` for Swift code. Read `swiftui.md` for SwiftUI presentation.
+Read `cli.md` and `shell.md` when the application installs command-line helpers.
 
 ## Desktop design and behavior
 

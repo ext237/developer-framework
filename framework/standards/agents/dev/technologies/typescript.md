@@ -85,7 +85,7 @@ TypeScript types do not validate values received from a network or file.
 
 ## Browser and service boundary rules
 
-1. Read `HTML.md` and `CSS.md` when TypeScript changes browser markup or styling.
+1. Read `html.md` and `css.md` when TypeScript changes browser markup or styling.
 2. Do not make client-side form checks the only validation or authorization rule.
 3. Treat record identifiers and permission flags from clients as untrusted.
 4. Require server authorization for each protected read and write.
@@ -103,7 +103,7 @@ TypeScript types do not validate values received from a network or file.
 5. Keep runtime validation and authorization boundaries during optimization.
 6. Record the result in the required performance impact assessment.
 
-Read `JAVASCRIPT.md` for browser script delivery and DOM-specific behavior.
+Read `javascript.md` for browser script delivery and DOM-specific behavior.
 
 ## Browser interaction and cache behavior
 
@@ -147,7 +147,7 @@ Refactor oversized functions or components before accepting the change.
 - Use `UPPER_SNAKE_CASE` only for deliberately shared fixed configuration constants.
 - Name Boolean fields for their true state and use clear unit suffixes, such as `timeoutMs`.
 - Use the approved project-local formatter configuration for indentation, quotes, and semicolons.
-- For TypeScript in a JavaScript toolchain, follow the formatter values in `JAVASCRIPT.md`.
+- For TypeScript in a JavaScript toolchain, follow the formatter values in `javascript.md`.
 - Preserve public discriminant values when they cross a data or protocol boundary.
 
 ### Verification

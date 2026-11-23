@@ -47,8 +47,8 @@ class RequiredGateRules(unittest.TestCase):
         self.assertIn('inadequate coverage blocks acceptance', setup)
 
     def test_current_dependency_and_secret_checks(self):
-        dep = document('docs/standards/DEPENDENCIES.md')
-        security = document('docs/standards/SECURITY.md')
+        dep = document('framework/standards/shared/dependencies.md')
+        security = document('framework/standards/agents/dev/security.md')
         self.assertIn('when dependencies change', dep)
         self.assertIn('direct and transitive', dep)
         self.assertIn('record its source and age', dep)
@@ -58,7 +58,7 @@ class RequiredGateRules(unittest.TestCase):
         preflight = document('framework/standards/agents/dev/task-preflight.md')
         self.assertIn('completed writing review', preflight)
         self.assertIn('supervisor coordinates infrastructure readiness', preflight)
-        for path in (GATES, 'framework/standards/agents/dev/implementation.md', 'docs/standards/GIT_WORKFLOW.md'):
+        for path in (GATES, 'framework/standards/agents/dev/implementation.md', 'framework/standards/agents/supervisor/integration.md'):
             self.assertIn('ci-checks.md', document(path))
 
     def test_platform_limitations_are_explicit(self):
@@ -68,7 +68,7 @@ class RequiredGateRules(unittest.TestCase):
     def test_native_scanner_choice_stays_with_technology(self):
         setup = document('framework/standards/agents/security/security-test-setup.md')
         self.assertNotIn('OWASP ZAP', setup)
-        self.assertIn('OWASP ZAP', document('docs/technologies/API.md'))
+        self.assertIn('OWASP ZAP', document('framework/standards/agents/dev/technologies/api.md'))
 
     def test_configuration_uses_selective_setup(self):
         config = document('framework-info/CONFIGURATION.md')

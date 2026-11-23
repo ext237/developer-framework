@@ -8,7 +8,7 @@ Read the approved task and applicable coding, security, logging, and testing sta
 Read every retained technology guide required by the affected files and active toolchain.
 Do not load guides for technologies that the project does not use.
 Read applicable accessibility guidance for user-facing changes.
-Read `docs/standards/PERFORMANCE.md` before every source-code change.
+Read `framework/standards/shared/performance.md` before every source-code change.
 Read dependency guidance when adding, updating, or installing components.
 Use [shared documentation](../../shared/documentation.md) for prose and comments.
 Setup resolves source-root references to the selected installed guides.

@@ -5,6 +5,12 @@
 Use WCAG 2.2 Level AA for applicable web interfaces.
 Use a stronger requirement when the approved project specification requires it.
 
+Use only sections applicable to the task and approved project policy.
+Record excluded checks with reasons in the verification plan.
+Git evidence uses commits and PRs. Directory evidence uses saved review records and manifests with content hashes.
+Run selected tools in the recorded environment, working directory, and installed location.
+Reuse existing approvals within their recorded scope.
+
 ## Interface rules
 
 1. Use native accessible controls where the active platform supports them.

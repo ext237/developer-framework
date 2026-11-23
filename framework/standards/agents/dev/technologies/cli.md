@@ -3,9 +3,9 @@
 **Use when:** The project contains command-line tools, maintenance scripts, or scheduled jobs.
 
 Read the matching language guide for each command implementation.
-Use `SHELL.md` for Bash, Zsh, or POSIX shell.
-Use `POWERSHELL.md` for PowerShell.
-Use `SWIFT.md` or `CSHARP_DOTNET.md` for compiled commands written in those languages.
+Use `shell.md` for Bash, Zsh, or POSIX shell.
+Use `powershell.md` for PowerShell.
+Use `swift.md` or `csharp-dotnet.md` for compiled commands written in those languages.
 
 ## Command contract
 

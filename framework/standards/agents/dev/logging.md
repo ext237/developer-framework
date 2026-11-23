@@ -2,6 +2,12 @@
 
 **Scope:** Application logs, security events, business audits, and test records.
 
+Use only sections applicable to the task and approved project policy.
+Record excluded checks with reasons in the verification plan.
+Git evidence uses commits and PRs. Directory evidence uses saved review records and manifests with content hashes.
+Run selected tools in the recorded environment, working directory, and installed location.
+Reuse existing approvals within their recorded scope.
+
 ## Record types
 
 - **Application log:** Diagnostic information about execution and errors.

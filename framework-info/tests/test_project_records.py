@@ -36,7 +36,7 @@ class ProjectRecords(unittest.TestCase):
         self.assertIn('restricted paths', role)
 
     def test_register_fields_and_maintenance(self):
-        dep = read('docs/standards/DEPENDENCIES.md')
+        dep = read('framework/standards/shared/dependencies.md')
         for term in ('DEPENDENCY_REGISTER.md', 'Resolved version', 'Why needed',
                      'Official upstream URL', 'Last security review (UTC)',
                      'Result and evidence', 'same feature PR', 'lockfiles'):
@@ -44,7 +44,7 @@ class ProjectRecords(unittest.TestCase):
                 self.assertIn(term, dep)
 
     def test_register_distinguishes_direct_and_transitive(self):
-        dep = read('docs/standards/DEPENDENCIES.md')
+        dep = read('framework/standards/shared/dependencies.md')
         self.assertIn('direct third-party', dep)
         self.assertIn('machine-readable SBOM', dep)
         self.assertIn('transitive', dep)

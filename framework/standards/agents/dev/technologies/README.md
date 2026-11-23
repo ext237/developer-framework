@@ -1,7 +1,7 @@
 # Technology Guide Index
 
 Read each guide that applies to the assigned code, tests, or interfaces.
-Technology guides add specific rules to the shared standards in `docs/standards/`.
+Technology guides add specific rules to the selected role and shared guides.
 
 ## Select retained guides
 
@@ -24,7 +24,7 @@ The independent reviewer must assess cohesion, nesting, duplicate logic, and cod
 
 ## File layout requirements
 
-Read the file ownership rules in `docs/standards/CODING.md` before placing files.
+Read the file ownership rules in `../coding.md` before placing files.
 Every technology guide has two file-placement sections:
 
 - **Platform and toolchain rules:** Follow required names, paths, and file formats.
@@ -40,7 +40,7 @@ Review the native filenames manually. The generic checker cannot verify them.
 ## Source naming and formatting
 
 Every technology guide identifies native identifier rules and project conventions.
-Read `docs/standards/CODING.md` for the shared style acceptance rules.
+Read `../coding.md` for the shared style acceptance rules.
 Use `.editorconfig` for shared text encoding and line endings.
 Use the selected technology guides for indentation and approved native formatter configuration.
 Use approved native formatter settings for braces, quotes, and line wrapping.
@@ -48,3 +48,19 @@ Run the language formatter and naming linter in check mode before review.
 Keep framework and generated symbol names unchanged without approved migration.
 Do not use style preferences from a previous agent session.
 A formatter pass does not prove that a name describes the correct behavior.
+
+## Installation and task reading
+
+Install only guides for the detected languages, frameworks, interfaces, and deployment platforms.
+Confirm supported versions, existing configuration, and approved conventions before tailoring rules.
+Resolve conditional dependencies only when their stated feature applies.
+Keep one authoritative guide. QA and security agents read its applicable test and boundary sections by link.
+The document writer reads relevant contracts when drafting affected requirements and checks.
+Examples show conventions. They do not authorize features, dependencies, or a project-wide refactor.
+Preserve native requirements and existing approved conventions. Apply selected defaults to new work.
+Record approved deviations and unresolved conflicts in the setup record.
+
+Commands in these source guides are examples run from the repository root.
+During installation, rewrite each command to the installed tool location and recorded execution environment.
+Run tools on the approved computer, agent workspace, or CI runner. An LLM cannot execute a script in memory.
+Record actual results and bind them to a Git revision or directory manifest with content hashes.

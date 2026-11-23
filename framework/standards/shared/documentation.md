@@ -111,8 +111,7 @@ Retain earlier evidence with its original revision.
 
 ## Retained writing and verification controls
 
-Read `docs/standards/DOCUMENTATION.md` and `docs/standards/TECHNICAL_TERMS.md` for prose and code comments.
-Setup resolves these source-root references to the selected installed guides.
+Read [writing rules](writing.md) and [technical terms](technical-terms.md) for prose and code comments.
 Run the installed documentation checker on changed Markdown files.
 Record the actual command, results, and independent writing review.
 Use the source authority and change control rules below when changing behavior or public contracts.

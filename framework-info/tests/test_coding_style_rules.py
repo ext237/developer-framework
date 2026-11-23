@@ -22,7 +22,7 @@ class CodingStyleRules(unittest.TestCase):
     def test_all_technology_guides_define_native_and_selected_names(self) -> None:
         for name in NAMES:
             with self.subTest(name=name):
-                source = (ROOT / 'docs/technologies' / f'{name}.md').read_text()
+                source = (ROOT / 'framework/standards/agents/dev/technologies' / f'{name.lower().replace(chr(95), chr(45))}.md').read_text()
                 section = source.split('## Identifier naming and code formatting', 1)
                 self.assertEqual(2, len(section))
                 rule = section[1].split('## File names and file placement', 1)[0]
@@ -37,10 +37,10 @@ class CodingStyleRules(unittest.TestCase):
         self.assertNotIn('indent_style', editor)
         self.assertNotIn('indent_size', editor)
         self.assertNotIn('*.{', editor)
-        self.assertIn('four spaces', (ROOT / 'docs/technologies/PHP.md').read_text())
-        self.assertIn('four spaces', (ROOT / 'docs/technologies/PYTHON.md').read_text())
-        self.assertIn('two-space', (ROOT / 'docs/technologies/SHELL.md').read_text())
-        self.assertIn('tab indentation for Makefile', (ROOT / 'docs/technologies/CLI.md').read_text())
+        self.assertIn('four spaces', (ROOT / 'framework/standards/agents/dev/technologies/php.md').read_text())
+        self.assertIn('four spaces', (ROOT / 'framework/standards/agents/dev/technologies/python.md').read_text())
+        self.assertIn('two-space', (ROOT / 'framework/standards/agents/dev/technologies/shell.md').read_text())
+        self.assertIn('tab indentation for Makefile', (ROOT / 'framework/standards/agents/dev/technologies/cli.md').read_text())
 
     def test_shared_editorconfig_contains_only_text_invariants(self) -> None:
         config = configparser.ConfigParser(interpolation=None)
@@ -53,7 +53,7 @@ class CodingStyleRules(unittest.TestCase):
 
     def test_formatter_values_are_located_in_selected_technology(self) -> None:
         self.assertFalse((ROOT / '.prettierrc.json').exists())
-        source = (ROOT / 'docs/technologies/JAVASCRIPT.md').read_text()
+        source = (ROOT / 'framework/standards/agents/dev/technologies/javascript.md').read_text()
         value = source.split('```json', 1)[1].split('```', 1)[0]
         data = json.loads(value)
         self.assertEqual(False, data['useTabs'])
@@ -74,7 +74,7 @@ class CodingStyleRules(unittest.TestCase):
         }
         for name, expected in samples.items():
             with self.subTest(name=name):
-                source = (ROOT / 'docs/technologies' / f'{name}.md').read_text()
+                source = (ROOT / 'framework/standards/agents/dev/technologies' / f'{name.lower().replace(chr(95), chr(45))}.md').read_text()
                 self.assertIn(expected, source)
 
     def test_shared_gate_cannot_silently_skip_missing_tools(self) -> None:
@@ -98,7 +98,7 @@ class CodingStyleRules(unittest.TestCase):
             self.assertTrue((copy / '.editorconfig').exists())
             self.assertFalse((copy / '.prettierrc.json').exists())
             self.assertIn('## Identifier naming and code formatting',
-                          (copy / 'docs/technologies/SWIFT.md').read_text())
+                          (copy / 'framework/standards/agents/dev/technologies/swift.md').read_text())
             self.assertIn('Stable coding style across agent sessions',
                           (copy / 'framework/standards/agents/dev/implementation.md').read_text())
 

@@ -2,7 +2,7 @@
 
 **Use when:** Work changes an iPhone or iPad application, extension, widget, or related target.
 
-Read `SWIFT.md` for Swift code. Read `SWIFTUI.md` when the UI uses SwiftUI.
+Read `swift.md` for Swift code. Read `swiftui.md` when the UI uses SwiftUI.
 
 ## Platform behavior
 

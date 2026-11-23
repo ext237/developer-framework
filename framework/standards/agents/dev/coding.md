@@ -4,6 +4,12 @@
 
 **Authority:** Approved project requirements define behavior. Technology guides define language syntax, naming forms, tools, and library-specific rules.
 
+Use only sections applicable to the task and approved project policy.
+Record excluded checks with reasons in the verification plan.
+Git evidence uses commits and PRs. Directory evidence uses saved review records and manifests with content hashes.
+Run selected tools in the recorded environment, working directory, and installed location.
+Reuse existing approvals within their recorded scope.
+
 ## Decision priorities
 
 Apply this order when requirements or design choices compete:
@@ -72,11 +78,11 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 9. Do not weaken security, correctness, accessibility, or reliability for speed.
 10. Prefer code that is efficient and understandable without needless abstractions.
 11. Require measured evidence and human approval for material tradeoffs.
-12. Follow `docs/standards/PERFORMANCE.md` for the assessment and review evidence.
+12. Follow `framework/standards/shared/performance.md` for the assessment and review evidence.
 
 ## Documentation and review
 
-1. Use the required ASD-STE100 writing process for authored text and comments.
+1. Use the approved ASD-STE100-inspired writing process for authored text and comments.
 2. Use the active technology guide for function and class documentation rules.
 3. Document exceptions only when they change the caller's required behavior.
 4. Keep public examples consistent with the actual interface.

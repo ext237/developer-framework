@@ -2,7 +2,7 @@
 
 **Use when:** Work includes `.sh` files, Bash scripts, Zsh scripts, or Unix shell commands.
 
-Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
+Read `cli.md` for command contracts, exit codes, safety, and background jobs.
 
 ## Interpreter and syntax
 

@@ -19,7 +19,8 @@
     },
     "technologies": {
       "question": "Which technologies does it use?",
-      // Supervisor fills detected languages and frameworks for confirmation.
+      // Supervisor fills languages, frameworks, interfaces, and deployment platforms for confirmation.
+      // Record versions and existing tool configuration in setup.detected_facts.
       "answer": []
     },
     "conventions": {
@@ -112,6 +113,8 @@
     "detected_facts": {},
     "document_paths": {},
     "human_owners": {},
+    // Record selected checks, commands, environments, owners, evidence, and refresh schedules.
+    // Include applicable accessibility targets, performance budgets, and logging destinations.
     "verification_plan": [],
     "installation_plan": [],
     "decisions": [],

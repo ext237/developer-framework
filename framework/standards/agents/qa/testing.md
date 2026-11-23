@@ -5,6 +5,12 @@
 Use local isolated environments as the primary test targets.
 Keep permanent QA definitions separate from test execution results.
 
+Use only sections applicable to the task and approved project policy.
+Record excluded checks with reasons in the verification plan.
+Git evidence uses commits and PRs. Directory evidence uses saved review records and manifests with content hashes.
+Run selected tools in the recorded environment, working directory, and installed location.
+Reuse existing approvals within their recorded scope.
+
 ## 1. Test definitions and traceability
 
 1. Give each requirement, QA case, and defect a stable ID.
