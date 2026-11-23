@@ -194,3 +194,12 @@ Check the actual build and import configuration, not only the apparent folder na
 Preserve public paths and applied migration filenames without an approved migration plan.
 The layout checker cannot prove native filename or path compliance.
 Request independent review of toolchain rules and project naming conventions.
+
+## Root project map
+
+1. Maintain a root `PROJECT_MAP.md` that identifies major directories, key instruction paths, and approved owners.
+2. Keep the map short and current. Do not use it as a second technology guide or full file inventory.
+3. Consult it before adding files or directories. Validate the existing owner before creating another one.
+4. Update it in the same feature PR when an approved change alters mapped paths or responsibilities.
+5. A map entry cannot authorize access to a restricted path. A restriction change needs human approval.
+6. Follow `docs/agents/ROLES.md` for initial ownership and final orchestration review.

@@ -1,79 +1,55 @@
-# OWASP Security Test Setup and Failure Procedure
+# Security Test Tool Setup and Failure Procedure
 
-**Use when:** A required OWASP ZAP test cannot start, authenticate, reach its target, or complete.
+**Scope:** Any required security test tool that is unavailable or cannot complete the approved test plan.
 
-Never substitute a proposed command for an executed scan.
-A missing required scanner is a failed security gate until the test can run.
+A missing required scanner is a failed security gate until the approved test runs and passes. Select the tools for the project's technologies and test risks. Do not install a preferred tool only because it is mentioned in an unrelated technology guide.
 
-## 1. Check the approved test requirements
+## 1. Select and check the tools
 
-1. Identify the required test cases and authorized target URL.
-2. Confirm that the target uses synthetic data in an isolated environment.
-3. Confirm that active scans will not affect production or irreversible operations.
-4. Check the approved scanner name, version, add-ons, and scan plan.
-5. Check whether the scanner is installed and can run on this machine.
-6. Check whether the target and scanner can communicate without unsafe network binding.
-7. Record missing programs, blocked access, and observed error messages.
+1. Read the security plan, required QA cases, and retained technology guides.
+2. Identify the application type, supported platforms, test framework, and protected data boundaries.
+3. Select tools that can test the required risks for that application and deployment model.
+4. Record the approved scanner names, versions, data sources, and required coverage.
+5. Confirm that the test host has the tools and required runtimes installed.
+6. Confirm that test targets use synthetic data and cannot damage production.
+7. Confirm that authenticated and denied test identities work where needed.
+8. Check that scanners can reach only approved targets with safe network bindings.
+9. Identify missing tools, permissions, or test access before implementation begins.
+10. Report missing prerequisites to the human project manager and stop affected work.
 
-## 2. Request installation approval
+No single scanner proves application security. Use the approved tests for authorization, input handling, data disclosure, dependencies, and platform-specific risks.
 
-1. Report the missing scanner to the human project manager.
-2. Provide the official OWASP ZAP download and setup links below.
-3. State the proposed version, installation method, and required dependencies.
-4. Explain which security gate will remain blocked until setup works.
-5. Obtain explicit approval before installing ZAP, Docker, or any new package.
-6. Follow `docs/standards/DEPENDENCIES.md` for dependency security review.
+## 2. Request approval for a missing tool
 
-Official installer: https://www.zaproxy.org/download/
+1. Explain which required test cannot run and why it blocks acceptance.
+2. Recommend suitable tools using the retained technology guides and official sources.
+3. State the proposed version, installation method, privileges, and extra dependencies.
+4. Review direct and transitive tool dependencies under `docs/standards/DEPENDENCIES.md`.
+5. Request explicit human project manager permission before installation.
+6. If installation is denied or unavailable, record FAIL and keep the gate blocked.
+7. Do not replace required testing with an agent's written assessment.
+8. Do not disable an existing security control to make a scanner run.
 
-Official setup guide: https://www.zaproxy.org/getting-started/
+## 3. Install and verify only after approval
 
-Official Automation Framework: https://www.zaproxy.org/docs/automate/automation-framework/
+1. Use the approved, authentic tool package or pinned container image.
+2. Verify its version, integrity, configuration, and required runtime.
+3. Restrict scanner credentials, control interfaces, and network access.
+4. Keep active scans inside an isolated, explicitly authorized environment.
+5. Do not expose local test services or scanner APIs to public interfaces.
+6. Do not change a local service to `0.0.0.0` solely to reach it from a scanner.
+7. Confirm that the approved scan plan loads and covers its assigned endpoints or files.
+8. Test the scanner's failure exit status before treating it as a CI requirement.
 
-## 3. Prepare the approved local scanner
+## 4. Run tests and record evidence
 
-1. Install the approved ZAP release using its official installer or approved container image.
-2. Use the approved scanner distribution for the selected test platform.
-3. Verify all required scanner runtimes before executing a scan.
-4. Use a pinned container digest when the project approves a container-based scanner.
-5. Restrict scanner API access to the local test operator.
-6. Do not expose the scanner control API to untrusted networks.
-7. Confirm the scanner starts and report its actual version.
-8. Confirm that the scan plan loads without a configuration error.
-9. Confirm that authenticated test accounts work before interpreting access findings.
+1. Record the exact source commit, approved test environment, tools, and versions.
+2. Execute the required security scans and direct authorization tests.
+3. Verify relevant permitted and denied behavior using safe test accounts.
+4. Record scanned paths, endpoints, fixtures, coverage limits, and actual exit codes.
+5. Record redacted findings and reference independent security review results.
+6. Set the required security status check to FAIL if a tool cannot execute or has insufficient coverage.
+7. Correct the problem and rerun affected tests against the latest commit.
+8. Stop acceptance until all required security checks actually pass.
 
-A scanner running inside a container does not share the host machine's loopback address.
-The scanner may not reach a host application bound to `127.0.0.1`.
-Do not change the application bind address to `0.0.0.0` as a workaround.
-Use an approved isolated topology, or run an approved native scanner against loopback.
-
-## 4. Run controlled security tests
-
-1. Verify that the application binds explicitly to `127.0.0.1` in local development.
-2. Verify that the application rejects an unapproved Host header.
-3. Run authenticated and unauthenticated API checks using synthetic actors.
-4. Run passive ZAP analysis against the approved target.
-5. Run active scans only when the target and endpoint list have explicit approval.
-6. Record the actual routes scanned and any routes that ZAP did not reach.
-7. Record scanner errors, warnings, exit codes, and report paths.
-8. Run separate authorization, CORS, field manipulation, SQL injection, and rebinding tests.
-9. Record the exact tested commit, test environment, and observed outcomes.
-
-An approved plan can use ZAP's `-cmd -autorun` option.
-Do not use a generic scan plan without confirmed application routes and test credentials.
-The exit code alone does not prove that protected endpoints were tested.
-
-## 5. Stop on failure
-
-1. Set the required security gate to FAIL when ZAP cannot run or cannot reach required endpoints.
-2. Keep failed setup output in the redacted QA evidence.
-3. Create a blocking defect or environment Issue with clear reproduction steps.
-4. Tell the human project manager which installation or access problem blocks the gate.
-5. Correct the environment without changing approved application security defaults.
-6. Run the affected checks again after the correction.
-7. Permit acceptance only after the required tests produce verified passing evidence.
-
-The approved project security policy can require additional tools or human penetration testing.
-ZAP does not replace unit, integration, API authorization, or manual security tests.
-
-**Official source:** https://www.zaproxy.org/docs/automate/automation-framework/
+Read `docs/agents/CI_REQUIRED_CHECKS.md` for required status check behavior.

@@ -18,7 +18,7 @@
 1. Create a separate branch or Git worktree for each writing agent.
 2. Do not let two agents modify one mutable checkout at the same time.
 3. Restrict each agent to the files and tools it needs.
-4. Keep ordinary implementation work off protected integration branches.
+4. Keep all implementation work off `main` and other protected integration branches.
 5. Make small commits that describe a complete change.
 6. Record the base commit and final commit SHA for review.
 7. Do not let an agent change branch protection or approval gates without separate authorization.
@@ -54,8 +54,10 @@
 4. Confirm that no required check has status NOT VERIFIED.
 5. Verify authorized approval before the merge.
 6. Record a platform limitation when GitHub cannot enforce a required gate.
-7. Use a documented supervised manual gate when automated enforcement is unavailable.
+7. When platform branch protection is unavailable, require all mandatory CI results and a documented supervised human merge decision. Explain that this is weaker than enforced branch protection.
 8. Do not claim that a manual rule is an enforced GitHub branch control.
+9. Follow `docs/agents/CI_REQUIRED_CHECKS.md` for the mandatory job names and evidence.
+10. Refuse any request to merge when tests or QA have not passed, including a human request.
 
 ## Release, migration, and recovery
 
@@ -83,3 +85,20 @@ A successful PR review does not certify the entire application.
 6. Run `python3 tools/check_project_layout.py` before requesting review.
 7. Record any remaining warnings and the independent layout review result.
 8. Reject new tracked runtime logs or generated build output.
+
+## Protected branch controls
+
+1. Protect `main` before agents start implementation when the provider permits it. Otherwise, document the limitation and establish a supervised human integration gate.
+2. Require pull requests and passing mandatory CI checks for every change.
+3. Require independent approval after the final reviewed change.
+4. Where supported, block direct pushes, force pushes, deletion, and bypass for all roles, including administrators.
+5. Prevent writing and reviewing agents from merging into `main`.
+6. Allow the designated orchestration agent to merge only after all gates pass.
+7. If no orchestration agent exists, reserve merge authority for an authorized human.
+8. Recheck check results and reviewer approvals against the final merge candidate.
+9. Do not merge when checks are missing, skipped, failed, or not verified.
+10. Do not weaken protection to complete a blocked merge.
+11. Keep production deployment rights separate from merge rights.
+12. No agent may push code directly to production.
+
+A protected branch rule needs an actual repository configuration. Documentation alone cannot enforce it.
