@@ -1,16 +1,18 @@
 # Framework standards references
 
-This file identifies the sources behind the framework's recommendations and where maintainers can check for updates. It is a reference index, not a second standards manual or project setup guide.
+This index lists sources used to check and update the framework's recommendations. It is not a second standards manual or setup guide.
+
+A reference does not prove that its source was consulted when the original rule was written. Check the guide and Git history for original decision evidence.
 
 ## Contents
 
-- [Code Syntax & Style Standards](#code-syntax-style-standards)
+- [Code Syntax and Style Standards](#code-syntax-and-style-standards)
 - [Project Structure Standards](#project-structure-standards)
-- [API & Architecture Standards](#api-architecture-standards)
+- [API and Architecture Standards](#api-and-architecture-standards)
 - [Product UX/UI Standards](#product-uxui-standards)
-- [Security & Privacy Standards](#security-privacy-standards)
-- [Performance & Reliability Standards](#performance-reliability-standards)
-- [Testing & Quality Standards](#testing-quality-standards)
+- [Security and Privacy Standards](#security-and-privacy-standards)
+- [Performance and Reliability Standards](#performance-and-reliability-standards)
+- [Testing and Quality Standards](#testing-and-quality-standards)
 - [Documentation Standards](#documentation-standards)
 
 ## How to use this file
@@ -25,7 +27,7 @@ Where a tool requires a name or location, that requirement overrides optional pr
 
 Formatter documentation does not select or pin a formatter version. Use the project's approved version and settings. Check documentation for that version before revising the standard.
 
-## Code Syntax & Style Standards
+## Code Syntax and Style Standards
 
 Sources for coding conventions, identifier naming, linters, and formatters.
 
@@ -116,7 +118,7 @@ The React organization guide is archived background, not a current requirement.
 - [.NET logging](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/logging)
 - [XDG user directories](https://specifications.freedesktop.org/basedir/)
 
-## API & Architecture Standards
+## API and Architecture Standards
 
 References for HTTP semantics, API contracts, and stable public interface identifiers.
 
@@ -152,7 +154,7 @@ Use a platform's guidance only when that platform applies.
 - [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 - [Microsoft Fluent 2 design guidance](https://fluent2.microsoft.design/get-started/design)
 
-## Security & Privacy Standards
+## Security and Privacy Standards
 
 Sources for protecting user data, enforcing permissions, reviewing application security, and managing supply-chain risks.
 
@@ -170,7 +172,7 @@ Sources for protecting user data, enforcing permissions, reviewing application s
 
 - [OWASP Software Supply Chain Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)
 
-## Performance & Reliability Standards
+## Performance and Reliability Standards
 
 Sources for performance measurements, browser responsiveness, resource budgets, and operational monitoring.
 
@@ -182,7 +184,7 @@ Sources for performance measurements, browser responsiveness, resource budgets, 
 - [MDN web performance reference](https://developer.mozilla.org/en-US/docs/Web/Performance)
 - [Google SRE monitoring guidance](https://sre.google/sre-book/monitoring-distributed-systems/)
 
-## Testing & Quality Standards
+## Testing and Quality Standards
 
 Sources for testing procedures, continuous integration, and reliable verification evidence.
 
