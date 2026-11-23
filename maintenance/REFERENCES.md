@@ -27,6 +27,8 @@ Where a tool requires a name or location, that requirement overrides optional pr
 
 Formatter documentation does not select or pin a formatter version. Use the project's approved version and settings. Check documentation for that version before revising the standard.
 
+This source index does not require GitHub CI or branch protections. The installing project selects its own workflow and enforcement controls. Laravel 12.x links illustrate that version's behavior, not a mandatory version for all projects.
+
 ## Code Syntax and Style Standards
 
 Sources for coding conventions, identifier naming, linters, and formatters.
@@ -36,7 +38,7 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 **Supports:** [`php.md`](../framework/standards/agents/dev/technologies/php.md), [`laravel.md`](../framework/standards/agents/dev/technologies/laravel.md), [`python.md`](../framework/standards/agents/dev/technologies/python.md).
 
 - [PHP-FIG PSR-12 code style](https://www.php-fig.org/psr/psr-12/)
-- [Laravel Pint formatter](https://laravel.com/docs/12.x/pint)
+- [Laravel 12.x Pint formatter](https://laravel.com/framework/docs/12.x/pint)
 - [Python PEP 8 style guide](https://peps.python.org/pep-0008/)
 - [Python Ruff formatter](https://docs.astral.sh/ruff/formatter/)
 
@@ -44,12 +46,12 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 
 **Supports:** [`javascript.md`](../framework/standards/agents/dev/technologies/javascript.md), [`typescript.md`](../framework/standards/agents/dev/technologies/typescript.md), [`react.md`](../framework/standards/agents/dev/technologies/react.md), [`css.md`](../framework/standards/agents/dev/technologies/css.md), [`html.md`](../framework/standards/agents/dev/technologies/html.md).
 
-- [JavaScript ESLint naming rule](https://eslint.org/docs/latest/rules/camelcase)
+- [JavaScript ESLint camelcase rule (frozen; optional project convention)](https://eslint.org/docs/latest/rules/camelcase)
 - [TypeScript ESLint naming convention](https://typescript-eslint.io/rules/naming-convention/)
 - [Prettier configuration options](https://prettier.io/docs/options)
 - [React Hooks rules](https://react.dev/reference/rules/rules-of-hooks)
 - [CSS Stylelint rules](https://stylelint.io/user-guide/rules/)
-- [HTML naming and style](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/HTML)
+- [MDN HTML code-example style (editorial reference)](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/HTML)
 
 ### Apple, .NET, and command-line tools
 
@@ -109,14 +111,14 @@ The React organization guide is archived background, not a current requirement.
 
 **Supports:** [`csharp-dotnet.md`](../framework/standards/agents/dev/technologies/csharp-dotnet.md), [`windows.md`](../framework/standards/agents/dev/technologies/windows.md), [`powershell.md`](../framework/standards/agents/dev/technologies/powershell.md), [`logging.md`](../framework/standards/agents/dev/logging.md).
 
-- [.NET namespace naming](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/namespaces/)
+- [.NET namespace organization](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/namespaces/overview)
 - [.NET file-based programs](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps)
-- [WinUI application project structure](https://learn.microsoft.com/en-us/windows/apps/tutorials/winui-notes/project)
+- [WinUI example project setup (tutorial, not a required layout)](https://learn.microsoft.com/en-us/windows/apps/tutorials/winui-notes/project)
 - [PowerShell module manifests](https://learn.microsoft.com/en-us/powershell/scripting/developer/module/how-to-write-a-powershell-module-manifest)
 - [PowerShell module files](https://learn.microsoft.com/en-us/powershell/scripting/developer/module/understanding-a-windows-powershell-module)
 - [Windows application data locations and permissions](https://learn.microsoft.com/en-us/windows/apps/develop/files/file-access-permissions)
 - [.NET logging](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/logging)
-- [XDG user directories](https://specifications.freedesktop.org/basedir/)
+- [XDG Base Directory Specification (data, config, cache, state)](https://specifications.freedesktop.org/basedir/latest/)
 
 ## API and Architecture Standards
 
@@ -152,7 +154,7 @@ WCAG contains measurable accessibility requirements. The other references provid
 Use a platform's guidance only when that platform applies.
 
 - [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
-- [Microsoft Fluent 2 design guidance](https://fluent2.microsoft.design/get-started/design)
+- [Microsoft Fluent 2 layout and spacing guidance](https://fluent2.microsoft.design/layout)
 
 ## Security and Privacy Standards
 
@@ -182,7 +184,7 @@ Sources for performance measurements, browser responsiveness, resource budgets, 
 
 - [web.dev Core Web Vitals](https://web.dev/articles/vitals)
 - [MDN web performance reference](https://developer.mozilla.org/en-US/docs/Web/Performance)
-- [Google SRE monitoring guidance](https://sre.google/sre-book/monitoring-distributed-systems/)
+- [Google SRE monitoring guidance (foundational background)](https://sre.google/sre-book/monitoring-distributed-systems/)
 
 ## Testing and Quality Standards
 
@@ -192,8 +194,8 @@ Sources for testing procedures, continuous integration, and reliable verificatio
 
 **Supports:** [`testing.md`](../framework/standards/agents/qa/testing.md), [`ci-checks.md`](../framework/standards/agents/supervisor/ci-checks.md), [`test-execution.md`](../framework/standards/shared/test-execution.md).
 
-- [GitHub Actions workflow paths](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
-- [OWASP Web Security Testing Guide](https://wstg.owasp.org/latest/)
+- [GitHub Actions workflow syntax (only for projects that choose GitHub CI)](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [OWASP Web Security Testing Guide, stable v4.2](https://wstg.owasp.org/v4.2/)
 
 ## Documentation Standards
 
@@ -203,7 +205,7 @@ Sources for the wording and structure of written framework instructions.
 
 **Supports:** [`writing.md`](../framework/standards/shared/writing.md), [`documentation.md`](../framework/standards/shared/documentation.md).
 
-The framework is inspired by ASD-STE100. The references do not establish formal compliance.
+The framework is inspired by ASD-STE100. The references do not establish formal compliance. The official downloads site may deny automated requests; a 403 response from a checker is not proof that the official resource was removed.
 
 - [ASD-STE100 official downloads](https://www.asd-ste100.org/STE_downloads.html)
 - [CommonMark specification](https://spec.commonmark.org/)

@@ -10,7 +10,7 @@ The supervisor builds the verification plan during setup and updates affected ch
 | Git without CI | Executed checks tied to the reviewed commit and independent approval |
 | Git with CI | Required CI results tied to the merge candidate and independent approval |
 
-CI is optional. The selected workflow determines where checks run.
+CI and branch protection are optional project-owner choices. The selected workflow determines where checks run. Do not create or change repository-level enforcement without approval.
 Use existing provider job names when suitable. Jobs may group checks if each result remains visible.
 Keep execution requirements proportional to the affected behavior.
 
@@ -44,8 +44,8 @@ Check actual execution, exit codes, coverage, and artifacts.
 Treat skipped, neutral, stale, or empty results as unverified when execution was required.
 Keep job credentials minimal and exclude production credentials from untrusted jobs.
 Verify a deliberate failing check blocks acceptance through the configured process.
-Protect the chosen integration branch when the provider supports protection.
-Record enforcement limitations and a supervised integration procedure when protection is unavailable.
+If the owner has chosen protected branches, verify the configured rules when the provider supports them.
+If protection is not selected or not available, record the approved review and integration procedure.
 Documented instructions do not enforce branch protection.
 
 ## Accept and release

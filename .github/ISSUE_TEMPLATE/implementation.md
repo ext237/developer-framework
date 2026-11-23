@@ -1,87 +1,30 @@
 ---
-name: Implementation task
-about: One approved, scoped, testable development result
+name: Framework change
+about: A focused change to this framework source repository
 ---
 
-# Implementation Task
+# Proposed framework change
 
-## Approved result
+## Problem or goal
 
-Describe one result that an independent reviewer can verify.
+Describe the observable problem, source requirement, or improvement.
 
-## Work estimate
+## Scope
 
-Estimated human work: 0 minutes
+Name affected framework files or responsibilities, including anything explicitly out of scope.
 
-State the reason for the estimate. Include implementation and tests.
-Return the task for splitting if the estimate exceeds 60 minutes.
+## Proposed correction
 
-## Requirement authority
+Describe the desired behavior. Prefer an existing guide or tool over creating a new one.
 
-Provide source paths, revisions, and requirement IDs.
+## Authorization
 
-## Scope and prerequisites
+Identify any effect on security, permissions, accessibility, or required verification. Obtain human approval before weakening a control.
 
-List dependencies, allowed files, and work that is excluded.
+## Relevant verification
 
-## Expected behavior
+Record checks appropriate to the actual change, if any. Do not require unrelated tests or GitHub enforcement.
 
-State successful behavior, errors, and forbidden operations.
+## Completion
 
-## Performance impact
-
-Describe expected effects on latency, data access, memory, network requests, and UI rendering.
-Record `NO MATERIAL IMPACT EXPECTED` or `MEASUREMENT REQUIRED` with a reason.
-For measurable work, state the benchmark workload, baseline or target, and acceptance limit.
-
-## Testing and QA
-
-List required automated tests, permanent QA case IDs, and human checks.
-
-## Security and diagnostics
-
-Identify affected trust boundaries, protected data, and safe log events.
-
-Record the expected Host, local bind address, and relevant permissions.
-
-List required injection, field manipulation, CORS, and DNS rebinding tests.
-
-Identify security-sensitive interface content and applicable accessibility review.
-
-Record each proposed dependency and its required human project manager approval.
-
-## Completion evidence
-
-Record the final commit, actual test results, reviewer findings, defects, and owner decision.
-
-## Risk and browser resource impact
-
-- Risk category and required independent checks:
-- New or changed data cache, retention, or secret exposure:
-- Web resource loading, fonts, prefetch, and partial-page state, if affected:
-- CPU, memory, database, and network limits, if affected:
-- Migration, recovery, or SBOM checks required for release:
-
-## Planned file locations
-
-List every proposed new directory and its purpose.
-List new files, filenames, and the technology rules that control their placement.
-Identify existing locations that could serve the same purpose.
-Record the human approval for any structural exception.
-
-## Language style and naming
-
-List affected languages and the relevant technology guides.
-Record the approved formatter, linter, version, configuration, and check commands.
-Identify public identifier changes and approved exceptions.
-Do not create source files when an essential style decision remains unresolved.
-
-## Verification readiness
-
-Link the existing setup verification and the checks assigned to this task.
-Record new gaps in tools, environment, permissions, or coverage.
-Identify independent reviewers and the integration authority.
-For CI projects, confirm applicable jobs and branch controls.
-Report missing required prerequisites with a recommended resolution.
-Continue independent work while the affected task awaits a decision.
-See `framework/standards/agents/supervisor/ci-checks.md`.
+Link the reviewed change and record remaining limitations.

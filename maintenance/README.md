@@ -2,6 +2,8 @@
 
 This directory contains information specific to maintaining and improving this repository, not instructions for using the framework in development or production projects.
 
+**This source repository has no mandatory GitHub enforcement.** GitHub Actions, branch protection, required status checks, and release gates are not prerequisites to framework maintenance or publication. Use focused checks and recorded review as appropriate to each change. The owner of a project installing the framework chooses that project's Git, CI, and protection settings.
+
 ## Updating framework instructions
 
 1. Identify the active rule, its purpose, and the correction needed.

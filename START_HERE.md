@@ -142,7 +142,7 @@ For each selected script, document its purpose, prerequisites, command, executio
 After installation, run `check_environment.py` using the target project's recorded workflow and required tools and paths. Select `--check-layout` only if its checker is installed. Verify installed tool versions, actual test execution, and required human approvals separately.
 Keep role-specific tools under that role's tools directory and reused tools under shared/tools.
 Reconcile imports and helper dependencies when relocating tools.
-For CI projects, verify required jobs and available branch protection.
+For projects using CI, verify the jobs the owner has selected. Check branch protection when the project owner has chosen it; never enable or alter GitHub enforcement without explicit authorization.
 Record platform enforcement gaps and the supervised acceptance process.
 Run selected checks inside the target project under its approved verification plan. Do not copy or execute `maintenance/tests/` there. Run scripts only where their required runtime and project files are available.
 For local or Git-only projects, record executed checks and independent acceptance.
