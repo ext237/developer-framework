@@ -71,7 +71,7 @@ class RequiredGateRules(unittest.TestCase):
         self.assertIn('OWASP ZAP', document('framework/standards/agents/dev/technologies/api.md'))
 
     def test_configuration_uses_selective_setup(self):
-        config = document('framework-info/CONFIGURATION.md')
-        self.assertIn('../framework/setup.md', config)
+        config = document('framework/setup.md')
+        self.assertIn('standards/asdst-project.jsonc', config)
         self.assertIn('unexecuted check passed', config)
         self.assertNotIn('Copy the package contents', config)

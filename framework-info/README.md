@@ -1,24 +1,27 @@
-# Framework Setup and Maintenance
+# Framework maintenance
 
-This directory contains sources and procedures for installing and maintaining ASD-STE instructions. Normal coding agents in installed projects do not need this directory.
+This directory contains maintenance procedures, tests, research notes, and historical records for the framework itself.
+Do not install this directory into a target project.
 
-## Start a project
+## Project setup sources
 
-1. Give the LLM the root [`START_HERE.md`](../START_HERE.md).
-2. Follow [the setup procedure](../framework/setup.md) to inspect the target repository and select applicable files.
-3. Read [`SETUP_DECISIONS.md`](SETUP_DECISIONS.md) for the approved setup behavior.
-4. Use [`standards_template.md`](standards_template.md) to create a complete guide for an unsupported technology.
-5. Take only required project resources from the catalog. Use [`sources/`](sources/) for generic project-root text configuration.
+Start at [START_HERE](../START_HERE.md) and follow [selective setup](../framework/setup.md).
+Reusable material belongs under framework:
 
-Do not copy this directory into the target project. Do not copy unrelated technology guides, checks, workflows, or templates.
+- [Configuration templates](../framework/config/README.md) support optional project-root settings.
+- [Technology guide template](../framework/templates/technology-guide.md) supports setup for an unsupported technology.
+- [Architecture decision template](../framework/standards/shared/templates/architecture-decision.md) supports project technical decisions.
 
-The setup agent must create `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` at the target root and obtain the authorized human's approval. The target project has its own `AGENTS.md`, `PROJECT_MAP.md`, `DEPENDENCY_REGISTER.md`, and `standards/asdst-project.jsonc`. The setup agent creates and validates those files from actual project evidence. No empty examples may be installed as if they are approved documents.
+The setup procedure controls resource selection, project records, approvals, and verification.
 
-The setup agent establishes the selected verification and review process and obtains approval for the plan.
-Inspect repository enforcement when Git or CI is selected. Record any platform limitations.
+## Maintenance records
 
-## Framework maintenance
+- [Update procedures and history](UPDATES.md)
+- [Setup design history](SETUP_DECISIONS.md)
+- [Migration audit](AGENT_MIGRATION.md)
+- [Layout research](LAYOUT_REFERENCES.md)
+- [Historical verification and limits](VERIFICATION.md)
 
-See [`UPDATES.md`](UPDATES.md) for recorded changes and [`VERIFICATION.md`](VERIFICATION.md) for the historical package audit and its limits.
-
-Verification records that describe earlier complete-template copying are historical. The active installation procedure is `framework/setup.md`.
+The tests directory verifies this framework. It is not a target project's application test suite.
+VERSION identifies the recorded package version.
+Historical records describe earlier layouts and policies. Use the active framework guides for current instructions.

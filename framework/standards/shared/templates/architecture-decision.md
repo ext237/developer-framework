@@ -1,6 +1,10 @@
-# Architecture Decision Record Requirements
+# Architecture decision template
 
 **Scope:** Approved technical decisions that affect architecture or public contracts.
+
+Use [shared documentation](../documentation.md) for writing, source authority, and review.
+Use the project's approved decision-record location and naming convention.
+If none exists, propose a location and naming convention in the setup record before creating records.
 
 ## Required content
 

@@ -96,6 +96,9 @@ QA and security agents refine technical test coverage.
 The developer decides unresolved product behavior.
 Record a disputed product interpretation once in Open Items and continue the remaining writing review.
 
+For architecture or public-contract decisions, use the [architecture decision template](templates/architecture-decision.md) when selected.
+Record the approved decision location and naming convention in the documentation index.
+
 ## Regression and evidence
 
 Maintain `docs/qa/regression.md` as the regression suite index.

@@ -7,6 +7,8 @@ Keep questions brief. Inspect available files before asking for facts the projec
 
 Confirm the target repository or accessible directory.
 Inspect existing instructions, languages, tools, conventions, permissions, and test commands.
+Record available repository, shell, network, and test access.
+Use isolated workspaces when concurrent writing or testing requires them.
 For Git projects, create a standards-startup branch. Use a distinct name if that branch already serves another task.
 For local directories, use a recoverable working copy.
 Copy the questionnaire to `standards/asdst-project.jsonc` before the interview.
@@ -61,6 +63,7 @@ Install selected resources under the target's `standards/`.
 | External components or dependency inventory | shared/dependencies.md |
 | Writing and terminology | shared/writing.md and shared/technical-terms.md |
 | Integration or release | agents/supervisor/integration.md |
+| Architecture or public-contract decisions | shared/templates/architecture-decision.md |
 
 Select technology guides from agents/dev/technologies/ and tools from the source tool catalog.
 Use the technology index to resolve language, framework, interface, and platform dependencies.
@@ -70,7 +73,8 @@ Treat risk selections as discovery input. Verify applicability before excluding 
 Use existing project conventions when selected and reliably observed.
 For inconsistent legacy code, record recommended conventions for future changes and flag any needed clarification.
 Preserve platform-required names and public contracts.
-Research authoritative sources for a missing technology guide before proposing it.
+Use the [technology guide template](templates/technology-guide.md) when a required guide is missing.
+Research authoritative sources before proposing the completed guide.
 
 Use the existing technology, workflow, role, risk, and dependency answers for these selections.
 Record concrete accessibility targets, performance budgets, logging destinations, and review schedules in decisions and verification_plan.
@@ -106,6 +110,10 @@ Keep role-specific tools under that role's tools directory and reused tools unde
 Reconcile imports and helper dependencies when relocating tools.
 For CI projects, verify required jobs and available branch protection.
 Record platform enforcement gaps and the supervised acceptance process.
+Run scripts only where their required runtime and project files are available.
+For local or Git-only projects, record executed checks and independent acceptance.
+A manual checklist cannot establish that an unexecuted check passed.
+Keep production credentials and release permission separate from routine agent work.
 A check that could not execute remains blocked.
 
 ## Complete and verify
