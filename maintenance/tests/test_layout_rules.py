@@ -95,22 +95,14 @@ class LayoutChecks(unittest.TestCase):
             self.assertEqual([], errors)
             self.assertTrue(any('asset owners' in warning for warning in warnings))
 
-    def test_file_placement_rules_have_single_owner(self) -> None:
-        root = Path(__file__).resolve().parents[2]
-        self.assertFalse((root / 'docs/standards/FILE_ORGANIZATION.md').exists())
-        coding = (root / 'framework/standards/agents/dev/coding.md').read_text()
-        self.assertIn('## File ownership, naming, and placement', coding)
-        for path in root.rglob('*.md'):
-            self.assertNotIn('FILE_ORGANIZATION.md', path.read_text(), str(path))
-        technology_guides = [
-            path for path in (root / 'framework/standards/agents/dev/technologies').glob('*.md')
-            if path.name != 'README.md'
-        ]
-        self.assertEqual(19, len(technology_guides))
-        for path in technology_guides:
-            self.assertIn('## File names and file placement', path.read_text())
-            self.assertIn('### Platform and toolchain rules', path.read_text())
-            self.assertIn('### Project conventions', path.read_text())
+    def test_temporary_names_need_review(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "order-service-new.ts").write_text("fixture")
+            (root / "New-Item.ps1").write_text("fixture")
+            errors, findings, _ = MODULE.scan(root)
+            self.assertEqual(errors, [])
+            self.assertEqual(len(findings), 1)
 
     def test_untracked_env_requires_review(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

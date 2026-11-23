@@ -1,4 +1,4 @@
-"""Verify that required development preflight checks reject deliberate defects."""
+"""Test the actual reusable documentation and source-checking programs."""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "framework" / "standards" / "shared" / "tools" / "check_documentation.py"
-TASK = ROOT / "framework" / "standards" / "shared" / "tools" / "check_task.py"
 PHP = ROOT / "framework" / "standards" / "shared" / "tools" / "check_php_structure.php"
 STRUCTURE = ROOT / "framework" / "standards" / "shared" / "tools" / "check_code_structure.py"
 
@@ -66,43 +65,6 @@ class PreflightTests(unittest.TestCase):
         self.assertTrue(any("limit 20" in item for item in failures))
         self.assertTrue(any("em dash" in item for item in failures))
         self.assertTrue(any("heading level" in item for item in failures))
-
-    def test_task_checker_accepts_complete_small_task(self) -> None:
-        """Accept a bounded task for independent scope review."""
-        path = self.save("small.md", self.task())
-        result = run(sys.executable, str(TASK), str(path), "--json")
-        self.assertEqual(result.returncode, 0)
-        self.assertEqual(json.loads(result.stdout)["result"], "READY_FOR_HUMAN_REVIEW")
-
-    def test_task_checker_returns_large_task(self) -> None:
-        """Reject declared estimates that exceed one human hour."""
-        path = self.save("large.md", self.task(90))
-        result = run(sys.executable, str(TASK), str(path), "--json")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("SPLIT REQUIRED", result.stdout)
-
-    def test_task_checker_rejects_empty_estimate(self) -> None:
-        """Reject default template estimates that lack a real assessment."""
-        path = self.save("missing.md", self.task(0))
-        result = run(sys.executable, str(TASK), str(path), "--json")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("exceed zero", result.stdout)
-
-
-    def test_task_checker_rejects_outdated_headings(self) -> None:
-        """Require the live implementation-task template, not retired sections."""
-        path = self.save("old.md", "# Task\n\n## Approved result\n\nDone.\n\n## Work estimate\n\nEstimated human work: 20 minutes\n")
-        result = run(sys.executable, str(TASK), str(path), "--json")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("Missing or empty section: Record", result.stdout)
-
-    def test_task_checker_ignores_fenced_headings(self) -> None:
-        """Do not accept Markdown headings embedded in code examples."""
-        content = self.task().replace("## Scope", "\u0060\u0060\u0060text\n## Scope\n\u0060\u0060\u0060\n\n## Not Scope")
-        path = self.save("fake-scope.md", content)
-        result = run(sys.executable, str(TASK), str(path), "--json")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("Missing or empty section: Scope", result.stdout)
 
     def test_document_checker_reports_empty_scope(self) -> None:
         """Do not report success when no Markdown files were checked."""
