@@ -88,7 +88,7 @@ A successful PR review does not certify the entire application.
 
 ## Protected branch controls
 
-1. Protect `main` before agents start implementation.
+1. Protect `main` before agents start implementation when the provider permits it. Otherwise, document the limitation and establish a supervised human integration gate.
 2. Require pull requests and passing mandatory CI checks for every change.
 3. Require independent approval after the final reviewed change.
 4. Where supported, block direct pushes, force pushes, deletion, and bypass for all roles, including administrators.
