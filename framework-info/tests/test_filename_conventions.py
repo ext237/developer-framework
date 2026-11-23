@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-GUIDE_DIR = ROOT / 'docs' / 'technologies'
+GUIDE_DIR = ROOT / 'framework/standards/agents/dev/technologies'
 NAMES = (
     'API', 'CLI', 'CSHARP_DOTNET', 'CSS', 'HTML', 'IOS',
     'JAVASCRIPT', 'LARAVEL', 'MACOS', 'PHP', 'POWERSHELL',
@@ -19,7 +19,7 @@ class FilenamePlacementRules(unittest.TestCase):
     def test_every_technology_has_both_rule_types(self) -> None:
         for name in NAMES:
             with self.subTest(technology=name):
-                source = (GUIDE_DIR / f'{name}.md').read_text()
+                source = (GUIDE_DIR / f'{name.lower().replace(chr(95), chr(45))}.md').read_text()
                 self.assertIn('## File names and file placement', source)
                 head, rest = source.split('### Platform and toolchain rules', 1)
                 tool_rules, conventions = rest.split('### Project conventions', 1)
@@ -40,20 +40,20 @@ class FilenamePlacementRules(unittest.TestCase):
         }
         for name, example in examples.items():
             with self.subTest(technology=name):
-                self.assertIn(example, (GUIDE_DIR / f'{name}.md').read_text())
+                self.assertIn(example, (GUIDE_DIR / f'{name.lower().replace(chr(95), chr(45))}.md').read_text())
 
     def test_optional_patterns_are_not_misrepresented(self) -> None:
         self.assertIn('React itself does not require',
-                      (GUIDE_DIR / 'REACT.md').read_text())
+                      (GUIDE_DIR / 'react.md').read_text())
         self.assertIn('For installable packages, prefer',
-                      (GUIDE_DIR / 'PYTHON.md').read_text())
+                      (GUIDE_DIR / 'python.md').read_text())
         self.assertIn('a module manifest',
-                      (GUIDE_DIR / 'POWERSHELL.md').read_text())
+                      (GUIDE_DIR / 'powershell.md').read_text())
         self.assertIn('The selected migration runner controls',
-                      (GUIDE_DIR / 'SQL.md').read_text())
+                      (GUIDE_DIR / 'sql.md').read_text())
 
     def test_shared_placement_and_review_are_explicit(self) -> None:
-        coding = (ROOT / 'docs/standards/CODING.md').read_text()
+        coding = (ROOT / 'framework/standards/agents/dev/coding.md').read_text()
         agent = (ROOT / 'framework/standards/agents/dev/implementation.md').read_text()
         gates = (ROOT / 'framework/standards/agents/supervisor/delivery-gates.md').read_text()
         self.assertIn('**Platform and toolchain rules:**', coding)

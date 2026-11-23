@@ -44,3 +44,15 @@ Check design, naming, error behavior, documentation, tests, file ownership, and 
 Verify implementation coverage against requirements and report performance impacts and measurements.
 Record findings with file, line, or test references.
 A failed review blocks acceptance until the correction is verified.
+
+## Select task guidance
+
+- Read [Coding and file ownership](coding.md) for implementation or code review.
+- Read [Security controls](security.md) for affected trust boundaries.
+- Read [Logging](logging.md) when diagnostics or audit records change.
+- Read [Performance](../../shared/performance.md) for source changes.
+- Read [Accessibility](../../shared/accessibility.md) for user-facing changes.
+- Read [Dependencies](../../shared/dependencies.md) when adding or reviewing external components.
+
+Read the selected [technology guides](technologies/README.md) for the assigned implementation, contract, or test boundary.
+Use the handoff reading list to select relevant sections. Do not load the entire catalog.

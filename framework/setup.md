@@ -50,10 +50,21 @@ Install selected resources under the target's `standards/`.
 | qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
 | security | agents/security/AGENTS.md, security-test-setup.md, and templates/security.md |
 | agent-tools risk | agents/security/agent-input-checks.md |
-| Test execution by any role | shared/test-execution.md |
+| Test execution by any role | shared/test-execution.md and shared/schemas/test-result.schema.json |
+| Permission or protected-data tests | agents/security/authorization-test-data.md |
 | Supervisor acceptance | agents/supervisor/delivery-gates.md and ci-checks.md |
+| Implementation or code review | agents/dev/coding.md and shared/performance.md |
+| Protected operations or trust boundaries | agents/dev/security.md and agents/security/review.md |
+| Diagnostics or audit records | agents/dev/logging.md |
+| Functional testing and regression | agents/qa/testing.md |
+| User-facing output | shared/accessibility.md and applicable interface technology guides |
+| External components or dependency inventory | shared/dependencies.md |
+| Writing and terminology | shared/writing.md and shared/technical-terms.md |
+| Integration or release | agents/supervisor/integration.md |
 
-Select relevant general standards, QA definitions, technology guides, and tools from the remaining source catalogs.
+Select technology guides from agents/dev/technologies/ and tools from the source tool catalog.
+Use the technology index to resolve language, framework, interface, and platform dependencies.
+Record supported versions, native configuration, and approved style in detected_facts and decisions.
 Include security, accessibility, and performance guidance needed by the actual change, even when a specialist role is human.
 Treat risk selections as discovery input. Verify applicability before excluding a check.
 Use existing project conventions when selected and reliably observed.
@@ -61,6 +72,9 @@ For inconsistent legacy code, record recommended conventions for future changes 
 Preserve platform-required names and public contracts.
 Research authoritative sources for a missing technology guide before proposing it.
 
+Use the existing technology, workflow, role, risk, and dependency answers for these selections.
+Record concrete accessibility targets, performance budgets, logging destinations, and review schedules in decisions and verification_plan.
+Ask a brief follow-up only when inspection cannot resolve an applicable setting.
 Record each source path, destination, reason, dependencies, and expected verification in installation_plan.
 Keep shared guidance in one location and give workers task-specific reading lists.
 Resolve all transitive document and executable dependencies.

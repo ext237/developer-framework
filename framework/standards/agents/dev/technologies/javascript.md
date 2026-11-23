@@ -2,9 +2,9 @@
 
 **Use when:** A task changes JavaScript in a browser, Node.js service, or command-line tool.
 
-Read `HTML.md` and `CSS.md` when the task changes a browser interface.
-Read `API.md` when the task calls or serves an HTTP endpoint.
-Read `docs/standards/SECURITY.md` and `docs/standards/PERFORMANCE.md`.
+Read `html.md` and `css.md` when the task changes a browser interface.
+Read `api.md` when the task calls or serves an HTTP endpoint.
+Read `../security.md` and `../../../shared/performance.md`.
 
 ## 1. Code organization
 

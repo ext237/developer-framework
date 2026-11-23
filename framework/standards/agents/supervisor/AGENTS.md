@@ -73,3 +73,8 @@ Combine review assignments when the reviewer is qualified and independent of the
 Use different agent instances for independent agent review.
 Record actual evidence and findings rather than relying on the implementer's summary.
 Choose the depth of review according to affected behavior and risk.
+
+## Select task guidance
+
+- Read [Integration and release](integration.md) for isolation, acceptance, or release.
+- Read [Dependencies](../../shared/dependencies.md) for dependency approvals and inventory.

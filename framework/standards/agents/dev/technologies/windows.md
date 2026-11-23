@@ -2,7 +2,7 @@
 
 **Use when:** Work changes Windows desktop applications or local helper processes.
 
-Read `CSHARP_DOTNET.md` for C#. Read `POWERSHELL.md` or `CLI.md` for installed tools.
+Read `csharp-dotnet.md` for C#. Read `powershell.md` or `cli.md` for installed tools.
 
 ## Platform and UI
 
@@ -61,6 +61,9 @@ Read `CSHARP_DOTNET.md` for C#. Read `POWERSHELL.md` or `CLI.md` for installed t
 
 ## Identifier naming and code formatting
 
+Apply C# and XAML rules only when the selected stack uses those technologies.
+For native Win32 or another stack, use its approved language conventions and native toolchain.
+
 ### Platform and toolchain rules
 
 - Use the C# naming rules for code-behind, view models, services, and public APIs.
@@ -76,7 +79,8 @@ Read `CSHARP_DOTNET.md` for C#. Read `POWERSHELL.md` or `CLI.md` for installed t
 
 ### Verification
 
-Run `dotnet format --verify-no-changes`, the native XAML build, and UI tests.
+For .NET projects, run `dotnet format --verify-no-changes`. Build XAML only when the project uses it.
+Run the selected stack's native build and applicable UI tests.
 
 **Reference:** https://learn.microsoft.com/en-us/windows/apps/develop/platform/xaml/x-name-attribute
 

@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GUIDES = (
-    "SWIFT.md", "SWIFTUI.md", "IOS.md", "MACOS.md",
-    "CSHARP_DOTNET.md", "WINDOWS.md", "SHELL.md", "POWERSHELL.md",
+    "swift.md", "swiftui.md", "ios.md", "macos.md",
+    "csharp-dotnet.md", "windows.md", "shell.md", "powershell.md",
 )
 STRUCTURE = ROOT / "tools" / "check_code_structure.py"
 
@@ -21,10 +21,10 @@ class PlatformGuideTests(unittest.TestCase):
 
     def test_guide_content_and_index(self) -> None:
         """Keep specific security, QA, and performance guidance in each guide."""
-        index = (ROOT / "docs/technologies/README.md").read_text(encoding="utf-8")
+        index = (ROOT / "framework/standards/agents/dev/technologies/README.md").read_text(encoding="utf-8")
         for filename in GUIDES:
             with self.subTest(guide=filename):
-                guide = (ROOT / "docs/technologies" / filename).read_text(encoding="utf-8")
+                guide = (ROOT / "framework/standards/agents/dev/technologies" / filename).read_text(encoding="utf-8")
                 self.assertIn('Select retained guides', index)
                 self.assertNotIn(f"`{filename}`", index)
                 self.assertGreaterEqual(len(guide.splitlines()), 55)
@@ -40,7 +40,7 @@ class PlatformGuideTests(unittest.TestCase):
         agents = (ROOT / "framework/standards/agents/dev/implementation.md").read_text(encoding="utf-8")
         self.assertIn("Read every retained technology guide", agents)
         self.assertIn("Do not load guides for technologies", agents)
-        for name in ("SWIFT.md", "IOS.md", "MACOS.md", "WINDOWS.md", "SHELL.md", "POWERSHELL.md"):
+        for name in ("swift.md", "ios.md", "macos.md", "windows.md", "shell.md", "powershell.md"):
             self.assertNotIn(name, agents)
 
     def test_unsupported_languages_do_not_pass(self) -> None:

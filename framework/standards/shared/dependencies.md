@@ -2,6 +2,12 @@
 
 **Scope:** New libraries, packages, frameworks, project components, plugins, SDKs, tools, build actions, images, and external services.
 
+Use only sections applicable to the task and approved project policy.
+Record excluded checks with reasons in the verification plan.
+Git evidence uses commits and PRs. Directory evidence uses saved review records and manifests with content hashes.
+Run selected tools in the recorded environment, working directory, and installed location.
+Reuse existing approvals within their recorded scope.
+
 ## 1. Approval before introduction
 
 1. Identify the new package, project component, tool, or service by its exact source and version.
@@ -49,8 +55,10 @@ Do not use an unanswered request as approval.
 7. Keep the register consistent with the selected technology's manifests and committed lockfiles. A version range alone is not a resolved installed version.
 8. Update affected register entries in the same feature PR as each approved addition, update, replacement, or removal. Remove obsolete entries when the dependency is removed.
 9. Keep the security review date tied to a real completed review. Do not advance the date solely because an unrelated PR ran.
-10. Run current vulnerability scans on every PR, regardless of whether the register changed. Keep actual scan time and evidence in CI results.
-11. Generate a machine-readable SBOM for the resolved dependency graph to cover transitive packages and verify that it matches the build.
+10. Run current vulnerability scans when dependencies change or the approved verification policy requires refreshed advisory checks.
+    Keep actual scan time and evidence in the review record, including CI results when CI is selected.
+11. Generate a machine-readable SBOM when the approved release or risk policy requires one.
+    Cover transitive packages and verify that the SBOM matches the build.
 12. Use the lockfile and generated SBOM for the full installed inventory. Do not manually copy every transitive package into the human register.
 13. Never claim that a passing scan proves a package is virus-free or free of unknown vulnerabilities.
 14. Require the independent reviewer to compare affected entries with manifests, approvals, provenance, and scan evidence before merge.
@@ -92,7 +100,7 @@ Use the review record or PR to retain detailed decisions. Link to it from the re
 1. Review new versions for security impact before adoption.
 2. Record each added, removed, or upgraded package in the PR.
 3. Run approved dependency, static, and secret scans after changes.
-5. Update `DEPENDENCY_REGISTER.md` and the approved lockfiles in the same PR.
+4. Update `DEPENDENCY_REGISTER.md` and the approved lockfiles in the same PR.
 5. Test application behavior, authorization, and deployment compatibility.
 6. Record the actual scanner results and tested commit.
 7. Block a material vulnerability without an approved risk decision.

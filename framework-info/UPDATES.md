@@ -71,8 +71,8 @@ Research notes remain inside `framework-info/`.
 ## File organization simplification
 
 Version 1.2 removes the separate file organization document.
-Common file ownership and naming rules now appear in `docs/standards/CODING.md`.
-Security and log locations are controlled by `SECURITY.md` and `LOGGING.md`.
+Common file ownership and naming rules now appear in `framework/standards/agents/dev/coding.md`.
+Security and log locations are controlled by `framework/standards/agents/dev/security.md` and `framework/standards/agents/dev/logging.md`.
 Technology guides remain the source for native paths and filenames.
 Existing layout checks continue to run without a separate organization document.
 

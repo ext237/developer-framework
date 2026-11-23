@@ -37,21 +37,21 @@ class HardeningRulesTests(unittest.TestCase):
 
     def test_data_lifecycle_and_supply_chain(self) -> None:
         """Keep secret scanning, retention, provenance, and release rules."""
-        require(read("docs/standards/SECURITY.md"), (
+        require(read("framework/standards/agents/dev/security.md"), (
             "Scan changes for credentials", "Minimize personal data",
             "retention and deletion", "backup restoration", "path traversal",
             "SSRF", "deserialization", "concurrent record changes",
         ))
-        require(read("docs/standards/DEPENDENCIES.md"), (
+        require(read("framework/standards/shared/dependencies.md"), (
             "human project manager", "SBOM", "provenance", "transitive",
         ))
-        require(read("docs/standards/GIT_WORKFLOW.md"), (
+        require(read("framework/standards/agents/supervisor/integration.md"), (
             "migration", "rollback", "tested commit", "SBOM", "release approval",
         ))
 
     def test_risk_based_testing_does_not_skip_security(self) -> None:
         """Reject a review plan that omits required checks for small changes."""
-        require(read("docs/standards/TESTING_QA.md"), (
+        require(read("framework/standards/agents/qa/testing.md"), (
             "Risk-based review", "mandatory applicable security",
             "property-based testing", "SSRF", "simultaneous updates", "agent prompt-injection",
             "resource", "client cache expiry", "partial-page updates",
@@ -62,33 +62,33 @@ class HardeningRulesTests(unittest.TestCase):
 
     def test_web_resource_placement(self) -> None:
         """Protect head stylesheets and correct script timing rules."""
-        require(read("docs/technologies/HTML.md"), (
+        require(read("framework/standards/agents/dev/technologies/html.md"), (
             "stylesheets in `head`", "`defer`", "`async`", "`preload`",
             "`prefetch`", "history", "accessibility",
         ))
-        require(read("docs/technologies/CSS.md"), (
+        require(read("framework/standards/agents/dev/technologies/css.md"), (
             "first visible screen", "end of the body", "WOFF2",
             "`font-display`", "layout shifts", "font preload",
         ))
-        require(read("docs/technologies/JAVASCRIPT.md"), (
+        require(read("framework/standards/agents/dev/technologies/javascript.md"), (
             "`type=\"module\"`", "`defer`", "`async`",
             "blocking classic scripts", "Do not move scripts to the footer",
         ))
 
     def test_web_state_and_resource_rules(self) -> None:
         """Keep cache isolation and interaction performance requirements."""
-        require(read("docs/standards/PERFORMANCE.md"), (
+        require(read("framework/standards/shared/performance.md"), (
             "## Resource budgets", "CPU", "memory", "network",
             "Apply the selected interface technology guides",
         ))
-        require(read("docs/technologies/HTML.md"), (
+        require(read("framework/standards/agents/dev/technologies/html.md"), (
             "Prefetch only likely next resources", "first-view styles",
             "partial-page updates",
         ))
-        for path in ("docs/technologies/JAVASCRIPT.md", "docs/technologies/TYPESCRIPT.md", "docs/technologies/REACT.md"):
+        for path in ("framework/standards/agents/dev/technologies/javascript.md", "framework/standards/agents/dev/technologies/typescript.md", "framework/standards/agents/dev/technologies/react.md"):
             with self.subTest(path=path):
                 require(read(path), ("cache", "permission", "state", "request"))
-        require(read("docs/technologies/API.md"), (
+        require(read("framework/standards/agents/dev/technologies/api.md"), (
             "protected responses", "stale", "concurrent", "cache",
         ))
 
@@ -106,9 +106,9 @@ class HardeningRulesTests(unittest.TestCase):
             self.assertFalse((installed / "framework-info").exists())
             self.assertTrue((installed / "tools/check_documentation.py").exists())
             self.assertTrue((installed / "framework/standards/shared/agent-security.md").exists())
-            self.assertTrue((installed / "docs/technologies/JAVASCRIPT.md").exists())
+            self.assertTrue((installed / "framework/standards/agents/dev/technologies/javascript.md").exists())
             outcome = subprocess.run(
-                ["python3", "tools/check_documentation.py", "AGENTS.md", "docs/technologies/JAVASCRIPT.md"],
+                ["python3", "tools/check_documentation.py", "AGENTS.md", "framework/standards/agents/dev/technologies/javascript.md"],
                 cwd=installed, capture_output=True, text=True, check=False,
             )
             self.assertEqual(outcome.returncode, 0, outcome.stdout + outcome.stderr)

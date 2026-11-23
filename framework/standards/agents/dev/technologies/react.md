@@ -2,12 +2,12 @@
 
 **Use when:** The project uses React to render a user interface.
 
-**Depends on:** `TYPESCRIPT.md`, `docs/standards/ACCESSIBILITY.md`, and approved project UI requirements.
+**Depends on:** `javascript.md` or `typescript.md`, according to the project language, `../../../shared/accessibility.md`, and approved project UI requirements.
 
 ## Component structure
 
 1. Give each component a name that describes its visible responsibility.
-2. Use typed props and explicit state ownership.
+2. Document prop contracts and explicit state ownership. Use typed props when the project uses TypeScript.
 3. Keep data access separate from the component's display logic when practical.
 4. Use shared components for repeated controls and interaction patterns.
 5. Do not create a second dialog, notification, or theme system without approval.
@@ -82,8 +82,8 @@
 
 ## Semantic HTML and shared styles
 
-1. Read `HTML.md` for semantic content and accessible form structure.
-2. Read `CSS.md` for shared layout, tokens, spacing, and mobile controls.
+1. Read `html.md` for semantic content and accessible form structure.
+2. Read `css.md` for shared layout, tokens, spacing, and mobile controls.
 3. Use native form labels and error associations before custom ARIA.
 4. Keep presentation and client interaction separate from server business logic.
 5. Do not use hidden controls or disabled buttons as authorization checks.

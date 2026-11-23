@@ -3,7 +3,7 @@
 **Use when:** A change adds or modifies CSS, component styles, layout rules, or design tokens.
 
 Use the approved project design rules when they provide stricter values.
-Read `HTML.md` for document structure and `docs/standards/ACCESSIBILITY.md` for accessibility requirements.
+Read `html.md` for document structure and `../../../shared/accessibility.md` for accessibility requirements.
 
 ## 1. Syntax and browser support
 
@@ -69,7 +69,7 @@ Change related spacing tokens together. Do not apply one-off adjustments to simi
 
 ## 4. Project-specific column system
 
-1. Define one lightweight CSS Grid class system with a unique project namespace.
+1. Preserve an existing approved layout system. Otherwise, define one lightweight CSS Grid class system with a unique project namespace.
 2. Document the chosen namespace and exact supported column and span classes.
 3. Use the same classes for cards, forms, and panels with equivalent layout needs.
 4. Do not mix competing grid systems or one-off widths for equivalent layouts.

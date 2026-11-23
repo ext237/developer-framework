@@ -87,12 +87,12 @@ class LayoutChecks(unittest.TestCase):
     def test_file_placement_rules_have_single_owner(self) -> None:
         root = Path(__file__).resolve().parents[2]
         self.assertFalse((root / 'docs/standards/FILE_ORGANIZATION.md').exists())
-        coding = (root / 'docs/standards/CODING.md').read_text()
+        coding = (root / 'framework/standards/agents/dev/coding.md').read_text()
         self.assertIn('## File ownership, naming, and placement', coding)
         for path in root.rglob('*.md'):
             self.assertNotIn('FILE_ORGANIZATION.md', path.read_text(), str(path))
         technology_guides = [
-            path for path in (root / 'docs/technologies').glob('*.md')
+            path for path in (root / 'framework/standards/agents/dev/technologies').glob('*.md')
             if path.name != 'README.md'
         ]
         self.assertEqual(19, len(technology_guides))

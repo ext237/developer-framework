@@ -89,7 +89,8 @@ Use one definition for each term. Do not use a technical noun as an unrelated ve
 
 ## Term approval procedure
 
-1. Confirm that the official dictionary does not already give the required meaning.
+1. Check existing project terminology before adding a term.
+   Consult the official dictionary when formal conformance is required.
 2. Give each new technical term one clear meaning.
 3. Record whether the term is a noun or a verb.
 4. Give the first use a definition when the reader needs one.

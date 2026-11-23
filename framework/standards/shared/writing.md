@@ -2,20 +2,20 @@
 
 **Scope:** All human-readable text added to this Git repository.
 
-Use ASD-STE100 Simplified Technical English, Issue 9, as the writing standard.
+Use ASD-STE100-inspired language and the project documentation workflow.
 This includes instructions, requirements, code comments, reviews, test cases, help text, and issue descriptions.
 
-Use the full standard as far as the task and available review tools permit.
+Use the official standard when the approved project policy requires formal conformance.
 Do not claim formal ASD-STE100 compliance without a complete check of the official rules and dictionary.
 
 **Official source:** https://www.asd-ste100.org/STE_downloads.html
 
 ## Word selection
 
-1. Use an approved word with its approved meaning and part of speech.
+1. Use familiar words with consistent meanings and parts of speech.
 2. Use one term for one concept.
 3. Use a short technical name when ordinary words cannot give the correct meaning.
-4. Add project technical names to `docs/standards/TECHNICAL_TERMS.md`.
+4. Add project technical names to `framework/standards/shared/technical-terms.md`.
 5. Define each new technical term before its first use.
 6. Keep exact API names, filenames, error codes, schema names, and security requirements.
 7. Do not use an idiom or an unnecessary synonym.
@@ -27,8 +27,8 @@ Do not copy the official dictionary without permission.
 
 ## Sentences and procedures
 
-1. Use no more than 20 words in a procedural sentence.
-2. Use no more than 25 words in a descriptive sentence.
+1. Aim for no more than 20 words in a procedural sentence.
+2. Aim for no more than 25 words in a descriptive sentence.
 3. Give only one instruction in each procedural sentence.
 4. Use an active verb and name the actor when the actor is necessary.
 5. Keep the subject close to its verb.
@@ -53,14 +53,16 @@ Split a complex requirement into separate statements without changing its meanin
 7. Give each approved requirement a stable ID when the project uses requirement IDs.
 8. Separate approved requirements from examples and proposals.
 
-## Writing review before Git publication
+## Writing review before acceptance
 
-1. Read the current official ASD-STE100 rules and dictionary.
-2. Do a check of each changed document with `python3 tools/check_documentation.py`.
+1. Read the shared documentation guide and approved project terminology.
+   Consult the official standard when formal conformance is required.
+2. Run the selected documentation checker on changed documents from the project root.
+   In this source repository, use `python3 tools/check_documentation.py <paths>`.
 3. Do a manual check of word choice, sentence structure, grammar, and technical terms.
 4. Compare all requirements with their approved source documents.
 5. Confirm that error cases, permissions, and exceptions did not change.
-6. Record the reviewer and the result in the PR.
+6. Record the reviewer and result in the PR or saved directory review record.
 7. Block acceptance when a required writing check fails.
 
 The script checks sentence length, punctuation, heading structure, and selected unclear terms.
@@ -72,7 +74,7 @@ The script cannot confirm full ASD-STE100 conformance.
 The independent reviewer must confirm the meaning of the text.
 
 Use the approved document format for each new specification or procedure.
-Use `docs/standards/TECHNICAL_TERMS.md` for project terminology.
+Use `framework/standards/shared/technical-terms.md` for project terminology.
 
 ## File references and document locations
 

@@ -2,7 +2,7 @@
 
 **Use when:** Work includes PowerShell scripts, modules, or Windows automation commands.
 
-Read `CLI.md` for command contracts, exit codes, safety, and background jobs.
+Read `cli.md` for command contracts, exit codes, safety, and background jobs.
 
 ## Compatibility and interface
 

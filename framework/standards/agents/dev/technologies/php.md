@@ -2,13 +2,13 @@
 
 **Use when:** The project includes PHP code.
 
-**Read first:** `docs/standards/CODING.md`, `SECURITY.md`, `LOGGING.md`, and `TESTING_QA.md`.
+**Read first:** `../coding.md`, `../security.md`, `../logging.md`, and `../../qa/testing.md`.
 
 ## Language and project configuration
 
 1. Record the supported PHP version in the project configuration.
 2. Use `declare(strict_types=1);` in first-party PHP source files.
-3. Use PSR-12 formatting for first-party PHP unless an approved code generator requires another format.
+3. Use the approved PSR-12, PER, or framework formatting for first-party PHP. Preserve approved generator formats.
 4. Use Composer for declared PHP dependencies. Commit `composer.lock` for applications.
 5. Set the target PHP version in Composer. Match local and deployed runtimes.
 6. Use a PSR-4 namespace that identifies the component and domain.
@@ -141,8 +141,8 @@ Use the approved static analyzer and independent human review as additional chec
 
 ## HTML, local services, and zero trust
 
-1. Read `HTML.md` when PHP renders HTML or processes form data.
-2. Read `CSS.md` when PHP templates change appearance or class names.
+1. Read `html.md` when PHP renders HTML or processes form data.
+2. Read `css.md` when PHP templates change appearance or class names.
 3. Keep permission checks, database operations, and business rules outside HTML templates.
 4. Authenticate each caller from trusted server context.
 5. Authorize each requested operation, record, and writable field before updating data.

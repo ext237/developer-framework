@@ -37,13 +37,14 @@ Blocked or unexecuted required tests keep acceptance blocked.
 
 The current setup procedure installs selected framework standards under the target standards directory.
 It rewrites source-root references and resolves required document and executable dependencies.
-Technology guides, general standards, QA definitions, and tools retain their existing catalog locations in this migration.
+The sections below record later migrations of QA, general standards, and technology guides.
+Reusable scripts remain in the source tools catalog until selected for installation.
 The JSONC interview is active through START_HERE.md and framework/setup.md.
 The source questionnaire contains 12 brief prompts and a supervisor-maintained progress record.
 
 ## Verification
 
-The regression suite reports 77 passes and four runtime-dependent skips in this environment.
+The regression suite reports 79 passes and four runtime-dependent skips in this environment.
 The writing checker passes for the migrated guides, role entry points, root routing, README, and setup procedure.
 The generic layout check passes. Relative Markdown links resolve within the changed documentation.
 Official ASD-STE100 conformance and independent native layout review remain unverified.
@@ -60,3 +61,37 @@ Common trust rules remain shared. Adversarial test procedures belong to security
 Source authority joins the shared documentation guide. Role duties join their AGENTS.md files.
 Local directory evidence uses a saved manifest and content hashes.
 The result schema retains existing commit records and adds directory snapshots and execution statuses.
+
+## QA and standards migration
+
+The source for these moves is PR 6 commit `03818456362395ac6e5a7e53eb56306af80e4626`.
+The four QA files now live in shared documentation, templates, the result schema, and security authorization test guidance.
+
+| Previous standards file | Current owner under framework/standards |
+| --- | --- |
+| CODING.md | agents/dev/coding.md |
+| LOGGING.md | agents/dev/logging.md |
+| SECURITY.md | agents/dev/security.md and agents/security/review.md |
+| TESTING_QA.md | agents/qa/testing.md |
+| GIT_WORKFLOW.md | agents/supervisor/integration.md |
+| DOCUMENTATION.md | shared/writing.md, used with shared/documentation.md |
+| TECHNICAL_TERMS.md | shared/technical-terms.md |
+| ACCESSIBILITY.md | shared/accessibility.md |
+| PERFORMANCE.md | shared/performance.md |
+| DEPENDENCIES.md | shared/dependencies.md |
+
+All ten standards files retain their relevant controls.
+Security execution and evidence sections moved separately from developer controls.
+Dependency scan timing follows the approved verification policy. SBOM generation follows the approved release or risk policy.
+Writing uses the agreed ASD-inspired process. Formal conformance needs a complete official-standard review.
+Local directory projects use saved review records and hashed manifests instead of Git-only evidence.
+
+## Technology migration
+
+All 19 technology guides and their index moved to agents/dev/technologies under framework/standards.
+Filenames now use lowercase words and hyphens. Existing code examples and platform-specific controls remain with their guides.
+QA, security, and document writers read selected sections by reference, without duplicated copies.
+Setup detects the stack, resolves conditional guide dependencies, and records versions and native configuration.
+The questionnaire retains 12 short prompts. Follow-up questions address only unresolved applicable details.
+Examples do not authorize dependencies, features, or unrelated refactoring.
+Source tool commands are rewritten to approved installed locations and execution environments during setup.

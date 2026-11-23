@@ -12,7 +12,7 @@ Write the new guide in the same direct, controlled language as the retained tech
 4. Verify each command and configuration option against the target toolchain.
 5. Ask for human approval of material additions, new tools, packages, and project-specific style choices.
 6. Do not create an empty guide or publish speculative commands as verified.
-7. Follow the rules in `../docs/standards/CODING.md`, `../docs/standards/SECURITY.md`, `../docs/standards/PERFORMANCE.md`, `../docs/standards/TESTING_QA.md`, and `../docs/standards/DEPENDENCIES.md`.
+7. Follow the rules in `../framework/standards/agents/dev/coding.md`, `../framework/standards/agents/dev/security.md`, `../framework/standards/shared/performance.md`, `../framework/standards/agents/qa/testing.md`, and `../framework/standards/shared/dependencies.md`.
 
 ## Required sections in the generated guide
 

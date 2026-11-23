@@ -55,7 +55,7 @@ class SetupQuestionnaire(unittest.TestCase):
 
     @unittest.skipIf(Draft202012Validator is None, "JSON Schema validator unavailable")
     def test_git_and_directory_result_records(self):
-        schema = json.loads((ROOT / 'docs/qa/RESULT_SCHEMA.json').read_text())
+        schema = json.loads((ROOT / 'framework/standards/shared/schemas/test-result.schema.json').read_text())
         validator = Draft202012Validator(schema)
         base = dict(qa_case_id='QA-REP-0001', case_revision='1', environment='isolated',
                     runner='test', started_at='2026-11-22T00:00:00Z', outcome='PASS',
@@ -66,3 +66,32 @@ class SetupQuestionnaire(unittest.TestCase):
         self.assertTrue(list(validator.iter_errors(base)))
         self.assertTrue(list(validator.iter_errors(dict(base, snapshot_manifest='manifest.json'))))
         self.assertTrue(list(validator.iter_errors(dict(base, snapshot_manifest='manifest.json', snapshot_sha256='bad'))))
+
+    @unittest.skipIf(Draft202012Validator is None, "JSON Schema validator unavailable")
+    def test_version_two_pass_requires_result_and_evidence(self):
+        schema = json.loads((ROOT / 'framework/standards/shared/schemas/test-result.schema.json').read_text())
+        validator = Draft202012Validator(schema)
+        record = dict(schema_version=2, qa_case_id='SEC-REP-0001', case_revision='1',
+                      commit_sha='a' * 40, environment='isolated', runner='test',
+                      started_at='2026-11-22T00:00:00Z', outcome='PASS',
+                      actual_result='Denied access without changing data', evidence=['results.txt'])
+        validator.validate(record)
+        for changes in ({'actual_result': ''}, {'actual_result': ' \n\t'},
+                        {'evidence': []}, {'evidence': ['']}, {'evidence': [' \t']},
+                        {'outcome': 'NOT_VERIFIED'}, {'schema_version': 3}):
+            with self.subTest(changes=changes):
+                self.assertTrue(list(validator.iter_errors(dict(record, **changes))))
+        for status in ('FAIL', 'BLOCKED', 'NOT_RUN'):
+            validator.validate(dict(record, outcome=status, actual_result='', evidence=[]))
+
+    @unittest.skipIf(Draft202012Validator is None, "JSON Schema validator unavailable")
+    def test_legacy_records_retain_their_schema_rules(self):
+        schema = json.loads((ROOT / 'framework/standards/shared/schemas/test-result.schema.json').read_text())
+        validator = Draft202012Validator(schema)
+        record = dict(qa_case_id='QA-REP-0001', case_revision='1', commit_sha='a' * 40,
+                      environment='isolated', runner='test', started_at='2026-11-22T00:00:00Z',
+                      outcome='PASS', actual_result='', evidence=[])
+        validator.validate(record)
+        validator.validate(dict(record, schema_version=1))
+        for status in ('NOT_VERIFIED', 'NOT_APPLICABLE'):
+            validator.validate(dict(record, outcome=status))

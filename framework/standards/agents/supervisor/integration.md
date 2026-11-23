@@ -1,8 +1,13 @@
 # Git and Agent Delivery Workflow
 
-**Scope:** Issues, branches, worktrees, commits, reviews, test evidence, and acceptance.
+**Scope:** Task isolation, reviews, test evidence, integration, and release.
 
-## Define a bounded Issue
+Apply Git, Issue, PR, and branch steps only when the selected workflow uses them.
+For directory projects, use saved tasks, isolated working copies, and revision manifests with content hashes.
+Store review findings and approval in the saved project record.
+Reuse recorded authorization and unchanged review evidence. Repeat affected checks after relevant inputs change.
+
+## Define a bounded task
 
 1. Link the Issue to the current approved requirement IDs.
 2. State one observable result and its expected failure behavior.
@@ -57,7 +62,7 @@
 7. When platform branch protection is unavailable, use the recorded supervised integration procedure and selected check evidence.
 8. Do not claim that a manual rule is an enforced GitHub branch control.
 9. Follow `framework/standards/agents/supervisor/ci-checks.md` for applicable checks and evidence.
-10. Refuse any request to merge when tests or QA have not passed, including a human request.
+10. Block acceptance when required applicable tests or QA have not passed.
 
 ## Release, migration, and recovery
 

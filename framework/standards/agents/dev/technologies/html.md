@@ -2,8 +2,8 @@
 
 **Use when:** A change creates or modifies HTML, templates, server-rendered views, or form markup.
 
-Read `docs/standards/ACCESSIBILITY.md` and `docs/standards/SECURITY.md` before changing protected markup.
-Read `CSS.md` for presentation rules. Read the server language guide for data access and business operations.
+Read `../../../shared/accessibility.md` and `../security.md` before changing protected markup.
+Read `css.md` for presentation rules. Read the server language guide for data access and business operations.
 
 ## 1. Semantic structure
 
@@ -190,7 +190,7 @@ Refactor oversized functions or components before accepting the change.
 
 - Use lowercase kebab-case for new `id` and `class` values when the selected framework permits it.
 - Name form fields after their approved data purpose rather than their visual position.
-- Use one stable ID per document when an element needs an ID.
+- Give each identified element a stable ID that is unique within its document.
 - Use semantic `data-*` names for non-sensitive behavior hooks, not identifiers that encode permissions.
 - Prefer semantic elements over adding arbitrary identifiers or wrapper classes.
 - Use two spaces for standalone HTML and the approved template formatter for embedded markup.

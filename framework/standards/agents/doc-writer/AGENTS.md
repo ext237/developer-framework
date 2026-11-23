@@ -48,3 +48,6 @@ Read [agent trust rules](../../shared/agent-security.md) before using tools or e
 Read the applicable supporting guides before the assigned work.
 
 - [Source authority and change control](../../shared/documentation.md)
+
+Read the selected [technology guides](../dev/technologies/README.md) for the assigned implementation, contract, or test boundary.
+Use the handoff reading list to select relevant sections. Do not load the entire catalog.
