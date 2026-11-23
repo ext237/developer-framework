@@ -45,7 +45,7 @@ Do not copy `maintenance/` into a working project. Existing code is not reformat
 | [`framework/config/`](framework/config/) | Optional project-root configuration templates. |
 | [`maintenance/`](maintenance/) | Framework-maintenance instructions, tests, and records. |
 
-The setup agent selects the technology guides relevant to each target project and their dependencies. See [the setup procedure](framework/setup.md).
+The setup agent selects the technology guides relevant to each target project and their dependencies. See the [setup procedure](START_HERE.md).
 
 Project-local text configuration sources are [`.editorconfig`](framework/config/.editorconfig) and [`.gitattributes`](framework/config/.gitattributes). Install them at the target root after confirming the project's conventions. The source repository does not impose these files on the target repository.
 

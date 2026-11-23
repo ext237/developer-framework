@@ -13,7 +13,7 @@ def read(path: str) -> str:
 class ProjectRecords(unittest.TestCase):
     def test_map_created_at_setup(self):
         self.assertIn('creates root `PROJECT_MAP.md`', read('framework/standards/agents/supervisor/AGENTS.md'))
-        self.assertIn('Create the project map', read('framework/setup.md'))
+        self.assertIn('Create the project map', read('START_HERE.md'))
 
     def test_agent_can_update_map_after_task(self):
         role = read('framework/standards/agents/supervisor/AGENTS.md')

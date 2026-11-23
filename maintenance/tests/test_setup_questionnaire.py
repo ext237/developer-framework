@@ -39,8 +39,8 @@ class SetupQuestionnaire(unittest.TestCase):
             self.assertTrue(any(selected in q['answer'] for q in data['answers'].values() if isinstance(q['answer'], list)))
 
     def test_entry_point_and_selection_rules(self):
-        self.assertIn('framework/setup.md', (ROOT / 'START_HERE.md').read_text())
-        setup = (ROOT / 'framework/setup.md').read_text()
+        self.assertIn('framework/standards/asdst-project.jsonc', (ROOT / 'START_HERE.md').read_text())
+        setup = (ROOT / 'START_HERE.md').read_text()
         for phrase in ('local-directory', 'Git', 'Git-with-CI', 'security', 'qa', 'doc-writer',
                        'human owners', 'transitive document', 'material plan changes', 'next action'):
             self.assertIn(phrase, setup)
