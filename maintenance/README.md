@@ -18,7 +18,7 @@ Git history is the change record. Do not maintain a duplicate historical changel
 ## Contents
 
 - `tests/`: Regression tests for this repository, not for projects that use the framework.
-- `LAYOUT_REFERENCES.md`: Research supporting layout decisions.
+- [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
 - `VERIFICATION.md`: Historical verification results and limitations.
 - `VERSION`: Recorded framework version.
 

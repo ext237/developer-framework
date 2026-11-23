@@ -102,7 +102,7 @@ Full ASD-STE100 dictionary and grammar review remains open.
 - Confirm that the checks fail when a mandatory approved tool cannot run.
 - Confirm that no unapproved formatter dependency was added.
 - Confirm that native naming rules remain necessary after framework setup is removed.
-- Verify the official reference list in `maintenance/LAYOUT_REFERENCES.md`.
+- Verify the official reference list in `maintenance/REFERENCES.md`.
 
 The package tests do not execute native formatters for all nineteen technologies.
 A project must install only its approved tools and run native checks.
