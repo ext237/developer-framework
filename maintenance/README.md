@@ -15,11 +15,23 @@ This directory contains information specific to maintaining and improving this r
 
 Git history is the change record. Do not maintain a duplicate historical changelog here.
 
+## Verifying maintenance changes
+
+Run checks from the repository root before accepting a framework change.
+
+1. Run the maintenance regression suite: `python3 -m unittest discover -s maintenance/tests -v`.
+2. Run the applicable documentation, task, layout, and source checks. Use their current instructions and required runtimes.
+3. Check changed Markdown links and tool paths. For setup changes, test a selective installation that excludes `maintenance/` and unselected guides.
+4. Check affected platform-specific requirements with the relevant native tools. A generic checker cannot establish full native layout, formatting, or build correctness.
+5. Record the exact commands, results, skipped checks, unavailable tools, and any remaining limits in the pull request or review record.
+6. Obtain the required independent review before accepting changes.
+
+A skipped or unavailable check is **not verified**, not a pass. Documentation tests do not prove live CI or branch protection, application security, successful deployment, or formal ASD-STE100 compliance. Record those checks separately when required.
+
 ## Contents
 
 - `tests/`: Regression tests for this repository, not for projects that use the framework.
 - [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
-- `VERIFICATION.md`: Historical verification results and limitations.
 - `VERSION`: Recorded framework version.
 
 Installable standards, tools, and templates belong under [`framework/`](../framework/). Review the maintenance records for retention as the repository evolves.
