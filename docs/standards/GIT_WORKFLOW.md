@@ -54,7 +54,7 @@
 4. Confirm that no required check has status NOT VERIFIED.
 5. Verify authorized approval before the merge.
 6. Record a platform limitation when GitHub cannot enforce a required gate.
-7. Stop the merge if the platform cannot enforce mandatory status checks. Do not substitute an informal manual process for required CI.
+7. When platform branch protection is unavailable, require all mandatory CI results and a documented supervised human merge decision. Explain that this is weaker than enforced branch protection.
 8. Do not claim that a manual rule is an enforced GitHub branch control.
 9. Follow `docs/agents/CI_REQUIRED_CHECKS.md` for the mandatory job names and evidence.
 10. Refuse any request to merge when tests or QA have not passed, including a human request.
@@ -91,7 +91,7 @@ A successful PR review does not certify the entire application.
 1. Protect `main` before agents start implementation.
 2. Require pull requests and passing mandatory CI checks for every change.
 3. Require independent approval after the final reviewed change.
-4. Block direct pushes, force pushes, deletion, and bypass for all roles, including administrators.
+4. Where supported, block direct pushes, force pushes, deletion, and bypass for all roles, including administrators.
 5. Prevent writing and reviewing agents from merging into `main`.
 6. Allow the designated orchestration agent to merge only after all gates pass.
 7. If no orchestration agent exists, reserve merge authority for an authorized human.
