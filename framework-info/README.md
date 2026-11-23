@@ -12,7 +12,7 @@ This directory contains sources and procedures for installing and maintaining AS
 
 Do not copy this directory into the target project. Do not copy unrelated technology guides, checks, workflows, or templates.
 
-The target project has its own `AGENTS.md`, `PROJECT_MAP.md`, `DEPENDENCY_REGISTER.md`, and `asdst-project.json`. The setup agent creates and validates those files from actual project evidence. No empty examples may be installed as if they are approved documents.
+The setup agent must create `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` at the target root and obtain the authorized human's approval. The target project has its own `AGENTS.md`, `PROJECT_MAP.md`, `DEPENDENCY_REGISTER.md`, and `asdst-project.json`. The setup agent creates and validates those files from actual project evidence. No empty examples may be installed as if they are approved documents.
 
 The setup agent must establish the required CI and review process, inspect available repository enforcement, and obtain a human readiness decision. Agent-level instructions do not replace server-side branch protection.
 
