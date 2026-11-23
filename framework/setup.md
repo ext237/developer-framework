@@ -97,7 +97,9 @@ Use the [verification policy](standards/agents/supervisor/ci-checks.md) for loca
 Select checks according to actual risks and affected technologies.
 Record commands, working directories, owners, environments, and expected evidence.
 Retain approved native formatter and linter settings.
-Apply approved conventions to selected editor configuration sources and Git configuration when Git is used.
+Select optional root configuration templates using [configuration guidance](config/README.md).
+Preserve existing settings and include proposed changes in the installation plan.
+Apply approved conventions to editor configuration. Select Git attributes only when Git is used.
 Install missing tools only within the recorded dependency authorization.
 For each selected script, document its purpose, prerequisites, command, execution location, output, and limitations.
 Keep role-specific tools under that role's tools directory and reused tools under shared/tools.

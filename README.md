@@ -29,11 +29,12 @@ Do not copy `framework-info/` into a working project. Existing code is not refor
 | [`framework/standards/shared/`](framework/standards/shared/) | Shared trust, documentation, traceability, and testing instructions. |
 | [`tools/`](tools/) | Reusable project checks. |
 | [`.github/`](.github/) | Repository-maintenance workflows and reusable GitHub examples where applicable. |
-| [`framework-info/`](framework-info/) | Setup instructions, configuration sources, and framework-maintenance records. |
+| [`framework/config/`](framework/config/) | Optional project-root configuration templates. |
+| [`framework-info/`](framework-info/) | Framework-maintenance instructions, tests, and records. |
 
 The setup agent selects the technology guides relevant to each target project and their dependencies. See [the setup procedure](framework/setup.md) and [design decisions](framework-info/SETUP_DECISIONS.md).
 
-Project-local text configuration sources are [`.editorconfig`](framework-info/sources/.editorconfig) and [`.gitattributes`](framework-info/sources/.gitattributes). Install them at the target root after confirming the project's conventions. The source repository does not impose these files on the target repository.
+Project-local text configuration sources are [`.editorconfig`](framework/config/.editorconfig) and [`.gitattributes`](framework/config/.gitattributes). Install them at the target root after confirming the project's conventions. The source repository does not impose these files on the target repository.
 
 Use the retained technology guides for native formatter and linter configuration. A generic text configuration does not replace a native formatting check.
 
