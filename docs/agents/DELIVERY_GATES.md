@@ -1,7 +1,7 @@
 # Development Delivery Gates (G0 to G8)
 
 Every implementation Issue must pass the task preflight before G0.
-Read `docs/agents/CI_REQUIRED_CHECKS.md` before work. Its seven status checks are mandatory.
+Read `docs/agents/CI_REQUIRED_CHECKS.md` before work. Its eight status checks are mandatory.
 Run the document and task checks before implementation.
 Return tasks above 60 estimated human minutes for approved splitting.
 
