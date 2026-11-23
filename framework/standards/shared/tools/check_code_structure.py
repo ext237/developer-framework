@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 IGNORED = {
     ".git", ".venv", "venv", "vendor", "node_modules", "dist", "build",
-    "__pycache__", "maintenance", ".next", "coverage", ".tox", ".mypy_cache", ".pytest_cache",
+    "__pycache__", ".next", "coverage", ".tox", ".mypy_cache", ".pytest_cache",
 }
 PARSABLE = {".py", ".php", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
 REVIEW_ONLY = {
@@ -38,6 +38,8 @@ def find_sources(paths: list[str]) -> list[Path]:
         location = Path(raw)
         if not location.exists():
             raise FileNotFoundError(f"Source path does not exist: {raw}")
+        if location.is_file() and location.suffix.lower() not in PARSABLE | REVIEW_ONLY:
+            raise ValueError(f"Unsupported explicit source file: {raw}")
         candidates = location.rglob("*") if location.is_dir() else [location]
         for entry in candidates:
             if not entry.is_file() or entry.suffix.lower() not in PARSABLE | REVIEW_ONLY:
@@ -90,7 +92,10 @@ def inspect_python(file: Path) -> tuple[list[str], list[str], int]:
 
 def run_external(command: list[str]) -> tuple[int, str, str]:
     """Run an approved existing analyzer without shell expansion or installation."""
-    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=False, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return 2, "", f"NOT VERIFIED: Cannot run analyzer: {error}"
     return result.returncode, result.stdout.strip(), result.stderr.strip()
 
 
@@ -104,6 +109,9 @@ def main() -> int:
     except FileNotFoundError as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
+    except ValueError as error:
+        print(f"NOT VERIFIED: {error}", file=sys.stderr)
+        return 2
     if not sources:
         print("NOT VERIFIED: No supported source files were found.", file=sys.stderr)
         return 2
@@ -142,7 +150,12 @@ def main() -> int:
             print(f"NOT VERIFIED: {label} analyzer requires existing approved {executable}.", file=sys.stderr)
             unchecked = True
             continue
-        returncode, stdout, stderr = run_external([executable, str(ROOT / script), *map(str, files)])
+        helper = ROOT / script
+        if not helper.is_file():
+            print(f"NOT VERIFIED: Missing {label} analyzer helper: {helper}", file=sys.stderr)
+            unchecked = True
+            continue
+        returncode, stdout, stderr = run_external([executable, str(helper), *map(str, files)])
         if stdout:
             print(stdout)
         if stderr:

@@ -56,7 +56,7 @@ Read `cli.md` for command contracts, exit codes, safety, and background jobs.
 8. Measure elapsed time and memory for heavy scripts.
 9. Record tool versions, exact command, tested commit, and actual results.
 10. Run the shared performance impact assessment on every script change.
-11. Run `tools/check_code_structure.py` and record Shell as NOT VERIFIED without an approved analyzer.
+11. Run `standards/shared/tools/check_code_structure.py` and record Shell as NOT VERIFIED without an approved analyzer.
 12. Require a manual review of long functions and nested conditionals.
 
 ## Official reference

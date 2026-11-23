@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 let ts;
 try {
-  ts = require('typescript');
+  ts = require(require.resolve('typescript', { paths: [process.cwd(), __dirname] }));
 } catch {
   process.stderr.write('NOT VERIFIED: The approved TypeScript parser is unavailable.\n');
   process.stderr.write('Use the project-approved TypeScript dependency. Do not install packages without human approval.\n');

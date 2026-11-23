@@ -11,10 +11,10 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-DOC = ROOT / "tools" / "check_documentation.py"
-TASK = ROOT / "tools" / "check_task.py"
-PHP = ROOT / "tools" / "check_php_structure.php"
-STRUCTURE = ROOT / "tools" / "check_code_structure.py"
+DOC = ROOT / "framework" / "standards" / "shared" / "tools" / "check_documentation.py"
+TASK = ROOT / "framework" / "standards" / "shared" / "tools" / "check_task.py"
+PHP = ROOT / "framework" / "standards" / "shared" / "tools" / "check_php_structure.php"
+STRUCTURE = ROOT / "framework" / "standards" / "shared" / "tools" / "check_code_structure.py"
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:
@@ -38,17 +38,15 @@ class PreflightTests(unittest.TestCase):
         return path
 
     def task(self, minutes: int = 40) -> str:
-        """Return a fully described small task with explicit source and tests."""
+        """Return a bounded task in the current implementation template."""
         return (
             "# Task: Verify a status response\n\n"
-            "## Approved result\n\nReturn a safe status response.\n\n"
-            "## Requirement authority\n\nREQ-001 in the approved API contract.\n\n"
-            "## Scope and prerequisites\n\nChange one controller. No new package.\n\n"
-            "## Expected behavior\n\nReturn success to allowed callers. Deny unauthorized callers.\n\n"
-            "## Testing and QA\n\nTest allowed, denied, and invalid requests.\n\n"
-            "## Security and diagnostics\n\nDo not expose credentials. Check actor authority.\n\n"
-            "## Completion evidence\n\nProvide test output and reviewer approval.\n\n"
-            f"## Work estimate\n\nEstimated human work: {minutes} minutes\n"
+            "## Record\n\nTASK-REP-0001; approved source REQ-REP-0001; writing reviewed.\n\n"
+            "## Scope\n\nChange one controller to return a safe status response.\n\n"
+            "## Dependencies\n\nApproved API contract; no new package required.\n\n"
+            f"## Work estimate\n\nEstimated human work: {minutes} minutes\n\n"
+            "## Verification and handoff\n\nTest allowed, denied, and invalid requests. Record tested revision.\n\n"
+            "## Open Items\n\nNone.\n"
         )
 
     def test_document_checker_accepts_valid_markdown(self) -> None:
@@ -90,6 +88,37 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("exceed zero", result.stdout)
 
+
+    def test_task_checker_rejects_outdated_headings(self) -> None:
+        """Require the live implementation-task template, not retired sections."""
+        path = self.save("old.md", "# Task\n\n## Approved result\n\nDone.\n\n## Work estimate\n\nEstimated human work: 20 minutes\n")
+        result = run(sys.executable, str(TASK), str(path), "--json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Missing or empty section: Record", result.stdout)
+
+    def test_task_checker_ignores_fenced_headings(self) -> None:
+        """Do not accept Markdown headings embedded in code examples."""
+        content = self.task().replace("## Scope", "\u0060\u0060\u0060text\n## Scope\n\u0060\u0060\u0060\n\n## Not Scope")
+        path = self.save("fake-scope.md", content)
+        result = run(sys.executable, str(TASK), str(path), "--json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Missing or empty section: Scope", result.stdout)
+
+    def test_document_checker_reports_empty_scope(self) -> None:
+        """Do not report success when no Markdown files were checked."""
+        path = self.root / "empty"
+        path.mkdir()
+        result = run(sys.executable, str(DOC), str(path), "--json")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(json.loads(result.stdout)["status"], "NOT_VERIFIED")
+
+    def test_unsupported_explicit_source_is_not_ignored(self) -> None:
+        """Do not silently skip explicit sources when another file is supported."""
+        good = self.save("valid.py", "def result():\n    return 1\n")
+        unknown = self.save("special.xyz", "external source\n")
+        result = run(sys.executable, str(STRUCTURE), str(good), str(unknown))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Unsupported explicit source file", result.stderr)
 
     def test_python_checker_detects_huge_function(self) -> None:
         """Block an oversized Python function independently of PHP."""

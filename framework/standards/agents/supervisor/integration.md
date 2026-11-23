@@ -87,7 +87,7 @@ A successful PR review does not certify the entire application.
 3. Require project manager approval for exceptions and structural migrations.
 4. Include import, link, build, and test updates with an approved move.
 5. Do not leave old copied files after a migration.
-6. Run `python3 tools/check_project_layout.py` before requesting review.
+6. Run `python3 standards/shared/tools/check_project_layout.py` before requesting review.
 7. Record any remaining warnings and the independent layout review result.
 8. Reject new tracked runtime logs or generated build output.
 

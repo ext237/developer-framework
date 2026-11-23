@@ -100,7 +100,7 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 5. Use available language tools to detect large functions before review.
 6. Apply function-size and complexity checks to each applicable source language.
 7. Review large source units, components, templates, styles, and data operations for their actual risks.
-8. Run `python3 tools/check_code_structure.py` on the changed source paths.
+8. Run `python3 standards/shared/tools/check_code_structure.py` on the changed source paths.
 9. Review authored source files above 600 lines for mixed responsibilities.
 10. Block authored source files above 2,000 lines without an approved exception.
 11. A missing analyzer is NOT VERIFIED. Do not record it as PASS.
@@ -184,7 +184,7 @@ Use the approved project configuration, not personal style or an agent's previou
 23. Obtain human approval before changing a published path or established layout.
 24. Do not reorganize unrelated files as part of a small assigned task.
 25. Update imports, build settings, tests, and documentation after an approved move.
-26. Run `python3 tools/check_project_layout.py` after changing the file tree.
+26. Run `python3 standards/shared/tools/check_project_layout.py` after changing the file tree.
 27. Have an independent reviewer confirm native paths and unresolved findings.
 
 **Platform and toolchain rules:** These rules keep builds, imports, routes, and package loading valid.

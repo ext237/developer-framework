@@ -56,7 +56,7 @@ Read `cli.md` for command contracts, exit codes, safety, and background jobs.
 7. Avoid repeated remote calls and full-array materialization in large pipelines.
 8. Record test versions, command outputs, exact commit, and failures.
 9. Run the shared performance impact assessment for every script change.
-10. Run `tools/check_code_structure.py` and record PowerShell as NOT VERIFIED without an approved analyzer.
+10. Run `standards/shared/tools/check_code_structure.py` and record PowerShell as NOT VERIFIED without an approved analyzer.
 11. Require manual function and script complexity review.
 
 ## Official reference

@@ -39,7 +39,10 @@ def markdown_files(inputs: list[str]) -> tuple[list[Path], list[str]]:
         if not location.exists():
             failures.append(f"Missing writing-check path: {name}")
             continue
-        candidates = location.rglob("*.md") if location.is_dir() else [location]
+        if location.is_file() and location.suffix.lower() != ".md":
+            failures.append(f"Unsupported writing-check file: {name}")
+            continue
+        candidates = location.rglob("*") if location.is_dir() else [location]
         for candidate in candidates:
             if candidate.suffix.lower() == ".md" and not EXCLUDED_DIRS.intersection(candidate.parts):
                 found.add(candidate)
@@ -116,6 +119,8 @@ def inspect_file(path: Path) -> tuple[list[str], list[str]]:
                 words = len(WORD.findall(sentence))
                 if words > limit:
                     failures.append(f"{path}:{number}: {words} words; limit {limit}: {sentence[:120]}")
+    if frontmatter:
+        failures.append(f"{path}: unclosed YAML frontmatter")
     if fenced:
         failures.append(f"{path}: unclosed Markdown code fence")
     if not saw_title:
@@ -133,11 +138,15 @@ def main() -> int:
     paths, failures = markdown_files(args.paths)
     warnings: list[str] = []
     for path in paths:
-        file_failures, file_warnings = inspect_file(path)
+        try:
+            file_failures, file_warnings = inspect_file(path)
+        except (OSError, UnicodeError) as error:
+            failures.append(f"Cannot read writing-check file {path}: {error}")
+            continue
         failures.extend(file_failures)
         warnings.extend(file_warnings)
     result = {
-        "status": "FAIL" if failures or (warnings and args.fail_on_warning) else "CHECKED",
+        "status": "FAIL" if failures or (warnings and args.fail_on_warning) else ("NOT_VERIFIED" if not paths else "CHECKED"),
         "files": len(paths),
         "failures": failures,
         "warnings": warnings,
@@ -152,7 +161,7 @@ def main() -> int:
             print(f"WARNING: {warning}", file=sys.stderr)
         print(f"WRITING CHECK: {len(paths)} files; {len(failures)} failures; {len(warnings)} warnings.")
         print("NOT VERIFIED: official ASD-STE100 vocabulary, grammar, and complete conformance.")
-    return 1 if result["status"] == "FAIL" else 0
+    return 1 if result["status"] == "FAIL" else (2 if result["status"] == "NOT_VERIFIED" else 0)
 
 
 if __name__ == "__main__":

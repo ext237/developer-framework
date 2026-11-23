@@ -34,5 +34,6 @@ A skipped or unavailable check is **not verified**, not a pass. Documentation te
 
 - `tests/`: Regression tests for this repository, not for projects that use the framework.
 - [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
+- [Shared tool catalog](../framework/standards/shared/tools/README.md): Reusable checker prerequisites and installation guidance.
 
 Installable standards, tools, and templates belong under [`framework/`](../framework/). Review the maintenance records for retention as the repository evolves.

@@ -62,10 +62,11 @@ Install selected resources under the target's `standards/`.
 | User-facing output | shared/accessibility.md and applicable interface technology guides |
 | External components or dependency inventory | shared/dependencies.md |
 | Writing and terminology | shared/writing.md and shared/technical-terms.md |
+| Selected mechanical checks | shared/tools/README.md and only the required checker scripts and helper dependencies |
 | Integration or release | agents/supervisor/integration.md |
 | Architecture or public-contract decisions | shared/templates/architecture-decision.md |
 
-Select technology guides from agents/dev/technologies/ and tools from the source tool catalog.
+Select technology guides from agents/dev/technologies/ and tools from [the shared tool catalog](standards/shared/tools/README.md).
 Use the technology index to resolve language, framework, interface, and platform dependencies.
 Record supported versions, native configuration, and approved style in detected_facts and decisions.
 Include security, accessibility, and performance guidance needed by the actual change, even when a specialist role is human.

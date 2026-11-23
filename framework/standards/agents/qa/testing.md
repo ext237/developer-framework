@@ -202,7 +202,7 @@ Automated QA cannot replace required human review.
 4. Name test files according to the selected test runner, not an invented project convention.
 5. Keep synthetic fixtures under the owning test directory.
 6. Do not create competing directories for the same test responsibility.
-7. Run `python3 tools/check_project_layout.py` after adding files or directories.
+7. Run `python3 standards/shared/tools/check_project_layout.py` after adding files or directories.
 8. Require an independent check of filename and file placement conventions.
 9. Keep synthetic fixtures under the tests that own them.
 10. Store disposable test reports outside tracked source files.

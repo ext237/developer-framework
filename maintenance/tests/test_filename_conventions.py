@@ -65,7 +65,7 @@ class FilenamePlacementRules(unittest.TestCase):
         import importlib.util
         import tempfile
 
-        source = ROOT / 'tools/check_project_layout.py'
+        source = ROOT / 'framework/standards/shared/tools/check_project_layout.py'
         spec = importlib.util.spec_from_file_location('layout_checker_rules', source)
         assert spec is not None and spec.loader is not None
         module = importlib.util.module_from_spec(spec)

@@ -96,7 +96,7 @@ Use `swift.md` or `csharp-dotnet.md` for compiled commands written in those lang
 
 ## Source structure check
 
-Run `python3 tools/check_code_structure.py <changed-source-paths>` after code changes.
+Run `python3 standards/shared/tools/check_code_structure.py <changed-source-paths>` after code changes.
 Use the matching language analyzer and record the result.
 A missing parser or manual check is NOT VERIFIED, not PASS.
 Refactor oversized functions or components before accepting the change.
