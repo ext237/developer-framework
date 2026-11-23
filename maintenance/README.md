@@ -7,7 +7,7 @@ This directory contains information specific to maintaining and improving this r
 1. Identify the active rule, its purpose, and the correction needed.
 2. Verify technical claims against authoritative references where applicable.
 3. Preserve approved security, accessibility, and verification requirements.
-4. Edit the authoritative source under `framework/`. Keep technology-specific rules in their technology guides.
+4. Edit the authoritative source: installation procedure in root `START_HERE.md`, installable rules under `framework/`, or repository-only guidance under `maintenance/`. Keep technology-specific rules in their own guides.
 5. Update affected links, templates, tool commands, and regression tests.
 6. Run applicable checks and record observed results and unresolved limits.
 7. Obtain independent editorial and technical review before acceptance.
@@ -16,6 +16,22 @@ This directory contains information specific to maintaining and improving this r
 Git history is the change record. Do not maintain a duplicate historical changelog here.
 
 The root [README](../README.md) records the current working version and its last update. A Git tag identifies an approved release. Do not add manually maintained version numbers or dates to each framework file; Git history provides file-level changes. Use separate version identifiers only for files that require independent compatibility tracking, such as versioned data schemas.
+
+## Changing this framework
+
+Change the framework only for an approved requirement, a verified defect, a supported technology update, or a documented improvement. First inspect the existing rule and related files; do not add another guide, tool, or test when an existing resource can handle the need.
+
+- **Installation procedure:** `START_HERE.md` is the authoritative setup workflow for new and existing projects.
+- **Installable instructions and tools:** `framework/standards/` owns agent roles, technology guidance, policies, templates, and selected checkers. `framework/config/` owns optional configuration sources.
+- **Source-repository support:** `maintenance/` owns upkeep instructions and focused tests of framework-owned behavior. Never install it in a client project.
+
+For proposed changes to security boundaries, permissions, approval rules, accessibility requirements, or mandatory verification gates, describe the current rule, proposed behavior, and consequences. **Get explicit authorization from the human owner before weakening or removing a control.** An agent cannot approve its own policy exceptions.
+
+For reusable tool changes, check affected callers, installation paths, dependencies, and relevant executable behavior. For documentation changes, inspect affected meaning and links; do not create tests just to enforce specific wording.
+
+Use an isolated change, preserve unrelated requirements, and obtain an independent review of material changes. Record approvals and actual verification results in the pull request or change record. A missing check is not a pass. Update the root version metadata only when preparing an approved framework version; Git history records individual edits.
+
+Installed projects follow their own verification and acceptance plans. Do not run this repository's maintenance suite against them.
 
 ## Verifying maintenance changes
 

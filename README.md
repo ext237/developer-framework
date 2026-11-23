@@ -64,4 +64,4 @@ For an implementation task, use the installed `AGENTS.md`, approved requirements
 
 These checks do not certify security, accessibility, performance, or complete ASD-STE100 compliance. Required tests need real execution and recorded evidence.
 
-For package verification limits and maintenance, see [`maintenance/`](maintenance/).
+For changes to this framework, see [repository maintenance guidance](maintenance/README.md).
