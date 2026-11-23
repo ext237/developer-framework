@@ -15,14 +15,21 @@ Identify coverage gaps and recommended additions.
 ## Test cases
 
 Give each case a stable ID.
-Record prerequisites, test data, environment, steps, and expected observable results.
+Record prerequisites, synthetic test data, environment, and actor identity, role, scope, and effective permissions.
+Write one action per step and use the approved project terms.
+State expected output, denial, side effects, and error behavior.
+Link actual executable test names or record NOT IMPLEMENTED.
+List required human checks or explain why they are inapplicable.
 Include applicable success, boundary, failure, recovery, and regression behavior.
 
 ## Execution evidence
 
 Record the case revision, tested revision, environment, command or steps, observed result, status, and evidence link.
 Use PASS, FAIL, BLOCKED, or NOT RUN.
-Link failures to follow-up work.
+Link failures to defects or review findings and follow-up work.
+Keep execution records separate from permanent case definitions.
+Preserve expected behavior when a test fails.
+Use [test execution](../test-execution.md) and its structured result schema for execution records.
 Add suite membership and a link from the regression index.
 
 ## Open Items

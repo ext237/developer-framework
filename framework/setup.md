@@ -50,10 +50,11 @@ Install selected resources under the target's `standards/`.
 | qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
 | security | agents/security/AGENTS.md, security-test-setup.md, and templates/security.md |
 | agent-tools risk | agents/security/agent-input-checks.md |
-| Test execution by any role | shared/test-execution.md |
+| Test execution by any role | shared/test-execution.md and shared/schemas/test-result.schema.json |
+| Permission or protected-data tests | agents/security/authorization-test-data.md |
 | Supervisor acceptance | agents/supervisor/delivery-gates.md and ci-checks.md |
 
-Select relevant general standards, QA definitions, technology guides, and tools from the remaining source catalogs.
+Select relevant general standards, technology guides, and tools from the remaining source catalogs.
 Include security, accessibility, and performance guidance needed by the actual change, even when a specialist role is human.
 Treat risk selections as discovery input. Verify applicability before excluding a check.
 Use existing project conventions when selected and reliably observed.

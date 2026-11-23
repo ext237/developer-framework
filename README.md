@@ -25,7 +25,8 @@ Do not copy `framework-info/` into a working project. Existing code is not refor
 | [`docs/standards/`](docs/standards/) | Common coding, security, accessibility, performance, dependencies, and QA rules. |
 | [`docs/technologies/`](docs/technologies/) | Selectable language and platform guidance. |
 | [`framework/standards/agents/`](framework/standards/agents/) | Role entry points and supporting implementation, review, and acceptance guides. |
-| [`docs/qa/`](docs/qa/) | Test case format and evidence guidance. |
+| [`framework/standards/shared/templates/`](framework/standards/shared/templates/) | Document templates for requirements, tasks, QA, and security. |
+| [`framework/standards/shared/schemas/`](framework/standards/shared/schemas/) | Structured execution result formats. |
 | [`framework/standards/shared/`](framework/standards/shared/) | Shared trust, documentation, traceability, and testing instructions. |
 | [`tools/`](tools/) | Reusable project checks. |
 | [`.github/`](.github/) | Repository-maintenance workflows and reusable GitHub examples where applicable. |

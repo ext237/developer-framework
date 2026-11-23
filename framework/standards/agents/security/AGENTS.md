@@ -40,3 +40,5 @@ Include applicable Host, CORS, injection, field manipulation, and authorization 
 Report a required scanner with missing or inadequate coverage as a failed acceptance gate.
 
 Use [agent input checks](agent-input-checks.md) when the project processes untrusted instructions or tool output.
+
+Use [authorization test data](authorization-test-data.md) when testing permissions or protected data.

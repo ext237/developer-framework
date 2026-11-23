@@ -38,3 +38,24 @@ Bind local-only services to loopback and check permitted Host values.
 Security scans require the [security test setup](../agents/security/security-test-setup.md).
 Keep active or destructive tests inside their authorized environment.
 Record missing tools with a recommendation for resolving the gap.
+
+## Structured execution records
+
+Use [the result schema](schemas/test-result.schema.json) for machine-readable QA and security results.
+New records must set schema_version to 2.
+The qa_case_id field accepts the actual QA or security case ID.
+Record the case revision, tested revision, runner, start time, environment, actual result, and evidence links.
+Git projects supply commit_sha. Directory projects supply snapshot_manifest and snapshot_sha256.
+Retain the manifest and its file hashes with the execution evidence.
+Record human review separately from automated results.
+
+For version 2, use PASS, FAIL, BLOCKED, or NOT_RUN.
+A PASS requires a nonblank actual_result and at least one nonblank evidence reference.
+Schema validation checks record structure. The reviewer must verify actual execution and the referenced evidence.
+
+Existing unversioned records and explicit version 1 records retain the previous schema rules and status values.
+Preserve those historical records and their source evidence.
+When upgrading a record to version 2, verify its evidence and map its status accurately.
+Keep legacy NOT_APPLICABLE decisions with their rationale outside a new execution record.
+Use BLOCKED or NOT_RUN for unresolved legacy NOT_VERIFIED results according to the actual cause.
+An accepted legacy record alone does not establish that required verification passed.

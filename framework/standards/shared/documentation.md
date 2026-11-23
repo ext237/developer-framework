@@ -134,3 +134,13 @@ Record approved import, namespace, route, and deployed-path changes.
 Use established file owners and obtain approval for structural exceptions.
 Link requirements, criteria, tasks, checks, and tested revisions.
 Independent implementation reviewers verify coverage. The supervisor reviews requirement writing.
+
+## QA case maintenance
+
+Give each independent behavior a stable case ID, whether embedded or in a companion document.
+Never assign an existing case ID to a different behavior.
+Link permanent cases to executable tests. A case may require several assertions.
+Keep synthetic fixtures with the tests that own them.
+Follow the selected technology and runner's file placement rules.
+Keep disposable test output outside tracked source files and protect retained evidence at its approved location.
+Use Git history or saved versioned files to preserve case revisions.
