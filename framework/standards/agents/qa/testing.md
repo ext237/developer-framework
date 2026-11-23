@@ -183,7 +183,7 @@ Automated QA cannot replace required human review.
 8. Reset test data and sessions between independent test runs.
 9. Keep real customer data out of tests and reports.
 
-**Official source:** https://wstg.owasp.org/latest/
+**Official source:** https://wstg.owasp.org/v4.2/ (stable versioned release; review newer releases before changing test guidance).
 
 ## 8. Source structure verification
 

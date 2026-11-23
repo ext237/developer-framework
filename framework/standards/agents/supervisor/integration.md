@@ -96,7 +96,7 @@ A successful PR review does not certify the entire application.
 Apply the workflow selected during setup.
 For Git projects, confirm the target branch and authorized integration process.
 For CI projects, configure selected required checks and inspect their execution evidence.
-Protect the integration branch when supported. Record enforcement limitations when protection is unavailable.
+Follow the project owner's approved branch-protection choice. When protection is unavailable or not selected, document the review and integration procedure.
 Require the configured independent approvals for the reviewed change.
 Keep authorship separate from approval and integration.
 Preserve existing branch restrictions and required checks.

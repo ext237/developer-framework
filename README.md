@@ -16,7 +16,7 @@ This repository is a source catalog, not a complete project that developers must
 1. Open [`START_HERE.md`](START_HERE.md) in an LLM with access to your target repository.
 2. Follow the short setup interview to confirm the repository, technologies, coding conventions, agent roles, review permissions, and test requirements.
 3. The setup agent selects the relevant standards and tools, writes project-specific documents, and records selections in `standards/asdst-project.jsonc`.
-4. The agent verifies applicable CI checks, branch protection or documented enforcement limitations, and setup readiness before coding.
+4. The agent checks setup readiness and verifies only the Git, CI, and branch-control settings approved for the target project.
 5. Check out the approved repository configuration locally. Direct ordinary coding agents to the installed `AGENTS.md`.
 
 ## Add to an existing project
@@ -56,7 +56,7 @@ Use the retained technology guides for native formatter and linter configuration
 Select local-directory, Git, or Git-with-CI verification during setup.
 Use the [questionnaire](framework/standards/asdst-project.jsonc) to record project choices.
 The supervisor selects applicable checks, commands, evidence, and independent approval under the [verification policy](framework/standards/agents/supervisor/ci-checks.md).
-Required checks must execute before acceptance. CI jobs and branch protection apply to the selected workflow.
+Required checks in the target project's approved plan must actually run. The project owner decides whether to use GitHub, CI, or branch protection. **This framework source repository does not require GitHub Actions, protected branches, or required status checks.**
 
 ## Development and verification
 
