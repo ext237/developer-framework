@@ -1,6 +1,6 @@
 # Start a Project with ASD-STE
 
-Give this file to an LLM with access to the target repository. Ask the LLM to follow the project setup procedure in [the installation guide](framework-info/PROJECT_SETUP.md).
+Give this file to an LLM with access to the target repository or local directory. Ask the LLM to follow the project setup procedure in [the installation guide](framework/setup.md).
 
 Do not copy the complete standards repository into the target project. The setup agent must select the rules, technology guides, tools, and configuration sources that the project needs.
 

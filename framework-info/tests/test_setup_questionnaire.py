@@ -1,0 +1,68 @@
+"""Protect the editable questionnaire and directory-project evidence support."""
+import json
+from pathlib import Path
+import re
+import unittest
+
+try:
+    from jsonschema import Draft202012Validator
+except ImportError:
+    Draft202012Validator = None
+
+ROOT = Path(__file__).resolve().parents[2]
+QUESTIONNAIRE = ROOT / 'framework/standards/asdst-project.jsonc'
+
+
+def parse_template(text):
+    """Normalize this template's full-line comments and trailing commas for JSON validation."""
+    lines = [line for line in text.splitlines() if not line.lstrip().startswith('//')]
+    return json.loads(re.sub(r',\s*([}\]])', r'\1', '\n'.join(lines)))
+
+
+class SetupQuestionnaire(unittest.TestCase):
+    def test_blank_template_is_valid_and_resumable(self):
+        data = parse_template(QUESTIONNAIRE.read_text())
+        self.assertEqual(12, len(data['answers']))
+        self.assertTrue(all(len(q['question']) <= 65 for q in data['answers'].values()))
+        self.assertEqual('incomplete', data['setup']['status'])
+        self.assertTrue(all(s == 'pending' for s in data['setup']['steps'].values()))
+        self.assertIsNone(data['setup']['plan_approval'])
+
+    def test_every_commented_choice_can_be_enabled(self):
+        text = QUESTIONNAIRE.read_text()
+        choices = list(re.finditer(r'(?m)^(\s*)// ("[^"\n]+",)$', text))
+        self.assertGreater(len(choices), 20)
+        for choice in choices:
+            edited = text[:choice.start()] + choice.group(1) + choice.group(2) + text[choice.end():]
+            data = parse_template(edited)
+            selected = json.loads(choice.group(2)[:-1])
+            self.assertTrue(any(selected in q['answer'] for q in data['answers'].values() if isinstance(q['answer'], list)))
+
+    def test_entry_point_and_selection_rules(self):
+        self.assertIn('framework/setup.md', (ROOT / 'START_HERE.md').read_text())
+        setup = (ROOT / 'framework/setup.md').read_text()
+        for phrase in ('local-directory', 'Git', 'Git-with-CI', 'security', 'qa', 'doc-writer',
+                       'human owners', 'transitive document', 'material plan changes', 'next action'):
+            self.assertIn(phrase, setup)
+        self.assertFalse((ROOT / 'framework-info/PROJECT_SETUP.md').exists())
+
+    def test_referenced_markdown_files_exist(self):
+        for path in (ROOT / 'framework').rglob('*.md'):
+            for link in re.findall(r'\]\(([^)]+)\)', path.read_text()):
+                if '://' in link or link.startswith('#'):
+                    continue
+                self.assertTrue((path.parent / link.split('#')[0]).exists(), f'{path}: {link}')
+
+    @unittest.skipIf(Draft202012Validator is None, "JSON Schema validator unavailable")
+    def test_git_and_directory_result_records(self):
+        schema = json.loads((ROOT / 'docs/qa/RESULT_SCHEMA.json').read_text())
+        validator = Draft202012Validator(schema)
+        base = dict(qa_case_id='QA-REP-0001', case_revision='1', environment='isolated',
+                    runner='test', started_at='2026-11-22T00:00:00Z', outcome='PASS',
+                    actual_result='Matched expected result', evidence=['results.txt'])
+        validator.validate(dict(base, commit_sha='a' * 40))
+        validator.validate(dict(base, snapshot_manifest='manifest.json', snapshot_sha256='b' * 64))
+        validator.validate(dict(base, commit_sha='a' * 40, outcome='BLOCKED'))
+        self.assertTrue(list(validator.iter_errors(base)))
+        self.assertTrue(list(validator.iter_errors(dict(base, snapshot_manifest='manifest.json'))))
+        self.assertTrue(list(validator.iter_errors(dict(base, snapshot_manifest='manifest.json', snapshot_sha256='bad'))))

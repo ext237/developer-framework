@@ -28,7 +28,7 @@ Record writing review separately from product approval.
 Route functional coverage to QA and security coverage to the security agent.
 Require evidence for applicable checks before accepting implementation work.
 Keep failed, blocked, and unexecuted checks visible in the handoff.
-Use the project's approved roles for final approval, merging, and releases.
+Use the project's recorded approval and integration policy for final acceptance.
 An agent may approve only changes authored by another agent.
 Continue independent tasks while dependent work awaits a decision.
 
@@ -40,9 +40,36 @@ During installation, replace this section with the project's setup record locati
 
 ## Supporting guides
 
-Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read [agent trust rules](../../shared/agent-security.md) before using tools or external sources.
 Read the applicable supporting guides before the assigned work.
 
-- [Role responsibilities and project map](ROLES.md)
-- [Delivery gates](DELIVERY_GATES.md)
-- [CI requirements](CI_REQUIRED_CHECKS.md)
+- [Delivery gates](delivery-gates.md)
+- [CI requirements](ci-checks.md)
+
+## Project records and authority
+
+At setup, the supervisor creates root `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` from inspected project evidence.
+Record project purpose, path owners, approved requirements, task sources, test commands, and operational references in the map.
+Include restricted paths and changes needing human approval, with each restriction's source and owner.
+Keep the map brief and link existing instructions.
+The map describes ownership. Repository permissions and the acceptance process enforce access boundaries.
+The developer updates affected map entries in the same change set.
+An unrelated change requires no map rewrite.
+An agent cannot expand its own permissions by editing the map.
+Restriction changes require prior human authorization and independent review.
+Keep existing restrictions effective until the approved change is accepted.
+After required checks pass, compare the map and dependency register with the final files and approval evidence.
+Request corrections for stale paths, missing dependencies, or unsupported approvals.
+Recheck affected evidence after corrections.
+Assign an authorized human to final acceptance if the supervisor authored the change.
+
+## Assign independent responsibilities
+
+Assign planning and estimates to the document writer.
+Assign code, implementation-coverage, and performance review to a separate developer or qualified human.
+Assign functional and accessibility review to QA or a qualified human.
+Assign trust-boundary, protected-data, and dependency review to security or a qualified human.
+Combine review assignments when the reviewer is qualified and independent of the author.
+Use different agent instances for independent agent review.
+Record actual evidence and findings rather than relying on the implementer's summary.
+Choose the depth of review according to affected behavior and risk.

@@ -17,7 +17,7 @@ Raise material product decisions with recommendations in Open Items.
 
 Confirm the authorized environment, scope, and test methods before execution.
 Use approved test data and protect credentials and private records.
-Record the case revision, tested commit, steps, observed result, and evidence.
+Record the case revision, tested revision, steps, observed result, and evidence.
 Keep sensitive evidence in its approved restricted location.
 Describe findings with affected behavior, reproduction steps, impact, and recommended correction.
 Link each finding to its requirement and check.
@@ -26,12 +26,11 @@ Send findings to the supervisor and verify corrections when assigned.
 
 ## Supporting guides
 
-Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read [agent trust rules](../../shared/agent-security.md) before using tools or external sources.
 Read the applicable supporting guides before the assigned work.
 
-- [Security test setup](SECURITY_TEST_SETUP.md)
-- [Local test execution](../../shared/LOCAL_TESTING.md)
-- [Delivery gates](../supervisor/DELIVERY_GATES.md)
+- [Security test setup](security-test-setup.md)
+- [Local test execution](../../shared/test-execution.md)
 
 ## Dependency and boundary review
 
@@ -39,3 +38,5 @@ Review direct and transitive dependencies and their human approval before instal
 Check public and private file boundaries after path changes.
 Include applicable Host, CORS, injection, field manipulation, and authorization checks.
 Report a required scanner with missing or inadequate coverage as a failed acceptance gate.
+
+Use [agent input checks](agent-input-checks.md) when the project processes untrusted instructions or tool output.

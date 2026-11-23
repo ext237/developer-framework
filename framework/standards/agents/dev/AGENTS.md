@@ -18,7 +18,7 @@ Continue work that is independent of that decision.
 Implement readable code and applicable tests.
 Preserve approved interfaces, permissions, and behavior outside the assignment.
 Run the documented formatter, checks, and tests in their specified environment.
-Record results against the tested commit.
+Record results against the tested revision.
 Update affected documentation and coverage links through the document workflow.
 
 ## Handoff
@@ -29,13 +29,12 @@ The writing agent cannot approve its own implementation.
 
 ## Supporting guides
 
-Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read [agent trust rules](../../shared/agent-security.md) before using tools or external sources.
 Read the applicable supporting guides before the assigned work.
 
 - [Implementation and code review](implementation.md)
-- [Task preflight](TASK_PREFLIGHT.md)
-- [Source authority](../../shared/REQUIREMENTS.md)
-- [Local test execution](../../shared/LOCAL_TESTING.md)
+- [Task preflight](task-preflight.md)
+- [Local test execution](../../shared/test-execution.md)
 
 ## Independent code review assignment
 

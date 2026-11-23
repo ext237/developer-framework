@@ -1,84 +1,77 @@
-"""Check that required integration and release safeguards remain documented."""
+"""Verify selectable workflows retain execution and approval controls."""
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-CHECKS = (
-    'ci/tests', 'ci/type-and-static', 'ci/code-standards', 'ci/lint',
-    'ci/security', 'ci/performance', 'ci/secret-scan', 'ci/dependency-scan',
-)
+POLICY = 'framework/standards/agents/supervisor/ci-checks.md'
+GATES = 'framework/standards/agents/supervisor/delivery-gates.md'
 
 
-def document(path: str) -> str:
-    """Read the tested source document."""
-    return (ROOT / path).read_text(encoding='utf-8')
+def document(path):
+    return (ROOT / path).read_text()
 
 
 class RequiredGateRules(unittest.TestCase):
-    def test_eight_required_status_checks(self) -> None:
-        policy = document('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md')
-        for name in CHECKS:
-            with self.subTest(check=name):
-                self.assertIn(f'`{name}`', policy)
+    def test_workflows_and_applicable_categories(self):
+        policy = document(POLICY)
+        for phrase in ('Local directory', 'Git without CI', 'Git with CI', 'CI is optional',
+                       'Functional tests', 'Type and static analysis', 'Formatting and lint',
+                       'Security tests', 'Performance', 'Secret scanning', 'Dependency review',
+                       'short reason for exclusions'):
+            self.assertIn(phrase, policy)
+        self.assertNotIn('all eight', policy)
 
-    def test_job_must_run_and_have_evidence(self) -> None:
-        policy = document('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md')
-        for phrase in ('skipped', 'execution evidence', 'fail', 'current merge candidate'):
+    def test_job_must_run_and_have_evidence(self):
+        policy = document(POLICY)
+        for phrase in ('actual execution', 'exit codes', 'coverage', 'artifacts',
+                       'skipped, neutral, stale, or empty', 'BLOCKED'):
             self.assertIn(phrase, policy)
 
-    def test_no_implementation_or_review_merge(self) -> None:
-        policy = document('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md')
-        self.assertIn('No implementing or reviewing agent may push or merge', policy)
-        self.assertIn('authorized human', policy)
-        self.assertIn('orchestration agent', policy)
+    def test_author_cannot_approve_or_merge(self):
+        self.assertIn('author cannot provide independent approval', document(POLICY))
+        self.assertIn('author cannot approve or merge their own change', document(GATES))
 
-    def test_unchecked_human_request_cannot_bypass(self) -> None:
-        policy = document('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md')
-        self.assertIn('Human authorization does not replace', policy)
-        self.assertIn('Refuse a merge request', policy)
+    def test_missing_required_checks_block_acceptance(self):
+        self.assertIn('required failed, blocked, or unexecuted check prevents acceptance', document(GATES))
+        self.assertIn('Preserve required controls while resolving failures', document(GATES))
 
-    def test_production_stays_separate(self) -> None:
-        policy = document('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md')
-        self.assertIn('No agent may push, upload, or deploy', policy)
-        self.assertIn('explicit human release approval', policy)
+    def test_production_stays_separate(self):
+        self.assertIn('release permission separate from merge permission', document(POLICY))
+        self.assertIn('explicit human release approval', document(POLICY))
+        self.assertIn('direct production writes outside agent assignments', document(GATES))
 
-    def test_security_framework_is_prerequisite(self) -> None:
-        setup = document('framework/standards/agents/security/SECURITY_TEST_SETUP.md')
-        preflight = document('framework/standards/agents/dev/TASK_PREFLIGHT.md')
-        self.assertIn('stop affected work', setup)
-        self.assertIn('permission before installation', setup)
-        self.assertIn('Stop and notify', preflight)
+    def test_security_tools_follow_scope_and_permission(self):
+        setup = document('framework/standards/agents/security/security-test-setup.md')
+        self.assertIn('Request required approval for a new tool', setup)
+        self.assertIn('missing required scanner', setup)
+        self.assertIn('inadequate coverage blocks acceptance', setup)
 
-    def test_fresh_scans(self) -> None:
+    def test_current_dependency_and_secret_checks(self):
         dep = document('docs/standards/DEPENDENCIES.md')
         security = document('docs/standards/SECURITY.md')
-        self.assertIn('every pull request', dep)
+        self.assertIn('when dependencies change', dep)
         self.assertIn('direct and transitive', dep)
-        self.assertIn('before every merge', security)
+        self.assertIn('record its source and age', dep)
+        self.assertIn('could contain credentials or private values', security)
 
-    def test_preflight_and_agents_link_policy(self) -> None:
-        for path in ('framework/standards/agents/dev/implementation.md', 'framework/standards/agents/dev/TASK_PREFLIGHT.md',
-                     'framework/standards/agents/supervisor/DELIVERY_GATES.md',
-                     'docs/standards/GIT_WORKFLOW.md'):
-            with self.subTest(path=path):
-                self.assertIn('CI_REQUIRED_CHECKS.md', document(path))
+    def test_workers_follow_plans_and_supervisor_owns_policy(self):
+        preflight = document('framework/standards/agents/dev/task-preflight.md')
+        self.assertIn('completed writing review', preflight)
+        self.assertIn('supervisor coordinates infrastructure readiness', preflight)
+        for path in (GATES, 'framework/standards/agents/dev/implementation.md', 'docs/standards/GIT_WORKFLOW.md'):
+            self.assertIn('ci-checks.md', document(path))
 
-    def test_missing_platform_protection_requires_supervised_gate(self) -> None:
-        git = document('docs/standards/GIT_WORKFLOW.md')
-        self.assertIn('documented supervised human merge decision', git)
-        self.assertIn('weaker than enforced branch protection', git)
+    def test_platform_limitations_are_explicit(self):
+        self.assertIn('supervised integration procedure', document(POLICY))
+        self.assertIn('do not enforce branch protection', document(POLICY))
 
-    def test_native_web_scanner_in_technology_guide(self) -> None:
-        generic = document('framework/standards/agents/security/SECURITY_TEST_SETUP.md')
-        api = document('docs/technologies/API.md')
-        self.assertNotIn('OWASP ZAP', generic)
-        self.assertIn('OWASP ZAP', api)
+    def test_native_scanner_choice_stays_with_technology(self):
+        setup = document('framework/standards/agents/security/security-test-setup.md')
+        self.assertNotIn('OWASP ZAP', setup)
+        self.assertIn('OWASP ZAP', document('docs/technologies/API.md'))
 
-    def test_maintenance_only_in_framework_info(self) -> None:
-        self.assertTrue((ROOT / 'framework-info/CONFIGURATION.md').exists())
-        self.assertIn('Do not use a manual checklist as a replacement',
-                      document('framework-info/CONFIGURATION.md'))
-
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_configuration_uses_selective_setup(self):
+        config = document('framework-info/CONFIGURATION.md')
+        self.assertIn('../framework/setup.md', config)
+        self.assertIn('unexecuted check passed', config)
+        self.assertNotIn('Copy the package contents', config)

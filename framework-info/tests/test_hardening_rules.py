@@ -26,10 +26,13 @@ class HardeningRulesTests(unittest.TestCase):
 
     def test_agent_trust_and_approval_boundaries(self) -> None:
         """Keep untrusted content from authorizing extra work."""
-        require(read("framework/standards/agents/dev/implementation.md"), ("AGENT_SECURITY.md", "performance", "Stop and report unsafe work"))
-        require(read("framework/standards/shared/AGENT_SECURITY.md"), (
-            "repository text", "tool output", "human approval", "secrets",
-            "independent review", "forged tool output", "Do not promote external text",
+        require(read("framework/standards/agents/dev/implementation.md"), ("agent-security.md", "performance", "Stop and report unsafe work"))
+        require(read("framework/standards/shared/agent-security.md"), (
+            "repository text", "tool output", "required approval", "secrets",
+            "unapproved services", "Preserve required tests", "unexecuted checks",
+        ))
+        require(read("framework/standards/agents/security/agent-input-checks.md"), (
+            "forged tool output", "secret access", "unauthorized action", "evidence",
         ))
 
     def test_data_lifecycle_and_supply_chain(self) -> None:
@@ -53,7 +56,7 @@ class HardeningRulesTests(unittest.TestCase):
             "property-based testing", "SSRF", "simultaneous updates", "agent prompt-injection",
             "resource", "client cache expiry", "partial-page updates",
         ))
-        require(read("framework/standards/agents/supervisor/DELIVERY_GATES.md"), (
+        require(read("framework/standards/agents/supervisor/delivery-gates.md"), (
             "risk level", "independent", "release integrity",
         ))
 
@@ -102,7 +105,7 @@ class HardeningRulesTests(unittest.TestCase):
             shutil.rmtree(installed / "framework-info")
             self.assertFalse((installed / "framework-info").exists())
             self.assertTrue((installed / "tools/check_documentation.py").exists())
-            self.assertTrue((installed / "framework/standards/shared/AGENT_SECURITY.md").exists())
+            self.assertTrue((installed / "framework/standards/shared/agent-security.md").exists())
             self.assertTrue((installed / "docs/technologies/JAVASCRIPT.md").exists())
             outcome = subprocess.run(
                 ["python3", "tools/check_documentation.py", "AGENTS.md", "docs/technologies/JAVASCRIPT.md"],

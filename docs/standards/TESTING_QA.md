@@ -8,8 +8,8 @@ Keep permanent QA definitions separate from test execution results.
 ## 1. Test definitions and traceability
 
 1. Give each requirement, QA case, and defect a stable ID.
-2. Keep one Markdown definition for each independent QA case.
-3. Store QA definitions in `docs/qa/cases/`.
+2. Give each independent QA case a stable ID, whether embedded or in a companion document.
+3. Use the approved document paths from the shared documentation guide.
 4. Store executable tests in the owner defined by the active technology guide.
 5. State actor identity, permissions, conditions, input data, and expected results.
 6. State the expected result for denied or failed operations.
@@ -21,7 +21,7 @@ Related executable tests can share one source file.
 
 ## 2. Required task plan
 
-Run `tools/check_documentation.py` and `tools/check_task.py` on the assigned task text.
+Run selected task checks when the task changes or required validation is missing.
 Use the task preflight before assigning a worker.
 Reject tasks with missing evidence or more than 60 estimated human work minutes.
 Check actual code shape with applicable language tooling before code review.
@@ -104,7 +104,9 @@ Do not describe a partial run as complete regression testing.
 9. Measure CPU time, memory, requests, and transferred bytes when material.
 10. Block acceptance for missing mandatory evidence or unapproved regressions.
 
-## 4. Mandatory security test matrix
+## 4. Security coverage selection
+
+Assess applicable groups against the actual project risks and record excluded groups with reasons.
 
 | Test group | Expected coverage |
 | --- | --- |
@@ -125,7 +127,7 @@ Do not describe a partial run as complete regression testing.
 | Concurrency | Repeated requests, conflicting updates and partial failure |
 | Recovery | Isolated restore, migration rollback and release integrity |
 | Agent security | Hostile project text and forged tool output |
-| Dynamic security | Authorized ZAP scan with verified authenticated route coverage |
+| Dynamic security | Authorized scanner with verified authenticated route coverage when applicable |
 | Penetration review | Targeted abuse tests and independent human review when required |
 | Accessibility | WCAG checks and required manual keyboard and screen-reader QA |
 
@@ -136,7 +138,7 @@ An automated scanner cannot replace direct authorization or field-level tests.
 ## 5. Missing tools and failed execution
 
 1. Check that every required test runner and scanner exists before execution.
-2. If ZAP is missing, follow `framework/standards/agents/security/SECURITY_TEST_SETUP.md`.
+2. If a selected required scanner is missing, follow `framework/standards/agents/security/security-test-setup.md`.
 3. Tell the human project manager what must be installed.
 4. Obtain approval before installing any new tool or dependency.
 5. Verify the test target, scanner identity, authentication, and route coverage.
@@ -152,7 +154,7 @@ An unavailable required runner is not a passing test.
 1. Store the observed result separately from the permanent QA case.
 2. Record the QA ID, case revision, tested commit, and environment.
 3. Record each command, runner, execution time, exit code, and evidence.
-4. Use PASS, FAIL, or NOT VERIFIED for individual observed test records.
+4. Use PASS, FAIL, BLOCKED, or NOT RUN for individual execution records.
 5. Set the acceptance gate to FAIL when required test evidence is missing.
 6. Create a blocking PR finding for a defect in the current PR.
 7. Create a linked Issue when the defect needs separate work.
@@ -189,7 +191,7 @@ Automated QA cannot replace required human review.
 ## Test directories and filenames
 
 1. Follow the selected technology guide for test project and file locations.
-2. Keep QA case definitions under `docs/qa/cases/` and executable tests under their native test owner.
+2. Keep QA definitions at their approved document paths and executable tests under their native test owner.
 3. Use matching feature or module names to locate related tests.
 4. Name test files according to the selected test runner, not an invented project convention.
 5. Keep synthetic fixtures under the owning test directory.

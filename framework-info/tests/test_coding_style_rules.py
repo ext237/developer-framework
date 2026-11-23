@@ -79,10 +79,10 @@ class CodingStyleRules(unittest.TestCase):
 
     def test_shared_gate_cannot_silently_skip_missing_tools(self) -> None:
         agent = (ROOT / 'framework/standards/agents/dev/implementation.md').read_text()
-        gate = (ROOT / 'framework/standards/agents/supervisor/DELIVERY_GATES.md').read_text()
+        gate = (ROOT / 'framework/standards/agents/supervisor/delivery-gates.md').read_text()
         self.assertIn('Stop acceptance if a required native formatting or naming check cannot run', agent)
-        self.assertIn('Block acceptance when a mandatory formatter or linter is unavailable', gate)
-        self.assertIn('Reject unrelated formatting changes', gate)
+        self.assertIn('required failed, blocked, or unexecuted check prevents acceptance', gate)
+        self.assertIn('Reject unrelated formatting changes', agent)
 
     def test_no_extra_agent_facing_style_standard(self) -> None:
         self.assertFalse((ROOT / 'docs/standards/FORMATTING.md').exists())

@@ -104,7 +104,7 @@ Link to cases even when those cases are embedded in requirements.
 Update coverage links when approved requirements change.
 Flag affected cases and prior evidence for review after behavior changes.
 
-For each execution, record the case revision, tested commit, environment, command or steps, observed result, and evidence link.
+For each execution, record the case revision, tested revision, environment, command or steps, observed result, and evidence link.
 Use PASS, FAIL, BLOCKED, or NOT RUN.
 Claim PASS only when the check ran and the observed result meets the expected result.
 Retain earlier evidence with its original revision.
@@ -115,8 +115,22 @@ Read `docs/standards/DOCUMENTATION.md` and `docs/standards/TECHNICAL_TERMS.md` f
 Setup resolves these source-root references to the selected installed guides.
 Run the installed documentation checker on changed Markdown files.
 Record the actual command, results, and independent writing review.
-Use [source authority](REQUIREMENTS.md) when changing approved behavior or public contracts.
+Use the source authority and change control rules below when changing behavior or public contracts.
 
 Individual executions use PASS, FAIL, BLOCKED, or NOT RUN.
 A required blocked or unexecuted check yields NOT VERIFIED or FAIL at its acceptance gate.
 NOT APPLICABLE requires the documented applicability decision and independent review.
+
+## Source authority and change control
+
+Use the approved specification as the source of required behavior.
+Record source paths, revisions, and requirement IDs in implementation tasks.
+Preserve original sources and distinguish observed behavior, approved decisions, proposals, and open decisions.
+Keep examples, old tests, and mockups identified by their actual authority.
+Record approved architecture decisions before public contract changes.
+Assess security, accessibility, migration, and performance effects when behavior changes.
+Keep approved API and storage paths stable until a change is authorized.
+Record approved import, namespace, route, and deployed-path changes.
+Use established file owners and obtain approval for structural exceptions.
+Link requirements, criteria, tasks, checks, and tested revisions.
+Independent implementation reviewers verify coverage. The supervisor reviews requirement writing.

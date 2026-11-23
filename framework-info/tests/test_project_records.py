@@ -12,28 +12,28 @@ def read(path: str) -> str:
 
 class ProjectRecords(unittest.TestCase):
     def test_map_created_at_setup(self):
-        self.assertIn('creates root `PROJECT_MAP.md`', read('framework/standards/agents/supervisor/ROLES.md'))
+        self.assertIn('creates root `PROJECT_MAP.md`', read('framework/standards/agents/supervisor/AGENTS.md'))
         self.assertIn('create `PROJECT_MAP.md`', read('framework-info/README.md'))
 
     def test_agent_can_update_map_after_task(self):
-        role = read('framework/standards/agents/supervisor/ROLES.md')
-        self.assertIn('implementer reads the map', role)
-        self.assertIn('update it after completing work', role)
+        role = read('framework/standards/agents/supervisor/AGENTS.md')
+        self.assertIn('project map', read('framework/standards/agents/dev/task-preflight.md'))
+        self.assertIn('developer updates affected map entries', role)
         self.assertIn('same feature branch', read('framework/standards/agents/dev/implementation.md'))
-        self.assertIn('An unrelated PR does not require a map rewrite', role)
+        self.assertIn('An unrelated change requires no map rewrite', role)
 
     def test_orchestrator_checks_map_after_ci(self):
-        role = read('framework/standards/agents/supervisor/ROLES.md')
-        self.assertIn('After required CI and QA pass', role)
-        self.assertIn('request a correction', role)
-        self.assertIn('Rerun checks against the corrected commit', role)
-        self.assertIn('an authorized human performs this final verification', role)
+        role = read('framework/standards/agents/supervisor/AGENTS.md')
+        self.assertIn('After required checks pass', role)
+        self.assertIn('Request corrections', role)
+        self.assertIn('Recheck affected evidence after corrections', role)
+        self.assertIn('Assign an authorized human to final acceptance', role)
 
     def test_restrictions_cannot_be_self_granted(self):
-        role = read('framework/standards/agents/supervisor/ROLES.md')
-        self.assertIn('A restriction change requires prior human authorization', role)
-        self.assertIn('not an access-control system', role)
-        self.assertIn('restricted paths', read('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md'))
+        role = read('framework/standards/agents/supervisor/AGENTS.md')
+        self.assertIn('Restriction changes require prior human authorization', role)
+        self.assertIn('permissions and the acceptance process enforce access boundaries', role)
+        self.assertIn('restricted paths', role)
 
     def test_register_fields_and_maintenance(self):
         dep = read('docs/standards/DEPENDENCIES.md')
@@ -50,14 +50,14 @@ class ProjectRecords(unittest.TestCase):
         self.assertIn('transitive', dep)
         self.assertIn('virus-free', dep)
 
-    def test_lint_is_independent_required_status(self):
-        ci = read('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md')
-        pr = read('.github/PULL_REQUEST_TEMPLATE.md')
-        self.assertIn('| `ci/lint` |', ci)
-        self.assertIn('| `ci/lint` |', pr)
-        self.assertIn('all eight required', ci)
-        self.assertIn('linter', ci)
-        self.assertIn('unavailable', ci)
+    def test_lint_evidence_is_required_for_applicable_code(self):
+        ci = read('framework/standards/agents/supervisor/ci-checks.md')
+        dev = read('framework/standards/agents/dev/implementation.md')
+        self.assertIn('Formatting and lint', ci)
+        self.assertIn('Applicable code changes', ci)
+        self.assertIn('Run native format and lint checks', dev)
+        self.assertIn('required native formatting or naming check cannot run', dev)
+        self.assertIn('Applicable checks, actual results, and evidence', read('.github/PULL_REQUEST_TEMPLATE.md'))
 
     def test_no_project_record_stubs_in_template(self):
         self.assertFalse((ROOT / 'PROJECT_MAP.md').exists())

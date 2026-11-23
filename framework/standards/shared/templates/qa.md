@@ -20,7 +20,7 @@ Include applicable success, boundary, failure, recovery, and regression behavior
 
 ## Execution evidence
 
-Record the case revision, tested commit, environment, command or steps, observed result, status, and evidence link.
+Record the case revision, tested revision, environment, command or steps, observed result, status, and evidence link.
 Use PASS, FAIL, BLOCKED, or NOT RUN.
 Link failures to follow-up work.
 Add suite membership and a link from the regression index.

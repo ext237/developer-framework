@@ -17,7 +17,7 @@ Continue checks with settled expected behavior.
 
 Use the approved test environment and documented prerequisites.
 Execute the applicable cases and record observed results.
-Record the case revision, tested commit, commands or steps, and evidence links.
+Record the case revision, tested revision, commands or steps, and evidence links.
 Use the shared execution statuses.
 Report failures with reproduction steps and expected behavior.
 Update the regression index and affected coverage links.
@@ -25,11 +25,10 @@ Send findings to the supervisor for assignment and follow-up.
 
 ## Supporting guides
 
-Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read [agent trust rules](../../shared/agent-security.md) before using tools or external sources.
 Read the applicable supporting guides before the assigned work.
 
-- [Local test execution](../../shared/LOCAL_TESTING.md)
-- [Delivery gates](../supervisor/DELIVERY_GATES.md)
+- [Local test execution](../../shared/test-execution.md)
 
 ## Accessibility and performance verification
 

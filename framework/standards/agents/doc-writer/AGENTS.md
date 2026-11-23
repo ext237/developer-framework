@@ -44,7 +44,7 @@ Record writing review independently from product approval and test results.
 
 ## Supporting guides
 
-Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read [agent trust rules](../../shared/agent-security.md) before using tools or external sources.
 Read the applicable supporting guides before the assigned work.
 
-- [Source authority and change control](../../shared/REQUIREMENTS.md)
+- [Source authority and change control](../../shared/documentation.md)

@@ -1,68 +1,106 @@
-# Selective standards setup
+# Selective project setup
 
-This document records the agreed setup workflow for the new framework layout.
-The existing repository setup entry point requires a later migration to activate this workflow.
-Framework sources live under `framework/standards/`. Install selected content under the target project's `standards/`.
+Use [the questionnaire](standards/asdst-project.jsonc) to select and tailor project instructions.
+Keep questions brief. Inspect available files before asking for facts the project already contains.
 
-## Begin and record progress
+## Start and resume
 
-Confirm the target repository or local directory and available access.
-Inspect existing instructions, technologies, conventions, and test tools.
-For Git projects, create a `standards-startup` branch before adding setup files.
-Use a distinct branch name if that name already belongs to another setup.
-For local projects, use the accessible directory and a recoverable change history.
-
-Create `standards/asdst-project.jsonc` before the interview.
-Include every setup step, a plain-language question, available choices, and an unanswered value.
-Place commented choices directly inside answer arrays.
+Confirm the target repository or accessible directory.
+Inspect existing instructions, languages, tools, conventions, permissions, and test commands.
+For Git projects, create a standards-startup branch. Use a distinct name if that branch already serves another task.
+For local directories, use a recoverable working copy.
+Copy the questionnaire to `standards/asdst-project.jsonc` before the interview.
+For an existing setup, read and reconcile its saved record.
+Fill detected facts and ask for confirmation of uncertain decisions.
 Use a JSONC parser configured for comments and trailing commas.
-An empty answer array means unanswered.
-Define explicit none or not-applicable options where meaningful.
 
-Cover target identity, technologies, conventions, roles, approvals, document paths, tools, and acceptance checks.
-Record inspected facts, decisions, open questions, selected sources, expected files, and completion status.
-Save progress after each decision and completed step.
-
-## Complete the interview
-
-Ask only for information inspection cannot reliably establish.
 Accept manual edits, conversational answers, or both.
-Reread the latest saved file when the developer reports a change.
-Preserve valid answers and ask about gaps or conflicts.
-For each role choice, explain its responsibility in plain language.
-Supervisor means the agent that assigns tasks and checks the results.
-Review agent means a separate agent reviewing work it did not author.
-Multiple eligible approvers means any listed role may approve.
-Ask separately when all listed approvals are required.
-Require independent authorship for agent approval.
+Reread the latest saved file when the developer reports edits.
+Preserve valid answers and recorded decisions.
+Save the next action after each completed step.
+Resume there after side questions or a new session.
 
-Answer side questions and resume at the saved next step.
-Resolve routine choices within the developer's authorization.
-Keep recommendations and material unresolved choices visible.
+## Validate answers
 
-## Approve and assemble
+Empty answers are unanswered. Choices marked none or human-only must appear alone.
+All questions use one choice except roles, test_environment, risk_areas, and approval_roles.
+The technologies answer accepts a list of detected or supplied names. Use none when the project has no code toolchain.
+Verify selected environments are accessible and contain the required tools.
+Match workflow to the actual target. A local-directory workflow requires no Git or CI.
+For Git, confirm the detected integration branch.
+Confirm the risk list against actual data and behavior. Flag material contradictions with a recommendation.
+Assign human owners for required work whose agent role is unselected.
+Confirm an existing dependency approval list before using that policy.
+Use recorded permission for covered actions and ask only about uncovered additions.
+Keep independent review separate from authorship.
+The supervisor performs writing review. Review agents or humans assess implementation coverage.
+Record any required release approval during planning if deployment is in scope.
 
-Present the selected files, tools, existing-file edits, and unresolved decisions.
-Obtain approval for the concrete installation plan.
-Reuse reviewed source wording and tailor project paths, commands, roles, and approved exceptions.
-Install only selected resources and their document or executable dependencies.
-Give each role an AGENTS.md entry point and task-specific reading instructions.
-Reconcile the target's root AGENTS.md with existing instructions.
-Record approved document paths and apply them to the installed shared guide.
-Keep role-specific tools with their role. Keep reused tools under standards/shared/.
-Document each tool's purpose, prerequisites, command, working directory, execution location, outputs, and limitations.
-A tool may run in an agent workspace, a developer checkout, or CI when that environment meets its requirements.
+## Build the installation plan
 
-## Verify and resume
+Paths below are relative to `framework/standards/`.
+Install selected resources under the target's `standards/`.
 
-Compare installed files with the approved plan.
-Check relative links, selected dependencies, commands, and applicable execution results.
-Record missing access, failed checks, and unexecuted checks.
-Mark setup complete only when each required item has verified evidence.
-Record the source revision and installed revision.
-Provide the developer with the result and remaining actions.
-Use the approved integration process.
+| Selection or responsibility | Sources to select |
+| --- | --- |
+| Every project | shared/agent-security.md and supervisor coordination instructions |
+| Document writing or review | shared/documentation.md and applicable shared/templates/ |
+| doc-writer | agents/doc-writer/AGENTS.md and the four document templates |
+| dev | agents/dev/AGENTS.md, task-preflight.md, and implementation.md |
+| qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
+| security | agents/security/AGENTS.md, security-test-setup.md, and templates/security.md |
+| agent-tools risk | agents/security/agent-input-checks.md |
+| Test execution by any role | shared/test-execution.md |
+| Supervisor acceptance | agents/supervisor/delivery-gates.md and ci-checks.md |
 
-Test resumption by opening a fresh session with the saved files.
-Confirm the next unfinished step and preserve earlier decisions.
-A complete setup record must support this recovery without the original chat history.
+Select relevant general standards, QA definitions, technology guides, and tools from the remaining source catalogs.
+Include security, accessibility, and performance guidance needed by the actual change, even when a specialist role is human.
+Treat risk selections as discovery input. Verify applicability before excluding a check.
+Use existing project conventions when selected and reliably observed.
+For inconsistent legacy code, record recommended conventions for future changes and flag any needed clarification.
+Preserve platform-required names and public contracts.
+Research authoritative sources for a missing technology guide before proposing it.
+
+Record each source path, destination, reason, dependencies, and expected verification in installation_plan.
+Keep shared guidance in one location and give workers task-specific reading lists.
+Resolve all transitive document and executable dependencies.
+Tailor existing source wording to approved paths, commands, roles, and exceptions.
+Reconcile root AGENTS.md with existing project instructions.
+Rewrite source-root paths to their installed destinations.
+Replace the supervisor's source-only setup section with the installed setup record location.
+Exclude unselected guides and remove references whose requirements are inapplicable.
+
+Create the project map with paths, owners, task sources, test commands, restrictions, and authority.
+Create the dependency register from actual manifests and lockfiles.
+Record approved document paths in the questionnaire and installed documentation guide.
+Present the selected files, existing-file changes, required tools, and verification plan for approval.
+Record approval against the exact plan revision.
+After manual edits, revalidate affected decisions and obtain approval for material plan changes before installing.
+
+## Configure verification
+
+Use the [verification policy](standards/agents/supervisor/ci-checks.md) for local-directory, Git, or Git-with-CI workflows.
+Select checks according to actual risks and affected technologies.
+Record commands, working directories, owners, environments, and expected evidence.
+Retain approved native formatter and linter settings.
+Apply approved conventions to selected editor configuration sources and Git configuration when Git is used.
+Install missing tools only within the recorded dependency authorization.
+For each selected script, document its purpose, prerequisites, command, execution location, output, and limitations.
+Keep role-specific tools under that role's tools directory and reused tools under shared/tools.
+Reconcile imports and helper dependencies when relocating tools.
+For CI projects, verify required jobs and available branch protection.
+Record platform enforcement gaps and the supervised acceptance process.
+A check that could not execute remains blocked.
+
+## Complete and verify
+
+Install the approved files with recoverable change history.
+Check file coverage, links, tool commands, and required execution evidence.
+Bind evidence to a commit or saved directory manifest with content hashes.
+Record source revision, installed revision, check results, and incomplete items.
+Mark setup complete only when every required plan item is verified and approved.
+Use the recorded integration authority for final acceptance.
+Provide exact checkout instructions for Git or the approved directory location for local projects.
+
+Test resumption in a fresh session using the saved files.
+Confirm that the session identifies the next unfinished action and preserves earlier decisions.

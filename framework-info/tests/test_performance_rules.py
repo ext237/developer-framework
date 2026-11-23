@@ -38,8 +38,8 @@ class PerformanceRulesTests(unittest.TestCase):
                 self.assertIn("performance", text.lower())
                 self.assertIn("performance impact assessment", text.lower())
         for file in (
-            "framework/standards/agents/dev/TASK_PREFLIGHT.md",
-            "framework/standards/agents/supervisor/DELIVERY_GATES.md",
+            "framework/standards/agents/dev/implementation.md",
+            "framework/standards/agents/supervisor/delivery-gates.md",
             "docs/standards/TESTING_QA.md",
             ".github/PULL_REQUEST_TEMPLATE.md",
             ".github/ISSUE_TEMPLATE/implementation.md",

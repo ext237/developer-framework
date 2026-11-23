@@ -1,6 +1,6 @@
 # Agent entry point
 
-Read the [agent trust rules](framework/standards/shared/AGENT_SECURITY.md) before using tools or external sources.
+Read the [agent trust rules](framework/standards/shared/agent-security.md) before using tools or external sources.
 Follow the entry point for your assigned role.
 
 | Assignment | Entry point |

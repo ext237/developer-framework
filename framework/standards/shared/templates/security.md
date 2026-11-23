@@ -21,7 +21,7 @@ Identify expected denial or protection behavior where applicable.
 
 ## Evidence and findings
 
-Record the case revision, tested commit, steps, observed result, status, and approved evidence location.
+Record the case revision, tested revision, steps, observed result, status, and approved evidence location.
 Use PASS, FAIL, BLOCKED, or NOT RUN.
 For each finding, record impact, reproduction steps, recommendation, and follow-up status.
 Link relevant checks from the regression index.

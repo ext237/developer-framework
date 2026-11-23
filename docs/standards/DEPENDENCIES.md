@@ -111,17 +111,17 @@ Use the review record or PR to retain detailed decisions. Link to it from the re
 5. Preserve native manifest and lockfile names defined by the selected technology guide.
 6. Confirm each approved build tool uses the selected technology's output and cache locations.
 
-## Recheck vulnerability disclosures before each merge
+## Current dependency review
 
-1. Run the approved dependency vulnerability scanner for every pull request.
+1. Run the approved scanner when dependencies change or the verification policy requires refreshed advisory checks.
 2. Scan all direct and transitive dependencies, not only newly added packages.
 3. Include applicable build tools, runtime libraries, images, and CI actions.
 4. Refresh vulnerability intelligence during the run and record its source and age.
 5. Confirm that manifests, lockfiles, and deployed versions are represented.
 6. Review newly disclosed advisories even when no dependency file changed.
-7. Fail the required CI job on scanner errors, stale data, missing coverage, or blocking findings.
+7. Block acceptance on required scanner errors, stale data, missing coverage, or blocking findings.
 8. Correct blocking findings and rerun the scan against the reviewed commit.
 9. Do not treat a dependency manifest diff review as a full current-vulnerability scan.
 10. Record the scan time, advisory source, tool version, findings, and review outcome.
 
-See `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md` for the required job contract.
+See `framework/standards/agents/supervisor/ci-checks.md` for the project verification plan.
