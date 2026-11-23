@@ -18,7 +18,6 @@ Git history is the change record. Do not maintain a duplicate historical changel
 ## Contents
 
 - `tests/`: Regression tests for this repository, not for projects that use the framework.
-- `SETUP_DECISIONS.md`: Historical setup decisions.
 - `AGENT_MIGRATION.md`: Historical agent migration review.
 - `LAYOUT_REFERENCES.md`: Research supporting layout decisions.
 - `VERIFICATION.md`: Historical verification results and limitations.
