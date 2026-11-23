@@ -63,10 +63,10 @@ class RequiredGateRules(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn('CI_REQUIRED_CHECKS.md', document(path))
 
-    def test_no_unprotected_merge_fallback(self) -> None:
+    def test_missing_platform_protection_requires_supervised_gate(self) -> None:
         git = document('docs/standards/GIT_WORKFLOW.md')
-        self.assertIn('Stop the merge if the platform cannot enforce', git)
-        self.assertNotIn('supervised manual gate when automated', git)
+        self.assertIn('documented supervised human merge decision', git)
+        self.assertIn('weaker than enforced branch protection', git)
 
     def test_native_web_scanner_in_technology_guide(self) -> None:
         generic = document('docs/agents/SECURITY_TEST_SETUP.md')
