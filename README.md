@@ -36,6 +36,10 @@ Project-local text configuration sources are [`.editorconfig`](framework-info/so
 
 Use the retained technology guides for native formatter and linter configuration. A generic text configuration does not replace a native formatting check.
 
+## Required repository safeguards
+
+Before implementation, configure all eight applicable CI status checks in [`CI_REQUIRED_CHECKS.md`](docs/agents/CI_REQUIRED_CHECKS.md), establish independent review, and verify branch protection where supported. Where repository protections are unavailable, record the limitation and use an authorized supervised integration gate. Missing test or security runners block acceptance. No agent may deploy directly to production.
+
 ## Development and verification
 
 For an implementation task, use the installed `AGENTS.md`, approved requirements, selected technology guides, and actual test tools. New or changed instructions follow ASD-STE100 Issue 9 principles where practical.
