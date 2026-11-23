@@ -112,7 +112,7 @@ Keep role-specific tools under that role's tools directory and reused tools unde
 Reconcile imports and helper dependencies when relocating tools.
 For CI projects, verify required jobs and available branch protection.
 Record platform enforcement gaps and the supervised acceptance process.
-Run scripts only where their required runtime and project files are available.
+Run selected checks inside the target project under its approved verification plan. Do not copy or execute `maintenance/tests/` there. Run scripts only where their required runtime and project files are available.
 For local or Git-only projects, record executed checks and independent acceptance.
 A manual checklist cannot establish that an unexecuted check passed.
 Keep production credentials and release permission separate from routine agent work.

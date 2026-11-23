@@ -19,7 +19,7 @@ This repository is a source catalog, not a complete project that developers must
 4. The agent verifies applicable CI checks, branch protection or documented enforcement limitations, and setup readiness before coding.
 5. Check out the approved repository configuration locally. Direct ordinary coding agents to the installed `AGENTS.md`.
 
-Do not copy `maintenance/` into a working project. Existing code is not reformatted by project setup. A separate task may address legacy code.
+Do not copy `maintenance/` or its tests into a working project. Project-specific checks run in that project using selected tools from `framework/`. Existing code is not reformatted by project setup. A separate task may address legacy code.
 
 ## Source catalog
 
