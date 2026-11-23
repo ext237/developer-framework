@@ -41,7 +41,7 @@ Do not copy `maintenance/` or its tests into a working project. Project-specific
 | [`framework/standards/shared/schemas/`](framework/standards/shared/schemas/) | Structured execution result formats. |
 | [`framework/standards/shared/`](framework/standards/shared/) | Shared trust, documentation, traceability, and testing instructions. |
 | [`framework/standards/shared/tools/`](framework/standards/shared/tools/) | Selectable shared checking tools and prerequisites. |
-| [`.github/`](.github/) | Repository-maintenance workflows and reusable GitHub examples where applicable. |
+| [`.github/`](.github/) | Optional issue and PR templates for this source repository; no mandatory CI or branch enforcement. |
 | [`framework/config/`](framework/config/) | Optional project-root configuration templates. |
 | [`maintenance/`](maintenance/) | Framework-maintenance instructions, tests, and records. |
 
