@@ -11,9 +11,11 @@ This directory contains information specific to maintaining and improving this r
 5. Update affected links, templates, tool commands, and regression tests.
 6. Run applicable checks and record observed results and unresolved limits.
 7. Obtain independent editorial and technical review before acceptance.
-8. Update `VERSION` when an approved release requires a version change.
+8. Update the version and last-updated date in the root `README.md` when preparing an approved framework version.
 
 Git history is the change record. Do not maintain a duplicate historical changelog here.
+
+The root [README](../README.md) records the current working version and its last update. A Git tag identifies an approved release. Do not add manually maintained version numbers or dates to each framework file; Git history provides file-level changes. Use separate version identifiers only for files that require independent compatibility tracking, such as versioned data schemas.
 
 ## Verifying maintenance changes
 
@@ -32,6 +34,5 @@ A skipped or unavailable check is **not verified**, not a pass. Documentation te
 
 - `tests/`: Regression tests for this repository, not for projects that use the framework.
 - [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
-- `VERSION`: Recorded framework version.
 
 Installable standards, tools, and templates belong under [`framework/`](../framework/). Review the maintenance records for retention as the repository evolves.

@@ -2,6 +2,9 @@
 
 Project-specific instructions, standards, and verification workflows for AI-assisted software development.
 
+**Version:** `1.7-review` (development)
+**Last updated:** November 23, 2026
+
 Repository name: `agentic-project-standards`.
 
 **[Start a new or existing project with an LLM](START_HERE.md).**
