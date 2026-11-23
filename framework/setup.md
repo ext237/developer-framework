@@ -48,7 +48,7 @@ Install selected resources under the target's `standards/`.
 | Every project | shared/agent-security.md and supervisor coordination instructions |
 | Document writing or review | shared/documentation.md and applicable shared/templates/ |
 | doc-writer | agents/doc-writer/AGENTS.md and the four document templates |
-| dev | agents/dev/AGENTS.md, task-preflight.md, and implementation.md |
+| dev | agents/dev/AGENTS.md, environment-preflight.md, and implementation.md |
 | qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
 | security | agents/security/AGENTS.md, security-test-setup.md, and templates/security.md |
 | agent-tools risk | agents/security/agent-input-checks.md |

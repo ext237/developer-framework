@@ -35,7 +35,7 @@ Read [agent trust rules](../../shared/agent-security.md) before using tools or e
 Read the applicable supporting guides before the assigned work.
 
 - [Implementation and code review](implementation.md)
-- [Task preflight](task-preflight.md)
+- [Environment preflight](environment-preflight.md)
 - [Local test execution](../../shared/test-execution.md)
 
 ## Independent code review assignment
