@@ -19,6 +19,14 @@ This repository is a source catalog, not a complete project that developers must
 4. The agent verifies applicable CI checks, branch protection or documented enforcement limitations, and setup readiness before coding.
 5. Check out the approved repository configuration locally. Direct ordinary coding agents to the installed `AGENTS.md`.
 
+## Add to an existing project
+
+1. Open [`START_HERE.md`](START_HERE.md) with an LLM that can inspect the existing project. Request **existing-project adoption**.
+2. The agent inventories current code, tools, `AGENTS.md`, project conventions, and existing tests. It selects only applicable framework guidance and proposes a reviewable installation plan.
+3. Approve the specific additions and changes. The agent installs selected files under `standards/`, reconciles existing instructions without replacing them blindly, and verifies the installed paths and required tools.
+
+**No bulk refactoring or reformatting:** Existing application code and configuration remain unchanged unless separately approved. Adoption can be incremental, and `maintenance/` is never installed in the target project.
+
 Do not copy `maintenance/` or its tests into a working project. Project-specific checks run in that project using selected tools from `framework/`. Existing code is not reformatted by project setup. A separate task may address legacy code.
 
 ## Source catalog
@@ -37,7 +45,7 @@ Do not copy `maintenance/` or its tests into a working project. Project-specific
 | [`framework/config/`](framework/config/) | Optional project-root configuration templates. |
 | [`maintenance/`](maintenance/) | Framework-maintenance instructions, tests, and records. |
 
-The setup agent selects the technology guides relevant to each target project and their dependencies. See [the setup procedure](framework/setup.md).
+The setup agent selects the technology guides relevant to each target project and their dependencies. See the [setup procedure](START_HERE.md).
 
 Project-local text configuration sources are [`.editorconfig`](framework/config/.editorconfig) and [`.gitattributes`](framework/config/.gitattributes). Install them at the target root after confirming the project's conventions. The source repository does not impose these files on the target repository.
 
