@@ -84,4 +84,4 @@ Do not create source files when an essential style decision remains unresolved.
 - [ ] Secret scanner and fresh dependency vulnerability scanner can execute.
 - [ ] Independent reviewers and the final integration authority are identified.
 
-If any required tool or branch control is unavailable, stop and request the human project manager's decision before starting code work. See `docs/agents/CI_REQUIRED_CHECKS.md`.
+If any required tool or branch control is unavailable, stop and request the human project manager's decision before starting code work. See `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md`.

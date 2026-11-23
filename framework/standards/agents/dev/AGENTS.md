@@ -26,3 +26,22 @@ Update affected documentation and coverage links through the document workflow.
 Provide changed files, requirement links, commands, results, and remaining issues.
 Request review through the supervisor.
 The writing agent cannot approve its own implementation.
+
+## Supporting guides
+
+Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read the applicable supporting guides before the assigned work.
+
+- [Implementation and code review](implementation.md)
+- [Task preflight](TASK_PREFLIGHT.md)
+- [Source authority](../../shared/REQUIREMENTS.md)
+- [Local test execution](../../shared/LOCAL_TESTING.md)
+
+## Independent code review assignment
+
+Use a separate agent instance from the author.
+Read the actual diff, approved requirements, applicable standards, and execution evidence.
+Check design, naming, error behavior, documentation, tests, file ownership, and public contracts.
+Verify implementation coverage against requirements and report performance impacts and measurements.
+Record findings with file, line, or test references.
+A failed review blocks acceptance until the correction is verified.

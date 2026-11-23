@@ -52,23 +52,29 @@ Do not make style decisions based on third-party code.
 
 ## 5. Assemble the selected sources
 
-1. Use `AGENTS.md` as the coding-agent entry point. Adjust its links to match retained files.
-2. Install applicable files from `docs/standards/`, `docs/agents/`, `docs/qa/`, `docs/technologies/`, and `tools/`.
+1. Use root `AGENTS.md` as the role entry point. Adjust its links to match retained files.
+2. Install selected files from `framework/standards/` under the target's `standards/` directory.
+   Retain the selected role entry points and every required supporting guide.
+   Retain applicable files from `docs/standards/`, `docs/qa/`, `docs/technologies/`, and `tools/` at their recorded paths.
+   These catalogs remain sources for the current installation process.
+   Rewrite source-root references beginning with `framework/standards/` to installed references beginning with `standards/`.
+   Resolve every other document and executable reference against its recorded destination.
+   Preserve relative role links and remove the supervisor's source-only setup section after recording the installed setup location.
 3. Retain every transitive document or executable dependency needed by a selected rule or tool. Remove references to unselected resources only when the resulting instructions remain accurate.
 4. Install project-local `.editorconfig` and `.gitattributes` from [source files](sources/), then apply the approved project conventions.
 5. Keep existing native formatter and linter settings when they meet the approved project rules. Configure the missing ones with the selected guides.
 6. Create root `PROJECT_MAP.md` with actual owners, directories, workflows, and entry points. Obtain human approval.
 7. Create root `DEPENDENCY_REGISTER.md` with approved direct components, source, purpose, version policy, review date, and approver. Account for transitive components with lockfiles or an SBOM. Obtain human approval.
-8. Create root `asdst-project.json` with framework source revision, selected guide paths, tool paths, coding-style decisions, project overrides, and the installation decision record.
+8. Create root `asdst-project.json` with framework source revision, selected guide paths, tool paths, coding-style decisions, and project overrides. Include the installation decision record.
 9. Do not install incomplete or placeholder guides. Do not overwrite project content without a recoverable change history.
 10. Keep setup and template-maintenance material in this repository's `framework-info/`, not in the working project.
 
 ## 6. Test and secure the workflow
 
 1. Define isolated test environments and real formatter, lint, source, unit, integration, security, and documentation commands for the selected toolchain.
-2. Align required acceptance gates with `docs/agents/DELIVERY_GATES.md` and the project's actual test obligations.
+2. Align required acceptance gates with `framework/standards/agents/supervisor/DELIVERY_GATES.md` and the project's actual test obligations.
 3. Install and exercise CI checks before implementation or integration merges. A missing required runner is NOT VERIFIED, not PASS.
-4. Configure branch protection or rulesets with required checks, required review, restricted merges, and authorized release roles when the platform supports enforcement.
+4. Configure branch protection or rulesets when the platform supports enforcement. Include required checks, required review, restricted merges, and authorized release roles.
 5. Verify controls through the provider API or settings. Do not infer protection from the presence of a CI workflow.
 6. Where server-side controls are unavailable, configure available local hooks, CI, and supervised human gates. Record the enforcement gap and explain that agent instructions cannot prevent direct pushes.
 7. Recommend stronger repository controls when applicable. Do not describe an agent rule as equivalent to platform protection.

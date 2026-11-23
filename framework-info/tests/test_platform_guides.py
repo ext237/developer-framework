@@ -37,7 +37,7 @@ class PlatformGuideTests(unittest.TestCase):
 
     def test_agent_instruction_selection(self) -> None:
         """Require task-specific Apple, Windows, and shell guide selection."""
-        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        agents = (ROOT / "framework/standards/agents/dev/implementation.md").read_text(encoding="utf-8")
         self.assertIn("Read every retained technology guide", agents)
         self.assertIn("Do not load guides for technologies", agents)
         for name in ("SWIFT.md", "IOS.md", "MACOS.md", "WINDOWS.md", "SHELL.md", "POWERSHELL.md"):

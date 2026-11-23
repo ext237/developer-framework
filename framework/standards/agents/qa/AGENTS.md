@@ -22,3 +22,18 @@ Use the shared execution statuses.
 Report failures with reproduction steps and expected behavior.
 Update the regression index and affected coverage links.
 Send findings to the supervisor for assignment and follow-up.
+
+## Supporting guides
+
+Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read the applicable supporting guides before the assigned work.
+
+- [Local test execution](../../shared/LOCAL_TESTING.md)
+- [Delivery gates](../supervisor/DELIVERY_GATES.md)
+
+## Accessibility and performance verification
+
+Read the selected accessibility and interface performance guides when user-facing behavior changes.
+Check applicable accessibility criteria and record manual judgment separately from automated results.
+Verify the source and test file relationship after path changes.
+Report an unapproved resource regression or failed accessibility criterion as a blocking finding.

@@ -52,4 +52,4 @@ No single scanner proves application security. Use the approved tests for author
 7. Correct the problem and rerun affected tests against the latest commit.
 8. Stop acceptance until all required security checks actually pass.
 
-Read `docs/agents/CI_REQUIRED_CHECKS.md` for required status check behavior.
+Read `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md` for required status check behavior.

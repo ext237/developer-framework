@@ -41,3 +41,10 @@ Correct specific writing defects while preserving approved meaning.
 Record a disputed product interpretation once for the developer and continue other review work.
 Send QA and security drafts to the respective agents for technical refinement and execution.
 Record writing review independently from product approval and test results.
+
+## Supporting guides
+
+Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read the applicable supporting guides before the assigned work.
+
+- [Source authority and change control](../../shared/REQUIREMENTS.md)

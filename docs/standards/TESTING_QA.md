@@ -136,7 +136,7 @@ An automated scanner cannot replace direct authorization or field-level tests.
 ## 5. Missing tools and failed execution
 
 1. Check that every required test runner and scanner exists before execution.
-2. If ZAP is missing, follow `docs/agents/SECURITY_TEST_SETUP.md`.
+2. If ZAP is missing, follow `framework/standards/agents/security/SECURITY_TEST_SETUP.md`.
 3. Tell the human project manager what must be installed.
 4. Obtain approval before installing any new tool or dependency.
 5. Verify the test target, scanner identity, authentication, and route coverage.

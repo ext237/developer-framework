@@ -78,8 +78,8 @@ class CodingStyleRules(unittest.TestCase):
                 self.assertIn(expected, source)
 
     def test_shared_gate_cannot_silently_skip_missing_tools(self) -> None:
-        agent = (ROOT / 'AGENTS.md').read_text()
-        gate = (ROOT / 'docs/agents/DELIVERY_GATES.md').read_text()
+        agent = (ROOT / 'framework/standards/agents/dev/implementation.md').read_text()
+        gate = (ROOT / 'framework/standards/agents/supervisor/DELIVERY_GATES.md').read_text()
         self.assertIn('Stop acceptance if a required native formatting or naming check cannot run', agent)
         self.assertIn('Block acceptance when a mandatory formatter or linter is unavailable', gate)
         self.assertIn('Reject unrelated formatting changes', gate)
@@ -100,7 +100,7 @@ class CodingStyleRules(unittest.TestCase):
             self.assertIn('## Identifier naming and code formatting',
                           (copy / 'docs/technologies/SWIFT.md').read_text())
             self.assertIn('Stable coding style across agent sessions',
-                          (copy / 'AGENTS.md').read_text())
+                          (copy / 'framework/standards/agents/dev/implementation.md').read_text())
 
 
 if __name__ == '__main__':

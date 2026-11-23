@@ -1,7 +1,7 @@
 # Development Delivery Gates (G0 to G8)
 
 Every implementation Issue must pass the task preflight before G0.
-Read `docs/agents/CI_REQUIRED_CHECKS.md` before work. Its eight status checks are mandatory.
+Read `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md` before work. Its eight status checks are mandatory.
 Run the document and task checks before implementation.
 Return tasks above 60 estimated human minutes for approved splitting.
 
@@ -33,7 +33,7 @@ Every implementation Issue moves through the following stages. Each stage has an
 4. Check resource budgets for affected client, server, and data paths.
 5. Verify recovery and release integrity when deployed state can change.
 6. Treat missing required provenance or recovery evidence as a failed release gate.
-7. Check `docs/agents/AGENT_SECURITY.md` when an agent uses untrusted sources.
+7. Check `framework/standards/shared/AGENT_SECURITY.md` when an agent uses untrusted sources.
 8. Do not accept a reviewer summary without matching test and tool evidence.
 
 ## Mandatory approval and security failure rules
@@ -94,4 +94,4 @@ Every implementation Issue moves through the following stages. Each stage has an
 12. Verify `DEPENDENCY_REGISTER.md` changes, versions, approvals, and latest review evidence against the manifest and lockfile.
 13. Reject outdated or unapproved register entries. Request a corrected commit and rerun required checks before merging.
 
-The full check definitions and required evidence are in `docs/agents/CI_REQUIRED_CHECKS.md`.
+The full check definitions and required evidence are in `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md`.

@@ -57,7 +57,7 @@ class TechnologySeparationTests(unittest.TestCase):
             self.assertNotIn(term, (STANDARDS / 'TECHNICAL_TERMS.md').read_text())
 
     def test_agent_and_index_do_not_name_technology_files(self) -> None:
-        agents = (ROOT / 'AGENTS.md').read_text()
+        agents = (ROOT / 'framework/standards/agents/dev/implementation.md').read_text()
         index = (GUIDES / 'README.md').read_text()
         for guide in GUIDES.glob('*.md'):
             if guide.name == 'README.md':

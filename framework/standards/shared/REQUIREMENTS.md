@@ -4,8 +4,9 @@
 
 ## Source authority
 
-Before work, use `docs/agents/TASK_PREFLIGHT.md` to verify the assignment.
-A task with more than 60 minutes of estimated human work must be split and approved.
+Before work, use `framework/standards/agents/dev/TASK_PREFLIGHT.md` to verify the assignment.
+An implementation task above 60 estimated human minutes must be split and approved.
+Feature requirements retain their complete behavior across linked implementation tasks.
 
 1. Use the approved project specification as the source of product behavior.
 2. Record the source path, revision, and requirement ID in each implementation Issue.
@@ -31,7 +32,7 @@ A task with more than 60 minutes of estimated human work must be split and appro
 2. Link each test to the exact commit and permanent QA case revision.
 3. Check both expected success and forbidden behavior where applicable.
 4. Use NOT VERIFIED when a required implementation or test does not exist.
-5. Get independent review of requirement coverage before acceptance.
+5. Have independent code, QA, and security reviewers check implementation coverage before acceptance.
 
 ## Source location authority
 

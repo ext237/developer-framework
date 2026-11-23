@@ -21,11 +21,12 @@ Do not copy `framework-info/` into a working project. Existing code is not refor
 | Location | Purpose |
 | --- | --- |
 | [`START_HERE.md`](START_HERE.md) | Public LLM setup entry point. |
-| [`AGENTS.md`](AGENTS.md) | Source for coding-agent instructions. |
+| [`AGENTS.md`](AGENTS.md) | Role selection entry point for agents. |
 | [`docs/standards/`](docs/standards/) | Common coding, security, accessibility, performance, dependencies, and QA rules. |
 | [`docs/technologies/`](docs/technologies/) | Selectable language and platform guidance. |
-| [`docs/agents/`](docs/agents/) | Task scope, review, agent security, and delivery gates. |
+| [`framework/standards/agents/`](framework/standards/agents/) | Role entry points and supporting implementation, review, and acceptance guides. |
 | [`docs/qa/`](docs/qa/) | Test case format and evidence guidance. |
+| [`framework/standards/shared/`](framework/standards/shared/) | Shared trust, documentation, traceability, and testing instructions. |
 | [`tools/`](tools/) | Reusable project checks. |
 | [`.github/`](.github/) | Repository-maintenance workflows and reusable GitHub examples where applicable. |
 | [`framework-info/`](framework-info/) | Setup instructions, configuration sources, and framework-maintenance records. |
@@ -38,7 +39,7 @@ Use the retained technology guides for native formatter and linter configuration
 
 ## Required repository safeguards
 
-Before implementation, configure all eight applicable CI status checks in [`CI_REQUIRED_CHECKS.md`](docs/agents/CI_REQUIRED_CHECKS.md), establish independent review, and verify branch protection where supported. Where repository protections are unavailable, record the limitation and use an authorized supervised integration gate. Missing test or security runners block acceptance. No agent may deploy directly to production.
+Before implementation, configure all eight applicable CI status checks in [`framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md`](framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md), establish independent review, and verify branch protection where supported. Where repository protections are unavailable, record the limitation and use an authorized supervised integration gate. Missing test or security runners block acceptance. No agent may deploy directly to production.
 
 ## Development and verification
 

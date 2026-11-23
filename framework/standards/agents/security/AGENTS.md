@@ -23,3 +23,19 @@ Describe findings with affected behavior, reproduction steps, impact, and recomm
 Link each finding to its requirement and check.
 Record blocked or unexecuted checks explicitly.
 Send findings to the supervisor and verify corrections when assigned.
+
+## Supporting guides
+
+Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read the applicable supporting guides before the assigned work.
+
+- [Security test setup](SECURITY_TEST_SETUP.md)
+- [Local test execution](../../shared/LOCAL_TESTING.md)
+- [Delivery gates](../supervisor/DELIVERY_GATES.md)
+
+## Dependency and boundary review
+
+Review direct and transitive dependencies and their human approval before installation.
+Check public and private file boundaries after path changes.
+Include applicable Host, CORS, injection, field manipulation, and authorization checks.
+Report a required scanner with missing or inadequate coverage as a failed acceptance gate.

@@ -18,7 +18,7 @@ class PerformanceRulesTests(unittest.TestCase):
         """Require shared priorities and a mandatory impact assessment."""
         coding = read("docs/standards/CODING.md")
         performance = read("docs/standards/PERFORMANCE.md")
-        agents = read("AGENTS.md")
+        agents = read("framework/standards/agents/dev/implementation.md")
         self.assertIn("## Decision priorities", coding)
         self.assertIn("Security and correctness", coding)
         self.assertIn("Accessibility and reliability", coding)
@@ -38,8 +38,8 @@ class PerformanceRulesTests(unittest.TestCase):
                 self.assertIn("performance", text.lower())
                 self.assertIn("performance impact assessment", text.lower())
         for file in (
-            "docs/agents/TASK_PREFLIGHT.md",
-            "docs/agents/DELIVERY_GATES.md",
+            "framework/standards/agents/dev/TASK_PREFLIGHT.md",
+            "framework/standards/agents/supervisor/DELIVERY_GATES.md",
             "docs/standards/TESTING_QA.md",
             ".github/PULL_REQUEST_TEMPLATE.md",
             ".github/ISSUE_TEMPLATE/implementation.md",

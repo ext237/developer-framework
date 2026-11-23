@@ -30,7 +30,7 @@ The update adds HTML and CSS technology guides.
 It strengthens zero-trust boundaries and security test requirements.
 It requires human approval of every new dependency or imported project component.
 Local development network services must use `127.0.0.1` unless the project owner approves a revised rule.
-The required ZAP setup procedure stays in `docs/agents/` because QA agents need it during normal work.
+The required ZAP setup procedure stays in `framework/standards/agents/` because QA agents need it during normal work.
 
 ## Task preflight and source checks
 

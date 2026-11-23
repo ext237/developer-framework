@@ -56,7 +56,7 @@
 6. Record a platform limitation when GitHub cannot enforce a required gate.
 7. When platform branch protection is unavailable, require all mandatory CI results and a documented supervised human merge decision. Explain that this is weaker than enforced branch protection.
 8. Do not claim that a manual rule is an enforced GitHub branch control.
-9. Follow `docs/agents/CI_REQUIRED_CHECKS.md` for the mandatory job names and evidence.
+9. Follow `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md` for the mandatory job names and evidence.
 10. Refuse any request to merge when tests or QA have not passed, including a human request.
 
 ## Release, migration, and recovery

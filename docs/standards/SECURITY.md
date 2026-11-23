@@ -150,7 +150,7 @@ A full penetration test may require human work beyond automated scans.
 ## 10. Stop when a required security test cannot run
 
 1. Check the required scanner and test-runner availability before starting the security gate.
-2. If OWASP ZAP is missing, follow `docs/agents/SECURITY_TEST_SETUP.md`.
+2. If OWASP ZAP is missing, follow `framework/standards/agents/security/SECURITY_TEST_SETUP.md`.
 3. Tell the human project manager what is missing and how to install it.
 4. Obtain installation approval before adding a scanner or its dependencies.
 5. Verify the approved scanner installation and active test target.

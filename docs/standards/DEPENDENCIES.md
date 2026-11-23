@@ -124,4 +124,4 @@ Use the review record or PR to retain detailed decisions. Link to it from the re
 9. Do not treat a dependency manifest diff review as a full current-vulnerability scan.
 10. Record the scan time, advisory source, tool version, findings, and review outcome.
 
-See `docs/agents/CI_REQUIRED_CHECKS.md` for the required job contract.
+See `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md` for the required job contract.

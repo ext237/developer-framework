@@ -37,3 +37,12 @@ Continue independent tasks while dependent work awaits a decision.
 Follow the [setup workflow](../../../setup.md) when operating in the framework source repository.
 The setup procedure belongs to the source repository and is excluded from project installation.
 During installation, replace this section with the project's setup record location.
+
+## Supporting guides
+
+Read [agent trust rules](../../shared/AGENT_SECURITY.md) before using tools or external sources.
+Read the applicable supporting guides before the assigned work.
+
+- [Role responsibilities and project map](ROLES.md)
+- [Delivery gates](DELIVERY_GATES.md)
+- [CI requirements](CI_REQUIRED_CHECKS.md)

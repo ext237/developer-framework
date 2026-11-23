@@ -48,7 +48,7 @@ Independent review must check wording, technical meaning, and the official ASD-S
 
 1. Protect `main` before assigning any implementation task when the provider supports it. Otherwise, document the limitation and require supervised human integration.
 2. Require pull requests and an independent approval for the current changes.
-3. Configure all jobs in `docs/agents/CI_REQUIRED_CHECKS.md` as required status checks.
+3. Configure all jobs in `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md` as required status checks.
 4. Install and configure the approved test and security tools for the retained technologies.
 5. Run a deliberate failing pull request to verify branch protection or the supervised human rejection procedure.
 6. Keep production credentials behind a separate approved release pipeline.

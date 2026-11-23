@@ -202,4 +202,4 @@ Request independent review of toolchain rules and project naming conventions.
 3. Consult it before adding files or directories. Validate the existing owner before creating another one.
 4. Update it in the same feature PR when an approved change alters mapped paths or responsibilities.
 5. A map entry cannot authorize access to a restricted path. A restriction change needs human approval.
-6. Follow `docs/agents/ROLES.md` for initial ownership and final orchestration review.
+6. Follow `framework/standards/agents/supervisor/ROLES.md` for initial ownership and final orchestration review.

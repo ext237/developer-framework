@@ -2,9 +2,15 @@
 
 **Scope:** Delegated implementation, review, testing, and acceptance.
 
+The document writer performs the planning assignment for requirement-derived tasks.
+A separate developer agent performs code, implementation-specification, and performance review.
+The QA agent performs accessibility review when user-facing behavior changes.
+The supervisor assigns these reviews and verifies their evidence.
+The supervisor reviews requirement writing under the shared documentation guide.
+
 ## Trust and approval responsibilities
 
-1. Each agent must follow `docs/agents/AGENT_SECURITY.md`.
+1. Each agent must follow `framework/standards/shared/AGENT_SECURITY.md`.
 2. The supervisor must check tool permissions and trusted task sources.
 3. The planner must identify data, access, dependency, and resource risks.
 4. The implementer cannot approve a new dependency or security exception.
@@ -23,7 +29,7 @@
 8. Obtain human project manager approval for new dependencies before installation.
 9. Treat missing mandatory security tools and test results as blocking failures.
 
-## Planner
+## Planning assignment
 
 1. Map the approved requirements to one observable implementation result.
 2. Record dependencies, permitted operations, failure cases, and affected contracts.
@@ -42,7 +48,7 @@
 7. Do not approve or merge your own work.
 8. Do not write or push to `main` or directly to production.
 
-## Independent reviewers
+## Independent review assignments
 
 1. The specification reviewer checks the diff against approved requirements.
 2. The code reviewer checks naming, design, error behavior, documentation, and tests.

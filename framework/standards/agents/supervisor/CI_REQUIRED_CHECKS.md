@@ -51,7 +51,7 @@ A required check is complete only when its tools executed, evaluated the require
 9. Prevent an untrusted pull request from gaining deployment credentials or write access.
 10. Keep check configuration and workflow changes subject to independent review.
 11. Run a deliberate failure test to confirm that the configured enforcement blocks acceptance. Where platform protection is unavailable, verify the supervised human rejection procedure.
-12. When server-side protection is unavailable, require a documented supervised human acceptance gate, verify all eight CI results, and record that direct pushes remain technically possible. Do not claim that agent instructions enforce branch protection.
+12. When server-side protection is unavailable, require a documented supervised human acceptance gate. Verify all eight CI results. Record that direct pushes remain technically possible. Do not claim that agent instructions enforce branch protection.
 13. Require `ci/lint` as its own status check and protect it when the provider supports that control. A passing formatting job cannot stand in for a skipped linter.
 14. Verify that mapped paths exist. Block unauthorized changes to restricted paths.
 15. Make the dependency check verify register coverage, resolved versions, and approved review evidence after additions, updates, or removals.

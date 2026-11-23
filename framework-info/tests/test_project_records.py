@@ -12,28 +12,28 @@ def read(path: str) -> str:
 
 class ProjectRecords(unittest.TestCase):
     def test_map_created_at_setup(self):
-        self.assertIn('creates root `PROJECT_MAP.md`', read('docs/agents/ROLES.md'))
+        self.assertIn('creates root `PROJECT_MAP.md`', read('framework/standards/agents/supervisor/ROLES.md'))
         self.assertIn('create `PROJECT_MAP.md`', read('framework-info/README.md'))
 
     def test_agent_can_update_map_after_task(self):
-        role = read('docs/agents/ROLES.md')
+        role = read('framework/standards/agents/supervisor/ROLES.md')
         self.assertIn('implementer reads the map', role)
         self.assertIn('update it after completing work', role)
-        self.assertIn('same feature branch', read('AGENTS.md'))
+        self.assertIn('same feature branch', read('framework/standards/agents/dev/implementation.md'))
         self.assertIn('An unrelated PR does not require a map rewrite', role)
 
     def test_orchestrator_checks_map_after_ci(self):
-        role = read('docs/agents/ROLES.md')
+        role = read('framework/standards/agents/supervisor/ROLES.md')
         self.assertIn('After required CI and QA pass', role)
         self.assertIn('request a correction', role)
         self.assertIn('Rerun checks against the corrected commit', role)
         self.assertIn('an authorized human performs this final verification', role)
 
     def test_restrictions_cannot_be_self_granted(self):
-        role = read('docs/agents/ROLES.md')
+        role = read('framework/standards/agents/supervisor/ROLES.md')
         self.assertIn('A restriction change requires prior human authorization', role)
         self.assertIn('not an access-control system', role)
-        self.assertIn('restricted paths', read('docs/agents/CI_REQUIRED_CHECKS.md'))
+        self.assertIn('restricted paths', read('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md'))
 
     def test_register_fields_and_maintenance(self):
         dep = read('docs/standards/DEPENDENCIES.md')
@@ -51,7 +51,7 @@ class ProjectRecords(unittest.TestCase):
         self.assertIn('virus-free', dep)
 
     def test_lint_is_independent_required_status(self):
-        ci = read('docs/agents/CI_REQUIRED_CHECKS.md')
+        ci = read('framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md')
         pr = read('.github/PULL_REQUEST_TEMPLATE.md')
         self.assertIn('| `ci/lint` |', ci)
         self.assertIn('| `ci/lint` |', pr)

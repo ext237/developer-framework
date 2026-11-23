@@ -4,7 +4,7 @@
 
 ## 1. Read and check the task
 
-1. Read the full assigned Issue or requirement document.
+1. Read the full assigned implementation task and its linked feature requirements.
 2. Read the referenced approved requirements and current revision.
 3. Save the assigned Issue body as a local Markdown file when necessary.
 4. Run `python3 tools/check_documentation.py <task-file.md>`.
@@ -16,7 +16,7 @@
 10. Return the task for correction if a required decision is missing.
 
 A script cannot establish complete ASD-STE100 compliance.
-The independent reviewer must confirm the meaning and permitted terminology.
+The supervisor reviews clarity, terminology, and preservation of the cited wording.
 
 ## 2. Check the work estimate
 
@@ -30,7 +30,7 @@ The independent reviewer must confirm the meaning and permitted terminology.
 
 The 60-minute limit is a planning gate, not a predicted completion time.
 An agent cannot determine actual human work time from a word count.
-The reviewer must check whether the estimate is realistic.
+The writer owns the estimate. The developer flags infeasible task scope with a recommended split.
 
 ## 3. Review implementation risk
 
@@ -94,7 +94,7 @@ Do not treat a passing script as permission to start coding.
 
 ## Required CI and security preflight
 
-1. Read `docs/agents/CI_REQUIRED_CHECKS.md` before accepting an implementation task.
+1. Read `framework/standards/agents/supervisor/CI_REQUIRED_CHECKS.md` before accepting an implementation task.
 2. Confirm protected `main` and the real required status checks are configured.
 3. Check that tests, type checks, code checks, and security scanners can run.
 4. Check that secret and dependency scanning use current approved sources.
