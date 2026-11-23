@@ -1,57 +1,24 @@
-# Project Installation and Configuration
+# Project installation and configuration
 
-**Scope:** Installation of the development instructions in a new or existing Git repository.
+Follow [selective setup](../framework/setup.md) for new and existing repositories or local directories.
+Start with [the editable questionnaire](../framework/standards/asdst-project.jsonc).
+Inspect existing instructions and reconcile approved conventions before installing selected resources.
 
-## New repository
+## Tools and permissions
 
-1. Copy the package contents into the new repository root.
-2. Delete `framework-info/` after the required installation checks.
-3. Keep `AGENTS.md`, `docs/`, `.github/`, and the complete `tools/` directory.
-4. Keep the root technology-neutral Git and editor configuration.
-5. Set up the selected technologies' native formatter, linter, and ignore rules.
-6. Add the real product requirements before assigning implementation work.
-7. Add the actual application build and test commands to project documentation.
-8. Configure the agent's tool permissions and isolated test environment.
+Use the actual agent environment and its authorized tools.
+Record available repository, shell, network, and test access.
+Use isolated workspaces when concurrent writing or testing requires them.
+Document each selected script's command, working directory, execution location, prerequisites, and result meaning.
+Run scripts only where their required runtime and project files are available.
+Use recorded dependency approval for covered tools and request approval for uncovered additions.
 
-Do not run an initializer. Do not generate a project manifest.
-Agents select technology guides from the files affected by each task.
-You may delete unrelated language guides to reduce repository size.
+## Verification
 
-## Existing repository
-
-1. Compare existing and new instructions before copying files.
-2. Preserve approved product requirements, build commands, and project decisions.
-3. Resolve conflicting names, API rules, and security requirements.
-4. Use a reviewed pull request for instruction updates.
-5. Run the tests affected by the new rules and record actual results.
-
-## Agent tools
-
-Agent orchestration is separate from these development instructions.
-Use the actual agent harness and permissions provided by your environment.
-The project owner must approve repository, shell, network, and secret access.
-Use one isolated worktree for each writing agent.
-Do not treat access to a model as proof of an independent QA process.
-
-## Optional local quality check
-
-Run the writing checker from the repository root:
-
-```sh
-python3 tools/check_documentation.py AGENTS.md docs .github
-```
-
-The checker detects selected mechanical writing problems.
-Independent review must check wording, technical meaning, and the official ASD-STE100 dictionary.
-
-## Mandatory merge protection setup
-
-1. Protect `main` before assigning any implementation task when the provider supports it. Otherwise, document the limitation and require supervised human integration.
-2. Require pull requests and an independent approval for the current changes.
-3. Configure all jobs in `docs/agents/CI_REQUIRED_CHECKS.md` as required status checks.
-4. Install and configure the approved test and security tools for the retained technologies.
-5. Run a deliberate failing pull request to verify branch protection or the supervised human rejection procedure.
-6. Keep production credentials behind a separate approved release pipeline.
-7. Stop implementation until all mandatory CI checks run and either platform protection or the documented supervised human integration process is verified.
-
-This package cannot enable branch protection automatically. A human administrator must confirm that the repository's GitHub plan and settings support the required rules. Do not use a manual checklist as a replacement for missing required status checks.
+Select local-directory, Git, or Git-with-CI verification.
+Use [the verification policy](../framework/standards/agents/supervisor/ci-checks.md) to choose applicable checks.
+For CI projects, configure selected required jobs and available branch protection.
+For local or Git-only projects, record executed checks and independent acceptance.
+A manual checklist cannot establish that an unexecuted check passed.
+Record platform limitations and the approved supervised acceptance process.
+Keep production credentials and release permission separate from routine agent work.

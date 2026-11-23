@@ -54,8 +54,8 @@ class FilenamePlacementRules(unittest.TestCase):
 
     def test_shared_placement_and_review_are_explicit(self) -> None:
         coding = (ROOT / 'docs/standards/CODING.md').read_text()
-        agent = (ROOT / 'AGENTS.md').read_text()
-        gates = (ROOT / 'docs/agents/DELIVERY_GATES.md').read_text()
+        agent = (ROOT / 'framework/standards/agents/dev/implementation.md').read_text()
+        gates = (ROOT / 'framework/standards/agents/supervisor/delivery-gates.md').read_text()
         self.assertIn('**Platform and toolchain rules:**', coding)
         self.assertIn('**Project conventions:**', coding)
         self.assertIn('required toolchain filenames', agent)

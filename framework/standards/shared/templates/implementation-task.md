@@ -1,0 +1,33 @@
+# Implementation task template
+
+Use [shared documentation](../documentation.md) for names, locations, and review rules.
+
+## Record
+
+Record the permanent ID, document status, source references and revisions, and approval evidence.
+Record the writing reviewer and result separately.
+
+## Scope
+
+Link parent requirements and acceptance criteria.
+State one testable result, allowed files, and relevant role guidance.
+
+## Dependencies
+
+List prerequisites and decisions required before implementation.
+
+## Work estimate
+
+Record `Estimated human work: N minutes`.
+Include coding, tests, documentation, diagnostics, and review corrections.
+Split work above 60 minutes into linked tasks.
+
+## Verification and handoff
+
+List expected results, applicable QA and security cases, and required evidence.
+Record completion status, tested revision, and remaining work.
+
+## Open Items
+
+Record each item's ID, affected behavior, recommendation, reason, consequence, and decision status.
+Write None when there are no open items.

@@ -150,7 +150,7 @@ A full penetration test may require human work beyond automated scans.
 ## 10. Stop when a required security test cannot run
 
 1. Check the required scanner and test-runner availability before starting the security gate.
-2. If OWASP ZAP is missing, follow `docs/agents/SECURITY_TEST_SETUP.md`.
+2. If OWASP ZAP is missing, follow `framework/standards/agents/security/security-test-setup.md`.
 3. Tell the human project manager what is missing and how to install it.
 4. Obtain installation approval before adding a scanner or its dependencies.
 5. Verify the approved scanner installation and active test target.
@@ -222,13 +222,13 @@ Do not use NOT VERIFIED as an acceptance result for a mandatory security gate.
 10. Keep runtime data and generated reports outside public paths and tracked source.
 11. Confirm file permissions and public exposure after a path or storage change.
 
-## Secrets and dependency scans for each pull request
+## Secrets and dependency verification
 
-1. Run an approved secret scanner before every merge.
+1. Run the selected secret checks before accepting changes that could contain credentials or private values.
 2. Scan changed files and the relevant commit history for passwords, keys, and tokens.
 3. Do not rely only on a list of ignored paths to prevent secret exposure.
 4. Treat detected real secrets as compromised and follow the rotation plan.
-5. Require a fresh vulnerability scan of direct and transitive dependencies.
-6. Confirm that both scans evaluated the reviewed commit and required scope.
+5. Check direct and transitive dependencies when they change or the approved advisory refresh policy requires it.
+6. Confirm that selected scans evaluated the reviewed revision and required scope.
 7. Fail the merge when either mandatory scan cannot execute or finds a blocking problem.
 8. Do not expose sensitive scanner findings in public CI output.

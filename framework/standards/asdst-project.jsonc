@@ -1,0 +1,131 @@
+// Project setup. Uncomment choices inside answer arrays.
+// Empty answers mean unanswered. Use one choice unless the comment permits several.
+// The supervisor may fill observed facts and ask you to confirm them.
+// JSONC requires a parser that supports comments and trailing commas.
+{
+  "answers": {
+    "target": {
+      "question": "Where is the project?",
+      // Repository URL or accessible directory path.
+      "answer": null
+    },
+    "workflow": {
+      "question": "How are changes accepted?",
+      "answer": [
+        // "local-directory",
+        // "git",
+        // "git-ci",
+      ]
+    },
+    "technologies": {
+      "question": "Which technologies does it use?",
+      // Supervisor fills detected languages and frameworks for confirmation.
+      "answer": []
+    },
+    "conventions": {
+      "question": "Which coding style should new code follow?",
+      "answer": [
+        // "recommended",
+        // "existing",
+      ]
+    },
+    "roles": {
+      "question": "Which worker roles will agents perform?",
+      // Select worker roles or human-only. Unselected duties need a human owner.
+      "answer": [
+        // "doc-writer",
+        // "dev",
+        // "qa",
+        // "security",
+        // "human-only",
+      ]
+    },
+    "test_environment": {
+      "question": "Where can checks run?",
+      // Select one or more available execution locations.
+      "answer": [
+        // "agent-workspace",
+        // "developer-computer",
+        // "ci",
+      ]
+    },
+    "risk_areas": {
+      "question": "Which areas apply?",
+      // Select all that apply. Choose none only by itself. Supervisor verifies this against the project.
+      "answer": [
+        // "accounts-permissions",
+        // "private-data",
+        // "public-network",
+        // "data-migrations",
+        // "user-interface",
+        // "agent-tools",
+        // "none",
+      ]
+    },
+    "approval_roles": {
+      "question": "Who may approve changes independently?",
+      // Select one or more. Review agent means a separate agent from the author.
+      "answer": [
+        // "human",
+        // "review-agent",
+        // "supervisor-agent",
+      ]
+    },
+    "approval_mode": {
+      "question": "Whose approval is required?",
+      // Selecting any-selected allows any listed approver. All-selected requires each listed role.
+      "answer": [
+        // "any-selected",
+        // "all-selected",
+      ]
+    },
+    "integration": {
+      "question": "Who may merge or accept the final files?",
+      // Supervisor agent means the coordinating agent. Authors cannot approve or merge their own changes.
+      "answer": [
+        // "human",
+        // "supervisor-agent",
+      ]
+    },
+    "dependencies": {
+      "question": "How should new dependencies be approved?",
+      // An approved list must be available to the supervisor.
+      "answer": [
+        // "ask-human",
+        // "existing-approved-list",
+      ]
+    },
+    "document_paths": {
+      "question": "Where should project documents go?",
+      // Defaults are docs/requirements, docs/tasks, docs/qa, and docs/security.
+      "answer": [
+        // "use-docs-defaults",
+        // "keep-existing",
+      ]
+    },
+  },
+  // Supervisor-maintained progress. Preserve answers during updates.
+  "setup": {
+    "source_revision": null,
+    "project_revision": null,
+    "integration_branch": null,
+    "detected_facts": {},
+    "document_paths": {},
+    "human_owners": {},
+    "verification_plan": [],
+    "installation_plan": [],
+    "decisions": [],
+    "open_items": [],
+    "plan_approval": null,
+    "steps": {
+      "inspect": "pending",
+      "confirm_answers": "pending",
+      "approve_plan": "pending",
+      "install": "pending",
+      "verify": "pending",
+      "handoff": "pending"
+    },
+    "next_action": "Inspect the target and fill detected facts.",
+    "status": "incomplete"
+  }
+}

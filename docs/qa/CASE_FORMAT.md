@@ -1,8 +1,9 @@
 # Permanent QA Case Format
 
-**Scope:** One approved, repeatable QA behavior per Markdown file.
+**Scope:** Approved, repeatable QA behaviors with stable case IDs.
 
-Store permanent cases in `docs/qa/cases/<area>/QA-AREA-NNN.md`.
+Use the shared documentation guide for approved paths and descriptive filenames.
+Cases may be embedded in a small requirement or stored in a companion QA document.
 Use a stable case ID. Never give a different behavior an existing ID.
 
 ## Required case fields
@@ -20,7 +21,7 @@ Use a stable case ID. Never give a different behavior an existing ID.
 | Automation | Actual executable test names, or NOT IMPLEMENTED |
 | Human QA | Required manual checks, or the reason they do not apply |
 | Evidence | Required observable output and protected log references |
-| Defects | Related GitHub Issues or review findings |
+| Defects | Related defects or review findings |
 
 ## Case writing rules
 
@@ -30,11 +31,14 @@ Use a stable case ID. Never give a different behavior an existing ID.
 4. Do not invent production users or customer records.
 5. Confirm that a forbidden response does not contain protected data.
 6. Keep the expected result unchanged when a test fails.
-7. Use Git history to track changes to the case definition.
+7. Use Git history or saved versioned files to track case changes.
 8. Store execution outcomes separately from the permanent case.
 
 ## Test execution record
 
 Use `docs/qa/RESULT_SCHEMA.json` for structured test results.
-Include the QA case revision, tested commit, actual result, environment, and redacted evidence.
+Include the QA case revision, tested revision, actual result, environment, and redacted evidence.
 Do not mark an unexecuted test as PASS.
+
+For Git, record commit_sha. For directory projects, record snapshot_manifest and its snapshot_sha256.
+Keep the manifest and its referenced file hashes with the execution evidence.

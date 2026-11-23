@@ -10,7 +10,7 @@ This repository is a source catalog, not a complete project that developers must
 
 1. Open [`START_HERE.md`](START_HERE.md) in an LLM with access to your target repository.
 2. Follow the short setup interview to confirm the repository, technologies, coding conventions, agent roles, review permissions, and test requirements.
-3. The setup agent selects the relevant standards and tools, writes project-specific documents, and records selections in `asdst-project.json`.
+3. The setup agent selects the relevant standards and tools, writes project-specific documents, and records selections in `standards/asdst-project.jsonc`.
 4. The agent verifies applicable CI checks, branch protection or documented enforcement limitations, and setup readiness before coding.
 5. Check out the approved repository configuration locally. Direct ordinary coding agents to the installed `AGENTS.md`.
 
@@ -21,24 +21,28 @@ Do not copy `framework-info/` into a working project. Existing code is not refor
 | Location | Purpose |
 | --- | --- |
 | [`START_HERE.md`](START_HERE.md) | Public LLM setup entry point. |
-| [`AGENTS.md`](AGENTS.md) | Source for coding-agent instructions. |
+| [`AGENTS.md`](AGENTS.md) | Role selection entry point for agents. |
 | [`docs/standards/`](docs/standards/) | Common coding, security, accessibility, performance, dependencies, and QA rules. |
 | [`docs/technologies/`](docs/technologies/) | Selectable language and platform guidance. |
-| [`docs/agents/`](docs/agents/) | Task scope, review, agent security, and delivery gates. |
+| [`framework/standards/agents/`](framework/standards/agents/) | Role entry points and supporting implementation, review, and acceptance guides. |
 | [`docs/qa/`](docs/qa/) | Test case format and evidence guidance. |
+| [`framework/standards/shared/`](framework/standards/shared/) | Shared trust, documentation, traceability, and testing instructions. |
 | [`tools/`](tools/) | Reusable project checks. |
 | [`.github/`](.github/) | Repository-maintenance workflows and reusable GitHub examples where applicable. |
 | [`framework-info/`](framework-info/) | Setup instructions, configuration sources, and framework-maintenance records. |
 
-The setup agent selects the technology guides relevant to each target project and their dependencies. See [the setup procedure](framework-info/PROJECT_SETUP.md) and [design decisions](framework-info/SETUP_DECISIONS.md).
+The setup agent selects the technology guides relevant to each target project and their dependencies. See [the setup procedure](framework/setup.md) and [design decisions](framework-info/SETUP_DECISIONS.md).
 
 Project-local text configuration sources are [`.editorconfig`](framework-info/sources/.editorconfig) and [`.gitattributes`](framework-info/sources/.gitattributes). Install them at the target root after confirming the project's conventions. The source repository does not impose these files on the target repository.
 
 Use the retained technology guides for native formatter and linter configuration. A generic text configuration does not replace a native formatting check.
 
-## Required repository safeguards
+## Project verification
 
-Before implementation, configure all eight applicable CI status checks in [`CI_REQUIRED_CHECKS.md`](docs/agents/CI_REQUIRED_CHECKS.md), establish independent review, and verify branch protection where supported. Where repository protections are unavailable, record the limitation and use an authorized supervised integration gate. Missing test or security runners block acceptance. No agent may deploy directly to production.
+Select local-directory, Git, or Git-with-CI verification during setup.
+Use the [questionnaire](framework/standards/asdst-project.jsonc) to record project choices.
+The supervisor selects applicable checks, commands, evidence, and independent approval under the [verification policy](framework/standards/agents/supervisor/ci-checks.md).
+Required checks must execute before acceptance. CI jobs and branch protection apply to the selected workflow.
 
 ## Development and verification
 

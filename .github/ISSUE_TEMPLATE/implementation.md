@@ -76,12 +76,12 @@ Record the approved formatter, linter, version, configuration, and check command
 Identify public identifier changes and approved exceptions.
 Do not create source files when an essential style decision remains unresolved.
 
-## CI readiness before implementation
+## Verification readiness
 
-- [ ] Protected branch and required checks are configured.
-- [ ] Approved test runner, type/static checker, and code formatter are available.
-- [ ] Approved security framework is installed and can reach the isolated target.
-- [ ] Secret scanner and fresh dependency vulnerability scanner can execute.
-- [ ] Independent reviewers and the final integration authority are identified.
-
-If any required tool or branch control is unavailable, stop and request the human project manager's decision before starting code work. See `docs/agents/CI_REQUIRED_CHECKS.md`.
+Link the existing setup verification and the checks assigned to this task.
+Record new gaps in tools, environment, permissions, or coverage.
+Identify independent reviewers and the integration authority.
+For CI projects, confirm applicable jobs and branch controls.
+Report missing required prerequisites with a recommended resolution.
+Continue independent work while the affected task awaits a decision.
+See `framework/standards/agents/supervisor/ci-checks.md`.

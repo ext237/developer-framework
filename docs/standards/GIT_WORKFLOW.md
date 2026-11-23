@@ -48,15 +48,15 @@
 
 ## Merge and release
 
-1. Confirm the required G0-G8 evidence against the current commit.
+1. Confirm the selected delivery evidence against the current commit.
 2. Record automated and human QA separately.
 3. Apply the approved independent writing review to authored text.
 4. Confirm that no required check has status NOT VERIFIED.
 5. Verify authorized approval before the merge.
 6. Record a platform limitation when GitHub cannot enforce a required gate.
-7. When platform branch protection is unavailable, require all mandatory CI results and a documented supervised human merge decision. Explain that this is weaker than enforced branch protection.
+7. When platform branch protection is unavailable, use the recorded supervised integration procedure and selected check evidence.
 8. Do not claim that a manual rule is an enforced GitHub branch control.
-9. Follow `docs/agents/CI_REQUIRED_CHECKS.md` for the mandatory job names and evidence.
+9. Follow `framework/standards/agents/supervisor/ci-checks.md` for applicable checks and evidence.
 10. Refuse any request to merge when tests or QA have not passed, including a human request.
 
 ## Release, migration, and recovery
@@ -86,19 +86,15 @@ A successful PR review does not certify the entire application.
 7. Record any remaining warnings and the independent layout review result.
 8. Reject new tracked runtime logs or generated build output.
 
-## Protected branch controls
+## Project integration controls
 
-1. Protect `main` before agents start implementation when the provider permits it. Otherwise, document the limitation and establish a supervised human integration gate.
-2. Require pull requests and passing mandatory CI checks for every change.
-3. Require independent approval after the final reviewed change.
-4. Where supported, block direct pushes, force pushes, deletion, and bypass for all roles, including administrators.
-5. Prevent writing and reviewing agents from merging into `main`.
-6. Allow the designated orchestration agent to merge only after all gates pass.
-7. If no orchestration agent exists, reserve merge authority for an authorized human.
-8. Recheck check results and reviewer approvals against the final merge candidate.
-9. Do not merge when checks are missing, skipped, failed, or not verified.
-10. Do not weaken protection to complete a blocked merge.
-11. Keep production deployment rights separate from merge rights.
-12. No agent may push code directly to production.
+Apply the workflow selected during setup.
+For Git projects, confirm the target branch and authorized integration process.
+For CI projects, configure selected required checks and inspect their execution evidence.
+Protect the integration branch when supported. Record enforcement limitations when protection is unavailable.
+Require the configured independent approvals for the reviewed change.
+Keep authorship separate from approval and integration.
+Preserve existing branch restrictions and required checks.
+Use the approved release process with human authorization for production changes.
 
-A protected branch rule needs an actual repository configuration. Documentation alone cannot enforce it.
+Local-directory projects use the shared verification policy and a saved snapshot with content hashes.
