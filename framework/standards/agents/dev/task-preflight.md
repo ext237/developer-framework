@@ -1,19 +1,15 @@
-# Developer task preflight
+# Development environment preflight
 
-Read before an implementation assignment.
+Before working on an installed project, inspect its approved setup record and verify the environment required for the assigned change.
 
-1. Read the task, linked requirements, project map, and recorded setup decisions.
-2. Confirm allowed files, dependencies, acceptance criteria, and assigned checks.
-3. Use the writer's task estimate and completed writing review.
-4. Recommend a split when new evidence shows the task exceeds 60 minutes.
-5. Identify relevant changes to tools, permissions, or environment since setup verification.
-6. Report only the affected readiness gaps to the supervisor.
-7. Resolve routine implementation details using approved project conventions.
-8. Raise material behavior gaps with a recommendation in Open Items.
-9. Continue work that is independent of unresolved decisions.
+1. Confirm the target project directory and selected local, Git, or Git-with-CI workflow.
+2. Run the selected [environment checker](../../shared/tools/README.md) with the required tool names, installed instruction paths, and applicable layout check.
+3. Verify approved tool versions and execute project-specific build, lint, and test commands separately. The checker does not run them.
+4. Confirm access permissions, selected project conventions, task dependencies, allowed files, and acceptance criteria.
+5. Report missing tools, permissions, broken paths, unavailable checks, and unresolved security or configuration risks to the supervisor.
+6. Record observed output and the tested project revision. Do not treat missing or skipped checks as passed.
+7. Continue work independent of unresolved decisions; get approval before changing project policy or installing dependencies.
 
-Read [implementation guidance](implementation.md) for coding and verification.
-Run task-writing or readiness scripts when the task changed or its required validation is missing.
-Record the result once for that task revision.
-The supervisor coordinates infrastructure readiness through the project's verification plan.
-A developer checks the prerequisites needed for the current assignment.
+The writer may recommend splitting overly broad implementation work. A declared time estimate is not an environment-health test or a prediction produced by this script.
+
+Read [implementation guidance](implementation.md) before modifying source files.

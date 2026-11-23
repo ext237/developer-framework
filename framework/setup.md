@@ -107,6 +107,7 @@ Preserve existing settings and include proposed changes in the installation plan
 Apply approved conventions to editor configuration. Select Git attributes only when Git is used.
 Install missing tools only within the recorded dependency authorization.
 For each selected script, document its purpose, prerequisites, command, execution location, output, and limitations.
+After installation, run `check_environment.py` using the target project's recorded workflow and required tools and paths. Select `--check-layout` only if its checker is installed. Verify installed tool versions, actual test execution, and required human approvals separately.
 Keep role-specific tools under that role's tools directory and reused tools under shared/tools.
 Reconcile imports and helper dependencies when relocating tools.
 For CI projects, verify required jobs and available branch protection.

@@ -7,11 +7,13 @@ Install only the tools selected by the project verification plan. These sources 
 | Tool | Intended roles | Prerequisites | Scope |
 | --- | --- | --- | --- |
 | `check_documentation.py` | Writer, supervisor, reviewers | Python 3 | Measurable Markdown writing defects |
-| `check_task.py` | Writer, developer, supervisor | Python 3 | Required implementation-task sections and declared 60-minute limit |
+| `check_environment.py` | Developer, supervisor | Python 3; Git optional | Selected environment prerequisites, required tools and files, and optional layout check |
 | `check_project_layout.py` | Developer, QA, supervisor | Python 3; Git optional | Case collisions, file hazards, and layout review flags |
 | `check_code_structure.py` | Developer, code reviewer, QA | Python 3; relevant approved runtimes | Python function sizes and file sizes; delegates supported languages |
 | `check_php_structure.php` | Developer, code reviewer | PHP 8 or newer | PHP function heuristics; helper for the shared code checker |
 | `check_typescript_structure.cjs` | Developer, code reviewer | Node.js and approved project TypeScript package | JavaScript and TypeScript function heuristics; helper for the shared code checker |
+
+Use `--workflow local`, `--workflow git`, or `--workflow git-ci` according to the project's approved setup. For CI, supply each selected configuration path with `--ci-config`. Use repeated `--require-tool` and `--require-path` options for actual project prerequisites. Add `--check-layout` only when the layout checker is installed beside this tool; use `--check-write` only when a temporary write has been approved. A PASS verifies only these selected checks, not the approved tool versions, successful tests, or full compliance with framework standards.
 
 The two language helpers belong beside `check_code_structure.py`. Install the PHP helper for PHP projects and the JavaScript/TypeScript helper for projects using those languages. The caller checks whether a required helper exists.
 
@@ -21,7 +23,7 @@ Run commands from the target project root after installing the selected scripts 
 
 ```sh
 python3 standards/shared/tools/check_documentation.py docs/requirements
-python3 standards/shared/tools/check_task.py docs/tasks/task-example.md --json
+python3 standards/shared/tools/check_environment.py . --workflow git --require-tool python3 --require-path standards/AGENTS.md --check-layout --json
 python3 standards/shared/tools/check_project_layout.py .
 python3 standards/shared/tools/check_code_structure.py src
 ```

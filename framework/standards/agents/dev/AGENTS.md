@@ -9,8 +9,8 @@ Read the assigned task, approved sources, and the project-specific guides named 
 Read the role's selected coding and security rules before editing.
 Load technology and topic guides required by the affected work.
 For forms, include the selected form guidance. For generated CSS, include the selected CSS guidance.
-Confirm task dependencies, allowed files, acceptance criteria, and the work estimate.
-Return an oversized task with a recommended split.
+Confirm task dependencies, allowed files, acceptance criteria, and the selected environment-preflight result.
+Return work with unclear or unbounded scope and recommend a split.
 Use established project conventions for routine implementation details.
 Record material unresolved behavior with a recommendation in Open Items.
 Continue work that is independent of that decision.
