@@ -1,5 +1,6 @@
-# Setup decisions
+# Setup design history
 
+This record explains the agreed setup design. It is not a second installation procedure.
 The active procedure is [framework setup](../framework/setup.md).
 The editable source is [the questionnaire](../framework/standards/asdst-project.jsonc).
 

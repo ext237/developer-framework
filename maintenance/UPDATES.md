@@ -9,7 +9,7 @@
 3. Preserve approved security, accessibility, and test requirements.
 4. Change the relevant standard or technology guide.
 5. Keep technology-specific rules out of universal standards.
-6. Keep package setup instructions in `framework-info/`.
+6. Keep active setup instructions and reusable templates in `framework/`. Keep maintenance records in `maintenance/`.
 7. Run the documentation checker and inspect unresolved warnings.
 8. Run an independent editorial and technical review.
 9. Update the package version after approval.
@@ -23,6 +23,11 @@
 5. Do not overwrite project requirements with a generic instruction.
 
 Template repository copies are independent. They do not receive automatic updates.
+
+## Historical changes
+
+The entries below describe earlier releases, including policies superseded by the active framework guides.
+They are history, not additional installation or acceptance requirements.
 
 ## Security guide revision
 
@@ -57,7 +62,7 @@ It adds risk-based QA without reducing any mandatory security gate.
 It adds CPU, memory, request, and data budgets to performance review.
 It adds explicit browser CSS, script, font, cache, and partial-update rules.
 It adds a JavaScript guide for projects that do not use TypeScript.
-All setup and maintenance instructions remain inside `framework-info/`.
+At that version, setup and maintenance instructions were stored in `maintenance/`. Active setup now lives in `framework/`.
 
 ## File layout and naming update
 
@@ -66,7 +71,7 @@ Each of the nineteen technology guides specifies its native file locations.
 The new generic checker finds duplicate folder roles and case conflicts.
 It also checks selected runtime log and secret file locations.
 Native project layouts still need independent inspection.
-Research notes remain inside `framework-info/`.
+Research notes remain inside `maintenance/`.
 
 ## File organization simplification
 

@@ -5,7 +5,7 @@
 ## Verified file checks
 
 1. Extract the complete package into a clean test directory.
-2. Delete the root `framework-info/` directory in the test copy.
+2. Delete the root `maintenance/` directory in the test copy.
 3. Confirm that the remaining files contain the required agent and coding rules.
 4. Check references to deleted setup documents and obsolete catalog names.
 5. Parse the QA result JSON schema.
@@ -17,15 +17,15 @@
 11. Run the task preflight on valid and overlong task examples.
 12. Run PHP, Python, and JavaScript/TypeScript source checks on short and oversized functions.
 13. Confirm unsupported source formats and missing analyzers are NOT VERIFIED.
-14. Check that new tools remain after `framework-info/` is deleted.
+14. Check that new tools remain after `maintenance/` is deleted.
 15. Confirm every source change requires a performance impact assessment.
 16. Confirm each technology guide has specific performance review rules.
 17. Confirm code review and delivery gates block unapproved regressions.
-18. Confirm CSS performance guidance survives `framework-info/` removal.
+18. Confirm CSS performance guidance survives `maintenance/` removal.
 19. Confirm Apple, Windows, and shell guides have complete security and QA sections.
 20. Confirm the technology index and AGENTS.md select the correct platform rules.
 21. Confirm unsupported Swift, C#, shell, PowerShell, and UI sources yield NOT VERIFIED.
-22. Confirm the remaining instructions work after deleting `framework-info/`.
+22. Confirm the remaining instructions work after deleting `maintenance/`.
 
 ## Limits
 
@@ -39,7 +39,7 @@ The package contains instructions, not an installed security test environment.
 
 - The Python unit test suite passed 36 tests.
 - The writing checker passed all 46 active Markdown files without warnings.
-- A clean copy without `framework-info/` passed direct tool checks.
+- A clean copy without `maintenance/` passed direct tool checks.
 - The native source gate marked Swift, C#, PowerShell, shell, XAML, and Apple UI formats NOT VERIFIED.
 - The agent task steps remained in the correct sequence.
 - All nineteen technology guides were linked from the technology index.
@@ -80,7 +80,7 @@ Full ASD-STE100 dictionary and grammar review remains open.
 - Confirm React and Python conventions do not claim toolchain mandates.
 - Confirm no new agent-facing file organization document was created.
 - Confirm the generic checker still detects duplicate folder roles and case conflicts.
-- Confirm the project works without `framework-info/`.
+- Confirm the project works without `maintenance/`.
 - Record tests run and the limits of native filename verification.
 
 ## Version 1.3 verification results
@@ -102,7 +102,7 @@ Full ASD-STE100 dictionary and grammar review remains open.
 - Confirm that the checks fail when a mandatory approved tool cannot run.
 - Confirm that no unapproved formatter dependency was added.
 - Confirm that native naming rules remain necessary after framework setup is removed.
-- Verify the official reference list in `framework-info/LAYOUT_REFERENCES.md`.
+- Verify the official reference list in `maintenance/LAYOUT_REFERENCES.md`.
 
 The package tests do not execute native formatters for all nineteen technologies.
 A project must install only its approved tools and run native checks.
@@ -114,7 +114,7 @@ A project must install only its approved tools and run native checks.
 - The active web technology guide contains the example formatter settings.
 - Native log levels, dependency filenames, and path rules remain with their technologies.
 - The generic performance standard no longer defines web-only metrics or browser syntax.
-- Test installation without `framework-info/` and with unused technology guides removed.
+- Test installation without `maintenance/` and with unused technology guides removed.
 - Confirm that retained guides supply the required language instructions.
 
 The included tests verify policy text and simulated installation.
@@ -140,7 +140,7 @@ They do not run a production build or prove full native formatter behavior.
 - Confirm that a missing security framework blocks work until approval and installation.
 - Confirm that secret scans and current dependency vulnerability scans are mandatory on every pull request.
 - Confirm that missing CI or branch protection blocks integration.
-- Confirm that a project copy without `framework-info/` retains every required instruction.
+- Confirm that a project copy without `maintenance/` retains every required instruction.
 
 These checks inspect the instructions. They do not verify live branch protection, installed scanners, or running CI in a new project.
 

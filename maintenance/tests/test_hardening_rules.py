@@ -102,8 +102,8 @@ class HardeningRulesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary_directory:
             installed = Path(temporary_directory) / "project"
             shutil.copytree(ROOT, installed, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-            shutil.rmtree(installed / "framework-info")
-            self.assertFalse((installed / "framework-info").exists())
+            shutil.rmtree(installed / "maintenance")
+            self.assertFalse((installed / "maintenance").exists())
             self.assertTrue((installed / "tools/check_documentation.py").exists())
             self.assertTrue((installed / "framework/standards/shared/agent-security.md").exists())
             self.assertTrue((installed / "framework/standards/agents/dev/technologies/javascript.md").exists())

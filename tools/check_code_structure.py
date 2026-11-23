@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 IGNORED = {
     ".git", ".venv", "venv", "vendor", "node_modules", "dist", "build",
-    "__pycache__", "framework-info", ".next", "coverage", ".tox", ".mypy_cache", ".pytest_cache",
+    "__pycache__", "maintenance", ".next", "coverage", ".tox", ".mypy_cache", ".pytest_cache",
 }
 PARSABLE = {".py", ".php", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"}
 REVIEW_ONLY = {

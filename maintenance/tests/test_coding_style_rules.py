@@ -33,7 +33,7 @@ class CodingStyleRules(unittest.TestCase):
                 self.assertIn('**Reference:** https://', rule)
 
     def test_indentation_is_owned_by_each_language(self) -> None:
-        editor = (ROOT / 'framework-info/sources/.editorconfig').read_text()
+        editor = (ROOT / 'framework/config/.editorconfig').read_text()
         self.assertNotIn('indent_style', editor)
         self.assertNotIn('indent_size', editor)
         self.assertNotIn('*.{', editor)
@@ -44,7 +44,7 @@ class CodingStyleRules(unittest.TestCase):
 
     def test_shared_editorconfig_contains_only_text_invariants(self) -> None:
         config = configparser.ConfigParser(interpolation=None)
-        config.read_string('[DEFAULT]\n' + (ROOT / 'framework-info/sources/.editorconfig').read_text())
+        config.read_string('[DEFAULT]\n' + (ROOT / 'framework/config/.editorconfig').read_text())
         self.assertEqual('utf-8', config['*']['charset'])
         self.assertEqual('lf', config['*']['end_of_line'])
         self.assertEqual('true', config['*']['insert_final_newline'])
@@ -93,8 +93,8 @@ class CodingStyleRules(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder) / 'project'
             shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns('__pycache__'))
-            shutil.copy2(copy / 'framework-info/sources/.editorconfig', copy / '.editorconfig')
-            shutil.rmtree(copy / 'framework-info')
+            shutil.copy2(copy / 'framework/config/.editorconfig', copy / '.editorconfig')
+            shutil.rmtree(copy / 'maintenance')
             self.assertTrue((copy / '.editorconfig').exists())
             self.assertFalse((copy / '.prettierrc.json').exists())
             self.assertIn('## Identifier naming and code formatting',

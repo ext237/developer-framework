@@ -1,6 +1,8 @@
-# Development Agent Standards
+# Agentic Project Standards
 
-A reusable source library of development standards for AI coding agents and human reviewers.
+Project-specific instructions, standards, and verification workflows for AI-assisted software development.
+
+Repository name: `agentic-project-standards`.
 
 **[Start a new or existing project with an LLM](START_HERE.md).**
 
@@ -14,7 +16,7 @@ This repository is a source catalog, not a complete project that developers must
 4. The agent verifies applicable CI checks, branch protection or documented enforcement limitations, and setup readiness before coding.
 5. Check out the approved repository configuration locally. Direct ordinary coding agents to the installed `AGENTS.md`.
 
-Do not copy `framework-info/` into a working project. Existing code is not reformatted by project setup. A separate task may address legacy code.
+Do not copy `maintenance/` into a working project. Existing code is not reformatted by project setup. A separate task may address legacy code.
 
 ## Source catalog
 
@@ -29,11 +31,12 @@ Do not copy `framework-info/` into a working project. Existing code is not refor
 | [`framework/standards/shared/`](framework/standards/shared/) | Shared trust, documentation, traceability, and testing instructions. |
 | [`tools/`](tools/) | Reusable project checks. |
 | [`.github/`](.github/) | Repository-maintenance workflows and reusable GitHub examples where applicable. |
-| [`framework-info/`](framework-info/) | Setup instructions, configuration sources, and framework-maintenance records. |
+| [`framework/config/`](framework/config/) | Optional project-root configuration templates. |
+| [`maintenance/`](maintenance/) | Framework-maintenance instructions, tests, and records. |
 
-The setup agent selects the technology guides relevant to each target project and their dependencies. See [the setup procedure](framework/setup.md) and [design decisions](framework-info/SETUP_DECISIONS.md).
+The setup agent selects the technology guides relevant to each target project and their dependencies. See [the setup procedure](framework/setup.md) and [design decisions](maintenance/SETUP_DECISIONS.md).
 
-Project-local text configuration sources are [`.editorconfig`](framework-info/sources/.editorconfig) and [`.gitattributes`](framework-info/sources/.gitattributes). Install them at the target root after confirming the project's conventions. The source repository does not impose these files on the target repository.
+Project-local text configuration sources are [`.editorconfig`](framework/config/.editorconfig) and [`.gitattributes`](framework/config/.gitattributes). Install them at the target root after confirming the project's conventions. The source repository does not impose these files on the target repository.
 
 Use the retained technology guides for native formatter and linter configuration. A generic text configuration does not replace a native formatting check.
 
@@ -50,4 +53,4 @@ For an implementation task, use the installed `AGENTS.md`, approved requirements
 
 These checks do not certify security, accessibility, performance, or complete ASD-STE100 compliance. Required tests need real execution and recorded evidence.
 
-For package verification limits and maintenance, see [`framework-info/`](framework-info/).
+For package verification limits and maintenance, see [`maintenance/`](maintenance/).

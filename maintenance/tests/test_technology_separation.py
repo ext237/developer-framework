@@ -15,8 +15,8 @@ STANDARDS = ROOT / 'framework/standards'
 
 class TechnologySeparationTests(unittest.TestCase):
     def test_common_editor_and_git_config_are_technology_neutral(self) -> None:
-        editor = (ROOT / 'framework-info/sources/.editorconfig').read_text()
-        attributes = (ROOT / 'framework-info/sources/.gitattributes').read_text()
+        editor = (ROOT / 'framework/config/.editorconfig').read_text()
+        attributes = (ROOT / 'framework/config/.gitattributes').read_text()
         ignores = (ROOT / '.gitignore').read_text()
         for item in ('indent_size', 'indent_style', '*.php', '*.py', '*.sh', '*.js'):
             self.assertNotIn(item, editor)
@@ -69,7 +69,7 @@ class TechnologySeparationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             project = Path(folder) / 'project'
             shutil.copytree(ROOT, project, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-            shutil.rmtree(project / 'framework-info')
+            shutil.rmtree(project / 'maintenance')
             for path in (project / 'framework/standards/agents/dev/technologies').glob('*.md'):
                 if path.name not in ('python.md', 'README.md'):
                     path.unlink()
