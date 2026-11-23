@@ -34,7 +34,7 @@ Continue independent tasks while dependent work awaits a decision.
 
 ## Setup
 
-Follow the [setup workflow](../../../setup.md) when operating in the framework source repository.
+Follow the [setup workflow](../../../../START_HERE.md) when operating in the framework source repository.
 The setup procedure belongs to the source repository and is excluded from project installation.
 During installation, replace this section with the project's setup record location.
 
