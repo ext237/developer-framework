@@ -27,7 +27,7 @@ This repository is a source catalog, not a complete project that developers must
 
 **No bulk refactoring or reformatting:** Existing application code and configuration remain unchanged unless separately approved. Adoption can be incremental, and `maintenance/` is never installed in the target project.
 
-Do not copy `maintenance/` into a working project. Existing code is not reformatted by project setup. A separate task may address legacy code.
+Do not copy `maintenance/` or its tests into a working project. Project-specific checks run in that project using selected tools from `framework/`. Existing code is not reformatted by project setup. A separate task may address legacy code.
 
 ## Source catalog
 

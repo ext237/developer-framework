@@ -19,20 +19,22 @@ The root [README](../README.md) records the current working version and its last
 
 ## Verifying maintenance changes
 
-Run checks from the repository root before accepting a framework change.
+Verify only what a change affects. Do not run an entire test suite just because a framework document was edited.
 
-1. Run the maintenance regression suite: `python3 -m unittest discover -s maintenance/tests -v`.
-2. Run the applicable documentation, task, layout, and source checks. Use their current instructions and required runtimes.
-3. Check changed Markdown links and tool paths. For setup changes, test a selective installation that excludes `maintenance/` and unselected guides.
-4. Check affected platform-specific requirements with the relevant native tools. A generic checker cannot establish full native layout, formatting, or build correctness.
-5. Record the exact commands, results, skipped checks, unavailable tools, and any remaining limits in the pull request or review record.
-6. Obtain the required independent review before accepting changes.
+1. For documentation changes, review the affected instructions and check changed links and paths.
+2. For changes to reusable checker code, run only the relevant tool tests or direct checks needed to verify that change.
+3. For setup changes, inspect selected dependencies and installation paths. Use temporary, isolated fixtures only when testing source-framework behavior actually requires them.
+4. Record commands that actually ran and their observed results. Do not report unexecuted checks as passed.
+
+`maintenance/` belongs exclusively to work on **this source repository**. Its tests may check framework-owned code and templates using disposable fixtures; they must never scan, change, or validate a user's real target project.
+
+Project-specific readiness checks, builds, linting, and tests belong to the **installed project**, using only the tools and instructions selected from `framework/`. Never distribute `maintenance/tests/` or treat it as the target project's test suite.
 
 A skipped or unavailable check is **not verified**, not a pass. Documentation tests do not prove live CI or branch protection, application security, successful deployment, or formal ASD-STE100 compliance. Record those checks separately when required.
 
 ## Contents
 
-- `tests/`: Regression tests for this repository, not for projects that use the framework.
+- `tests/`: Optional tests of reusable framework source and configuration, not tests to run on installed projects.
 - [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
 - [Shared tool catalog](../framework/standards/shared/tools/README.md): Reusable checker prerequisites and installation guidance.
 

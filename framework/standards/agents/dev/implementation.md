@@ -1,6 +1,6 @@
 # Implementation and code review
 
-Use [task preflight](task-preflight.md) before implementation.
+Use [environment preflight](environment-preflight.md) before implementation.
 
 ## Load relevant guidance
 
