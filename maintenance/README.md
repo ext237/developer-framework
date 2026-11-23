@@ -22,7 +22,7 @@ The root [README](../README.md) records the current working version and its last
 Run checks from the repository root before accepting a framework change.
 
 1. Run the functional maintenance tests: `python3 -m unittest discover -s maintenance/tests -v`. These test reusable tools, setup data, and selective installation, not whether Markdown contains prescribed phrases.
-2. Run the applicable documentation, task, layout, and source checks. Use their current instructions and required runtimes.
+2. Run the applicable documentation, environment, layout, and source checks. Use their current instructions and required runtimes.
 3. Check changed Markdown links and tool paths. For setup changes, test a selective installation that excludes `maintenance/` and unselected guides.
 4. Check affected platform-specific requirements with the relevant native tools. A generic checker cannot establish full native layout, formatting, or build correctness.
 5. Record the exact commands, results, skipped checks, unavailable tools, and any remaining limits in the pull request or review record.

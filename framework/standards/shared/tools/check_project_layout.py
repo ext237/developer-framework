@@ -102,7 +102,7 @@ def tracked_paths(root: Path) -> set[Path] | None:
 
 def main() -> int:
     if len(sys.argv) > 2:
-        print('Usage: python3 tools/check_project_layout.py [project-root]')
+        print('Usage: python3 standards/shared/tools/check_project_layout.py [project-root]')
         return 2
     root = Path(sys.argv[1] if len(sys.argv) == 2 else '.').resolve()
     if not root.is_dir():

@@ -23,7 +23,7 @@ Run commands from the target project root after installing the selected scripts 
 
 ```sh
 python3 standards/shared/tools/check_documentation.py docs/requirements
-python3 standards/shared/tools/check_environment.py . --workflow git --require-tool python3 --require-path standards/AGENTS.md --check-layout --json
+python3 standards/shared/tools/check_environment.py . --workflow git --require-tool python3 --require-path AGENTS.md --check-layout --json
 python3 standards/shared/tools/check_project_layout.py .
 python3 standards/shared/tools/check_code_structure.py src
 ```

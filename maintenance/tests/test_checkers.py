@@ -21,8 +21,8 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(list(args), capture_output=True, text=True, check=False)
 
 
-class PreflightTests(unittest.TestCase):
-    """Check valid assignments and expected rejection paths."""
+class CheckerTests(unittest.TestCase):
+    """Check reusable script behavior and explicit failure paths."""
 
     def setUp(self) -> None:
         """Create an isolated fixture directory for every test."""
