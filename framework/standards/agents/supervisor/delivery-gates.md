@@ -30,7 +30,8 @@ Names alone do not establish independence.
 7. Confirm actual results for the reviewed commit or saved directory snapshot.
 8. Rerun affected checks after a correction changes the reviewed files.
 9. Confirm the project map and dependency register reflect approved changes.
-10. Obtain the configured independent approvals before acceptance.
+10. Confirm required skills and their applicable activation and output evidence.
+11. Obtain the configured independent approvals before acceptance.
 
 A required failed, blocked, or unexecuted check prevents acceptance.
 Record findings with file, requirement, or case references.

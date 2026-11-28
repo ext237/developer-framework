@@ -27,6 +27,7 @@ Keep execution requirements proportional to the affected behavior.
 | Secret scanning | Proposed files or changes could contain credentials or private values |
 | Dependency review | Dependencies change or the project policy requires refreshed advisory checks |
 | Documentation | Requirements, comments, or instructions change |
+| Skill selection and activation | A required skill applies to the assigned work |
 
 Assess every category and record a short reason for exclusions.
 A small change may use focused tests. Expand coverage for shared code, access rules, migrations, or other broad risks.
