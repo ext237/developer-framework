@@ -6,7 +6,13 @@ Read the assigned task, approved sources, and the project-specific guides named 
 
 ## Prepare coverage
 
-Read the requirements, acceptance criteria, writer's cases, and relevant implementation changes.
+Read the requirements, acceptance criteria, and writer's cases before feature implementation.
+Refine cases independently from the feature implementer.
+Read relevant implementation changes during execution and review.
+Own executable functional acceptance and browser tests.
+Use [browser QA](browser-testing.md) for applicable web workflows.
+Record reviewed case revisions and test paths before implementation begins.
+Run pre-change tests when practical and record the expected failure.
 Use the [QA template](../../shared/templates/qa.md).
 Add missing applicable boundary, failure, recovery, and regression cases.
 Link each case to its covered requirements and criteria.

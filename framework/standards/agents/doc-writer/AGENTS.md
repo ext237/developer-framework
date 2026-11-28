@@ -16,7 +16,9 @@ Read the assigned task, approved sources, and the project-specific guides named 
 
 Use the shared templates, naming rules, locations, and status rules.
 Preserve complete feature requirements. Derive linked implementation tasks estimated at 60 minutes or less.
-Draft checks while the requirement context is available.
+Draft QA and security cases while the requirement context is available.
+Complete drafts before the feature implementer starts work.
+Link every testable criterion to a case or a recorded coverage gap.
 Cover applicable success, failure, denied access, boundary, and recovery behavior.
 Give each check its prerequisites, steps, expected result, and requirement references.
 Apply the project's selected security standards to the affected behavior.
