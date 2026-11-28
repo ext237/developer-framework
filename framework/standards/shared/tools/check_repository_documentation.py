@@ -85,7 +85,7 @@ def inspect_document(
     for section in sections:
         if section.casefold() not in headings:
             failures.append(f"{relative}: missing heading {section}")
-    for number, line in enumerate(lines, 1):
+    for line in lines:
         for match in LINK.finditer(line):
             target = urlsplit(match.group(1))
             if target.scheme or target.netloc or not target.path:
@@ -126,7 +126,11 @@ def inspect_plan(root: Path, plan: dict) -> tuple[dict[str, str], list[str]]:
         ):
             failures.append(f"Invalid section requirements: {role}")
             continue
-        content, findings = inspect_document(root, relative, sections)
+        try:
+            content, findings = inspect_document(root, relative, sections)
+        except (OSError, ValueError) as error:
+            failures.append(f"{role}: {error}")
+            continue
         contents[role] = content
         failures.extend(findings)
     return contents, failures
@@ -189,6 +193,9 @@ def check_inventory(
     register = table_rows(contents.get("dependencies", ""))
     notices = table_rows(contents.get("notices", ""))
     seen: set[tuple[str, str]] = set()
+    direct_count = 0
+    if inventory["components"] and not inventory["sources"]:
+        gaps.append("Resolved component source evidence is missing")
     for component in inventory["components"]:
         name, version = component["name"], component["version"]
         key = (name, version)
@@ -201,6 +208,7 @@ def check_inventory(
         if not isinstance(component.get("direct"), bool):
             gaps.append(f"Direct dependency classification missing: {name}")
         if component.get("direct") is True:
+            direct_count += 1
             row = register.get(key)
             if row is None:
                 failures.append(f"Missing dependency or version: {name} {version}")
@@ -217,6 +225,11 @@ def check_inventory(
             failures.append(f"Missing required notice record: {name} {version}")
         elif not isinstance(notice_required, bool):
             gaps.append(f"Notice applicability not verified: {name}")
+    none_recorded = any(key[0] == "None" for key in register)
+    if direct_count == 0 and not none_recorded:
+        failures.append("Register must record None when there are no direct dependencies")
+    if direct_count and none_recorded:
+        failures.append("Register contains None and direct dependencies")
     for key in register:
         if key[0] != "None" and key not in seen:
             failures.append(f"Register entry absent from resolved inventory: {key[0]}")
