@@ -81,6 +81,7 @@ Install selected resources under the target's `standards/`.
 | --- | --- |
 | Every project | shared/agent-security.md and supervisor coordination instructions |
 | Document writing or review | shared/documentation.md and applicable shared/templates/ |
+| Repository documentation | shared/repository-documentation.md, shared/templates/repository-documents.md, shared/templates/repository-documentation-plan.json, shared/tools/check_repository_documentation.py |
 | doc-writer | agents/doc-writer/AGENTS.md and the four document templates |
 | dev | agents/dev/AGENTS.md, agents/dev/environment-preflight.md, and agents/dev/implementation.md |
 | qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
@@ -142,6 +143,13 @@ Exclude unselected guides and remove references whose requirements are inapplica
 
 Create the project map with paths, owners, task sources, test commands, restrictions, and authority.
 Create the dependency register from actual manifests and lockfiles.
+Follow the [repository documentation standard](framework/standards/shared/repository-documentation.md).
+Select applicable documents, approved paths, section requirements, and owners.
+Obtain the project owner's license decision and approval for document exclusions.
+Create the approved plan from the repository documentation plan template.
+Record dependency inventory sources, generator commands, and the selected output path.
+Use the repository-documentation skill to create or reconcile the required documents.
+Verify actual installation and user instructions before completing the applicable setup gate.
 Record approved document paths in the questionnaire and installed documentation guide.
 Present the selected files, existing-file changes, required tools, and verification plan for approval.
 Record approval against the exact plan revision.

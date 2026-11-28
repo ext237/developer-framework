@@ -32,6 +32,13 @@ Read the applicable supporting guides before the assigned work.
 
 - [Local test execution](../../shared/test-execution.md)
 
+## Repository documentation verification
+
+Check changed user instructions against the running application.
+Test changed installation instructions in a clean approved environment.
+Record commands, results, and discrepancies against the reviewed revision.
+Report inaccurate or missing required instructions as blocking findings.
+
 ## Accessibility and performance verification
 
 Read the selected accessibility and interface performance guides when user-facing behavior changes.
