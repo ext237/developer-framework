@@ -13,6 +13,9 @@ Use `asd-ste100` when drafting or revising security test procedures.
 1. Confirm the approved scope and authorized test environment.
 2. Identify actors, trust boundaries, protected data, and misuse cases.
 3. Refine the applicable security checks and synthetic fixtures.
+   Own independent security tests and scanner configuration.
+   For web scans, follow `agents/security/security-test-setup.md`.
+   Verify the authorized target, authentication, scan coverage, and report.
 4. Execute approved checks and record actual results.
 5. Protect credentials and sensitive evidence.
 6. Link findings to requirements, test cases, and the tested revision.

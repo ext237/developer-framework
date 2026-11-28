@@ -112,6 +112,12 @@
     "integration_branch": null,
     "detected_facts": {},
     "document_paths": {},
+    // Record approved native test locations and independent test owners.
+    "test_paths": {},
+    "test_owners": {},
+    // Web defaults: Playwright Test, axe-core, and applicable ZAP scans.
+    // Record approved alternatives, versions, commands, and coverage evidence.
+    "web_test_tools": {},
     "human_owners": {},
     // Record selected checks, commands, environments, owners, evidence, and refresh schedules.
     // Include applicable accessibility targets, performance budgets, and logging destinations.

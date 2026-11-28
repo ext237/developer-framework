@@ -39,6 +39,8 @@ Reuse existing approvals within their recorded scope.
 ## Verification
 
 1. Run the applicable automated accessibility tests.
+   For web interfaces, use axe-core in the approved browser workflow by default.
+   Check rendered pages and relevant dynamic interface states.
 2. Do a manual keyboard test of each important workflow.
 3. Do a manual screen-reader test of the approved workflows.
 4. Do a test of supported browsers and display sizes.

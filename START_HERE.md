@@ -93,6 +93,8 @@ Install selected resources under the target's `standards/`.
 | Protected operations or trust boundaries | agents/dev/security.md and agents/security/review.md |
 | Diagnostics or audit records | agents/dev/logging.md |
 | Functional testing and regression | agents/qa/testing.md |
+| Browser-based web QA | agents/qa/browser-testing.md, agents/qa/browser-test-setup.md, shared/accessibility.md |
+| Dynamic web security | agents/security/security-test-setup.md and agents/security/review.md |
 | User-facing output | shared/accessibility.md and applicable interface technology guides |
 | External components or dependency inventory | shared/dependencies.md |
 | Writing and terminology | shared/general-writing.md, shared/technical-writing.md, and shared/technical-terms.md |
@@ -146,6 +148,17 @@ Record approved document paths in the questionnaire and installed documentation 
 Present the selected files, existing-file changes, required tools, and verification plan for approval.
 Record approval against the exact plan revision.
 After manual edits, revalidate affected decisions and obtain approval for material plan changes before installing.
+
+## Select browser and web security tools
+
+For web user interfaces, propose Playwright Test and axe-core during setup.
+For applicable dynamic web security checks, propose ZAP.
+Preserve an existing alternative when the owner approves equivalent coverage.
+Record tool names, exact versions, approval, commands, test owners, and paths in the setup record.
+Use the [browser QA standard](framework/standards/agents/qa/browser-testing.md) for default test locations.
+Follow its [setup procedure](framework/standards/agents/qa/browser-test-setup.md).
+Install only approved tools and use isolated application targets.
+Verify a real smoke test, accessibility scan, and applicable scanner run before marking setup complete.
 
 ## Configure verification
 
