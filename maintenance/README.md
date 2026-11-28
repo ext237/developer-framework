@@ -30,7 +30,7 @@ Change the framework only for an approved requirement, a verified defect, a supp
 
 For proposed changes to security boundaries, permissions, approval rules, accessibility requirements, or mandatory verification gates, describe the current rule, proposed behavior, and consequences. **Get explicit authorization from the human owner before weakening or removing a control.** An agent cannot approve its own policy exceptions.
 
-For reusable tool changes, check affected callers, installation paths, dependencies, and relevant executable behavior. For documentation changes, inspect affected meaning and links; do not create tests just to enforce specific wording.
+For reusable tool changes, check affected callers, installation paths, dependencies, and relevant executable behavior. For documentation changes, inspect affected meaning and links. Do not create tests that enforce wording alone.
 
 Use an isolated change, preserve unrelated requirements, and obtain an independent review of material changes. Record approvals and actual verification results in the pull request or change record. A missing check is not a pass. Update the root version metadata only when preparing an approved framework version; Git history records individual edits.
 
@@ -47,7 +47,7 @@ Do not claim a complete rule audit from a structurally valid catalog.
 
 ## Verifying maintenance changes
 
-Verify only what a change affects. Do not run an entire test suite just because a framework document was edited.
+Verify only what a change affects. An edit to a framework document alone does not require a full test suite.
 
 1. For documentation changes, review the affected instructions and check changed links and paths.
 2. For changes to reusable checker code, run only the relevant tool tests or direct checks needed to verify that change.

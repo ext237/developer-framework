@@ -48,7 +48,7 @@ Resume there after side questions or a new session.
 
 Use the same setup questionnaire and installation plan as for a new project, but begin with the existing project's evidence.
 
-1. Read existing `AGENTS.md`, local contributor instructions, layouts, language versions, formatter and linter settings, dependencies, build and test commands, and Git or release controls.
+1. Read existing `AGENTS.md` and local contributor instructions. Inspect layouts, language versions, formatter settings, linter settings, and dependencies. Inspect build commands, test commands, and Git or release controls.
 2. Compare existing practices with applicable framework guidance. Preserve working platform-specific conventions, required filenames, public contracts, and current approval restrictions.
 3. Identify only the missing or useful guidance. Include the exact proposed file changes, overlaps with existing instructions, and any risks in the installation plan. Recommend gradual improvements for inconsistent legacy code, not a wholesale rewrite.
 4. Obtain approval for the plan before copying or editing files. Merge selected guidance with existing `AGENTS.md` deliberately; do not overwrite project policy or tooling by default.
@@ -83,7 +83,7 @@ Install selected resources under the target's `standards/`.
 | Defect reporting, investigation, or correction | shared/defect-management.md, shared/templates/defect.md, and shared/tools/check_defect_records.py |
 | Document writing or review | shared/documentation.md and applicable shared/templates/ |
 | Repository documentation | shared/repository-documentation.md, shared/templates/repository-documents.md, shared/templates/repository-documentation-plan.json, shared/tools/check_repository_documentation.py |
-| doc-writer | agents/doc-writer/AGENTS.md and the four document templates |
+| doc-writer | agents/doc-writer/AGENTS.md and applicable document templates |
 | dev | agents/dev/AGENTS.md, agents/dev/environment-preflight.md, and agents/dev/implementation.md |
 | qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
 | security | agents/security/AGENTS.md, security-test-setup.md, and templates/security.md |

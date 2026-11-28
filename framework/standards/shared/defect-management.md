@@ -21,7 +21,8 @@ Preserve the original ID and filename after allocation.
 Link additional affected requirements in the record.
 If the primary requirement is unclear, record the finding and ask the supervisor to identify its authoritative source.
 Do not invent a requirement to allocate an ID.
-For a standards or infrastructure failure with no product requirement, link the actual rule or setup task and obtain an approved requirement or a separately recorded non-product finding.
+For a standards or infrastructure failure with no product requirement, link the actual rule or setup task.
+Obtain an approved requirement or record a separate non-product finding.
 Do not lose the finding while its classification is pending.
 
 Keep the repository defect record authoritative for diagnostic history.

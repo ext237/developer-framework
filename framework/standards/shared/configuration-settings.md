@@ -65,7 +65,7 @@ Use these layout defaults:
 | Content | Preferred organization |
 | --- | --- |
 | Small collection of related settings | One page with headings and grouped controls |
-| Several clearly distinct peer categories | Labeled tabs within one page |
+| Several distinct peer categories | Labeled tabs within one page |
 | Many categories or separate administrative destinations | Section navigation with separate routes |
 | Extensive settings with difficult discovery | Search within authorized settings plus category navigation |
 
@@ -80,7 +80,7 @@ For in-page tabs, follow the accessible tab pattern and keyboard behavior.
 Keep links to sections stable when possible.
 
 Separate personal settings, account administration, and privileged system administration.
-Show the active scope clearly when an authorized user changes accounts or roles.
+Show the active scope when an authorized user changes accounts or roles.
 Do not expose controls or protected values through hidden panels or unauthorized settings search.
 Enforce the same permission checks on direct requests.
 
