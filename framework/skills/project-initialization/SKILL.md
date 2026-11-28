@@ -9,6 +9,7 @@ Resolve guide paths from the source `framework/standards/` or the installed `sta
 
 Use this skill in the standards source repository.
 Read the root `START_HERE.md` and follow its approved setup workflow.
+Use the repository-documentation skill for required repository documents and inventory planning.
 
 1. Inspect the target project and its current conventions.
 2. Fill the setup questionnaire from observed evidence.

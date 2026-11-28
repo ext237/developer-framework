@@ -118,6 +118,8 @@
     // Web defaults: Playwright Test, axe-core, and applicable ZAP scans.
     // Record approved alternatives, versions, commands, and coverage evidence.
     "web_test_tools": {},
+    // Record approved repository documentation plan, exclusions, owners, and inventory generator.
+    "repository_documentation": {},
     "human_owners": {},
     // Record selected checks, commands, environments, owners, evidence, and refresh schedules.
     // Include applicable accessibility targets, performance budgets, and logging destinations.

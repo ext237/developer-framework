@@ -15,7 +15,8 @@ This directory contains information specific to maintaining and improving this r
 7. Obtain independent editorial and technical review before acceptance.
 8. Update the version and last-updated date in the root `README.md` when preparing an approved framework version.
 
-Git history is the change record. Do not maintain a duplicate historical changelog here.
+Git history records individual changes. Maintain [release-oriented changes](../CHANGELOG.md) without duplicating Git commit history.
+Follow the [repository documentation standard](../framework/standards/shared/repository-documentation.md) for applicable source repository documents.
 
 The root [README](../README.md) records the current working version and its last update. A Git tag identifies an approved release. Do not add manually maintained version numbers or dates to each framework file; Git history provides file-level changes. Use separate version identifiers only for files that require independent compatibility tracking, such as versioned data schemas.
 

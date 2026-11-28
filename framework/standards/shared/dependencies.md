@@ -65,10 +65,18 @@ Do not use an unanswered request as approval.
 
 Use these column headings in the root register:
 
-| Name | Resolved version | Scope | Why needed | Official upstream URL | Last security review (UTC) | Result and evidence |
-| --- | --- | --- | --- | --- | --- | --- |
+| Name | Resolved version | Scope | Why needed | Official upstream URL | License | Notice obligations | Last security review (UTC) | Result and evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Use the review record or PR to retain detailed decisions. Link to it from the register.
+Use SPDX license expressions when verified; record UNKNOWN when evidence is incomplete.
+Record applicable redistribution and attribution obligations with supporting review evidence.
+List external runtimes, system packages, tools, and services in the register or its linked prerequisites section.
+Record resolved versions for the reviewed environment and supported ranges separately.
+Generate the normalized inventory from actual approved sources.
+Retain source hashes and the inventory generator command.
+Follow the [repository documentation standard](repository-documentation.md) for third-party notices and installation requirements.
+A missing required license decision or notice blocks acceptance.
 
 ## 3. Pin versions and restrict installation
 

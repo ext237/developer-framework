@@ -59,6 +59,11 @@ Read the applicable supporting guides before the assigned work.
 ## Project records and authority
 
 At setup, the supervisor creates root `PROJECT_MAP.md` and `DEPENDENCY_REGISTER.md` from inspected project evidence.
+Select applicable repository documents using the repository documentation standard.
+Record owner-approved paths, exclusions, license decisions, and the verification plan.
+Assign the document writer to maintain applicable repository documents.
+Require actual installation and user-guide verification when affected.
+Confirm applicable license and notice evidence before acceptance.
 Record project purpose, path owners, approved requirements, task sources, test commands, and operational references in the map.
 Include restricted paths and changes needing human approval, with each restriction's source and owner.
 Keep the map brief and link existing instructions.

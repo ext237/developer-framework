@@ -1,5 +1,7 @@
 # Agentic Project Standards
 
+## Overview
+
 Project-specific instructions, standards, and verification workflows for AI-assisted software development.
 
 **Version:** `1.7-review` (development)
@@ -11,7 +13,13 @@ Repository name: `agentic-project-standards`.
 
 This repository is a source catalog, not a complete project that developers must copy. The setup agent installs only the instructions, tools, and configuration needed for the target project.
 
-## Project setup
+## Requirements
+
+Use an LLM with approved access to the target project. Git is optional for installed projects.
+Selected checkers need their documented Python, PHP, or Node.js runtimes.
+See [installation and prerequisites](INSTALL.md).
+
+## Quick start
 
 1. Open [`START_HERE.md`](START_HERE.md) in an LLM with access to your target repository.
 2. Follow the short setup interview to confirm the repository, technologies, coding conventions, agent roles, review permissions, and test requirements.
@@ -28,6 +36,17 @@ This repository is a source catalog, not a complete project that developers must
 **No bulk refactoring or reformatting:** Existing application code and configuration remain unchanged unless separately approved. Adoption can be incremental, and `maintenance/` is never installed in the target project.
 
 Do not copy `maintenance/` or its tests into a working project. Project-specific checks run in that project using selected tools from `framework/`. Existing code is not reformatted by project setup. A separate task may address legacy code.
+
+## Documentation
+
+- [Installation](INSTALL.md)
+- [Release changes](CHANGELOG.md)
+- [Project map](PROJECT_MAP.md)
+- [Dependency register](DEPENDENCY_REGISTER.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Contribution guidance](CONTRIBUTING.md)
+- [User setup guide](START_HERE.md)
+- [Repository documentation standard](framework/standards/shared/repository-documentation.md)
 
 ## Source catalog
 
@@ -68,3 +87,9 @@ The [skill selection policy](framework/standards/shared/skill-routing.md) define
 These checks do not certify security, accessibility, performance, or complete ASD-STE100 compliance. Required tests need real execution and recorded evidence.
 
 For changes to this framework, see [repository maintenance guidance](maintenance/README.md).
+
+## License and support
+
+The framework is distributed under the [MIT License](LICENSE).
+Use the repository's issue tracker for ordinary questions and defects.
+Follow the [security reporting guidance](SECURITY.md) for security-sensitive issues.
