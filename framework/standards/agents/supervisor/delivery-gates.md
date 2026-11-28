@@ -37,7 +37,9 @@ Names alone do not establish independence.
 14. Confirm required browser, accessibility, and scanner results for the tested revision.
 15. Confirm applicable rule IDs and actual verification evidence.
 16. Confirm uncovered mandatory requirements and independent review dispositions.
-17. Obtain the configured independent approvals before acceptance.
+17. Confirm applicable test integrity and architecture boundary verification.
+18. Confirm applicable settings, observability, API compatibility, and release evidence.
+19. Obtain the configured independent approvals before acceptance.
 
 A required failed, blocked, or unexecuted check prevents acceptance.
 Record findings with file, requirement, or case references.

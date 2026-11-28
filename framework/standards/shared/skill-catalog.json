@@ -65,6 +65,16 @@
       "name": "defect-diagnosis",
       "source": "framework/skills/defect-diagnosis/SKILL.md",
       "source_only": false
+    },
+    {
+      "name": "settings-design",
+      "source": "framework/skills/settings-design/SKILL.md",
+      "source_only": false
+    },
+    {
+      "name": "incident-intake",
+      "source": "framework/skills/incident-intake/SKILL.md",
+      "source_only": false
     }
   ],
   "required_by_assignment": {
@@ -137,6 +147,12 @@
     "defect-review": [
       "code-review",
       "defect-diagnosis"
+    ],
+    "settings-design": [
+      "settings-design"
+    ],
+    "incident-intake": [
+      "incident-intake"
     ]
   }
 }

@@ -128,6 +128,13 @@
     "verification_plan": [],
     // Record selected stable rule IDs, catalog revision, installed path, and remaining coverage gaps.
     "verification_rules": {},
+    // Record applicable architecture, settings, operations, release, and test integrity plans.
+    "architecture_boundaries": {},
+    "configuration_settings": {},
+    "observability": {},
+    "incident_management": {},
+    "release_lifecycle": {},
+    "test_integrity": {},
     "installation_plan": [],
     // Native skill roots, selected skill names, and source revisions.
     "skill_roots": [],

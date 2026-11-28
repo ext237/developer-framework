@@ -18,6 +18,11 @@ Keep execution requirements proportional to the affected behavior.
 
 | Category | Select when |
 | --- | --- |
+| Test integrity | Tests, fixtures, runner configuration, acceptance criteria, or verification scope change; final acceptance |
+| Architecture boundaries | Imports, module definitions, service registration, storage boundaries, or architecture policy change |
+| Configuration and settings | Configuration keys, settings scope, storage, permissions, or interface behavior change |
+| Observability | Monitoring, diagnostics, alerts, or operational resource budgets change |
+| Release compatibility | Application versions, API contracts, migrations, build or deployment behavior change |
 | Functional tests | Behavior changes or an existing regression suite covers the change |
 | Type and static analysis | Supported source types change |
 | Formatting and lint | Applicable code changes |

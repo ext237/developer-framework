@@ -278,6 +278,38 @@
     {
       "path": "framework/skills/defect-diagnosis/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/shared/architecture-boundaries.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/configuration-settings.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/incident-management.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/observability.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/release-lifecycle.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/test-integrity.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/skills/settings-design/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/incident-intake/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [
@@ -745,6 +777,186 @@
       "implementation": "project-specific",
       "method": "Inspect runtime measurement provenance and missing values.",
       "limitations": "Telemetry availability depends on the runtime.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "ARCH-001",
+      "source": "framework/standards/shared/architecture-boundaries.md",
+      "anchor": "Detect prohibited direct relationships and cycles.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Analyze approved component dependency graph.",
+      "limitations": "Dynamic relationships require runtime checks.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "ARCH-002",
+      "source": "framework/standards/shared/architecture-boundaries.md",
+      "anchor": "Do not let a component change the boundary map to authorize its own prohibited access.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check boundary-map modifications and independent approval.",
+      "limitations": "Git diffs cannot prove authorization.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "SET-001",
+      "source": "framework/standards/shared/configuration-settings.md",
+      "anchor": "Give each setting a stable key.",
+      "verification": "automated",
+      "implementation": "planned",
+      "method": "Check the approved settings registry for unique stable keys.",
+      "limitations": "Runtime registry completeness needs separate review.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "SET-002",
+      "source": "framework/standards/shared/configuration-settings.md",
+      "anchor": "Validate and authorize every settings read and write at the authoritative boundary.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Run allowed and denied access tests for each protected scope.",
+      "limitations": "Depends on actual access contract.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "SET-003",
+      "source": "framework/standards/shared/configuration-settings.md",
+      "anchor": "Make it reachable from the normal signed-in application navigation.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Run an approved navigation and accessibility workflow.",
+      "limitations": "Discoverability requires manual evaluation.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "OBS-001",
+      "source": "framework/standards/shared/observability.md",
+      "anchor": "Set limits for telemetry queues, disk use, trace volume, CPU, memory, and network traffic.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Inspect configured bounds and measure representative load.",
+      "limitations": "Approved project budgets vary.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "OBS-002",
+      "source": "framework/standards/shared/observability.md",
+      "anchor": "Do not export to an unapproved destination.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Inspect export configuration and authorized network behavior.",
+      "limitations": "Review destination approval and dynamic behavior.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "INC-001",
+      "source": "framework/standards/shared/incident-management.md",
+      "anchor": "Separate observations, suspected causes, and unknown facts.",
+      "verification": "manual",
+      "implementation": "project-specific",
+      "method": "Review incident intake record and supporting evidence.",
+      "limitations": "Semantic distinction requires independent review.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "REL-001",
+      "source": "framework/standards/shared/release-lifecycle.md",
+      "anchor": "Record the current application version and release status in README.md.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Compare README release metadata with the authoritative version source.",
+      "limitations": "Project version source and release status require approval.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "REL-002",
+      "source": "framework/standards/shared/release-lifecycle.md",
+      "anchor": "Keep the user-facing API guide at `docs/api/README.md` by default.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Check the approved API guide path and sections using the repository documentation checker.",
+      "limitations": "Only verifies document structure, not contract accuracy.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_repository_documentation.py",
+      "status": "active"
+    },
+    {
+      "id": "REL-003",
+      "source": "framework/standards/shared/release-lifecycle.md",
+      "anchor": "Do not silently replace a published artifact with different contents under the same release identifier.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Compare release identifiers and retained artifact hashes.",
+      "limitations": "Requires actual release inventory.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "TEST-001",
+      "source": "framework/standards/shared/test-integrity.md",
+      "anchor": "Compare the proposed revision with that baseline.",
+      "verification": "automated",
+      "implementation": "project-specific",
+      "method": "Compare Git paths or directory content hashes with approved test baseline.",
+      "limitations": "Scope and approval baseline must be independently verified.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "TEST-002",
+      "source": "framework/standards/shared/test-integrity.md",
+      "anchor": "Flag removed tests, skipped cases, disabled suites, weakened assertions, broad exception handling, altered fixtures, reduced thresholds, narrowed runner selection, and changed expected results.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Analyze changed test and runner files; escalate suspicious diffs.",
+      "limitations": "Semantic weakening requires independent review.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "TEST-003",
+      "source": "framework/standards/shared/test-integrity.md",
+      "anchor": "Do not convert an unexplained failure into PASS because a later retry succeeded.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Inspect retained attempt results and review failure disposition.",
+      "limitations": "Requires complete execution evidence.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "TEST-004",
+      "source": "framework/standards/shared/test-integrity.md",
+      "anchor": "Create a linked coverage finding when evidence shows a missing case, ineffective assertion, unreliable test, misleading coverage measure, or test configuration defect.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check finding records against observed test quality gaps.",
+      "limitations": "Completeness requires independent review.",
       "severity": "blocking",
       "tool": null,
       "status": "active"

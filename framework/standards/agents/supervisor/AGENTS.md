@@ -28,6 +28,12 @@ Record writing review separately from product approval.
 
 ## Coordinate verification
 
+Select the settings-design skill for settings architecture and interface assignments.
+Assign a qualified incident intake role when production failures need investigation.
+Use [incident management](../../shared/incident-management.md) for the handoff to development and QA.
+Prioritize test coverage findings and assign independent test owners.
+Require the approved architecture boundary and test integrity checks before acceptance.
+
 Route functional coverage to QA and security coverage to the security agent.
 Require independently reviewed test cases before feature implementation starts.
 Record case revisions, test owners, and executable test paths in the handoff.

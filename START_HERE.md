@@ -94,7 +94,12 @@ Install selected resources under the target's `standards/`.
 | Implementation or code review | agents/dev/coding.md and shared/performance.md |
 | Protected operations or trust boundaries | agents/dev/security.md and agents/security/review.md |
 | Diagnostics or audit records | agents/dev/logging.md |
-| Functional testing and regression | agents/qa/testing.md |
+| Functional testing and regression | agents/qa/testing.md, shared/test-integrity.md, shared/templates/test-coverage-finding.md |
+| Architecture boundary enforcement | shared/architecture-boundaries.md, shared/templates/component-boundaries.md |
+| Configuration and settings | shared/configuration-settings.md, shared/templates/settings-registry.md |
+| Operational monitoring | shared/observability.md |
+| Production incident intake | shared/incident-management.md, shared/templates/incident.md |
+| Application and API release lifecycle | shared/release-lifecycle.md, shared/templates/api-guide.md when applicable |
 | Browser-based web QA | agents/qa/browser-testing.md, agents/qa/browser-test-setup.md, shared/accessibility.md |
 | Dynamic web security | agents/security/security-test-setup.md and agents/security/review.md |
 | User-facing output | shared/accessibility.md and applicable interface technology guides |
@@ -186,6 +191,18 @@ Do not include source-only documents or uninstalled tool references.
 Keep uncovered mandatory requirements in the verification plan.
 Run the catalog checker against the installed catalog without the source-only full-inventory option.
 Record applicable rule IDs and actual check evidence in the project plan.
+
+## Configure architecture and operational standards
+
+Record approved component dependency boundaries, native analyzer coverage, and applicable dynamic checks.
+Define configuration scopes, the settings registry, approved storage, and discoverable interface destinations.
+Select the settings-design skill for applicable settings work.
+Record monitoring targets, resource limits, access restrictions, retention, and approved alert owners.
+Select the incident-intake skill and a restricted incident evidence location when production support applies.
+Record application and API version sources, compatibility policy, and documentation locations.
+Select only applicable release, migration, and operational checks.
+Record the approved test baseline and change-detection scope for independent test integrity review.
+Do not claim an unimplemented checker or unexecuted review passed.
 
 ## Configure verification
 

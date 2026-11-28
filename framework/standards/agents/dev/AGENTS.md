@@ -66,6 +66,12 @@ A failed review blocks acceptance until the correction is verified.
 
 ## Select task guidance
 
+- Read [Configuration and settings](../../shared/configuration-settings.md) for settings or deployment configuration changes.
+- Read [Architecture boundaries](../../shared/architecture-boundaries.md) for component dependency changes.
+- Read [Observability](../../shared/observability.md) for monitoring and operational diagnostics.
+- Read [Test integrity](../../shared/test-integrity.md) for changes to tests or acceptance criteria.
+- Read [Release lifecycle](../../shared/release-lifecycle.md) for application versions, API contracts, or deployment compatibility.
+
 - Read [Coding and file ownership](coding.md) for implementation or code review.
 - Read [Security controls](security.md) for affected trust boundaries.
 - Read [Logging](logging.md) when diagnostics or audit records change.
