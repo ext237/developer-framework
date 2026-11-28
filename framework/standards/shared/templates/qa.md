@@ -26,7 +26,9 @@ Include applicable success, boundary, failure, recovery, and regression behavior
 
 Record the case revision, tested revision, environment, command or steps, observed result, status, and evidence link.
 Use PASS, FAIL, BLOCKED, or NOT RUN.
-Link failures to defects or review findings and follow-up work.
+Link confirmed failures to the permanent requirement-linked defect record and current attempt.
+Link other review findings and follow-up work as applicable.
+Append the actual retest result to the defect history.
 Keep execution records separate from permanent case definitions.
 Preserve expected behavior when a test fails.
 Use [test execution](../test-execution.md) and its structured result schema for execution records.

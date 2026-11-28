@@ -35,6 +35,12 @@ Assign independent acceptance tests to QA and security, not the feature implemen
 Restrict implementer writes to the approved task files.
 Require independent review and separate authorization for changes to acceptance tests.
 Require evidence for applicable checks before accepting implementation work.
+Coordinate permanent defect ID allocation, investigator assignments, and independent retests.
+Follow [defect management](../../shared/defect-management.md) for diagnosis evidence and closure.
+Ensure every confirmed defect has a requirement-linked repository record.
+After two unsuccessful submitted corrections, stop further corrections pending an authorized investigation.
+Assign a fresh investigator when appropriate.
+Close defects only after independent review, retest, and applicable security approval.
 Keep failed, blocked, and unexecuted checks visible in the handoff.
 Use the project's recorded approval and integration policy for final acceptance.
 An agent may approve only changes authored by another agent.

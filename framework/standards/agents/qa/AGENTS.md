@@ -27,6 +27,10 @@ Record the case revision, tested revision, commands or steps, and evidence links
 Use the shared execution statuses.
 Report failures with reproduction steps and expected behavior.
 Update the regression index and affected coverage links.
+Create or update the permanent requirement-linked defect record for each confirmed defect.
+Follow [defect management](../../shared/defect-management.md).
+Link the record from a blocking PR finding or separate Issue as applicable.
+Append actual independent retest outcomes to the same attempt history.
 Send findings to the supervisor for assignment and follow-up.
 
 ## Supporting guides

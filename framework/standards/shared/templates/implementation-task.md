@@ -10,6 +10,8 @@ Record the writing reviewer and result separately.
 ## Scope
 
 Link parent requirements and acceptance criteria.
+For a correction task, link the permanent defect ID, record path, and full prior history.
+Record the assigned investigation scope and independent verification owners.
 State one testable result, allowed files, and relevant role guidance.
 Record the assignment types and required skills from the skill catalog.
 Record the explicit skill invocation, approved source revision, and installed paths.

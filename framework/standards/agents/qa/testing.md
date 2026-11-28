@@ -186,9 +186,14 @@ An unavailable required runner is not a passing test.
 3. Record each command, runner, execution time, exit code, and evidence.
 4. Use PASS, FAIL, BLOCKED, or NOT RUN for individual execution records.
 5. Set the acceptance gate to FAIL when required test evidence is missing.
-6. Create a blocking PR finding for a defect in the current PR.
-7. Create a linked Issue when the defect needs separate work.
-8. Add a regression test for each corrected defect.
+6. Create a permanent requirement-linked repository record for every confirmed defect.
+7. Create a blocking PR finding for a defect in the current PR and link its record.
+8. Create a linked Issue when the defect needs separate work.
+9. Add a regression test for each corrected defect.
+
+Follow [defect management](../../shared/defect-management.md) for ID allocation, attempt history, escalation, retest, and independent closure.
+Append each retest result to the same defect and attempt.
+Do not create a new defect for each failed correction.
 9. Rerun affected tests against the new final commit.
 10. Require an independent reviewer for acceptance.
 

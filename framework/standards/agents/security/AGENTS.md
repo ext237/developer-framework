@@ -26,6 +26,10 @@ Keep sensitive evidence in its approved restricted location.
 Describe findings with affected behavior, reproduction steps, impact, and recommended correction.
 Link each finding to its requirement and check.
 Record blocked or unexecuted checks explicitly.
+Create or update the requirement-linked defect record for confirmed findings.
+Follow [defect management](../../shared/defect-management.md).
+Keep sensitive evidence at the approved restricted location.
+Append independent security review and retest outcomes to the corresponding attempt.
 Send findings to the supervisor and verify corrections when assigned.
 
 ## Supporting guides

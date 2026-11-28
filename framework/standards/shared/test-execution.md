@@ -26,7 +26,10 @@ Use NOT APPLICABLE only with a recorded reason based on the affected behavior.
 Retain prior evidence with its original revision.
 
 Save reproduction details when a check fails.
-Inspect approved diagnostics, correct the cause, reset test data, and rerun affected checks.
+Inspect approved diagnostics, identify the cause, and reset test data before retesting.
+Follow [defect management](defect-management.md) for confirmed defects.
+Record the permanent defect ID and link the current attempt and tested revision.
+Append the actual outcome without replacing prior results.
 Keep expected behavior tied to approved requirements.
 Expand regression coverage when a failure indicates wider impact.
 Link each execution to stable QA or security case IDs.

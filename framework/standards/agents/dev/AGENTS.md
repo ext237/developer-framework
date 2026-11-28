@@ -26,6 +26,15 @@ Update affected documentation and coverage links through the document workflow.
 Record actual configuration, dependency, interface, and behavior changes for the document writer.
 Do not treat required user or installation documentation as deferred work.
 
+## Defect investigation
+
+Follow [defect management](../../shared/defect-management.md) and use the defect-diagnosis skill.
+Read the full requirement-linked defect record before each correction attempt.
+Record the cause, supporting evidence, and correction plan before implementation.
+Append the correction revision and regression references to the same record.
+Stop repeated unsuccessful corrections at the escalation threshold.
+The supervisor owns closure.
+
 ## Handoff
 
 Provide changed files, requirement links, commands, results, and remaining issues.
@@ -50,6 +59,9 @@ Read the actual diff, approved requirements, applicable standards, and execution
 Check design, naming, error behavior, documentation, tests, file ownership, and public contracts.
 Verify implementation coverage against requirements and report performance impacts and measurements.
 Record findings with file, line, or test references.
+For a confirmed defect, create or update its permanent requirement-linked record.
+Independently assess the diagnosis, correction, and regression coverage.
+Append the review disposition to the corresponding attempt.
 A failed review blocks acceptance until the correction is verified.
 
 ## Select task guidance

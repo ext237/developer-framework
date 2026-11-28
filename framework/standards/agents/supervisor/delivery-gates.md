@@ -41,6 +41,9 @@ Names alone do not establish independence.
 
 A required failed, blocked, or unexecuted check prevents acceptance.
 Record findings with file, requirement, or case references.
+For confirmed defects, verify the permanent record and append-only attempt history.
+Follow [defect management](../../shared/defect-management.md).
+Block acceptance for applicable unresolved material defects or missing independent closure evidence.
 Preserve required controls while resolving failures.
 Routine work may continue while unrelated findings await decisions.
 

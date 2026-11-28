@@ -46,9 +46,12 @@ Reuse recorded authorization and unchanged review evidence. Repeat affected chec
 3. Confirm that names, contracts, documentation, and scope remain consistent.
 4. Review authorization and data disclosure boundaries for protected features.
 5. Compare test cases with the approved success and failure requirements.
-6. Record findings in a PR comment with a precise file or test reference.
-7. Block acceptance while a material finding remains open.
-8. Require a regression test when a defect receives a code fix.
+6. Record confirmed defects in their permanent requirement-linked repository records.
+7. Link each PR finding to its record and precise file or test reference.
+8. Block acceptance while a material finding remains open.
+9. Require a regression test when a defect receives a code fix.
+
+Follow [defect management](../../shared/defect-management.md) for attempt history and supervisor closure.
 9. Repeat affected checks after the fix changes the final commit.
 
 ## Merge and release
