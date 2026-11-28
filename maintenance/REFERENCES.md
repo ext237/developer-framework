@@ -203,9 +203,14 @@ Sources for the wording and structure of written framework instructions.
 
 ### Technical language and Markdown
 
-**Supports:** [`writing.md`](../framework/standards/shared/writing.md), [`documentation.md`](../framework/standards/shared/documentation.md).
+**Supports:** [`general-writing.md`](../framework/standards/shared/general-writing.md), [`technical-writing.md`](../framework/standards/shared/technical-writing.md), [`documentation.md`](../framework/standards/shared/documentation.md).
 
 The framework is inspired by ASD-STE100. The references do not establish formal compliance. The official downloads site may deny automated requests; a 403 response from a checker is not proof that the official resource was removed.
 
 - [ASD-STE100 official downloads](https://www.asd-ste100.org/STE_downloads.html)
 - [CommonMark specification](https://spec.commonmark.org/)
+
+## Agent Skills
+
+- [Agent Skills specification](https://agentskills.io/specification)
+- [OpenAI skill evaluation guidance](https://developers.openai.com/blog/eval-skills)

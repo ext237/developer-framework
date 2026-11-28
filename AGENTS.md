@@ -13,6 +13,9 @@ Follow the entry point for your assigned role.
 
 Use only the role and topic guides required by the assignment.
 An independent reviewer must be a separate agent from the author.
+Read [general writing](framework/standards/shared/general-writing.md) for all authored text.
+Read [controlled technical writing](framework/standards/shared/technical-writing.md) for controlled documents.
+Follow [skill selection](framework/standards/shared/skill-routing.md) before assigned work.
 Read [shared documentation](framework/standards/shared/documentation.md) when writing or reviewing prose.
 Treat this repository as a source catalog for selective project installation.
 The setup agent rewrites these role links for the target project's installed paths.

@@ -59,7 +59,7 @@ def clean_prose(line: str) -> str:
     return line.strip()
 
 
-def inspect_file(path: Path) -> tuple[list[str], list[str]]:
+def inspect_file(path: Path, profile: str = "controlled") -> tuple[list[str], list[str]]:
     """Report measurable failures and advisory writing risks."""
     failures: list[str] = []
     warnings: list[str] = []
@@ -117,7 +117,7 @@ def inspect_file(path: Path) -> tuple[list[str], list[str]]:
         for segment in segments:
             for sentence in SENTENCE_BOUNDARY.split(clean_prose(segment)):
                 words = len(WORD.findall(sentence))
-                if words > limit:
+                if profile == "controlled" and words > limit:
                     failures.append(f"{path}:{number}: {words} words; limit {limit}: {sentence[:120]}")
     if frontmatter:
         failures.append(f"{path}: unclosed YAML frontmatter")
@@ -134,12 +134,14 @@ def main() -> int:
     parser.add_argument("paths", nargs="*", default=["."])
     parser.add_argument("--json", action="store_true", help="Print machine-readable results")
     parser.add_argument("--fail-on-warning", action="store_true")
+    parser.add_argument("--profile", choices=("general", "controlled"), default="controlled",
+                        help="General prose or controlled technical documents")
     args = parser.parse_args()
     paths, failures = markdown_files(args.paths)
     warnings: list[str] = []
     for path in paths:
         try:
-            file_failures, file_warnings = inspect_file(path)
+            file_failures, file_warnings = inspect_file(path, args.profile)
         except (OSError, UnicodeError) as error:
             failures.append(f"Cannot read writing-check file {path}: {error}")
             continue
@@ -148,6 +150,7 @@ def main() -> int:
     result = {
         "status": "FAIL" if failures or (warnings and args.fail_on_warning) else ("NOT_VERIFIED" if not paths else "CHECKED"),
         "files": len(paths),
+        "profile": args.profile,
         "failures": failures,
         "warnings": warnings,
         "scope": "Mechanical checks only. Official vocabulary, grammar, and meaning need independent review.",

@@ -36,6 +36,7 @@ Do not copy `maintenance/` or its tests into a working project. Project-specific
 | [`START_HERE.md`](START_HERE.md) | Public LLM setup entry point. |
 | [`AGENTS.md`](AGENTS.md) | Role selection entry point for agents. |
 | [`framework/standards/agents/dev/technologies/`](framework/standards/agents/dev/technologies/) | Selectable language and platform guidance. |
+| [`framework/skills/`](framework/skills/) | Selectable reusable agent procedures in the Agent Skills format. |
 | [`framework/standards/agents/`](framework/standards/agents/) | Role entry points and supporting implementation, review, and acceptance guides. |
 | [`framework/standards/shared/templates/`](framework/standards/shared/templates/) | Document templates for requirements, tasks, QA, and security. |
 | [`framework/standards/shared/schemas/`](framework/standards/shared/schemas/) | Structured execution result formats. |
@@ -60,7 +61,9 @@ Required checks in the target project's approved plan must actually run. The pro
 
 ## Development and verification
 
-For an implementation task, use the installed `AGENTS.md`, approved requirements, selected technology guides, and actual test tools. New or changed instructions follow ASD-STE100 Issue 9 principles where practical.
+For an implementation task, use the installed `AGENTS.md`, approved requirements, selected technology guides, and actual test tools. Use the [general writing standard](framework/standards/shared/general-writing.md) for ordinary prose.
+Use the [controlled technical writing policy](framework/standards/shared/technical-writing.md) and ASD-STE100 skill for controlled documents.
+The [skill selection policy](framework/standards/shared/skill-routing.md) defines mandatory invocation and evidence.
 
 These checks do not certify security, accessibility, performance, or complete ASD-STE100 compliance. Required tests need real execution and recorded evidence.
 
