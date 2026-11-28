@@ -82,7 +82,8 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 
 ## Documentation and review
 
-1. Use the approved ASD-STE100-inspired writing process for authored text and comments.
+1. Use the general writing standard for authored text and comments.
+   Apply controlled technical writing only to controlled instructions and criteria.
 2. Use the active technology guide for function and class documentation rules.
 3. Document exceptions only when they change the caller's required behavior.
 4. Keep public examples consistent with the actual interface.

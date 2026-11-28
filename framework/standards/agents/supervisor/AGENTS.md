@@ -9,6 +9,9 @@ Read the assigned task, approved sources, and the project-specific guides named 
 Identify the result, approved requirements, allowed files, dependencies, and required evidence.
 Name the role entry point and the specific guides relevant to the assignment.
 Include applicable cross-cutting guidance, such as form security or generated CSS.
+Use [skill selection](../../shared/skill-routing.md) to assign mandatory skills.
+Record the required skills and explicit invocation in the handoff.
+Confirm availability and applicable evidence before the worker starts.
 Use isolated branches or worktrees when concurrent work requires them.
 Record assignment status, current revisions, completed checks, and the next unfinished action.
 Resume from saved records after an interruption.

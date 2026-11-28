@@ -48,9 +48,9 @@ Give individual acceptance criteria and test cases stable identifiers within the
 
 ## Writing and document status
 
-Use ASD-STE100-inspired language, active verbs, and consistent technical terms.
-Write one instruction per procedural sentence.
-Aim for at most 20 words per instruction and 25 words per descriptive sentence.
+Apply [general writing](general-writing.md) to all prose.
+Apply [controlled technical writing](technical-writing.md) to requirements, tasks, agent instructions, and QA or security procedures.
+Load the mandatory ASD-STE100 skill for controlled documents.
 Preserve exact API names, permissions, exceptions, and source meaning.
 Describe observed implementation and approved desired behavior separately.
 Claim full ASD-STE100 compliance only after a complete check against the official standard.
@@ -115,8 +115,9 @@ Retain earlier evidence with its original revision.
 
 ## Retained writing and verification controls
 
-Read [writing rules](writing.md) and [technical terms](technical-terms.md) for prose and code comments.
-Run the installed documentation checker on changed Markdown files.
+Read [general writing](general-writing.md) and [technical terms](technical-terms.md) for prose and code comments.
+Use the controlled writing policy and skill for controlled documents.
+Run the installed Markdown checker with the applicable general or controlled profile.
 Record the actual command, results, and independent writing review.
 Use the source authority and change control rules below when changing behavior or public contracts.
 

@@ -53,6 +53,7 @@ A skipped or unavailable check is **not verified**, not a pass. Documentation te
 ## Contents
 
 - `tests/`: Optional tests of reusable framework source and configuration, not tests to run on installed projects.
+- [`SKILL_EVALUATION.md`](SKILL_EVALUATION.md): Runtime skill selection and activation evaluation procedure.
 - [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
 - [Shared tool catalog](../framework/standards/shared/tools/README.md): Reusable checker prerequisites and installation guidance.
 

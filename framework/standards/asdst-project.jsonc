@@ -117,6 +117,10 @@
     // Include applicable accessibility targets, performance budgets, and logging destinations.
     "verification_plan": [],
     "installation_plan": [],
+    // Native skill roots, selected skill names, and source revisions.
+    "skill_roots": [],
+    "selected_skills": [],
+    "skill_verification": [],
     "decisions": [],
     "open_items": [],
     "plan_approval": null,

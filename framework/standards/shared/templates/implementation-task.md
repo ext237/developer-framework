@@ -11,6 +11,8 @@ Record the writing reviewer and result separately.
 
 Link parent requirements and acceptance criteria.
 State one testable result, allowed files, and relevant role guidance.
+Record the assignment types and required skills from the skill catalog.
+Record the explicit skill invocation, approved source revision, and installed paths.
 
 ## Dependencies
 
