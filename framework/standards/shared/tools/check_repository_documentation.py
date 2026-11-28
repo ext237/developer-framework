@@ -207,16 +207,16 @@ def check_inventory(
             continue
         if not isinstance(component.get("direct"), bool):
             gaps.append(f"Direct dependency classification missing: {name}")
+        license_id = component.get("license")
+        if not license_id or license_id in {"UNKNOWN", "NOASSERTION"}:
+            gaps.append(f"License not verified: {name}")
         if component.get("direct") is True:
             direct_count += 1
             row = register.get(key)
             if row is None:
                 failures.append(f"Missing dependency or version: {name} {version}")
             else:
-                license_id = component.get("license")
-                if not license_id or license_id in {"UNKNOWN", "NOASSERTION"}:
-                    gaps.append(f"License not verified: {name}")
-                elif row.get("License") != license_id:
+                if license_id and row.get("License") != license_id:
                     failures.append(f"License record differs: {name}")
                 if not row.get("Notice obligations"):
                     failures.append(f"Missing notice review record: {name}")
