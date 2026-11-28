@@ -24,6 +24,9 @@ Give each check its prerequisites, steps, expected result, and requirement refer
 Apply the project's selected security standards to the affected behavior.
 Record uncertain coverage for the QA or security agent to review.
 Keep document links and the regression index current.
+For settings, update the authoritative registry and applicable user or operator instructions.
+For API changes, update the contract guide and compatibility documentation.
+Record affected operational and release requirements in the task.
 Identify affected repository documents during task planning.
 Use the repository-documentation skill for applicable installation, user, administration, and release documentation.
 Update those documents from verified implementation facts before feature acceptance.

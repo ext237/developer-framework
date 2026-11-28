@@ -60,6 +60,11 @@ Use [authorization test data](../security/authorization-test-data.md) when testi
 
 ## Select task guidance
 
+- Read [Test integrity](../../shared/test-integrity.md) for test change review and coverage-gap work.
+- Read [Configuration and settings](../../shared/configuration-settings.md) for settings workflow tests.
+- Read [Observability](../../shared/observability.md) for operational monitoring checks.
+- Read [Release lifecycle](../../shared/release-lifecycle.md) for API compatibility and release verification.
+
 - Read [Testing and regression](testing.md) for test planning and acceptance.
 - Read [Accessibility](../../shared/accessibility.md) for user-facing checks.
 - Read [Performance](../../shared/performance.md) for performance-sensitive checks.

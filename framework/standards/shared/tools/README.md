@@ -53,6 +53,8 @@ Record the exact command, working directory, tool version, observed results, and
 
 Create the approved plan from `standards/shared/templates/repository-documentation-plan.json`.
 Record all document applicability decisions and approved heading names.
+Include the API guide decision for projects that provide or consume APIs.
+When adopting an older documentation plan, add the API guide applicability decision before verification.
 Keep its path in the setup record.
 The plan's `dependency_sources` lists the actual manifest, lockfile, and other inventory inputs.
 Set `inventory` to the project-relative path of a generated JSON inventory.

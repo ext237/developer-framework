@@ -22,6 +22,7 @@ ROLES = {
     "security": "SECURITY.md",
     "user_guide": "docs/user-guide/README.md",
     "administration": "docs/administration/README.md",
+    "api_guide": "docs/api/README.md",
 }
 ALWAYS_REQUIRED = {"readme", "license", "dependencies", "project_map"}
 MAX_BYTES = 16 * 1024 * 1024

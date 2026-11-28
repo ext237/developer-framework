@@ -71,6 +71,17 @@ class RepositoryDocumentationTests(unittest.TestCase):
         self.assertEqual(code, 0, record)
         self.assertEqual(record["status"], "CHECKED")
 
+    def test_api_guide_applicability(self) -> None:
+        """Require the API guide only when the approved plan selects it."""
+        (self.root / "docs/api/README.md").unlink()
+        code, record = self.check()
+        self.assertEqual(code, 1)
+        self.assertIn("README.md", " ".join(record["failures"]))
+        self.plan["documents"]["api_guide"] = {
+            "applicable": False, "reason": "No provided or consumed APIs."
+        }
+        self.assertEqual(self.check()[0], 0)
+
     def test_missing_document(self) -> None:
         """Reject a required document that does not exist."""
         (self.root / "INSTALL.md").unlink()

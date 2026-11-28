@@ -92,6 +92,16 @@
         "Operations",
         "Recovery"
       ]
+    },
+    "api_guide": {
+      "applicable": true,
+      "path": "docs/api/README.md",
+      "sections": [
+        "Versions and compatibility",
+        "Setup and authentication",
+        "Operations and integration",
+        "Migration and support"
+      ]
     }
   },
   "dependency_sources": [],
