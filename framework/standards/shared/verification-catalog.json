@@ -270,6 +270,14 @@
     {
       "path": "framework/standards/shared/verification-rules.md",
       "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/defect-management.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/skills/defect-diagnosis/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [
@@ -655,6 +663,90 @@
       "limitations": "Only cataloged anchors are checked.",
       "severity": "blocking",
       "tool": "framework/standards/shared/tools/check_verification_catalog.py",
+      "status": "active"
+    },
+    {
+      "id": "DEF-001",
+      "source": "framework/standards/shared/defect-management.md",
+      "anchor": "Create one permanent repository record for each defect, including a defect found in the current pull request.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Compare confirmed findings with requirement-linked records.",
+      "limitations": "Requires complete finding inventory and independent review.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "DEF-002",
+      "source": "framework/standards/shared/defect-management.md",
+      "anchor": "Use the primary approved requirement ID followed by an underscore and a defect number.",
+      "verification": "automated",
+      "implementation": "planned",
+      "method": "Check record ID, primary requirement and filename prefix.",
+      "limitations": "Requirement authority and number reservations require separate review.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "DEF-003",
+      "source": "framework/standards/shared/defect-management.md",
+      "anchor": "Record the root cause and the evidence that supports it.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check the diagnosis event and evidence reference before correction.",
+      "limitations": "The reviewer must assess whether the evidence establishes the cause.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "DEF-004",
+      "source": "framework/standards/shared/defect-management.md",
+      "anchor": "Append a correction note if earlier history is inaccurate. Do not delete or overwrite the original event.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Compare prior and current event entries and require append-only changes.",
+      "limitations": "Review exact prior revisions and authorized redactions.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "DEF-005",
+      "source": "framework/standards/shared/defect-management.md",
+      "anchor": "After two unsuccessful submitted correction attempts in the current open investigation, stop further correction work.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Count unique unsuccessful submitted attempts and check supervisor authorization before continuation.",
+      "limitations": "Assess actual outcomes and escalation authority independently.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "DEF-006",
+      "source": "framework/standards/shared/defect-management.md",
+      "anchor": "The implementer cannot close a defect they corrected.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check closure actor, review and retest evidence.",
+      "limitations": "Role labels alone do not prove independence.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "DEF-007",
+      "source": "framework/standards/shared/defect-management.md",
+      "anchor": "Record elapsed time and token consumption only when the runtime exposes reliable measurements.",
+      "verification": "manual",
+      "implementation": "project-specific",
+      "method": "Inspect runtime measurement provenance and missing values.",
+      "limitations": "Telemetry availability depends on the runtime.",
+      "severity": "blocking",
+      "tool": null,
       "status": "active"
     }
   ]

@@ -190,12 +190,12 @@ An unavailable required runner is not a passing test.
 7. Create a blocking PR finding for a defect in the current PR and link its record.
 8. Create a linked Issue when the defect needs separate work.
 9. Add a regression test for each corrected defect.
+10. Rerun affected tests against the new final commit.
+11. Require an independent reviewer for acceptance.
 
 Follow [defect management](../../shared/defect-management.md) for ID allocation, attempt history, escalation, retest, and independent closure.
 Append each retest result to the same defect and attempt.
 Do not create a new defect for each failed correction.
-9. Rerun affected tests against the new final commit.
-10. Require an independent reviewer for acceptance.
 
 Human QA records its own outcome.
 Automated QA cannot replace required human review.

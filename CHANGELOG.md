@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add requirement-linked defect records, evidence-led diagnosis, correction history, and independent closure.
+
 - Add permanent standards rule IDs, verification coverage metadata, and a catalog validation tool.
 
 - Establish independent QA and security test ownership, with Playwright, axe-core, and OWASP ZAP as approved web testing defaults.

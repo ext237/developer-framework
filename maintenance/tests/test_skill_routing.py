@@ -29,7 +29,7 @@ class SkillRoutingTests(unittest.TestCase):
     def test_source_catalog(self):
         code, record = self.check("--all")
         self.assertEqual(code, 0, record)
-        self.assertEqual(len(record["required"]), 12)
+        self.assertEqual(len(record["required"]), 13)
         self.assertEqual(record["required"], record["selected"])
 
     def test_combined_assignment(self):

@@ -14,6 +14,7 @@ Read `agents/supervisor/delivery-gates.md`, `agents/supervisor/ci-checks.md`, an
 2. Check evidence against the exact reviewed revision.
 3. Confirm mandatory skills and applicable output checks.
 4. Check independent review, QA, and security findings.
+   Check the permanent defect records and escalation and closure evidence.
 5. Confirm the project records and approved integration authority.
 6. Block acceptance for required failed, blocked, or unexecuted checks.
 7. Record the acceptance decision and unresolved limits.

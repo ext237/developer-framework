@@ -50,9 +50,9 @@ Reuse recorded authorization and unchanged review evidence. Repeat affected chec
 7. Link each PR finding to its record and precise file or test reference.
 8. Block acceptance while a material finding remains open.
 9. Require a regression test when a defect receives a code fix.
+10. Repeat affected checks after the fix changes the final commit.
 
 Follow [defect management](../../shared/defect-management.md) for attempt history and supervisor closure.
-9. Repeat affected checks after the fix changes the final commit.
 
 ## Merge and release
 

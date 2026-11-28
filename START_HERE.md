@@ -80,6 +80,7 @@ Install selected resources under the target's `standards/`.
 | Selection or responsibility | Sources to select |
 | --- | --- |
 | Every project | shared/agent-security.md and supervisor coordination instructions |
+| Defect reporting, investigation, or correction | shared/defect-management.md and shared/templates/defect.md |
 | Document writing or review | shared/documentation.md and applicable shared/templates/ |
 | Repository documentation | shared/repository-documentation.md, shared/templates/repository-documents.md, shared/templates/repository-documentation-plan.json, shared/tools/check_repository_documentation.py |
 | doc-writer | agents/doc-writer/AGENTS.md and the four document templates |
@@ -154,6 +155,10 @@ Record dependency inventory sources, generator commands, and the selected output
 Use the repository-documentation skill to create or reconcile the required documents.
 Verify actual installation and user instructions before completing the applicable setup gate.
 Record approved document paths in the questionnaire and installed documentation guide.
+Record the defect record directory, defaulting to `docs/defects/`, and its write owners.
+Select the defect-diagnosis skill for applicable development and review assignments.
+Record the allocation and handoff procedure for permanent defect records.
+Preserve records and approved restricted evidence during adoption.
 Present the selected files, existing-file changes, required tools, and verification plan for approval.
 Record approval against the exact plan revision.
 After manual edits, revalidate affected decisions and obtain approval for material plan changes before installing.

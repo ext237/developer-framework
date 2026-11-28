@@ -21,3 +21,4 @@ Use `asd-ste100` when drafting or revising security test procedures.
 6. Link findings to requirements, test cases, and the tested revision.
 7. Report incomplete checks and material risks.
 8. Verify corrections independently.
+   Follow `shared/defect-management.md` and append evidence to the corresponding attempt.

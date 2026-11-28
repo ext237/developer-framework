@@ -60,6 +60,11 @@
       "name": "repository-documentation",
       "source": "framework/skills/repository-documentation/SKILL.md",
       "source_only": false
+    },
+    {
+      "name": "defect-diagnosis",
+      "source": "framework/skills/defect-diagnosis/SKILL.md",
+      "source_only": false
     }
   ],
   "required_by_assignment": {
@@ -124,6 +129,14 @@
     ],
     "repository-documentation": [
       "repository-documentation"
+    ],
+    "defect-correction": [
+      "environment-preflight",
+      "defect-diagnosis"
+    ],
+    "defect-review": [
+      "code-review",
+      "defect-diagnosis"
     ]
   }
 }
