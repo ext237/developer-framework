@@ -35,10 +35,22 @@ Security owns independent executable security checks and scanner configuration.
 The developer owns implementation unit tests and assigned integration tests.
 The implementer must not edit independent acceptance tests without separate authorization and independent review.
 Do not remove an expected result or change a fixture to conceal a defect.
-Test the pre-change behavior where practical.
+Write the applicable independent tests before feature implementation where practical.
+Run them against the pre-change application and record the expected failure.
+Confirm that the failure is caused by missing or incorrect behavior, not missing prerequisites.
+Run the same approved tests after implementation and require the expected passing results.
+For a defect, establish a regression case that detects the original failure where practical.
 Confirm that an expected failure results from missing behavior, not a broken test setup.
 Record a reason when a pre-change execution is not practical.
 Additional cases can be added when review identifies a coverage gap.
+
+## Test integrity and reliability
+
+Follow the [test integrity standard](../../shared/test-integrity.md).
+Use deterministic change detection before independent test review.
+Review changed tests, fixtures, runner configuration, and acceptance criteria against the approved baseline.
+Create linked coverage-gap work when the tests do not adequately detect incorrect behavior.
+Do not treat a passing rerun as proof that an intermittent failure was corrected.
 
 ## 2. Required task plan
 

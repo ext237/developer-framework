@@ -67,10 +67,13 @@ If the cause remains unknown, record the incomplete investigation and stop specu
 Use a controlled diagnostic experiment only within the approved scope.
 Do not treat an experiment as an accepted correction.
 
-Do not add a workaround solely to conceal an underlying failure.
+Do not introduce temporary application-code workarounds as a correction.
+Do not duplicate or bypass the authoritative behavior to conceal a failure.
+If a durable correction is not yet possible, keep the defect open and report the blocker.
 Do not weaken a test, validation, permission, or acceptance criterion to make a check pass.
 Do not change unrelated code or suppress errors to hide a defect.
-An urgent temporary mitigation requires explicit owner approval.
+An urgent operational mitigation, such as authorized rollback or isolation, requires explicit owner approval.
+Do not use emergency mitigation as authorization for speculative application-code changes.
 Record its limits, risk, owner, and removal or resolution plan.
 Keep the underlying defect open until its approved correction passes verification.
 

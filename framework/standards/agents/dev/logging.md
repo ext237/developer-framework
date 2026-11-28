@@ -44,6 +44,11 @@ Do not mix severity names with incompatible meanings.
 8. Document the actual configured log location and viewer.
 9. Do not assume that an application uses the logger's default file path.
 
+## Operational monitoring
+
+Follow [observability](../../shared/observability.md) for health checks, metrics, traces, alerts, authorized access, and resource limits.
+Reuse the approved logging destination and redaction policy.
+
 ## Verification
 
 1. Create a safe test error with a known correlation ID.

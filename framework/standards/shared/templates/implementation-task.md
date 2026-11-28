@@ -21,6 +21,9 @@ Record the explicit skill invocation, approved source revision, and installed pa
 List prerequisites and decisions required before implementation.
 Record the reviewed QA and security case revisions, independent test owners, and planned executable test paths.
 Record pre-change test results when practical.
+For independent acceptance tests, record the approved baseline and expected failure reason.
+Record changed test, fixture, runner, and criteria paths for integrity review.
+Identify applicable architecture, settings, operational, and release requirements.
 
 ## Work estimate
 

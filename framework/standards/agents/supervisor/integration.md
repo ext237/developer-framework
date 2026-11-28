@@ -69,6 +69,9 @@ Follow [defect management](../../shared/defect-management.md) for attempt histor
 
 ## Release, migration, and recovery
 
+Follow [release lifecycle](../../shared/release-lifecycle.md) for application and API versions, build evidence, and deployment compatibility.
+Use [incident management](../../shared/incident-management.md) for production failure intake and authorized recovery.
+
 1. Identify database and API compatibility changes before release.
 2. Check forward and backward migration behavior with representative data.
 3. Use a tested rollback or recovery path for a failed deployment.

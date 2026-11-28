@@ -13,6 +13,7 @@ Reuse existing approvals within their recorded scope.
 1. Identify the new package, project component, tool, or service by its exact source and version.
 2. State the capability that the approved task requires.
 3. Confirm that existing approved code or dependencies cannot provide that capability.
+   Compare native platform facilities, a small maintainable internal implementation, and suitable third-party options.
 4. Review source authenticity, ownership, maintenance history, license, and release integrity.
 5. Review known vulnerabilities for direct and transitive dependencies.
 6. Review installation scripts and requested filesystem, process, credential, and network access.
@@ -27,6 +28,18 @@ Reuse existing approvals within their recorded scope.
 
 A new subproject or imported codebase must pass the same review.
 No coding agent can approve its own dependency request.
+
+## Build or adopt decision
+
+Prefer existing approved functionality when it meets the requirement.
+Compare a small internal implementation with a new third-party component before requesting dependency approval.
+Record expected functionality, development and maintenance cost, test burden, runtime overhead, package size, dependency depth, security exposure, and license obligations.
+Use measured evidence for material performance or resource tradeoffs.
+Do not add a large component for a small capability without a justified benefit.
+Do not reimplement cryptography, authentication protocols, complex parsers, or comparable security-sensitive primitives merely to avoid a dependency.
+Prefer established approved implementations for high-risk capabilities.
+Request a decision when the options materially differ in security, correctness, cost, or maintainability.
+Keep internal architecture dependency checks separate from external package approval.
 
 ## 2. Required approval record
 
