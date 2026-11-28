@@ -20,6 +20,8 @@ Preserve approved interfaces, permissions, and behavior outside the assignment.
 Run the documented formatter, checks, and tests in their specified environment.
 Record results against the tested revision.
 Update affected documentation and coverage links through the document workflow.
+Record actual configuration, dependency, interface, and behavior changes for the document writer.
+Do not treat required user or installation documentation as deferred work.
 
 ## Handoff
 

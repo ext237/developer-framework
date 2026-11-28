@@ -7,6 +7,7 @@ Install only the tools selected by the project verification plan. These sources 
 | Tool | Intended roles | Prerequisites | Scope |
 | --- | --- | --- | --- |
 | `check_documentation.py` | Writer, supervisor, reviewers | Python 3 | General or controlled Markdown writing defects |
+| `check_repository_documentation.py` | Writer, supervisor, reviewers | Python 3.10+ | Required repository files, headings, links, inventory and notice records |
 | `check_skills.py` | Supervisor, developer | Python 3 | Required skill selection and manifest checks |
 | `check_environment.py` | Developer, supervisor | Python 3; Git optional | Selected environment prerequisites, required tools and files, and optional layout check |
 | `check_project_layout.py` | Developer, QA, supervisor | Python 3; Git optional | Case collisions, file hazards, and layout review flags |
@@ -45,3 +46,32 @@ Use the recorded native skill root in its command.
 Warnings are advisory unless the project's selected policy makes them blocking. The documentation checker can enforce warnings with `--fail-on-warning`. Layout heuristics do not prove that two directories have the same owner. Inspect their actual use before approving a move.
 
 Record the exact command, working directory, tool version, observed results, and tested revision. These scripts do not replace native language checks, QA, security testing, or formal ASD-STE100 review.
+
+## Repository documentation checker
+
+Create the approved plan from `standards/shared/templates/repository-documentation-plan.json`.
+Record all document applicability decisions and approved heading names.
+Keep its path in the setup record.
+The plan's `dependency_sources` lists the actual manifest, lockfile, and other inventory inputs.
+Set `inventory` to the project-relative path of a generated JSON inventory.
+Run the approved native inventory generator or adapter before the check.
+
+The normalized inventory has a `sources` object of project-relative paths to SHA-256 hashes.
+Its `components` array contains `name`, `version`, `direct`, `license`, and `notice_required`.
+Use exact resolved versions and verified license expressions.
+Use JSON booleans for direct and notice-required classifications.
+Use null for unknown classifications or license evidence; the checker reports NOT VERIFIED.
+Include external prerequisites through the approved inventory adapter and supporting evidence.
+An empty inventory requires independent evidence that no applicable components exist.
+Do not hand-author an inventory to conceal an undocumented dependency.
+
+```sh
+python3 standards/shared/tools/check_repository_documentation.py --root . --plan standards/repository-documentation.json --json
+```
+
+The checker compares the selected source hashes and inventory metadata with Markdown tables.
+It does not discover dependencies or resolve legal obligations.
+It checks relative inline Markdown link paths, not remote URLs or fragment anchors.
+Use an approved native parser for additional link syntax when required.
+A missing inventory is NOT VERIFIED.
+Record separate independent installation, source accuracy, and licensing checks.

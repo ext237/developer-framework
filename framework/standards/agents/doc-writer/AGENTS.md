@@ -22,6 +22,9 @@ Give each check its prerequisites, steps, expected result, and requirement refer
 Apply the project's selected security standards to the affected behavior.
 Record uncertain coverage for the QA or security agent to review.
 Keep document links and the regression index current.
+Identify affected repository documents during task planning.
+Use the repository-documentation skill for applicable installation, user, administration, and release documentation.
+Update those documents from verified implementation facts before feature acceptance.
 
 ## Recommend and clarify
 

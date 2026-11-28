@@ -3,6 +3,8 @@
 This guide defines the common rules for all document authors and reviewers.
 Use the templates as writing guides and review checklists.
 
+Follow the [repository documentation standard](repository-documentation.md) for user-facing, installation, release, and dependency documentation.
+
 ## Locations and ownership
 
 Paths below are relative to the installed project root.

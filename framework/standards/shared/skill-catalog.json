@@ -55,11 +55,17 @@
       "name": "project-initialization",
       "source": "framework/skills/project-initialization/SKILL.md",
       "source_only": true
+    },
+    {
+      "name": "repository-documentation",
+      "source": "framework/skills/repository-documentation/SKILL.md",
+      "source_only": false
     }
   ],
   "required_by_assignment": {
     "project-initialization": [
-      "project-initialization"
+      "project-initialization",
+      "repository-documentation"
     ],
     "environment-preflight": [
       "environment-preflight"
@@ -115,6 +121,9 @@
     ],
     "delivery-verification": [
       "delivery-verification"
+    ],
+    "repository-documentation": [
+      "repository-documentation"
     ]
   }
 }
