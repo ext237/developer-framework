@@ -6,6 +6,7 @@ Install only the tools selected by the project verification plan. These sources 
 
 | Tool | Intended roles | Prerequisites | Scope |
 | --- | --- | --- | --- |
+| `check_defect_records.py` | QA, security, developer, supervisor, reviewer | Python 3.10+ | Requirement-linked filenames, record identity, event structure, and prior history comparison |
 | `check_verification_catalog.py` | Supervisor, reviewers | Python 3.10+ | Stable rule IDs, source locators, tool references, and coverage inventory |
 | `check_documentation.py` | Writer, supervisor, reviewers | Python 3 | General or controlled Markdown writing defects |
 | `check_repository_documentation.py` | Writer, supervisor, reviewers | Python 3.10+ | Required repository files, headings, links, inventory and notice records |
@@ -97,3 +98,20 @@ Exit 0 means catalog consistency checks passed, not rule compliance.
 Exit 1 identifies an invalid mapping or missing referenced file.
 Pending and partial mapping coverage remains visible in the report.
 The checker does not invoke tools, run tests, or authorize exceptions.
+
+## Defect record checker
+
+Run the checker on applicable permanent defect records from the project root.
+
+```sh
+python3 standards/shared/tools/check_defect_records.py docs/defects/req-sec-0012_def-001-unauthorized-task-modification.md --json
+```
+
+Supply all relevant records to check duplicate IDs in the selected set.
+For an existing record, use `--previous` with a trusted copy of the prior reviewed record at a separate project-relative path with the same filename.
+Obtain this copy from the approved revision or saved manifest.
+The comparison checks previous event text, apart from surrounding whitespace.
+Do not copy protected evidence into an unapproved location.
+Run independent checks for diagnosis, actual evidence, allocation history, attempt outcomes, escalation, and closure.
+Exit 0 means the selected structural checks passed.
+It does not establish complete defect discovery or actual approval.

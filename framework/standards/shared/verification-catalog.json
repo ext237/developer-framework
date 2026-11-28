@@ -681,12 +681,12 @@
       "id": "DEF-002",
       "source": "framework/standards/shared/defect-management.md",
       "anchor": "Use the primary approved requirement ID followed by an underscore and a defect number.",
-      "verification": "automated",
-      "implementation": "planned",
+      "verification": "partial",
+      "implementation": "existing",
       "method": "Check record ID, primary requirement and filename prefix.",
-      "limitations": "Requirement authority and number reservations require separate review.",
+      "limitations": "Checks selected file format and IDs only; independent review verifies requirement authority and number allocation.",
       "severity": "blocking",
-      "tool": null,
+      "tool": "framework/standards/shared/tools/check_defect_records.py",
       "status": "active"
     },
     {
@@ -706,11 +706,11 @@
       "source": "framework/standards/shared/defect-management.md",
       "anchor": "Append a correction note if earlier history is inaccurate. Do not delete or overwrite the original event.",
       "verification": "partial",
-      "implementation": "planned",
+      "implementation": "existing",
       "method": "Compare prior and current event entries and require append-only changes.",
-      "limitations": "Review exact prior revisions and authorized redactions.",
+      "limitations": "Compares selected prior event text when a trusted prior copy is supplied; independent review verifies the selected revision and history.",
       "severity": "blocking",
-      "tool": null,
+      "tool": "framework/standards/shared/tools/check_defect_records.py",
       "status": "active"
     },
     {

@@ -27,6 +27,7 @@ Keep execution requirements proportional to the affected behavior.
 | Secret scanning | Proposed files or changes could contain credentials or private values |
 | Dependency review | Dependencies change or the project policy requires refreshed advisory checks |
 | Documentation | Requirements, comments, or instructions change |
+| Defect record verification | New or changed defect records; inspect prior history and unresolved applicable defects |
 | Repository documentation | Installation, user behavior, operations, dependencies, licensing, or release content changes |
 | Skill selection and activation | A required skill applies to the assigned work |
 

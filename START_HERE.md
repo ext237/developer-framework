@@ -80,7 +80,7 @@ Install selected resources under the target's `standards/`.
 | Selection or responsibility | Sources to select |
 | --- | --- |
 | Every project | shared/agent-security.md and supervisor coordination instructions |
-| Defect reporting, investigation, or correction | shared/defect-management.md and shared/templates/defect.md |
+| Defect reporting, investigation, or correction | shared/defect-management.md, shared/templates/defect.md, and shared/tools/check_defect_records.py |
 | Document writing or review | shared/documentation.md and applicable shared/templates/ |
 | Repository documentation | shared/repository-documentation.md, shared/templates/repository-documents.md, shared/templates/repository-documentation-plan.json, shared/tools/check_repository_documentation.py |
 | doc-writer | agents/doc-writer/AGENTS.md and the four document templates |

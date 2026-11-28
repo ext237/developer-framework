@@ -122,3 +122,12 @@ Record elapsed time and token consumption only when the runtime exposes reliable
 Record the measurement source and scope. Do not estimate missing telemetry as observed data.
 Do not use an agent performance measure to relax quality, security, or independence requirements.
 Keep historical records and approved evidence available for forensic review.
+
+## Mechanical record checks
+
+Run the selected defect record checker before accepting new or changed records.
+Check all applicable records for duplicate identities within the selected scope.
+Compare each changed record with its prior approved version when one exists.
+Use the tool catalog for commands and limitations.
+The supervisor independently verifies allocation, diagnostic evidence, escalation, and closure.
+Do not treat a successful structural check as evidence of a correct diagnosis or authorized closure.

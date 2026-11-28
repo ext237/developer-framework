@@ -43,6 +43,7 @@ Continue independent drafting and follow-up work.
 Submit source references, drafts, coverage links, estimates, and Open Items to the supervisor.
 The supervisor reviews writing quality using the shared guide and templates.
 Correct specific writing defects while preserving approved meaning.
+Link confirmed defects in approved behavior or documentation to their permanent requirement-linked records.
 Record a disputed product interpretation once for the developer and continue other review work.
 Send QA and security drafts to the respective agents for technical refinement and execution.
 Record writing review independently from product approval and test results.
