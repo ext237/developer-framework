@@ -36,6 +36,15 @@ Use an isolated change, preserve unrelated requirements, and obtain an independe
 
 Installed projects follow their own verification and acceptance plans. Do not run this repository's maintenance suite against them.
 
+## Rule mapping maintenance
+
+Use [machine-verifiable standards](../framework/standards/shared/verification-rules.md) for stable rule IDs and verification coverage.
+Update affected source anchors and mappings in the same change as an authoritative rule change.
+Inventory new standards and skills even when mapping is pending.
+Run the source catalog checker with the full-inventory option.
+Review new check behavior against its authoritative rule and exceptions.
+Do not claim a complete rule audit from a structurally valid catalog.
+
 ## Verifying maintenance changes
 
 Verify only what a change affects. Do not run an entire test suite just because a framework document was edited.

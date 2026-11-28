@@ -100,6 +100,7 @@ Install selected resources under the target's `standards/`.
 | External components or dependency inventory | shared/dependencies.md |
 | Writing and terminology | shared/general-writing.md, shared/technical-writing.md, and shared/technical-terms.md |
 | Skill selection | shared/skill-routing.md, shared/skill-catalog.json, and shared/tools/check_skills.py |
+| Rule traceability | shared/verification-rules.md, selected entries from shared/verification-catalog.json, shared/tools/check_verification_catalog.py |
 | Selected mechanical checks | shared/tools/README.md and only the required checker scripts and helper dependencies |
 | Integration or release | agents/supervisor/integration.md |
 | Architecture or public-contract decisions | shared/templates/architecture-decision.md |
@@ -167,6 +168,19 @@ Use the [browser QA standard](framework/standards/agents/qa/browser-testing.md) 
 Follow its [setup procedure](framework/standards/agents/qa/browser-test-setup.md).
 Install only approved tools and use isolated application targets.
 Verify a real smoke test, accessibility scan, and applicable scanner run before marking setup complete.
+
+## Configure rule traceability
+
+Use the [machine-verifiable standards policy](framework/standards/shared/verification-rules.md).
+Select mapped rules for installed guidance and retain their permanent IDs.
+Create the installed catalog from the approved source revision.
+Rewrite source and tool paths to their approved installed locations.
+Keep exact source anchors valid when tailoring installed guidance.
+Record any changed rule meaning as a project-approved exception or extension.
+Do not include source-only documents or uninstalled tool references.
+Keep uncovered mandatory requirements in the verification plan.
+Run the catalog checker against the installed catalog without the source-only full-inventory option.
+Record applicable rule IDs and actual check evidence in the project plan.
 
 ## Configure verification
 

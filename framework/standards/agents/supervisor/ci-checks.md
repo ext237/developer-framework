@@ -35,6 +35,10 @@ A small change may use focused tests. Expand coverage for shared code, access ru
 An unavailable tool remains BLOCKED when its check is required.
 
 For each selected check, record its owner, tool, command, working directory, execution environment, and expected evidence.
+Use [machine-verifiable standards](../../shared/verification-rules.md) to link mapped rules to selected checks.
+Record the applicable rule IDs, limitations, and remaining independent review.
+Keep unmapped mandatory requirements in the approved plan.
+Do not treat catalog validation as execution evidence.
 Reuse verified setup records until a relevant tool, environment, permission, or policy changes.
 Define who reviews findings and grants final approval.
 Retain the project's human approval policy for new dependencies and security exceptions.

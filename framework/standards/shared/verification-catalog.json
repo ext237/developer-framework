@@ -473,7 +473,7 @@
       "implementation": "existing",
       "method": "Check Markdown prose for em dashes and advisory wording; review remaining prose and comments.",
       "limitations": "Markdown checker does not inspect every code comment.",
-      "severity": "review",
+      "severity": "blocking",
       "tool": "framework/standards/shared/tools/check_documentation.py",
       "status": "active"
     },

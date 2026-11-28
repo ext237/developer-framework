@@ -124,6 +124,8 @@
     // Record selected checks, commands, environments, owners, evidence, and refresh schedules.
     // Include applicable accessibility targets, performance budgets, and logging destinations.
     "verification_plan": [],
+    // Record selected stable rule IDs, catalog revision, installed path, and remaining coverage gaps.
+    "verification_rules": {},
     "installation_plan": [],
     // Native skill roots, selected skill names, and source revisions.
     "skill_roots": [],

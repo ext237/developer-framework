@@ -35,7 +35,9 @@ Names alone do not establish independence.
 12. Verify changed installation and user procedures against actual behavior.
 13. Confirm that approved test criteria and independent test ownership remain intact.
 14. Confirm required browser, accessibility, and scanner results for the tested revision.
-15. Obtain the configured independent approvals before acceptance.
+15. Confirm applicable rule IDs and actual verification evidence.
+16. Confirm uncovered mandatory requirements and independent review dispositions.
+17. Obtain the configured independent approvals before acceptance.
 
 A required failed, blocked, or unexecuted check prevents acceptance.
 Record findings with file, requirement, or case references.

@@ -7,6 +7,7 @@ description: Verify task completion, required evidence, independent reviews, and
 
 Resolve guide paths from the source `framework/standards/` or the installed `standards/` directory. Follow approved project path overrides. A missing required guide blocks the affected work.
 
+Read `shared/verification-rules.md` for mapped rule IDs and coverage limits.
 Read `agents/supervisor/delivery-gates.md`, `agents/supervisor/ci-checks.md`, and the selected integration policy.
 
 1. Confirm task dependencies and approved requirements.

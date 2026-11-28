@@ -6,6 +6,7 @@ Install only the tools selected by the project verification plan. These sources 
 
 | Tool | Intended roles | Prerequisites | Scope |
 | --- | --- | --- | --- |
+| `check_verification_catalog.py` | Supervisor, reviewers | Python 3.10+ | Stable rule IDs, source locators, tool references, and coverage inventory |
 | `check_documentation.py` | Writer, supervisor, reviewers | Python 3 | General or controlled Markdown writing defects |
 | `check_repository_documentation.py` | Writer, supervisor, reviewers | Python 3.10+ | Required repository files, headings, links, inventory and notice records |
 | `check_skills.py` | Supervisor, developer | Python 3 | Required skill selection and manifest checks |
@@ -75,3 +76,24 @@ It checks relative inline Markdown link paths, not remote URLs or fragment ancho
 Use an approved native parser for additional link syntax when required.
 A missing inventory is NOT VERIFIED.
 Record separate independent installation, source accuracy, and licensing checks.
+
+## Verification catalog checker
+
+Validate the selected installed catalog from the project root.
+
+```sh
+python3 standards/shared/tools/check_verification_catalog.py --root . --catalog standards/shared/verification-catalog.json --json
+```
+
+In the framework source repository, use:
+
+```sh
+python3 framework/standards/shared/tools/check_verification_catalog.py --root . --catalog framework/standards/shared/verification-catalog.json --full-inventory
+```
+
+The full-inventory option checks source-framework document coverage.
+Do not use it for installed projects.
+Exit 0 means catalog consistency checks passed, not rule compliance.
+Exit 1 identifies an invalid mapping or missing referenced file.
+Pending and partial mapping coverage remains visible in the report.
+The checker does not invoke tools, run tests, or authorize exceptions.
