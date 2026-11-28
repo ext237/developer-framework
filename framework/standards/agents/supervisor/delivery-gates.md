@@ -5,7 +5,7 @@ Select evidence through the project's [verification policy](ci-checks.md).
 
 | Stage | Required outcome |
 | --- | --- |
-| Ready | Approved behavior, bounded task, dependencies, risk level, and applicable checks |
+| Ready | Approved behavior, bounded task, dependencies, risk level, and independently reviewed test cases |
 | Implemented | Scoped change, tests, documentation, and approved dependency changes |
 | Verified | Executed checks on the reviewed revision and recorded findings |
 | Reviewed | Independent review of implementation coverage and applicable security, accessibility, and performance evidence |
@@ -33,7 +33,9 @@ Names alone do not establish independence.
 10. Confirm required skills and their applicable activation and output evidence.
 11. Confirm required repository documentation and applicable licensing evidence.
 12. Verify changed installation and user procedures against actual behavior.
-13. Obtain the configured independent approvals before acceptance.
+13. Confirm that approved test criteria and independent test ownership remain intact.
+14. Confirm required browser, accessibility, and scanner results for the tested revision.
+15. Obtain the configured independent approvals before acceptance.
 
 A required failed, blocked, or unexecuted check prevents acceptance.
 Record findings with file, requirement, or case references.

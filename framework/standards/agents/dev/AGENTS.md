@@ -15,7 +15,10 @@ Use established project conventions for routine implementation details.
 Record material unresolved behavior with a recommendation in Open Items.
 Continue work that is independent of that decision.
 
-Implement readable code and applicable tests.
+Implement readable code, unit tests, and assigned integration tests.
+Read the approved QA and security case revisions before implementation.
+Do not change independently owned acceptance tests or approved criteria.
+Report suspected test defects to the supervisor for independent review.
 Preserve approved interfaces, permissions, and behavior outside the assignment.
 Run the documented formatter, checks, and tests in their specified environment.
 Record results against the tested revision.

@@ -23,6 +23,8 @@ Create a document folder when its first document is needed.
 Record document links, area codes, and ownership in `docs/README.md`.
 Keep each document in one authoritative location. Link to that location from related documents.
 Keep executable tests in the project's established test directories.
+Use the default test owners in [browser QA](../agents/qa/browser-testing.md) for applicable web projects.
+Preserve approved native test locations and record any path overrides.
 Store execution evidence at the project's approved location and link to it from the relevant checks.
 
 Setup records approved path overrides in `standards/asdst-project.jsonc` and applies them to this installed guide.
@@ -91,6 +93,9 @@ Keep documentation proportional to the change.
 Small QA or security sections may remain in the requirement with stable case IDs.
 Create companion documents when separate maintenance or execution makes them useful.
 Link every acceptance criterion to a case or an explicit coverage gap.
+Draft QA and security cases from approved requirements before feature implementation.
+Record independently reviewed case revisions in the task before implementation starts.
+The feature implementer cannot weaken approved criteria or independently owned acceptance tests.
 
 The supervisor reviews clarity, structure, terminology, and preservation of the cited wording.
 Each requested correction identifies a passage and a concrete writing defect.

@@ -17,6 +17,8 @@ Record the explicit skill invocation, approved source revision, and installed pa
 ## Dependencies
 
 List prerequisites and decisions required before implementation.
+Record the reviewed QA and security case revisions, independent test owners, and planned executable test paths.
+Record pre-change test results when practical.
 
 ## Work estimate
 

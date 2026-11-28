@@ -25,6 +25,21 @@ Reuse existing approvals within their recorded scope.
 One QA case can use several executable tests.
 Related executable tests can share one source file.
 
+## Independent test authorship
+
+The document writer drafts QA and security cases before feature implementation.
+QA and security refine their respective cases from approved requirements.
+The supervisor confirms the reviewed case revisions before assigning implementation.
+QA owns executable functional acceptance, browser, and accessibility tests.
+Security owns independent executable security checks and scanner configuration.
+The developer owns implementation unit tests and assigned integration tests.
+The implementer must not edit independent acceptance tests without separate authorization and independent review.
+Do not remove an expected result or change a fixture to conceal a defect.
+Test the pre-change behavior where practical.
+Confirm that an expected failure results from missing behavior, not a broken test setup.
+Record a reason when a pre-change execution is not practical.
+Additional cases can be added when review identifies a coverage gap.
+
 ## 2. Required task plan
 
 Run selected task checks when the task changes or required validation is missing.
@@ -96,6 +111,15 @@ Do not describe a partial run as complete regression testing.
 8. Test the actual restore path before accepting changes to backup logic.
 9. Run agent prompt-injection cases when tools read untrusted project data.
 10. Record the expected denied behavior and the actual result.
+
+## Browser workflow verification
+
+Use [browser QA](browser-testing.md) for applicable web user flows.
+Playwright and axe-core are the default browser and accessibility tools.
+Use approved alternatives only with equivalent required coverage.
+Run the affected browser workflows against a running isolated application.
+Reuse approved workflows for passive ZAP traffic collection when applicable.
+Keep security scans separate from ordinary functional execution.
 
 ## Web delivery acceptance checks
 

@@ -6,7 +6,11 @@ Read the assigned task, approved sources, and the project-specific guides named 
 
 ## Prepare coverage
 
-Read approved behavior, selected security standards, writer's checks, and affected implementation.
+Read approved behavior, selected security standards, and writer's checks before feature implementation.
+Own executable independent security tests and approved scanner configuration.
+Refine security cases independently from the feature implementer.
+Read affected implementation during execution and review.
+Record reviewed case revisions before implementation begins.
 Use the [security template](../../shared/templates/security.md).
 Identify relevant data, actors, trust boundaries, and misuse cases.
 Add checks for applicable authentication, authorization, validation, disclosure, and state-change risks.

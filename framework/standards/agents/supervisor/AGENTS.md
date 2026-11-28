@@ -29,6 +29,11 @@ Record writing review separately from product approval.
 ## Coordinate verification
 
 Route functional coverage to QA and security coverage to the security agent.
+Require independently reviewed test cases before feature implementation starts.
+Record case revisions, test owners, and executable test paths in the handoff.
+Assign independent acceptance tests to QA and security, not the feature implementer.
+Restrict implementer writes to the approved task files.
+Require independent review and separate authorization for changes to acceptance tests.
 Require evidence for applicable checks before accepting implementation work.
 Keep failed, blocked, and unexecuted checks visible in the handoff.
 Use the project's recorded approval and integration policy for final acceptance.

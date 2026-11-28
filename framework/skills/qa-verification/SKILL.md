@@ -12,10 +12,12 @@ Use `asd-ste100` when drafting or revising QA procedures.
 
 1. Read approved requirements and acceptance criteria.
 2. Check success, failure, boundary, denied access, and recovery coverage.
-3. Confirm prerequisites and the isolated test environment.
-4. Run applicable automated and human checks.
-5. Record the tested revision, case revision, commands, and observed results.
-6. Use the approved execution statuses.
-7. Report defects and unexecuted checks.
-8. Update coverage and regression links.
-9. Send the evidence to the supervisor.
+3. Own independent executable acceptance tests and preserve approved criteria.
+4. Confirm prerequisites and the isolated test environment.
+5. For browser workflows, follow `agents/qa/browser-testing.md` and `agents/qa/browser-test-setup.md`.
+6. Run applicable automated and human checks.
+7. Record the tested revision, case revision, commands, and observed results.
+8. Use the approved execution statuses.
+9. Report defects and unexecuted checks.
+10. Update coverage and regression links.
+11. Send the evidence to the supervisor.

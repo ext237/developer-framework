@@ -165,7 +165,8 @@ Run the approved OpenAPI schema validator and a compatibility check for renamed 
 ## Web API dynamic security testing
 
 1. Select an approved scanner for the API protocol, authentication flow, and deployment model.
-2. OWASP ZAP is an option for authorized HTTP and browser-backed API security tests.
+2. Use OWASP ZAP by default for applicable authorized HTTP and browser-backed API security tests.
+   Use an approved alternative with equivalent required coverage.
 3. Use an approved authenticated scan plan with safe test actors and routes.
 4. Run active tests only against an explicitly authorized disposable target.
 5. Keep scanner control interfaces private and confirm actual endpoint coverage.
