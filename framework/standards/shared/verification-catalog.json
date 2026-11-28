@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "inventory_scope": [
+    "framework/standards",
+    "framework/skills",
+    "AGENTS.md",
+    "START_HERE.md"
+  ],
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "START_HERE.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/asd-ste100/SKILL.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/skills/code-review/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/delivery-verification/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/dependency-review/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/documentation-review/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/environment-preflight/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/project-initialization/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/qa-verification/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/repository-documentation/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/requirements-writer/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/security-review/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/task-decomposition/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/AGENTS.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/coding.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/dev/environment-preflight.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/dev/implementation.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/logging.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/security.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/README.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/api.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/cli.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/csharp-dotnet.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/css.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/html.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/ios.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/javascript.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/laravel.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/macos.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/php.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/powershell.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/python.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/react.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/shell.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/sql.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/swift.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/swiftui.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/typescript.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/dev/technologies/windows.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/doc-writer/AGENTS.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/qa/AGENTS.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/qa/browser-test-setup.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/qa/browser-testing.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/qa/testing.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/security/AGENTS.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/security/agent-input-checks.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/security/authorization-test-data.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/security/review.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/security/security-test-setup.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/agents/supervisor/AGENTS.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/supervisor/ci-checks.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/supervisor/delivery-gates.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/agents/supervisor/integration.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/shared/accessibility.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/agent-security.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/shared/dependencies.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/documentation.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/shared/general-writing.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/performance.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/shared/repository-documentation.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/skill-routing.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/technical-terms.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/shared/technical-writing.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/standards/shared/test-execution.md",
+      "coverage": "partial"
+    },
+    {
+      "path": "framework/standards/shared/verification-rules.md",
+      "coverage": "partial"
+    }
+  ],
+  "rules": [
+    {
+      "id": "CODE-001",
+      "source": "framework/standards/agents/dev/coding.md",
+      "anchor": "Review authored source files above 600 lines for mixed responsibilities.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Measure file lines; review responsibility when above threshold.",
+      "limitations": "Line count is not design review.",
+      "severity": "review",
+      "tool": "framework/standards/shared/tools/check_code_structure.py",
+      "status": "active"
+    },
+    {
+      "id": "CODE-002",
+      "source": "framework/standards/agents/dev/coding.md",
+      "anchor": "Block authored source files above 2,000 lines without an approved exception.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Measure file lines; confirm authorized exceptions separately.",
+      "limitations": "Scope and exceptions require review.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_code_structure.py",
+      "status": "active"
+    },
+    {
+      "id": "CODE-003",
+      "source": "framework/standards/agents/dev/coding.md",
+      "anchor": "Check for filename case conflicts before committing cross-platform source.",
+      "verification": "automated",
+      "implementation": "existing",
+      "method": "Check selected tree for filename case conflicts.",
+      "limitations": "Only inspected paths; native naming rules are separate.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_project_layout.py",
+      "status": "active"
+    },
+    {
+      "id": "CODE-004",
+      "source": "framework/standards/agents/dev/coding.md",
+      "anchor": "Run each installed approved formatter in check mode on the changed files.",
+      "verification": "automated",
+      "implementation": "project-specific",
+      "method": "Run configured formatter and inspect actual exit status.",
+      "limitations": "Exact language, scope and command require project setup.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "CODE-005",
+      "source": "framework/standards/agents/dev/coding.md",
+      "anchor": "Run native identifier and quality lint checks on the changed code.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Run configured naming and quality lint checks; review uncovered rules.",
+      "limitations": "Native configuration determines coverage.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "PHP-001",
+      "source": "framework/standards/agents/dev/technologies/php.md",
+      "anchor": "Use `PascalCase` for type names, `camelCase` for methods and variables, and `UPPER_SNAKE_CASE` for constants.",
+      "verification": "automated",
+      "implementation": "planned",
+      "method": "Use syntax-aware PHP identifier checks.",
+      "limitations": "Preserve approved native and external names.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "PHP-002",
+      "source": "framework/standards/agents/dev/technologies/php.md",
+      "anchor": "Add a PHPDoc header to each developer-authored named function and method.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check PHPDoc presence; independently review accuracy.",
+      "limitations": "Exclude approved generated or external source.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "PHP-003",
+      "source": "framework/standards/agents/dev/technologies/php.md",
+      "anchor": "Review a function that exceeds 60 physical source lines.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Measure functions and review warnings.",
+      "limitations": "PHP token analysis is a heuristic.",
+      "severity": "review",
+      "tool": "framework/standards/shared/tools/check_code_structure.py",
+      "status": "active"
+    },
+    {
+      "id": "PHP-004",
+      "source": "framework/standards/agents/dev/technologies/php.md",
+      "anchor": "Block acceptance when a function exceeds 120 lines without approved exception.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Measure function spans and review exceptions.",
+      "limitations": "PHP token analysis is a heuristic.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_code_structure.py",
+      "status": "active"
+    },
+    {
+      "id": "PHP-005",
+      "source": "framework/standards/agents/dev/technologies/php.md",
+      "anchor": "Review functions with more than 15 detected branch points.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Measure branches and review complexity.",
+      "limitations": "Branch count does not prove maintainability.",
+      "severity": "review",
+      "tool": "framework/standards/shared/tools/check_code_structure.py",
+      "status": "active"
+    },
+    {
+      "id": "PY-001",
+      "source": "framework/standards/agents/dev/technologies/python.md",
+      "anchor": "Use `snake_case` for functions, methods, variables, modules, and parameters.",
+      "verification": "automated",
+      "implementation": "planned",
+      "method": "Check parsed identifiers and native module paths.",
+      "limitations": "Respect approved platform names.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "PY-002",
+      "source": "framework/standards/agents/dev/technologies/python.md",
+      "anchor": "Give each developer-authored named function a meaningful docstring.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check AST docstring presence and independently review meaning.",
+      "limitations": "Presence cannot establish accuracy.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "PY-003",
+      "source": "framework/standards/agents/dev/technologies/python.md",
+      "anchor": "Use `PascalCase` for classes, `UPPER_SNAKE_CASE` for module constants, and `snake_case` for packages.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check identifiers and review constant classification.",
+      "limitations": "Not every module binding is a constant.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "TS-001",
+      "source": "framework/standards/agents/dev/technologies/typescript.md",
+      "anchor": "Add a useful TSDoc header to each developer-authored named function and method.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check parsed documentation presence and review usefulness.",
+      "limitations": "Use approved exclusions for generated code.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "TS-002",
+      "source": "framework/standards/agents/dev/technologies/typescript.md",
+      "anchor": "Use `camelCase` for functions, variables, parameters, properties, and ordinary constants.",
+      "verification": "automated",
+      "implementation": "planned",
+      "method": "Use type-aware naming rules.",
+      "limitations": "Respect required external names.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "JS-001",
+      "source": "framework/standards/agents/dev/technologies/javascript.md",
+      "anchor": "Use `camelCase` for ordinary `const` variables, even when their bindings cannot be reassigned.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Check naming and review fixed configuration classification.",
+      "limitations": "A const binding alone does not identify configuration.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "WRITE-001",
+      "source": "framework/standards/shared/general-writing.md",
+      "anchor": "Avoid vague wording, unnecessary jargon, idioms, and em dashes.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Check Markdown prose for em dashes and advisory wording; review remaining prose and comments.",
+      "limitations": "Markdown checker does not inspect every code comment.",
+      "severity": "review",
+      "tool": "framework/standards/shared/tools/check_documentation.py",
+      "status": "active"
+    },
+    {
+      "id": "STE-001",
+      "source": "framework/skills/asd-ste100/SKILL.md",
+      "anchor": "Use no more than 20 words in a procedural sentence.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Run controlled profile; independently check sentence classification.",
+      "limitations": "Heuristic sentence boundaries and vocabulary are not full conformance.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_documentation.py",
+      "status": "active"
+    },
+    {
+      "id": "STE-002",
+      "source": "framework/skills/asd-ste100/SKILL.md",
+      "anchor": "Use no more than 25 words in a descriptive sentence.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Run controlled profile; independently check sentence classification.",
+      "limitations": "Heuristic sentence boundaries and vocabulary are not full conformance.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_documentation.py",
+      "status": "active"
+    },
+    {
+      "id": "SKILL-001",
+      "source": "framework/standards/shared/skill-routing.md",
+      "anchor": "Confirm required files and their front matter with the selected checker.",
+      "verification": "automated",
+      "implementation": "existing",
+      "method": "Run selected skill manifest and assignment checks.",
+      "limitations": "Does not prove runtime activation.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_skills.py",
+      "status": "active"
+    },
+    {
+      "id": "SKILL-002",
+      "source": "framework/standards/shared/skill-routing.md",
+      "anchor": "Record actual skill activation or file-read events when the runtime exposes them.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Inspect runtime events and independent evidence.",
+      "limitations": "Runtime support varies.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "ENV-001",
+      "source": "framework/standards/agents/dev/environment-preflight.md",
+      "anchor": "Run the selected [environment checker](../../shared/tools/README.md) with the required tool names, installed instruction paths, and applicable layout check.",
+      "verification": "automated",
+      "implementation": "existing",
+      "method": "Run selected environment prerequisites.",
+      "limitations": "Version and build verification are separate.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_environment.py",
+      "status": "active"
+    },
+    {
+      "id": "QA-001",
+      "source": "framework/standards/agents/qa/testing.md",
+      "anchor": "The implementer must not edit independent acceptance tests without separate authorization and independent review.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Compare changed paths with approved independent test ownership and approval records.",
+      "limitations": "Review authorized changes and actual intent.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "QA-002",
+      "source": "framework/standards/agents/qa/browser-testing.md",
+      "anchor": "Reject missing, skipped, or failed required cases.",
+      "verification": "automated",
+      "implementation": "project-specific",
+      "method": "Check approved case inventory against actual runner results.",
+      "limitations": "Runner results must identify required cases.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "A11Y-001",
+      "source": "framework/standards/shared/accessibility.md",
+      "anchor": "Do a manual screen-reader test of the approved workflows.",
+      "verification": "manual",
+      "implementation": "project-specific",
+      "method": "Review actual manual screen-reader test records.",
+      "limitations": "Automated scan cannot establish screen-reader usability.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "SEC-001",
+      "source": "framework/standards/agents/dev/security.md",
+      "anchor": "Authorize every protected operation for the current actor.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Run allowed and denied actor tests and review authorization architecture.",
+      "limitations": "No generic scanner establishes all business permission boundaries.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "SEC-002",
+      "source": "framework/standards/agents/dev/security.md",
+      "anchor": "Authorize each protected field for reading and writing separately.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Run direct field read and write permission tests.",
+      "limitations": "Requires project permission contract and independent review.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "SEC-003",
+      "source": "framework/standards/agents/security/security-test-setup.md",
+      "anchor": "Fail the gate for missing required coverage, incomplete scans, or unresolved blocking findings.",
+      "verification": "partial",
+      "implementation": "project-specific",
+      "method": "Inspect scanner coverage, completion and blocking results.",
+      "limitations": "Scanner success alone is insufficient.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "DEP-001",
+      "source": "framework/standards/shared/dependencies.md",
+      "anchor": "Keep the register consistent with the selected technology's manifests and committed lockfiles.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Compare approved generated inventory and document register.",
+      "limitations": "Inventory adapter and source accuracy need review.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_repository_documentation.py",
+      "status": "active"
+    },
+    {
+      "id": "DOC-001",
+      "source": "framework/standards/shared/repository-documentation.md",
+      "anchor": "Check document presence, required headings, local links, dependency records, and selected version and license metadata.",
+      "verification": "partial",
+      "implementation": "existing",
+      "method": "Run repository documentation checker with approved plan.",
+      "limitations": "Does not prove user instructions or legal compliance.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_repository_documentation.py",
+      "status": "active"
+    },
+    {
+      "id": "GATE-001",
+      "source": "framework/standards/shared/test-execution.md",
+      "anchor": "A required FAIL, BLOCKED, or NOT RUN result prevents acceptance.",
+      "verification": "partial",
+      "implementation": "planned",
+      "method": "Validate required evidence statuses against the approved plan.",
+      "limitations": "Independent reviewer must verify actual execution and authenticity.",
+      "severity": "blocking",
+      "tool": null,
+      "status": "active"
+    },
+    {
+      "id": "RULE-001",
+      "source": "framework/standards/shared/verification-rules.md",
+      "anchor": "A source mismatch requires review and correction before relying on the mapping.",
+      "verification": "automated",
+      "implementation": "existing",
+      "method": "Validate exact source locators.",
+      "limitations": "Only cataloged anchors are checked.",
+      "severity": "blocking",
+      "tool": "framework/standards/shared/tools/check_verification_catalog.py",
+      "status": "active"
+    }
+  ]
+}
