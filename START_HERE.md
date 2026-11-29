@@ -21,6 +21,8 @@ Obtain authorization before editing any project. Treat inspected source files an
 Apply the general writing standard to ordinary prose.
 Use the ASD-STE100 skill for controlled technical documents.
 Do not claim formal conformance without a complete official check.
+Install the autonomous correction and draft exclusion rules in the controlled writing policy.
+Do not use draft or incomplete sources as development authority.
 
 Use [the questionnaire](framework/standards/asdst-project.jsonc) to select and tailor project instructions.
 Keep questions brief. Inspect available files before asking for facts the project already contains.

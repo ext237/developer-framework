@@ -63,6 +63,11 @@ Record the document ID, status, source revisions, and applicable approval eviden
 Use Draft, Awaiting decision, Approved, or Superseded for requirement status.
 Record writing review separately from product approval and test execution.
 Apply Awaiting decision to the affected section when other sections can proceed.
+Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
+Correct meaning-preserving writing defects without separate approval.
+Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
+Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
+Keep such files exempt from controlled writing checks until their status changes.
 
 Keep feature requirements intact as lasting descriptions of behavior.
 Create linked implementation tasks with one testable result each.

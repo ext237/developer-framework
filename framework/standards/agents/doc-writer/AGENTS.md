@@ -44,6 +44,10 @@ Continue independent drafting and follow-up work.
 Submit source references, drafts, coverage links, estimates, and Open Items to the supervisor.
 The supervisor reviews writing quality using the shared guide and templates.
 Correct specific writing defects while preserving approved meaning.
+Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
+Correct meaning-preserving writing defects without separate approval.
+Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
+Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
 Record a disputed product interpretation once for the developer and continue other review work.
 Send QA and security drafts to the respective agents for technical refinement and execution.
 Record writing review independently from product approval and test results.

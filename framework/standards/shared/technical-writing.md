@@ -21,3 +21,38 @@ Keep incomplete checks visible and apply the approved acceptance policy.
 
 Ordinary code comments and general prose use the general standard.
 Apply this controlled policy when a comment itself defines a mandatory procedure or acceptance criterion.
+
+## Correct writing defects
+
+All agents must correct ASD-STE100 defects in the controlled documents they encounter.
+Read the complete document and its approved sources first.
+Rewrite the affected text and related passages necessary for consistency.
+Preserve all original meaning, intent, conditions, exceptions, identifiers, permissions, and acceptance criteria.
+Check the revised text against the source and the official rules.
+Run the applicable mechanical checks again.
+Record the changes and actual results.
+Do not wait for separate approval to correct wording that preserves meaning.
+Use the existing authorized write access, file ownership, and review process.
+Coordinate with the file owner when concurrent edits are possible.
+Correct the source generator instead of editing generated output directly.
+Do not change approved behavior or weaken an acceptance criterion.
+Ask a human only when the information is ambiguous or contradictory, or its actual intent cannot be established.
+Record the question in Open Items and continue unrelated work.
+Keep independent review and integration controls in effect.
+A correction to wording does not require a new product approval.
+
+## Draft and incomplete documents
+
+Mark a whole document with an explicit Draft or Incomplete status.
+An explicit status, filename, title suffix, or draft/incomplete directory identifies an exempt document.
+The controlled writing checker reports these files as exempt, not as passed.
+Do not use exempt documents as requirements, implementation instructions, agent development guidance, training, or acceptance authority.
+Use them only for drafting, discussion, or review of the draft itself.
+Do not mark a document Draft or Incomplete to hide a failed check.
+Do not remove an existing draft marker without the required status approval.
+Before use, resolve open issues and obtain the required approval to remove the status.
+Move or rename the file if its path still marks it as Draft or Incomplete.
+Complete the applicable writing checks and source review before use.
+An approved decision cited inside a draft must be available in a separate approved source.
+The draft itself is not authority for that decision.
+General writing, security, and repository controls still apply.
