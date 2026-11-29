@@ -19,3 +19,8 @@ Follow [skill selection](framework/standards/shared/skill-routing.md) before ass
 Read [shared documentation](framework/standards/shared/documentation.md) when writing or reviewing prose.
 Treat this repository as a source catalog for selective project installation.
 The setup agent rewrites these role links for the target project's installed paths.
+
+Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
+Correct meaning-preserving writing defects without separate approval.
+Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
+Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.

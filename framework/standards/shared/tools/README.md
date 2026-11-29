@@ -117,3 +117,7 @@ Do not copy protected evidence into an unapproved location.
 Run independent checks for diagnosis, actual evidence, allocation history, attempt outcomes, escalation, and closure.
 Exit 0 means the selected structural checks passed.
 It does not establish complete defect discovery or actual approval.
+
+The controlled profile reports whole-document Draft and Incomplete markers as exempt.
+Exempt files are not passed checks or approved development sources.
+The general profile still checks ordinary writing.

@@ -21,6 +21,11 @@ Resume from saved records after an interruption.
 Use the shared templates as the review checklist.
 Review clarity, terminology, structure, and fidelity to the cited wording.
 Identify the exact passage and writing defect for each requested correction.
+Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
+Correct meaning-preserving writing defects without separate approval.
+Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
+Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
+Exclude draft and incomplete sources from worker handoffs.
 Respect the writer's responsibility for estimates, task splits, and recommendations.
 Route material product decisions to the developer with the writer's recommendation.
 Record a disputed interpretation once in Open Items. Continue review of the remaining text.

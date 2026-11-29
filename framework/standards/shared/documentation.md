@@ -67,12 +67,18 @@ Record the document ID, status, source revisions, and applicable approval eviden
 Use Draft, Awaiting decision, Approved, or Superseded for requirement status.
 Record writing review separately from product approval and test execution.
 Apply Awaiting decision to the affected section when other sections can proceed.
+Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
+Correct meaning-preserving writing defects without separate approval.
+Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
+Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
+Keep such files exempt from controlled writing checks until their status changes.
 
 Keep feature requirements intact as lasting descriptions of behavior.
 Create linked implementation tasks with one testable result each.
-Estimate each task for a developer familiar with the project.
-Include coding, tests, documentation, diagnostics, and review corrections.
-Split tasks estimated above 60 minutes. Preserve all required behavior and record dependencies.
+Estimate human coding time for a developer familiar with the project.
+Exclude QA, security, acceptance tests, documentation and review from this estimate.
+Split coding tasks estimated above 60 minutes. Preserve all required behavior and record dependencies.
+Give independent checks the time necessary to verify the required behavior.
 Obtain approval for the task plan through the project's agreed process.
 
 ## Open Items

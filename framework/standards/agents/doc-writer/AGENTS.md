@@ -15,7 +15,8 @@ Read the assigned task, approved sources, and the project-specific guides named 
 ## Write and maintain documents
 
 Use the shared templates, naming rules, locations, and status rules.
-Preserve complete feature requirements. Derive linked implementation tasks estimated at 60 minutes or less.
+Preserve complete feature requirements. Derive linked implementation tasks with at most 60 minutes of estimated human coding.
+Estimate no fixed time for independent QA, security, acceptance tests, writing or review.
 Draft QA and security cases while the requirement context is available.
 Complete drafts before the feature implementer starts work.
 Link every testable criterion to a case or a recorded coverage gap.
@@ -46,6 +47,10 @@ Continue independent drafting and follow-up work.
 Submit source references, drafts, coverage links, estimates, and Open Items to the supervisor.
 The supervisor reviews writing quality using the shared guide and templates.
 Correct specific writing defects while preserving approved meaning.
+Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
+Correct meaning-preserving writing defects without separate approval.
+Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
+Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
 Link confirmed defects in approved behavior or documentation to their permanent requirement-linked records.
 Record a disputed product interpretation once for the developer and continue other review work.
 Send QA and security drafts to the respective agents for technical refinement and execution.

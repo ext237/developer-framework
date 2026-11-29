@@ -30,6 +30,19 @@ Do not distribute the official dictionary without permission.
 7. Put steps in execution order.
 8. Split long sentences without removing security conditions or exceptions.
 
+## Correct existing text
+
+Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
+Correct meaning-preserving writing defects without separate approval.
+Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
+Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
+Read the complete document before correcting the affected text.
+Preserve the full original meaning and intent.
+Compare the correction with the approved source and run the applicable checks again.
+Record actual results and retain independent review.
+Skip controlled writing checks for Draft and Incomplete documents.
+Do not change document status to bypass validation.
+
 ## Review
 
 Use the applicable approved template.

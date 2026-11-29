@@ -42,6 +42,9 @@ Names alone do not establish independence.
 19. Obtain the configured independent approvals before acceptance.
 
 A required failed, blocked, or unexecuted check prevents acceptance.
+Apply the controlled writing policy to correct wording without a new product approval.
+Report draft and incomplete documents as exempt from controlled writing checks.
+Do not accept draft or incomplete documents as development or acceptance authority.
 Record findings with file, requirement, or case references.
 For confirmed defects, verify the permanent record and append-only attempt history.
 Run the applicable defect record checker and review actual results.

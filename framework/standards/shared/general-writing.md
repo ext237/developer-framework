@@ -28,3 +28,6 @@ Read [project documentation](documentation.md) and [technical terms](technical-t
 Run the selected Markdown checker with the general profile for ordinary prose.
 Use the controlled profile for controlled documents.
 Record actual check results and applicable review evidence.
+
+Apply the draft exemption only to controlled writing checks.
+General writing and repository controls still apply.

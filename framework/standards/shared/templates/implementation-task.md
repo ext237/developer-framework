@@ -6,6 +6,8 @@ Use [shared documentation](../documentation.md) for names, locations, and review
 
 Record the permanent ID, document status, source references and revisions, and approval evidence.
 Record the writing reviewer and result separately.
+Mark unapproved drafts with an explicit Draft or Incomplete status.
+Do not use these documents as development or acceptance authority until status approval and writing checks are complete.
 
 ## Scope
 
@@ -27,9 +29,10 @@ Identify applicable architecture, settings, operational, and release requirement
 
 ## Work estimate
 
-Record `Estimated human work: N minutes`.
-Include coding, tests, documentation, diagnostics, and review corrections.
-Split work above 60 minutes into linked tasks.
+Record `Estimated human coding: N minutes`.
+Estimate only the developer's coding work. Split coding work above 60 minutes into linked tasks.
+Exclude QA, security, acceptance tests, documentation and review from the estimate.
+Do not limit the time or coverage of the independent checks.
 
 ## Verification and handoff
 
