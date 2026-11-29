@@ -17,6 +17,7 @@ Use the repository-documentation skill for required repository documents and inv
 4. Select the necessary standards, skills, tools, and native installation paths.
 5. Record a recoverable installation plan and obtain approval.
 6. Install only approved files and reconcile existing instructions.
+   Install the controlled writing correction and draft exclusion policy.
 7. Verify the installed paths, required tools, skill routing, and project checks.
 8. Record source and installed revisions and incomplete items.
 9. Resume from the saved next action after an interruption.
