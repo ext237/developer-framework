@@ -66,9 +66,10 @@ Apply Awaiting decision to the affected section when other sections can proceed.
 
 Keep feature requirements intact as lasting descriptions of behavior.
 Create linked implementation tasks with one testable result each.
-Estimate each task for a developer familiar with the project.
-Include coding, tests, documentation, diagnostics, and review corrections.
-Split tasks estimated above 60 minutes. Preserve all required behavior and record dependencies.
+Estimate human coding time for a developer familiar with the project.
+Exclude QA, security, acceptance tests, documentation and review from this estimate.
+Split coding tasks estimated above 60 minutes. Preserve all required behavior and record dependencies.
+Give independent checks the time necessary to verify the required behavior.
 Obtain approval for the task plan through the project's agreed process.
 
 ## Open Items

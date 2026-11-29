@@ -15,7 +15,8 @@ Read the assigned task, approved sources, and the project-specific guides named 
 ## Write and maintain documents
 
 Use the shared templates, naming rules, locations, and status rules.
-Preserve complete feature requirements. Derive linked implementation tasks estimated at 60 minutes or less.
+Preserve complete feature requirements. Derive linked implementation tasks with at most 60 minutes of estimated human coding.
+Estimate no fixed time for independent QA, security, acceptance tests, writing or review.
 Draft QA and security cases while the requirement context is available.
 Complete drafts before the feature implementer starts work.
 Link every testable criterion to a case or a recorded coverage gap.
