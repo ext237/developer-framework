@@ -30,6 +30,48 @@ UNCLEAR = re.compile(r"\b(?:simply|obviously|just|etc\.|as needed|easy to|clearl
 PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|TBC|lorem ipsum)\b", re.I)
 
 
+def draft_reason(path: Path) -> str | None:
+    """Identify explicit whole-document status markers."""
+    if any(part.casefold() in {"draft", "drafts", "incomplete"} for part in path.parts[:-1]):
+        return "draft/incomplete directory"
+    if re.search(r"(?:^|[-_. ])(?:draft|incomplete)(?:$|[-_. ])", path.stem, re.I):
+        return "draft/incomplete filename"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    frontmatter = bool(lines and lines[0].strip() == "---")
+    fence = None
+    for number, raw in enumerate(lines):
+        line = raw.strip()
+        if frontmatter:
+            if number and line == "---":
+                frontmatter = False
+            elif number and re.match(r"""^status\s*:\s*['"]?(?:draft|incomplete)\b""", line, re.I):
+                return "draft/incomplete front matter"
+            continue
+        if line.startswith(("~" * 3, chr(96) * 3)):
+            marker = line[:3]
+            if fence is None:
+                fence = marker
+            elif fence == marker:
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        if re.match(r"^#{2,6}\s", line):
+            if re.fullmatch(r"##\s+(?:Record|Document status|Status)", line, re.I):
+                continue
+            break
+        if re.match(r"^#\s+(?:draft|incomplete)\s*:\s", line, re.I) or re.match(
+            r"^#\s+.*(?:\((?:draft|incomplete)\)|\[(?:draft|incomplete)\]|[-:]\s*(?:draft|incomplete))\s*$", line, re.I
+        ):
+            return "draft/incomplete title"
+        marker = line.replace("**", "").replace("__", "")
+        if re.match(r"""^(?:document\s+)?status\s*:\s*['"]?(?:draft|incomplete)\b""", marker, re.I):
+            return "draft/incomplete status"
+        if re.match(r"^(?:draft|incomplete)\s*(?:[:.]|$)", marker, re.I) and line.startswith("**"):
+            return "draft/incomplete status"
+    return None
+
+
 def markdown_files(inputs: list[str]) -> tuple[list[Path], list[str]]:
     """Find Markdown sources and reject missing requested paths."""
     found: set[Path] = set()
@@ -139,17 +181,26 @@ def main() -> int:
     args = parser.parse_args()
     paths, failures = markdown_files(args.paths)
     warnings: list[str] = []
+    exempt: list[dict[str, str]] = []
+    checked = 0
     for path in paths:
         try:
+            reason = draft_reason(path) if args.profile == "controlled" else None
+            if reason:
+                exempt.append({"path": str(path), "reason": reason})
+                continue
             file_failures, file_warnings = inspect_file(path, args.profile)
+            checked += 1
         except (OSError, UnicodeError) as error:
             failures.append(f"Cannot read writing-check file {path}: {error}")
             continue
         failures.extend(file_failures)
         warnings.extend(file_warnings)
     result = {
-        "status": "FAIL" if failures or (warnings and args.fail_on_warning) else ("NOT_VERIFIED" if not paths else "CHECKED"),
+        "status": "FAIL" if failures or (warnings and args.fail_on_warning) else ("NOT_VERIFIED" if not paths else "EXEMPT" if not checked else "CHECKED"),
         "files": len(paths),
+        "checked_files": checked,
+        "exempt_files": exempt,
         "profile": args.profile,
         "failures": failures,
         "warnings": warnings,
@@ -162,7 +213,9 @@ def main() -> int:
             print(f"ERROR: {failure}", file=sys.stderr)
         for warning in warnings:
             print(f"WARNING: {warning}", file=sys.stderr)
-        print(f"WRITING CHECK: {len(paths)} files; {len(failures)} failures; {len(warnings)} warnings.")
+        for item in exempt:
+            print("EXEMPT: {}: {}".format(item["path"], item["reason"]))
+        print(f"WRITING CHECK: {checked} checked; {len(exempt)} exempt; {len(failures)} failures; {len(warnings)} warnings.")
         print("NOT VERIFIED: official ASD-STE100 vocabulary, grammar, and complete conformance.")
     return 1 if result["status"] == "FAIL" else (2 if result["status"] == "NOT_VERIFIED" else 0)
 

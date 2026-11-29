@@ -75,3 +75,7 @@ It checks relative inline Markdown link paths, not remote URLs or fragment ancho
 Use an approved native parser for additional link syntax when required.
 A missing inventory is NOT VERIFIED.
 Record separate independent installation, source accuracy, and licensing checks.
+
+The controlled profile reports whole-document Draft and Incomplete markers as exempt.
+Exempt files are not passed checks or approved development sources.
+The general profile still checks ordinary writing.

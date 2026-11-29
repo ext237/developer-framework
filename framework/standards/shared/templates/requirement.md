@@ -6,6 +6,8 @@ Use [shared documentation](../documentation.md) for names, locations, and review
 
 Record the permanent ID, document status, source references and revisions, and approval evidence.
 Record the writing reviewer and result separately.
+Mark unapproved drafts with an explicit Draft or Incomplete status.
+Do not use these documents as development or acceptance authority until status approval and writing checks are complete.
 
 ## Required behavior
 
