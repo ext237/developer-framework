@@ -22,9 +22,10 @@ Record pre-change test results when practical.
 
 ## Work estimate
 
-Record `Estimated human work: N minutes`.
-Include coding, tests, documentation, diagnostics, and review corrections.
-Split work above 60 minutes into linked tasks.
+Record `Estimated human coding: N minutes`.
+Estimate only the developer's coding work. Split coding work above 60 minutes into linked tasks.
+Exclude QA, security, acceptance tests, documentation and review from the estimate.
+Do not limit the time or coverage of the independent checks.
 
 ## Verification and handoff
 
