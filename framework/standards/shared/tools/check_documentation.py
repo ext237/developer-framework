@@ -57,6 +57,8 @@ def draft_reason(path: Path) -> str | None:
         if fence is not None:
             continue
         if re.match(r"^#{2,6}\s", line):
+            if re.fullmatch(r"##\s+(?:Record|Document status|Status)", line, re.I):
+                continue
             break
         if re.match(r"^#\s+(?:draft|incomplete)\s*:\s", line, re.I) or re.match(
             r"^#\s+.*(?:\((?:draft|incomplete)\)|\[(?:draft|incomplete)\]|[-:]\s*(?:draft|incomplete))\s*$", line, re.I

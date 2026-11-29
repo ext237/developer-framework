@@ -50,9 +50,11 @@ Do not use exempt documents as requirements, implementation instructions, agent 
 Use them only for drafting, discussion, or review of the draft itself.
 Do not mark a document Draft or Incomplete to hide a failed check.
 Do not remove an existing draft marker without the required status approval.
-Before use, resolve open issues and obtain the required approval to remove the status.
+Resolve open issues before promotion.
+Prepare the proposed status removal in an authorized isolated change.
 Move or rename the file if its path still marks it as Draft or Incomplete.
-Complete the applicable writing checks and source review before use.
+Run applicable writing checks on the proposed active revision.
+Obtain the required status approval and source review before integration or development use.
 An approved decision cited inside a draft must be available in a separate approved source.
 The draft itself is not authority for that decision.
 General writing, security, and repository controls still apply.

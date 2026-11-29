@@ -74,6 +74,7 @@ class CheckerTests(unittest.TestCase):
             "metadata.md": "# Test\n\n**Status:** DRAFT for review.\n\n" + bad,
             "yaml.md": "---\nstatus: incomplete\n---\n# Test\n\n" + bad,
             "title.md": "# Test (Draft)\n\n" + bad,
+            "record.md": "# Test\n\n## Record\n\n**Status:** Incomplete.\n\n" + bad,
         }
         folder = self.root / "incomplete"
         folder.mkdir()

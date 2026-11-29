@@ -17,5 +17,5 @@ Read `shared/documentation.md` and `shared/templates/requirement.md`.
 5. Preserve original decisions and distinguish proposed behavior.
 6. Draft applicable QA and security coverage.
 7. Apply the controlled writing policy. Correct clear wording defects without separate approval.
-   Report an exempt draft as exempt. Complete the writing check before status approval.
+   Report an exempt draft as exempt. Check the proposed active revision before status approval.
 8. Submit the draft and coverage links for independent review.
