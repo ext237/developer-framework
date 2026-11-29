@@ -26,6 +26,15 @@ Update affected documentation and coverage links through the document workflow.
 Record actual configuration, dependency, interface, and behavior changes for the document writer.
 Do not treat required user or installation documentation as deferred work.
 
+## Defect investigation
+
+Follow [defect management](../../shared/defect-management.md) and use the defect-diagnosis skill.
+Read the full requirement-linked defect record before each correction attempt.
+Record the cause, supporting evidence, and correction plan before implementation.
+Append the correction revision and regression references to the same record.
+Stop repeated unsuccessful corrections at the escalation threshold.
+The supervisor owns closure.
+
 ## Handoff
 
 Provide changed files, requirement links, commands, results, and remaining issues.
@@ -50,9 +59,18 @@ Read the actual diff, approved requirements, applicable standards, and execution
 Check design, naming, error behavior, documentation, tests, file ownership, and public contracts.
 Verify implementation coverage against requirements and report performance impacts and measurements.
 Record findings with file, line, or test references.
+For a confirmed defect, create or update its permanent requirement-linked record.
+Independently assess the diagnosis, correction, and regression coverage.
+Append the review disposition to the corresponding attempt.
 A failed review blocks acceptance until the correction is verified.
 
 ## Select task guidance
+
+- Read [Configuration and settings](../../shared/configuration-settings.md) for settings or deployment configuration changes.
+- Read [Architecture boundaries](../../shared/architecture-boundaries.md) for component dependency changes.
+- Read [Observability](../../shared/observability.md) for monitoring and operational diagnostics.
+- Read [Test integrity](../../shared/test-integrity.md) for changes to tests or acceptance criteria.
+- Read [Release lifecycle](../../shared/release-lifecycle.md) for application versions, API contracts, or deployment compatibility.
 
 - Read [Coding and file ownership](coding.md) for implementation or code review.
 - Read [Security controls](security.md) for affected trust boundaries.

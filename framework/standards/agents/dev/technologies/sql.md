@@ -51,6 +51,9 @@ The service must derive `authorized_account_id` from a trusted authorization dec
 
 ## Migration safety
 
+Follow [release lifecycle](../../../shared/release-lifecycle.md) for version compatibility and deployment sequencing.
+Test supported old and new application and schema combinations when deployment requires overlap.
+
 1. Write an upgrade procedure for every stateful schema change.
 2. Define a recovery procedure before a migration that can destroy data.
 3. Make migrations safe to run only under the approved deployment process.

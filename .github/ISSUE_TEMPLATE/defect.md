@@ -1,31 +1,31 @@
 ---
 name: Defect
-about: Reproducible code review, security, test, or QA failure
+about: Track a requirement-linked defect that needs separate work
+title: "REQ-AREA-0000_DEF-001: "
 ---
 
-# Defect Report
+# Defect
 
-## Observed defect
+## Authoritative record
 
-State what failed and its effect. Include severity and the affected requirement.
+- Defect ID:
+- Primary requirement and source revision:
+- Repository defect record path:
+- Additional affected requirements:
+- Related task or PR:
 
-## Test environment
+Use the same ID in the issue title and repository filename.
+For example, `REQ-SEC-0012_DEF-001: Unauthorized task modification` links to `docs/defects/req-sec-0012_def-001-unauthorized-task-modification.md`.
 
-Record the failing commit, synthetic fixture, relevant actor, and permissions.
+## Observed failure and impact
 
-## Reproduction procedure
+Summarize the observed failure, severity, and expected behavior.
+Link reproduction evidence and the failing revision in the defect record.
 
-1. State the first action.
-2. State the next action.
+## Assignment and disposition
 
-## Expected result
-
-State the approved behavior with its source requirement ID.
-
-## Actual result
-
-Describe observed output and side effects. Do not include protected data.
-
-## Evidence and correction
-
-Link redacted artifacts, safe correlation IDs, the fix, and the independent retest.
+Record the supervisor's assignment and applicable blocking gate.
+Keep diagnosis, each correction attempt, independent retest, review, escalation, and closure in the authoritative repository record.
+Do not create another issue for a failed attempt.
+The supervisor closes this issue after the independent closure requirements are met.
+Do not publish sensitive evidence.

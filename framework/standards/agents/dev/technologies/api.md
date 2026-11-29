@@ -41,6 +41,9 @@
 
 ## Collections, versions, and repeated requests
 
+Apply [release lifecycle](../../../shared/release-lifecycle.md) to provided and consumed API contracts.
+Keep the documented contract version distinct from the application release when their lifecycles differ.
+
 1. Define ordering that stays stable across pages.
 2. Document the maximum page size and invalid cursor behavior.
 3. Apply authorization to counts, search suggestions, exports, and cached results.

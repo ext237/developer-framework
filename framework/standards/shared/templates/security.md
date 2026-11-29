@@ -26,6 +26,8 @@ Identify expected denial or protection behavior where applicable.
 Record the case revision, tested revision, steps, observed result, status, and approved evidence location.
 Use PASS, FAIL, BLOCKED, or NOT RUN.
 For each finding, record impact, reproduction steps, recommendation, and follow-up status.
+Link each confirmed defect to its permanent requirement-linked repository record.
+Append independent retest or review outcomes to the corresponding attempt.
 Link relevant checks from the regression index.
 
 ## Open Items

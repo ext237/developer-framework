@@ -33,6 +33,12 @@ Record writing review separately from product approval.
 
 ## Coordinate verification
 
+Select the settings-design skill for settings architecture and interface assignments.
+Assign a qualified incident intake role when production failures need investigation.
+Use [incident management](../../shared/incident-management.md) for the handoff to development and QA.
+Prioritize test coverage findings and assign independent test owners.
+Require the approved architecture boundary and test integrity checks before acceptance.
+
 Route functional coverage to QA and security coverage to the security agent.
 Require independently reviewed test cases before feature implementation starts.
 Record case revisions, test owners, and executable test paths in the handoff.
@@ -40,6 +46,12 @@ Assign independent acceptance tests to QA and security, not the feature implemen
 Restrict implementer writes to the approved task files.
 Require independent review and separate authorization for changes to acceptance tests.
 Require evidence for applicable checks before accepting implementation work.
+Coordinate permanent defect ID allocation, investigator assignments, and independent retests.
+Follow [defect management](../../shared/defect-management.md) for diagnosis evidence and closure.
+Ensure every confirmed defect has a requirement-linked repository record.
+After two unsuccessful submitted corrections, stop further corrections pending an authorized investigation.
+Assign a fresh investigator when appropriate.
+Close defects only after independent review, retest, and applicable security approval.
 Keep failed, blocked, and unexecuted checks visible in the handoff.
 Use the project's recorded approval and integration policy for final acceptance.
 An agent may approve only changes authored by another agent.

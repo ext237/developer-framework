@@ -89,6 +89,10 @@
     "administration": {
       "applicable": false,
       "reason": "The source catalog does not operate a deployed application; maintenance guidance is in maintenance/README.md."
+    },
+    "api_guide": {
+      "applicable": false,
+      "reason": "The framework is a source catalog and does not provide or consume an application API."
     }
   },
   "dependency_sources": [],

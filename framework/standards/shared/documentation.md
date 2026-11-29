@@ -15,6 +15,7 @@ Paths below are relative to the installed project root.
 | Implementation tasks | `docs/tasks/` | Document writer |
 | QA cases and regression suites | `docs/qa/` | Writer drafts; QA refines and executes |
 | Security checks and findings | `docs/security/` | Writer drafts; security refines and executes |
+| Permanent defect records | `docs/defects/` | Finding owner creates; assigned roles append; supervisor closes |
 | Agent instructions | `standards/agents/` | Supervisor coordinates setup |
 | Reusable checkers | `standards/shared/tools/` | Supervisor selects them for each assigned role |
 | Shared guidance and templates | `standards/shared/` | Supervisor coordinates setup |
@@ -39,6 +40,9 @@ For example, `req-rep-0001-invoice-report.md` describes a Reports requirement.
 Define `REP` as Reports in the documentation index.
 
 Use uppercase permanent IDs inside documents, such as `REQ-REP-0001`.
+Use the requirement-linked defect exception defined in [defect management](defect-management.md).
+For example, `REQ-SEC-0012_DEF-001` uses filename `req-sec-0012_def-001-unauthorized-task-modification.md`.
+Keep the allocated defect filename and ID stable.
 Use `REQ`, `TASK`, `QA`, and `SEC` for the four document types.
 Allocate an unused number within each type and area.
 Check pending assignments before reserving an ID when writers work concurrently.
@@ -92,6 +96,7 @@ Continue work that does not depend on that decision.
 - [Requirement](templates/requirement.md) defines lasting feature behavior.
 - [Implementation task](templates/implementation-task.md) defines a bounded coding assignment.
 - [QA](templates/qa.md) defines functional checks and regression coverage.
+- [Defect](templates/defect.md) preserves the requirement-linked investigation and correction history.
 - [Security](templates/security.md) defines applicable risks and security checks.
 
 Replace template prompts with project facts. Record a reason when a section is not applicable.

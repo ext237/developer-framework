@@ -13,6 +13,11 @@ Use explicit applicability reasons for excluded sections.
 - Documentation: Links to applicable installation, user, administrator, and contributor guides.
 - License and support: Project license, support channel, and security reporting link.
 
+## API guide
+
+Use the [API guide template](api-guide.md) when the project provides or consumes APIs.
+Link the guide and applicable contract versions from the README.
+
 ## INSTALL.md
 
 - Requirements: Runtime, operating system, database, tools, versions, and required dependencies.

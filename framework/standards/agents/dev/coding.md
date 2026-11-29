@@ -42,6 +42,9 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 
 ## Design and boundaries
 
+Follow [architecture boundaries](../../shared/architecture-boundaries.md) for approved internal dependency rules.
+Use the selected language analyzer to check prohibited dependencies and cycles.
+
 1. Separate external input handling from domain decisions.
 2. Keep protected operations behind an approved authorization boundary.
 3. Validate values before the trusted service uses them.
@@ -54,6 +57,11 @@ Stop and request a decision if two mandatory requirements cannot both be met.
 10. Apply exact parameter rules from the active language guide.
 
 ## Correctness and failure behavior
+
+Implement durable solutions at their authoritative source.
+Do not introduce temporary application-code workarounds, duplicate control paths, or speculative fixes.
+Escalate unresolved causes or constraints instead of weakening the design.
+Follow [defect management](../../shared/defect-management.md) for evidence-led correction.
 
 1. State the expected result before implementation.
 2. Define behavior for invalid, missing, denied, stale, and duplicate requests.

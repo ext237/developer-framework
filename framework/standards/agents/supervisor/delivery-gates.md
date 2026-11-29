@@ -35,13 +35,21 @@ Names alone do not establish independence.
 12. Verify changed installation and user procedures against actual behavior.
 13. Confirm that approved test criteria and independent test ownership remain intact.
 14. Confirm required browser, accessibility, and scanner results for the tested revision.
-15. Obtain the configured independent approvals before acceptance.
+15. Confirm applicable rule IDs and actual verification evidence.
+16. Confirm uncovered mandatory requirements and independent review dispositions.
+17. Confirm applicable test integrity and architecture boundary verification.
+18. Confirm applicable settings, observability, API compatibility, and release evidence.
+19. Obtain the configured independent approvals before acceptance.
 
 A required failed, blocked, or unexecuted check prevents acceptance.
 Apply the controlled writing policy to correct wording without a new product approval.
 Report draft and incomplete documents as exempt from controlled writing checks.
 Do not accept draft or incomplete documents as development or acceptance authority.
 Record findings with file, requirement, or case references.
+For confirmed defects, verify the permanent record and append-only attempt history.
+Run the applicable defect record checker and review actual results.
+Follow [defect management](../../shared/defect-management.md).
+Block acceptance for applicable unresolved material defects or missing independent closure evidence.
 Preserve required controls while resolving failures.
 Routine work may continue while unrelated findings await decisions.
 

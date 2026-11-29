@@ -46,10 +46,13 @@ Reuse recorded authorization and unchanged review evidence. Repeat affected chec
 3. Confirm that names, contracts, documentation, and scope remain consistent.
 4. Review authorization and data disclosure boundaries for protected features.
 5. Compare test cases with the approved success and failure requirements.
-6. Record findings in a PR comment with a precise file or test reference.
-7. Block acceptance while a material finding remains open.
-8. Require a regression test when a defect receives a code fix.
-9. Repeat affected checks after the fix changes the final commit.
+6. Record confirmed defects in their permanent requirement-linked repository records.
+7. Link each PR finding to its record and precise file or test reference.
+8. Block acceptance while a material finding remains open.
+9. Require a regression test when a defect receives a code fix.
+10. Repeat affected checks after the fix changes the final commit.
+
+Follow [defect management](../../shared/defect-management.md) for attempt history and supervisor closure.
 
 ## Merge and release
 
@@ -65,6 +68,9 @@ Reuse recorded authorization and unchanged review evidence. Repeat affected chec
 10. Block acceptance when required applicable tests or QA have not passed.
 
 ## Release, migration, and recovery
+
+Follow [release lifecycle](../../shared/release-lifecycle.md) for application and API versions, build evidence, and deployment compatibility.
+Use [incident management](../../shared/incident-management.md) for production failure intake and authorized recovery.
 
 1. Identify database and API compatibility changes before release.
 2. Check forward and backward migration behavior with representative data.

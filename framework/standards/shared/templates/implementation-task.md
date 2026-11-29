@@ -12,6 +12,8 @@ Do not use these documents as development or acceptance authority until status a
 ## Scope
 
 Link parent requirements and acceptance criteria.
+For a correction task, link the permanent defect ID, record path, and full prior history.
+Record the assigned investigation scope and independent verification owners.
 State one testable result, allowed files, and relevant role guidance.
 Record the assignment types and required skills from the skill catalog.
 Record the explicit skill invocation, approved source revision, and installed paths.
@@ -21,6 +23,9 @@ Record the explicit skill invocation, approved source revision, and installed pa
 List prerequisites and decisions required before implementation.
 Record the reviewed QA and security case revisions, independent test owners, and planned executable test paths.
 Record pre-change test results when practical.
+For independent acceptance tests, record the approved baseline and expected failure reason.
+Record changed test, fixture, runner, and criteria paths for integrity review.
+Identify applicable architecture, settings, operational, and release requirements.
 
 ## Work estimate
 

@@ -18,6 +18,11 @@ Keep execution requirements proportional to the affected behavior.
 
 | Category | Select when |
 | --- | --- |
+| Test integrity | Tests, fixtures, runner configuration, acceptance criteria, or verification scope change; final acceptance |
+| Architecture boundaries | Imports, module definitions, service registration, storage boundaries, or architecture policy change |
+| Configuration and settings | Configuration keys, settings scope, storage, permissions, or interface behavior change |
+| Observability | Monitoring, diagnostics, alerts, or operational resource budgets change |
+| Release compatibility | Application versions, API contracts, migrations, build or deployment behavior change |
 | Functional tests | Behavior changes or an existing regression suite covers the change |
 | Type and static analysis | Supported source types change |
 | Formatting and lint | Applicable code changes |
@@ -27,6 +32,7 @@ Keep execution requirements proportional to the affected behavior.
 | Secret scanning | Proposed files or changes could contain credentials or private values |
 | Dependency review | Dependencies change or the project policy requires refreshed advisory checks |
 | Documentation | Requirements, comments, or instructions change |
+| Defect record verification | New or changed defect records; inspect prior history and unresolved applicable defects |
 | Repository documentation | Installation, user behavior, operations, dependencies, licensing, or release content changes |
 | Skill selection and activation | A required skill applies to the assigned work |
 
@@ -35,6 +41,10 @@ A small change may use focused tests. Expand coverage for shared code, access ru
 An unavailable tool remains BLOCKED when its check is required.
 
 For each selected check, record its owner, tool, command, working directory, execution environment, and expected evidence.
+Use [machine-verifiable standards](../../shared/verification-rules.md) to link mapped rules to selected checks.
+Record the applicable rule IDs, limitations, and remaining independent review.
+Keep unmapped mandatory requirements in the approved plan.
+Do not treat catalog validation as execution evidence.
 Reuse verified setup records until a relevant tool, environment, permission, or policy changes.
 Define who reviews findings and grants final approval.
 Retain the project's human approval policy for new dependencies and security exceptions.

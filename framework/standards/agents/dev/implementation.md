@@ -13,6 +13,16 @@ Read dependency guidance when adding, updating, or installing components.
 Use [shared documentation](../../shared/documentation.md) for prose and comments.
 Setup resolves source-root references to the selected installed guides.
 
+## Defect correction
+
+Read [defect management](../../shared/defect-management.md) and load the defect-diagnosis skill for a correction assignment.
+Read the complete defect history before each attempt.
+Record evidence of the cause and the proposed correction before changing application code.
+Do not change code to conceal symptoms or satisfy a test without correcting the cause.
+Stop after two unsuccessful submitted corrections until the supervisor authorizes another investigation.
+Append the attempt and execution evidence to the permanent defect record.
+Do not close your own defect.
+
 ## Implement
 
 Record task IDs, source revisions, starting revision, and allowed files.

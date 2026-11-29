@@ -50,7 +50,7 @@ Resume there after side questions or a new session.
 
 Use the same setup questionnaire and installation plan as for a new project, but begin with the existing project's evidence.
 
-1. Read existing `AGENTS.md`, local contributor instructions, layouts, language versions, formatter and linter settings, dependencies, build and test commands, and Git or release controls.
+1. Read existing `AGENTS.md` and local contributor instructions. Inspect layouts, language versions, formatter settings, linter settings, and dependencies. Inspect build commands, test commands, and Git or release controls.
 2. Compare existing practices with applicable framework guidance. Preserve working platform-specific conventions, required filenames, public contracts, and current approval restrictions.
 3. Identify only the missing or useful guidance. Include the exact proposed file changes, overlaps with existing instructions, and any risks in the installation plan. Recommend gradual improvements for inconsistent legacy code, not a wholesale rewrite.
 4. Obtain approval for the plan before copying or editing files. Merge selected guidance with existing `AGENTS.md` deliberately; do not overwrite project policy or tooling by default.
@@ -82,9 +82,10 @@ Install selected resources under the target's `standards/`.
 | Selection or responsibility | Sources to select |
 | --- | --- |
 | Every project | shared/agent-security.md and supervisor coordination instructions |
+| Defect reporting, investigation, or correction | shared/defect-management.md, shared/templates/defect.md, and shared/tools/check_defect_records.py |
 | Document writing or review | shared/documentation.md and applicable shared/templates/ |
 | Repository documentation | shared/repository-documentation.md, shared/templates/repository-documents.md, shared/templates/repository-documentation-plan.json, shared/tools/check_repository_documentation.py |
-| doc-writer | agents/doc-writer/AGENTS.md and the four document templates |
+| doc-writer | agents/doc-writer/AGENTS.md and applicable document templates |
 | dev | agents/dev/AGENTS.md, agents/dev/environment-preflight.md, and agents/dev/implementation.md |
 | qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
 | security | agents/security/AGENTS.md, security-test-setup.md, and templates/security.md |
@@ -95,13 +96,19 @@ Install selected resources under the target's `standards/`.
 | Implementation or code review | agents/dev/coding.md and shared/performance.md |
 | Protected operations or trust boundaries | agents/dev/security.md and agents/security/review.md |
 | Diagnostics or audit records | agents/dev/logging.md |
-| Functional testing and regression | agents/qa/testing.md |
+| Functional testing and regression | agents/qa/testing.md, shared/test-integrity.md, shared/templates/test-coverage-finding.md |
+| Architecture boundary enforcement | shared/architecture-boundaries.md, shared/templates/component-boundaries.md |
+| Configuration and settings | shared/configuration-settings.md, shared/templates/settings-registry.md |
+| Operational monitoring | shared/observability.md |
+| Production incident intake | shared/incident-management.md, shared/templates/incident.md |
+| Application and API release lifecycle | shared/release-lifecycle.md, shared/templates/api-guide.md when applicable |
 | Browser-based web QA | agents/qa/browser-testing.md, agents/qa/browser-test-setup.md, shared/accessibility.md |
 | Dynamic web security | agents/security/security-test-setup.md and agents/security/review.md |
 | User-facing output | shared/accessibility.md and applicable interface technology guides |
 | External components or dependency inventory | shared/dependencies.md |
 | Writing and terminology | shared/general-writing.md, shared/technical-writing.md, and shared/technical-terms.md |
 | Skill selection | shared/skill-routing.md, shared/skill-catalog.json, and shared/tools/check_skills.py |
+| Rule traceability | shared/verification-rules.md, selected entries from shared/verification-catalog.json, shared/tools/check_verification_catalog.py |
 | Selected mechanical checks | shared/tools/README.md and only the required checker scripts and helper dependencies |
 | Integration or release | agents/supervisor/integration.md |
 | Architecture or public-contract decisions | shared/templates/architecture-decision.md |
@@ -155,6 +162,10 @@ Record dependency inventory sources, generator commands, and the selected output
 Use the repository-documentation skill to create or reconcile the required documents.
 Verify actual installation and user instructions before completing the applicable setup gate.
 Record approved document paths in the questionnaire and installed documentation guide.
+Record the defect record directory, defaulting to `docs/defects/`, and its write owners.
+Select the defect-diagnosis skill for applicable development and review assignments.
+Record the allocation and handoff procedure for permanent defect records.
+Preserve records and approved restricted evidence during adoption.
 Present the selected files, existing-file changes, required tools, and verification plan for approval.
 Record approval against the exact plan revision.
 After manual edits, revalidate affected decisions and obtain approval for material plan changes before installing.
@@ -169,6 +180,31 @@ Use the [browser QA standard](framework/standards/agents/qa/browser-testing.md) 
 Follow its [setup procedure](framework/standards/agents/qa/browser-test-setup.md).
 Install only approved tools and use isolated application targets.
 Verify a real smoke test, accessibility scan, and applicable scanner run before marking setup complete.
+
+## Configure rule traceability
+
+Use the [machine-verifiable standards policy](framework/standards/shared/verification-rules.md).
+Select mapped rules for installed guidance and retain their permanent IDs.
+Create the installed catalog from the approved source revision.
+Rewrite source and tool paths to their approved installed locations.
+Keep exact source anchors valid when tailoring installed guidance.
+Record any changed rule meaning as a project-approved exception or extension.
+Do not include source-only documents or uninstalled tool references.
+Keep uncovered mandatory requirements in the verification plan.
+Run the catalog checker against the installed catalog without the source-only full-inventory option.
+Record applicable rule IDs and actual check evidence in the project plan.
+
+## Configure architecture and operational standards
+
+Record approved component dependency boundaries, native analyzer coverage, and applicable dynamic checks.
+Define configuration scopes, the settings registry, approved storage, and discoverable interface destinations.
+Select the settings-design skill for applicable settings work.
+Record monitoring targets, resource limits, access restrictions, retention, and approved alert owners.
+Select the incident-intake skill and a restricted incident evidence location when production support applies.
+Record application and API version sources, compatibility policy, and documentation locations.
+Select only applicable release, migration, and operational checks.
+Record the approved test baseline and change-detection scope for independent test integrity review.
+Do not claim an unimplemented checker or unexecuted review passed.
 
 ## Configure verification
 

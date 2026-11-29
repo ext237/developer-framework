@@ -19,5 +19,7 @@ Use `asd-ste100` when drafting or revising QA procedures.
 7. Record the tested revision, case revision, commands, and observed results.
 8. Use the approved execution statuses.
 9. Report defects and unexecuted checks.
+   Follow `shared/defect-management.md` for permanent IDs and records.
+   Append retest outcomes to the corresponding attempt.
 10. Update coverage and regression links.
 11. Send the evidence to the supervisor.

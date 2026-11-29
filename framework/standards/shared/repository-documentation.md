@@ -28,6 +28,7 @@ Do not create empty placeholder documents.
 | Security reporting | `SECURITY.md` | Projects with reportable security issues |
 | User guide | `docs/user-guide/README.md` | Projects with user-facing behavior |
 | Administration guide | `docs/administration/README.md` | Projects with operational or administrative duties |
+| API guide | `docs/api/README.md` | Projects that provide or consume APIs |
 
 The owner must select the project license. Never choose or change licensing terms on the owner's behalf.
 For a private project, use the approved private-use terms.
@@ -37,6 +38,9 @@ Preserve required upstream copyright and license text.
 
 Use the [document outlines](templates/repository-documents.md) to create the applicable files.
 Keep the README concise. Link to installation, user, contributor, security, and license documentation as applicable.
+Record the application release version and status.
+For projects that provide or consume APIs, document the applicable contract versions and link the API guide.
+Follow [release lifecycle](release-lifecycle.md) for version, compatibility, and API documentation rules.
 State supported environments, prerequisites, and a quick start.
 Make the full installation procedure reproducible from a clean approved environment.
 Document configuration, environment variable names, database setup, build steps, test commands, and removal or recovery where applicable.

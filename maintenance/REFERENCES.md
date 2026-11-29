@@ -214,3 +214,14 @@ The framework is inspired by ASD-STE100. The references do not establish formal 
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [OpenAI skill evaluation guidance](https://developers.openai.com/blog/eval-skills)
+
+## Settings and operational lifecycle references
+
+- Android settings patterns: https://developer.android.com/design/ui/mobile/guides/patterns/settings
+- Apple settings guidance: https://developer.apple.com/design/human-interface-guidelines/settings
+- GOV.UK tabs: https://design-system.service.gov.uk/components/tabs/
+- W3C accessible tabs pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
+- OpenTelemetry signals and sampling: https://opentelemetry.io/docs/concepts/signals/ and https://opentelemetry.io/docs/concepts/sampling/
+- Semantic Versioning 2.0.0: https://semver.org/spec/v2.0.0.html
+
+These sources support general design concepts. The framework requirements and procedures are independently authored.

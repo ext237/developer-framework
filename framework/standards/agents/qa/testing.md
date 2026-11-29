@@ -35,10 +35,22 @@ Security owns independent executable security checks and scanner configuration.
 The developer owns implementation unit tests and assigned integration tests.
 The implementer must not edit independent acceptance tests without separate authorization and independent review.
 Do not remove an expected result or change a fixture to conceal a defect.
-Test the pre-change behavior where practical.
+Write the applicable independent tests before feature implementation where practical.
+Run them against the pre-change application and record the expected failure.
+Confirm that the failure is caused by missing or incorrect behavior, not missing prerequisites.
+Run the same approved tests after implementation and require the expected passing results.
+For a defect, establish a regression case that detects the original failure where practical.
 Confirm that an expected failure results from missing behavior, not a broken test setup.
 Record a reason when a pre-change execution is not practical.
 Additional cases can be added when review identifies a coverage gap.
+
+## Test integrity and reliability
+
+Follow the [test integrity standard](../../shared/test-integrity.md).
+Use deterministic change detection before independent test review.
+Review changed tests, fixtures, runner configuration, and acceptance criteria against the approved baseline.
+Create linked coverage-gap work when the tests do not adequately detect incorrect behavior.
+Do not treat a passing rerun as proof that an intermittent failure was corrected.
 
 ## 2. Required task plan
 
@@ -186,11 +198,16 @@ An unavailable required runner is not a passing test.
 3. Record each command, runner, execution time, exit code, and evidence.
 4. Use PASS, FAIL, BLOCKED, or NOT RUN for individual execution records.
 5. Set the acceptance gate to FAIL when required test evidence is missing.
-6. Create a blocking PR finding for a defect in the current PR.
-7. Create a linked Issue when the defect needs separate work.
-8. Add a regression test for each corrected defect.
-9. Rerun affected tests against the new final commit.
-10. Require an independent reviewer for acceptance.
+6. Create a permanent requirement-linked repository record for every confirmed defect.
+7. Create a blocking PR finding for a defect in the current PR and link its record.
+8. Create a linked Issue when the defect needs separate work.
+9. Add a regression test for each corrected defect.
+10. Rerun affected tests against the new final commit.
+11. Require an independent reviewer for acceptance.
+
+Follow [defect management](../../shared/defect-management.md) for ID allocation, attempt history, escalation, retest, and independent closure.
+Append each retest result to the same defect and attempt.
+Do not create a new defect for each failed correction.
 
 Human QA records its own outcome.
 Automated QA cannot replace required human review.

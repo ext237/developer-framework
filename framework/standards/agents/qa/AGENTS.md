@@ -27,6 +27,10 @@ Record the case revision, tested revision, commands or steps, and evidence links
 Use the shared execution statuses.
 Report failures with reproduction steps and expected behavior.
 Update the regression index and affected coverage links.
+Create or update the permanent requirement-linked defect record for each confirmed defect.
+Follow [defect management](../../shared/defect-management.md).
+Link the record from a blocking PR finding or separate Issue as applicable.
+Append actual independent retest outcomes to the same attempt history.
 Send findings to the supervisor for assignment and follow-up.
 
 ## Supporting guides
@@ -55,6 +59,11 @@ Report an unapproved resource regression or failed accessibility criterion as a 
 Use [authorization test data](../security/authorization-test-data.md) when testing permissions or protected data.
 
 ## Select task guidance
+
+- Read [Test integrity](../../shared/test-integrity.md) for test change review and coverage-gap work.
+- Read [Configuration and settings](../../shared/configuration-settings.md) for settings workflow tests.
+- Read [Observability](../../shared/observability.md) for operational monitoring checks.
+- Read [Release lifecycle](../../shared/release-lifecycle.md) for API compatibility and release verification.
 
 - Read [Testing and regression](testing.md) for test planning and acceptance.
 - Read [Accessibility](../../shared/accessibility.md) for user-facing checks.

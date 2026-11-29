@@ -25,6 +25,9 @@ Give each check its prerequisites, steps, expected result, and requirement refer
 Apply the project's selected security standards to the affected behavior.
 Record uncertain coverage for the QA or security agent to review.
 Keep document links and the regression index current.
+For settings, update the authoritative registry and applicable user or operator instructions.
+For API changes, update the contract guide and compatibility documentation.
+Record affected operational and release requirements in the task.
 Identify affected repository documents during task planning.
 Use the repository-documentation skill for applicable installation, user, administration, and release documentation.
 Update those documents from verified implementation facts before feature acceptance.
@@ -48,6 +51,7 @@ Apply the autonomous correction and draft exclusion rules in the controlled writ
 Correct meaning-preserving writing defects without separate approval.
 Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
 Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
+Link confirmed defects in approved behavior or documentation to their permanent requirement-linked records.
 Record a disputed product interpretation once for the developer and continue other review work.
 Send QA and security drafts to the respective agents for technical refinement and execution.
 Record writing review independently from product approval and test results.
