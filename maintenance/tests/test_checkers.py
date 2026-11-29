@@ -66,6 +66,42 @@ class CheckerTests(unittest.TestCase):
         self.assertTrue(any("em dash" in item for item in failures))
         self.assertTrue(any("heading level" in item for item in failures))
 
+    def test_controlled_checker_reports_drafts_as_exempt(self) -> None:
+        """Report explicit status markers without a false pass."""
+        bad = " ".join(["Check"] + ["the"] * 30) + ".\n"
+        fixtures = {
+            "draft-status.md": "# Test\n\n" + bad,
+            "metadata.md": "# Test\n\n**Status:** DRAFT for review.\n\n" + bad,
+            "yaml.md": "---\nstatus: incomplete\n---\n# Test\n\n" + bad,
+            "title.md": "# Test (Draft)\n\n" + bad,
+        }
+        folder = self.root / "incomplete"
+        folder.mkdir()
+        fixtures["incomplete/source.md"] = "# Test\n\n" + bad
+        for name, content in fixtures.items():
+            with self.subTest(name=name):
+                path = self.save(name, content)
+                result = run(sys.executable, str(DOC), str(path), "--json")
+                data = json.loads(result.stdout)
+                self.assertEqual(result.returncode, 0)
+                self.assertEqual(data["status"], "EXEMPT")
+                self.assertEqual(data["checked_files"], 0)
+                self.assertEqual(len(data["exempt_files"]), 1)
+
+    def test_controlled_checker_does_not_exempt_approved_text(self) -> None:
+        """Reject defects when Draft is only mentioned in the body."""
+        bad = " ".join(["Check"] + ["the"] * 30) + ".\n"
+        path = self.save("approved.md", "# Test\n\n**Status:** Approved.\n\n## Draft handling\n\n**Status:** Draft.\n\n" + bad)
+        draft = self.save("draft.md", "# Test\n\n" + bad)
+        result = run(sys.executable, str(DOC), str(path), str(draft), "--json")
+        self.assertEqual(result.returncode, 1)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["checked_files"], 1)
+        self.assertEqual(len(data["exempt_files"]), 1)
+        path.write_text("# Test\n\n**Status:** Draft.\n\n" + bad, encoding="utf-8")
+        result = run(sys.executable, str(DOC), str(path), "--profile", "general", "--json")
+        self.assertEqual(json.loads(result.stdout)["checked_files"], 1)
+
     def test_document_checker_reports_empty_scope(self) -> None:
         """Do not report success when no Markdown files were checked."""
         path = self.root / "empty"
