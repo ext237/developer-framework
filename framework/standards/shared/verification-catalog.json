@@ -462,6 +462,10 @@
     {
       "path": "framework/skills/ui-hierarchy-treemap/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-horizontal-dendrogram/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [

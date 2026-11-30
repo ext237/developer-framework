@@ -303,6 +303,12 @@
       "source": "framework/skills/ui-hierarchy-treemap/SKILL.md",
       "source_only": false,
       "design_group": "element/hierarchy"
+    },
+    {
+      "name": "ui-hierarchy-horizontal-dendrogram",
+      "source": "framework/skills/ui-hierarchy-horizontal-dendrogram/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
     }
   ],
   "required_by_assignment": {

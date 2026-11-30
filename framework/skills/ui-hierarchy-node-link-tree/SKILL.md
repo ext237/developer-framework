@@ -89,3 +89,7 @@ Check tree validation, forests, variable label lengths, overlap, endpoint alignm
 - [D3 link shapes](https://d3js.org/d3-shape/link)
 - [W3C: Complex images](https://www.w3.org/WAI/tutorials/images/complex/)
 - [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+## Optional compact horizontal variation
+
+For a lightweight dot-and-label diagram with curved links and a scrollable intrinsic-size canvas, select `ui-hierarchy-horizontal-dendrogram` instead of the card-based presentation. The compact variation is intended primarily for interactive architecture and hierarchy inspection and documents explicit limits on static reports. Neither skill automatically activates the other.
