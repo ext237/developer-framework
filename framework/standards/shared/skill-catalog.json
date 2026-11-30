@@ -147,6 +147,36 @@
       "source": "framework/skills/ui-badge-adaptive-position/SKILL.md",
       "source_only": false,
       "design_group": "element/badge"
+    },
+    {
+      "name": "ui-transition-page-content",
+      "source": "framework/skills/ui-transition-page-content/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/transition"
+    },
+    {
+      "name": "ui-disclosure-staggered-collection",
+      "source": "framework/skills/ui-disclosure-staggered-collection/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/disclosure"
+    },
+    {
+      "name": "ui-data-count-up",
+      "source": "framework/skills/ui-data-count-up/SKILL.md",
+      "source_only": false,
+      "design_group": "element/data"
+    },
+    {
+      "name": "ui-chart-bar-growth",
+      "source": "framework/skills/ui-chart-bar-growth/SKILL.md",
+      "source_only": false,
+      "design_group": "element/chart"
+    },
+    {
+      "name": "ui-chart-donut-reveal",
+      "source": "framework/skills/ui-chart-donut-reveal/SKILL.md",
+      "source_only": false,
+      "design_group": "element/chart"
     }
   ],
   "required_by_assignment": {

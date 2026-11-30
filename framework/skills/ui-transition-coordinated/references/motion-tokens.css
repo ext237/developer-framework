@@ -1,0 +1,40 @@
+/* Optional reference only. Merge approved values into existing project tokens.
+   Each skill has inline fallbacks and does not depend on this file. */
+:root {
+  --ui-motion-fast: 120ms;
+  --ui-motion-exit: 120ms;
+  --ui-motion-enter: 160ms;
+  --ui-motion-indicator: 180ms;
+  --ui-motion-page: 180ms;
+  --ui-motion-layout: 240ms;
+  --ui-motion-chart: 450ms;
+  --ui-motion-data: 500ms;
+  --ui-motion-donut: 550ms;
+  --ui-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --ui-ease-out: cubic-bezier(0, 0, .2, 1);
+  --ui-ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ui-stagger-label: 30ms;
+  --ui-stagger-cap: 300ms;
+  --ui-stagger-item: 35ms;
+  --ui-stagger-item-cap: 240ms;
+  --ui-stagger-bar: 30ms;
+  --ui-stagger-bar-cap: 180ms;
+  --ui-hover-scale: 1.06;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-motion-fast: 0ms;
+    --ui-motion-exit: 0ms;
+    --ui-motion-enter: 0ms;
+    --ui-motion-indicator: 0ms;
+    --ui-motion-page: 0ms;
+    --ui-motion-layout: 0ms;
+    --ui-motion-chart: 0ms;
+    --ui-motion-data: 0ms;
+    --ui-motion-donut: 0ms;
+    --ui-stagger-label: 0ms;
+    --ui-stagger-item: 0ms;
+    --ui-stagger-bar: 0ms;
+    --ui-hover-scale: 1;
+  }
+}

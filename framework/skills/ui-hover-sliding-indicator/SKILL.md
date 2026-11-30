@@ -26,3 +26,49 @@ In the second sidebar recording, one full-width translucent highlight with thin 
 
 Move across adjacent and nonadjacent rows, group gaps, and rows of different heights. Test pointer exit, reentry, rapid reversals, scrolling, resize, zoom, keyboard focus, touch, selection independence, and reduced motion. Verify that the same indicator moves and that row content, focus, and hit areas remain stationary.
 Record observed results through the approved project verification process.
+
+## Suggested CSS implementation
+
+These values are starting points, not timings measured from the recording. Reuse existing project tokens if available; the fallback values shown keep this example independently usable. The examples are reference patterns, not a requirement to copy selectors or add dependencies. Prefer CSS transitions and keyframes for visual motion. Use application code only for state, data, geometry, or capabilities CSS cannot reliably provide. Do not use `transition: all`.
+
+**Timing and defaults:** 180 ms, decelerate curve; 1px edge borders.
+
+**Integration:** Render one aria-hidden indicator in a positioned scrolling region. Set --ui-hover-y and --ui-hover-size from the currently hovered row relative to that region, and set data-hovering only while an eligible row is hovered. Provide initial geometry before revealing.
+
+```css
+.ui-hover-track { position: relative; isolation: isolate; }
+.ui-hover-indicator {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  box-sizing: border-box;
+  block-size: var(--ui-hover-size, 2.75rem);
+  transform: translateY(var(--ui-hover-y, 0px));
+  background: var(--ui-hover-bg, rgb(128 128 128 / 18%));
+  border-block: var(--ui-hover-edge-width, 1px) solid
+    var(--ui-hover-edge, rgb(128 128 128 / 35%));
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (hover: hover) {
+  .ui-hover-track[data-hovering="true"] .ui-hover-indicator {
+    opacity: 1;
+    transition: transform var(--ui-motion-indicator, 180ms)
+        var(--ui-ease-out, cubic-bezier(0, 0, .2, 1)),
+      block-size var(--ui-motion-indicator, 180ms)
+        var(--ui-ease-out, cubic-bezier(0, 0, .2, 1));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-hover-track[data-hovering="true"] .ui-hover-indicator { transition: none; }
+}
+```
+
+For fixed-height rows, derive position from the row index. For variable rows, update bounds on pointer entry and relevant layout changes; do not animate coordinates in JavaScript.
+
+## CSS references
+
+- [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
+- [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)

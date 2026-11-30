@@ -27,3 +27,42 @@ The implementation procedure below is a reusable interpretation, not a claim abo
 
 Test selection across nonadjacent items, rapid changes, keyboard activation, resize, zoom, contrast, and reduced motion. Verify the highlight follows actual selection.
 Record observed results through the approved project verification process. See [W3C reduced motion guidance](https://www.w3.org/WAI/WCAG22/Techniques/css/C39).
+
+## Suggested CSS implementation
+
+These values are starting points, not timings measured from the recording. Reuse existing project tokens if available; the fallback values shown keep this example independently usable. The examples are reference patterns, not a requirement to copy selectors or add dependencies. Prefer CSS transitions and keyframes for visual motion. Use application code only for state, data, geometry, or capabilities CSS cannot reliably provide. Do not use `transition: all`.
+
+**Timing and defaults:** 240 ms, standard curve; radius 10px.
+
+**Integration:** Use a positioned rail with one decorative indicator, aria-hidden=true. Provide --ui-selected-y and --ui-selected-size as measured lengths or deterministic grid geometry, and an actual adjacent rail if selected. Keep semantic selection on the control.
+
+```css
+.ui-selection-track { position: relative; isolation: isolate; }
+.ui-selection-indicator {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--ui-selected-size, 2.75rem);
+  transform: translateY(var(--ui-selected-y, 0px));
+  background: var(--ui-selected-bg, #e5e7eb);
+  border-start-start-radius: var(--ui-selection-radius, 10px);
+  border-end-start-radius: var(--ui-selection-radius, 10px);
+  pointer-events: none;
+  z-index: -1;
+  transition: transform var(--ui-motion-layout, 240ms)
+      var(--ui-ease-standard, cubic-bezier(.2, 0, 0, 1)),
+    block-size var(--ui-motion-layout, 240ms)
+      var(--ui-ease-standard, cubic-bezier(.2, 0, 0, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-selection-indicator { transition: none; }
+}
+```
+
+Match the adjacent rail background, and join the edges with no gap. For variable row geometry, use a ResizeObserver and existing state to update the CSS variables; CSS performs the movement. Use logical axis alternatives for nonvertical layouts.
+
+## CSS references
+
+- [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
+- [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)

@@ -27,3 +27,36 @@ The implementation procedure below is a reusable interpretation, not a claim abo
 
 Test expansion and collapse with pointer, keyboard, and touch; verify focus, current destination, narrow layout, rapid toggles, and reduced motion.
 Record observed results through the approved project verification process. See [W3C reduced motion guidance](https://www.w3.org/WAI/WCAG22/Techniques/css/C39).
+
+## Suggested CSS implementation
+
+These values are starting points, not timings measured from the recording. Reuse existing project tokens if available; the fallback values shown keep this example independently usable. The examples are reference patterns, not a requirement to copy selectors or add dependencies. Prefer CSS transitions and keyframes for visual motion. Use application code only for state, data, geometry, or capabilities CSS cannot reliably provide. Do not use `transition: all`.
+
+**Timing and defaults:** 240 ms, standard curve; compact 4rem, expanded 16rem.
+
+**Integration:** Set data-expanded on the sidebar from the real toggle state; update aria-expanded on its button. The parent layout must permit the width change. Hide optional interactive content with normal state management, not opacity alone.
+
+```css
+.ui-sidebar {
+  --ui-nav-compact: 4rem;
+  --ui-nav-expanded: 16rem;
+  inline-size: var(--ui-nav-compact);
+  flex: none;
+  transition: inline-size var(--ui-motion-layout, 240ms)
+    var(--ui-ease-standard, cubic-bezier(.2, 0, 0, 1));
+}
+.ui-sidebar[data-expanded="true"] {
+  inline-size: var(--ui-nav-expanded);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-sidebar { transition: none; }
+}
+```
+
+Use a fixed-size rail or an overlay alternative when changing width would disrupt the main layout. No JavaScript animation loop is needed.
+
+## CSS references
+
+- [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
+- [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)

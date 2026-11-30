@@ -26,3 +26,40 @@ The implementation procedure below is a reusable interpretation, not a claim abo
 
 Test compact and expanded modes, keyboard traversal, accessible names, text zoom, long labels, touch, and rapid reversal.
 Record observed results through the approved project verification process. See [W3C reduced motion guidance](https://www.w3.org/WAI/WCAG22/Techniques/css/C39).
+
+## Suggested CSS implementation
+
+These values are starting points, not timings measured from the recording. Reuse existing project tokens if available; the fallback values shown keep this example independently usable. The examples are reference patterns, not a requirement to copy selectors or add dependencies. Prefer CSS transitions and keyframes for visual motion. Use application code only for state, data, geometry, or capabilities CSS cannot reliably provide. Do not use `transition: all`.
+
+**Timing and defaults:** 160 ms, decelerate curve; 4px optional travel.
+
+**Integration:** Use this example for noninteractive label wrappers. Update data-expanded from state; retain each control's accessible name in compact mode.
+
+```css
+.ui-sidebar-label {
+  opacity: 0;
+  translate: var(--ui-label-travel, 4px) 0;
+  visibility: hidden;
+}
+.ui-sidebar[data-expanded="true"] .ui-sidebar-label {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  transition: opacity var(--ui-motion-enter, 160ms)
+      var(--ui-ease-out, cubic-bezier(0, 0, .2, 1)),
+    translate var(--ui-motion-enter, 160ms)
+      var(--ui-ease-out, cubic-bezier(0, 0, .2, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-sidebar-label { translate: none; }
+  .ui-sidebar[data-expanded="true"] .ui-sidebar-label { transition: none; }
+}
+```
+
+For interactive details, use native hidden/inert or conditional rendering as appropriate; never rely on a visual effect to manage focus.
+
+## CSS references
+
+- [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
+- [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)

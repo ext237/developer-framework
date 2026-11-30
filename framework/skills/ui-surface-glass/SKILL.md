@@ -26,3 +26,41 @@ The second sidebar uses a translucent dark surface over a blue and purple backgr
 
 Test against representative light, dark, and high-detail backgrounds. Check contrast, focus indicators, fallback without backdrop-filter, forced colors, responsive layout, and rendering performance. Verify that content opacity is unaffected.
 Record observed results through the approved project verification process.
+
+## Suggested CSS implementation
+
+These values are starting points, not timings measured from the recording. Reuse existing project tokens if available; the fallback values shown keep this example independently usable. The examples are reference patterns, not a requirement to copy selectors or add dependencies. Prefer CSS transitions and keyframes for visual motion. Use application code only for state, data, geometry, or capabilities CSS cannot reliably provide. Do not use `transition: all`.
+
+**Timing and defaults:** Static surface; no motion. Suggested dark tint 65%, backdrop blur 12px, border 1px.
+
+**Integration:** Set an opaque theme background first; enhance only where backdrop-filter is supported. Verify actual text and control contrast for each background.
+
+```css
+.ui-glass {
+  background: var(--ui-glass-fallback, #182433);
+  color: var(--ui-glass-text, #fff);
+  border: var(--ui-glass-border-width, 1px) solid
+    var(--ui-glass-border, rgb(255 255 255 / 18%));
+  border-radius: var(--ui-glass-radius, 12px);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .ui-glass {
+    background: var(--ui-glass-tint, rgb(24 36 51 / 65%));
+    backdrop-filter: blur(var(--ui-glass-blur, 12px));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ui-glass { background: var(--ui-glass-fallback, #182433); backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .ui-glass { background: Canvas; color: CanvasText; border-color: CanvasText; backdrop-filter: none; }
+}
+```
+
+The transparency preference is an enhancement; preserve a project-level opaque option where browser support is absent. Never animate backdrop blur.
+
+## CSS references
+
+- [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
+- [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)

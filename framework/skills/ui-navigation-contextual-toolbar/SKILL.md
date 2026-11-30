@@ -27,3 +27,33 @@ The implementation procedure below is a reusable interpretation, not a claim abo
 
 Switch between destinations, including rapid changes; verify correct actions, focus, keyboard order, permissions, and immediate behavior with reduced motion.
 Record observed results through the approved project verification process. See [W3C reduced motion guidance](https://www.w3.org/WAI/WCAG22/Techniques/css/C39).
+
+## Suggested CSS implementation
+
+These values are starting points, not timings measured from the recording. Reuse existing project tokens if available; the fallback values shown keep this example independently usable. The examples are reference patterns, not a requirement to copy selectors or add dependencies. Prefer CSS transitions and keyframes for visual motion. Use application code only for state, data, geometry, or capabilities CSS cannot reliably provide. Do not use `transition: all`.
+
+**Timing and defaults:** 160 ms entry, decelerate curve; optional 4px travel.
+
+**Integration:** Render the authorized controls for the current route. Add the entry class only to newly mounted actions; keep shared actions stable. The default state is fully visible.
+
+```css
+.ui-toolbar-enter {
+  animation: ui-toolbar-in var(--ui-motion-enter, 160ms)
+    var(--ui-ease-out, cubic-bezier(0, 0, .2, 1)) backwards;
+}
+@keyframes ui-toolbar-in {
+  from { opacity: 0; translate: 0 var(--ui-toolbar-travel, 4px); }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-toolbar-enter { animation: none; }
+}
+```
+
+Render the actual action set immediately. Do not use setTimeout to make actions available.
+
+## CSS references
+
+- [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
+- [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)

@@ -26,3 +26,36 @@ The implementation procedure below is a reusable interpretation, not a claim abo
 
 Test pointer entry and exit, rapid movement, keyboard focus, touch, zoom, text clipping, and reduced motion. Verify the hit area remains stable.
 Record observed results through the approved project verification process. See [W3C reduced motion guidance](https://www.w3.org/WAI/WCAG22/Techniques/css/C39).
+
+## Suggested CSS implementation
+
+These values are starting points, not timings measured from the recording. Reuse existing project tokens if available; the fallback values shown keep this example independently usable. The examples are reference patterns, not a requirement to copy selectors or add dependencies. Prefer CSS transitions and keyframes for visual motion. Use application code only for state, data, geometry, or capabilities CSS cannot reliably provide. Do not use `transition: all`.
+
+**Timing and defaults:** 120 ms, decelerate curve; scale 1.06.
+
+**Integration:** Wrap the icon or optional text in .ui-enlarge-content. Keep the outer button dimensions and focus outline unchanged.
+
+```css
+.ui-enlarge-content {
+  display: inline-block;
+  transition: transform var(--ui-motion-fast, 120ms)
+    var(--ui-ease-out, cubic-bezier(0, 0, .2, 1));
+}
+@media (hover: hover) {
+  .ui-enlarge:not(:disabled):not([aria-disabled="true"]):hover
+  .ui-enlarge-content {
+    transform: scale(var(--ui-hover-scale, 1.06));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-enlarge-content { transition: none; transform: none !important; }
+}
+```
+
+Never scale the interactive hit area. Use the project spacing budget to prevent collisions.
+
+## CSS references
+
+- [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
+- [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
+- [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
