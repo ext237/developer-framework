@@ -20,6 +20,13 @@
   --ui-stagger-bar: 30ms;
   --ui-stagger-bar-cap: 180ms;
   --ui-hover-scale: 1.06;
+  --ui-tooltip-hover-delay: 300ms;
+  --ui-tooltip-warm-period: 500ms;
+  --ui-tooltip-enter: 120ms;
+  --ui-tooltip-exit: 100ms;
+  --ui-tooltip-offset: 8px;
+  --ui-tooltip-travel: 4px;
+  --ui-tooltip-radius: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -36,5 +43,8 @@
     --ui-stagger-item: 0ms;
     --ui-stagger-bar: 0ms;
     --ui-hover-scale: 1;
+    --ui-tooltip-enter: 0ms;
+    --ui-tooltip-exit: 0ms;
+    --ui-tooltip-travel: 0px;
   }
 }

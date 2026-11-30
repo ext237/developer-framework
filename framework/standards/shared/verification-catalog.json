@@ -378,6 +378,10 @@
     {
       "path": "framework/skills/ui-chart-donut-reveal/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-tooltip-contextual-reveal/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [

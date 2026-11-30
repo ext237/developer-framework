@@ -60,3 +60,7 @@ Use a fixed-size rail or an overlay alternative when changing width would disrup
 - [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
 - [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
 - [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+## Optional contextual tooltip combination
+
+When `ui-tooltip-contextual-reveal` is selected for this navigation component, show a label tooltip immediately beside each collapsed icon-only control on hover or keyboard focus. Place it outside the rail toward available space. Hide redundant label tooltips in expanded mode. Keep the accessible name available in both modes. Follow the selected tooltip skill for timing, placement, dismissal, and touch alternatives. Do not activate that skill automatically.

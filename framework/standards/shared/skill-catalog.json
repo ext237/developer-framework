@@ -177,6 +177,12 @@
       "source": "framework/skills/ui-chart-donut-reveal/SKILL.md",
       "source_only": false,
       "design_group": "element/chart"
+    },
+    {
+      "name": "ui-tooltip-contextual-reveal",
+      "source": "framework/skills/ui-tooltip-contextual-reveal/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/tooltip"
     }
   ],
   "required_by_assignment": {
