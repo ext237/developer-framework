@@ -30,6 +30,8 @@
   --ui-accordion-duration: 220ms;
   --ui-chevron-duration: 160ms;
   --ui-motion-gauge: 500ms;
+  --ui-motion-line: 600ms;
+  --ui-motion-sparkline: 450ms;
   --ui-stagger-row: 30ms;
   --ui-stagger-row-cap: 180ms;
   --ui-nav-indent: 12px;
@@ -55,6 +57,8 @@
     --ui-accordion-duration: 0ms;
     --ui-chevron-duration: 0ms;
     --ui-motion-gauge: 0ms;
+    --ui-motion-line: 0ms;
+    --ui-motion-sparkline: 0ms;
     --ui-stagger-row: 0ms;
   }
 }

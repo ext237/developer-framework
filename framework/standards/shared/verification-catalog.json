@@ -414,6 +414,30 @@
     {
       "path": "framework/skills/ui-chart-horizontal-progress/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-tree-table/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-tabs-underline-indicator/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-workflow-stage-board/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-progress-step-indicator/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-line-reveal/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-sparkline/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [

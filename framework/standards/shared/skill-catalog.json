@@ -231,6 +231,42 @@
       "source": "framework/skills/ui-chart-horizontal-progress/SKILL.md",
       "source_only": false,
       "design_group": "element/chart"
+    },
+    {
+      "name": "ui-hierarchy-tree-table",
+      "source": "framework/skills/ui-hierarchy-tree-table/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
+    },
+    {
+      "name": "ui-tabs-underline-indicator",
+      "source": "framework/skills/ui-tabs-underline-indicator/SKILL.md",
+      "source_only": false,
+      "design_group": "element/tabs"
+    },
+    {
+      "name": "ui-workflow-stage-board",
+      "source": "framework/skills/ui-workflow-stage-board/SKILL.md",
+      "source_only": false,
+      "design_group": "element/workflow"
+    },
+    {
+      "name": "ui-progress-step-indicator",
+      "source": "framework/skills/ui-progress-step-indicator/SKILL.md",
+      "source_only": false,
+      "design_group": "element/progress"
+    },
+    {
+      "name": "ui-chart-line-reveal",
+      "source": "framework/skills/ui-chart-line-reveal/SKILL.md",
+      "source_only": false,
+      "design_group": "element/chart"
+    },
+    {
+      "name": "ui-chart-sparkline",
+      "source": "framework/skills/ui-chart-sparkline/SKILL.md",
+      "source_only": false,
+      "design_group": "element/chart"
     }
   ],
   "required_by_assignment": {
