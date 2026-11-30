@@ -75,6 +75,54 @@
       "name": "incident-intake",
       "source": "framework/skills/incident-intake/SKILL.md",
       "source_only": false
+    },
+    {
+      "name": "ui-navigation-expandable-sidebar",
+      "source": "framework/skills/ui-navigation-expandable-sidebar/SKILL.md",
+      "source_only": false,
+      "design_group": "element/navigation"
+    },
+    {
+      "name": "ui-navigation-contextual-toolbar",
+      "source": "framework/skills/ui-navigation-contextual-toolbar/SKILL.md",
+      "source_only": false,
+      "design_group": "element/navigation"
+    },
+    {
+      "name": "ui-hover-bubble",
+      "source": "framework/skills/ui-hover-bubble/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/hover"
+    },
+    {
+      "name": "ui-hover-highlight-bar",
+      "source": "framework/skills/ui-hover-highlight-bar/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/hover"
+    },
+    {
+      "name": "ui-hover-enlarge",
+      "source": "framework/skills/ui-hover-enlarge/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/hover"
+    },
+    {
+      "name": "ui-selection-connected-indicator",
+      "source": "framework/skills/ui-selection-connected-indicator/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/selection"
+    },
+    {
+      "name": "ui-disclosure-progressive-labels",
+      "source": "framework/skills/ui-disclosure-progressive-labels/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/disclosure"
+    },
+    {
+      "name": "ui-transition-coordinated",
+      "source": "framework/skills/ui-transition-coordinated/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/transition"
     }
   ],
   "required_by_assignment": {

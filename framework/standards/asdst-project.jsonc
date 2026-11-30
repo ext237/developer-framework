@@ -139,6 +139,8 @@
     // Native skill roots, selected skill names, and source revisions.
     "skill_roots": [],
     "selected_skills": [],
+    // Optional UI skill bindings: record component scope and selected skill names for each scope.
+    "ui_design_skill_bindings": [],
     "skill_verification": [],
     "decisions": [],
     "open_items": [],

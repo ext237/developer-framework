@@ -310,6 +310,38 @@
     {
       "path": "framework/skills/incident-intake/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-navigation-expandable-sidebar/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-navigation-contextual-toolbar/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hover-bubble/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hover-highlight-bar/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hover-enlarge/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-selection-connected-indicator/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-disclosure-progressive-labels/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-transition-coordinated/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [
