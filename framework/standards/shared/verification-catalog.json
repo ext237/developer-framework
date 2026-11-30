@@ -438,6 +438,30 @@
     {
       "path": "framework/skills/ui-chart-sparkline/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-node-link-tree/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-organizational-chart/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-radial-tree/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-nested-cards/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-miller-columns/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-treemap/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [

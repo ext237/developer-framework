@@ -267,6 +267,42 @@
       "source": "framework/skills/ui-chart-sparkline/SKILL.md",
       "source_only": false,
       "design_group": "element/chart"
+    },
+    {
+      "name": "ui-hierarchy-node-link-tree",
+      "source": "framework/skills/ui-hierarchy-node-link-tree/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
+    },
+    {
+      "name": "ui-hierarchy-organizational-chart",
+      "source": "framework/skills/ui-hierarchy-organizational-chart/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
+    },
+    {
+      "name": "ui-hierarchy-radial-tree",
+      "source": "framework/skills/ui-hierarchy-radial-tree/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
+    },
+    {
+      "name": "ui-hierarchy-nested-cards",
+      "source": "framework/skills/ui-hierarchy-nested-cards/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
+    },
+    {
+      "name": "ui-hierarchy-miller-columns",
+      "source": "framework/skills/ui-hierarchy-miller-columns/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
+    },
+    {
+      "name": "ui-hierarchy-treemap",
+      "source": "framework/skills/ui-hierarchy-treemap/SKILL.md",
+      "source_only": false,
+      "design_group": "element/hierarchy"
     }
   ],
   "required_by_assignment": {

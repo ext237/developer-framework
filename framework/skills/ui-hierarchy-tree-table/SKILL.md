@@ -105,3 +105,22 @@ Test root and leaf records, multiple depth levels, collapsed ancestors, parent a
 - [W3C: Treegrid Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/)
 - [W3C: Keyboard Interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/)
 - [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+## Static reporting output
+
+Use the same approved hierarchy and sibling ordering for web and report views. Render a native table or nested outline with an explicit Name header and selected data columns. Expand all authorized branches in the approved report scope or mark omitted/collapsed branches with counts and an appendix. Replace chevrons, selection highlights and action controls with static hierarchy indicators and meaningful labels. Repeat column headers on continuation pages, preserve ancestor context when a branch crosses a page, and keep indentation readable. Do not rely on color, hover, expansion, or horizontal scrolling in the report. For very deep hierarchies, include an explicit ancestor path column or split by named subtrees. Keep text selectable and provide the actual structured hierarchy. Test the generated output for page breaks, repeated headers, contrast, accessible structure where supported, and completeness.
+
+```css
+@media print {
+  .ui-hierarchy { overflow: visible; }
+  .ui-hierarchy thead { display: table-header-group; }
+  .ui-hierarchy tr { break-inside: avoid; }
+  .ui-hierarchy-chevron, .ui-hierarchy-action { display: none; }
+  .ui-hierarchy-row[data-selected="true"] {
+    background: none;
+    color: inherit;
+  }
+}
+```
+
+Apply print styles only to the static report representation. Generate the approved expanded row set before export rather than trying to use CSS to reveal unrendered data.
