@@ -64,3 +64,7 @@ The transparency preference is an enhancement; preserve a project-level opaque o
 - [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
 - [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
 - [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+## Optional luminous edge combination
+
+When separately selected, `ui-surface-luminous-border` adds a restrained illuminated rim with CSS borders and inset highlights. Glass remains usable without it. Preserve the opaque fallback, text contrast, and independent focus indicators.

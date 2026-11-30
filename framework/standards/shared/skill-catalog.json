@@ -183,6 +183,24 @@
       "source": "framework/skills/ui-tooltip-contextual-reveal/SKILL.md",
       "source_only": false,
       "design_group": "interaction/tooltip"
+    },
+    {
+      "name": "ui-navigation-nested-accordion",
+      "source": "framework/skills/ui-navigation-nested-accordion/SKILL.md",
+      "source_only": false,
+      "design_group": "element/navigation"
+    },
+    {
+      "name": "ui-navigation-tree-connectors",
+      "source": "framework/skills/ui-navigation-tree-connectors/SKILL.md",
+      "source_only": false,
+      "design_group": "element/navigation"
+    },
+    {
+      "name": "ui-surface-luminous-border",
+      "source": "framework/skills/ui-surface-luminous-border/SKILL.md",
+      "source_only": false,
+      "design_group": "surface/border"
     }
   ],
   "required_by_assignment": {

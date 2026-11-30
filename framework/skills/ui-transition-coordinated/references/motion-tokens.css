@@ -27,6 +27,9 @@
   --ui-tooltip-offset: 8px;
   --ui-tooltip-travel: 4px;
   --ui-tooltip-radius: 6px;
+  --ui-accordion-duration: 220ms;
+  --ui-chevron-duration: 160ms;
+  --ui-nav-indent: 12px;
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -46,5 +49,7 @@
     --ui-tooltip-enter: 0ms;
     --ui-tooltip-exit: 0ms;
     --ui-tooltip-travel: 0px;
+    --ui-accordion-duration: 0ms;
+    --ui-chevron-duration: 0ms;
   }
 }

@@ -64,3 +64,7 @@ Use a fixed-size rail or an overlay alternative when changing width would disrup
 ## Optional contextual tooltip combination
 
 When `ui-tooltip-contextual-reveal` is selected for this navigation component, show a label tooltip immediately beside each collapsed icon-only control on hover or keyboard focus. Place it outside the rail toward available space. Hide redundant label tooltips in expanded mode. Keep the accessible name available in both modes. Follow the selected tooltip skill for timing, placement, dismissal, and touch alternatives. Do not activate that skill automatically.
+
+## Optional nested navigation combinations
+
+When selected for this sidebar, `ui-navigation-nested-accordion` defines group disclosure and chevron movement; `ui-navigation-tree-connectors` defines decorative parent-child lines. Select each independently. Neither activates automatically. Keep group disclosure separate from actual destination selection, and preserve access to child destinations in collapsed mode.
