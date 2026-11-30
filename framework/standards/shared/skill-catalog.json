@@ -123,6 +123,30 @@
       "source": "framework/skills/ui-transition-coordinated/SKILL.md",
       "source_only": false,
       "design_group": "interaction/transition"
+    },
+    {
+      "name": "ui-hover-sliding-indicator",
+      "source": "framework/skills/ui-hover-sliding-indicator/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/hover"
+    },
+    {
+      "name": "ui-disclosure-staggered-reveal",
+      "source": "framework/skills/ui-disclosure-staggered-reveal/SKILL.md",
+      "source_only": false,
+      "design_group": "interaction/disclosure"
+    },
+    {
+      "name": "ui-surface-glass",
+      "source": "framework/skills/ui-surface-glass/SKILL.md",
+      "source_only": false,
+      "design_group": "surface/glass"
+    },
+    {
+      "name": "ui-badge-adaptive-position",
+      "source": "framework/skills/ui-badge-adaptive-position/SKILL.md",
+      "source_only": false,
+      "design_group": "element/badge"
     }
   ],
   "required_by_assignment": {
