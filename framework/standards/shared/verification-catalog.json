@@ -394,6 +394,26 @@
     {
       "path": "framework/skills/ui-surface-luminous-border/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-table-staggered-rows/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-table-detail-preview/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-status-pill/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-progress-gauge/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-horizontal-progress/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [

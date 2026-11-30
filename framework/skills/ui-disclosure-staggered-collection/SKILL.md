@@ -53,3 +53,34 @@ Maximum illustrative reveal time is 420 ms. For virtualized lists, animate only 
 - [MDN: Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using)
 - [MDN: cubic-bezier()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/cubic-bezier)
 - [W3C: Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
+
+## Reveal order and overlap
+
+Choose the sequence for the component: top-to-bottom, bottom-to-top, left-to-right, or right-to-left. Default to the actual visual reading order. For a reverse sequence of N items, assign index N - 1 - originalIndex. For a grid, calculate indexes from the approved visual traversal; do not change the DOM or keyboard order merely for decoration. Keep sequence direction separate from entry travel direction. Use data attributes or component tokens to choose the travel axis and sign; default to 6px upward entrance from below.
+
+With five items, a 35ms stagger and 180ms duration, start at 0, 35, 70, 105 and 140ms; finish at 180, 215, 250, 285 and 320ms. Each starts before the preceding animation finishes. Render all real data immediately. The cap prevents a long list from delaying interaction. No JavaScript timer chain is needed.
+
+```css
+.ui-collection-enter {
+  --ui-item-x: 0px;
+  --ui-item-y: var(--ui-item-travel, 6px);
+}
+.ui-collection-enter[data-travel="from-top"] {
+  --ui-item-y: calc(-1 * var(--ui-item-travel, 6px));
+}
+.ui-collection-enter[data-travel="from-left"] {
+  --ui-item-x: calc(-1 * var(--ui-item-travel, 6px));
+  --ui-item-y: 0px;
+}
+.ui-collection-enter[data-travel="from-right"] {
+  --ui-item-x: var(--ui-item-travel, 6px);
+  --ui-item-y: 0px;
+}
+/* Replace the original keyframes when configurable travel is selected. */
+@keyframes ui-item-in {
+  from { opacity: 0; translate: var(--ui-item-x) var(--ui-item-y); }
+  to { opacity: 1; translate: 0 0; }
+}
+```
+
+Verify the selected sequence, overlapping start times, capped duration, unchanged focus order and reduced-motion behavior. For native table rows, select the independent table-specific skill if desired; do not apply both entry animations to the same elements.

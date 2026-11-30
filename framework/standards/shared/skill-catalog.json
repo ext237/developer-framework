@@ -201,6 +201,36 @@
       "source": "framework/skills/ui-surface-luminous-border/SKILL.md",
       "source_only": false,
       "design_group": "surface/border"
+    },
+    {
+      "name": "ui-table-staggered-rows",
+      "source": "framework/skills/ui-table-staggered-rows/SKILL.md",
+      "source_only": false,
+      "design_group": "element/table"
+    },
+    {
+      "name": "ui-table-detail-preview",
+      "source": "framework/skills/ui-table-detail-preview/SKILL.md",
+      "source_only": false,
+      "design_group": "element/table"
+    },
+    {
+      "name": "ui-status-pill",
+      "source": "framework/skills/ui-status-pill/SKILL.md",
+      "source_only": false,
+      "design_group": "element/status"
+    },
+    {
+      "name": "ui-chart-progress-gauge",
+      "source": "framework/skills/ui-chart-progress-gauge/SKILL.md",
+      "source_only": false,
+      "design_group": "element/chart"
+    },
+    {
+      "name": "ui-chart-horizontal-progress",
+      "source": "framework/skills/ui-chart-horizontal-progress/SKILL.md",
+      "source_only": false,
+      "design_group": "element/chart"
     }
   ],
   "required_by_assignment": {
