@@ -119,6 +119,11 @@ Use the [skill catalog](framework/standards/shared/skill-catalog.json) and [sele
 Select skills for approved roles and assignment types.
 Record the native skill roots, selected skill names, source revision, and destinations in the setup record.
 Install only selected folders from `framework/skills/`.
+For optional UI design skills, use the `design_group` entries in the skill catalog to present element, interaction, and surface treatment choices separately.
+Record the approved skill-to-component combinations in `ui_design_skill_bindings`. An empty list selects no optional UI design skill.
+Keep each installed skill in its own named folder. Do not select or invoke a related UI skill automatically. Resolve conflicting effects with the project owner.
+Do not change existing application designs during setup. Apply selected effects only in approved implementation tasks.
+For hierarchy design skills, record whether each selected component scope is an interactive web interface, static report output, or both. Use the same skill for both modes when appropriate; apply only the relevant mode instructions. Do not install all hierarchy layouts as a bundle.
 Use `.agents/skills/` for Codex and `.claude/skills/` for Claude Code.
 Use an approved runtime-specific path for other agents.
 Keep copies identical when multiple runtimes use them.

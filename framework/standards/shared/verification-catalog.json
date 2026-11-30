@@ -310,6 +310,162 @@
     {
       "path": "framework/skills/incident-intake/SKILL.md",
       "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-navigation-expandable-sidebar/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-navigation-contextual-toolbar/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hover-bubble/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hover-highlight-bar/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hover-enlarge/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-selection-connected-indicator/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-disclosure-progressive-labels/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-transition-coordinated/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hover-sliding-indicator/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-disclosure-staggered-reveal/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-surface-glass/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-badge-adaptive-position/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-transition-page-content/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-disclosure-staggered-collection/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-data-count-up/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-bar-growth/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-donut-reveal/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-tooltip-contextual-reveal/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-navigation-nested-accordion/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-navigation-tree-connectors/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-surface-luminous-border/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-table-staggered-rows/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-table-detail-preview/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-status-pill/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-progress-gauge/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-horizontal-progress/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-tree-table/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-tabs-underline-indicator/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-workflow-stage-board/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-progress-step-indicator/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-line-reveal/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-chart-sparkline/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-node-link-tree/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-organizational-chart/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-radial-tree/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-nested-cards/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-miller-columns/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-treemap/SKILL.md",
+      "coverage": "pending"
+    },
+    {
+      "path": "framework/skills/ui-hierarchy-horizontal-dendrogram/SKILL.md",
+      "coverage": "pending"
     }
   ],
   "rules": [
