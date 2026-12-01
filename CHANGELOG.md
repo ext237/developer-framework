@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add a WordPress plugin technology guide for WordPress Coding Standards, plugin security, lifecycle, internationalization, and WordPress.org distribution.
+- Let selected framework guides replace PHP guide rules, such as strict types and callback parameter types, for files that the framework owns.
+- Add ASD-STE100-inspired source comment rules for authors and code reviewers, without mechanical conformance checks.
+
 - Add configuration and settings, internal architecture boundaries, test integrity, operational monitoring, production incident intake, and application and API release lifecycle standards.
 
 - Add requirement-linked defect records, evidence-led diagnosis, correction history, and independent closure.

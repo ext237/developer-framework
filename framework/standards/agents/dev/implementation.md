@@ -11,6 +11,7 @@ Read applicable accessibility guidance for user-facing changes.
 Read `framework/standards/shared/performance.md` before every source-code change.
 Read dependency guidance when adding, updating, or installing components.
 Use [shared documentation](../../shared/documentation.md) for prose and comments.
+Write source comments with the comment rules in [general writing](../../shared/general-writing.md#source-comments).
 Setup resolves source-root references to the selected installed guides.
 
 ## Defect correction

@@ -168,6 +168,10 @@
       "coverage": "pending"
     },
     {
+      "path": "framework/standards/agents/dev/technologies/wordpress.md",
+      "coverage": "pending"
+    },
+    {
       "path": "framework/standards/agents/doc-writer/AGENTS.md",
       "coverage": "pending"
     },

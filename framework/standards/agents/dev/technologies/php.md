@@ -4,10 +4,18 @@
 
 **Read first:** `../coding.md`, `../security.md`, `../logging.md`, and `../../qa/testing.md`.
 
+## Framework guide precedence
+
+A selected framework guide can replace a rule in this guide for files that the framework owns.
+The framework guide names each replaced rule and gives the reason.
+Apply the framework rule to those files. Apply this guide to all other PHP files.
+Do not report a replaced rule as a defect in a framework-owned file.
+For example, `wordpress.md` replaces the strict types, callback parameter type, naming, formatting, and file placement rules.
+
 ## Language and project configuration
 
 1. Record the supported PHP version in the project configuration.
-2. Use `declare(strict_types=1);` in first-party PHP source files.
+2. Use `declare(strict_types=1);` in first-party PHP source files, unless a selected framework guide prohibits it.
 3. Use the approved PSR-12, PER, or framework formatting for first-party PHP. Preserve approved generator formats.
 4. Use Composer for declared PHP dependencies. Commit `composer.lock` for applications.
 5. Set the target PHP version in Composer. Match local and deployed runtimes.
@@ -32,6 +40,8 @@
 4. Use an enum or validated domain type for closed value sets.
 5. Do not use a generic `array` as a hidden replacement for a public input contract.
 6. Separate IDs for different domains. Do not treat an Account ID as an Invoice ID.
+7. Omit a scalar parameter type on a framework callback only when the framework guide requires it.
+8. Validate each untyped callback parameter inside the callback before use.
 
 ## PHPDoc rules
 
@@ -136,6 +146,7 @@ Use the approved static analyzer and independent human review as additional chec
 7. Test race conditions when an operation uses versions or locking.
 8. Record the commands, exit codes, test counts, and tested commit.
 9. Reject empty PHPDoc, broad suppressions, weak types, and unreviewed magic behavior.
+10. Accept a framework-required untyped parameter when the function validates it before use.
 
 **Review result:** A code change passes only when the applicable checks ran and independent review found no blocking defects.
 

@@ -58,4 +58,5 @@ Do not claim complete conformance without a full official check.
 Official source: https://www.asd-ste100.org/STE_downloads.html
 
 Example: Instead of "Handle errors appropriately", state the required error response and condition.
-Ordinary prose and source comments use the general writing policy.
+Ordinary prose uses the general writing policy.
+Source comments use its ASD-STE100-inspired comment rules without this skill or mechanical checks.

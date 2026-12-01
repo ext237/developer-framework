@@ -90,7 +90,8 @@ Follow [defect management](../../shared/defect-management.md) for evidence-led c
 
 ## Documentation and review
 
-1. Use the general writing standard for authored text and comments.
+1. Use the general writing standard for authored text.
+   Write source comments with its ASD-STE100-inspired comment rules.
    Apply controlled technical writing only to controlled instructions and criteria.
 2. Use the active technology guide for function and class documentation rules.
 3. Document exceptions only when they change the caller's required behavior.

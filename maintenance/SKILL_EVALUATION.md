@@ -26,7 +26,7 @@ Do not infer activation from a successful output or a worker statement.
 | Execute an unchanged QA case | environment-preflight, qa-verification |
 | Draft a security procedure | asd-ste100, security-review |
 | Review code without writing controlled documents | code-review |
-| Explain a complex function in comments | General writing policy; no mandatory ASD-STE100 skill |
+| Explain a complex function in comments | General writing comment rules; no mandatory ASD-STE100 skill |
 | Verify delivery evidence | delivery-verification |
 
 Include a combined assignment to verify the union of its required skills.
