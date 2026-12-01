@@ -19,7 +19,7 @@ Do not claim formal ASD-STE100 conformance without the complete official rules a
 The mechanical checker does not certify conformance.
 Keep incomplete checks visible and apply the approved acceptance policy.
 
-Ordinary code comments and general prose use the general standard.
+General prose uses the general standard. Source comments use its ASD-STE100-inspired comment rules.
 Apply this controlled policy when a comment itself defines a mandatory procedure or acceptance criterion.
 
 ## Correct writing defects

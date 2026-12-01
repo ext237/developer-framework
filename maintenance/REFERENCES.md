@@ -27,7 +27,7 @@ Where a tool requires a name or location, that requirement overrides optional pr
 
 Formatter documentation does not select or pin a formatter version. Use the project's approved version and settings. Check documentation for that version before revising the standard.
 
-This source index does not require GitHub CI or branch protections. The installing project selects its own workflow and enforcement controls. Laravel 12.x links illustrate that version's behavior, not a mandatory version for all projects.
+This source index does not require GitHub CI or branch protections. The installing project selects its own workflow and enforcement controls. Laravel 12.x links illustrate that version's behavior, not a mandatory version for all projects. WordPress compatibility links describe the versions current when they were checked.
 
 ## Code Syntax and Style Standards
 
@@ -41,6 +41,22 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 - [Laravel 12.x Pint formatter](https://laravel.com/framework/docs/12.x/pint)
 - [Python PEP 8 style guide](https://peps.python.org/pep-0008/)
 - [Python Ruff formatter](https://docs.astral.sh/ruff/formatter/)
+
+### WordPress
+
+**Supports:** [`wordpress.md`](../framework/standards/agents/dev/technologies/wordpress.md).
+
+- [WordPress PHP coding standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/)
+- [WordPress JavaScript coding standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/)
+- [WordPress CSS coding standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/css/)
+- [WordPress PHP documentation standards](https://developer.wordpress.org/coding-standards/inline-documentation-standards/php/)
+- [WordPress Coding Standards for PHP_CodeSniffer](https://github.com/WordPress/WordPress-Coding-Standards)
+- [WPCS customizable sniff properties](https://github.com/WordPress/WordPress-Coding-Standards/wiki/Customizable-sniff-properties)
+- [Plugin header requirements](https://developer.wordpress.org/plugins/plugin-basics/header-requirements/)
+- [Plugin review common issues](https://developer.wordpress.org/plugins/wordpress-org/common-issues/)
+- [Detailed plugin guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/)
+- [@wordpress/scripts package](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/)
+- [Plugin Check](https://github.com/WordPress/plugin-check)
 
 ### Web and TypeScript
 
