@@ -81,16 +81,12 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `wordpress` | `7794c37` | Plugin and theme rules, WordPress.org readiness, Plugin Check |
 | `asd-ste100` | `607f09c` | Controlled writing, document review with A/B/C options, writing checker |
 | `feature-docs` | `fde9292`, `f101668` | REQ, QA, SEC, UX folders, item IDs, traceability, templates, checker |
-| `code-review` | This commit | Procedure, general checks, findings format (Fix or Decision; Blocking, Major, Minor) |
-| `security-review` | This commit | Checklist, dependency review, security testing, ZAP guide |
-| `web-testing` | This commit | Playwright, axe, Lighthouse |
-| `tools.json`, `skill-format.md` | This commit | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
+| `code-review` | `5db9a3f` | Procedure, general checks, findings format (Fix or Decision; Blocking, Major, Minor) |
+| `security-review` | `5db9a3f` | Checklist, dependency review, security testing, ZAP guide |
+| `web-testing` | `5db9a3f` | Playwright, axe, Lighthouse |
+| `html`, `css`, `javascript` | `e91837c` | Full front-end skills; accessibility in `html`; JS structure checker |
+| `tools.json`, `skill-format.md` | `5db9a3f` | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
-
-### Built, not committed
-
-- `html`, `css`, `javascript`: full skills with references, `tools.json`, assets, and the JavaScript structure checker.
-- When committed, delete: `technologies/html.md`, `css.md`, `javascript.md`, `typescript.md`; `shared/accessibility.md`; `shared/tools/check_typescript_structure.cjs`.
 
 ### Pending
 
@@ -111,11 +107,11 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 | --- | --- | --- |
 | `asd-ste100`, `requirements-writer`, `documentation-review` skills; writing standards; requirement, QA, and security templates; `check_php_structure.php`; `php.md`, `wordpress.md` | `asd-ste100`, `feature-docs`, `php`, `wordpress` | Deleted |
 | `code-review`, `security-review`, `dependency-review`, `qa-verification` skills; `dev/security.md`; `shared/dependencies.md`; `security/review.md`, `agent-input-checks.md`, `authorization-test-data.md`, `security-test-setup.md` | `code-review`, `security-review`, `web-testing` | Deleted |
-| `shared/accessibility.md` | `html` | Delete after the commit |
-| `check_typescript_structure.cjs` | `javascript/scripts/check_js_structure.cjs` | Delete after the commit |
+| `shared/accessibility.md`, `html.md`, `css.md`, `javascript.md`, `typescript.md` | `html`, `css`, `javascript` | Deleted |
+| `check_typescript_structure.cjs` | `javascript/scripts/check_js_structure.cjs` | Deleted |
 | `check_code_structure.py` | Future Python skill | Keep |
 | `repository-documentation` skill, `shared/repository-documentation.md`, its checker | `repository-docs` skill | Keep |
-| Other technology guides (17) | One skill each | Keep |
+| Other technology guides (13) | One skill each | Keep |
 | `ui-*` skills (38) | A few merged UI skills | Keep |
 | Process skills, `project-initialization`, `config/`, `templates/`, role folders, other shared standards and tools | Setup side and process skills | Keep |
 
