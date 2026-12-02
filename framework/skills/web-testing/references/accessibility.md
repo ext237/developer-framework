@@ -38,6 +38,21 @@ Do each check on each new or changed screen. Record the result in the QA documen
 | Color | Look at the page in grayscale. | No information depends on color only. |
 | Motion | Turn on "Reduce motion" in the system settings. | Animations stop or become very short. |
 | Errors | Submit a form with errors. | Each error is in text, next to its field, and the screen reader says it. |
+| Text spacing | Add the CSS below to the page, with a browser extension or Playwright `page.addStyleTag()`. | No text is cut off or covered, and each control still works. |
+
+Text spacing CSS (the WCAG 1.4.12 values):
+
+```css
+* {
+  line-height: 1.5 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+p {
+  margin-block-end: 2em !important;
+}
+```
 
 ## Lighthouse
 

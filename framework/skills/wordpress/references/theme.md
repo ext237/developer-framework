@@ -73,6 +73,33 @@ Keep `functions.php` small. Put feature code in `inc/` with `class-*.php` file n
 9. Check text and control contrast, narrow-screen reflow, and zoom. Respect reduced-motion preferences.
 10. Do not rely on color alone to show a state.
 
+## Design presets in theme.json
+
+The `css` skill's `references/typography.md` and `references/layout.md` give the values. In a theme, `theme.json` holds them.
+
+1. Define font families, font sizes, and spacing sizes as presets in `theme.json`. The editor and the site then use the same values.
+2. Give presets role names, such as `body`, `caption`, and `heading-large`. Do not name them for a size, such as `24px`.
+3. For a fluid heading size, set `fluid.min` and `fluid.max` in `rem`.
+4. Use the generated custom properties in CSS, such as `var(--wp--preset--font-size--heading-large)`. Do not repeat the values.
+5. Point the `css` skill's tokens to the presets: `--text-4xl: var(--wp--preset--font-size--heading-large);`.
+6. Put values for one component in that component's stylesheet or block style, not in `theme.json`.
+7. The base heading margins have the lowest priority. Override them with block or component classes where a block needs other spacing.
+
+```json
+{
+  "settings": {
+    "typography": {
+      "fluid": true,
+      "fontSizes": [
+        { "slug": "caption", "name": "Caption", "size": "0.875rem", "fluid": false },
+        { "slug": "body", "name": "Body", "size": "1rem", "fluid": false },
+        { "slug": "heading-large", "name": "Heading large", "size": "2.5rem", "fluid": { "min": "2rem", "max": "2.5rem" } }
+      ]
+    }
+  }
+}
+```
+
 ## Assets and images
 
 1. Enqueue styles and scripts through WordPress with dependencies and a version that changes when the file changes. See [frontend.md](frontend.md#assets).

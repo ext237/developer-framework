@@ -1,33 +1,71 @@
 /*
- * Starting design tokens. Copy to tokens.css and change the values for the project.
+ * Design tokens. Copy to tokens.css and change the values for the project.
  * Name each token for its purpose, not its value.
+ * See references/typography.md and references/layout.md for the reasons behind each value.
  */
 :root {
-  /* Spacing scale */
+  /* Fonts: one family by default. Add a heading family only for a brand voice. */
+  --font-body:
+    system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  /* Type scale: seven sizes. */
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+
+  /* Line heights: no unit. */
+  --leading-body: 1.6;
+  --leading-control: 1.4;
+  --leading-heading: 1.2;
+
+  /* Reading width */
+  --measure: 65ch;
+
+  /* Spacing scale: the number is the size in quarter-rems. */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 
-  /* Component spacing */
-  --field-gap: var(--space-4);
-  --section-gap: var(--space-6);
+  /* Spacing by relationship. Wide-screen values are in the media query below. */
+  --gap-label: var(--space-2);
+  --gap-field: var(--space-4);
+  --gap-inline: var(--space-2);
   --card-padding: var(--space-4);
+  --page-padding: var(--space-4);
+  --section-gap: var(--space-8);
+
+  /* Radius. Use the nested-radius formula in references/layout.md for inner corners. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
 
   /* Controls */
+  --control-height-sm: 2.25rem;
   --control-height: 2.75rem;
-  --control-padding-block: 0.625rem;
-  --control-padding-inline: 1rem;
-  --radius: 0.375rem;
+  --control-height-lg: 3.25rem;
+  --target-min: 2.75rem;
 
-  /* Colors: check contrast for each text and background pair. */
+  /* Colors: check the contrast of each text and background pair. */
   --color-text: #1a1a1a;
   --color-background: #fff;
   --color-muted: #595959;
   --color-border: #767676;
   --color-accent: #0b57d0;
+  --color-on-accent: #fff;
   --color-danger: #b3261e;
   --color-focus: #0b57d0;
 
@@ -36,20 +74,10 @@
   --focus-offset: 2px;
 }
 
-:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
-}
-
-/* stylelint-disable declaration-no-important -- Must override component animations to respect the user's motion setting. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@media (width >= 48rem) {
+  :root {
+    --card-padding: var(--space-6);
+    --page-padding: var(--space-8);
+    --section-gap: var(--space-12);
   }
 }
-/* stylelint-enable declaration-no-important */

@@ -85,6 +85,7 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `security-review` | `5db9a3f` | Checklist, dependency review, security testing, ZAP guide |
 | `web-testing` | `5db9a3f` | Playwright, axe, Lighthouse |
 | `html`, `css`, `javascript` | `e91837c` | Full front-end skills; accessibility in `html`; JS structure checker |
+| `css` typography and starters, `ui-components` (notice box) | This commit | From the user's CSS design standards file |
 | `tools.json`, `skill-format.md` | `5db9a3f` | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
 
@@ -93,7 +94,7 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 1. Setup side: profiles, the manifest, the sync script and tool check, and `framework/starter/`.
 2. `repository-docs` skill: README, INSTALL, CHANGELOG. Separate from `feature-docs`.
 3. The other technologies in `framework-old/standards/agents/dev/technologies/`. React is next for WordPress blocks.
-4. Merge the 38 `ui-*` skills into a few skills.
+4. Merge the 38 old `ui-*` skills into `ui-components` and a few other skills. The notice box shows the format.
 5. Process skills: defects, incidents, task decomposition, delivery verification, environment preflight, settings design.
 6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Decide on the other root files (see Decisions).
 7. Delete `framework-old/`. Commit the deletion of the old `framework/` files. Open the pull request.

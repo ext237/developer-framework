@@ -1,0 +1,44 @@
+<!-- Notice box examples. Copy the pattern you need. See references/notice.md. -->
+
+<!-- 1. A notice in the page when it loads, with an action and a close button. -->
+<section class="notice notice--success" aria-labelledby="saved-title">
+  <header class="notice__header">
+    <span class="notice__icon" aria-hidden="true">✓</span>
+    <h2 class="notice__title" id="saved-title">Directory entry saved</h2>
+  </header>
+  <div class="notice__content">
+    <p>Your changes are visible in the tenant directory.</p>
+  </div>
+  <div class="notice__actions">
+    <a class="notice__button notice__button--primary" href="/directory/">View directory</a>
+  </div>
+  <button
+    class="notice__close"
+    type="button"
+    aria-label="Dismiss saved confirmation"
+    data-focus-return="directory-entries"
+  >
+    <span class="notice__close-icon" aria-hidden="true">×</span>
+  </button>
+</section>
+<h2 id="directory-entries" tabindex="-1">Directory entries</h2>
+
+<!-- 2. An activity log. role="log" announces new entries. Omit it for a static history. -->
+<section class="notice notice--log">
+  <header class="notice__header">
+    <h2 class="notice__title" id="import-log-title">Import activity</h2>
+  </header>
+  <div class="notice__content" role="log" aria-labelledby="import-log-title">
+    <ol class="notice__entries">
+      <li class="notice__entry">
+        <time class="notice__time" datetime="09:42">09:42</time>Import started.
+      </li>
+      <li class="notice__entry">
+        <time class="notice__time" datetime="09:43">09:43</time>18 entries imported.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3. An empty status region in the page when it loads. Scripts put routine results here. -->
+<p class="visually-hidden" role="status" id="save-status"></p>
