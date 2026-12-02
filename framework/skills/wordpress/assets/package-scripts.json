@@ -1,0 +1,9 @@
+{
+	"scripts": {
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"lint:php": "phpcs",
+		"plugin-zip": "wp-scripts plugin-zip"
+	}
+}
