@@ -25,6 +25,8 @@ ITEM = re.compile(rf"^\*\*({FEATURE_ID})-([RQSUO])(\d{{2,}})\*\*(.*)$")
 LINK_LINE = re.compile(r"^\*\*(Covers|Supports):\*\*\s*(.*)$")
 REQ_ID = re.compile(rf"{FEATURE_ID}-R\d{{2,}}")
 STATUS = re.compile(r"^\*\*Status:\*\*\s*(\w+)")
+APPROVED_BY = re.compile(r"^\*\*Approved by:\*\*\s*(.*)$")
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 PROJECT_CODE = re.compile(r"^\*\*Project code:\*\*\s*([A-Z][A-Z0-9]*)", re.MULTILINE)
 STATUSES = ("Draft", "Approved", "Done", "Retired")
 LETTER_FOR = {"REQ": "RO", "QA": "Q", "SEC": "S", "UX": "U"}
@@ -38,6 +40,7 @@ class Doc:
     kind: str
     status: str | None = None
     title: str | None = None
+    approved_by: str | None = None
     items: dict[str, str] = field(default_factory=dict)   # Item ID -> text after the ID.
     links: dict[str, list[str]] = field(default_factory=dict)  # Case ID -> requirement IDs.
 
@@ -73,6 +76,9 @@ def parse_doc(path: Path, kind: str, report: Report) -> Doc:
         status = STATUS.match(line)
         if status and doc.status is None:
             doc.status = status.group(1)
+        approved_by = APPROVED_BY.match(line)
+        if approved_by and doc.approved_by is None:
+            doc.approved_by = approved_by.group(1).strip()
         item = ITEM.match(line)
         if item:
             current = f"{item.group(1)}-{item.group(2)}{item.group(3)}"
@@ -86,12 +92,14 @@ def parse_doc(path: Path, kind: str, report: Report) -> Doc:
 
 
 def check_doc_header(feature: Feature, doc: Doc, report: Report) -> None:
-    """Checks the title, the status, and that each item belongs to this document."""
+    """Checks the title, the status, the approval line, and that each item belongs to this document."""
     expected = f"{feature.fid}-{doc.kind}:"
     if not (doc.title or "").startswith(expected):
         report.add(True, doc.path, f"title must start with \"{expected}\"")
     if doc.status not in STATUSES:
         report.add(True, doc.path, f"status must be one of {', '.join(STATUSES)}")
+    if doc.status in ("Approved", "Done") and not DATE.search(doc.approved_by or ""):
+        report.add(True, doc.path, f"status is {doc.status} but **Approved by:** has no name and date")
     for item_id in doc.items:
         letter = item_id.split("-")[2][0]
         if not item_id.startswith(feature.fid + "-"):
@@ -132,7 +140,7 @@ def check_required_docs(feature: Feature, report: Report) -> None:
         report.add(strict, feature.folder, "no QA document")
     if needs_sec and "SEC" not in feature.docs:
         report.add(strict, feature.folder, "no SEC document, but a requirement is [security]")
-    open_items = [i for i, text in req.items.items() if "-O" in i and "[retired]" not in text]
+    open_items = [i for i, text in req.items.items() if "-O" in i and "[retired]" not in text and "[closed]" not in text]
     if open_items and req.status != "Draft":
         report.add(True, req.path, f"status is {req.status} but open items remain: {', '.join(open_items)}")
     for doc in feature.docs.values():

@@ -23,6 +23,9 @@ Do both when the author asks for a full documentation review.
 | Findable | A feature document is outside its feature folder, or the index does not list the feature. |
 | Named | A folder or file name does not follow the naming rules in `SKILL.md`. |
 | Status | A document has no status, or a document is Approved while its REQ is Draft. |
+| Approval | An Approved or Done document has no name and date on its `**Approved by:**` line. |
+| Sources | The REQ has no `**Sources:**` line, or the line links to nothing. |
+| Exclusions | The SEC document skips an area from the "Cases to consider" table and does not list it in **Not tested**. |
 | Goal | The REQ does not start with a goal that states an outcome and a reason. |
 | Scope | The REQ has no "not included" list. |
 | Traced | A requirement has no QA case, or a `[security]` requirement has no SEC case. |

@@ -2,7 +2,7 @@
 
 **Goal:** a developer or an agent knows exactly what to build, and why, without a decision of their own.
 
-Copy [../assets/REQ.md](../assets/REQ.md) to start.
+Copy [../assets/REQ-template.md](../assets/REQ-template.md) to start.
 
 ## Rules
 
@@ -13,9 +13,11 @@ Copy [../assets/REQ.md](../assets/REQ.md) to start.
 5. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
 6. Write accessibility needs as requirements, such as "All controls must work with a keyboard only."
 7. List dependencies: other features, services, or decisions this feature needs. Link to them.
-8. Put each unresolved question in **Open items**, with an ID: `JAMES-001-O01`. A REQ with open items stays Draft.
-9. Do not describe the implementation unless it is a real constraint. Say what, not how.
-10. Keep examples separate from requirements, and label them as examples.
+8. Put each unresolved question in **Open items**, with an ID: `JAMES-001-O01`. Give its options, your recommendation, and the decision. A REQ with open items stays Draft.
+9. When a person decides an open item, record the decision and the name. Update the requirements. Add `[closed]` after the item ID.
+10. Write "None." under **Open items** when there are no questions.
+11. Do not describe the implementation unless it is a real constraint. Say what, not how.
+12. Keep examples separate from requirements, and label them as examples.
 
 ## Change an approved REQ
 

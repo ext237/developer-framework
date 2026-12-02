@@ -47,6 +47,9 @@ Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`
 2. **Approved** means a person accepted the document for development or testing.
 3. **Done** means the feature shipped and its tests pass.
 4. Change the status only with the author's or owner's approval.
+5. When a document becomes Approved, write the approver's name and the date on its `**Approved by:**` line.
+
+Each REQ also has a `**Sources:**` line. It links to the tickets, messages, or notes that the feature comes from.
 
 ## Traceability
 
@@ -60,11 +63,11 @@ Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`
 
 | Task | Read | Template |
 | --- | --- | --- |
-| Requirements | [references/req.md](references/req.md) | [assets/REQ.md](assets/REQ.md) |
-| QA test cases | [references/qa.md](references/qa.md) | [assets/QA.md](assets/QA.md) |
-| Security test cases | [references/sec.md](references/sec.md) | [assets/SEC.md](assets/SEC.md) |
-| UX and accessibility notes | [references/ux.md](references/ux.md) | [assets/UX.md](assets/UX.md) |
-| The index | This file | [assets/docs-README.md](assets/docs-README.md) |
+| Requirements | [references/req.md](references/req.md) | [assets/REQ-template.md](assets/REQ-template.md) |
+| QA test cases | [references/qa.md](references/qa.md) | [assets/QA-template.md](assets/QA-template.md) |
+| Security test cases | [references/sec.md](references/sec.md) | [assets/SEC-template.md](assets/SEC-template.md) |
+| UX and accessibility notes | [references/ux.md](references/ux.md) | [assets/UX-template.md](assets/UX-template.md) |
+| The index | This file | [assets/docs-README-template.md](assets/docs-README-template.md) |
 | Reviewing the documents of a project or a feature | [references/review.md](references/review.md) | |
 
 Write all feature documents with the `asd-ste100` skill.
@@ -85,5 +88,5 @@ Add this line to the project's `AGENTS.md`:
 python3 <skill-path>/scripts/check_feature_docs.py docs
 ```
 
-The checker finds wrong names, missing status lines, duplicate IDs, untested requirements, and features missing from the index.
+The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

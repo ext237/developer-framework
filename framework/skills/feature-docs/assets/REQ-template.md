@@ -1,8 +1,10 @@
 # PROJ-000-REQ: Feature name
 
 **Status:** Draft
+**Approved by:** Not approved.
+**Sources:** Links to the tickets, messages, or notes that this feature comes from.
 
-Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Delete this line.
+Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-REQ.md` in the feature folder. Delete this line.
 
 ## Goal
 
@@ -30,7 +32,11 @@ State the outcome for the user, and why it matters. Use one to three sentences.
 
 ## Open items
 
-- None.
+**PROJ-000-O01** The question that must be answered before the REQ can be Approved.
+
+**Options:** A) First option. B) Second option. C) Third option.
+**Recommendation:** A, because of the reason.
+**Decision:** Open.
 
 ## Changes
 

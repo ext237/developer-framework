@@ -2,7 +2,7 @@
 
 **Goal:** a tester proves that the feature refuses what it must refuse and protects what it must protect.
 
-Copy [../assets/SEC.md](../assets/SEC.md) to start.
+Copy [../assets/SEC-template.md](../assets/SEC-template.md) to start.
 QA cases test that allowed actions work. SEC cases test that misuse fails.
 
 ## Rules
@@ -14,7 +14,10 @@ QA cases test that allowed actions work. SEC cases test that misuse fails.
 5. State the expected protection exactly: the status code, the message, and what must not change.
 6. Test only systems and accounts you have permission to test. State the permitted scope in the document.
 7. Use synthetic data and test accounts. Never use real credentials or customer data.
-8. Record a found weakness as a defect with impact and reproduction steps. Do not put exploit details in public places.
+8. Record each weakness in **Findings**: the case, the impact, the fix, the defect link, and the status.
+9. Use these finding statuses: Open, Fixed, or Accepted risk. An Accepted risk needs the owner's name and a reason.
+10. Put the reproduction steps in the defect record, not in the SEC document. Do not put exploit details in public places.
+11. List each area from the table below that you did not test in **Not tested**, with the reason.
 
 ## Cases to consider
 

@@ -1,8 +1,9 @@
 # PROJ-000-QA: Feature name
 
 **Status:** Draft
+**Approved by:** Not approved.
 
-Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Delete this line.
+Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-QA.md` in the feature folder. Delete this line.
 
 ## Test data and setup
 

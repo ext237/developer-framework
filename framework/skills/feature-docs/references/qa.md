@@ -2,7 +2,7 @@
 
 **Goal:** a person or an automated test proves that each requirement works, with steps that give the same result every time.
 
-Copy [../assets/QA.md](../assets/QA.md) to start.
+Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 
 ## Rules
 

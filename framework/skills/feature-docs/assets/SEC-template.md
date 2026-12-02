@@ -1,8 +1,9 @@
 # PROJ-000-SEC: Feature name
 
 **Status:** Draft
+**Approved by:** Not approved.
 
-Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Delete this line.
+Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-SEC.md` in the feature folder. Delete this line.
 
 ## Threat summary
 
@@ -23,6 +24,18 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 2. Do the next action.
 
 **Expected:** The exact refusal, and what must not change.
+
+## Not tested
+
+| Area | Reason |
+| --- | --- |
+| Rate limits | Example: the feature has no login or form. |
+
+## Findings
+
+| Finding | Case | Impact | Recommendation | Defect | Status |
+| --- | --- | --- | --- | --- | --- |
+| One-line summary. | PROJ-000-S01 | What an attacker can do. | The fix. | Link | Open |
 
 ## Results
 
