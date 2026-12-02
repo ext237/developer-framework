@@ -1,0 +1,55 @@
+{
+  "tools": [
+    {
+      "name": "Node.js",
+      "purpose": "Runs Playwright, axe, and Lighthouse.",
+      "level": "required",
+      "check": "node --version",
+      "install": "brew install node",
+      "docs": "https://nodejs.org/"
+    },
+    {
+      "name": "Playwright",
+      "purpose": "Runs browser tests in Chromium, Firefox, and WebKit.",
+      "level": "required",
+      "check": "npx playwright --version",
+      "install": "npm install --save-dev @playwright/test && npx playwright install",
+      "docs": "https://playwright.dev/"
+    },
+    {
+      "name": "axe for Playwright",
+      "purpose": "Finds accessibility problems in each page during Playwright tests.",
+      "level": "required",
+      "when": "The project has a user interface.",
+      "check": "npm ls @axe-core/playwright",
+      "install": "npm install --save-dev @axe-core/playwright",
+      "docs": "https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright"
+    },
+    {
+      "name": "Lighthouse",
+      "purpose": "Measures page performance, accessibility, and best practices.",
+      "level": "recommended",
+      "when": "The project has public pages.",
+      "check": "npx lighthouse --version",
+      "install": "npm install --save-dev lighthouse",
+      "docs": "https://developer.chrome.com/docs/lighthouse/"
+    },
+    {
+      "name": "Lighthouse CI",
+      "purpose": "Runs Lighthouse on each pull request and fails when scores drop below the budget.",
+      "level": "recommended",
+      "when": "The project uses CI.",
+      "check": "npx lhci --version",
+      "install": "npm install --save-dev @lhci/cli",
+      "docs": "https://github.com/GoogleChrome/lighthouse-ci"
+    },
+    {
+      "name": "Screen reader",
+      "purpose": "Manual accessibility check. VoiceOver is built into macOS. NVDA is free on Windows.",
+      "level": "manual",
+      "check": null,
+      "install": "macOS: turn on VoiceOver with Command-F5. Windows: install NVDA.",
+      "docs": "https://www.nvaccess.org/"
+    }
+  ]
+}

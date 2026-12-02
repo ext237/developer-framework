@@ -1,0 +1,36 @@
+---
+name: web-testing
+description: Automated and manual browser testing for web interfaces - functional tests with Playwright, accessibility with axe and manual checks, and performance with Lighthouse. Use when writing or running browser tests, automating QA cases, checking accessibility or page speed, or setting up these tools in a project.
+---
+
+# Web testing
+
+**Goal:** prove in a real browser that each feature works, that each person can use it, and that the pages meet the performance budget.
+
+## Choose the test
+
+| Task | Read | Tool |
+| --- | --- | --- |
+| Test what a user does and sees | [references/functional.md](references/functional.md) | Playwright |
+| Test accessibility | [references/accessibility.md](references/accessibility.md) | axe, keyboard, screen reader |
+| Test page speed | [references/performance.md](references/performance.md) | Lighthouse |
+
+The tools and their install commands are in [tools.json](tools.json).
+A framework skill can add helpers, such as the WordPress Playwright utilities in the `wordpress` skill.
+
+## Rules
+
+1. Before you test, run each `check` command in `tools.json`. When a required tool is missing, stop and ask the project owner to install it.
+2. Test a local or disposable site. Never run tests that change data against production.
+3. Use test accounts for each role, and synthetic data. Never use real customer data.
+4. Put the QA case ID at the start of each automated test name: `JAMES-001-Q03: export shows only own records`.
+5. Mark each QA case that a test covers as Automated, with the test file and the test name.
+6. A test must check a result. A test that only opens a page proves nothing.
+7. Record each run in the QA document: the commit, the command, the exit code, and the result.
+
+## Done when
+
+- Each QA case marked Automated has a passing test.
+- Each page and each screen state has an axe scan with no violations.
+- The manual accessibility checks in [references/accessibility.md](references/accessibility.md) are recorded.
+- Public pages meet the performance budget, when the project has one.

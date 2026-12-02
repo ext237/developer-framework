@@ -61,6 +61,10 @@ Features that must survive a theme switch belong in a plugin, not a theme: post 
 | Dependencies, build, release packaging, WordPress.org | [references/release.md](references/release.md) |
 | Reviewing a WordPress change | [references/review.md](references/review.md) and [references/security.md](references/security.md) |
 
+## Tools
+
+[tools.json](tools.json) lists the tools that a WordPress project needs, with check and install commands. The `php` skill's `tools.json` also applies.
+
 ## Project files to copy
 
 Copy these into a new plugin or theme, then replace `acme-board`, `acme_board`, `Acme_Board`, and the minimum WordPress version.

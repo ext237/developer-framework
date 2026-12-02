@@ -1,0 +1,73 @@
+# Review findings and report
+
+**Goal:** the author knows what to fix, where, and how urgent it is. Each decision that the author must make is a short choice.
+
+The `security-review` skill uses this format too.
+
+## Finding types
+
+| Type | Use when | What you give |
+| --- | --- | --- |
+| **Fix** | The defect is clear, and one correct fix exists. | The file, the line, the rule, and the fix. |
+| **Decision** | Two or more correct fixes exist, or the requirement is unclear. | A question with options A, B, and C, plus "None of these". |
+
+1. Write each option of a Decision as a different result, not a different wording of one result.
+2. Put the option you recommend first. Say why in one sentence.
+3. When the author picks "None of these", ask the author to state the intent.
+
+## Severity
+
+| Severity | Use when |
+| --- | --- |
+| **Blocking** | Wrong behavior, a security weakness, data loss, a failing test, or a missed requirement. Do not merge. |
+| **Major** | A broken project rule that makes the code hard to change or test, such as a missing test for new behavior. Fix before merge. |
+| **Minor** | Style or naming. The behavior is correct. Fix now or later. |
+
+## Result
+
+Give one result for the review:
+
+| Result | When |
+| --- | --- |
+| **Approved** | No findings, or only Minor findings. |
+| **Changes required** | One or more Blocking or Major findings. |
+| **Not reviewed** | A required check did not run, or the diff or the evidence is missing. Say what is missing. |
+
+Do not give Approved when a required check did not run.
+
+## Report
+
+Use this structure. Number the findings, so the author can reply with "F2: fixed, D1: B".
+
+```markdown
+# Code review: <branch, pull request, or change name>
+
+**Result:** Changes required
+**Reviewed:** <commit hash>, <number> files
+**Requirements:** <feature ID, or "No REQ">
+**Skills applied:** <such as wordpress, php, code-design>
+
+## Checks run
+
+| Check | Command | Exit |
+| --- | --- | --- |
+| Tests | `composer test` | 0 |
+
+## Findings
+
+**F1 (Blocking)** `src/Export.php:42`: rule `php` security, input 3.
+The `limit` value goes to the query without a range check.
+**Fix:** Validate `limit` as an integer from 1 to 500. Reject other values.
+
+**D1 (Major)** `src/Export.php:88`: requirement JAMES-001-R04 does not say what happens to an empty export.
+**A.** Return a file with only the header row. (Recommended: the importer expects a header.)
+**B.** Return a 204 response with no file.
+**C.** Show the message "No records to export."
+**D.** None of these.
+
+## Summary
+
+Blocking: 1. Major: 1. Minor: 0.
+```
+
+Count the findings from the final list, after you remove duplicates.

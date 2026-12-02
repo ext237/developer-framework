@@ -42,6 +42,7 @@ Security, design, error handling, performance, and testing rules here always app
 
 ## Tools in this skill
 
+- [tools.json](tools.json): the tools that a PHP project needs, with check and install commands. Run each `check` before a review or a test run.
 - [scripts/check_php_structure.php](scripts/check_php_structure.php): flags long, highly branched, or deeply nested functions for a structure review (see the `code-design` skill). Run `php <skill-path>/scripts/check_php_structure.php <changed-php-paths>`. Exit 1 means unresolved review items. Needs PHP 8 or later on the machine that runs it.
 
 ## Project files to copy

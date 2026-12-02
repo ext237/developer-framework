@@ -1,0 +1,87 @@
+{
+  "tools": [
+    {
+      "name": "Docker Desktop",
+      "purpose": "Runs the local WordPress site for wp-env, and the ZAP scanner.",
+      "level": "required",
+      "check": "docker --version",
+      "install": "brew install --cask docker",
+      "docs": "https://docs.docker.com/desktop/"
+    },
+    {
+      "name": "Node.js",
+      "purpose": "Runs wp-env, @wordpress/scripts, and the browser test tools.",
+      "level": "required",
+      "check": "node --version",
+      "install": "brew install node",
+      "docs": "https://nodejs.org/"
+    },
+    {
+      "name": "wp-env",
+      "purpose": "Starts a local WordPress site in Docker with one command.",
+      "level": "required",
+      "check": "npx wp-env --version",
+      "install": "npm install --save-dev @wordpress/env",
+      "docs": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/"
+    },
+    {
+      "name": "WP-CLI",
+      "purpose": "Command line for WordPress. Runs Plugin Check and site tasks. Included in wp-env.",
+      "level": "required",
+      "check": "npx wp-env run cli wp --version",
+      "install": "Included with wp-env. Start the site with: npx wp-env start",
+      "docs": "https://wp-cli.org/"
+    },
+    {
+      "name": "WordPress Coding Standards",
+      "purpose": "The WordPress rules for PHP_CodeSniffer.",
+      "level": "required",
+      "check": "vendor/bin/phpcs -i",
+      "install": "composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true && composer require --dev wp-coding-standards/wpcs:^3.0",
+      "docs": "https://github.com/WordPress/WordPress-Coding-Standards"
+    },
+    {
+      "name": "@wordpress/scripts",
+      "purpose": "Lints JavaScript and CSS, formats code, builds blocks, and makes the plugin zip.",
+      "level": "required",
+      "check": "npm ls @wordpress/scripts",
+      "install": "npm install --save-dev @wordpress/scripts",
+      "docs": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-scripts/"
+    },
+    {
+      "name": "Plugin Check",
+      "purpose": "The WordPress.org checks for plugin directory review.",
+      "level": "required",
+      "when": "The project is a plugin.",
+      "check": "npx wp-env run cli wp plugin is-active plugin-check",
+      "install": "npx wp-env run cli wp plugin install plugin-check --activate",
+      "docs": "https://wordpress.org/plugins/plugin-check/"
+    },
+    {
+      "name": "Theme Check",
+      "purpose": "The WordPress.org checks for theme directory review.",
+      "level": "required",
+      "when": "The project is a theme.",
+      "check": "npx wp-env run cli wp plugin is-active theme-check",
+      "install": "npx wp-env run cli wp plugin install theme-check --activate",
+      "docs": "https://wordpress.org/plugins/theme-check/"
+    },
+    {
+      "name": "Query Monitor",
+      "purpose": "Shows the queries, hooks, errors, and slow parts of each page during development.",
+      "level": "recommended",
+      "check": "npx wp-env run cli wp plugin is-active query-monitor",
+      "install": "npx wp-env run cli wp plugin install query-monitor --activate",
+      "docs": "https://wordpress.org/plugins/query-monitor/"
+    },
+    {
+      "name": "WordPress Playwright utilities",
+      "purpose": "Log in, create posts, and use the editor in Playwright tests. Use with the web-testing skill.",
+      "level": "recommended",
+      "when": "The project has browser tests.",
+      "check": "npm ls @wordpress/e2e-test-utils-playwright",
+      "install": "npm install --save-dev @wordpress/e2e-test-utils-playwright",
+      "docs": "https://developer.wordpress.org/block-editor/reference-guides/packages/packages-e2e-test-utils-playwright/"
+    }
+  ]
+}
