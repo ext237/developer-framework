@@ -7,7 +7,7 @@ description: WordPress plugin and theme standards for structure, security, namin
 
 Use this skill together with the `php` skill. The `php` skill holds the language rules: security principles, types, design, errors, performance, and testing.
 This skill adds only the WordPress APIs for those rules, and the overrides listed in [What these rules replace](#what-these-rules-replace).
-The same applies to the `javascript` and `css` skills, if installed.
+The same applies to the `javascript`, `css`, and `html` skills, if installed.
 
 ## First, identify the project type
 

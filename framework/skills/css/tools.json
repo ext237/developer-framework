@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "Stylelint",
+      "purpose": "Finds errors and enforces naming and style rules in CSS.",
+      "level": "required",
+      "check": "npx stylelint --version",
+      "install": "npm install --save-dev stylelint stylelint-config-standard",
+      "docs": "https://stylelint.io/"
+    },
+    {
+      "name": "Prettier",
+      "purpose": "Formats CSS, JavaScript, HTML, JSON, and Markdown.",
+      "level": "required",
+      "check": "npx prettier --version",
+      "install": "npm install --save-dev --save-exact prettier",
+      "docs": "https://prettier.io/"
+    }
+  ]
+}

@@ -60,3 +60,4 @@ When a project selects a skill, its tools come with it.
 | `docs` | The official project site. Do not link to a blog or a copy. |
 
 Choose tools that are free, open source or from the platform owner, maintained, and widely used.
+Two skills can list the same tool, such as Prettier. Setup lists it once, by name.

@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "html-validate",
+      "purpose": "Checks HTML for errors, invalid nesting, duplicate IDs, and common accessibility problems.",
+      "level": "required",
+      "check": "npx html-validate --version",
+      "install": "npm install --save-dev html-validate",
+      "docs": "https://html-validate.org/"
+    },
+    {
+      "name": "Prettier",
+      "purpose": "Formats HTML, CSS, JavaScript, JSON, and Markdown.",
+      "level": "required",
+      "check": "npx prettier --version",
+      "install": "npm install --save-dev --save-exact prettier",
+      "docs": "https://prettier.io/"
+    }
+  ]
+}

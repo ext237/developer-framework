@@ -1,0 +1,16 @@
+# CSS review checks
+
+Run these alongside the security checks in [security.md](security.md).
+If a framework skill is in use, also run its review checks, and accept its documented replacements.
+
+- Repeated values use existing tokens. No new token duplicates an existing one.
+- Space between components uses the parent's `gap`, not child margins.
+- Selectors are classes with low specificity. No ID selectors. Each `!important` has a reason.
+- Layouts work at 320 CSS pixels with one column and no sideways scroll.
+- Focus is visible on each control. No `outline: none` without a replacement.
+- Text and control contrast meet the minimum.
+- Animations respect `prefers-reduced-motion`.
+- Animations use `transform` and `opacity`. No `will-change` without a measured reason.
+- Mobile form fields use 16-pixel text or larger.
+- No external font or stylesheet without approval.
+- Stylelint and the Prettier check ran. Commands and exit codes are recorded.

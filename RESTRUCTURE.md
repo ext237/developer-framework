@@ -87,11 +87,16 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `tools.json`, `skill-format.md` | This commit | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
 
+### Built, not committed
+
+- `html`, `css`, `javascript`: full skills with references, `tools.json`, assets, and the JavaScript structure checker.
+- When committed, delete: `technologies/html.md`, `css.md`, `javascript.md`, `typescript.md`; `shared/accessibility.md`; `shared/tools/check_typescript_structure.cjs`.
+
 ### Pending
 
 1. Setup side: profiles, the manifest, the sync script and tool check, and `framework/starter/`.
 2. `repository-docs` skill: README, INSTALL, CHANGELOG. Separate from `feature-docs`.
-3. HTML, CSS, and JavaScript skills. Then the other technologies in `framework-old/standards/agents/dev/technologies/`.
+3. The other technologies in `framework-old/standards/agents/dev/technologies/`. React is next for WordPress blocks.
 4. Merge the 38 `ui-*` skills into a few skills.
 5. Process skills: defects, incidents, task decomposition, delivery verification, environment preflight, settings design.
 6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Decide on the other root files (see Decisions).
@@ -106,8 +111,9 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 | --- | --- | --- |
 | `asd-ste100`, `requirements-writer`, `documentation-review` skills; writing standards; requirement, QA, and security templates; `check_php_structure.php`; `php.md`, `wordpress.md` | `asd-ste100`, `feature-docs`, `php`, `wordpress` | Deleted |
 | `code-review`, `security-review`, `dependency-review`, `qa-verification` skills; `dev/security.md`; `shared/dependencies.md`; `security/review.md`, `agent-input-checks.md`, `authorization-test-data.md`, `security-test-setup.md` | `code-review`, `security-review`, `web-testing` | Deleted |
-| `shared/accessibility.md` | Future HTML or UI skill | Keep |
-| `check_code_structure.py`, `check_typescript_structure.cjs` | Future Python and TypeScript skills | Keep |
+| `shared/accessibility.md` | `html` | Delete after the commit |
+| `check_typescript_structure.cjs` | `javascript/scripts/check_js_structure.cjs` | Delete after the commit |
+| `check_code_structure.py` | Future Python skill | Keep |
 | `repository-documentation` skill, `shared/repository-documentation.md`, its checker | `repository-docs` skill | Keep |
 | Other technology guides (17) | One skill each | Keep |
 | `ui-*` skills (38) | A few merged UI skills | Keep |
@@ -137,4 +143,5 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 - **Decision:** the `DEPENDENCY_REGISTER.md` format, SBOM, and release provenance rules were cut from the dependency review. Add them to the starter only if a project needs them.
 - **Risk:** the `check` commands for Node and WordPress tools are not yet tested on a real project. Docker, Gitleaks, and Semgrep are not installed on this Mac.
 - **Risk:** Node 23 on this Mac no longer gets updates. Change to the current LTS before real testing.
+- **Risk:** TypeScript 7 removed its JavaScript parser API. The JS structure checker uses `@babel/parser` for this reason. Check `typescript-eslint` support before a project uses TypeScript 7.
 - **Risk:** push after each commit. Unpushed work exists only on this disk.
