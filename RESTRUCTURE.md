@@ -85,7 +85,8 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `security-review` | `5db9a3f` | Checklist, dependency review, security testing, ZAP guide |
 | `web-testing` | `5db9a3f` | Playwright, axe, Lighthouse |
 | `html`, `css`, `javascript` | `e91837c` | Full front-end skills; accessibility in `html`; JS structure checker |
-| `css` typography and starters, `ui-components` (notice box) | This commit | From the user's CSS design standards file |
+| `css` typography and starters, `ui-components` (notice box) | `0c5226e` | From the user's CSS design standards file |
+| `css` Flexbox and Grid layouts, naming-convention rule | This commit | `flex-grid.md`, `layout-template.css`; no tables or iframes for layout |
 | `tools.json`, `skill-format.md` | `5db9a3f` | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
 
@@ -133,6 +134,7 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 - Functions are split by content signals, not by line count. Security-sensitive logic is always in its own named function.
 - Shared utility files are permitted for code used in two or more places, one topic per file.
 - Agents ask before they install a tool or a package.
+- Class, token, and file names in skills are examples. Each project chooses its own convention, records it, and follows it.
 
 ## Open decisions and risks
 

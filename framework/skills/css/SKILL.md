@@ -9,10 +9,19 @@ These rules apply to all CSS.
 A framework skill (such as `wordpress`) can replace a formatting or naming rule for the files that framework owns.
 The framework skill names each replacement in its own table.
 
+## Project conventions
+
+Class names, token names, and file names in this skill are examples, not requirements.
+
+1. Use the project's existing naming convention and layout method when it has one.
+2. For a new project, choose a convention. You can use the examples here, or another method.
+3. Record the convention in the project documentation: the class naming pattern, the token names, and the layout classes.
+4. Follow the recorded convention in each change. Do not mix two conventions in one project.
+
 ## Always apply
 
 1. Use modern CSS that works in the current Chrome, Edge, Firefox, and Safari. Check support before you use a new feature.
-2. Use Grid for two-dimensional layouts and Flexbox for one row or one column. Use `gap` for space between children.
+2. Use Grid for two-dimensional layouts and Flexbox for one row or one column. Use `gap` for space between children. Never use tables, iframes, or floats for layout.
 3. Write mobile-first styles. Add media queries for wider screens, such as `@media (width >= 48rem)`.
 4. Put repeated values (colors, spacing, sizes, radii, shadows) into CSS custom properties. Reuse existing tokens.
 5. Use `rem` for font sizes and spacing, `em` for letter spacing, and no unit for line height. Use logical properties, such as `padding-inline`.
@@ -29,7 +38,8 @@ The framework skill names each replacement in its own table.
 | When the task involves | Read |
 | --- | --- |
 | Units, fonts, type scale, headings, letter spacing, fluid sizes | [references/typography.md](references/typography.md) |
-| Tokens, spacing scale, grid classes, corner radius, buttons, form fields | [references/layout.md](references/layout.md) |
+| Tokens, spacing scale, corner radius, buttons, form fields | [references/layout.md](references/layout.md) |
+| Flexbox and Grid layouts: stacks, rows, sidebars, card grids, columns | [references/flex-grid.md](references/flex-grid.md) |
 | Loading stylesheets, fonts, animation cost | [references/performance.md](references/performance.md) |
 | Naming, formatting, file layout, running the linter | [references/coding-style.md](references/coding-style.md) |
 | Style injection, untrusted style values, content security policy | [references/security.md](references/security.md) |
@@ -41,5 +51,6 @@ The framework skill names each replacement in its own table.
 - [tools.json](tools.json): Stylelint and Prettier, with check and install commands.
 - [assets/.stylelintrc.json](assets/.stylelintrc.json): Stylelint rules.
 - [assets/tokens-template.css](assets/tokens-template.css): design tokens for type, spacing, radius, controls, and colors. Copy to `tokens.css`.
+- [assets/layout-template.css](assets/layout-template.css): example layout classes for the layouts in `flex-grid.md`. Copy to `layout.css`.
 - [assets/base-template.css](assets/base-template.css): a small reset, body text, article headings, focus, buttons, and fields. Copy to `base.css`.
 - The `javascript` skill's `assets/.editorconfig` covers CSS files too.

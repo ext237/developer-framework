@@ -37,25 +37,9 @@ Choose the space by the relationship between the two items:
 
 Change related tokens together. Do not adjust one form by hand.
 
-## Grid classes
+## Layouts
 
-Use the project's layout system when it has one. If not, make one small grid with a project prefix, such as `app-`:
-
-```css
-.app-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--field-gap); }
-
-@media (width >= 48rem) {
-  .app-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .app-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .app-span--2 { grid-column: span 2; }
-  .app-span--full { grid-column: 1 / -1; }
-}
-```
-
-1. Use one column on narrow screens. Keep the HTML order the same as the visual order.
-2. Use `minmax(0, 1fr)` for equal columns, so long words do not stretch a column.
-3. Do not mix two grid systems in one project.
-4. Use container queries only when a component must respond to its own width.
+Flexbox and Grid layouts, with examples, are in [flex-grid.md](flex-grid.md).
 
 ## Corner radius
 

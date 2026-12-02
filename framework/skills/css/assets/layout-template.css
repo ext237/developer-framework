@@ -1,0 +1,90 @@
+/*
+ * Layout classes. Copy to layout.css. Load it after tokens.css.
+ * The class names are examples. Rename them to the project's convention, and record the names.
+ * See references/flex-grid.md.
+ */
+
+/* Stack: items in a column with even space. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-4));
+}
+
+/* Cluster: a row that wraps, for buttons, tags, and toolbars. */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-2));
+}
+
+/* Sidebar: side by side when there is space, stacked when there is not. */
+.with-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sidebar-gap, var(--space-6));
+}
+
+.with-sidebar > :first-child {
+  flex-basis: var(--sidebar-width, 16rem);
+  flex-grow: 1;
+}
+
+.with-sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--sidebar-content-min, 60%);
+}
+
+/* Auto grid: as many columns as fit, each at least --auto-grid-min wide. */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--auto-grid-min, 16rem), 100%), 1fr));
+  gap: var(--auto-grid-gap, var(--space-4));
+}
+
+/* Center: content with a maximum width in the middle of the page. */
+.center {
+  box-sizing: content-box;
+  max-inline-size: var(--center-max, 70rem);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+/* Page: header, main, and footer, with the footer at the bottom. */
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100vh;
+}
+
+/* Column grid: fixed column counts on wider screens. One column on narrow screens. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--columns-gap, var(--field-gap));
+}
+
+@media (width >= 48rem) {
+  .columns--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .span-2 {
+    grid-column: span 2;
+  }
+
+  .span-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Long text and wide content must not push items past their container. */
+:where(.stack, .cluster, .with-sidebar, .auto-grid, .columns) > * {
+  min-inline-size: 0;
+}

@@ -25,6 +25,7 @@ The accessibility target is WCAG 2.2 level AA, unless the project states a stric
 10. Do not put private data, tokens, or permission flags in hidden fields, `data-*` attributes, comments, or inline scripts.
 11. Do not use inline event handlers, such as `onclick=""`.
 12. Encode each server value for its place in the page. Templates show data; they do not query data or check permissions.
+13. Use `<table>` only for data with rows and column headers. Use `<iframe>` only for third-party content, such as a video or a map. Never use either for page layout.
 
 ## Read more only when needed
 

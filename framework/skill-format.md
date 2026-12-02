@@ -60,4 +60,6 @@ When a project selects a skill, its tools come with it.
 | `docs` | The official project site. Do not link to a blog or a copy. |
 
 Choose tools that are free, open source or from the platform owner, maintained, and widely used.
+Names of classes, tokens, and files in skill examples are suggestions. Each skill says so, and tells the project to record and follow its own convention.
+
 Two skills can list the same tool, such as Prettier. Setup lists it once, by name.

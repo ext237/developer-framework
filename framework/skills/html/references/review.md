@@ -12,5 +12,6 @@ If a framework skill is in use, also run its review checks, and accept its docum
 - ARIA is used only where no native element works, and states such as `aria-expanded` change with the control.
 - Dialogs use `<dialog>`, close with Escape, and return focus.
 - Each `id` is unique, and each reference to an `id` points to a real element.
+- No `<table>` or `<iframe>` is used for layout.
 - Zoom is not blocked. Images have `width` and `height`.
 - html-validate and axe ran. Commands and exit codes are recorded.

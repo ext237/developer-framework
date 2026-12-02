@@ -21,7 +21,7 @@ The components use the `html`, `css`, and `javascript` skills. Those rules apply
 1. Use a component only when the design calls for it. Do not add components the task did not ask for.
 2. Copy the files into the project. Change the values through the component's custom properties, not by editing each rule.
 3. Map the component's colors to the project's tokens when the project has a palette. Check the contrast of each new color pair.
-4. Keep the class names. Tests and scripts depend on them.
+4. The class names are examples. Rename them to the project's convention when it differs. Change the CSS, HTML, scripts, and tests together.
 5. Keep the accessibility parts: headings, names, roles, focus behavior, and the 2.75rem targets.
 6. Test each component with the checks in its reference file and with the `web-testing` skill.
 

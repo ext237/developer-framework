@@ -6,7 +6,9 @@ If a framework skill is in use, also run its review checks, and accept its docum
 - Repeated values use existing tokens. No new token duplicates an existing one.
 - Space between components uses the parent's `gap`, not child margins.
 - Selectors are classes with low specificity. No ID selectors. Each `!important` has a reason.
+- Layouts use Flexbox or Grid. No tables, iframes, floats, or fixed pixel widths for layout.
 - Layouts work at 320 CSS pixels with one column and no sideways scroll.
+- Class and token names follow the project's recorded convention.
 - Focus is visible on each control. No `outline: none` without a replacement.
 - Text and control contrast meet the minimum.
 - Animations respect `prefers-reduced-motion`.
