@@ -86,7 +86,8 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `web-testing` | `5db9a3f` | Playwright, axe, Lighthouse |
 | `html`, `css`, `javascript` | `e91837c` | Full front-end skills; accessibility in `html`; JS structure checker |
 | `css` typography and starters, `ui-components` (notice box) | `0c5226e` | From the user's CSS design standards file |
-| `css` Flexbox and Grid layouts, naming-convention rule | This commit | `flex-grid.md`, `layout-template.css`; no tables or iframes for layout |
+| `css` Flexbox and Grid layouts, naming-convention rule | `38125d4` | `flex-grid.md`, `layout-template.css`; no tables or iframes for layout |
+| `web-testing` image checker | This commit | `scripts/check_images.mjs`, `references/images.md`; read-only |
 | `tools.json`, `skill-format.md` | `5db9a3f` | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
 
@@ -98,7 +99,9 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 4. Merge the 38 old `ui-*` skills into `ui-components` and a few other skills. The notice box shows the format.
 5. Process skills: defects, incidents, task decomposition, delivery verification, environment preflight, settings design.
 6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Decide on the other root files (see Decisions).
-7. Delete `framework-old/`. Commit the deletion of the old `framework/` files. Open the pull request.
+7. Image fixer for `web-testing`: an optional script, separate from the read-only checker. Limits: image files inside the repo only, never CMS uploads or live sites. It never overwrites; it writes WebP or AVIF and resized copies beside the original. Dry run by default. It prints the `srcset` markup. A person reviews the images before commit. Needs approval for `sharp`.
+8. One rule for how findings become GitHub issues, in the process skills. The image checker, `code-review`, and `security-review` use it. Default: the agent drafts the issue and asks the owner, unless the project's `AGENTS.md` permits issues without asking.
+9. Delete `framework-old/`. Commit the deletion of the old `framework/` files. Open the pull request.
 
 ## Old content map
 

@@ -27,6 +27,7 @@ Look at the Core Web Vitals first. The "good" limits are from Google:
 | TBT: Total Blocking Time | How long scripts block the page. Lighthouse uses it in place of INP. | 200 ms or less |
 
 INP (Interaction to Next Paint) needs real users. Lighthouse cannot measure it.
+For a check of each image at each screen width, use [images.md](images.md).
 Then read the "Opportunities" list. It names the files and the fixes, such as large images.
 
 ## Set a budget

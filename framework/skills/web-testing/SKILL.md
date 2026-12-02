@@ -14,6 +14,7 @@ description: Automated and manual browser testing for web interfaces - functiona
 | Test what a user does and sees | [references/functional.md](references/functional.md) | Playwright |
 | Test accessibility | [references/accessibility.md](references/accessibility.md) | axe, keyboard, screen reader |
 | Test page speed | [references/performance.md](references/performance.md) | Lighthouse |
+| Check each image's size, format, weight, and loading | [references/images.md](references/images.md) | [scripts/check_images.mjs](scripts/check_images.mjs), with Playwright |
 
 The tools and their install commands are in [tools.json](tools.json).
 A framework skill can add helpers, such as the WordPress Playwright utilities in the `wordpress` skill.
@@ -34,3 +35,4 @@ A framework skill can add helpers, such as the WordPress Playwright utilities in
 - Each page and each screen state has an axe scan with no violations.
 - The manual accessibility checks in [references/accessibility.md](references/accessibility.md) are recorded.
 - Public pages meet the performance budget, when the project has one.
+- The image checker reports no failures on the main pages.
