@@ -47,7 +47,10 @@ final readonly class ApproveInvoiceRequest
 Decide what becomes a function with the `code-design` skill. This section covers only the PHP checker.
 
 1. Run `scripts/check_php_structure.php` on changed files before handing in a change.
-2. It flags a function for review when it has more than 60 lines, more than 15 branch points, or control structures nested more than 3 deep.
+2. The checker flags a function for review when it has one of these:
+   - More than 60 lines.
+   - More than 15 branch points.
+   - Control structures nested more than 3 deep.
 3. Resolve each flag as `code-design` describes: split the function, or add `structure-reviewed: <reason>` to its DocBlock.
 4. Keep transaction and authorization behavior intact when refactoring, and run the tests after.
 

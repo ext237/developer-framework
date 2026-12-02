@@ -6,7 +6,7 @@ Run the `php` skill's `references/testing.md` cases too. WordPress adds:
 
 1. Use `@wordpress/env` or an approved local WordPress site for the test environment.
 2. Install the release package on a clean test site, not only the development folder.
-3. Test on the minimum and current WordPress versions, and the minimum and newest supported PHP versions, plus the versions used in production.
+3. Test on the minimum and current WordPress versions. Test on the minimum and newest supported PHP versions. Also test the versions used in production.
 4. Run with `WP_DEBUG` true and public error display off. Fail on PHP notices, deprecations, and `_doing_it_wrong` notices.
 5. Check the browser console and the WordPress debug log for new errors.
 6. Run WPCS and the JS and CSS linters. See [coding-style.md](coding-style.md#run-the-checks).

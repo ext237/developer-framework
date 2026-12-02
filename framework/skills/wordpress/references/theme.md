@@ -23,7 +23,7 @@ For WordPress.org distribution, also see [release.md](release.md#wordpressorg-th
 1. Add a specialized template only when its layout differs from the fallback.
 2. Use `front-page` for the site front page and `home` for the posts index. Test both when the site uses a static front page.
 3. Classic themes: include `language_attributes()` and `body_class()`. Call `wp_head()` before `</head>`, `wp_body_open()` right after `<body>`, and `wp_footer()` before `</body>`.
-4. Block themes: save approved Site Editor design changes into the theme files when they should ship to every installation.
+4. Block themes: save approved Site Editor design changes into the theme files when every installation must get them.
 5. Block themes: when a deployed file change does not appear, check for a saved template override in the database. It takes precedence over the file.
 
 ## Theme folder layout

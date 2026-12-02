@@ -4,7 +4,7 @@
 
 1. Use core storage first: post types, taxonomies, post meta, term meta, user meta, options.
 2. Add a custom table only for an approved need, such as volume or query patterns.
-3. Keep post type keys to 20 characters or fewer and taxonomy keys to 32 or fewer. Shorten the key when the prefix makes it too long, and record the shortened key in the project notes so later sessions reuse it.
+3. Keep post type keys to 20 characters or fewer and taxonomy keys to 32 or fewer. If the prefix makes a key too long, shorten the key. Record the shortened key in the project notes, so later sessions reuse it.
 4. Register meta with `register_post_meta()` or `register_term_meta()`, with a type, `single`, a sanitize callback, and an auth callback.
 5. Add `show_in_rest` and a schema when the block editor or REST clients need the meta.
 6. Store plugin settings in one array option when they are read together.

@@ -1,62 +1,70 @@
 ---
 name: asd-ste100
-description: Write or review controlled technical requirements, agent instructions, implementation tasks, QA and security test procedures, or acceptance criteria using ASD-STE100 Issue 9.
+description: Clear-writing rules based on ASD-STE100 Simplified Technical English. Use when writing or revising agent instructions, skills, AGENTS.md files, task handoffs, requirements, test procedures, acceptance criteria, source comments, or other technical documents for agents or people.
 ---
 
-# Asd Ste100
+# Simplified Technical English (ASD-STE100)
 
-Resolve guide paths from the source `framework/standards/` or the installed `standards/` directory. Follow approved project path overrides. A missing required guide blocks the affected work.
+**Goal:** a reader, human or agent, does the right thing the first time, without guessing.
+Guessing causes wrong decisions, rework, and technical debt.
+Short sentences, a stated goal, and explicit instructions remove the need to guess.
 
-Read the general and controlled writing policies and approved project technical terms.
-Read the applicable official ASD-STE100 Issue 9 rules and dictionary.
-Do not distribute the official dictionary without permission.
+## Choose the level
 
-## Word selection
+| You are writing | Apply |
+| --- | --- |
+| Agent instructions: skills, references, `AGENTS.md`, task handoffs, prompts | All rules below, plus [references/agent-instructions.md](references/agent-instructions.md). Run the checker with `--profile controlled`. |
+| Requirements, specifications, test procedures, acceptance criteria | All rules below, plus [references/rules.md](references/rules.md) and [references/requirements.md](references/requirements.md). Run the checker with `--profile controlled`. |
+| Source comments and doc comments | [references/comments.md](references/comments.md) |
+| READMEs, PR descriptions, reviews, other prose | The core rules, without word limits. Run the checker with `--profile general`. |
+| A review or test of a document, yours or someone else's | [references/review.md](references/review.md). For requirements, add [references/requirements.md](references/requirements.md). |
 
-1. Use approved words with their approved meanings and parts of speech.
-2. Use one term for one concept.
-3. Define new technical names and record them in the project terminology list.
-4. Preserve exact API names, filenames, error codes, schema names, and security requirements.
-5. Avoid idioms, ambiguous references, and unnecessary synonyms.
+## Core rules
 
-## Sentences and procedures
+1. **State the goal first.** Say what the result must be, and why, before the steps.
+2. **One instruction per sentence.** Split "Do A and B, then C" into separate steps.
+3. **Keep sentences short.** Instructions: 20 words or fewer. Descriptions: 25 words or fewer.
+4. **Use the imperative and active voice.** "Check the nonce." Not "The nonce should be checked."
+5. **Put the condition before the action.** "If the cache is empty, rebuild it."
+6. **Say exactly what to do.** Replace vague words ("handle", "appropriate", "properly", "as needed") with the specific action, value, or limit.
+7. **Use "must" or a direct command for requirements.** Do not use "should", "may", or "might" for something that is required.
+8. **Use one term for one concept.** Do not switch between synonyms for variety.
+9. **Name the thing.** Replace "it", "this", or "that" when more than one item can match.
+10. **State units, limits, and exceptions in full.** "Retry 3 times, 2 seconds apart." Not "retry a few times."
+11. **Use common words.** No idioms, slang, humor, or em dashes.
+12. **Keep exact identifiers unchanged:** code names, file names, commands, error text, URLs.
 
-1. Use no more than 20 words in a procedural sentence.
-2. Use no more than 25 words in a descriptive sentence.
-3. Give one instruction in each procedural sentence.
-4. Use active verbs and identify the actor when necessary.
-5. Keep the subject close to its verb.
-6. State the start condition, action, expected result, and relevant failure result.
-7. Put steps in execution order.
-8. Split long sentences without removing security conditions or exceptions.
+## Before and after
 
-## Correct existing text
+| Unclear | Clear |
+| --- | --- |
+| "Handle errors appropriately." | If the API returns 4xx, show the error message to the user. If it returns 5xx, retry once, then log the error. |
+| "Make sure the data is validated before it's saved, and that permissions are checked." | Validate the input. Check that the user can edit the record. Then save the record. |
+| "You should probably avoid large queries." | Limit each query to 500 rows. |
+| "Update it when it changes." | When the price table changes, clear the price cache. |
 
-Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
-Correct meaning-preserving writing defects without separate approval.
-Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
-Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
-Read the complete document before correcting the affected text.
-Preserve the full original meaning and intent.
-Compare the correction with the approved source and run the applicable checks again.
-Record actual results and retain independent review.
-Skip controlled writing checks for Draft and Incomplete documents.
-Do not change document status to bypass validation.
+## Revising existing text
 
-## Review
+Read [references/revising.md](references/revising.md) before you rewrite text written by someone else.
+Never change the meaning, a condition, an exception, or a permission while you improve the wording.
 
-Use the applicable approved template.
-Record source paths, revisions, and requirement IDs.
-Separate approved behavior, proposed behavior, and observed results.
-Run the documentation checker with `--profile controlled` on the affected Markdown.
-Check vocabulary, grammar, meaning, permission rules, and exceptions manually.
-Obtain independent writing review.
-Record the check commands and actual findings.
-If the official rules or dictionary are unavailable, report that limitation.
-Do not claim complete conformance without a full official check.
+## Terms
 
-Official source: https://www.asd-ste100.org/STE_downloads.html
+Use [references/technical-terms.md](references/technical-terms.md) for the approved meaning of common software terms.
+Add a project term there when a document introduces one.
 
-Example: Instead of "Handle errors appropriately", state the required error response and condition.
-Ordinary prose uses the general writing policy.
-Source comments use its ASD-STE100-inspired comment rules without this skill or mechanical checks.
+## Check the text
+
+```sh
+python3 <skill-path>/scripts/check_writing.py --profile controlled <files-or-folders>
+```
+
+The checker measures sentence length, vague words, and Markdown structure.
+It cannot judge meaning, vocabulary, or grammar. A person or a second agent must review those.
+Exit 0 means no failures. Exit 1 means failures. Warnings need review but do not fail.
+
+## Conformance
+
+These rules are based on ASD-STE100 Issue 9. They are not the full standard.
+Do not claim formal ASD-STE100 conformance. Formal conformance needs the official rules and dictionary.
+Get the official specification from [asd-ste100.org](https://www.asd-ste100.org/).

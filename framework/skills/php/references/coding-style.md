@@ -32,6 +32,7 @@ Framework skills (WordPress, Laravel) can replace this file's rules for their ow
 4. Use `@param` and `@return` only when native types cannot show the full contract. Use `@throws` for expected exceptions.
 5. Explain why, not what. Do not repeat the function name or types.
 6. Remove comments that no longer match the code.
+7. Write the comment text with the `asd-ste100` skill's `references/comments.md` rules.
 
 ```php
 /**

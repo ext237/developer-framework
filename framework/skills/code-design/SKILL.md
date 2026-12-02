@@ -7,19 +7,28 @@ description: Language-independent rules for splitting code into reusable, testab
 
 Write functions that are reusable, testable on their own, and easy for a person to maintain.
 Decide what becomes a function by what the code does, not by how many lines it has.
-A 100-line function that holds four separate 25-line jobs should become four functions and a short function that calls them.
+Example: a 100-line function holds four separate 25-line jobs. Make four functions, plus one short function that calls them.
 
 ## Security-sensitive logic: hard rule
 
 Put each piece of security-sensitive logic in its own named function. A review fails when it is inline.
-This covers: permission and ownership checks, input validation and sanitizing, output encoding decisions, building queries, verifying tokens or signatures, cryptography, and decisions about file paths or redirect targets.
+Security-sensitive logic includes:
+
+- Permission and ownership checks.
+- Input validation and sanitizing.
+- Output encoding decisions.
+- Query building.
+- Token and signature checks.
+- Cryptography.
+- File path and redirect target decisions.
+
 A reviewer must be able to find, read, and test each one alone.
 
 ## Extract a function when the code
 
 | Signal | Why | Example |
 | --- | --- | --- |
-| Is used, or clearly will be used, in more than one place | One fix applies everywhere | Formatting an address, building a cache key |
+| Is used in more than one place, or a planned change will reuse it | One fix applies everywhere | Formatting an address, building a cache key |
 | Turns inputs into one result | A pure calculation is the easiest code to test | `calculateLateFee(balance, days)` |
 | Makes a decision that deserves a name | The name explains the decision | `canEditInvoice(user, invoice)` instead of a six-part condition |
 | Needs a long comment to explain it | The comment is a function name and doc comment waiting to happen | "Reconcile partial refunds against…" |
@@ -29,9 +38,9 @@ A reviewer must be able to find, read, and test each one alone.
 
 ## Do not extract when
 
-1. The only gain is a shorter function. A one-use helper with no meaningful name or test just moves the reader around.
+1. The only gain is a shorter function. A one-use helper with no meaningful name or test only moves the reader around.
 2. The steps must stay together: a transaction, or a lock that is taken and released. Splitting hides that rule.
-3. The function is long but flat and easy to read, such as a mapping table or a dispatch over many event types.
+3. The function is long but flat, and a reader follows it in one pass. Examples: a mapping table, or a dispatch over many event types.
 
 ## Shared utility files
 
@@ -47,8 +56,8 @@ Shared utility files are good when they hold code used in several places. Preven
 
 - **Name test:** you can name the function without "and". `validateAndSaveAndNotify()` is three functions.
 - **Summary test:** a reader understands the function from the names of the functions it calls.
-- **Test-file test:** you could unit-test the block without setting up the rest of the function. If so, and the block matters, extract it.
-- **Review test:** a security reviewer could audit this logic by reading one function.
+- **Test-file test:** you can unit-test the block without setting up the rest of the function. If so, and the block matters, extract it.
+- **Review test:** a security reviewer can audit this logic by reading one function.
 
 ## Structure review flags
 
@@ -56,7 +65,7 @@ Language skills supply a checker that flags long functions, many branches, and d
 A flag is not a defect. It requires a review with one of two outcomes:
 
 1. **Split:** extract the separable jobs, using the signals above.
-2. **Document:** when the function should stay whole, add `structure-reviewed: <reason>` to its doc comment, and make sure the doc comment explains the structure.
+2. **Document:** when the function must stay whole, add `structure-reviewed: <reason>` to its doc comment. Make sure the doc comment explains the structure.
 
 Do not ignore a flag, and do not split code only to make the flag go away.
 Deep nesting usually hides a named decision or a loop body that deserves its own function. Check that first.

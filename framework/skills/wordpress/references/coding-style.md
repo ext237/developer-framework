@@ -70,7 +70,7 @@ Replace `acme-board` / `acme_board` with the plugin or theme slug and prefix. Th
 7. Put a DocBlock immediately before each `do_action()` and `apply_filters()` call, without `@return`. For a repeated hook, write a one-line comment naming the file with the full DocBlock.
 8. Use `//` for single-line comments. Do not start an inline comment with `/**`.
 9. Document JavaScript functions with JSDoc.
-10. Otherwise follow the PHPDoc content rules in the `php` skill's `references/coding-style.md`.
+10. Otherwise follow the PHPDoc content rules in the `php` skill's `references/coding-style.md`. Write the comment text with the `asd-ste100` skill's `references/comments.md` rules.
 
 ```php
 /**
