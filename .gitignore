@@ -20,3 +20,7 @@ test-results/
 .vscode/*.local.json
 
 # Add toolchain-specific ignores from retained technology guides.
+
+# Python bytecode from running skill scripts.
+__pycache__/
+*.pyc

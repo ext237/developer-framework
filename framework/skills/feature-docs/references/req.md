@@ -1,0 +1,26 @@
+# Requirements document (REQ)
+
+**Goal:** a developer or an agent knows exactly what to build, and why, without a decision of their own.
+
+Copy [../assets/REQ.md](../assets/REQ.md) to start.
+
+## Rules
+
+1. Start with the goal: the outcome for the user, and why it matters. One to three sentences.
+2. State the scope: what is included and what is not. The "not included" list stops an agent from adding work.
+3. Write each requirement in the form and with the checks in the `asd-ste100` skill's `references/requirements.md`.
+4. Give each requirement an ID: `**JAMES-001-R01**`. Put the ID at the start of the line.
+5. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
+6. Write accessibility needs as requirements, such as "All controls must work with a keyboard only."
+7. List dependencies: other features, services, or decisions this feature needs. Link to them.
+8. Put each unresolved question in **Open items**, with an ID: `JAMES-001-O01`. A REQ with open items stays Draft.
+9. Do not describe the implementation unless it is a real constraint. Say what, not how.
+10. Keep examples separate from requirements, and label them as examples.
+
+## Change an approved REQ
+
+1. Add a new requirement with the next unused number. Do not reuse a number.
+2. To remove a requirement, add `[retired]` after its ID. Keep its text.
+3. To change a requirement, retire the old one and add a new one, unless the change only fixes wording.
+4. Record each change in the **Changes** table, with the date and the reason.
+5. Update the QA and SEC cases that cover the changed requirements.

@@ -1,0 +1,30 @@
+# PROJ-000-QA: Feature name
+
+**Status:** Draft
+
+Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Delete this line.
+
+## Test data and setup
+
+- Test users and their roles.
+- Synthetic test data.
+- Environment, such as the local site or the staging site.
+
+## Cases
+
+**PROJ-000-Q01** Short name of the case.
+
+**Covers:** PROJ-000-R01, PROJ-000-R02
+**Type:** Manual, or Automated (`tests/path/file`, `test name`)
+**Preconditions:** The user role, the data, and the start screen.
+
+1. Do the first action.
+2. Do the next action.
+
+**Expected:** The result that a person or a test can see or measure.
+
+## Results
+
+| Case | Date | Commit | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| PROJ-000-Q01 | YYYY-MM-DD | `abc1234` | NOT RUN | Link |

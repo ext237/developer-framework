@@ -1,0 +1,27 @@
+# PROJ-000-UX: Feature name
+
+**Status:** Draft
+
+Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Delete this line.
+
+## Screens and flows
+
+**PROJ-000-U01** Name of the screen or flow.
+
+**Supports:** PROJ-000-R01
+**Mockup:** [Description of the image](mockup-file.png)
+
+1. The user does an action. The screen shows a result.
+2. The user does the next action. The screen shows the next result.
+
+**States:**
+
+| State | The screen shows |
+| --- | --- |
+| Empty | Text and the next action. |
+| Loading | A loading indicator. |
+| Normal | The data. |
+| Error | The error text and the recovery action. |
+| No permission | The refusal text. |
+
+**Accessibility:** Focus order, keyboard actions, and names for icon-only controls.
