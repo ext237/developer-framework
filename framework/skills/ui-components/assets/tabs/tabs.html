@@ -1,0 +1,67 @@
+<!-- Tabs for panels on one page. For links to other pages, use a nav. See references/tabs.md. -->
+<div class="tabs">
+  <div class="tabs__list" role="tablist" aria-label="Lease details">
+    <button
+      class="tabs__tab"
+      id="tab-summary"
+      type="button"
+      role="tab"
+      aria-selected="true"
+      aria-controls="panel-summary"
+    >
+      Summary
+    </button>
+    <button
+      class="tabs__tab"
+      id="tab-payments"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-payments"
+      tabindex="-1"
+    >
+      Payments
+    </button>
+    <button
+      class="tabs__tab"
+      id="tab-documents"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-documents"
+      tabindex="-1"
+    >
+      Documents
+    </button>
+  </div>
+
+  <div
+    class="tabs__panel"
+    id="panel-summary"
+    role="tabpanel"
+    aria-labelledby="tab-summary"
+    tabindex="0"
+  >
+    <p>Lease summary content.</p>
+  </div>
+  <div
+    class="tabs__panel"
+    id="panel-payments"
+    role="tabpanel"
+    aria-labelledby="tab-payments"
+    tabindex="0"
+    hidden
+  >
+    <p>Payment history content.</p>
+  </div>
+  <div
+    class="tabs__panel"
+    id="panel-documents"
+    role="tabpanel"
+    aria-labelledby="tab-documents"
+    tabindex="0"
+    hidden
+  >
+    <p>Signed documents content.</p>
+  </div>
+</div>

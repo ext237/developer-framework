@@ -1,0 +1,120 @@
+/*
+ * Chart styles for chart-template.html. Class names are examples.
+ * Uses tokens from the css skill and the ui-motion skill. Each var() has a fallback.
+ * See references/bar.md.
+ */
+.chart {
+  display: grid;
+  gap: var(--space-3, 0.75rem);
+  margin: 0;
+}
+
+.chart__caption {
+  display: grid;
+  gap: var(--space-1, 0.25rem);
+}
+
+.chart__title {
+  font-weight: var(--weight-bold, 700);
+}
+
+/* The viewBox width is the drawn width, 20rem, so SVG text keeps its CSS size. */
+.chart__svg {
+  inline-size: 100%;
+  max-inline-size: 20rem;
+  block-size: auto;
+}
+
+.chart__axis {
+  stroke: var(--color-border, #767676);
+  stroke-width: 1;
+}
+
+.chart__bar {
+  fill: var(--chart-1, #0b57d0);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.chart__label,
+.chart__value {
+  fill: var(--color-text, #1a1a1a);
+  font-size: 0.875rem;
+  text-anchor: middle;
+}
+
+.chart__plot[data-entering] .chart__bar {
+  animation: bar-grow var(--motion-data, 500ms) var(--ease-out, ease-out)
+    min(calc(var(--index, 0) * var(--stagger-step, 30ms)), var(--stagger-cap, 180ms)) backwards;
+}
+
+.progress-list {
+  display: grid;
+  gap: var(--space-3, 0.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+}
+
+.progress-row__track {
+  grid-column: 1 / -1;
+  display: block;
+  block-size: 0.375rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-track, #d0d4da);
+}
+
+.progress-row__fill {
+  display: block;
+  inline-size: calc(var(--value, 0) * 1%);
+  block-size: 100%;
+  background: var(--chart-1, #0b57d0);
+  transform-origin: left center;
+}
+
+.progress-row__fill:dir(rtl) {
+  transform-origin: right center;
+}
+
+.progress-list[data-entering] .progress-row__fill {
+  animation: fill-grow var(--motion-data, 500ms) var(--ease-out, ease-out)
+    min(calc(var(--index, 0) * var(--stagger-step, 30ms)), var(--stagger-cap, 180ms)) backwards;
+}
+
+@keyframes bar-grow {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes fill-grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart__plot[data-entering] .chart__bar,
+  .progress-list[data-entering] .progress-row__fill {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .chart__bar,
+  .progress-row__fill {
+    fill: CanvasText;
+    background: CanvasText;
+  }
+
+  .progress-row__track {
+    border: 1px solid CanvasText;
+  }
+}

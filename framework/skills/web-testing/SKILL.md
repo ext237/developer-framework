@@ -16,6 +16,7 @@ description: Automated and manual browser testing for web interfaces - functiona
 | Test page speed | [references/performance.md](references/performance.md) | Lighthouse |
 | Check each image's size, format, weight, and loading | [references/images.md](references/images.md) | [scripts/check_images.mjs](scripts/check_images.mjs), with Playwright |
 
+To test a component from a `ui-*` skill, start from [assets/component.spec-template.ts](assets/component.spec-template.ts).
 The tools and their install commands are in [tools.json](tools.json).
 A framework skill can add helpers, such as the WordPress Playwright utilities in the `wordpress` skill.
 

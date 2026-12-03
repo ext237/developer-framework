@@ -1,0 +1,41 @@
+/*
+ * Motion tokens. Copy into the project's tokens.css and change the values for the project.
+ * The names are examples. Use the project's naming convention.
+ * Under reduced motion, each duration, stagger, and travel is 0, so each effect shows its final state at once.
+ * See references/ in the ui-motion skill for the effect that uses each token.
+ */
+:root {
+  /* Durations */
+  --motion-fast: 120ms; /* hover, exits, tooltips */
+  --motion-enter: 180ms; /* entrances, pages, moving indicators */
+  --motion-layout: 240ms; /* sidebar width, accordion height, selection */
+  --motion-data: 500ms; /* bars, donuts, gauges, count-up */
+  --motion-draw: 600ms; /* line charts */
+
+  /* Curves */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* moves between two states */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1); /* enters */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1); /* exits */
+
+  /* Stagger: the delay for each item, and the longest delay */
+  --stagger-step: 30ms;
+  --stagger-cap: 180ms;
+
+  /* Distance and size */
+  --motion-travel: 0.375rem;
+  --hover-scale: 1.06;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-enter: 0ms;
+    --motion-layout: 0ms;
+    --motion-data: 0ms;
+    --motion-draw: 0ms;
+    --stagger-step: 0ms;
+    --stagger-cap: 0ms;
+    --motion-travel: 0;
+    --hover-scale: 1;
+  }
+}

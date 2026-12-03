@@ -1,0 +1,23 @@
+<!-- Step indicator. Take each state from the process data. See references/steps.md. -->
+<nav aria-label="Application steps">
+  <ol class="steps">
+    <li class="steps__step" data-state="complete" data-link-complete>
+      <span class="steps__marker" aria-hidden="true"></span>
+      <a class="steps__name" href="/apply/contact/">
+        <span class="visually-hidden">Completed:</span> Contact details
+      </a>
+    </li>
+    <li class="steps__step" data-state="current" aria-current="step">
+      <span class="steps__marker" aria-hidden="true"></span>
+      <span class="steps__name"><span class="visually-hidden">Current:</span> Rental history</span>
+    </li>
+    <li class="steps__step" data-state="upcoming">
+      <span class="steps__marker" aria-hidden="true"></span>
+      <span class="steps__name"><span class="visually-hidden">Not started:</span> Documents</span>
+    </li>
+    <li class="steps__step" data-state="upcoming">
+      <span class="steps__marker" aria-hidden="true"></span>
+      <span class="steps__name"><span class="visually-hidden">Not started:</span> Review</span>
+    </li>
+  </ol>
+</nav>

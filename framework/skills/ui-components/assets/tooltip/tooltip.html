@@ -1,0 +1,24 @@
+<!-- Tooltips. data-tooltip names the tooltip's id. See references/tooltip.md. -->
+
+<!-- 1. A label tooltip: it repeats the button's name, so screen readers skip it. -->
+<button
+  class="button tooltip-icon"
+  type="button"
+  aria-label="Print invoice"
+  data-tooltip="tip-print"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" />
+  </svg>
+</button>
+<div class="tooltip" id="tip-print" role="tooltip" popover="manual" aria-hidden="true">
+  Print invoice
+</div>
+
+<!-- 2. A description tooltip: it adds information, so the button points to it. -->
+<button class="button" type="button" aria-describedby="tip-archive" data-tooltip="tip-archive">
+  Archive
+</button>
+<div class="tooltip" id="tip-archive" role="tooltip" popover="manual">
+  Hides the lease from active lists. You can restore it later.
+</div>

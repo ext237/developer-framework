@@ -1,6 +1,6 @@
 ---
 name: ui-components
-description: Ready-made, accessible interface components with HTML, CSS, JavaScript, and usage rules - such as notice boxes for info, success, warning, error, and activity logs. Use when adding or changing one of these components, or when a design needs a pattern that this skill lists.
+description: Ready-made, accessible interface components with HTML, CSS, JavaScript, and usage rules - notice boxes, status pills, badges, tooltips, tabs, step indicators, a table with a detail panel, and a stage board. Use when adding or changing one of these components, or when a design needs a pattern that this skill lists.
 ---
 
 # UI components
@@ -9,12 +9,20 @@ description: Ready-made, accessible interface components with HTML, CSS, JavaScr
 
 Each component has a reference file with the rules, and an `assets/<component>/` folder with the files to copy.
 The components use the `html`, `css`, and `javascript` skills. Those rules apply to each component.
+For motion, navigation, charts, and hierarchies, use the `ui-motion`, `ui-navigation`, `ui-charts`, and `ui-hierarchy` skills.
 
 ## Components
 
 | Component | Use for | Read | Files |
 | --- | --- | --- | --- |
 | Notice box | Info, success, warning, and error messages about the current task, and activity logs | [references/notice.md](references/notice.md) | [assets/notice/](assets/notice/) |
+| Status pill | A record's status as a short label, such as "Overdue" | [references/status-pill.md](references/status-pill.md) | [assets/status-pill/](assets/status-pill/) |
+| Badge | A dot or count for new items on one control | [references/badge.md](references/badge.md) | None |
+| Tooltip | The name of an icon-only control, or a short description | [references/tooltip.md](references/tooltip.md) | [assets/tooltip/](assets/tooltip/) |
+| Tabs | Panels on one page that the user switches between | [references/tabs.md](references/tabs.md) | [assets/tabs/](assets/tabs/) |
+| Step indicator | The steps of a process, and which step is current | [references/steps.md](references/steps.md) | [assets/steps/](assets/steps/) |
+| Table with detail panel | A table where the selected row shows its details beside it | [references/detail-preview.md](references/detail-preview.md) | None |
+| Stage board | Records in columns, one column for each stage of a process | [references/stage-board.md](references/stage-board.md) | None |
 
 ## Rules
 
@@ -23,7 +31,7 @@ The components use the `html`, `css`, and `javascript` skills. Those rules apply
 3. Map the component's colors to the project's tokens when the project has a palette. Check the contrast of each new color pair.
 4. The class names are examples. Rename them to the project's convention when it differs. Change the CSS, HTML, scripts, and tests together.
 5. Keep the accessibility parts: headings, names, roles, focus behavior, and the 2.75rem targets.
-6. Test each component with the checks in its reference file and with the `web-testing` skill.
+6. Test each component with the checks in its reference file and with the component test template in the `web-testing` skill.
 
 ## Add a component
 
