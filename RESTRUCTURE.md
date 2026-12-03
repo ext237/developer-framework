@@ -1,6 +1,6 @@
 # Restructure handoff
 
-**Status:** In progress. Branch `restructure`, pushed to GitHub. Last updated 2026-12-02.
+**Status:** In progress. Branch `restructure`, pushed to GitHub, and merged to `main` on 2026-12-02 as an interim merge. Work continues on `restructure`. Last updated 2026-12-02.
 
 Read this file first when you resume the restructure. It holds the goal, the decisions, the layout, and the next steps.
 Delete this file when the restructure merges.
@@ -19,7 +19,7 @@ The old layout (`framework-old/`) was organized by agent role (dev, qa, security
 
 - GitHub: `ext237/developer-framework`. It was renamed from `developer-agents-standards`. It is private and is not a template.
 - Local folder name is still `developer-agents-standards`.
-- Work branch: `restructure`. Merge to `main` with one pull request at the end.
+- Work branch: `restructure`. It was merged to `main` on 2026-12-02 at the owner's request. Merge it again at the end, after the final step.
 
 ## Methodology
 
@@ -88,16 +88,18 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `css` typography and starters, `ui-components` (notice box) | `0c5226e` | From the user's CSS design standards file |
 | `css` Flexbox and Grid layouts, naming-convention rule | `38125d4` | `flex-grid.md`, `layout-template.css`; no tables or iframes for layout |
 | `web-testing` image checker | `2757030` | `scripts/check_images.mjs`, `references/images.md`; read-only |
-| `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy`; `ui-components` (7 more components); `web-testing` component test template | This commit | From the 38 old `ui-*` skills. Questions in `ui-questions.md`. |
+| `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy`; `ui-components` (7 more components); `web-testing` component test template | `131f1fa` | From the 38 old `ui-*` skills. Questions in `ui-questions.md`. |
+| `ui-design` skill and platform map; theme, shadow, and layer tokens; theme switch; tree grid; D3 and chart levels | This commit | Answers to `ui-questions.md` Q1 to Q5 |
 | `tools.json`, `skill-format.md` | `5db9a3f` | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
 
 ### Pending
 
-1. Setup side: profiles, the manifest, the sync script and tool check, and `framework/starter/`.
+1. Setup side: profiles, the manifest, the sync script and tool check, and `framework/starter/`. Setup asks about the project's charts and records the chart level (see `ui-charts`).
 2. `repository-docs` skill: README, INSTALL, CHANGELOG. Separate from `feature-docs`.
 3. The other technologies in `framework-old/standards/agents/dev/technologies/`. React is next for WordPress blocks.
-4. Answer the questions in `ui-questions.md`. Then update the `ui-*` skills and delete the file.
+4. Answer Q6 (stage board drag and drop) and Q7 (tooltip anchor positioning) in `ui-questions.md`. Then delete the file.
+   Then test the sidebar, tabs, tooltip, and chart assets in the dark theme. Only the notice, status pill, steps, tree grid, and theme switch are tested in it now.
 5. Process skills: defects, incidents, task decomposition, delivery verification, environment preflight, settings design.
 6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Decide on the other root files (see Decisions).
 7. Image fixer for `web-testing`: an optional script, separate from the read-only checker. Limits: image files inside the repo only, never CMS uploads or live sites. It never overwrites; it writes WebP or AVIF and resized copies beside the original. Dry run by default. It prints the `srcset` markup. A person reviews the images before commit. Needs approval for `sharp`.
@@ -118,7 +120,7 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 | `check_code_structure.py` | Future Python skill | Keep |
 | `repository-documentation` skill, `shared/repository-documentation.md`, its checker | `repository-docs` skill | Keep |
 | Other technology guides (13) | One skill each | Keep |
-| `ui-*` skills (38) | `ui-components`, `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy` | Deleted |
+| `ui-*` skills (38) | `ui-components`, `ui-design`, `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy` | Deleted |
 | Process skills, `project-initialization`, `config/`, `templates/`, role folders, other shared standards and tools | Setup side and process skills | Keep |
 
 ## Working rules
@@ -149,3 +151,4 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 - **Risk:** TypeScript 7 removed its JavaScript parser API. The JS structure checker uses `@babel/parser` for this reason. Check `typescript-eslint` support before a project uses TypeScript 7.
 - **Risk:** the old `skill-catalog.json` and `verification-catalog.json` in `framework-old/standards/shared/` still name the deleted `ui-*` skills. Replace them in the setup work.
 - **Risk:** push after each commit. Unpushed work exists only on this disk.
+- **Risk:** `main` now has the new skills and the old tracked `framework/` files side by side. The old files go in the final step (pending item 9). Until then, read only `framework/skills/` and this file for current rules.

@@ -1,0 +1,50 @@
+<!-- Tree grid: rows in groups, like folders. Arrow keys move between rows and cells. See references/tree-table.md. -->
+<!-- Give each row aria-level. Give each parent row aria-expanded. The script sets the other states. -->
+<div class="treegrid-scroll">
+  <table class="treegrid" role="treegrid" aria-label="Project tasks">
+    <thead>
+      <tr>
+        <th scope="col">Task</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Due</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr aria-level="1" aria-expanded="true">
+        <td><span class="treegrid__toggle" aria-hidden="true"></span>Website launch</td>
+        <td>Ana</td>
+        <td><time datetime="2027-03-01">1 Mar 2027</time></td>
+      </tr>
+      <tr aria-level="2" aria-expanded="false">
+        <td><span class="treegrid__toggle" aria-hidden="true"></span>Content</td>
+        <td>Ben</td>
+        <td><time datetime="2027-02-10">10 Feb 2027</time></td>
+      </tr>
+      <tr aria-level="3">
+        <td><span class="treegrid__toggle" aria-hidden="true"></span>Home page text</td>
+        <td>Ben</td>
+        <td><time datetime="2027-02-03">3 Feb 2027</time></td>
+      </tr>
+      <tr aria-level="3">
+        <td><span class="treegrid__toggle" aria-hidden="true"></span>Product photos</td>
+        <td>Cleo</td>
+        <td><time datetime="2027-02-08">8 Feb 2027</time></td>
+      </tr>
+      <tr aria-level="2">
+        <td><span class="treegrid__toggle" aria-hidden="true"></span>Hosting</td>
+        <td>Ana</td>
+        <td><time datetime="2027-02-20">20 Feb 2027</time></td>
+      </tr>
+      <tr aria-level="1" aria-expanded="false">
+        <td><span class="treegrid__toggle" aria-hidden="true"></span>Office move</td>
+        <td>Dev</td>
+        <td><time datetime="2027-04-15">15 Apr 2027</time></td>
+      </tr>
+      <tr aria-level="2">
+        <td><span class="treegrid__toggle" aria-hidden="true"></span>Book movers</td>
+        <td>Dev</td>
+        <td><time datetime="2027-03-20">20 Mar 2027</time></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

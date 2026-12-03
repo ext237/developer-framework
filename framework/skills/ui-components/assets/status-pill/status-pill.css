@@ -1,10 +1,11 @@
 /*
  * Status pill. Class names are examples. See references/status-pill.md.
- * Each text and background pair has a contrast of 7:1 or more.
+ * Each text and background pair has a contrast of 7:1 or more, in the light and the dark theme.
+ * light-dark() needs color-scheme from the css skill's tokens template.
  */
 .status {
-  --status-bg: #e5e7eb;
-  --status-fg: #1f2937;
+  --status-bg: light-dark(#e5e7eb, #2f343c);
+  --status-fg: light-dark(#1f2937, #e5e7eb);
 
   display: inline-flex;
   gap: 0.25rem;
@@ -27,23 +28,23 @@
 }
 
 .status--info {
-  --status-bg: #e0ecff;
-  --status-fg: #123a6b;
+  --status-bg: light-dark(#e0ecff, #1a2f4d);
+  --status-fg: light-dark(#123a6b, #cfe0ff);
 }
 
 .status--success {
-  --status-bg: #dcfce7;
-  --status-fg: #14532d;
+  --status-bg: light-dark(#dcfce7, #163522);
+  --status-fg: light-dark(#14532d, #bbf0cc);
 }
 
 .status--warning {
-  --status-bg: #fef3c7;
-  --status-fg: #713f12;
+  --status-bg: light-dark(#fef3c7, #3a2b06);
+  --status-fg: light-dark(#713f12, #fde68a);
 }
 
 .status--error {
-  --status-bg: #fee2e2;
-  --status-fg: #7f1d1d;
+  --status-bg: light-dark(#fee2e2, #45191a);
+  --status-fg: light-dark(#7f1d1d, #fecaca);
 }
 
 @media (forced-colors: active) {

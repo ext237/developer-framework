@@ -14,14 +14,25 @@ The data model is the same for each layout. Only the position math changes.
 
 ## Positions
 
-1. Place leaves first, in depth-first order: `y = padding + leafIndex * leafGap`.
-2. Place each parent at the middle of its first and last child.
-3. Depth-aligned layout: `x = padding + depth * levelGap`. Use this one for most interfaces.
-4. Leaf-aligned layout (a cluster): all leaves share the last column. Horizontal distance then does not show depth.
-5. Radial layout: convert each position to an angle and a radius. `x = cx + r * cos(angle)`, `y = cy + r * sin(angle)`. Keep labels upright.
-6. Reserve space for the measured labels before you set the canvas size.
-7. For cards of different heights, measure each card, and give each subtree a box that does not overlap.
-8. Use a layout library only with the project owner's approval. CSS and SVG draw the result.
+Compute positions with `d3-hierarchy`. Your SVG and CSS draw the result.
+
+```js
+import { stratify, tree, cluster } from "d3-hierarchy";
+
+const root = stratify().id((d) => d.id).parentId((d) => d.parentId)(rows);
+root.sort((a, b) => a.data.order - b.data.order);
+tree().nodeSize([leafGap, levelGap])(root); // Use cluster() for a dendrogram.
+for (const node of root.descendants()) {
+  // node.x is across the levels, node.y is along the depth. Swap them for left to right.
+}
+```
+
+1. Use `tree()` for most interfaces. Each depth has its own column.
+2. Use `cluster()` for a dendrogram. All leaves share the last column, so horizontal distance does not show depth.
+3. For a radial tree, use `tree().size([2 * Math.PI, radius])`. Each `node.x` is then an angle and each `node.y` a radius. Draw at `cx + node.y * Math.cos(node.x - Math.PI / 2)` and `cy + node.y * Math.sin(node.x - Math.PI / 2)`. Keep labels upright.
+4. `stratify()` stops on a cycle, a missing parent, or two roots. Show that error. Do not draw part of the tree.
+5. Reserve space for the measured labels before you set the canvas size.
+6. For cards of different heights, set `nodeSize` from the tallest card. Subtrees then do not overlap.
 
 ## Lines
 
@@ -58,7 +69,7 @@ For top to bottom, swap the axes. For a radial tree, use the middle radius at th
 ```
 
 1. Put the diagram in a labeled scroll region. Set the SVG size from the layout, not from the screen.
-2. Give buttons for zoom in, zoom out, reset, and fit. "Fit" is a temporary view, not the default.
+2. Give buttons for zoom in, zoom out, reset, and fit. Connect them to `d3-zoom` with `scaleBy` and `transform`. "Fit" is a temporary view, not the default.
 3. Put actions on nodes as HTML buttons over the SVG, or in the equivalent tree table.
 4. When a node opens, compute the layout again. Keep the selected ID and the focus.
 5. Show a details panel for the selected node, with its path from the root.

@@ -50,7 +50,7 @@ Class names, token names, and file names in this skill are examples, not require
 
 - [tools.json](tools.json): Stylelint and Prettier, with check and install commands.
 - [assets/.stylelintrc.json](assets/.stylelintrc.json): Stylelint rules.
-- [assets/tokens-template.css](assets/tokens-template.css): design tokens for type, spacing, radius, controls, and colors. Copy to `tokens.css`.
+- [assets/tokens-template.css](assets/tokens-template.css): design tokens for type, spacing, radius, controls, light and dark colors, shadows, and layers. Copy to `tokens.css`. The `ui-design` skill explains the color, shadow, and layer choices.
 - [assets/layout-template.css](assets/layout-template.css): example layout classes for the layouts in `flex-grid.md`. Copy to `layout.css`.
 - [assets/base-template.css](assets/base-template.css): a small reset, body text, article headings, focus, buttons, and fields. Copy to `base.css`.
 - The `javascript` skill's `assets/.editorconfig` covers CSS files too.

@@ -13,8 +13,8 @@ Use a treemap only when each leaf has a value of 0 or more that can be added up,
 
 ## Layout
 
-1. Compute the rectangles with a treemap algorithm, such as squarified. CSS Grid does not give correct areas.
-2. Use a layout library only with the project owner's approval.
+1. Compute the rectangles with `treemap()` from `d3-hierarchy`, with the squarified tiling. CSS Grid does not give correct areas.
+2. Call `root.sum()` on the values before the layout. Each node then gets `x0`, `y0`, `x1`, and `y1`.
 3. Keep each child inside its parent. Padding and gaps reduce the visible area. Say so in the notes.
 4. Sort in a fixed order, so the layout does not jump on each update.
 

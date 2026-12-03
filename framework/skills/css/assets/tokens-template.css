@@ -59,19 +59,63 @@
   --control-height-lg: 3.25rem;
   --target-min: 2.75rem;
 
-  /* Colors: check the contrast of each text and background pair. */
-  --color-text: #1a1a1a;
-  --color-background: #fff;
-  --color-muted: #595959;
-  --color-border: #767676;
-  --color-accent: #0b57d0;
-  --color-on-accent: #fff;
-  --color-danger: #b3261e;
-  --color-focus: #0b57d0;
+  /*
+   * Colors by role, for light and dark themes. See the ui-design skill: references/color-themes.md.
+   * light-dark() picks the first value in the light theme and the second in the dark theme.
+   * Check the contrast of each text and background pair in both themes.
+   */
+  color-scheme: light dark;
+
+  --color-text: light-dark(#1a1a1a, #e8eaed);
+  --color-muted: light-dark(#595959, #a9aeb6);
+  --color-background: light-dark(#fff, #121418);
+  --color-surface: light-dark(#fff, #1b1e24);
+  --color-surface-sunken: light-dark(#f3f4f6, #0d0f12);
+  --color-surface-overlay: light-dark(#fff, #252932);
+  --color-border: light-dark(#767676, #8b919a);
+  --color-divider: light-dark(#d9dce1, #343943);
+  --color-accent: light-dark(#0b57d0, #8ab4f8);
+  --color-on-accent: light-dark(#fff, #0b1d3a);
+  --color-focus: light-dark(#0b57d0, #8ab4f8);
+  --color-hover: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 10%));
+  --color-selected: light-dark(#e8f0fe, #233554);
+
+  /* Status colors: use each one only for its meaning. Pair each with an icon or a word. */
+  --color-danger: light-dark(#b3261e, #f2b8b5);
+  --color-success: light-dark(#1b6e2e, #81c995);
+  --color-warning: light-dark(#8a5300, #fdd663);
+  --color-info: var(--color-accent);
+
+  /*
+   * Elevation: one light source above the screen. Higher levels have larger, softer shadows.
+   * Dark surfaces get lighter with height, because a shadow is hard to see on a dark page.
+   * See the ui-design skill: references/elevation.md.
+   */
+  --shadow-color-near: light-dark(rgb(16 24 40 / 10%), rgb(0 0 0 / 45%));
+  --shadow-color-far: light-dark(rgb(16 24 40 / 8%), rgb(0 0 0 / 35%));
+  --shadow-1: 0 1px 2px var(--shadow-color-near), 0 1px 3px var(--shadow-color-far);
+  --shadow-2: 0 2px 4px var(--shadow-color-near), 0 4px 8px var(--shadow-color-far);
+  --shadow-3: 0 4px 8px var(--shadow-color-near), 0 8px 16px var(--shadow-color-far);
+  --shadow-4: 0 8px 16px var(--shadow-color-near), 0 16px 32px var(--shadow-color-far);
+
+  /* Layers for content that is not in the top layer. A dialog or a popover needs none. */
+  --layer-raised: 1;
+  --layer-sticky: 100;
+  --layer-dropdown: 200;
+  --layer-toast: 300;
 
   /* Focus */
   --focus-ring: 2px solid var(--color-focus);
   --focus-offset: 2px;
+}
+
+/* A theme choice in the app overrides the system setting. See the ui-components theme switch. */
+:root.light-mode {
+  color-scheme: light;
+}
+
+:root.dark-mode {
+  color-scheme: dark;
 }
 
 @media (width >= 48rem) {

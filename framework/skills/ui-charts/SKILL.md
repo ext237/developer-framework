@@ -21,6 +21,19 @@ Class and token names in this skill are examples. Use the project's recorded con
 | Where is one value between a minimum and a maximum? | Gauge | [references/gauge.md](references/gauge.md) |
 
 When the parts of a whole are more than five, use bars. When a hierarchy has sizes, use the treemap in the `ui-hierarchy` skill.
+## Chart level
+
+Setup picks one level from the project's goals and records it.
+
+| Project goal | Level |
+| --- | --- |
+| Static charts that show values: reports, dashboards, metric cards | Plain SVG and CSS, with this skill's assets |
+| Interactive charts: hover details, filters, legends that hide a series, live updates | Chart.js |
+| Charts that users change directly: drag points, zoom, brush a range, custom layouts | D3 |
+
+Chart.js has the MIT license and D3 has the ISC license. Both permit use in products that you sell. Keep the license notice with the code you ship.
+The rules and tests in this skill apply at each level. A library chart still needs a caption, a text summary, and a data table.
+
 Start from [assets/chart-template.html](assets/chart-template.html) and [assets/chart-template.css](assets/chart-template.css).
 
 ## Rules
@@ -38,7 +51,7 @@ Start from [assets/chart-template.html](assets/chart-template.html) and [assets/
 11. Animate the entrance once. On a data update, show the new values at once.
 12. Under reduced motion, show the final chart at once.
 13. Tooltips only repeat information. Each value is also in the table or in a label.
-14. Use plain SVG and CSS by default. Add a chart library only with the project owner's approval.
+14. Use the chart level in the project's setup record. When there is no record, use plain SVG and CSS, and ask the owner before you add a library.
 
 ## Tests
 

@@ -1,0 +1,95 @@
+/*
+ * Theme switch. Class names are examples. See references/theme-switch.md.
+ * The light-mode and dark-mode classes on the root element are in the css skill's tokens template.
+ */
+.theme-switch {
+  display: inline-flex;
+  gap: var(--space-1, 0.25rem);
+  margin: 0;
+  padding: var(--space-1, 0.25rem);
+  border: 1px solid var(--color-border, #767676);
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--color-surface-sunken, #f3f4f6);
+}
+
+.theme-switch__legend {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-switch__option {
+  position: relative;
+  display: inline-flex;
+  gap: var(--space-2, 0.5rem);
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-min, 2.75rem);
+  min-inline-size: var(--target-min, 2.75rem);
+  padding-inline: var(--space-3, 0.75rem);
+  border-radius: var(--radius-sm, 0.375rem);
+  color: var(--color-muted, #595959);
+  cursor: pointer;
+}
+
+/* The native radio stays in place for the keyboard and screen readers, but is not drawn. */
+.theme-switch__input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-switch__icon {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+/* Selected: a raised surface and bold text, not color only. */
+.theme-switch__option:has(:checked) {
+  background: var(--color-surface, #fff);
+  box-shadow: var(--shadow-1, 0 1px 2px rgb(0 0 0 / 15%));
+  color: var(--color-text, #1a1a1a);
+  font-weight: var(--weight-bold, 700);
+}
+
+.theme-switch__option:has(:focus-visible) {
+  outline: var(--focus-ring, 2px solid #0b57d0);
+  outline-offset: 2px;
+}
+
+/* Icons only: the text stays for screen readers. Add a tooltip from the tooltip component if needed. */
+.theme-switch--icons .theme-switch__text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-switch--icons .theme-switch__option {
+  padding-inline: 0;
+}
+
+@media (hover: hover) {
+  .theme-switch__option:not(:has(:checked)):hover {
+    background: var(--color-hover, rgb(128 128 128 / 18%));
+  }
+}
+
+@media (forced-colors: active) {
+  .theme-switch__option:has(:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

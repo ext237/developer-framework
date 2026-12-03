@@ -21,6 +21,15 @@ Class and token names in this skill are examples. Use the project's recorded con
 | Who reports to whom? | Organization chart | [references/org-chart.md](references/org-chart.md) |
 | Which parts are largest? Compare sizes in the hierarchy. | Treemap | [references/treemap.md](references/treemap.md) |
 
+## Layout and zoom library
+
+Use D3 for the drawn patterns: node-link trees, radial trees, organization charts, and treemaps.
+
+1. Use `d3-hierarchy` for positions and `d3-zoom` for zoom and pan. Install only the D3 modules that you use, at a fixed version.
+2. D3 has the ISC license. It permits use in products that you sell. Keep its license notice with the code you ship.
+3. D3 computes positions only. The rules in this skill apply to the result: the accessible equivalent, the keyboard, and the zoom buttons.
+4. Tree tables, Miller columns, and nested cards use HTML and CSS. They do not need D3.
+
 For a printed or PDF report of any pattern, also read [references/reports.md](references/reports.md).
 For a menu of links in groups, use the `ui-navigation` skill.
 
@@ -37,7 +46,7 @@ For a menu of links in groups, use the `ui-navigation` skill.
 
 1. Give each pattern an accessible equivalent, such as a tree table, a nested list, or an outline. It has the same records and actions.
 2. When the equivalent is on the page, set `aria-hidden="true"` on the diagram. Each action in the diagram must also be in the equivalent.
-3. Do not use the `tree` or `treegrid` role unless you build its full keyboard model.
+3. For a `treegrid`, start from the tested asset. Do not use the `tree` role unless you build its full keyboard model.
 4. Make selection, focus, and hover three different visible states. Do not show selection with color only.
 5. Keep the diagram at a readable size, and let it scroll. Do not shrink a large tree to fit the screen by default.
 6. Give zoom and pan controls as buttons. Do not make drag the only way to move.

@@ -6,7 +6,7 @@
   --step-size: 1.5rem;
   --step-line: 2px;
   --step-neutral: var(--color-border, #767676);
-  --step-done: #1d6b38;
+  --step-done: var(--color-success, #1b6e2e);
   --step-current: var(--color-accent, #0b57d0);
 
   display: flex;

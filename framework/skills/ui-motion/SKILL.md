@@ -1,13 +1,13 @@
 ---
 name: ui-motion
-description: Motion and surface effects for interfaces - page and panel transitions, staggered entrances, hover feedback, moving selection indicators, count-up numbers, and glass or glowing panels. Use when adding or reviewing animation, transitions, hover effects, or translucent surfaces.
+description: Motion for interfaces - page and panel transitions, staggered entrances, hover feedback, moving selection indicators, and count-up numbers. Use when adding or reviewing animation, transitions, or hover effects.
 ---
 
 # UI motion
 
 **Goal:** motion shows what changed. It never delays, hides, or replaces the real state, and it stops when the user asks for reduced motion.
 
-The `css` and `javascript` skills apply to each effect.
+The `css` and `javascript` skills apply to each effect. For glass, glow, and other static looks, use the `ui-design` skill.
 Class, token, and attribute names in this skill are examples. Use the project's recorded convention.
 
 ## Choose the pattern
@@ -19,7 +19,6 @@ Class, token, and attribute names in this skill are examples. Use the project's 
 | Pointer feedback on one control or row | [references/hover.md](references/hover.md) |
 | One shape that moves to the hovered, selected, or current item | [references/indicators.md](references/indicators.md) |
 | A number that counts up to its value | [references/count-up.md](references/count-up.md) |
-| A translucent glass panel or a glowing edge | [references/surfaces.md](references/surfaces.md) |
 
 Copy [assets/motion-tokens-template.css](assets/motion-tokens-template.css) into the project's tokens.
 

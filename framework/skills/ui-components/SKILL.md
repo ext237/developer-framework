@@ -1,6 +1,6 @@
 ---
 name: ui-components
-description: Ready-made, accessible interface components with HTML, CSS, JavaScript, and usage rules - notice boxes, status pills, badges, tooltips, tabs, step indicators, a table with a detail panel, and a stage board. Use when adding or changing one of these components, or when a design needs a pattern that this skill lists.
+description: Ready-made, accessible interface components with HTML, CSS, JavaScript, and usage rules - notice boxes, status pills, badges, tooltips, tabs, step indicators, a table with a detail panel, a stage board, and a System, Light, and Dark theme switch. Use when adding or changing one of these components, or when a design needs a pattern that this skill lists.
 ---
 
 # UI components
@@ -9,7 +9,7 @@ description: Ready-made, accessible interface components with HTML, CSS, JavaScr
 
 Each component has a reference file with the rules, and an `assets/<component>/` folder with the files to copy.
 The components use the `html`, `css`, and `javascript` skills. Those rules apply to each component.
-For motion, navigation, charts, and hierarchies, use the `ui-motion`, `ui-navigation`, `ui-charts`, and `ui-hierarchy` skills.
+For visual design, motion, navigation, charts, and hierarchies, use the `ui-design`, `ui-motion`, `ui-navigation`, `ui-charts`, and `ui-hierarchy` skills.
 
 ## Components
 
@@ -23,6 +23,7 @@ For motion, navigation, charts, and hierarchies, use the `ui-motion`, `ui-naviga
 | Step indicator | The steps of a process, and which step is current | [references/steps.md](references/steps.md) | [assets/steps/](assets/steps/) |
 | Table with detail panel | A table where the selected row shows its details beside it | [references/detail-preview.md](references/detail-preview.md) | None |
 | Stage board | Records in columns, one column for each stage of a process | [references/stage-board.md](references/stage-board.md) | None |
+| Theme switch | The user's choice of System, Light, or Dark theme | [references/theme-switch.md](references/theme-switch.md) | [assets/theme-switch/](assets/theme-switch/) |
 
 ## Rules
 

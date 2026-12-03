@@ -1,0 +1,13 @@
+<!-- Put these two lines first in <head>, before the stylesheets. See references/theme-switch.md. -->
+<!-- The meta tag draws the page in the system theme before the CSS loads. -->
+<!-- The script applies a saved Light or Dark choice before the first paint, so the page does not flash. -->
+<meta name="color-scheme" content="light dark" />
+<script>
+  try {
+    const theme = localStorage.getItem("theme");
+    if (theme === "light" || theme === "dark")
+      document.documentElement.classList.add(`${theme}-mode`);
+  } catch {
+    // Storage is blocked. The page follows the system theme.
+  }
+</script>
