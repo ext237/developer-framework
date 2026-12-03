@@ -23,7 +23,7 @@ const root = stratify().id((d) => d.id).parentId((d) => d.parentId)(rows);
 root.sort((a, b) => a.data.order - b.data.order);
 tree().nodeSize([leafGap, levelGap])(root); // Use cluster() for a dendrogram.
 for (const node of root.descendants()) {
-  // node.x is across the levels, node.y is along the depth. Swap them for left to right.
+    // node.x is across the levels, node.y is along the depth. Swap them for left to right.
 }
 ```
 
@@ -54,17 +54,17 @@ For top to bottom, swap the axes. For a radial tree, use the middle radius at th
 
 ```css
 .tree-view {
-  max-inline-size: 100%;
-  max-block-size: 70vh;
-  overflow: auto;
-  border: 1px solid var(--color-border);
+    max-inline-size: 100%;
+    max-block-size: 70vh;
+    overflow: auto;
+    border: 1px solid var(--color-border);
 }
 .tree-view__svg { display: block; inline-size: var(--diagram-width); block-size: var(--diagram-height); }
 .tree-view__link { fill: none; stroke: var(--color-border); stroke-width: 1.5; }
 .tree-view__node[data-selected] circle { stroke: var(--color-focus); stroke-width: 3; }
 
 @media (forced-colors: active) {
-  .tree-view__link { stroke: CanvasText; }
+    .tree-view__link { stroke: CanvasText; }
 }
 ```
 

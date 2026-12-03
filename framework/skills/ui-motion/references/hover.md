@@ -27,18 +27,18 @@ Use one hover effect for each control. Do not combine the highlight bar and the 
 ```css
 .bubble { position: relative; isolation: isolate; }
 .bubble::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  z-index: -1;
-  border-radius: 50%;
-  background: var(--color-hover, rgb(128 128 128 / 18%));
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--motion-fast) var(--ease-standard);
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    border-radius: 50%;
+    background: var(--color-hover, rgb(128 128 128 / 18%));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-fast) var(--ease-standard);
 }
 @media (hover: hover) {
-  .bubble:not(:disabled, [aria-disabled="true"]):hover::before { opacity: 1; }
+    .bubble:not(:disabled, [aria-disabled="true"]):hover::before { opacity: 1; }
 }
 ```
 
@@ -48,11 +48,11 @@ Scale the icon inside the button, not the button.
 
 ```css
 .enlarge__icon {
-  display: inline-block;
-  transition: scale var(--motion-fast) var(--ease-out);
+    display: inline-block;
+    transition: scale var(--motion-fast) var(--ease-out);
 }
 @media (hover: hover) {
-  .enlarge:not(:disabled, [aria-disabled="true"]):hover .enlarge__icon { scale: var(--hover-scale); }
+    .enlarge:not(:disabled, [aria-disabled="true"]):hover .enlarge__icon { scale: var(--hover-scale); }
 }
 ```
 
@@ -62,12 +62,12 @@ Do not scale text when it can get cut off. Do not animate `font-size`, `width`, 
 
 ```css
 .row-link {
-  border-radius: var(--radius-sm);
-  transition: background-color var(--motion-fast) var(--ease-standard);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--motion-fast) var(--ease-standard);
 }
 @media (hover: hover) {
-  .row-link:hover { background-color: var(--color-hover, rgb(128 128 128 / 18%)); }
-  .row-link[aria-current="page"]:hover { background-color: var(--color-selected-hover, rgb(128 128 128 / 30%)); }
+    .row-link:hover { background-color: var(--color-hover, rgb(128 128 128 / 18%)); }
+    .row-link[aria-current="page"]:hover { background-color: var(--color-selected-hover, rgb(128 128 128 / 30%)); }
 }
 ```
 

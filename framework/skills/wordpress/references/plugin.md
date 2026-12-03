@@ -104,24 +104,24 @@ add_action( 'plugins_loaded', array( 'Acme_Board\Plugin', 'init' ) );
 
 ```text
 acme-board/
-  acme-board.php          Main file: header, guard, constants, bootstrap.
-  uninstall.php           Data removal when the plugin is deleted.
-  readme.txt              WordPress.org readme.
-  LICENSE
-  composer.json / composer.lock
-  package.json / package-lock.json
-  phpcs.xml.dist
-  .editorconfig
-  .distignore             Files excluded from the release package.
-  includes/               PHP classes, one class per file.
-    class-plugin.php      Bootstrap class that registers hooks.
-    admin/                Admin screens and settings classes.
-    rest/                 REST controller classes.
-  templates/              Public PHP view templates.
-  assets/css/ js/ images/ Directly served files.
-  languages/              Translation templates.
-  tests/php/              PHPUnit tests.
-  specs/                  Playwright end-to-end tests.
+    acme-board.php        Main file: header, guard, constants, bootstrap.
+    uninstall.php         Data removal when the plugin is deleted.
+    readme.txt            WordPress.org readme.
+    LICENSE
+    composer.json / composer.lock
+    package.json / package-lock.json
+    phpcs.xml.dist
+    .editorconfig
+    .distignore           Files excluded from the release package.
+    includes/             PHP classes, one class per file.
+        class-plugin.php  Bootstrap class that registers hooks.
+        admin/            Admin screens and settings classes.
+        rest/             REST controller classes.
+    templates/            Public PHP view templates.
+    assets/css/ js/ images/ Directly served files.
+    languages/            Translation templates.
+    tests/php/            PHPUnit tests.
+    specs/                Playwright end-to-end tests.
 ```
 
 1. Put all PHP classes in `includes/`. Do not add `classes/`, `lib/`, or `src/` PHP roots.

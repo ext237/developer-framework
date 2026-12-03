@@ -1,0 +1,30 @@
+{
+    "tools": [
+        {
+            "name": "Xcode",
+            "purpose": "Builds, signs, tests, and archives Apple apps. Includes xcodebuild, Instruments, and Accessibility Inspector.",
+            "level": "required",
+            "check": "xcodebuild -version",
+            "install": "Install Xcode from the Mac App Store",
+            "docs": "https://developer.apple.com/documentation/xcode"
+        },
+        {
+            "name": "notarytool",
+            "purpose": "Submits Developer ID builds to Apple for notarization.",
+            "level": "required",
+            "when": "The Mac app is distributed outside the Mac App Store.",
+            "check": "xcrun notarytool --version",
+            "install": "Included in Xcode",
+            "docs": "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution"
+        },
+        {
+            "name": "codesign and spctl",
+            "purpose": "Checks the signature, entitlements, and Gatekeeper result of the final build.",
+            "level": "manual",
+            "when": "Before each release.",
+            "check": "command -v codesign spctl",
+            "install": "Included in macOS",
+            "docs": "https://developer.apple.com/documentation/security/code-signing-services"
+        }
+    ]
+}

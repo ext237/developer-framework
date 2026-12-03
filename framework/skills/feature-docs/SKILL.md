@@ -12,14 +12,14 @@ Each name says what the document is. Each requirement can be traced to its tests
 
 ```text
 docs/
-  README.md                        Index: project code, one line per feature, status.
-  features/
-    JAMES-001-tenant-export/
-      JAMES-001-REQ.md             Goal, scope, numbered requirements.
-      JAMES-001-QA.md              Test cases for people or automated tests.
-      JAMES-001-SEC.md             Security test cases.
-      JAMES-001-UX.md              Optional: flows, screen states, accessibility notes.
-      (other files)                Optional: mockups, sample data, evidence.
+    README.md                 Index: project code, one line per feature, status.
+    features/
+        JAMES-001-tenant-export/
+            JAMES-001-REQ.md  Goal, scope, numbered requirements.
+            JAMES-001-QA.md   Test cases for people or automated tests.
+            JAMES-001-SEC.md  Security test cases.
+            JAMES-001-UX.md   Optional: flows, screen states, accessibility notes.
+            (other files)     Optional: mockups, sample data, evidence.
 ```
 
 ## Names and IDs

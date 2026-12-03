@@ -1,0 +1,21 @@
+{
+    "tools": [
+        {
+            "name": "SQLFluff",
+            "purpose": "Lints and formats SQL for the project's dialect.",
+            "level": "recommended",
+            "when": "The project has .sql files.",
+            "check": "sqlfluff version",
+            "install": "brew install sqlfluff",
+            "docs": "https://docs.sqlfluff.com/"
+        },
+        {
+            "name": "Database command-line client",
+            "purpose": "Runs query plans and migrations against the project's engine, such as psql or mysql.",
+            "level": "manual",
+            "check": null,
+            "install": "Install the client for the project's engine, such as: brew install libpq",
+            "docs": "https://www.postgresql.org/docs/current/app-psql.html"
+        }
+    ]
+}

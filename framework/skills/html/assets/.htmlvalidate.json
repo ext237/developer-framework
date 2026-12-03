@@ -1,9 +1,9 @@
 {
-  "extends": ["html-validate:recommended", "html-validate:a11y"],
-  "rules": {
-    "doctype-style": ["error", { "style": "lowercase" }],
-    "void-style": ["error", { "style": "selfclose" }],
-    "no-inline-style": "error",
-    "require-sri": "off"
-  }
+    "extends": ["html-validate:recommended", "html-validate:a11y"],
+    "rules": {
+        "doctype-style": ["error", { "style": "lowercase" }],
+        "void-style": ["error", { "style": "selfclose" }],
+        "no-inline-style": "error",
+        "require-sri": "off"
+    }
 }

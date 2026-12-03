@@ -24,28 +24,28 @@ Use one indicator element, with `aria-hidden="true"`, in a positioned container.
 ```js
 /** Moves the indicator in a container to the bounds of one item. */
 function moveIndicator(container, item) {
-  const box = container.getBoundingClientRect();
-  const rect = item.getBoundingClientRect();
-  container.style.setProperty("--indicator-y", `${rect.top - box.top + container.scrollTop}px`);
-  container.style.setProperty("--indicator-size", `${rect.height}px`);
-  container.dataset.indicatorReady = "true";
+    const box = container.getBoundingClientRect();
+    const rect = item.getBoundingClientRect();
+    container.style.setProperty("--indicator-y", `${rect.top - box.top + container.scrollTop}px`);
+    container.style.setProperty("--indicator-size", `${rect.height}px`);
+    container.dataset.indicatorReady = "true";
 }
 ```
 
 ```css
 .indicator-track { position: relative; isolation: isolate; }
 .indicator {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  z-index: -1;
-  block-size: var(--indicator-size, 2.75rem);
-  translate: 0 var(--indicator-y, 0);
-  background: var(--color-hover, rgb(128 128 128 / 18%));
-  pointer-events: none;
-  transition:
-    translate var(--motion-enter) var(--ease-out),
-    block-size var(--motion-enter) var(--ease-out);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: -1;
+    block-size: var(--indicator-size, 2.75rem);
+    translate: 0 var(--indicator-y, 0);
+    background: var(--color-hover, rgb(128 128 128 / 18%));
+    pointer-events: none;
+    transition:
+        translate var(--motion-enter) var(--ease-out),
+        block-size var(--motion-enter) var(--ease-out);
 }
 .indicator-track:not([data-indicator-ready]) .indicator { display: none; }
 ```

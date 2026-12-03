@@ -1,65 +1,74 @@
 <!-- Sidebar navigation example. Replace the links and icons. See references/sidebar.md. -->
 <div class="app-shell">
-  <nav class="sidebar" id="main-nav" aria-label="Main" data-expanded="true">
-    <button
-      class="sidebar__toggle"
-      type="button"
-      aria-expanded="true"
-      aria-controls="main-nav-list"
-    >
-      <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-      <span class="sidebar__label">Main menu</span>
-    </button>
 
-    <ul class="sidebar__list" id="main-nav-list">
-      <li>
-        <a class="sidebar__link" href="/" aria-current="page">
-          <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" />
-          </svg>
-          <span class="sidebar__label">Dashboard</span>
-        </a>
-      </li>
+    <!-- Sidebar: the toggle button, then the list of links. -->
+    <nav class="sidebar" id="main-nav" aria-label="Main" data-expanded="true">
 
-      <li>
+        <!-- Button that opens and closes the sidebar. -->
         <button
-          class="sidebar__disclosure"
-          type="button"
-          aria-expanded="false"
-          aria-controls="group-reports"
+            class="sidebar__toggle"
+            type="button"
+            aria-expanded="true"
+            aria-controls="main-nav-list"
         >
-          <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M5 20V10M12 20V4M19 20v-7" />
-          </svg>
-          <span class="sidebar__label">Reports</span>
-          <svg class="sidebar__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M9 6l6 6-6 6" />
-          </svg>
+            <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span class="sidebar__label">Main menu</span>
         </button>
-        <div class="sidebar__region" id="group-reports" data-expanded="false" inert>
-          <ul class="sidebar__sublist">
-            <li><a class="sidebar__link" href="/reports/sales/">Sales</a></li>
-            <li><a class="sidebar__link" href="/reports/tenants/">Tenants</a></li>
-            <li><a class="sidebar__link" href="/reports/maintenance/">Maintenance</a></li>
-          </ul>
-        </div>
-      </li>
 
-      <li>
-        <a class="sidebar__link" href="/settings/">
-          <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-          </svg>
-          <span class="sidebar__label">Settings</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
+        <!-- Main links. -->
+        <ul class="sidebar__list" id="main-nav-list">
+            <!-- Plain link. aria-current marks the page the user is on. -->
+            <li>
+                <a class="sidebar__link" href="/" aria-current="page">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z" />
+                    </svg>
+                    <span class="sidebar__label">Dashboard</span>
+                </a>
+            </li>
 
-  <main class="app-shell__main" id="main">
-    <h1>Dashboard</h1>
-  </main>
+            <!-- Group: a button that opens a list of sub-links. -->
+            <li>
+                <button
+                    class="sidebar__disclosure"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="group-reports"
+                >
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 20V10M12 20V4M19 20v-7" />
+                    </svg>
+                    <span class="sidebar__label">Reports</span>
+                    <svg class="sidebar__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M9 6l6 6-6 6" />
+                    </svg>
+                </button>
+                <div class="sidebar__region" id="group-reports" data-expanded="false" inert>
+                    <ul class="sidebar__sublist">
+                        <li><a class="sidebar__link" href="/reports/sales/">Sales</a></li>
+                        <li><a class="sidebar__link" href="/reports/tenants/">Tenants</a></li>
+                        <li><a class="sidebar__link" href="/reports/maintenance/">Maintenance</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- Another plain link. -->
+            <li>
+                <a class="sidebar__link" href="/settings/">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                    </svg>
+                    <span class="sidebar__label">Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Page content beside the sidebar. -->
+    <main class="app-shell__main" id="main">
+        <h1>Dashboard</h1>
+    </main>
 </div>

@@ -4,21 +4,27 @@ import js from "@eslint/js";
 import globals from "globals";
 
 export default [
-  { ignores: ["dist/", "build/", "coverage/"] },
-  js.configs.recommended,
-  {
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      globals: { ...globals.browser },
+
+    // Folders with built or generated files.
+    { ignores: ["dist/", "build/", "coverage/"] },
+
+    // The recommended ESLint rules.
+    js.configs.recommended,
+
+    // Browser modules, plus stricter rules for equality and eval.
+    {
+        languageOptions: {
+            ecmaVersion: "latest",
+            sourceType: "module",
+            globals: { ...globals.browser },
+        },
+        rules: {
+            eqeqeq: ["error", "always"],
+            "no-var": "error",
+            "prefer-const": "error",
+            "no-eval": "error",
+            "no-implied-eval": "error",
+            "no-new-func": "error",
+        },
     },
-    rules: {
-      eqeqeq: ["error", "always"],
-      "no-var": "error",
-      "prefer-const": "error",
-      "no-eval": "error",
-      "no-implied-eval": "error",
-      "no-new-func": "error",
-    },
-  },
 ];

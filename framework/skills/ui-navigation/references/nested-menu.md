@@ -8,12 +8,12 @@ Files: [../assets/sidebar/](../assets/sidebar/). The groups and lines work outsi
 
 ```html
 <li>
-  <button class="sidebar__disclosure" type="button" aria-expanded="false" aria-controls="group-reports">
-    <span class="sidebar__label">Reports</span>
-  </button>
-  <div class="sidebar__region" id="group-reports" data-expanded="false" inert>
-    <ul class="sidebar__sublist">…</ul>
-  </div>
+    <button class="sidebar__disclosure" type="button" aria-expanded="false" aria-controls="group-reports">
+        <span class="sidebar__label">Reports</span>
+    </button>
+    <div class="sidebar__region" id="group-reports" data-expanded="false" inert>
+        <ul class="sidebar__sublist">…</ul>
+    </div>
 </li>
 ```
 
@@ -31,9 +31,9 @@ Animate the region's grid row from `0fr` to `1fr`. Do not guess a `max-height`.
 
 ```css
 .sidebar__region {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-layout) var(--ease-standard);
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--motion-layout) var(--ease-standard);
 }
 .sidebar__region[data-expanded="true"] { grid-template-rows: 1fr; }
 .sidebar__region > * { min-block-size: 0; overflow: hidden; }

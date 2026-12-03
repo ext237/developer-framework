@@ -1,0 +1,235 @@
+openapi: 3.1.1
+
+# API name, version, and description.
+info:
+    title: Example orders API
+    version: 1.0.0
+    description: >-
+        A starting file. Replace the names, paths, and fields with the project's
+        own. Keep the security, problem details, and pagination patterns.
+
+# Base URL for each environment.
+servers:
+    - url: https://api.example.com/v1
+
+# Each operation needs a bearer token unless it says otherwise.
+security:
+    - bearerAuth: []
+
+# Groups for the documentation.
+tags:
+    - name: orders
+
+# Endpoints.
+paths:
+    /orders:
+        get:
+            operationId: listOrders
+            summary: List the caller's orders.
+            tags: [orders]
+            parameters:
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+            responses:
+                '200':
+                    description: A page of orders.
+                    headers:
+                        Cache-Control:
+                            schema:
+                                type: string
+                                example: private, no-store
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OrderPage'
+                '400':
+                    $ref: '#/components/responses/Problem'
+                '401':
+                    $ref: '#/components/responses/Problem'
+                '429':
+                    $ref: '#/components/responses/TooManyRequests'
+        post:
+            operationId: createOrder
+            summary: Create an order.
+            tags: [orders]
+            parameters:
+                - $ref: '#/components/parameters/IdempotencyKey'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/OrderInput'
+            responses:
+                '201':
+                    description: The order was created.
+                    headers:
+                        Location:
+                            schema:
+                                type: string
+                        ETag:
+                            schema:
+                                type: string
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Order'
+                '401':
+                    $ref: '#/components/responses/Problem'
+                '403':
+                    $ref: '#/components/responses/Problem'
+                '409':
+                    $ref: '#/components/responses/Problem'
+                '422':
+                    $ref: '#/components/responses/Problem'
+                '429':
+                    $ref: '#/components/responses/TooManyRequests'
+    /orders/{orderId}:
+        parameters:
+            - name: orderId
+              in: path
+              required: true
+              schema:
+                  type: string
+                  maxLength: 64
+        get:
+            operationId: getOrder
+            summary: Get one order.
+            tags: [orders]
+            responses:
+                '200':
+                    description: The order.
+                    headers:
+                        ETag:
+                            schema:
+                                type: string
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Order'
+                '401':
+                    $ref: '#/components/responses/Problem'
+                '404':
+                    $ref: '#/components/responses/Problem'
+
+# Shared parts: security, parameters, responses, and schemas.
+components:
+    securitySchemes:
+        bearerAuth:
+            type: http
+            scheme: bearer
+            bearerFormat: JWT
+    parameters:
+        Cursor:
+            name: cursor
+            in: query
+            required: false
+            schema:
+                type: string
+                maxLength: 200
+        Limit:
+            name: limit
+            in: query
+            required: false
+            schema:
+                type: integer
+                minimum: 1
+                maximum: 200
+                default: 50
+        IdempotencyKey:
+            name: Idempotency-Key
+            in: header
+            required: true
+            schema:
+                type: string
+                maxLength: 64
+    responses:
+        Problem:
+            description: The request failed.
+            content:
+                application/problem+json:
+                    schema:
+                        $ref: '#/components/schemas/Problem'
+        TooManyRequests:
+            description: Too many requests.
+            headers:
+                Retry-After:
+                    schema:
+                        type: integer
+            content:
+                application/problem+json:
+                    schema:
+                        $ref: '#/components/schemas/Problem'
+    schemas:
+        OrderInput:
+            type: object
+            additionalProperties: false
+            required: [productId, quantity]
+            properties:
+                productId:
+                    type: string
+                    maxLength: 64
+                quantity:
+                    type: integer
+                    minimum: 1
+                    maximum: 999
+        Order:
+            type: object
+            required: [id, productId, quantity, status, createdAt]
+            properties:
+                id:
+                    type: string
+                productId:
+                    type: string
+                quantity:
+                    type: integer
+                status:
+                    type: string
+                    enum: [pending, paid, shipped, cancelled]
+                createdAt:
+                    type: string
+                    format: date-time
+            example:
+                id: ord_123
+                productId: prd_456
+                quantity: 2
+                status: pending
+                createdAt: '2026-12-03T14:30:00Z'
+        OrderPage:
+            type: object
+            required: [items]
+            properties:
+                items:
+                    type: array
+                    maxItems: 200
+                    items:
+                        $ref: '#/components/schemas/Order'
+                nextCursor:
+                    type: [string, 'null']
+        Problem:
+            type: object
+            required: [type, title, status]
+            properties:
+                type:
+                    type: string
+                    format: uri-reference
+                title:
+                    type: string
+                status:
+                    type: integer
+                detail:
+                    type: string
+                instance:
+                    type: string
+                correlationId:
+                    type: string
+                errors:
+                    type: array
+                    items:
+                        type: object
+                        required: [pointer, detail]
+                        properties:
+                            pointer:
+                                type: string
+                            detail:
+                                type: string

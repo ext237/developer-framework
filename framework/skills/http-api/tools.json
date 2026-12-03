@@ -1,0 +1,22 @@
+{
+    "tools": [
+        {
+            "name": "Spectral",
+            "purpose": "Lints OpenAPI files against the OpenAPI rules and the project's style rules.",
+            "level": "required",
+            "when": "The project provides an API with an OpenAPI file.",
+            "check": "npx @stoplight/spectral-cli --version",
+            "install": "npm install --save-dev @stoplight/spectral-cli",
+            "docs": "https://docs.stoplight.io/docs/spectral/"
+        },
+        {
+            "name": "Schemathesis",
+            "purpose": "Generates requests from the OpenAPI file and checks the responses against it.",
+            "level": "recommended",
+            "when": "The project provides an API with an OpenAPI file.",
+            "check": "schemathesis --version",
+            "install": "uv tool install schemathesis",
+            "docs": "https://schemathesis.readthedocs.io/"
+        }
+    ]
+}

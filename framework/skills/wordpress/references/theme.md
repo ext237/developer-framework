@@ -30,18 +30,18 @@ For WordPress.org distribution, also see [release.md](release.md#wordpressorg-th
 
 ```text
 acme-theme/
-  style.css               Theme header and base styles.
-  functions.php           Guard, constants, require inc/ files, hook registration.
-  theme.json              Design settings and styles.
-  templates/              Block templates (block themes).
-  parts/                  Template parts (block themes).
-  patterns/               Block patterns.
-  template-parts/         PHP partials for get_template_part() (classic themes).
-  inc/                    PHP classes and topic-named utilities, one class per file.
-  assets/css/ js/ images/ fonts/
-  languages/
-  screenshot.png
-  readme.txt
+    style.css        Theme header and base styles.
+    functions.php    Guard, constants, require inc/ files, hook registration.
+    theme.json       Design settings and styles.
+    templates/       Block templates (block themes).
+    parts/           Template parts (block themes).
+    patterns/        Block patterns.
+    template-parts/  PHP partials for get_template_part() (classic themes).
+    inc/             PHP classes and topic-named utilities, one class per file.
+    assets/css/ js/ images/ fonts/
+    languages/
+    screenshot.png
+    readme.txt
 ```
 
 Keep `functions.php` small. Put feature code in `inc/` with `class-*.php` file names.
@@ -87,16 +87,16 @@ The `css` skill's `references/typography.md` and `references/layout.md` give the
 
 ```json
 {
-  "settings": {
-    "typography": {
-      "fluid": true,
-      "fontSizes": [
-        { "slug": "caption", "name": "Caption", "size": "0.875rem", "fluid": false },
-        { "slug": "body", "name": "Body", "size": "1rem", "fluid": false },
-        { "slug": "heading-large", "name": "Heading large", "size": "2.5rem", "fluid": { "min": "2rem", "max": "2.5rem" } }
-      ]
+    "settings": {
+        "typography": {
+            "fluid": true,
+            "fontSizes": [
+                { "slug": "caption", "name": "Caption", "size": "0.875rem", "fluid": false },
+                { "slug": "body", "name": "Body", "size": "1rem", "fluid": false },
+                { "slug": "heading-large", "name": "Heading large", "size": "2.5rem", "fluid": { "min": "2rem", "max": "2.5rem" } }
+            ]
+        }
     }
-  }
 }
 ```
 

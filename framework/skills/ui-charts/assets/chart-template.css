@@ -4,117 +4,133 @@
  * See references/bar.md.
  */
 .chart {
-  display: grid;
-  gap: var(--space-3, 0.75rem);
-  margin: 0;
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    margin: 0;
 }
 
+/* Caption: title and summary text. */
 .chart__caption {
-  display: grid;
-  gap: var(--space-1, 0.25rem);
+    display: grid;
+    gap: var(--space-1, 0.25rem);
 }
 
+/* Chart title. */
 .chart__title {
-  font-weight: var(--weight-bold, 700);
+    font-weight: var(--weight-bold, 700);
 }
 
 /* The viewBox width is the drawn width, 20rem, so SVG text keeps its CSS size. */
 .chart__svg {
-  inline-size: 100%;
-  max-inline-size: 20rem;
-  block-size: auto;
+    inline-size: 100%;
+    max-inline-size: 20rem;
+    block-size: auto;
 }
 
+/* Axis lines. */
 .chart__axis {
-  stroke: var(--color-border, #767676);
-  stroke-width: 1;
+    stroke: var(--color-border, #767676);
+    stroke-width: 1;
 }
 
+/* Bars: first chart color, and they grow from the axis. */
 .chart__bar {
-  fill: var(--chart-1, #0b57d0);
-  transform-box: fill-box;
-  transform-origin: center bottom;
+    fill: var(--chart-1, #0b57d0);
+    transform-box: fill-box;
+    transform-origin: center bottom;
 }
 
+/* Bar labels and values use the text color. */
 .chart__label,
 .chart__value {
-  fill: var(--color-text, #1a1a1a);
-  font-size: 0.875rem;
-  text-anchor: middle;
+    fill: var(--color-text, #1a1a1a);
+    font-size: 0.875rem;
+    text-anchor: middle;
 }
 
+/* Bars grow in when the chart first shows. */
 .chart__plot[data-entering] .chart__bar {
-  animation: bar-grow var(--motion-data, 500ms) var(--ease-out, ease-out)
-    min(calc(var(--index, 0) * var(--stagger-step, 30ms)), var(--stagger-cap, 180ms)) backwards;
+    animation: bar-grow var(--motion-data, 500ms) var(--ease-out, ease-out)
+        min(calc(var(--index, 0) * var(--stagger-step, 30ms)), var(--stagger-cap, 180ms)) backwards;
 }
 
+/* Progress list: one row for each item. */
 .progress-list {
-  display: grid;
-  gap: var(--space-3, 0.75rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    display: grid;
+    gap: var(--space-3, 0.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
+/* Progress row: label and value on one line, track below. */
 .progress-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1, 0.25rem) var(--space-2, 0.5rem);
 }
 
+/* Progress track: the empty bar. */
 .progress-row__track {
-  grid-column: 1 / -1;
-  display: block;
-  block-size: 0.375rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--color-track, #d0d4da);
+    grid-column: 1 / -1;
+    display: block;
+    block-size: 0.375rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-track, #d0d4da);
 }
 
+/* Progress fill: width comes from --value. */
 .progress-row__fill {
-  display: block;
-  inline-size: calc(var(--value, 0) * 1%);
-  block-size: 100%;
-  background: var(--chart-1, #0b57d0);
-  transform-origin: left center;
+    display: block;
+    inline-size: calc(var(--value, 0) * 1%);
+    block-size: 100%;
+    background: var(--chart-1, #0b57d0);
+    transform-origin: left center;
 }
 
+/* Fill grows from the right on right-to-left pages. */
 .progress-row__fill:dir(rtl) {
-  transform-origin: right center;
+    transform-origin: right center;
 }
 
+/* Progress bars fill in when the list first shows. */
 .progress-list[data-entering] .progress-row__fill {
-  animation: fill-grow var(--motion-data, 500ms) var(--ease-out, ease-out)
-    min(calc(var(--index, 0) * var(--stagger-step, 30ms)), var(--stagger-cap, 180ms)) backwards;
+    animation: fill-grow var(--motion-data, 500ms) var(--ease-out, ease-out)
+        min(calc(var(--index, 0) * var(--stagger-step, 30ms)), var(--stagger-cap, 180ms)) backwards;
 }
 
+/* Bar grow animation. */
 @keyframes bar-grow {
-  from {
-    scale: 1 0;
-  }
+    from {
+        scale: 1 0;
+    }
 }
 
+/* Progress fill animation. */
 @keyframes fill-grow {
-  from {
-    scale: 0 1;
-  }
+    from {
+        scale: 0 1;
+    }
 }
 
+/* Reduced motion: show the final chart at once. */
 @media (prefers-reduced-motion: reduce) {
-  .chart__plot[data-entering] .chart__bar,
-  .progress-list[data-entering] .progress-row__fill {
-    animation: none;
-  }
+    .chart__plot[data-entering] .chart__bar,
+    .progress-list[data-entering] .progress-row__fill {
+        animation: none;
+    }
 }
 
+/* High contrast mode: use system colors. */
 @media (forced-colors: active) {
-  .chart__bar,
-  .progress-row__fill {
-    fill: CanvasText;
-    background: CanvasText;
-  }
+    .chart__bar,
+    .progress-row__fill {
+        fill: CanvasText;
+        background: CanvasText;
+    }
 
-  .progress-row__track {
-    border: 1px solid CanvasText;
-  }
+    .progress-row__track {
+        border: 1px solid CanvasText;
+    }
 }

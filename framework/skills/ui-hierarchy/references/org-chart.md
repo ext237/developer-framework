@@ -24,11 +24,11 @@ For larger or uneven charts, compute the layout and draw SVG lines, as in [node-
 .org-branch > .org-level { position: relative; padding-block-start: var(--space-12); }
 .org-branch > .org-level::before,
 .org-branch > .org-level > .org-branch::before {
-  position: absolute;
-  inset-inline-start: 50%;
-  block-size: var(--space-6);
-  border-inline-start: 1.5px solid var(--color-border);
-  content: "";
+    position: absolute;
+    inset-inline-start: 50%;
+    block-size: var(--space-6);
+    border-inline-start: 1.5px solid var(--color-border);
+    content: "";
 }
 .org-branch > .org-level::before { inset-block-start: 0; }
 .org-branch > .org-level > .org-branch::before { inset-block-start: calc(-1 * var(--space-6)); }

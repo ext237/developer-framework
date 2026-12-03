@@ -9,7 +9,7 @@ The image checker checks each image, at each screen width, and fails when one im
 
 ```sh
 node <skill-path>/scripts/check_images.mjs --markdown test-results/images.md --json test-results/images.json \
-  http://localhost:8888/ http://localhost:8888/about/
+    http://localhost:8888/ http://localhost:8888/about/
 ```
 
 Put many URLs in a file, one per line, and use `--urls pages.txt`. Lines that start with `#` are comments.

@@ -10,7 +10,7 @@
 
 ```sh
 npx lighthouse http://localhost:8888/ --output=html --output=json \
-  --output-path=./lighthouse/home --chrome-flags="--headless"
+    --output-path=./lighthouse/home --chrome-flags="--headless"
 ```
 
 The default is a mobile test with a slow network and a slow processor. Add `--preset=desktop` for a desktop test.

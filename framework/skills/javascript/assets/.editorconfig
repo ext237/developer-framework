@@ -1,4 +1,4 @@
-# Two-space indentation for web files. Framework skills, such as wordpress, replace this.
+# Four-space indentation for web files. Framework skills, such as wordpress, replace this.
 root = true
 
 [*]
@@ -9,7 +9,7 @@ trim_trailing_whitespace = true
 
 [*.{js,mjs,cjs,ts,tsx,jsx,json,css,scss,html,yml,yaml}]
 indent_style = space
-indent_size = 2
+indent_size = 4
 
 [*.md]
 trim_trailing_whitespace = false

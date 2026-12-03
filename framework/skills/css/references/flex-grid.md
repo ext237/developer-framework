@@ -57,9 +57,9 @@ Each card is at least 16rem wide. The grid fits as many columns as the width all
 
 ```css
 .auto-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
-  gap: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: var(--space-4);
 }
 ```
 
@@ -83,10 +83,10 @@ Use this when a design needs exact columns, such as a two-column form.
 .columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--field-gap); }
 
 @media (width >= 48rem) {
-  .columns--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .columns--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .span-2 { grid-column: span 2; }
-  .span-full { grid-column: 1 / -1; }
+    .columns--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .columns--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .span-2 { grid-column: span 2; }
+    .span-full { grid-column: 1 / -1; }
 }
 ```
 

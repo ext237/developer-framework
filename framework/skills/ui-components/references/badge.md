@@ -21,28 +21,28 @@
 ```css
 .badge-host { position: relative; }
 .badge {
-  position: absolute;
-  inset-block-start: 0.25rem;
-  inset-inline-end: 0.25rem;
-  min-inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-radius: 999px;
-  background: var(--color-accent);
-  pointer-events: none;
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+    min-inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+    pointer-events: none;
 }
 .badge--count {
-  min-inline-size: 1.25rem;
-  block-size: 1.25rem;
-  padding-inline: 0.25rem;
-  color: var(--color-on-accent);
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  text-align: center;
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding-inline: 0.25rem;
+    color: var(--color-on-accent);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    text-align: center;
 }
 [data-expanded="true"] .badge {
-  inset-block-start: 50%;
-  inset-inline-end: var(--space-3);
-  translate: 0 -50%;
+    inset-block-start: 50%;
+    inset-inline-end: var(--space-3);
+    translate: 0 -50%;
 }
 ```
 

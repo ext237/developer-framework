@@ -19,15 +19,15 @@
 
 ```css
 .stage-board {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(17rem, 1fr);
-  gap: var(--space-4);
-  overflow-x: auto;
-  align-items: start;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(17rem, 1fr);
+    gap: var(--space-4);
+    overflow-x: auto;
+    align-items: start;
 }
 @media (width < 48rem) {
-  .stage-board { grid-auto-flow: row; }
+    .stage-board { grid-auto-flow: row; }
 }
 ```
 

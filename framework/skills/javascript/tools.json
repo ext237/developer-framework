@@ -1,64 +1,64 @@
 {
-  "tools": [
-    {
-      "name": "Node.js",
-      "purpose": "Runs JavaScript tools and Node.js code. Use the current LTS version.",
-      "level": "required",
-      "check": "node --version",
-      "install": "brew install node",
-      "docs": "https://nodejs.org/"
-    },
-    {
-      "name": "Prettier",
-      "purpose": "Formats JavaScript, TypeScript, CSS, HTML, JSON, and Markdown.",
-      "level": "required",
-      "check": "npx prettier --version",
-      "install": "npm install --save-dev --save-exact prettier",
-      "docs": "https://prettier.io/"
-    },
-    {
-      "name": "ESLint",
-      "purpose": "Finds bugs and unsafe patterns in JavaScript and TypeScript.",
-      "level": "required",
-      "check": "npx eslint --version",
-      "install": "npm install --save-dev eslint @eslint/js globals",
-      "docs": "https://eslint.org/"
-    },
-    {
-      "name": "Babel parser",
-      "purpose": "Reads JavaScript and TypeScript for the structure checker in this skill.",
-      "level": "required",
-      "when": "The project uses the structure checker.",
-      "check": "npm ls @babel/parser",
-      "install": "npm install --save-dev @babel/parser",
-      "docs": "https://babeljs.io/docs/babel-parser"
-    },
-    {
-      "name": "TypeScript",
-      "purpose": "Type checks TypeScript code and JSDoc types.",
-      "level": "required",
-      "when": "The project has TypeScript.",
-      "check": "npx tsc --version",
-      "install": "npm install --save-dev typescript",
-      "docs": "https://www.typescriptlang.org/"
-    },
-    {
-      "name": "typescript-eslint",
-      "purpose": "Type-aware ESLint rules for TypeScript.",
-      "level": "recommended",
-      "when": "The project has TypeScript.",
-      "check": "npm ls typescript-eslint",
-      "install": "npm install --save-dev typescript-eslint",
-      "docs": "https://typescript-eslint.io/"
-    },
-    {
-      "name": "Vitest",
-      "purpose": "Unit tests for projects with a bundler or TypeScript.",
-      "level": "recommended",
-      "when": "The project uses a bundler or TypeScript, and is not WordPress.",
-      "check": "npx vitest --version",
-      "install": "npm install --save-dev vitest",
-      "docs": "https://vitest.dev/"
-    }
-  ]
+    "tools": [
+        {
+            "name": "Node.js",
+            "purpose": "Runs JavaScript tools and Node.js code. Use the current LTS version.",
+            "level": "required",
+            "check": "node --version",
+            "install": "brew install node",
+            "docs": "https://nodejs.org/"
+        },
+        {
+            "name": "Prettier",
+            "purpose": "Formats JavaScript, TypeScript, CSS, HTML, JSON, and Markdown.",
+            "level": "required",
+            "check": "npx prettier --version",
+            "install": "npm install --save-dev --save-exact prettier",
+            "docs": "https://prettier.io/"
+        },
+        {
+            "name": "ESLint",
+            "purpose": "Finds bugs and unsafe patterns in JavaScript and TypeScript.",
+            "level": "required",
+            "check": "npx eslint --version",
+            "install": "npm install --save-dev eslint @eslint/js globals",
+            "docs": "https://eslint.org/"
+        },
+        {
+            "name": "Babel parser",
+            "purpose": "Reads JavaScript and TypeScript for the structure checker in this skill.",
+            "level": "required",
+            "when": "The project uses the structure checker.",
+            "check": "npm ls @babel/parser",
+            "install": "npm install --save-dev @babel/parser",
+            "docs": "https://babeljs.io/docs/babel-parser"
+        },
+        {
+            "name": "TypeScript",
+            "purpose": "Type checks TypeScript code and JSDoc types.",
+            "level": "required",
+            "when": "The project has TypeScript.",
+            "check": "npx tsc --version",
+            "install": "npm install --save-dev typescript",
+            "docs": "https://www.typescriptlang.org/"
+        },
+        {
+            "name": "typescript-eslint",
+            "purpose": "Type-aware ESLint rules for TypeScript.",
+            "level": "recommended",
+            "when": "The project has TypeScript.",
+            "check": "npm ls typescript-eslint",
+            "install": "npm install --save-dev typescript-eslint",
+            "docs": "https://typescript-eslint.io/"
+        },
+        {
+            "name": "Vitest",
+            "purpose": "Unit tests for projects with a bundler or TypeScript.",
+            "level": "recommended",
+            "when": "The project uses a bundler or TypeScript, and is not WordPress.",
+            "check": "npx vitest --version",
+            "install": "npm install --save-dev vitest",
+            "docs": "https://vitest.dev/"
+        }
+    ]
 }

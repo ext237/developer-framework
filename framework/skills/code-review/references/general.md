@@ -26,7 +26,8 @@ Apply each check that fits the change. Technology skills add their own checks in
 
 ## Comments and documents
 
-- Comments follow the `asd-ste100` skill's `references/comments.md`. A comment says why, not what.
+- Comments follow the `asd-ste100` skill's `references/comments.md`. Line comments say why.
+- Code follows the `code-design` skill's layout rules. Indents are 4 spaces. Each major block has a blank line and a short comment before it.
 - No comment, `TODO`, or commented-out code is left without a reason.
 - The README, the changelog, and the feature documents change when the behavior changes.
 

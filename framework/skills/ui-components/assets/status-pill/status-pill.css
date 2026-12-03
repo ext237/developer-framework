@@ -4,51 +4,57 @@
  * light-dark() needs color-scheme from the css skill's tokens template.
  */
 .status {
-  --status-bg: light-dark(#e5e7eb, #2f343c);
-  --status-fg: light-dark(#1f2937, #e5e7eb);
+    --status-bg: light-dark(#e5e7eb, #2f343c);
+    --status-fg: light-dark(#1f2937, #e5e7eb);
 
-  display: inline-flex;
-  gap: 0.25rem;
-  align-items: center;
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  background: var(--status-bg);
-  color: var(--status-fg);
-  font-size: var(--text-sm, 0.875rem);
-  line-height: 1.4;
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    background: var(--status-bg);
+    color: var(--status-fg);
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.4;
 }
 
+/* Dot before the text, so the status does not rely on color only. */
 .status::before {
-  flex: none;
-  inline-size: 0.375rem;
-  block-size: 0.375rem;
-  border-radius: 50%;
-  background: currentcolor;
-  content: "";
+    flex: none;
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: 50%;
+    background: currentcolor;
+    content: "";
 }
 
+/* Info colors. */
 .status--info {
-  --status-bg: light-dark(#e0ecff, #1a2f4d);
-  --status-fg: light-dark(#123a6b, #cfe0ff);
+    --status-bg: light-dark(#e0ecff, #1a2f4d);
+    --status-fg: light-dark(#123a6b, #cfe0ff);
 }
 
+/* Success colors. */
 .status--success {
-  --status-bg: light-dark(#dcfce7, #163522);
-  --status-fg: light-dark(#14532d, #bbf0cc);
+    --status-bg: light-dark(#dcfce7, #163522);
+    --status-fg: light-dark(#14532d, #bbf0cc);
 }
 
+/* Warning colors. */
 .status--warning {
-  --status-bg: light-dark(#fef3c7, #3a2b06);
-  --status-fg: light-dark(#713f12, #fde68a);
+    --status-bg: light-dark(#fef3c7, #3a2b06);
+    --status-fg: light-dark(#713f12, #fde68a);
 }
 
+/* Error colors. */
 .status--error {
-  --status-bg: light-dark(#fee2e2, #45191a);
-  --status-fg: light-dark(#7f1d1d, #fecaca);
+    --status-bg: light-dark(#fee2e2, #45191a);
+    --status-fg: light-dark(#7f1d1d, #fecaca);
 }
 
+/* High contrast mode: use system colors. */
 @media (forced-colors: active) {
-  .status {
-    border: 1px solid CanvasText;
-  }
+    .status {
+        border: 1px solid CanvasText;
+    }
 }

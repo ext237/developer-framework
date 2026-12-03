@@ -9,10 +9,10 @@ For groups and tree lines, also read [nested-menu.md](nested-menu.md).
 
 ```text
 nav.sidebar [aria-label, data-expanded]
-  button.sidebar__toggle [aria-expanded, aria-controls]
-  ul.sidebar__list
-    li > a.sidebar__link [aria-current] > icon + span.sidebar__label
-    li > button.sidebar__disclosure + div.sidebar__region > ul    (a group)
+    button.sidebar__toggle [aria-expanded, aria-controls]
+    ul.sidebar__list
+        li > a.sidebar__link [aria-current] > icon + span.sidebar__label
+        li > button.sidebar__disclosure + div.sidebar__region > ul    (a group)
 ```
 
 ## States

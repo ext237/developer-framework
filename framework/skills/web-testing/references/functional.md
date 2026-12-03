@@ -26,10 +26,10 @@ Example:
 import { test, expect } from '@playwright/test';
 
 test('JAMES-001-Q03: export shows only own records', async ({ page }) => {
-  await page.goto('/wp-admin/admin.php?page=acme-export');
-  await page.getByRole('button', { name: 'Export' }).click();
-  await expect(page.getByRole('table')).toContainText('own-record-marker');
-  await expect(page.getByRole('table')).not.toContainText('other-owner-marker');
+    await page.goto('/wp-admin/admin.php?page=acme-export');
+    await page.getByRole('button', { name: 'Export' }).click();
+    await expect(page.getByRole('table')).toContainText('own-record-marker');
+    await expect(page.getByRole('table')).not.toContainText('other-owner-marker');
 });
 ```
 

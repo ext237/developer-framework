@@ -14,9 +14,9 @@ Use a gauge for one value in a known range, such as a score or a capacity. For s
 
 ```html
 <svg class="gauge" viewBox="0 0 120 70" aria-hidden="true">
-  <path class="gauge__track" pathLength="100" d="M 10 60 A 50 50 0 0 1 110 60" />
-  <path class="gauge__fill" pathLength="100" d="M 10 60 A 50 50 0 0 1 110 60"
-        stroke-dasharray="72 100" />
+    <path class="gauge__track" pathLength="100" d="M 10 60 A 50 50 0 0 1 110 60" />
+    <path class="gauge__fill" pathLength="100" d="M 10 60 A 50 50 0 0 1 110 60"
+                stroke-dasharray="72 100" />
 </svg>
 <meter class="visually-hidden" min="0" max="100" value="72">72%</meter>
 <p class="gauge__value">72% <span>of capacity</span></p>
@@ -30,7 +30,7 @@ Use a gauge for one value in a known range, such as a score or a capacity. For s
 .gauge__fill[data-entering] { animation: gauge-in var(--motion-data) var(--ease-out) backwards; }
 
 @keyframes gauge-in {
-  from { stroke-dasharray: 0 100; }
+    from { stroke-dasharray: 0 100; }
 }
 .gauge__fill[data-zero] { visibility: hidden; }
 ```

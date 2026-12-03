@@ -1,0 +1,44 @@
+{
+    "tools": [
+        {
+            "name": "uv",
+            "purpose": "Installs Python versions, creates the virtual environment, and locks dependencies.",
+            "level": "recommended",
+            "check": "uv --version",
+            "install": "brew install uv",
+            "docs": "https://docs.astral.sh/uv/"
+        },
+        {
+            "name": "Ruff",
+            "purpose": "Formats and lints Python code, including security rules.",
+            "level": "required",
+            "check": "uv run ruff --version",
+            "install": "uv add --dev ruff",
+            "docs": "https://docs.astral.sh/ruff/"
+        },
+        {
+            "name": "mypy",
+            "purpose": "Static type checker.",
+            "level": "required",
+            "check": "uv run mypy --version",
+            "install": "uv add --dev mypy",
+            "docs": "https://mypy.readthedocs.io/"
+        },
+        {
+            "name": "pytest",
+            "purpose": "Unit and integration tests.",
+            "level": "required",
+            "check": "uv run pytest --version",
+            "install": "uv add --dev pytest",
+            "docs": "https://docs.pytest.org/"
+        },
+        {
+            "name": "pip-audit",
+            "purpose": "Finds known vulnerabilities in the installed packages.",
+            "level": "recommended",
+            "check": "uv run pip-audit --version",
+            "install": "uv add --dev pip-audit",
+            "docs": "https://github.com/pypa/pip-audit"
+        }
+    ]
+}

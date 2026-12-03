@@ -42,9 +42,9 @@ Shadows disappear in forced colors mode. Give each raised surface a border:
 
 ```css
 @media (forced-colors: active) {
-  .card,
-  .menu,
-  dialog { border: 1px solid CanvasText; }
+    .card,
+    .menu,
+    dialog { border: 1px solid CanvasText; }
 }
 ```
 

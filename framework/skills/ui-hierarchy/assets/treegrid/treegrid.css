@@ -1,68 +1,76 @@
 /* Tree grid. Class names are examples. See references/tree-table.md. */
 .treegrid-scroll {
-  overflow-x: auto;
+    overflow-x: auto;
 }
 
+/* Table base: full width, no gaps between cells. */
 .treegrid {
-  inline-size: 100%;
-  border-collapse: collapse;
+    inline-size: 100%;
+    border-collapse: collapse;
 }
 
+/* Cell padding and row lines. */
 .treegrid th,
 .treegrid td {
-  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
-  border-block-end: 1px solid var(--color-border, #767676);
-  text-align: start;
-  white-space: nowrap;
+    padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+    border-block-end: 1px solid var(--color-border, #767676);
+    text-align: start;
+    white-space: nowrap;
 }
 
+/* Rows: minimum height for touch. */
 .treegrid tbody tr {
-  cursor: default;
+    cursor: default;
 }
 
 /* The name cell is indented by the row's level. The other columns stay in line. */
 .treegrid td:first-child {
-  padding-inline-start: calc(var(--space-2, 0.5rem) + var(--depth, 0) * 1.25rem);
+    padding-inline-start: calc(var(--space-2, 0.5rem) + var(--depth, 0) * 1.25rem);
 }
 
+/* Expand and collapse button in the name cell. */
 .treegrid__toggle {
-  display: inline-grid;
-  place-items: center;
-  inline-size: 1.25rem;
-  block-size: 1lh;
-  margin-inline-end: var(--space-1, 0.25rem);
-  vertical-align: top;
-  cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 1lh;
+    margin-inline-end: var(--space-1, 0.25rem);
+    vertical-align: top;
+    cursor: pointer;
 }
 
 /* A leaf row keeps the space, so labels at one level line up.
    Physical sides: the rotation sets the direction in both reading directions. */
 .treegrid tr[aria-expanded] .treegrid__toggle::before {
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-top: 2px solid currentcolor;
-  border-right: 2px solid currentcolor;
-  content: "";
-  rotate: 45deg;
-  transition: rotate var(--motion-fast, 120ms) var(--ease-standard, ease);
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-top: 2px solid currentcolor;
+    border-right: 2px solid currentcolor;
+    content: "";
+    rotate: 45deg;
+    transition: rotate var(--motion-fast, 120ms) var(--ease-standard, ease);
 }
 
+/* Open rows point the arrow down. */
 .treegrid tr[aria-expanded="true"] .treegrid__toggle::before {
-  rotate: 135deg;
+    rotate: 135deg;
 }
 
+/* Closed rows point the arrow left on right-to-left pages. */
 .treegrid tr[aria-expanded="false"]:dir(rtl) .treegrid__toggle::before {
-  rotate: -135deg;
+    rotate: -135deg;
 }
 
+/* Focus ring for the row or cell that has focus. */
 .treegrid tr:focus-visible,
 .treegrid td:focus-visible {
-  outline: var(--focus-ring, 2px solid #0b57d0);
-  outline-offset: -2px;
+    outline: var(--focus-ring, 2px solid #0b57d0);
+    outline-offset: -2px;
 }
 
+/* Hover styles, only on devices that can hover. */
 @media (hover: hover) {
-  .treegrid tbody tr:hover {
-    background: var(--color-hover, rgb(128 128 128 / 18%));
-  }
+    .treegrid tbody tr:hover {
+        background: var(--color-hover, rgb(128 128 128 / 18%));
+    }
 }

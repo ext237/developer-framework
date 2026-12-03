@@ -19,12 +19,12 @@
 
 ```css
 .table-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
 }
 @container (inline-size >= 64rem) {
-  .table-detail { grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); }
+    .table-detail { grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); }
 }
 .table-detail__table { min-inline-size: 0; overflow: auto; }
 .table-detail tr[aria-current="true"] { background: var(--color-selected); font-weight: var(--weight-bold); }

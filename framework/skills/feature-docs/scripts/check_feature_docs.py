@@ -54,18 +54,22 @@ class Feature:
     docs: dict[str, Doc] = field(default_factory=dict)
 
 
+# Collects failures and warnings for the summary.
 class Report:
     """Collects failures and warnings."""
 
+    # Start with empty lists.
     def __init__(self) -> None:
         self.failures: list[str] = []
         self.warnings: list[str] = []
 
+    # Record one failure or warning.
     def add(self, failed: bool, where: object, message: str) -> None:
         """Records one finding as a failure or a warning."""
         (self.failures if failed else self.warnings).append(f"{where}: {message}")
 
 
+# Read one feature document and its item IDs.
 def parse_doc(path: Path, kind: str, report: Report) -> Doc:
     """Reads one document: title, status, item definitions, and Covers or Supports lines."""
     doc = Doc(path, kind)
@@ -91,6 +95,7 @@ def parse_doc(path: Path, kind: str, report: Report) -> Doc:
     return doc
 
 
+# Check the header fields of one document.
 def check_doc_header(feature: Feature, doc: Doc, report: Report) -> None:
     """Checks the title, the status, the approval line, and that each item belongs to this document."""
     expected = f"{feature.fid}-{doc.kind}:"
@@ -108,6 +113,7 @@ def check_doc_header(feature: Feature, doc: Doc, report: Report) -> None:
             report.add(True, doc.path, f"{item_id} uses letter {letter}; {doc.kind} uses {LETTER_FOR[doc.kind]}")
 
 
+# Load all documents of one feature folder.
 def load_feature(folder: Path, report: Report) -> Feature | None:
     """Checks one feature folder's names and reads its documents."""
     match = FOLDER.match(folder.name)
@@ -128,6 +134,7 @@ def load_feature(folder: Path, report: Report) -> Feature | None:
     return feature
 
 
+# Check that each feature has its required documents.
 def check_required_docs(feature: Feature, report: Report) -> None:
     """Checks that REQ exists, QA exists, SEC exists when needed, and statuses agree."""
     req = feature.docs.get("REQ")
@@ -148,6 +155,7 @@ def check_required_docs(feature: Feature, report: Report) -> None:
             report.add(True, doc.path, f"status is {doc.status} but the REQ is Draft")
 
 
+# Check that each requirement has a test.
 def check_traceability(features: list[Feature], report: Report) -> None:
     """Checks that each requirement is tested and that each case covers a real requirement."""
     requirements: dict[str, tuple[str, bool]] = {}  # ID -> (text, strict)
@@ -169,6 +177,7 @@ def check_traceability(features: list[Feature], report: Report) -> None:
             report.add(strict, item_id, "[security] requirement has no SEC case")
 
 
+# Check that each test points to a real requirement.
 def check_links(doc: Doc, requirements: dict, covered: dict, report: Report) -> None:
     """Checks one document's Covers or Supports lines and records what they cover."""
     if doc.kind == "REQ":
@@ -188,6 +197,7 @@ def check_links(doc: Doc, requirements: dict, covered: dict, report: Report) -> 
                 covered[doc.kind].add(target)
 
 
+# Check that the docs index lists each feature.
 def check_index(docs_dir: Path, features: list[Feature], report: Report) -> None:
     """Checks the index: project code, one entry per feature, and unique feature numbers."""
     index = docs_dir / "README.md"
@@ -209,6 +219,7 @@ def check_index(docs_dir: Path, features: list[Feature], report: Report) -> None
         seen.setdefault(feature.fid, feature.folder)
 
 
+# Read the arguments, run the checks, and print the summary.
 def main() -> int:
     """Checks the feature documents and prints the findings."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

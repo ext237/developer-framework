@@ -26,7 +26,7 @@ The baseline scan only reads pages. It does not attack. Run it on each project w
 
 ```sh
 docker run --rm -v "$(pwd)/zap:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable \
-  zap-baseline.py -t http://host.docker.internal:8888 -r baseline.html -c rules.tsv
+    zap-baseline.py -t http://host.docker.internal:8888 -r baseline.html -c rules.tsv
 ```
 
 | Exit | Meaning |
@@ -60,7 +60,7 @@ For a REST API with an OpenAPI file:
 
 ```sh
 docker run --rm -v "$(pwd)/zap:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable \
-  zap-api-scan.py -t /zap/wrk/openapi.json -f openapi -r api.html
+    zap-api-scan.py -t /zap/wrk/openapi.json -f openapi -r api.html
 ```
 
 ## Logged-in pages

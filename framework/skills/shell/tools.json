@@ -1,0 +1,28 @@
+{
+    "tools": [
+        {
+            "name": "ShellCheck",
+            "purpose": "Finds bugs and unsafe patterns in shell scripts.",
+            "level": "required",
+            "check": "shellcheck --version",
+            "install": "brew install shellcheck",
+            "docs": "https://www.shellcheck.net/"
+        },
+        {
+            "name": "shfmt",
+            "purpose": "Formats shell scripts.",
+            "level": "required",
+            "check": "shfmt --version",
+            "install": "brew install shfmt",
+            "docs": "https://github.com/mvdan/sh"
+        },
+        {
+            "name": "Bats",
+            "purpose": "Test framework for shell scripts.",
+            "level": "recommended",
+            "check": "bats --version",
+            "install": "brew install bats-core",
+            "docs": "https://bats-core.readthedocs.io/"
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 ---
 name: code-design
-description: Language-independent rules for splitting code into reusable, testable, maintainable functions and shared utility files, and for resolving structure-review flags. Use when writing, refactoring, or reviewing functions in any language, or when a structure checker reports a function for review.
+description: Language-independent rules for code layout (four-space indents, a blank line and a comment before each major block), for splitting code into reusable, testable, maintainable functions and shared utility files, and for resolving structure-review flags. Use when writing, refactoring, or reviewing code in any language, or when a structure checker reports a function for review.
 ---
 
 # Code design
@@ -8,6 +8,32 @@ description: Language-independent rules for splitting code into reusable, testab
 Write functions that are reusable, testable on their own, and easy for a person to maintain.
 Decide what becomes a function by what the code does, not by how many lines it has.
 Example: a 100-line function holds four separate 25-line jobs. Make four functions, plus one short function that calls them.
+
+## Layout for reading: framework rule
+
+These rules apply to code, config files, templates, and code examples in each language. They replace the language's usual indent width.
+
+1. Indent with 4 spaces. Do not use 2 spaces.
+2. Put a blank line before each major code block. Then put a short comment that says what the block does. Then put the code.
+3. A major code block is a function, a class, a CSS rule group, or a config section. A group of steps in a long function is also one.
+4. Write the block comment in plain words, as a person types a note. It does not need to explain the design.
+5. Line comments still follow the `asd-ste100` skill's `references/comments.md`: they say why.
+
+Exception: a platform standard that requires tabs, such as the WordPress coding standards, keeps tabs. Set the editor tab width to 4.
+
+```js
+// Load the saved theme, or use the system setting.
+function readTheme() {
+    const saved = localStorage.getItem("theme");
+    return saved ?? "system";
+}
+
+// Apply the theme to the page and update the switch.
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    updateSwitch(theme);
+}
+```
 
 ## Security-sensitive logic: hard rule
 
