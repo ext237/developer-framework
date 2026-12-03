@@ -35,7 +35,7 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 
 ### PHP and Python
 
-**Supports:** [`php.md`](../framework/standards/agents/dev/technologies/php.md), [`laravel.md`](../framework/standards/agents/dev/technologies/laravel.md), [`python.md`](../framework/standards/agents/dev/technologies/python.md).
+**Supports:** [`php`](../framework/skills/php/SKILL.md), [`laravel`](../framework/skills/laravel/SKILL.md), [`python`](../framework/skills/python/SKILL.md).
 
 - [PHP-FIG PSR-12 code style](https://www.php-fig.org/psr/psr-12/)
 - [Laravel 12.x Pint formatter](https://laravel.com/framework/docs/12.x/pint)
@@ -44,7 +44,7 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 
 ### WordPress
 
-**Supports:** [`wordpress.md`](../framework/standards/agents/dev/technologies/wordpress.md).
+**Supports:** [`wordpress`](../framework/skills/wordpress/SKILL.md).
 
 - [WordPress PHP coding standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/)
 - [WordPress JavaScript coding standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/)
@@ -60,7 +60,7 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 
 ### Web and TypeScript
 
-**Supports:** [`javascript.md`](../framework/standards/agents/dev/technologies/javascript.md), [`typescript.md`](../framework/standards/agents/dev/technologies/typescript.md), [`react.md`](../framework/standards/agents/dev/technologies/react.md), [`css.md`](../framework/standards/agents/dev/technologies/css.md), [`html.md`](../framework/standards/agents/dev/technologies/html.md).
+**Supports:** [`javascript`](../framework/skills/javascript/SKILL.md), [`react`](../framework/skills/react/SKILL.md), [`css`](../framework/skills/css/SKILL.md), [`html`](../framework/skills/html/SKILL.md).
 
 - [JavaScript ESLint camelcase rule (frozen; optional project convention)](https://eslint.org/docs/latest/rules/camelcase)
 - [TypeScript ESLint naming convention](https://typescript-eslint.io/rules/naming-convention/)
@@ -71,7 +71,7 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 
 ### Apple, .NET, and command-line tools
 
-**Supports:** [`swift.md`](../framework/standards/agents/dev/technologies/swift.md), [`csharp-dotnet.md`](../framework/standards/agents/dev/technologies/csharp-dotnet.md), [`windows.md`](../framework/standards/agents/dev/technologies/windows.md), [`powershell.md`](../framework/standards/agents/dev/technologies/powershell.md), [`shell.md`](../framework/standards/agents/dev/technologies/shell.md).
+**Supports:** [`swift`](../framework/skills/swift/SKILL.md), [`csharp`](../framework/skills/csharp/SKILL.md), [`windows-apps`](../framework/skills/windows-apps/SKILL.md), [`powershell`](../framework/skills/powershell/SKILL.md), [`shell`](../framework/skills/shell/SKILL.md).
 
 - [Swift API naming](https://www.swift.org/documentation/api-design-guidelines/)
 - [Swift format configuration](https://github.com/swiftlang/swift-format)
@@ -88,7 +88,7 @@ Sources for required directories, file locations, package resources, and project
 
 ### PHP and Laravel
 
-**Supports:** [`php.md`](../framework/standards/agents/dev/technologies/php.md), [`laravel.md`](../framework/standards/agents/dev/technologies/laravel.md).
+**Supports:** [`php`](../framework/skills/php/SKILL.md), [`laravel`](../framework/skills/laravel/SKILL.md).
 
 - [PHP PSR-4 autoloading](https://www.php-fig.org/psr/psr-4/)
 - [Composer package and autoload configuration](https://getcomposer.org/doc/04-schema.md)
@@ -97,14 +97,14 @@ Sources for required directories, file locations, package resources, and project
 
 ### Python
 
-**Supports:** [`python.md`](../framework/standards/agents/dev/technologies/python.md).
+**Supports:** [`python`](../framework/skills/python/SKILL.md).
 
 - [Python module naming, PEP 8](https://peps.python.org/pep-0008/)
 - [Python source layout: src versus flat layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
 
 ### Apple platforms
 
-**Supports:** [`swift.md`](../framework/standards/agents/dev/technologies/swift.md), [`ios.md`](../framework/standards/agents/dev/technologies/ios.md), [`macos.md`](../framework/standards/agents/dev/technologies/macos.md).
+**Supports:** [`swift`](../framework/skills/swift/SKILL.md), [`apple-apps`](../framework/skills/apple-apps/SKILL.md).
 
 - [Creating Swift packages](https://developer.apple.com/documentation/xcode/creating-a-standalone-swift-package-with-xcode)
 - [Swift package resources](https://developer.apple.com/documentation/packagedescription/resource)
@@ -113,7 +113,7 @@ Sources for required directories, file locations, package resources, and project
 
 ### Web and TypeScript
 
-**Supports:** [`react.md`](../framework/standards/agents/dev/technologies/react.md), [`typescript.md`](../framework/standards/agents/dev/technologies/typescript.md), [`html.md`](../framework/standards/agents/dev/technologies/html.md).
+**Supports:** [`react`](../framework/skills/react/SKILL.md), [`javascript`](../framework/skills/javascript/SKILL.md), [`html`](../framework/skills/html/SKILL.md).
 
 The React organization guide is archived background, not a current requirement.
 
@@ -125,7 +125,7 @@ The React organization guide is archived background, not a current requirement.
 
 ### Windows, .NET, and cross-platform files
 
-**Supports:** [`csharp-dotnet.md`](../framework/standards/agents/dev/technologies/csharp-dotnet.md), [`windows.md`](../framework/standards/agents/dev/technologies/windows.md), [`powershell.md`](../framework/standards/agents/dev/technologies/powershell.md), [`logging.md`](../framework/standards/agents/dev/logging.md).
+**Supports:** [`csharp`](../framework/skills/csharp/SKILL.md), [`windows-apps`](../framework/skills/windows-apps/SKILL.md), [`powershell`](../framework/skills/powershell/SKILL.md). Old `logging.md`: moves to the process skills.
 
 - [.NET namespace organization](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/namespaces/overview)
 - [.NET file-based programs](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps)
@@ -142,7 +142,7 @@ References for HTTP semantics, API contracts, and stable public interface identi
 
 ### HTTP and API specifications
 
-**Supports:** [`api.md`](../framework/standards/agents/dev/technologies/api.md), [`coding.md`](../framework/standards/agents/dev/coding.md).
+**Supports:** [`http-api`](../framework/skills/http-api/SKILL.md), [`code-design`](../framework/skills/code-design/SKILL.md).
 
 The active API guide references OpenAPI 3.1.2. A newer edition does not automatically change the guide.
 
@@ -155,7 +155,7 @@ Sources for interface usability, accessible controls, responsive layout, and pla
 
 ### Web accessibility and interaction
 
-**Supports:** [`accessibility.md`](../framework/standards/shared/accessibility.md), [`html.md`](../framework/standards/agents/dev/technologies/html.md), [`css.md`](../framework/standards/agents/dev/technologies/css.md).
+**Supports:** [`html`](../framework/skills/html/SKILL.md), [`css`](../framework/skills/css/SKILL.md).
 
 WCAG contains measurable accessibility requirements. The other references provide interaction and usability guidance.
 
@@ -165,7 +165,7 @@ WCAG contains measurable accessibility requirements. The other references provid
 
 ### Platform interfaces
 
-**Supports:** [`ios.md`](../framework/standards/agents/dev/technologies/ios.md), [`macos.md`](../framework/standards/agents/dev/technologies/macos.md), [`windows.md`](../framework/standards/agents/dev/technologies/windows.md).
+**Supports:** [`apple-apps`](../framework/skills/apple-apps/SKILL.md), [`windows-apps`](../framework/skills/windows-apps/SKILL.md).
 
 Use a platform's guidance only when that platform applies.
 
@@ -178,7 +178,7 @@ Sources for protecting user data, enforcing permissions, reviewing application s
 
 ### Application and API security
 
-**Supports:** [`security.md`](../framework/standards/agents/dev/security.md), [`review.md`](../framework/standards/agents/security/review.md), [`api.md`](../framework/standards/agents/dev/technologies/api.md).
+**Supports:** [`security-review`](../framework/skills/security-review/SKILL.md), [`http-api`](../framework/skills/http-api/SKILL.md).
 
 - [OWASP Application Security Verification Standard](https://asvs.owasp.org/)
 - [OWASP API Security Top 10](https://api-security.owasp.org/)
@@ -186,7 +186,7 @@ Sources for protecting user data, enforcing permissions, reviewing application s
 
 ### Dependencies and supply chain
 
-**Supports:** [`dependencies.md`](../framework/standards/shared/dependencies.md).
+**Supports:** [`security-review`](../framework/skills/security-review/SKILL.md).
 
 - [OWASP Software Supply Chain Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)
 
@@ -196,7 +196,7 @@ Sources for performance measurements, browser responsiveness, resource budgets, 
 
 ### Web performance and reliability
 
-**Supports:** [`performance.md`](../framework/standards/shared/performance.md), [`html.md`](../framework/standards/agents/dev/technologies/html.md), [`css.md`](../framework/standards/agents/dev/technologies/css.md).
+**Supports:** [`html`](../framework/skills/html/SKILL.md), [`css`](../framework/skills/css/SKILL.md). Old `performance.md`: moves to the process skills.
 
 - [web.dev Core Web Vitals](https://web.dev/articles/vitals)
 - [MDN web performance reference](https://developer.mozilla.org/en-US/docs/Web/Performance)
@@ -208,7 +208,7 @@ Sources for testing procedures, continuous integration, and reliable verificatio
 
 ### Testing and CI
 
-**Supports:** [`testing.md`](../framework/standards/agents/qa/testing.md), [`ci-checks.md`](../framework/standards/agents/supervisor/ci-checks.md), [`test-execution.md`](../framework/standards/shared/test-execution.md).
+**Supports:** [`web-testing`](../framework/skills/web-testing/SKILL.md). Old `ci-checks.md` and `test-execution.md`: move to the process skills.
 
 - [GitHub Actions workflow syntax (only for projects that choose GitHub CI)](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 - [OWASP Web Security Testing Guide, stable v4.2](https://wstg.owasp.org/v4.2/)
@@ -219,7 +219,7 @@ Sources for the wording and structure of written framework instructions.
 
 ### Technical language and Markdown
 
-**Supports:** [`general-writing.md`](../framework/standards/shared/general-writing.md), [`technical-writing.md`](../framework/standards/shared/technical-writing.md), [`documentation.md`](../framework/standards/shared/documentation.md).
+**Supports:** [`asd-ste100`](../framework/skills/asd-ste100/SKILL.md), [`docs-features`](../framework/skills/docs-features/SKILL.md), [`docs-repository`](../framework/skills/docs-repository/SKILL.md).
 
 The framework is inspired by ASD-STE100. The references do not establish formal compliance. The official downloads site may deny automated requests; a 403 response from a checker is not proof that the official resource was removed.
 

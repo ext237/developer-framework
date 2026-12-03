@@ -1,0 +1,21 @@
+{
+    "tools": [
+        {
+            "name": "Python 3.10+",
+            "purpose": "Runs preflight.py.",
+            "level": "required",
+            "check": "python3 -c \"import sys; sys.exit(sys.version_info < (3, 10))\"",
+            "install": "brew install python",
+            "docs": "https://www.python.org/downloads/"
+        },
+        {
+            "name": "Git",
+            "purpose": "Shows the branch and the uncommitted changes.",
+            "level": "recommended",
+            "when": "The project uses Git.",
+            "check": "git --version",
+            "install": "xcode-select --install",
+            "docs": "https://git-scm.com/"
+        }
+    ]
+}

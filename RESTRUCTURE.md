@@ -1,6 +1,6 @@
 # Restructure handoff
 
-**Status:** In progress. Branch `restructure`, pushed to GitHub, and merged to `main` on 2026-12-02 as an interim merge. Work continues on `restructure`. Last updated 2026-12-02.
+**Status:** In progress. Branch `restructure`, pushed to GitHub, and merged to `main` on 2026-12-02 as an interim merge. Work continues on `restructure`. Last updated 2026-12-03.
 
 Read this file first when you resume the restructure. It holds the goal, the decisions, the layout, and the next steps.
 Delete this file when the restructure merges.
@@ -29,7 +29,7 @@ The old layout (`framework-old/`) was organized by agent role (dev, qa, security
 4. **Standard reference names.** Each technology skill uses `review.md`, `security.md`, `testing.md`, and `coding-style.md`. The `code-review` and `security-review` skills read these files, so the review skills have no technology rules of their own.
 5. **One home for each rule.** Do not copy a rule into a second file. Link to it.
 6. **Controlled writing.** All skill text follows the `asd-ste100` skill: goal first, one instruction per sentence, no vague words. Run its checker on each changed file.
-7. **Tools surface automatically.** Each skill lists its tools in `tools.json`. Setup and reviews run the `check` commands. Agents ask the owner to install missing tools; they do not install them.
+7. **Tools surface automatically.** Each skill lists its tools in `tools.json`. The `preflight` skill's script runs the `check` commands at setup and before work. Agents ask the owner to install missing tools; they do not install them.
 8. **Migrate, then delete.** Build a new skill from the old content. Compare the two. Delete the old files only after the user approves.
 
 The full skill format is in [framework/skill-format.md](framework/skill-format.md).
@@ -68,7 +68,7 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 
 1. The project has `.agents/framework.json`: the selected skills or a profile.
 2. A sync script copies only those skills into the project. The copies are in `.gitignore`.
-3. The sync script collects each skill's `tools.json`, runs the checks, and writes `.agents/tools.md` with the missing tools.
+3. Setup runs the `preflight` skill's script with `--setup` on the installed skills. The agent asks the owner about the missing tools.
 
 ## Status
 
@@ -80,7 +80,7 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `php` | `7794c37` | PHP rules, security, testing, PSR-12, structure checker |
 | `wordpress` | `7794c37` | Plugin and theme rules, WordPress.org readiness, Plugin Check |
 | `asd-ste100` | `607f09c` | Controlled writing, document review with A/B/C options, writing checker |
-| `feature-docs` | `fde9292`, `f101668` | REQ, QA, SEC, UX folders, item IDs, traceability, templates, checker |
+| `docs-features` | `fde9292`, `f101668` | REQ, QA, SEC, UX folders, item IDs, traceability, templates, checker |
 | `code-review` | `5db9a3f` | Procedure, general checks, findings format (Fix or Decision; Blocking, Major, Minor) |
 | `security-review` | `5db9a3f` | Checklist, dependency review, security testing, ZAP guide |
 | `web-testing` | `5db9a3f` | Playwright, axe, Lighthouse |
@@ -90,20 +90,39 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `web-testing` image checker | `2757030` | `scripts/check_images.mjs`, `references/images.md`; read-only |
 | `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy`; `ui-components` (7 more components); `web-testing` component test template | `131f1fa` | From the 38 old `ui-*` skills. Questions in `ui-questions.md`. |
 | `ui-design` skill and platform map; theme, shadow, and layer tokens; theme switch; tree grid; D3 and chart levels | `081f8e1` | Answers to `ui-questions.md` Q1 to Q5 |
-| `python`, `react`, `laravel`, `sql`, `cli`, `shell`, `powershell`, `http-api`, `csharp`, `swift`, `swiftui`, `apple-apps`, `windows-apps` | This commit | From the 15 old technology guides. `ios` and `macos` merged into `apple-apps`. `api` became `http-api`, with an OpenAPI template and the API guide template. Python structure checker replaces `check_code_structure.py`. |
-| Layout rule: 4-space indents, and a blank line and a comment before each major block; all files converted; `START_HERE.md` restructure note | This commit | Rule in `code-design`. `asd-ste100` comments and `code-review` checks updated. WordPress keeps tabs, tab width 4. |
+| `python`, `react`, `laravel`, `sql`, `cli`, `shell`, `powershell`, `http-api`, `csharp`, `swift`, `swiftui`, `apple-apps`, `windows-apps` | `9da1380` | From the 15 old technology guides. `ios` and `macos` merged into `apple-apps`. `api` became `http-api`, with an OpenAPI template and the API guide template. Python structure checker replaces `check_code_structure.py`. |
+| Layout rule: 4-space indents, and a blank line and a comment before each major block; all files converted; `START_HERE.md` restructure note | `9da1380` | Rule in `code-design`. `asd-ste100` comments and `code-review` checks updated. WordPress keeps tabs, tab width 4. |
+| Comment rule clarified: a block comment says what the block does for the task; a comment that only repeats the code is deleted | This commit | `asd-ste100` comments, `code-design` layout rule |
+| `docs-repository` | This commit | Rules and templates for the root documents and guides. A "Before each commit" table keeps the documents in step with the code. `check_repo_docs.py` with `--since` and `--staged` replaces the old checker. A pre-commit hook template warns, or blocks in strict mode. `code-review` and `docs-features` link to the skill. |
+| `docs-repository` commit rule: the agent checks the documents at each commit, also when a person wrote the code | This commit | Rules 9 to 11 in `SKILL.md` and the `AGENTS.md` line |
+| `docs-incidents` | This commit | Intake, urgency, safe production actions, closing; record template in `docs/incidents/`; client notice templates |
+| `docs-project` | This commit | Architecture document, decision records, design notes in `docs/project/`. Component boundary review rule in `code-design`. |
+| `settings`; `ui-navigation` Settings page | This commit | Register in `docs/project/settings.md`. Each entry starts with the interface location path. Deployment configuration and secrets. |
+| `preflight` | This commit | One script, two modes: `--setup` for all tools and the security review, session mode for tools and the workspace. Replaces `check_environment.py` and `check_project_layout.py`. Two Windows GUI tools are now `manual`. |
+| Renames: `feature-docs` to `docs-features`, `repository-docs` to `docs-repository`, `incidents` to `docs-incidents` | This commit | The `docs-` prefix groups the document skills, as `ui-` groups the UI skills |
 | `tools.json`, `skill-format.md` | `5db9a3f` | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
 
 ### Pending
 
-1. Setup side: profiles, the manifest, the sync script and tool check, and `framework/starter/`. Setup asks about the project's charts and records the chart level (see `ui-charts`).
-2. `repository-docs` skill: README, INSTALL, CHANGELOG. Separate from `feature-docs`.
-3. Fix `maintenance/tests/test_checkers.py` and `maintenance/REFERENCES.md`. They still name the old `framework/standards/` paths and `check_code_structure.py`.
+1. Setup side: profiles, the manifest, the sync script and tool check, and `framework/starter/`. Setup installs the `docs-repository` pre-commit hook after the owner approves. Setup asks about the project's charts and records the chart level (see `ui-charts`).
+   Tool preflight, as the owner decided on 2026-12-03:
+   1. Setup asks the owner before it copies the `preflight` skill. It copies only the selected skills, so preflight checks only their tools. `START_HERE.md` has these steps in "Tools: preflight before setup work".
+   2. Built: the `preflight` skill. Its script reads the `tools.json` files of the selected skills only. It runs each `check` command and lists the missing tools.
+   3. The agent checks the current security status of each selected tool, installed or missing: known vulnerabilities, maintenance, and the source. A tool can become unsafe after it is installed.
+   4. If the tool is safe, the agent asks the owner to install it. It gives the name, the project URL, a short description, and the install command.
+   5. If the tool is not safe, the agent tells the owner why. It does not give the install command. For an installed tool, it recommends a fix or a replacement.
+   Documents in Git, as the owner decided on 2026-12-03:
+   1. Each project uses the same paths: root files, then `docs/features/`, `docs/project/`, `docs/incidents/`, and the guides in `docs/`.
+   2. The setup interview asks which document groups Git tracks. A group outside Git stays at its path and goes in `.gitignore`.
+   3. Defaults: repository documents always, features yes, project yes, incidents no. Incident records hold client data.
+   4. In a public repository, setup asks before Git tracks the SEC documents.
+2. Done: `docs-repository`. The old role file `doc-writer/AGENTS.md` stays until the process skills (item 5) take its task breakdown and handoff rules.
+3. Rewrite `maintenance/tests/test_checkers.py` for the new checkers. It still tests the old `check_documentation.py` and `check_code_structure.py`. `test_setup_questionnaire.py` and `test_skill_routing.py` still use the old setup tools. Replace them with the setup work. Update the `check_skills.py` command in `maintenance/SKILL_EVALUATION.md` with the setup work. `maintenance/README.md` and `REFERENCES.md` now link to the skills.
 4. Answer Q6 (stage board drag and drop) and Q7 (tooltip anchor positioning) in `ui-questions.md`. Then delete the file.
    Then test the sidebar, tabs, tooltip, and chart assets in the dark theme. Only the notice, status pill, steps, tree grid, and theme switch are tested in it now.
-5. Process skills: defects, incidents, task decomposition, delivery verification, environment preflight, settings design.
-6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Remove the temporary restructure note at the top of START_HERE. Decide on the other root files (see Decisions).
+5. Process skills: defects, task decomposition, delivery verification. Done: `docs-incidents`, `preflight`, `settings`.
+6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Run `check_repo_docs.py` on the root: it now reports 21 broken links to old paths. Remove the temporary restructure note at the top of START_HERE. Decide on the other root files (see Decisions).
 7. Image fixer for `web-testing`: an optional script, separate from the read-only checker. Limits: image files inside the repo only, never CMS uploads or live sites. It never overwrites; it writes WebP or AVIF and resized copies beside the original. Dry run by default. It prints the `srcset` markup. A person reviews the images before commit. Needs approval for `sharp`.
 8. One rule for how findings become GitHub issues, in the process skills. The image checker, `code-review`, and `security-review` use it. Default: the agent drafts the issue and asks the owner, unless the project's `AGENTS.md` permits issues without asking.
 9. Delete `framework-old/`. Commit the deletion of the old `framework/` files. Open the pull request.
@@ -115,21 +134,26 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 
 | Old content | New home | State |
 | --- | --- | --- |
-| `asd-ste100`, `requirements-writer`, `documentation-review` skills; writing standards; requirement, QA, and security templates; `check_php_structure.php`; `php.md`, `wordpress.md` | `asd-ste100`, `feature-docs`, `php`, `wordpress` | Deleted |
+| `asd-ste100`, `requirements-writer`, `documentation-review` skills; writing standards; requirement, QA, and security templates; `check_php_structure.php`; `php.md`, `wordpress.md` | `asd-ste100`, `docs-features`, `php`, `wordpress` | Deleted |
 | `code-review`, `security-review`, `dependency-review`, `qa-verification` skills; `dev/security.md`; `shared/dependencies.md`; `security/review.md`, `agent-input-checks.md`, `authorization-test-data.md`, `security-test-setup.md` | `code-review`, `security-review`, `web-testing` | Deleted |
 | `shared/accessibility.md`, `html.md`, `css.md`, `javascript.md`, `typescript.md` | `html`, `css`, `javascript` | Deleted |
 | `check_typescript_structure.cjs` | `javascript/scripts/check_js_structure.cjs` | Deleted |
 | `check_code_structure.py` | `python/scripts/check_py_structure.py` | Deleted |
-| `repository-documentation` skill, `shared/repository-documentation.md`, its checker | `repository-docs` skill | Keep |
+| `repository-documentation` skill, `shared/repository-documentation.md`, `repository-documents.md`, `repository-documentation-plan.json`, `check_repository_documentation.py` | `docs-repository` | Deleted |
+| `shared/release-lifecycle.md` | Versions and changelog in `docs-repository`; API versions in `http-api`; release steps in the process skills | Keep |
 | Other technology guides (15), `technologies/README.md`, `templates/technology-guide.md`, `shared/templates/api-guide.md` | One skill each; `apple-apps` for iOS and macOS; `http-api/assets/api-guide-template.md` | Deleted |
 | `ui-*` skills (38) | `ui-components`, `ui-design`, `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy` | Deleted |
+| `architecture-boundaries.md`, `templates/architecture-decision.md`, `templates/component-boundaries.md` | `docs-project`; review rule in `code-design` | Deleted |
+| `environment-preflight` skill, `dev/environment-preflight.md`, `check_environment.py`, `check_project_layout.py`, and their two maintenance tests | `preflight`, with `maintenance/tests/test_preflight.py` | Deleted |
+| `settings-design` skill, `configuration-settings.md`, `templates/settings-registry.md` | `settings`; Settings page in `ui-navigation` | Deleted |
+| `incident-intake` skill, `shared/incident-management.md`, `templates/incident.md` | `docs-incidents` | Deleted |
 | Process skills, `project-initialization`, `config/`, `templates/`, role folders, other shared standards and tools | Setup side and process skills | Keep |
 
 ## Working rules
 
 1. Run checkers only on the files you changed. Run the full set once before the merge.
 2. Writing check: `python3 -I framework/skills/asd-ste100/scripts/check_writing.py <files or folders>`.
-3. Commit one skill or one change at a time, after the user approves. End each message with the Co-Authored-By line.
+3. Commit and merge each finished batch without asking (owner, 2026-12-03). End each message with the Co-Authored-By line.
 4. Do not commit the old `framework/*` deletions or `framework-old/` until the final step.
 5. Keep replies to the user brief. Put decisions and risks first, in bold.
 
@@ -147,6 +171,9 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 ## Open decisions and risks
 
 - **Decision (later):** keep, move, or delete each of these: `CHANGELOG.md`, `CONTRIBUTING.md`, `DEPENDENCY_REGISTER.md`, `INSTALL.md`, `PROJECT_MAP.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`, `maintenance/`, `.github/`. Decide when `framework-old/` is almost empty.
+- **Decision:** this repository's `CHANGELOG.md` gets no restructure entries. Start it at the first official release.
+- **Decision:** setup runs a Python preflight script on the tools of the selected skills. See pending item 1.
+- **Decision:** `docs-repository` does not require `DEPENDENCY_REGISTER.md` or `PROJECT_MAP.md`. The old checker required both, and a hashed dependency inventory. Package approval is in `security-review`. A project map can return with the setup work if agents need one.
 - **Decision:** the `DEPENDENCY_REGISTER.md` format, SBOM, and release provenance rules were cut from the dependency review. Add them to the starter only if a project needs them.
 - **Risk:** the `check` commands for Node and WordPress tools are not yet tested on a real project. Docker, Gitleaks, and Semgrep are not installed on this Mac.
 - **Risk:** Node 23 on this Mac no longer gets updates. Change to the current LTS before real testing.

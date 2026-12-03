@@ -32,7 +32,7 @@ Use these names, so the review skills find the files in each technology skill:
 
 ## tools.json
 
-List each tool that the skill needs. The setup script and the review skills read this file.
+List each tool that the skill needs. The `preflight` skill's script reads this file at setup and before work.
 When a project selects a skill, its tools come with it.
 
 ```json
@@ -42,6 +42,7 @@ When a project selects a skill, its tools come with it.
             "name": "Gitleaks",
             "purpose": "Finds passwords, keys, and tokens in the code and the Git history.",
             "level": "required",
+            "platforms": ["macos", "windows", "linux"],
             "when": "Optional. The condition that makes the tool apply, such as: The project has package.json.",
             "check": "gitleaks version",
             "install": "brew install gitleaks",
@@ -55,8 +56,12 @@ When a project selects a skill, its tools come with it.
 | Field | Rule |
 | --- | --- |
 | `level` | `required`: a check cannot pass without it. `recommended`: use it when the project can. `manual`: a person does it, and no command can check it. |
-| `check` | A command that exits 0 when the tool is ready. Use `null` for a manual tool. The command must not change the project. |
-| `install` | The install command for macOS, or a short instruction. Agents show it to the project owner. They do not run it without approval. |
+| `check` | A shell command that exits 0 when the tool is ready. Never a sentence. Use `null` and the `manual` level for a tool that a person checks. The command must not change the project or install anything. The preflight script sets `npm_config_yes=false` and `UV_NO_SYNC=1`, so `npx` and `uv run` do not install packages. |
+| `platforms` | Optional. The systems that need the tool: `macos`, `windows`, `linux`. Leave it out when each system needs the tool. On another system, preflight reports `OTHER SYSTEM` and does not fail. |
+| `install` | The install command, or a short instruction. Agents show it to the project owner. They do not run it without approval. |
+
+`check` and `install` can be one string, or an object with one value for each system: `{"macos": "...", "windows": "..."}`.
+A project lists its own extra tools in `.agents/tools.json`, in the same format.
 | `docs` | The official project site. Do not link to a blog or a copy. |
 
 Choose tools that are free, open source or from the platform owner, maintained, and widely used.

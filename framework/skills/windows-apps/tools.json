@@ -4,6 +4,9 @@
             "name": "Windows App SDK",
             "purpose": "Provides WinUI 3 and the Windows app APIs.",
             "level": "required",
+            "platforms": [
+                "windows"
+            ],
             "when": "The app uses WinUI 3.",
             "check": "dotnet list package | findstr Microsoft.WindowsAppSDK",
             "install": "dotnet add package Microsoft.WindowsAppSDK",
@@ -13,7 +16,12 @@
             "name": "Accessibility Insights for Windows",
             "purpose": "Checks UI Automation names, roles, patterns, and contrast.",
             "level": "required",
-            "check": "Open Accessibility Insights for Windows",
+            "platforms": [
+                "windows"
+            ],
+            "check": {
+                "windows": "winget list --id Microsoft.AccessibilityInsights --exact"
+            },
             "install": "winget install Microsoft.AccessibilityInsights",
             "docs": "https://accessibilityinsights.io/docs/windows/overview/"
         },
@@ -21,6 +29,9 @@
             "name": "SignTool",
             "purpose": "Signs and verifies executables, DLLs, MSIX packages, and installers.",
             "level": "required",
+            "platforms": [
+                "windows"
+            ],
             "when": "Before each release.",
             "check": "signtool /?",
             "install": "Included in the Windows SDK, from the Visual Studio Installer or https://developer.microsoft.com/windows/downloads/windows-sdk/",
@@ -30,8 +41,11 @@
             "name": "MSIX Packaging Tool",
             "purpose": "Creates and checks MSIX packages.",
             "level": "manual",
+            "platforms": [
+                "windows"
+            ],
             "when": "The app uses MSIX and the project does not package it in Visual Studio.",
-            "check": "Open MSIX Packaging Tool",
+            "check": null,
             "install": "Install MSIX Packaging Tool from the Microsoft Store",
             "docs": "https://learn.microsoft.com/windows/msix/"
         }

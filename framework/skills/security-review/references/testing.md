@@ -2,7 +2,7 @@
 
 **Goal:** prove with real requests that each protection works, and record evidence that another person can check.
 
-The feature's SEC document lists the cases. Use the `feature-docs` skill's `references/sec.md` to write them.
+The feature's SEC document lists the cases. Use the `docs-features` skill's `references/sec.md` to write them.
 
 ## Before you test
 
@@ -10,7 +10,7 @@ The feature's SEC document lists the cases. Use the `feature-docs` skill's `refe
 2. Test a local or disposable copy. Do not test production, unless the owner approves it in writing.
 3. Create test accounts for each role: an allowed user, a denied user, and a logged-out visitor.
 4. Create records for two separate owners. Put a unique marker value in each protected field.
-5. Check that each required scanner and test tool is installed. Run each `check` command in [../tools.json](../tools.json).
+5. Check that each required scanner and test tool is installed. Run the `preflight` skill's script. The tools are in [../tools.json](../tools.json).
 
 ## When a required tool is missing
 

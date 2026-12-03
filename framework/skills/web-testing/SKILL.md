@@ -22,7 +22,7 @@ A framework skill can add helpers, such as the WordPress Playwright utilities in
 
 ## Rules
 
-1. Before you test, run each `check` command in `tools.json`. When a required tool is missing, stop and ask the project owner to install it.
+1. Before you test, run the `preflight` skill's script. When a required tool is missing, stop and ask the project owner to install it.
 2. Test a local or disposable site. Never run tests that change data against production.
 3. Use test accounts for each role, and synthetic data. Never use real customer data.
 4. Put the QA case ID at the start of each automated test name: `JAMES-001-Q03: export shows only own records`.

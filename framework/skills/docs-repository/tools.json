@@ -1,0 +1,39 @@
+{
+    "tools": [
+        {
+            "name": "Python 3.10+",
+            "purpose": "Runs check_repo_docs.py.",
+            "level": "required",
+            "check": "python3 --version",
+            "install": "Ask the owner. macOS: brew install python",
+            "docs": "https://www.python.org/downloads/"
+        },
+        {
+            "name": "npm sbom",
+            "purpose": "Lists the npm packages and their licenses, for THIRD_PARTY_NOTICES.md.",
+            "level": "recommended",
+            "when": "The project ships npm packages.",
+            "check": "npm sbom --help",
+            "install": "Part of npm 10 and later.",
+            "docs": "https://docs.npmjs.com/cli/commands/npm-sbom"
+        },
+        {
+            "name": "composer licenses",
+            "purpose": "Lists the Composer packages and their licenses, for THIRD_PARTY_NOTICES.md.",
+            "level": "recommended",
+            "when": "The project ships Composer packages.",
+            "check": "composer licenses --help",
+            "install": "Part of Composer.",
+            "docs": "https://getcomposer.org/doc/03-cli.md#licenses"
+        },
+        {
+            "name": "pip-licenses",
+            "purpose": "Lists the installed Python packages and their licenses, for THIRD_PARTY_NOTICES.md.",
+            "level": "recommended",
+            "when": "The project ships Python packages.",
+            "check": "uv run pip-licenses --version",
+            "install": "uv add --dev pip-licenses",
+            "docs": "https://pypi.org/project/pip-licenses/"
+        }
+    ]
+}
