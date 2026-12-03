@@ -15,11 +15,11 @@ Use a donut for five parts or fewer of one total. For more parts, or to compare 
 
 ```html
 <svg class="donut" viewBox="0 0 42 42" aria-hidden="true">
-  <circle class="donut__track" cx="21" cy="21" r="15.915" />
-  <circle class="donut__segment donut__segment--1" cx="21" cy="21" r="15.915"
-          pathLength="100" stroke-dasharray="60 100" stroke-dashoffset="0" />
-  <circle class="donut__segment donut__segment--2" cx="21" cy="21" r="15.915"
-          pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-60" />
+    <circle class="donut__track" cx="21" cy="21" r="15.915" />
+    <circle class="donut__segment donut__segment--1" cx="21" cy="21" r="15.915"
+                    pathLength="100" stroke-dasharray="60 100" stroke-dashoffset="0" />
+    <circle class="donut__segment donut__segment--2" cx="21" cy="21" r="15.915"
+                    pathLength="100" stroke-dasharray="25 100" stroke-dashoffset="-60" />
 </svg>
 ```
 
@@ -33,7 +33,7 @@ Use a donut for five parts or fewer of one total. For more parts, or to compare 
 .donut[data-entering] { animation: donut-in var(--motion-data) var(--ease-out); }
 
 @keyframes donut-in {
-  from { opacity: 0; scale: 0.9; }
+    from { opacity: 0; scale: 0.9; }
 }
 ```
 

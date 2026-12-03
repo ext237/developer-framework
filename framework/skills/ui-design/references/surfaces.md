@@ -11,33 +11,33 @@ Build the panel in three steps. Each step works alone.
 ```css
 /* Step 1: solid and readable in each browser and each setting. */
 .glass {
-  border: 1px solid var(--glass-edge, rgb(255 255 255 / 18%));
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-overlay);
-  color: var(--color-text);
+    border: 1px solid var(--glass-edge, rgb(255 255 255 / 18%));
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-overlay);
+    color: var(--color-text);
 }
 
 /* Step 2: frosted glass where the browser supports it. */
 @supports (backdrop-filter: blur(1px)) {
-  .glass {
-    background: color-mix(in oklch, var(--color-surface-overlay) 72%, transparent);
-    backdrop-filter: blur(12px) saturate(140%);
-  }
+    .glass {
+        background: color-mix(in oklch, var(--color-surface-overlay) 72%, transparent);
+        backdrop-filter: blur(12px) saturate(140%);
+    }
 }
 
 /* Step 3: back to solid for users who ask for it. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .glass {
-    background: var(--color-surface-overlay);
-    backdrop-filter: none;
-  }
+    .glass {
+        background: var(--color-surface-overlay);
+        backdrop-filter: none;
+    }
 }
 
 @media (forced-colors: active) {
-  .glass {
-    border-color: CanvasText;
-    backdrop-filter: none;
-  }
+    .glass {
+        border-color: CanvasText;
+        backdrop-filter: none;
+    }
 }
 ```
 
@@ -56,19 +56,19 @@ A glow marks one featured or active surface. It is decoration, not a state signa
 
 ```css
 .glow {
-  border: 1px solid color-mix(in oklch, var(--glow-color, var(--color-accent)) 45%, var(--color-border));
-  border-radius: var(--radius-lg);
-  box-shadow:
-    var(--shadow-1),
-    0 0 0 1px color-mix(in oklch, var(--glow-color, var(--color-accent)) 20%, transparent),
-    0 0 16px color-mix(in oklch, var(--glow-color, var(--color-accent)) 22%, transparent);
+    border: 1px solid color-mix(in oklch, var(--glow-color, var(--color-accent)) 45%, var(--color-border));
+    border-radius: var(--radius-lg);
+    box-shadow:
+        var(--shadow-1),
+        0 0 0 1px color-mix(in oklch, var(--glow-color, var(--color-accent)) 20%, transparent),
+        0 0 16px color-mix(in oklch, var(--glow-color, var(--color-accent)) 22%, transparent);
 }
 
 @media (forced-colors: active) {
-  .glow {
-    border-color: CanvasText;
-    box-shadow: none;
-  }
+    .glow {
+        border-color: CanvasText;
+        box-shadow: none;
+    }
 }
 ```
 
@@ -85,36 +85,36 @@ A light that moves around the edge takes more attention than each other signal. 
 
 ```css
 @property --glow-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
 }
 
 /* A ring of light on the edge. The mask removes the middle, so the content stays clear. */
 .glow--moving {
-  position: relative;
+    position: relative;
 }
 
 .glow--moving::before {
-  position: absolute;
-  inset: -1px;
-  padding: 2px;
-  border-radius: inherit;
-  background: conic-gradient(from var(--glow-angle), transparent 70%, var(--glow-color, var(--color-accent)));
-  content: "";
-  pointer-events: none;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  animation: glow-turn 4s linear infinite;
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--glow-angle), transparent 70%, var(--glow-color, var(--color-accent)));
+    content: "";
+    pointer-events: none;
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    animation: glow-turn 4s linear infinite;
 }
 
 @keyframes glow-turn {
-  to { --glow-angle: 360deg; }
+    to { --glow-angle: 360deg; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow--moving::before { animation: none; }
+    .glow--moving::before { animation: none; }
 }
 ```
 

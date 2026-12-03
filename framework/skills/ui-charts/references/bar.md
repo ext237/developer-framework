@@ -12,17 +12,17 @@
 
 ```css
 .chart__bar {
-  transform-box: fill-box;
-  transform-origin: center bottom;
+    transform-box: fill-box;
+    transform-origin: center bottom;
 }
 .chart__bar--negative { transform-origin: center top; }
 .chart[data-entering] .chart__bar {
-  animation: bar-grow var(--motion-data) var(--ease-out)
-    min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
+    animation: bar-grow var(--motion-data) var(--ease-out)
+        min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
 }
 
 @keyframes bar-grow {
-  from { scale: 1 0; }
+    from { scale: 1 0; }
 }
 ```
 
@@ -35,37 +35,37 @@ Use these for the progress of one task, or to compare a few rows on one scale, s
 
 ```html
 <li class="progress-row">
-  <span class="progress-row__label">North branch</span>
-  <span class="progress-row__value">72%</span>
-  <span class="progress-row__track" aria-hidden="true">
-    <span class="progress-row__fill" data-value="72"></span>
-  </span>
+    <span class="progress-row__label">North branch</span>
+    <span class="progress-row__value">72%</span>
+    <span class="progress-row__track" aria-hidden="true">
+        <span class="progress-row__fill" data-value="72"></span>
+    </span>
 </li>
 ```
 
 ```css
 .progress-row__track {
-  display: block;
-  block-size: 0.375rem;
-  border-radius: 999px;
-  background: var(--color-track, #d0d4da);
-  overflow: hidden;
+    display: block;
+    block-size: 0.375rem;
+    border-radius: 999px;
+    background: var(--color-track, #d0d4da);
+    overflow: hidden;
 }
 .progress-row__fill {
-  display: block;
-  block-size: 100%;
-  inline-size: calc(var(--value, 0) * 1%);
-  background: var(--color-accent, #0b57d0);
-  transform-origin: left center;
+    display: block;
+    block-size: 100%;
+    inline-size: calc(var(--value, 0) * 1%);
+    background: var(--color-accent, #0b57d0);
+    transform-origin: left center;
 }
 .progress-row__fill:dir(rtl) { transform-origin: right center; }
 .progress-row__fill[data-entering] {
-  animation: fill-grow var(--motion-data) var(--ease-out)
-    min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
+    animation: fill-grow var(--motion-data) var(--ease-out)
+        min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
 }
 
 @keyframes fill-grow {
-  from { scale: 0 1; }
+    from { scale: 0 1; }
 }
 ```
 

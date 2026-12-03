@@ -6,7 +6,7 @@ The formatter and the linter apply these rules. Do not format by hand.
 
 ## Formatting
 
-1. Use Prettier with [../assets/.prettierrc.json](../assets/.prettierrc.json): two spaces, double quotes, semicolons, trailing commas, 100 columns.
+1. Use Prettier with [../assets/.prettierrc.json](../assets/.prettierrc.json): four spaces, double quotes, semicolons, trailing commas, 100 columns.
 2. Use ESLint with [../assets/eslint.config.mjs](../assets/eslint.config.mjs).
 3. Run `npx prettier --check .` and `npx eslint .` before a hand-in. Use `--write` and `--fix` to correct.
 4. Do not disable a lint rule for a whole file. Disable it for one line, with a comment that says why.

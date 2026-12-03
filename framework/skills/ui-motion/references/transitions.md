@@ -9,18 +9,18 @@ The tokens keep the parts in step. A JavaScript scheduler is not necessary.
 
 ```css
 .panel {
-  inline-size: 4rem;
-  transition: inline-size var(--motion-layout) var(--ease-standard);
+    inline-size: 4rem;
+    transition: inline-size var(--motion-layout) var(--ease-standard);
 }
 .panel[data-expanded="true"] { inline-size: 16rem; }
 
 .panel__label {
-  opacity: 0;
-  transition: opacity var(--motion-fast) var(--ease-in);
+    opacity: 0;
+    transition: opacity var(--motion-fast) var(--ease-in);
 }
 .panel[data-expanded="true"] .panel__label {
-  opacity: 1;
-  transition: opacity var(--motion-enter) var(--ease-out);
+    opacity: 1;
+    transition: opacity var(--motion-enter) var(--ease-out);
 }
 ```
 
@@ -35,12 +35,12 @@ Keep the header and the navigation outside the animated region. Animate only the
 
 ```css
 .page-enter {
-  animation: page-in var(--motion-enter) var(--ease-out) backwards;
+    animation: page-in var(--motion-enter) var(--ease-out) backwards;
 }
 .page-enter:focus-within { animation: none; }
 
 @keyframes page-in {
-  from { opacity: 0; translate: 0 var(--motion-travel); }
+    from { opacity: 0; translate: 0 var(--motion-travel); }
 }
 ```
 
@@ -54,12 +54,12 @@ A same-document view transition can fade the old content out and the new content
 
 ```js
 function showRoute(update) {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!document.startViewTransition || reduce) {
-    update();
-    return;
-  }
-  document.startViewTransition(update);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) {
+        update();
+        return;
+    }
+    document.startViewTransition(update);
 }
 ```
 

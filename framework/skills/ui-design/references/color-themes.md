@@ -23,9 +23,9 @@ Name each color for its job, not its value. The `css` skill's `assets/tokens-tem
 
 ```css
 :root {
-  color-scheme: light dark;
-  --color-text: light-dark(#1a1a1a, #e8eaed);
-  --color-background: light-dark(#fff, #121418);
+    color-scheme: light dark;
+    --color-text: light-dark(#1a1a1a, #e8eaed);
+    --color-background: light-dark(#fff, #121418);
 }
 
 /* A theme choice in the app overrides the system setting. */
@@ -76,14 +76,14 @@ Name each color for its job, not its value. The `css` skill's `assets/tokens-tem
 
 ```css
 @media (prefers-contrast: more) {
-  :root {
-    --color-muted: var(--color-text);
-    --color-divider: var(--color-border);
-  }
+    :root {
+        --color-muted: var(--color-text);
+        --color-divider: var(--color-border);
+    }
 }
 
 @media (forced-colors: active) {
-  .card { border: 1px solid CanvasText; }
+    .card { border: 1px solid CanvasText; }
 }
 ```
 

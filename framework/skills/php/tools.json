@@ -1,36 +1,36 @@
 {
-  "tools": [
-    {
-      "name": "Composer",
-      "purpose": "PHP package manager. Installs the other PHP tools for each project.",
-      "level": "required",
-      "check": "composer --version",
-      "install": "brew install composer",
-      "docs": "https://getcomposer.org/"
-    },
-    {
-      "name": "PHP_CodeSniffer",
-      "purpose": "Checks and fixes coding style (phpcs and phpcbf).",
-      "level": "required",
-      "check": "vendor/bin/phpcs --version",
-      "install": "composer require --dev squizlabs/php_codesniffer",
-      "docs": "https://github.com/PHPCSStandards/PHP_CodeSniffer"
-    },
-    {
-      "name": "PHPStan",
-      "purpose": "Static analysis. Finds type errors and bugs without running the code.",
-      "level": "recommended",
-      "check": "vendor/bin/phpstan --version",
-      "install": "composer require --dev phpstan/phpstan",
-      "docs": "https://phpstan.org/"
-    },
-    {
-      "name": "PHPUnit",
-      "purpose": "Unit and integration tests.",
-      "level": "required",
-      "check": "vendor/bin/phpunit --version",
-      "install": "composer require --dev phpunit/phpunit",
-      "docs": "https://phpunit.de/"
-    }
-  ]
+    "tools": [
+        {
+            "name": "Composer",
+            "purpose": "PHP package manager. Installs the other PHP tools for each project.",
+            "level": "required",
+            "check": "composer --version",
+            "install": "brew install composer",
+            "docs": "https://getcomposer.org/"
+        },
+        {
+            "name": "PHP_CodeSniffer",
+            "purpose": "Checks and fixes coding style (phpcs and phpcbf).",
+            "level": "required",
+            "check": "vendor/bin/phpcs --version",
+            "install": "composer require --dev squizlabs/php_codesniffer",
+            "docs": "https://github.com/PHPCSStandards/PHP_CodeSniffer"
+        },
+        {
+            "name": "PHPStan",
+            "purpose": "Static analysis. Finds type errors and bugs without running the code.",
+            "level": "recommended",
+            "check": "vendor/bin/phpstan --version",
+            "install": "composer require --dev phpstan/phpstan",
+            "docs": "https://phpstan.org/"
+        },
+        {
+            "name": "PHPUnit",
+            "purpose": "Unit and integration tests.",
+            "level": "required",
+            "check": "vendor/bin/phpunit --version",
+            "install": "composer require --dev phpunit/phpunit",
+            "docs": "https://phpunit.de/"
+        }
+    ]
 }

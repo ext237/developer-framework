@@ -16,20 +16,20 @@ Use this only for whole numbers of 0 or more, with no grouping or unit.
 
 ```css
 @property --count {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
 }
 .count {
-  --count: var(--target, 0);
-  counter-reset: count var(--count);
-  font-variant-numeric: tabular-nums;
+    --count: var(--target, 0);
+    counter-reset: count var(--count);
+    font-variant-numeric: tabular-nums;
 }
 .count::after { content: counter(count); }
 .count[data-entering] { animation: count-in var(--motion-data) var(--ease-out); }
 
 @keyframes count-in {
-  from { --count: 0; }
+    from { --count: 0; }
 }
 ```
 
@@ -45,20 +45,20 @@ Use `requestAnimationFrame` and `Intl.NumberFormat` for currency, decimals, unit
 ```js
 /** Counts the visual copy up to the value, then writes the exact final text. */
 function countUp(element, value, format, duration = 500) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    element.textContent = format.format(value);
-    return () => {};
-  }
-  const start = performance.now();
-  let frame = 0;
-  const step = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - (1 - progress) ** 3;
-    element.textContent = format.format(value * eased);
-    if (progress < 1) frame = requestAnimationFrame(step);
-  };
-  frame = requestAnimationFrame(step);
-  return () => cancelAnimationFrame(frame);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        element.textContent = format.format(value);
+        return () => {};
+    }
+    const start = performance.now();
+    let frame = 0;
+    const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - (1 - progress) ** 3;
+        element.textContent = format.format(value * eased);
+        if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
 }
 ```
 

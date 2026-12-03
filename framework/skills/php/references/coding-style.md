@@ -52,14 +52,14 @@ public function approveInvoice(ApproveInvoiceRequest $request): Invoice
 ## File layout (standalone projects)
 
 ```text
-composer.json, composer.lock   Package root.
-public/index.php               Front controller; the only web-served PHP.
-public/assets/                 Static images and fonts.
-src/                           Autoloaded classes, PSR-4.
-templates/                     Server templates.
-config/                        Non-secret settings.
-database/migrations/           SQL migrations, when no tool owns them.
-tests/                         Mirrors src/: tests/Orders/OrderServiceTest.php
+composer.json, composer.lock  Package root.
+public/index.php              Front controller; the only web-served PHP.
+public/assets/                Static images and fonts.
+src/                          Autoloaded classes, PSR-4.
+templates/                    Server templates.
+config/                       Non-secret settings.
+database/migrations/          SQL migrations, when no tool owns them.
+tests/                        Mirrors src/: tests/Orders/OrderServiceTest.php
 ```
 
 1. Map namespaces to paths with PSR-4. Name each class file for its class: `OrderService.php`.

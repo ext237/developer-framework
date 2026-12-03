@@ -21,16 +21,16 @@ Show one column at a time, with a breadcrumb and a Back button. Do not make swip
 
 ```css
 .columns-browser {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 15rem;
-  overflow-x: auto;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 15rem;
+    overflow-x: auto;
 }
 .columns-browser__column {
-  min-inline-size: 0;
-  max-block-size: 32rem;
-  overflow-y: auto;
-  border-inline-end: 1px solid var(--color-border);
+    min-inline-size: 0;
+    max-block-size: 32rem;
+    overflow-y: auto;
+    border-inline-end: 1px solid var(--color-border);
 }
 .columns-browser__item[aria-current="true"] { background: var(--color-selected); font-weight: var(--weight-bold); }
 ```

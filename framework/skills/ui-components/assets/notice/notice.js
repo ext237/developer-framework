@@ -6,15 +6,15 @@
 
 /** Hides the notice that contains the clicked close button, then moves focus. */
 function dismissNotice(close) {
-  const notice = close.closest(".notice");
-  const next = document.getElementById(close.dataset.focusReturn ?? "");
-  if (!notice || !next) return;
-  notice.hidden = true;
-  next.focus();
+    const notice = close.closest(".notice");
+    const next = document.getElementById(close.dataset.focusReturn ?? "");
+    if (!notice || !next) return;
+    notice.hidden = true;
+    next.focus();
 }
 
 document.addEventListener("click", (event) => {
-  if (!(event.target instanceof Element)) return;
-  const close = event.target.closest(".notice__close");
-  if (close instanceof HTMLElement) dismissNotice(close);
+    if (!(event.target instanceof Element)) return;
+    const close = event.target.closest(".notice__close");
+    if (close instanceof HTMLElement) dismissNotice(close);
 });

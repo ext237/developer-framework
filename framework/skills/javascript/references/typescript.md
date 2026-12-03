@@ -33,8 +33,8 @@ type Invoice = { id: string; totalCents: number };
 
 /** Returns true when the value has the Invoice fields with the right types. */
 function isInvoice(value: unknown): value is Invoice {
-  if (typeof value !== "object" || value === null) return false;
-  const record = value as Record<string, unknown>;
-  return typeof record.id === "string" && typeof record.totalCents === "number";
+    if (typeof value !== "object" || value === null) return false;
+    const record = value as Record<string, unknown>;
+    return typeof record.id === "string" && typeof record.totalCents === "number";
 }
 ```

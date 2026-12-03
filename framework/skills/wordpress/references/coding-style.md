@@ -4,7 +4,7 @@ Formatting is enforced by tools. Run them; do not format by hand. See [Run the c
 
 ## Formatting (WPCS)
 
-- Tabs for indentation; spaces only for alignment inside a line.
+- Tabs for indentation; spaces only for alignment inside a line. Set the editor tab width to 4.
 - Spaces inside parentheses of control structures and calls: `foo( $bar )`.
 - Braces on all control structures. `elseif`, not `else if`.
 - Yoda order for `==`, `!=`, `===`, `!==`. Not for `<`, `>`, `<=`, `>=`.

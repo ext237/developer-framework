@@ -14,11 +14,11 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('JAMES-001-Q09: export page has no accessibility violations', async ({ page }) => {
-  await page.goto('/wp-admin/admin.php?page=acme-export');
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(results.violations).toEqual([]);
+    await page.goto('/wp-admin/admin.php?page=acme-export');
+    const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+    expect(results.violations).toEqual([]);
 });
 ```
 
@@ -44,13 +44,13 @@ Text spacing CSS (the WCAG 1.4.12 values):
 
 ```css
 * {
-  line-height: 1.5 !important;
-  letter-spacing: 0.12em !important;
-  word-spacing: 0.16em !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
 }
 
 p {
-  margin-block-end: 2em !important;
+    margin-block-end: 2em !important;
 }
 ```
 

@@ -28,13 +28,13 @@
 
 ```css
 @media print {
-  .tree-row__toggle,
-  .tree-view__controls { display: none; }
-  thead { display: table-header-group; }
-  tr,
-  .org-card { break-inside: avoid; }
-  :is(h2, h3, h4) { break-after: avoid; }
-  [data-entering] { animation: none; }
+    .tree-row__toggle,
+    .tree-view__controls { display: none; }
+    thead { display: table-header-group; }
+    tr,
+    .org-card { break-inside: avoid; }
+    :is(h2, h3, h4) { break-after: avoid; }
+    [data-entering] { animation: none; }
 }
 ```
 

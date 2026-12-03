@@ -1,0 +1,29 @@
+{
+    "tools": [
+        {
+            "name": "Laravel Pint",
+            "purpose": "Formats PHP code with the Laravel preset.",
+            "level": "required",
+            "check": "vendor/bin/pint --version",
+            "install": "composer require --dev laravel/pint",
+            "docs": "https://laravel.com/docs/pint"
+        },
+        {
+            "name": "Larastan",
+            "purpose": "PHPStan extension that understands Laravel facades, Eloquent, and containers.",
+            "level": "recommended",
+            "check": "vendor/bin/phpstan --version",
+            "install": "composer require --dev larastan/larastan",
+            "docs": "https://github.com/larastan/larastan"
+        },
+        {
+            "name": "Pest",
+            "purpose": "Test runner used by the Laravel starter kits. It runs on PHPUnit.",
+            "level": "recommended",
+            "when": "The project uses Pest. Otherwise use PHPUnit from the php skill.",
+            "check": "vendor/bin/pest --version",
+            "install": "composer require --dev pestphp/pest pestphp/pest-plugin-laravel",
+            "docs": "https://pestphp.com/"
+        }
+    ]
+}

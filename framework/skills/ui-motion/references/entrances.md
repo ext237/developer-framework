@@ -14,13 +14,13 @@
 
 ```css
 .enter {
-  animation: item-in var(--motion-enter) var(--ease-out)
-    min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
+    animation: item-in var(--motion-enter) var(--ease-out)
+        min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
 }
 .enter:focus-within { animation: none; }
 
 @keyframes item-in {
-  from { opacity: 0; translate: 0 var(--motion-travel); }
+    from { opacity: 0; translate: 0 var(--motion-travel); }
 }
 ```
 
@@ -34,13 +34,13 @@
 
 ```css
 .label-enter {
-  animation: label-in var(--motion-enter) var(--ease-out)
-    min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
+    animation: label-in var(--motion-enter) var(--ease-out)
+        min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
 }
 .label-enter:focus-within { animation: none; }
 
 @keyframes label-in {
-  from { opacity: 0; filter: blur(2px); }
+    from { opacity: 0; filter: blur(2px); }
 }
 ```
 
@@ -52,13 +52,13 @@
 
 ```css
 .table-enter > tr[data-entering] > :is(td, th) {
-  animation: cell-in var(--motion-enter) var(--ease-out)
-    min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
+    animation: cell-in var(--motion-enter) var(--ease-out)
+        min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
 }
 .table-enter > tr[data-entering]:focus-within > :is(td, th) { animation: none; }
 
 @keyframes cell-in {
-  from { opacity: 0; }
+    from { opacity: 0; }
 }
 ```
 

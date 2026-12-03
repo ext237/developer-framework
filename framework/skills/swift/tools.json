@@ -1,0 +1,36 @@
+{
+    "tools": [
+        {
+            "name": "Swift toolchain",
+            "purpose": "Builds and tests Swift code. Xcode includes it on macOS.",
+            "level": "required",
+            "check": "swift --version",
+            "install": "Install Xcode from the App Store, or a toolchain from https://www.swift.org/install/",
+            "docs": "https://www.swift.org/documentation/"
+        },
+        {
+            "name": "swift-format",
+            "purpose": "Formats Swift code and checks the format rules.",
+            "level": "required",
+            "check": "swift format --version",
+            "install": "Included in the Swift 6 toolchain and Xcode 16 and later",
+            "docs": "https://github.com/swiftlang/swift-format"
+        },
+        {
+            "name": "SwiftLint",
+            "purpose": "Lints Swift code, including function length, complexity, nesting, and force unwraps.",
+            "level": "required",
+            "check": "swiftlint version",
+            "install": "brew install swiftlint",
+            "docs": "https://realm.github.io/SwiftLint/"
+        },
+        {
+            "name": "Swift Testing",
+            "purpose": "Runs unit tests with @Test and #expect.",
+            "level": "recommended",
+            "check": "swift test --help",
+            "install": "Included in the Swift 6 toolchain and Xcode 16 and later",
+            "docs": "https://developer.apple.com/documentation/testing"
+        }
+    ]
+}

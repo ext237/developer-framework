@@ -21,12 +21,12 @@ Use a treemap only when each leaf has a value of 0 or more that can be added up,
 ```css
 .treemap { position: relative; inline-size: 100%; block-size: 24rem; }
 .treemap__cell {
-  position: absolute;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: var(--space-1);
-  border: 1px solid var(--color-background);
-  background: var(--cell-color);
+    position: absolute;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: var(--space-1);
+    border: 1px solid var(--color-background);
+    background: var(--cell-color);
 }
 .treemap__cell:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
 ```

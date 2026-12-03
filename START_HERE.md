@@ -1,5 +1,10 @@
 # Start or adopt a project with Agentic Project Standards
 
+> **Restructure in progress: check file locations before you copy files.**
+> Some file and folder names in this repository changed. The new rules are in `framework/skills/<name>/`. Old content is moving out of `framework/standards/`, and some files that this guide links to no longer exist.
+> Before you copy a file, confirm that it exists at the path you expect. If a link is broken, find the current file in `framework/skills/`, or read `RESTRUCTURE.md` for the old-to-new map. Ask the owner when you cannot find a file.
+> This note is temporary. It stays until the restructure is complete.
+
 Give this file to an LLM with access to the new or existing project. Follow the installation procedure below. This file is the single setup entry point and stays in this source repository.
 
 ## New project

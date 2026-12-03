@@ -1,0 +1,37 @@
+{
+    "tools": [
+        {
+            "name": "eslint-plugin-react-hooks",
+            "purpose": "Lints the Rules of Hooks, effect dependencies, and React Compiler rules.",
+            "level": "required",
+            "check": "npm ls eslint-plugin-react-hooks",
+            "install": "npm install --save-dev eslint-plugin-react-hooks",
+            "docs": "https://react.dev/reference/eslint-plugin-react-hooks"
+        },
+        {
+            "name": "eslint-plugin-jsx-a11y",
+            "purpose": "Lints JSX for accessibility defects.",
+            "level": "recommended",
+            "check": "npm ls eslint-plugin-jsx-a11y",
+            "install": "npm install --save-dev eslint-plugin-jsx-a11y",
+            "docs": "https://github.com/jsx-eslint/eslint-plugin-jsx-a11y"
+        },
+        {
+            "name": "React Testing Library",
+            "purpose": "Tests components by what the user sees, with user-event for typing and clicks.",
+            "level": "required",
+            "check": "npm ls @testing-library/react",
+            "install": "npm install --save-dev @testing-library/react @testing-library/user-event @testing-library/jest-dom",
+            "docs": "https://testing-library.com/docs/react-testing-library/intro/"
+        },
+        {
+            "name": "React Compiler",
+            "purpose": "Adds memoization at build time.",
+            "level": "recommended",
+            "when": "The build uses Babel or a framework that supports the compiler.",
+            "check": "npm ls babel-plugin-react-compiler",
+            "install": "npm install --save-dev babel-plugin-react-compiler",
+            "docs": "https://react.dev/learn/react-compiler"
+        }
+    ]
+}

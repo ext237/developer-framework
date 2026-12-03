@@ -1,0 +1,28 @@
+# Tool settings for a Python project. Copy these sections into pyproject.toml.
+# See references/coding-style.md. Change the values only with a reason.
+
+# Ruff: line length and source folders.
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+# Ruff lint rule sets.
+[tool.ruff.lint]
+# E, W: pycodestyle. F: pyflakes. I: imports. B: bugbear. UP: modern syntax.
+# S: security (bandit rules). N: names. SIM: simpler code. RUF: Ruff rules.
+select = ["E", "W", "F", "I", "B", "UP", "S", "N", "SIM", "RUF"]
+
+# Rules turned off for tests only.
+[tool.ruff.lint.per-file-ignores]
+# Tests use assert, and fixtures can hold fake secrets.
+"tests/**" = ["S101", "S105", "S106"]
+
+# mypy: strict type checks.
+[tool.mypy]
+strict = true
+warn_unreachable = true
+
+# pytest: test folder and strict settings.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]

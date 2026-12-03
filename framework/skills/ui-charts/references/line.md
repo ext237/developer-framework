@@ -12,19 +12,19 @@
 
 ```css
 .chart__line {
-  fill: none;
-  stroke: var(--chart-1, #0b57d0);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 100 100;
+    fill: none;
+    stroke: var(--chart-1, #0b57d0);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100 100;
 }
 .chart__line[data-entering] {
-  animation: line-draw var(--motion-draw) var(--ease-out) backwards;
+    animation: line-draw var(--motion-draw) var(--ease-out) backwards;
 }
 
 @keyframes line-draw {
-  from { stroke-dashoffset: 100; }
+    from { stroke-dashoffset: 100; }
 }
 .chart__area { fill: color-mix(in srgb, var(--chart-1, #0b57d0) 15%, transparent); }
 ```
@@ -46,9 +46,9 @@ A sparkline is a small line in a card, beside a number. It gives the trend only.
 
 ```css
 .sparkline {
-  display: block;
-  inline-size: min(100%, 6rem);
-  aspect-ratio: 96 / 28;
+    display: block;
+    inline-size: min(100%, 6rem);
+    aspect-ratio: 96 / 28;
 }
 ```
 

@@ -1,48 +1,52 @@
 /* Tooltip. Class names are examples. See references/tooltip.md. */
 .tooltip {
-  position: fixed;
-  inset: auto;
-  max-inline-size: min(18rem, calc(100vw - 2rem));
-  margin: 0;
-  padding: 0.375rem 0.625rem;
-  overflow-wrap: anywhere;
-  border: 0;
-  border-radius: var(--radius-sm, 0.375rem);
-  background: #182433;
-  color: #fff;
-  font-size: var(--text-sm, 0.875rem);
-  line-height: 1.4;
+    position: fixed;
+    inset: auto;
+    max-inline-size: min(18rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 0.375rem 0.625rem;
+    overflow-wrap: anywhere;
+    border: 0;
+    border-radius: var(--radius-sm, 0.375rem);
+    background: #182433;
+    color: #fff;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.4;
 }
 
+/* Fade in when the tooltip opens. */
 .tooltip:popover-open {
-  animation: tooltip-in var(--motion-fast, 120ms) var(--ease-out, ease-out);
+    animation: tooltip-in var(--motion-fast, 120ms) var(--ease-out, ease-out);
 }
 
+/* Tooltip fade-in animation. */
 @keyframes tooltip-in {
-  from {
-    opacity: 0;
-  }
+    from {
+        opacity: 0;
+    }
 }
 
+/* Reduced motion: no animation. */
 @media (prefers-reduced-motion: reduce) {
-  .tooltip:popover-open {
-    animation: none;
-  }
+    .tooltip:popover-open {
+        animation: none;
+    }
 }
 
+/* High contrast mode: use system colors. */
 @media (forced-colors: active) {
-  .tooltip {
-    border: 1px solid CanvasText;
-    background: Canvas;
-    color: CanvasText;
-  }
+    .tooltip {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+    }
 }
 
 /* An icon in an icon-only button. The button keeps the 2.75rem target. */
 .tooltip-icon svg {
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 2;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
 }

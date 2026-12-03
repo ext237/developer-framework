@@ -51,4 +51,4 @@ Browser tests with Playwright are in the `web-testing` skill.
 - [assets/eslint.config.mjs](assets/eslint.config.mjs): ESLint rules for browser modules
 - [assets/.prettierrc.json](assets/.prettierrc.json): formatter settings
 - [assets/tsconfig.json](assets/tsconfig.json): strict TypeScript settings
-- [assets/.editorconfig](assets/.editorconfig): two-space indentation for JavaScript, TypeScript, CSS, HTML, and JSON
+- [assets/.editorconfig](assets/.editorconfig): four-space indentation for JavaScript, TypeScript, CSS, HTML, and JSON

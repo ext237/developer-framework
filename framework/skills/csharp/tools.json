@@ -1,0 +1,37 @@
+{
+    "tools": [
+        {
+            "name": ".NET SDK",
+            "purpose": "Builds, tests, and formats C# code. Includes dotnet format, the analyzers, and the NuGet audit.",
+            "level": "required",
+            "check": "dotnet --version",
+            "install": "Install the version in global.json from https://dotnet.microsoft.com/download",
+            "docs": "https://learn.microsoft.com/dotnet/"
+        },
+        {
+            "name": "dotnet format",
+            "purpose": "Applies and checks the .editorconfig formatting and style rules.",
+            "level": "required",
+            "check": "dotnet format --version",
+            "install": "Included in the .NET SDK",
+            "docs": "https://learn.microsoft.com/dotnet/core/tools/dotnet-format"
+        },
+        {
+            "name": "xUnit",
+            "purpose": "Runs unit and integration tests.",
+            "level": "recommended",
+            "when": "The project has no test framework yet.",
+            "check": "dotnet list package | grep -i xunit",
+            "install": "dotnet new xunit3 -o tests/<Product>.<Role>.Tests",
+            "docs": "https://xunit.net/"
+        },
+        {
+            "name": "NuGet audit",
+            "purpose": "Reports packages with known vulnerabilities, including transitive packages.",
+            "level": "required",
+            "check": "dotnet list package --vulnerable --include-transitive",
+            "install": "Included in the .NET SDK. Set NuGetAudit in Directory.Build.props.",
+            "docs": "https://learn.microsoft.com/nuget/concepts/auditing-packages"
+        }
+    ]
+}

@@ -89,7 +89,9 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 | `css` Flexbox and Grid layouts, naming-convention rule | `38125d4` | `flex-grid.md`, `layout-template.css`; no tables or iframes for layout |
 | `web-testing` image checker | `2757030` | `scripts/check_images.mjs`, `references/images.md`; read-only |
 | `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy`; `ui-components` (7 more components); `web-testing` component test template | `131f1fa` | From the 38 old `ui-*` skills. Questions in `ui-questions.md`. |
-| `ui-design` skill and platform map; theme, shadow, and layer tokens; theme switch; tree grid; D3 and chart levels | This commit | Answers to `ui-questions.md` Q1 to Q5 |
+| `ui-design` skill and platform map; theme, shadow, and layer tokens; theme switch; tree grid; D3 and chart levels | `081f8e1` | Answers to `ui-questions.md` Q1 to Q5 |
+| `python`, `react`, `laravel`, `sql`, `cli`, `shell`, `powershell`, `http-api`, `csharp`, `swift`, `swiftui`, `apple-apps`, `windows-apps` | This commit | From the 15 old technology guides. `ios` and `macos` merged into `apple-apps`. `api` became `http-api`, with an OpenAPI template and the API guide template. Python structure checker replaces `check_code_structure.py`. |
+| Layout rule: 4-space indents, and a blank line and a comment before each major block; all files converted; `START_HERE.md` restructure note | This commit | Rule in `code-design`. `asd-ste100` comments and `code-review` checks updated. WordPress keeps tabs, tab width 4. |
 | `tools.json`, `skill-format.md` | `5db9a3f` | Tool lists in `php`, `wordpress`, `security-review`, `web-testing`; the skill format |
 
 
@@ -97,11 +99,11 @@ framework-old/             Old content, not tracked by Git. Delete before the me
 
 1. Setup side: profiles, the manifest, the sync script and tool check, and `framework/starter/`. Setup asks about the project's charts and records the chart level (see `ui-charts`).
 2. `repository-docs` skill: README, INSTALL, CHANGELOG. Separate from `feature-docs`.
-3. The other technologies in `framework-old/standards/agents/dev/technologies/`. React is next for WordPress blocks.
+3. Fix `maintenance/tests/test_checkers.py` and `maintenance/REFERENCES.md`. They still name the old `framework/standards/` paths and `check_code_structure.py`.
 4. Answer Q6 (stage board drag and drop) and Q7 (tooltip anchor positioning) in `ui-questions.md`. Then delete the file.
    Then test the sidebar, tabs, tooltip, and chart assets in the dark theme. Only the notice, status pill, steps, tree grid, and theme switch are tested in it now.
 5. Process skills: defects, incidents, task decomposition, delivery verification, environment preflight, settings design.
-6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Decide on the other root files (see Decisions).
+6. Rewrite the root files: README, START_HERE, AGENTS.md, PROJECT_MAP. Remove the temporary restructure note at the top of START_HERE. Decide on the other root files (see Decisions).
 7. Image fixer for `web-testing`: an optional script, separate from the read-only checker. Limits: image files inside the repo only, never CMS uploads or live sites. It never overwrites; it writes WebP or AVIF and resized copies beside the original. Dry run by default. It prints the `srcset` markup. A person reviews the images before commit. Needs approval for `sharp`.
 8. One rule for how findings become GitHub issues, in the process skills. The image checker, `code-review`, and `security-review` use it. Default: the agent drafts the issue and asks the owner, unless the project's `AGENTS.md` permits issues without asking.
 9. Delete `framework-old/`. Commit the deletion of the old `framework/` files. Open the pull request.
@@ -117,9 +119,9 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 | `code-review`, `security-review`, `dependency-review`, `qa-verification` skills; `dev/security.md`; `shared/dependencies.md`; `security/review.md`, `agent-input-checks.md`, `authorization-test-data.md`, `security-test-setup.md` | `code-review`, `security-review`, `web-testing` | Deleted |
 | `shared/accessibility.md`, `html.md`, `css.md`, `javascript.md`, `typescript.md` | `html`, `css`, `javascript` | Deleted |
 | `check_typescript_structure.cjs` | `javascript/scripts/check_js_structure.cjs` | Deleted |
-| `check_code_structure.py` | Future Python skill | Keep |
+| `check_code_structure.py` | `python/scripts/check_py_structure.py` | Deleted |
 | `repository-documentation` skill, `shared/repository-documentation.md`, its checker | `repository-docs` skill | Keep |
-| Other technology guides (13) | One skill each | Keep |
+| Other technology guides (15), `technologies/README.md`, `templates/technology-guide.md`, `shared/templates/api-guide.md` | One skill each; `apple-apps` for iOS and macOS; `http-api/assets/api-guide-template.md` | Deleted |
 | `ui-*` skills (38) | `ui-components`, `ui-design`, `ui-motion`, `ui-navigation`, `ui-charts`, `ui-hierarchy` | Deleted |
 | Process skills, `project-initialization`, `config/`, `templates/`, role folders, other shared standards and tools | Setup side and process skills | Keep |
 
@@ -152,3 +154,6 @@ About 150 old `framework/*` deletions are uncommitted on purpose. Commit them in
 - **Risk:** the old `skill-catalog.json` and `verification-catalog.json` in `framework-old/standards/shared/` still name the deleted `ui-*` skills. Replace them in the setup work.
 - **Risk:** push after each commit. Unpushed work exists only on this disk.
 - **Risk:** `main` now has the new skills and the old tracked `framework/` files side by side. The old files go in the final step (pending item 9). Until then, read only `framework/skills/` and this file for current rules.
+- **Risk:** ShellCheck, shfmt, PowerShell 7, Ruff, and SwiftLint are not installed on this Mac. The shell template ran on Bash 3.2 and 5. The PowerShell example, the SwiftLint template, and the C# `.editorconfig` and `Directory.Build.props` are not yet run.
+- **Risk:** C# has no structure checker. SwiftLint checks function length and complexity, but not control-flow nesting. Reviewers check those by reading the code.
+- **Risk:** the Windows and Apple release commands (`signtool`, `notarytool`, `codesign`) are from the vendor documentation. They are not run on a real release.

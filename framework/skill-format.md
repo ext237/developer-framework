@@ -6,11 +6,11 @@
 
 ```text
 framework/skills/<name>/
-  SKILL.md        Required. Frontmatter with name and description, then the rules an agent always needs.
-  references/     Optional. Details that an agent reads only for one task.
-  assets/         Optional. Files that a project copies, such as templates and config files.
-  scripts/        Optional. Checkers and helpers that an agent runs.
-  tools.json      Optional. The tools that a project needs for this skill.
+    SKILL.md     Required. Frontmatter with name and description, then the rules an agent always needs.
+    references/  Optional. Details that an agent reads only for one task.
+    assets/      Optional. Files that a project copies, such as templates and config files.
+    scripts/     Optional. Checkers and helpers that an agent runs.
+    tools.json   Optional. The tools that a project needs for this skill.
 ```
 
 ## SKILL.md
@@ -37,18 +37,18 @@ When a project selects a skill, its tools come with it.
 
 ```json
 {
-  "tools": [
-    {
-      "name": "Gitleaks",
-      "purpose": "Finds passwords, keys, and tokens in the code and the Git history.",
-      "level": "required",
-      "when": "Optional. The condition that makes the tool apply, such as: The project has package.json.",
-      "check": "gitleaks version",
-      "install": "brew install gitleaks",
-      "docs": "https://github.com/gitleaks/gitleaks",
-      "setup": "Optional. A reference file with setup steps, such as references/tools/zap.md."
-    }
-  ]
+    "tools": [
+        {
+            "name": "Gitleaks",
+            "purpose": "Finds passwords, keys, and tokens in the code and the Git history.",
+            "level": "required",
+            "when": "Optional. The condition that makes the tool apply, such as: The project has package.json.",
+            "check": "gitleaks version",
+            "install": "brew install gitleaks",
+            "docs": "https://github.com/gitleaks/gitleaks",
+            "setup": "Optional. A reference file with setup steps, such as references/tools/zap.md."
+        }
+    ]
 }
 ```
 

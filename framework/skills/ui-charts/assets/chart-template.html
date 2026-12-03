@@ -1,91 +1,91 @@
 <!--
-  Chart examples: a bar chart and progress rows. Generate the numbers from the data.
-  See references/bar.md. Class names are examples.
+    Chart examples: a bar chart and progress rows. Generate the numbers from the data.
+    See references/bar.md. Class names are examples.
 -->
 
 <!-- 1. A bar chart: caption, summary, SVG, and the data as a table. -->
 <figure class="chart" aria-labelledby="sales-title">
-  <figcaption class="chart__caption">
-    <span class="chart__title" id="sales-title">New leases by quarter, 2026</span>
-    <span class="chart__summary">Q2 had the most new leases: 120.</span>
-  </figcaption>
+    <figcaption class="chart__caption">
+        <span class="chart__title" id="sales-title">New leases by quarter, 2026</span>
+        <span class="chart__summary">Q2 had the most new leases: 120.</span>
+    </figcaption>
 
-  <svg class="chart__svg chart__plot" viewBox="0 0 320 200" aria-hidden="true" data-entering>
-    <line class="chart__axis" x1="30" y1="170" x2="310" y2="170" />
-    <rect class="chart__bar" x="40" y="70" width="40" height="100" />
-    <rect class="chart__bar" x="110" y="20" width="40" height="150" />
-    <rect class="chart__bar" x="180" y="95" width="40" height="75" />
-    <rect class="chart__bar" x="250" y="45" width="40" height="125" />
-    <text class="chart__label" x="60" y="190">Q1</text>
-    <text class="chart__label" x="130" y="190">Q2</text>
-    <text class="chart__label" x="200" y="190">Q3</text>
-    <text class="chart__label" x="270" y="190">Q4</text>
-    <text class="chart__value" x="60" y="64">80</text>
-    <text class="chart__value" x="130" y="14">120</text>
-    <text class="chart__value" x="200" y="89">60</text>
-    <text class="chart__value" x="270" y="39">100</text>
-  </svg>
+    <svg class="chart__svg chart__plot" viewBox="0 0 320 200" aria-hidden="true" data-entering>
+        <line class="chart__axis" x1="30" y1="170" x2="310" y2="170" />
+        <rect class="chart__bar" x="40" y="70" width="40" height="100" />
+        <rect class="chart__bar" x="110" y="20" width="40" height="150" />
+        <rect class="chart__bar" x="180" y="95" width="40" height="75" />
+        <rect class="chart__bar" x="250" y="45" width="40" height="125" />
+        <text class="chart__label" x="60" y="190">Q1</text>
+        <text class="chart__label" x="130" y="190">Q2</text>
+        <text class="chart__label" x="200" y="190">Q3</text>
+        <text class="chart__label" x="270" y="190">Q4</text>
+        <text class="chart__value" x="60" y="64">80</text>
+        <text class="chart__value" x="130" y="14">120</text>
+        <text class="chart__value" x="200" y="89">60</text>
+        <text class="chart__value" x="270" y="39">100</text>
+    </svg>
 
-  <details class="chart__data">
-    <summary>Show the data</summary>
-    <table>
-      <caption>
-        New leases by quarter, 2026
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">Quarter</th>
-          <th scope="col">New leases</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Q1</th>
-          <td>80</td>
-        </tr>
-        <tr>
-          <th scope="row">Q2</th>
-          <td>120</td>
-        </tr>
-        <tr>
-          <th scope="row">Q3</th>
-          <td>60</td>
-        </tr>
-        <tr>
-          <th scope="row">Q4</th>
-          <td>100</td>
-        </tr>
-      </tbody>
-    </table>
-  </details>
+    <details class="chart__data">
+        <summary>Show the data</summary>
+        <table>
+            <caption>
+                New leases by quarter, 2026
+            </caption>
+            <thead>
+                <tr>
+                    <th scope="col">Quarter</th>
+                    <th scope="col">New leases</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Q1</th>
+                    <td>80</td>
+                </tr>
+                <tr>
+                    <th scope="row">Q2</th>
+                    <td>120</td>
+                </tr>
+                <tr>
+                    <th scope="row">Q3</th>
+                    <td>60</td>
+                </tr>
+                <tr>
+                    <th scope="row">Q4</th>
+                    <td>100</td>
+                </tr>
+            </tbody>
+        </table>
+    </details>
 </figure>
 
 <!-- 2. Progress rows on one shared scale. The text gives each value. -->
 <figure class="chart" aria-labelledby="occupancy-title">
-  <figcaption class="chart__caption">
-    <span class="chart__title" id="occupancy-title">Occupancy by building, November 2026</span>
-  </figcaption>
-  <ul class="progress-list" data-entering>
-    <li class="progress-row">
-      <span class="progress-row__label">North building</span>
-      <span class="progress-row__value">92%</span>
-      <span class="progress-row__track" aria-hidden="true">
-        <span class="progress-row__fill" data-value="92"></span>
-      </span>
-    </li>
-    <li class="progress-row">
-      <span class="progress-row__label">South building</span>
-      <span class="progress-row__value">64%</span>
-      <span class="progress-row__track" aria-hidden="true">
-        <span class="progress-row__fill" data-value="64"></span>
-      </span>
-    </li>
-    <li class="progress-row">
-      <span class="progress-row__label">East building</span>
-      <span class="progress-row__value">0%</span>
-      <span class="progress-row__track" aria-hidden="true">
-        <span class="progress-row__fill" data-value="0"></span>
-      </span>
-    </li>
-  </ul>
+    <figcaption class="chart__caption">
+        <span class="chart__title" id="occupancy-title">Occupancy by building, November 2026</span>
+    </figcaption>
+    <ul class="progress-list" data-entering>
+        <li class="progress-row">
+            <span class="progress-row__label">North building</span>
+            <span class="progress-row__value">92%</span>
+            <span class="progress-row__track" aria-hidden="true">
+                <span class="progress-row__fill" data-value="92"></span>
+            </span>
+        </li>
+        <li class="progress-row">
+            <span class="progress-row__label">South building</span>
+            <span class="progress-row__value">64%</span>
+            <span class="progress-row__track" aria-hidden="true">
+                <span class="progress-row__fill" data-value="64"></span>
+            </span>
+        </li>
+        <li class="progress-row">
+            <span class="progress-row__label">East building</span>
+            <span class="progress-row__value">0%</span>
+            <span class="progress-row__track" aria-hidden="true">
+                <span class="progress-row__fill" data-value="0"></span>
+            </span>
+        </li>
+    </ul>
 </figure>

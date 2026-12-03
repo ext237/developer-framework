@@ -1,0 +1,28 @@
+{
+    "tools": [
+        {
+            "name": "PowerShell 7",
+            "purpose": "Cross-platform PowerShell. Runs the scripts, PSScriptAnalyzer, and Pester.",
+            "level": "required",
+            "check": "pwsh -NoProfile -Command \"$PSVersionTable.PSVersion.ToString()\"",
+            "install": "brew install powershell/tap/powershell",
+            "docs": "https://learn.microsoft.com/powershell/scripting/install/installing-powershell"
+        },
+        {
+            "name": "PSScriptAnalyzer",
+            "purpose": "Static analyzer and formatter for PowerShell.",
+            "level": "required",
+            "check": "pwsh -NoProfile -Command \"Get-Module -ListAvailable PSScriptAnalyzer | Select-Object -First 1\"",
+            "install": "pwsh -Command \"Install-PSResource PSScriptAnalyzer -Scope CurrentUser\"",
+            "docs": "https://learn.microsoft.com/powershell/utility-modules/psscriptanalyzer/overview"
+        },
+        {
+            "name": "Pester",
+            "purpose": "Test framework for PowerShell.",
+            "level": "required",
+            "check": "pwsh -NoProfile -Command \"Get-Module -ListAvailable Pester | Where-Object Version -ge '5.0' | Select-Object -First 1\"",
+            "install": "pwsh -Command \"Install-PSResource Pester -Scope CurrentUser\"",
+            "docs": "https://pester.dev/"
+        }
+    ]
+}

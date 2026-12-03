@@ -1,48 +1,48 @@
 {
-  "tools": [
-    {
-      "name": "Gitleaks",
-      "purpose": "Finds passwords, keys, and tokens in the code and the Git history.",
-      "level": "required",
-      "check": "gitleaks version",
-      "install": "brew install gitleaks",
-      "docs": "https://github.com/gitleaks/gitleaks"
-    },
-    {
-      "name": "Composer audit",
-      "purpose": "Finds known vulnerabilities in PHP packages. Built into Composer 2.4 and later.",
-      "level": "required",
-      "when": "The project has composer.json.",
-      "check": "composer audit --help",
-      "install": "Update Composer: composer self-update",
-      "docs": "https://getcomposer.org/doc/03-cli.md#audit"
-    },
-    {
-      "name": "npm audit",
-      "purpose": "Finds known vulnerabilities in JavaScript packages. Built into npm.",
-      "level": "required",
-      "when": "The project has package.json.",
-      "check": "npm --version",
-      "install": "Included with Node.js.",
-      "docs": "https://docs.npmjs.com/cli/commands/npm-audit"
-    },
-    {
-      "name": "Semgrep",
-      "purpose": "Static security analysis. Finds unsafe code patterns, such as injection, in many languages.",
-      "level": "recommended",
-      "check": "semgrep --version",
-      "install": "brew install semgrep",
-      "docs": "https://semgrep.dev/docs/"
-    },
-    {
-      "name": "ZAP",
-      "purpose": "Dynamic web security scan of the running site. Runs in Docker.",
-      "level": "required",
-      "when": "The project has a web interface or an HTTP API.",
-      "check": "docker image inspect ghcr.io/zaproxy/zaproxy:stable --format '{{.Id}}'",
-      "install": "docker pull ghcr.io/zaproxy/zaproxy:stable",
-      "docs": "https://www.zaproxy.org/docs/",
-      "setup": "references/tools/zap.md"
-    }
-  ]
+    "tools": [
+        {
+            "name": "Gitleaks",
+            "purpose": "Finds passwords, keys, and tokens in the code and the Git history.",
+            "level": "required",
+            "check": "gitleaks version",
+            "install": "brew install gitleaks",
+            "docs": "https://github.com/gitleaks/gitleaks"
+        },
+        {
+            "name": "Composer audit",
+            "purpose": "Finds known vulnerabilities in PHP packages. Built into Composer 2.4 and later.",
+            "level": "required",
+            "when": "The project has composer.json.",
+            "check": "composer audit --help",
+            "install": "Update Composer: composer self-update",
+            "docs": "https://getcomposer.org/doc/03-cli.md#audit"
+        },
+        {
+            "name": "npm audit",
+            "purpose": "Finds known vulnerabilities in JavaScript packages. Built into npm.",
+            "level": "required",
+            "when": "The project has package.json.",
+            "check": "npm --version",
+            "install": "Included with Node.js.",
+            "docs": "https://docs.npmjs.com/cli/commands/npm-audit"
+        },
+        {
+            "name": "Semgrep",
+            "purpose": "Static security analysis. Finds unsafe code patterns, such as injection, in many languages.",
+            "level": "recommended",
+            "check": "semgrep --version",
+            "install": "brew install semgrep",
+            "docs": "https://semgrep.dev/docs/"
+        },
+        {
+            "name": "ZAP",
+            "purpose": "Dynamic web security scan of the running site. Runs in Docker.",
+            "level": "required",
+            "when": "The project has a web interface or an HTTP API.",
+            "check": "docker image inspect ghcr.io/zaproxy/zaproxy:stable --format '{{.Id}}'",
+            "install": "docker pull ghcr.io/zaproxy/zaproxy:stable",
+            "docs": "https://www.zaproxy.org/docs/",
+            "setup": "references/tools/zap.md"
+        }
+    ]
 }

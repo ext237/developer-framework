@@ -40,6 +40,7 @@ QUOTED = re.compile(r'"[^"]*"|\u201c[^\u201d]*\u201d')
 PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|TBC|FIXME|lorem ipsum)\b", re.IGNORECASE)
 
 
+# Find the Markdown files to check.
 def markdown_files(inputs: list[str]) -> list[Path]:
     """Returns the Markdown files in the given files and folders."""
     found: list[Path] = []
@@ -54,6 +55,7 @@ def markdown_files(inputs: list[str]) -> list[Path]:
     return found
 
 
+# Strip code and links, so only prose is checked.
 def prose(text: str) -> str:
     """Returns the text with Markdown markers, code, and URLs replaced by plain words."""
     text = INLINE_CODE.sub("CODE", text)
@@ -64,6 +66,7 @@ def prose(text: str) -> str:
     return text.strip()
 
 
+# Split a line into sentences.
 def segments(line: str) -> list[str] | None:
     """Returns the prose parts of a line, or None for a table divider row."""
     if line.startswith("|") and line.endswith("|"):
@@ -74,9 +77,11 @@ def segments(line: str) -> list[str] | None:
     return [line]
 
 
+# Checks one file and keeps its results.
 class FileCheck:
     """Collects the findings for one Markdown file."""
 
+    # Start with empty results for this file.
     def __init__(self, path: Path, profile: str) -> None:
         self.path = path
         self.profile = profile
@@ -85,10 +90,12 @@ class FileCheck:
         self.saw_title = False
         self.previous_heading = 0
 
+    # Record one failure or warning.
     def note(self, failed: bool, number: int, message: str) -> None:
         """Records one finding as a failure or a warning."""
         (self.failures if failed else self.warnings).append(f"{self.path}:{number}: {message}")
 
+    # Track headings, to skip sections that are not prose.
     def heading(self, number: int, level: int) -> None:
         """Checks for one H1 title and no skipped heading levels."""
         if level == 1:
@@ -99,6 +106,7 @@ class FileCheck:
             self.note(True, number, f"heading level skips from {self.previous_heading} to {level}")
         self.previous_heading = level
 
+    # Check one line of text.
     def text_line(self, number: int, raw: str, line: str) -> None:
         """Checks one line of prose for dashes, vague words, placeholders, and long sentences."""
         parts = segments(line)
@@ -119,6 +127,7 @@ class FileCheck:
                     self.note(self.profile == "controlled", number,
                               f"{words} words (limit {limit}): {sentence[:100]}")
 
+    # Check each line of the file.
     def run(self) -> None:
         """Reads the file and checks each line outside front matter and code blocks."""
         lines = self.path.read_text(encoding="utf-8").splitlines()
@@ -147,6 +156,7 @@ class FileCheck:
             self.note(True, 1, "no H1 title")
 
 
+# Read the arguments, check each file, and print the summary.
 def main() -> int:
     """Checks the given Markdown files and prints the findings."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

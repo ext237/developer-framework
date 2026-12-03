@@ -16,23 +16,23 @@ Use the native table for a short, read-only list. Use the tree grid asset when u
 
 ```html
 <tr class="tree-row" data-depth="1">
-  <th class="tree-row__name" scope="row">
-    <button type="button" class="tree-row__toggle" aria-expanded="false" aria-label="Open Leases">
-      <svg class="tree-row__chevron" aria-hidden="true">…</svg>
-    </button>
-    <span class="tree-row__label">Leases</span>
-  </th>
-  <td>12 files</td>
+    <th class="tree-row__name" scope="row">
+        <button type="button" class="tree-row__toggle" aria-expanded="false" aria-label="Open Leases">
+            <svg class="tree-row__chevron" aria-hidden="true">…</svg>
+        </button>
+        <span class="tree-row__label">Leases</span>
+    </th>
+    <td>12 files</td>
 </tr>
 ```
 
 ```css
 .tree-row__name {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  min-block-size: var(--target-min);
-  padding-inline-start: calc(var(--space-2) + var(--depth, 0) * 1.25rem);
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: var(--target-min);
+    padding-inline-start: calc(var(--space-2) + var(--depth, 0) * 1.25rem);
 }
 .tree-row__toggle,
 .tree-row__slot { flex: 0 0 1.25rem; }

@@ -43,8 +43,8 @@ Features that must survive a theme switch belong in a plugin, not a theme: post 
 | `declare(strict_types=1);` | Not used | WordPress returns many numbers as strings |
 | Typed parameters everywhere | No scalar types on hook callbacks | Other code can pass unexpected types |
 | PSR-3 logger | `error_log()` when `WP_DEBUG` is true | Core has no PSR-3 logger |
-| JS: two spaces, double quotes | Tabs, single quotes, `@wordpress/scripts` defaults | WordPress JS standard |
-| CSS: two spaces | Tabs | WordPress CSS standard |
+| JS: four spaces, double quotes | Tabs, single quotes, `@wordpress/scripts` defaults | WordPress JS standard |
+| CSS: four spaces | Tabs | WordPress CSS standard |
 
 ## Read more only when needed
 
