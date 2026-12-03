@@ -16,7 +16,7 @@ This directory contains information specific to maintaining and improving this r
 8. Update the version and last-updated date in the root `README.md` when preparing an approved framework version.
 
 Git history records individual changes. Maintain [release-oriented changes](../CHANGELOG.md) without duplicating Git commit history.
-Follow the [repository documentation standard](../framework/standards/shared/repository-documentation.md) for applicable source repository documents.
+Follow the [`docs-repository` skill](../framework/skills/docs-repository/SKILL.md) for this repository's root documents.
 
 The root [README](../README.md) records the current working version and its last update. A Git tag identifies an approved release. Do not add manually maintained version numbers or dates to each framework file; Git history provides file-level changes. Use separate version identifiers only for files that require independent compatibility tracking, such as versioned data schemas.
 
@@ -25,7 +25,7 @@ The root [README](../README.md) records the current working version and its last
 Change the framework only for an approved requirement, a verified defect, a supported technology update, or a documented improvement. First inspect the existing rule and related files; do not add another guide, tool, or test when an existing resource can handle the need.
 
 - **Installation procedure:** `START_HERE.md` is the authoritative setup workflow for new and existing projects.
-- **Installable instructions and tools:** `framework/standards/` owns agent roles, technology guidance, policies, templates, and selected checkers. `framework/config/` owns optional configuration sources.
+- **Installable instructions and tools:** `framework/skills/` owns the skills: rules, templates, checkers, and tool lists. The restructure moves the remaining old content into skills. See `RESTRUCTURE.md`.
 - **Source-repository support:** `maintenance/` owns upkeep instructions and focused tests of framework-owned behavior. Never install it in a client project.
 
 For proposed changes to security boundaries, permissions, approval rules, accessibility requirements, or mandatory verification gates, describe the current rule, proposed behavior, and consequences. **Get explicit authorization from the human owner before weakening or removing a control.** An agent cannot approve its own policy exceptions.
@@ -38,7 +38,7 @@ Installed projects follow their own verification and acceptance plans. Do not ru
 
 ## Rule mapping maintenance
 
-Use [machine-verifiable standards](../framework/standards/shared/verification-rules.md) for stable rule IDs and verification coverage.
+The old rule catalog (`verification-rules.md`) is not yet moved. The setup work replaces it. See `RESTRUCTURE.md`.
 Update affected source anchors and mappings in the same change as an authoritative rule change.
 Inventory new standards and skills even when mapping is pending.
 Run the source catalog checker with the full-inventory option.
@@ -65,6 +65,6 @@ A skipped or unavailable check is **not verified**, not a pass. Documentation te
 - `tests/`: Optional tests of reusable framework source and configuration, not tests to run on installed projects.
 - [`SKILL_EVALUATION.md`](SKILL_EVALUATION.md): Runtime skill selection and activation evaluation procedure.
 - [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
-- [Shared tool catalog](../framework/standards/shared/tools/README.md): Reusable checker prerequisites and installation guidance.
+- Each skill's `tools.json`: the tools that the skill needs, with check and install commands.
 
 Installable standards, tools, and templates belong under [`framework/`](../framework/). Review the maintenance records for retention as the repository evolves.

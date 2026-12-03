@@ -21,7 +21,11 @@
             "purpose": "Runs unit and integration tests.",
             "level": "recommended",
             "when": "The project has no test framework yet.",
-            "check": "dotnet list package | grep -i xunit",
+            "check": {
+                "macos": "dotnet list package | grep -i xunit",
+                "linux": "dotnet list package | grep -i xunit",
+                "windows": "dotnet list package | findstr /i xunit"
+            },
             "install": "dotnet new xunit3 -o tests/<Product>.<Role>.Tests",
             "docs": "https://xunit.net/"
         },

@@ -1,6 +1,6 @@
 ---
 name: ui-navigation
-description: Accessible navigation patterns - a sidebar that collapses to icons, nested menu groups with tree lines, and a toolbar whose actions change with the page. Use when building or reviewing site or application navigation, menus, sidebars, or toolbars.
+description: Accessible navigation patterns - a sidebar that collapses to icons, nested menu groups with tree lines, and a toolbar whose actions change with the page. Use when building or reviewing site or application navigation, menus, sidebars, toolbars, or a Settings page.
 ---
 
 # UI navigation
@@ -17,6 +17,7 @@ Class and attribute names in this skill are examples. Use the project's recorded
 | A side menu that collapses to icons, with labels, badges, and tooltips | [references/sidebar.md](references/sidebar.md) | [assets/sidebar/](assets/sidebar/) |
 | Menu groups that open and close, with optional tree lines | [references/nested-menu.md](references/nested-menu.md) | [assets/sidebar/](assets/sidebar/) |
 | A toolbar whose actions change with the current page | [references/toolbar.md](references/toolbar.md) | None |
+| A Settings page: where to put it, how to group settings, controls, and saving | [references/settings-page.md](references/settings-page.md) | None |
 
 Related patterns: tabs and tooltips are in the `ui-components` skill. Moving hover and selection shapes are in the `ui-motion` skill.
 

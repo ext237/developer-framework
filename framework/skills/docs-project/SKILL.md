@@ -1,0 +1,48 @@
+---
+name: docs-project
+description: Documents about how the product is built and why - the architecture document, components and their allowed dependencies, decision records, and design discussions that apply to more than one feature. Use before a change to the structure of the code, when choosing a framework, a service, a storage method, or a public contract, when recording a design discussion, or when reviewing these documents. Feature requirements use the docs-features skill.
+---
+
+# Project documents
+
+**Goal:** a new developer or agent knows how the product is built, and why, before they change it.
+
+## Layout
+
+```text
+docs/project/
+    architecture.md                    The components, how they connect, and the allowed dependencies.
+    settings.md                        The settings register. The settings skill controls it.
+    decisions/
+        JAMES-ADR-001-use-postgres.md  One decision for each file. ADR: architecture decision record.
+    design/
+        2026-12-03-checkout-flow.md    Notes from a design discussion, with the date first.
+```
+
+1. The project code is the one in `docs/README.md`. The `docs-features` skill defines it.
+2. Never reuse a decision number. Use the next free number.
+3. Design notes for one feature go in that feature's folder, in its UX document. Put notes in `design/` only when they apply to more than one feature.
+
+## Always apply
+
+1. Read `architecture.md` before you change the structure of the code: components, their connections, storage, or services.
+2. Update `architecture.md` in the same change as the code that changes the structure.
+3. Write a decision record when a choice is hard to change later. See [references/decisions.md](references/decisions.md) for the list.
+4. Never change an accepted decision record. To change a decision, write a new record that replaces it.
+5. A **Proposed** decision is not authority. Do not build on it until a person accepts it.
+6. A decision does not change a requirement. Change the requirement with the `docs-features` skill.
+7. A design discussion is not authority. Record its result as a decision or a requirement change.
+8. Write all project documents with the `asd-ste100` skill.
+
+Add this line to the project's `AGENTS.md`:
+
+> Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
+
+## Read more only when needed
+
+| When the task involves | Read | Template |
+| --- | --- | --- |
+| The architecture document, components, allowed dependencies | [references/architecture.md](references/architecture.md) | [assets/architecture-template.md](assets/architecture-template.md) |
+| Decision records | [references/decisions.md](references/decisions.md) | [assets/decision-template.md](assets/decision-template.md) |
+| Design discussion notes | [references/design.md](references/design.md) | [assets/design-notes-template.md](assets/design-notes-template.md) |
+| Reviewing project documents | [references/review.md](references/review.md) | |

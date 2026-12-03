@@ -26,12 +26,13 @@ This skill gives the procedure, the general checks, and the report format.
 3. Find the technology skills for the changed files. Use the most specific skill first, such as `wordpress` before `php`.
 4. Read each skill's `references/review.md` and the "Security review checks" section of its `references/security.md`.
 5. Read [references/general.md](references/general.md). Apply the checks that fit the change.
-6. Run each `check` command in each skill's `tools.json`. When a required tool is missing, stop. Ask the project owner to install it. Do not install it yourself.
+6. Run the `preflight` skill's script. When a required tool is missing, stop the checks that need it. Ask the project owner to install it. Do not install it yourself.
 7. Run the checks that each technology skill names: formatter, linter, static analyzer, structure checker, and tests. Record each command and exit code.
 8. Read each changed file. Apply the checks. Record each finding with its file and line.
 9. Compare the change with the REQ. Report missing requirements, extra work, and changed behavior.
-10. Report the findings with [references/findings.md](references/findings.md).
-11. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`.
+10. Check the repository documents with the `docs-repository` skill's `references/review.md`. Run its checker with `--since` and the base branch.
+11. Report the findings with [references/findings.md](references/findings.md).
+12. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`.
 
 ## Verify a fix
 

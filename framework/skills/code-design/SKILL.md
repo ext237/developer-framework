@@ -16,8 +16,9 @@ These rules apply to code, config files, templates, and code examples in each la
 1. Indent with 4 spaces. Do not use 2 spaces.
 2. Put a blank line before each major code block. Then put a short comment that says what the block does. Then put the code.
 3. A major code block is a function, a class, a CSS rule group, or a config section. A group of steps in a long function is also one.
-4. Write the block comment in plain words, as a person types a note. It does not need to explain the design.
-5. Line comments still follow the `asd-ste100` skill's `references/comments.md`: they say why.
+4. Write the block comment in plain words, as a person types a note. Say what the block does for the task, not how the code works. It does not need to explain the design.
+5. Do not comment for the sake of a rule. Small rules inside a commented CSS section and one-line helpers need no comment of their own.
+6. Line comments still follow the `asd-ste100` skill's `references/comments.md`: they say why.
 
 Exception: a platform standard that requires tabs, such as the WordPress coding standards, keeps tabs. Set the editor tab width to 4.
 
@@ -77,6 +78,14 @@ Shared utility files are good when they hold code used in several places. Preven
 3. Keep utility functions small, pure where possible, and free of hidden side effects. A function that writes data or calls a service belongs in a named service, not a utility file.
 4. When a utility file collects a second topic, split it.
 5. When a utility is no longer used in more than one place, move it back next to its user.
+
+## Component boundaries
+
+When the project has `docs/project/architecture.md`, it lists the components and the allowed dependencies between them.
+
+1. Read the allowed dependencies before you add an import or a call to another component.
+2. Do not add a dependency that the document does not allow. Propose a decision record with the `docs-project` skill.
+3. A reviewer reports each new import or call that the document does not allow.
 
 ## Quick tests
 

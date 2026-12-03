@@ -7,6 +7,19 @@
 
 Give this file to an LLM with access to the new or existing project. Follow the installation procedure below. This file is the single setup entry point and stays in this source repository.
 
+## Tools: preflight before setup work
+
+Do these steps in this order. Each step that installs or copies something needs the owner's approval first.
+
+1. Ask the owner for approval to copy the `preflight` skill (`framework/skills/preflight/`) into the project.
+2. Copy only the skills that the project selected into the project's skills folder. Preflight checks the tools of those skills only.
+3. Add tools that no skill names to `.agents/tools.json`. Ask the owner which tools the project needs.
+4. Run the preflight script with `--setup`. It does not install anything. It reports what is ready and what is missing.
+5. Check the current security status of each tool, installed or missing. Follow `framework/skills/preflight/references/setup.md`.
+6. Show the owner each missing tool that is safe: its name, its site, what it does, and the install command.
+7. Ask the owner to choose: install all, choose some, or install none now.
+8. Install only the approved tools, one at a time. Then run the preflight script again, and report the result.
+
 ## New project
 
 Ask the LLM to set up the standards for a new project. Confirm technologies, conventions, agent roles, permissions, and verification workflow before making changes.
@@ -91,7 +104,7 @@ Install selected resources under the target's `standards/`.
 | Document writing or review | shared/documentation.md and applicable shared/templates/ |
 | Repository documentation | shared/repository-documentation.md, shared/templates/repository-documents.md, shared/templates/repository-documentation-plan.json, shared/tools/check_repository_documentation.py |
 | doc-writer | agents/doc-writer/AGENTS.md and applicable document templates |
-| dev | agents/dev/AGENTS.md, agents/dev/environment-preflight.md, and agents/dev/implementation.md |
+| dev | agents/dev/AGENTS.md, the `preflight` skill, and agents/dev/implementation.md |
 | qa | agents/qa/AGENTS.md, shared/test-execution.md, and templates/qa.md |
 | security | agents/security/AGENTS.md, security-test-setup.md, and templates/security.md |
 | agent-tools risk | agents/security/agent-input-checks.md |
@@ -227,7 +240,7 @@ Preserve existing settings and include proposed changes in the installation plan
 Apply approved conventions to editor configuration. Select Git attributes only when Git is used.
 Install missing tools only within the recorded dependency authorization.
 For each selected script, document its purpose, prerequisites, command, execution location, output, and limitations.
-After installation, run `check_environment.py` using the target project's recorded workflow and required tools and paths. Select `--check-layout` only if its checker is installed. Verify installed tool versions, actual test execution, and required human approvals separately.
+After installation, follow "Tools: preflight before setup work" at the top of this file. Run the preflight script again before work. Verify installed tool versions, actual test execution, and required human approvals separately.
 Keep role-specific tools under that role's tools directory and reused tools under shared/tools.
 Reconcile imports and helper dependencies when relocating tools.
 For projects using CI, verify the jobs the owner has selected. Check branch protection when the project owner has chosen it; never enable or alter GitHub enforcement without explicit authorization.
