@@ -1,0 +1,207 @@
+"""Tests for the setup install script.
+
+THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
+
+This test file checks that the install script selects the correct skills, installs the correct files,
+and keeps each file that a project changed. The install script is setup/install.py. The person or the agent
+that sets up a project runs the install script from a copy of the developer-framework repository.
+
+How to run this test file:
+    Run this test file before each merge of the developer-framework repository.
+
+    Run this test file only:  python3 -I maintenance/tests/test_install.py
+    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+INSTALL_PATH = ROOT / "setup" / "install.py"
+SPEC = importlib.util.spec_from_file_location("install", INSTALL_PATH)
+INSTALL = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(INSTALL)
+CATALOG = json.loads((ROOT / "setup" / "catalog.json").read_text(encoding="utf-8"))
+
+
+# Return a full set of valid answers for a Python command-line project.
+def good_answers(**changes: object) -> dict:
+    answers = json.loads((ROOT / "setup" / "answers-template.json").read_text(encoding="utf-8"))["answers"]
+    answers.update(project_name="Demo", project_code="DEMO", languages=["python"], interfaces=["cli"],
+                   owners={"merge": "Owner", "release": ""})
+    answers.update(changes)
+    return answers
+
+
+class CatalogTest(unittest.TestCase):
+    """The catalog names each skill in framework/skills/, and names no other skill."""
+
+    def test_catalog_names_each_skill(self) -> None:
+        known = {path.parent.name for path in (ROOT / "framework" / "skills").glob("*/SKILL.md")}
+        named = set(CATALOG["core"]) | {skill for group in CATALOG["options"].values() for skills in group.values() for skill in skills}
+        self.assertEqual(known - named, set(), "skills that no answer selects")
+        self.assertEqual(named - known, set(), "catalog names with no skill folder")
+
+
+class AnswersTest(unittest.TestCase):
+    """The install script stops on a wrong answer, and selects the skills for each answer."""
+
+    def test_good_answers_have_no_problems(self) -> None:
+        self.assertEqual(INSTALL.check_answers(good_answers(), CATALOG), [])
+
+    def test_wrong_answers_are_problems(self) -> None:
+        answers = good_answers(project_code="demo", runtimes=["other"], languages=["cobol"], extra_skills=["none"])
+        problems = "\n".join(INSTALL.check_answers(answers, CATALOG))
+        for field in ("project_code", "runtimes", "languages", "extra_skills"):
+            self.assertIn(field, problems)
+
+    def test_charts_need_a_chart_level(self) -> None:
+        problems = "\n".join(INSTALL.check_answers(good_answers(features=["charts"]), CATALOG))
+        self.assertIn("chart_level", problems)
+        self.assertEqual(INSTALL.check_answers(good_answers(features=["charts"], chart_level="svg"), CATALOG), [])
+
+    def test_untracked_security_documents_are_ignored(self) -> None:
+        tracks = {"features": True, "security_docs": False, "project": True, "defects": True, "incidents": False}
+        block = INSTALL.gitignore_block(good_answers(git_tracks=tracks))
+        self.assertIn(INSTALL.SECURITY_DOCS, block)
+        self.assertIn("docs/incidents/", block)
+        self.assertNotIn(INSTALL.SECURITY_DOCS, INSTALL.gitignore_block(good_answers()))
+
+    def test_option_adds_its_skills(self) -> None:
+        skills = INSTALL.select_skills(good_answers(interfaces=["web"]), CATALOG)
+        self.assertIn("web-testing", skills)
+        self.assertIn("javascript", skills)
+        self.assertNotIn("cli", skills)
+
+    def test_excluded_skill_is_not_selected(self) -> None:
+        self.assertNotIn("logging", INSTALL.select_skills(good_answers(exclude_skills=["logging"]), CATALOG))
+
+
+class InstallTest(unittest.TestCase):
+    """Each test installs into a temporary project folder with the install script, as a person runs it."""
+
+    def setUp(self) -> None:
+        self.project = Path(tempfile.mkdtemp())
+        self.answers = self.project / ".agents" / "setup.json"
+        self.answers.parent.mkdir()
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.project)
+
+    # Write the answers and run the install script. Return the exit code and the output.
+    def install(self, answers: dict, write: bool = True) -> tuple[int, str]:
+        record = json.loads(self.answers.read_text(encoding="utf-8")) if self.answers.exists() else {}
+        record["answers"] = answers
+        self.answers.write_text(json.dumps(record), encoding="utf-8")
+        command = [sys.executable, "-I", str(INSTALL_PATH), "--project", str(self.project)] + (["--write"] if write else [])
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        return result.returncode, result.stdout + result.stderr
+
+    def test_plan_only_writes_nothing(self) -> None:
+        code, output = self.install(good_answers(), write=False)
+        self.assertEqual(code, 0, output)
+        self.assertFalse((self.project / ".claude").exists())
+        self.assertIn("plan only", output)
+
+    def test_fresh_install_writes_skills_agents_and_record(self) -> None:
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertTrue((self.project / ".claude" / "skills" / "cli" / "SKILL.md").is_file())
+        self.assertTrue((self.project / ".agents" / "skills" / "cli" / "SKILL.md").is_file())
+        self.assertFalse((self.project / ".claude" / "skills" / "web-testing").exists())
+        self.assertTrue((self.project / ".claude" / "agents" / "reviewer.md").is_file())
+        self.assertTrue((self.project / ".codex" / "agents" / "reviewer.toml").is_file())
+        self.assertIn("**Project code:** DEMO", (self.project / "AGENTS.md").read_text(encoding="utf-8"))
+        record = json.loads(self.answers.read_text(encoding="utf-8"))["installed"]
+        self.assertIn(".claude/skills/cli/SKILL.md", record["files"])
+
+    def test_agent_files_name_no_path_on_this_computer(self) -> None:
+        self.install(good_answers())
+        for path in list((self.project / ".claude" / "agents").iterdir()) + list((self.project / ".codex" / "agents").iterdir()):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn(str(self.project), text, path.name)
+            self.assertNotIn(str(ROOT), text, path.name)
+
+    def test_update_keeps_a_changed_file(self) -> None:
+        self.install(good_answers())
+        changed = self.project / ".claude" / "skills" / "python" / "SKILL.md"
+        changed.write_text(changed.read_text(encoding="utf-8") + "\nA project rule.\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertIn("KEEP   .claude/skills/python/SKILL.md", output)
+        self.assertIn("A project rule.", changed.read_text(encoding="utf-8"))
+
+    def test_removed_option_removes_its_skill_folder(self) -> None:
+        self.install(good_answers())
+        code, output = self.install(good_answers(interfaces=[]))
+        self.assertEqual(code, 0, output)
+        self.assertIn("REMOVE .claude/skills/cli/SKILL.md", output)
+        self.assertFalse((self.project / ".claude" / "skills" / "cli").exists())
+        self.assertTrue((self.project / ".claude" / "skills" / "python").is_dir())
+
+    def test_existing_agents_file_is_not_overwritten(self) -> None:
+        (self.project / "AGENTS.md").write_text("# Our rules\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertEqual((self.project / "AGENTS.md").read_text(encoding="utf-8"), "# Our rules\n")
+        self.assertIn("MERGE  .agents/AGENTS-framework.md", output)
+        self.assertTrue((self.project / ".agents" / "AGENTS-framework.md").is_file())
+
+    def test_second_plan_has_no_change(self) -> None:
+        self.install(good_answers())
+        code, output = self.install(good_answers(), write=False)
+        self.assertEqual(code, 0, output)
+        for action in ("ADD    .", "UPDATE", "REMOVE", "MERGE", "KEEP"):
+            self.assertNotIn(action, output)
+        self.assertIn("ADD    0 skill files", output)
+
+    def test_merged_agents_file_is_kept_until_the_framework_text_changes(self) -> None:
+        (self.project / "AGENTS.md").write_text("# Our rules\n", encoding="utf-8")
+        self.install(good_answers())
+        (self.project / "AGENTS.md").write_text("# Our rules\n\nThe merged framework rules.\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertIn("KEEP   AGENTS.md", output)
+        self.assertNotIn("MERGE", output)
+        code, output = self.install(good_answers(project_name="New name"))
+        self.assertIn("MERGE  .agents/AGENTS-framework.md", output)
+        self.assertIn("The merged framework rules.", (self.project / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_changed_answers_update_an_unchanged_agents_file(self) -> None:
+        self.install(good_answers())
+        code, output = self.install(good_answers(project_name="New name"))
+        self.assertIn("UPDATE AGENTS.md", output)
+        self.assertIn("New name", (self.project / "AGENTS.md").read_text(encoding="utf-8"))
+
+    def test_gitignore_block_is_written_one_time(self) -> None:
+        (self.project / ".gitignore").write_text("build/\n", encoding="utf-8")
+        self.install(good_answers())
+        self.install(good_answers())
+        text = (self.project / ".gitignore").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("build/\n"))
+        self.assertEqual(text.count(INSTALL.BLOCK_START), 1)
+        self.assertIn(".agents/runs/", text)
+
+    def test_project_root_file_is_kept(self) -> None:
+        (self.project / ".gitattributes").write_text("* -text\n", encoding="utf-8")
+        code, output = self.install(good_answers(editorconfig=True, gitattributes=True))
+        self.assertEqual(code, 0, output)
+        self.assertIn("KEEP   .gitattributes", output)
+        self.assertEqual((self.project / ".gitattributes").read_text(encoding="utf-8"), "* -text\n")
+        self.assertTrue((self.project / ".editorconfig").is_file())
+
+    def test_wrong_answers_stop_the_install(self) -> None:
+        code, output = self.install(good_answers(project_code=""))
+        self.assertEqual(code, 2, output)
+        self.assertFalse((self.project / ".claude").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

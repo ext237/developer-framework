@@ -23,7 +23,8 @@ A framework skill can add helpers, such as the WordPress Playwright utilities in
 ## Rules
 
 1. Before you test, run the `preflight` skill's script. When a required tool is missing, stop and ask the project owner to install it.
-2. Test a local or disposable site. Never run tests that change data against production.
+2. Test a local or disposable site. Run tests that change data on production only with the owner's written approval.
+   After a release, read-only smoke tests on production are normal. They check that the site loads and that a user can log in.
 3. Use test accounts for each role, and synthetic data. Never use real customer data.
 4. Put the QA case ID at the start of each automated test name: `JAMES-001-Q03: export shows only own records`.
 5. Mark each QA case that a test covers as Automated, with the test file and the test name.

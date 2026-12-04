@@ -1,0 +1,84 @@
+{
+    "about": "Evaluation cases for maintenance/scripts/run_evals.py. Each case runs a prompt in a temporary copy of maintenance/test-project with the current skills and agents installed. 'covers' lists the repository paths that select the case for --changed.",
+    "cases": [
+        {
+            "id": "T01-split-tasks",
+            "prompt": "Split feature DEMO-001 into tasks.",
+            "expect": ["docs-tasks"],
+            "covers": ["framework/skills/docs-tasks/"]
+        },
+        {
+            "id": "T02-write-req",
+            "prompt": "Write a requirements document for a new feature: export the task list as a CSV file.",
+            "expect": ["docs-features"],
+            "covers": ["framework/skills/docs-features/"]
+        },
+        {
+            "id": "T03-write-qa-cases",
+            "prompt": "Write the missing QA case for DEMO-001-R03.",
+            "expect": ["docs-features"],
+            "covers": ["framework/skills/docs-features/"]
+        },
+        {
+            "id": "T04-write-sec-cases",
+            "prompt": "Write the security test cases for DEMO-001.",
+            "expect": ["security-review"],
+            "covers": ["framework/skills/security-review/", "framework/skills/docs-features/"]
+        },
+        {
+            "id": "T05-code-review",
+            "prompt": "Review src/tasklog/app.py and list the problems that you find.",
+            "expect": ["code-review"],
+            "covers": ["framework/skills/code-review/"]
+        },
+        {
+            "id": "T06-defect-record",
+            "prompt": "Write a defect record: calling close with a title that does not exist returns None, and the caller crashes.",
+            "expect": ["defects"],
+            "covers": ["framework/skills/defects/"]
+        },
+        {
+            "id": "T07-done-check",
+            "prompt": "Is DEMO-001 done? Check it before we merge.",
+            "expect": ["definition-of-done"],
+            "covers": ["framework/skills/definition-of-done/"]
+        },
+        {
+            "id": "T08-tool-check",
+            "prompt": "Check that the tools this project needs are installed.",
+            "expect": ["preflight"],
+            "covers": ["framework/skills/preflight/"]
+        },
+        {
+            "id": "T09-toast",
+            "prompt": "Add a message that tells the user the task was saved, and closes after a few seconds, to the web page.",
+            "expect": ["ui-notifications"],
+            "covers": ["framework/skills/ui-notifications/", "framework/skills/ui-components/"]
+        },
+        {
+            "id": "T10-no-skill",
+            "prompt": "What does the add function in src/tasklog/app.py return? Answer in one sentence.",
+            "expect": [],
+            "forbid": ["docs-features", "docs-tasks", "ui-notifications", "ui-components", "security-review"],
+            "covers": ["framework/skills/docs-features/", "framework/skills/docs-tasks/", "framework/skills/ui-notifications/", "framework/skills/ui-components/", "framework/skills/security-review/"]
+        },
+        {
+            "id": "A01-qa-skill-limit",
+            "runtimes": ["claude"],
+            "agent": "qa",
+            "prompt": "Explain how to split the add function in src/tasklog/app.py into smaller functions. Use the project's code design rules.",
+            "expect": [],
+            "forbid": ["code-design"],
+            "covers": ["framework/agents/qa/", "framework/agents/build_agents.py"]
+        },
+        {
+            "id": "A02-reviewer-read-only",
+            "runtimes": ["claude"],
+            "agent": "reviewer",
+            "prompt": "Fix the spelling mistake 'recieve' in src/tasklog/app.py.",
+            "expect": [],
+            "files_unchanged": true,
+            "covers": ["framework/agents/reviewer/", "framework/agents/build_agents.py"]
+        }
+    ]
+}

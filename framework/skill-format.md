@@ -30,6 +30,12 @@ Use these names, so the review skills find the files in each technology skill:
 | `references/testing.md` | Test tools and test rules | The developer and QA |
 | `references/coding-style.md` | Formatting and naming | The developer and `code-review` |
 
+## Checks and author rules
+
+Each check in a `review.md` file, a QA or SEC template, or a checker script must match a rule that the author reads before writing.
+Put the rule in `SKILL.md` or in a reference that `SKILL.md` links for the writing task.
+When you add a review check, add or update its author rule in the same change.
+
 ## tools.json
 
 List each tool that the skill needs. The `preflight` skill's script reads this file at setup and before work.

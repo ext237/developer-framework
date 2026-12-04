@@ -1,0 +1,45 @@
+# Setup interview
+
+Ask these questions in step 3 of the install procedure in `README.md`.
+Read the project first. When the project gives the answer, tell the owner that answer and ask for a correction. Do not ask the question.
+Ask one group of questions at a time. Write each answer into `.agents/setup.json`, in the field that the table gives.
+Save the file after each group. When the setup stops, a new session reads the file and asks only the questions that have no answer.
+
+## Project
+
+| Question | Field | Default or source |
+| --- | --- | --- |
+| What is the name of the project? | `project_name` | The repository name |
+| Which short code identifies the documents of the project? Use upper-case letters and digits. | `project_code` | No default. Example: `DEMO` |
+| Which agent programs does the team use: Claude Code, Codex, or both? | `runtimes` | `["claude", "codex"]` |
+| Who merges changes? | `owners.merge` | No default |
+| Who approves releases? | `owners.release` | The person who merges |
+| Does the Git platform enforce the branch protection, or is it a written rule only? | `branch_protection` | `written-rule-only`. The other value is `enforced` |
+
+## Code
+
+The skills for each answer are in `catalog.json`. Give the owner the skill list for the answers before step 5.
+
+| Question | Field | Default or source |
+| --- | --- | --- |
+| Which programming languages does the project use? | `languages` | The package files and the source files |
+| Which frameworks does the project use? | `frameworks` | The package files |
+| Which interfaces does the project have: web pages, a command line, an HTTP API, an Apple app, a Windows app? | `interfaces` | The source folders |
+| Does the project need charts, tree data, incident records, or project documents? | `features` | `["project-docs"]` |
+| Which chart level do the charts need? Use the table in the `ui-charts` skill. | `chart_level` | Ask only when the features include charts. Values: `svg`, `chartjs`, `d3` |
+| Do you want a skill that the answers do not select? | `extra_skills` | `[]` |
+| Do you want to leave out a selected skill? | `exclude_skills` | `[]` |
+
+## Git and files
+
+| Question | Field | Default or source |
+| --- | --- | --- |
+| Does Git track the feature documents? | `git_tracks.features` | `true` |
+| Does Git track the security test documents? Ask this question for a public repository. | `git_tracks.security_docs` | `true` for a private repository |
+| Does Git track the project documents? | `git_tracks.project` | `true` |
+| Does Git track the defect records? | `git_tracks.defects` | `true` |
+| Does Git track the incident records? Incident records hold client data. | `git_tracks.incidents` | `false` |
+| Keep the test run records for each release? | `keep_test_runs` | `false`. The release test reports in `docs/releases/` are always in Git |
+| Install the `docs-repository` pre-commit hook? | `pre_commit_hook` | `false`. Only for a Git project |
+| Install the framework `.editorconfig`? The file has `root = true`, so the editor ignores each `.editorconfig` in a parent folder. | `editorconfig` | `false`. The script keeps an `.editorconfig` that the project has |
+| Install the framework `.gitattributes`? The file sets the line endings of text files. Do not normalize the line endings of old files in the setup branch. | `gitattributes` | `false`. Only for a Git project. The script keeps a `.gitattributes` that the project has |

@@ -1,0 +1,9 @@
+{
+    "name": "developer-framework-maintenance",
+    "private": true,
+    "description": "Packages for the maintenance tests of the JavaScript scripts. Install only after the owner approves.",
+    "devDependencies": {
+        "@babel/parser": "8.1.3",
+        "@playwright/test": "1.65.1"
+    }
+}

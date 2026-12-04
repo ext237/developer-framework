@@ -1,0 +1,13 @@
+<!-- Put these two elements at the end of <body>, in the page when it loads.
+     The script fills them. See references/toast.md. -->
+<div class="toast-announcer visually-hidden" role="status"></div>
+<ol class="toast-stack" aria-label="Messages"></ol>
+
+<script type="module">
+    import { showToast } from "./toast.js";
+
+    // Confirm the save, and give the user a way to reverse it.
+    document.querySelector("#save")?.addEventListener("click", () => {
+        showToast("Order saved", { type: "success", actionLabel: "Undo", onAction: () => {} });
+    });
+</script>

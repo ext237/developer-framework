@@ -20,7 +20,7 @@ import sys
 
 FEATURE_ID = r"[A-Z][A-Z0-9]*-\d{3}"
 FOLDER = re.compile(rf"^({FEATURE_ID})-[a-z0-9]+(?:-[a-z0-9]+)*$")
-FILE = re.compile(rf"^({FEATURE_ID})-(REQ|QA|SEC|UX)\.md$")
+FILE = re.compile(rf"^({FEATURE_ID})-(REQ|QA|SEC|UX|TASKS)\.md$")
 ITEM = re.compile(rf"^\*\*({FEATURE_ID})-([RQSUO])(\d{{2,}})\*\*(.*)$")
 LINK_LINE = re.compile(r"^\*\*(Covers|Supports):\*\*\s*(.*)$")
 REQ_ID = re.compile(rf"{FEATURE_ID}-R\d{{2,}}")
@@ -29,7 +29,7 @@ APPROVED_BY = re.compile(r"^\*\*Approved by:\*\*\s*(.*)$")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 PROJECT_CODE = re.compile(r"^\*\*Project code:\*\*\s*([A-Z][A-Z0-9]*)", re.MULTILINE)
 STATUSES = ("Draft", "Approved", "Done", "Retired")
-LETTER_FOR = {"REQ": "RO", "QA": "Q", "SEC": "S", "UX": "U"}
+LETTER_FOR = {"REQ": "RO", "QA": "Q", "SEC": "S", "UX": "U", "TASKS": "T"}
 
 
 @dataclass
@@ -125,7 +125,7 @@ def load_feature(folder: Path, report: Report) -> Feature | None:
         name = FILE.match(path.name)
         if not name or name.group(1) != feature.fid:
             standard = path.name.startswith(feature.fid + "-")
-            message = (f"file name must be {feature.fid}-REQ.md, -QA.md, -SEC.md, or -UX.md" if standard
+            message = (f"file name must be {feature.fid}-REQ.md, -QA.md, -SEC.md, -UX.md, or -TASKS.md" if standard
                        else "not a standard feature document; link to it from the REQ so agents find it")
             report.add(standard, path, message)
             continue

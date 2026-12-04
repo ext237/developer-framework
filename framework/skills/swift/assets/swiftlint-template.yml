@@ -15,6 +15,9 @@ disabled_rules:
     - trailing_comma
     - opening_brace
     - line_length
+    # The code-design skill divides code by job, not by size. Turn off the default size rules.
+    - file_length
+    - type_body_length
 
 # Extra rules that are off by default.
 opt_in_rules:
@@ -39,12 +42,6 @@ cyclomatic_complexity:
 nesting:
     type_level: 2
     function_level: 3
-type_body_length:
-    warning: 300
-    error: 500
-file_length:
-    warning: 500
-    error: 1000
 
 # Force casts, force try, and force unwraps fail the lint.
 force_cast: error

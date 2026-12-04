@@ -1,0 +1,69 @@
+---
+name: docs-tasks
+description: Split an approved feature into small coding tasks, and write each task so that a developer or an agent can start coding from it. Use when planning the work for a feature, writing or reviewing a task document, or handing a task to a developer.
+---
+
+# Task documents
+
+**Goal:** a developer or an agent reads one task file and a few project files, then starts to code. They do not ask a question, and they do not guess.
+
+A task is the "how" for one small part of a feature. The feature's REQ file is the "what". The task names the files, the functions, the data, and the test values.
+
+## Layout
+
+```text
+docs/features/JAMES-004-field-history/
+    JAMES-004-REQ.md
+    JAMES-004-QA.md
+    JAMES-004-TASKS.md                        Task map: one row per task, in order.
+    tasks/
+        JAMES-004-T01-field-change-table.md
+        JAMES-004-T02-record-task-changes.md
+```
+
+1. **Task ID:** the feature ID, `T`, and a 2-digit number: `JAMES-004-T02`. Never reuse a number.
+2. **File:** the task ID and a short lowercase description: `JAMES-004-T02-record-task-changes.md`.
+3. **Status:** `Draft`, `Ready`, `In progress`, `Done`, or `Retired`.
+
+## Always apply
+
+1. Make tasks only from an Approved REQ that has QA cases. The `docs-features` skill has the rules.
+2. When the REQ does not give a value, add an open item to the REQ. Do not put the gap into a task.
+3. Read the code before you plan. Each task starts from what the code has now.
+4. Write the task map first. A person approves the map before you write the task files.
+5. Write a task file only when you know its details. Write 3 task files or fewer ahead of the code.
+6. Each task gives one result that a test can show. Write 1 to 4 acceptance tests, with exact values.
+7. Aim for 60 minutes of human coding or less. Split by result, not by the clock.
+8. Copy the requirement text into the task. A section number alone is not enough.
+9. Make the design decisions in the task: names, paths, data, and errors. Put each decision you cannot make under **Questions**.
+10. Do not repeat project rules in each task. Rules for test data, evidence, and commits go in `AGENTS.md`.
+11. A task is Ready only after the ready check passes. The developer does not start a Draft task.
+12. When the code differs from a task, update the next tasks before you write more.
+
+## Read more only when needed
+
+| Task | Read | Template |
+| --- | --- | --- |
+| Split a feature into tasks, and write the task map | [references/plan.md](references/plan.md) | [assets/TASKS-template.md](assets/TASKS-template.md) |
+| Write one task file | [references/write.md](references/write.md) | [assets/task-template.md](assets/task-template.md) |
+| Run the ready check, or review a task | [references/ready.md](references/ready.md) | |
+| See a failed task and the same task rewritten | [references/example.md](references/example.md) | |
+
+## Hand a task to a developer
+
+Give the developer the task file path. For example:
+
+> Read `docs/features/JAMES-004-field-history/tasks/JAMES-004-T02-record-task-changes.md`. Make its acceptance tests pass. Change only the files in **Changes**.
+
+Add this line to the project's `AGENTS.md`:
+
+> Task files are in `docs/features/<ID>-<description>/tasks/`. Start only a Ready task. When the task is wrong or not complete, stop and report it.
+
+## Check the tasks
+
+```sh
+python3 <skill-path>/scripts/check_tasks.py docs --root .
+```
+
+The checker finds missing sections, tests without values, paths that do not exist, vague words, text copied into many tasks, and requirements with no task.
+Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

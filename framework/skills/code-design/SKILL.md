@@ -36,6 +36,21 @@ function applyTheme(theme) {
 }
 ```
 
+## Formatters and linters
+
+1. Use the formatter and linter settings in the repository. Do not use your own settings.
+2. Run them in check mode on the files that you changed.
+3. Do not reformat code that the task does not change.
+4. Do not turn off a warning without a comment that says why.
+
+## Names
+
+1. Use one name for one idea. Use the names in the REQ and in the code that exists.
+2. Name a Boolean for its true state: `isArchived`, `hasAccess`.
+3. Put the unit in the name when the value has one: `timeoutSeconds`, `maxUploadBytes`.
+4. Do not use temporary names, initials, or abbreviations that the project does not define.
+5. Do not rename a public name without the owner's approval. Public names include API fields, routes, database columns, and settings.
+
 ## Security-sensitive logic: hard rule
 
 Put each piece of security-sensitive logic in its own named function. A review fails when it is inline.
@@ -79,6 +94,53 @@ Shared utility files are good when they hold code used in several places. Preven
 4. When a utility file collects a second topic, split it.
 5. When a utility is no longer used in more than one place, move it back next to its user.
 
+## Know the checks before you write code
+
+Reviewers, QA, and security test your code against written checks. Read them before you start, so that the first version passes:
+
+1. The feature's REQ, QA, and SEC documents.
+2. The `references/review.md` file and the "Security review checks" of each technology skill that the change uses.
+3. The `code-review` skill's `references/general.md`.
+4. The `definition-of-done` skill's "Done means" list.
+5. The `performance` and `logging` skills, when the change touches data, requests, or errors.
+6. The `definition-of-done` skill's `references/release.md`, when the change has a data migration or a feature flag.
+
+When a check is not clear, ask before you write the code, not after the review.
+
+## Tests
+
+1. Write the tests for the feature's QA cases with the code, or before it. Start each test name with the case ID.
+2. A test checks a result, not only that the code runs without an error.
+3. Do not delete, skip, or weaken a test, or change an expected result, without approval from someone other than you.
+4. A test that passes on a retry after a failure is a flaky test. Keep the failure in the results, and find the cause with the `defects` skill.
+5. Do not use fixed waits, such as `sleep`. Wait for the result or the event.
+6. Use separate test data for each test, so that tests do not change each other's results.
+
+## Errors and failures
+
+1. Decide what the code does for input that is wrong, missing, denied, out of date, or sent twice.
+2. Never report success for an operation that failed.
+3. Put writes that must succeed together in one transaction.
+4. Make an operation safe to repeat when a user or a job can send it again. The second request gives the same result.
+5. When work stops before it ends, clean up what it started: files, locks, and partial records.
+6. Keep secrets and personal data out of error messages. The `logging` skill has the rules.
+
+## When rules compete
+
+Meet each requirement. When two choices compete, use this order:
+
+1. Security and correct results.
+2. Accessibility and reliability.
+3. Performance.
+4. Code that a person can read and change in one pass.
+5. Speed of delivery.
+
+When two requirements cannot both be met, stop and ask the owner.
+
+## Fixes
+
+Fix a defect where it starts, not where it shows. A check that skips code when a value is wrong is not a fix. Find out why the value is wrong. The `defects` skill gives the method.
+
 ## Component boundaries
 
 When the project has `docs/project/architecture.md`, it lists the components and the allowed dependencies between them.
@@ -86,6 +148,31 @@ When the project has `docs/project/architecture.md`, it lists the components and
 1. Read the allowed dependencies before you add an import or a call to another component.
 2. Do not add a dependency that the document does not allow. Propose a decision record with the `docs-project` skill.
 3. A reviewer reports each new import or call that the document does not allow.
+4. Use the project's one system for each job: permissions, logging, settings, scheduled jobs, and the interface components. Do not add a second one.
+
+## Classes, modules, and files
+
+Divide code by job, not by size. Line counts do not decide where code goes.
+
+1. Give each class or module one job. A reader can say it without "and".
+2. Keep the code that changes for one reason together. Separate code that changes for different reasons.
+3. Put a class or a module in its own file, as the language's convention says.
+4. When a file collects a second job, move that job to its own class or module.
+5. Keep each function short enough to read in one pass. The structure review flags below help.
+6. Use composition before inheritance. Inherit only when the child is a true kind of the parent.
+7. Depend on the public methods of another class, not on its internal data.
+
+## Files and folders
+
+1. Read the folder tree before you add a file or a folder.
+2. Use the path that the platform or the build tool requires. Then use the project's convention.
+3. Put each kind of file in one folder. Do not add a second folder for the same job.
+4. Create a folder only when its first file needs it.
+5. Name a file for what it does. Never use names such as `new`, `temp`, `final2`, or a date.
+6. Keep generated files apart from source files. Never edit a generated file by hand.
+7. Do not copy a file to make a broken link or import work. Fix the link.
+8. Do not move, rename, or reformat files that the task does not change.
+9. Ask the owner before you change a public path, such as a URL or a package path.
 
 ## Quick tests
 

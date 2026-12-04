@@ -14,5 +14,5 @@ Obtain independent review of material changes.
 
 ## Standards
 
-Read the applicable [shared standards](framework/standards/shared/) and [technology guides](framework/standards/agents/dev/technologies/).
-Use the [repository documentation standard](framework/standards/shared/repository-documentation.md) for documentation changes.
+Read the applicable [skills](framework/skills/) before you change a rule.
+Use the [repository documentation skill](framework/skills/docs-repository/SKILL.md) for documentation changes.

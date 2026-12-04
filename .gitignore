@@ -24,3 +24,9 @@ test-results/
 # Python bytecode from running skill scripts.
 __pycache__/
 *.pyc
+
+# Packages for the maintenance tests. Install with: cd maintenance && npm install
+node_modules/
+
+# Evaluation runs: raw session events of failed runs, for debugging.
+maintenance/evals/last-run/

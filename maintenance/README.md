@@ -1,70 +1,75 @@
-# Repository maintenance
+# Maintenance of this repository
 
-This directory contains information specific to maintaining and improving this repository, not instructions for using the framework in development or production projects.
+> **This folder is for work on this repository only.** It is not part of the framework. Setup never copies it into a project. Its rules and tests do not apply to projects that use the skills.
 
-**This source repository has no mandatory GitHub enforcement.** GitHub Actions, branch protection, required status checks, and release gates are not prerequisites to framework maintenance or publication. Use focused checks and recorded review as appropriate to each change. The owner of a project installing the framework chooses that project's Git, CI, and protection settings.
-
-## Updating framework instructions
-
-1. Identify the active rule, its purpose, and the correction needed.
-2. Verify technical claims against authoritative references where applicable.
-3. Preserve approved security, accessibility, and verification requirements.
-4. Edit the authoritative source: installation procedure in root `START_HERE.md`, installable rules under `framework/`, or repository-only guidance under `maintenance/`. Keep technology-specific rules in their own guides.
-5. Update affected links, templates, tool commands, and regression tests.
-6. Run applicable checks and record observed results and unresolved limits.
-7. Obtain independent editorial and technical review before acceptance.
-8. Update the version and last-updated date in the root `README.md` when preparing an approved framework version.
-
-Git history records individual changes. Maintain [release-oriented changes](../CHANGELOG.md) without duplicating Git commit history.
-Follow the [`docs-repository` skill](../framework/skills/docs-repository/SKILL.md) for this repository's root documents.
-
-The root [README](../README.md) records the current working version and its last update. A Git tag identifies an approved release. Do not add manually maintained version numbers or dates to each framework file; Git history provides file-level changes. Use separate version identifiers only for files that require independent compatibility tracking, such as versioned data schemas.
-
-## Changing this framework
-
-Change the framework only for an approved requirement, a verified defect, a supported technology update, or a documented improvement. First inspect the existing rule and related files; do not add another guide, tool, or test when an existing resource can handle the need.
-
-- **Installation procedure:** `START_HERE.md` is the authoritative setup workflow for new and existing projects.
-- **Installable instructions and tools:** `framework/skills/` owns the skills: rules, templates, checkers, and tool lists. The restructure moves the remaining old content into skills. See `RESTRUCTURE.md`.
-- **Source-repository support:** `maintenance/` owns upkeep instructions and focused tests of framework-owned behavior. Never install it in a client project.
-
-For proposed changes to security boundaries, permissions, approval rules, accessibility requirements, or mandatory verification gates, describe the current rule, proposed behavior, and consequences. **Get explicit authorization from the human owner before weakening or removing a control.** An agent cannot approve its own policy exceptions.
-
-For reusable tool changes, check affected callers, installation paths, dependencies, and relevant executable behavior. For documentation changes, inspect affected meaning and links. Do not create tests that enforce wording alone.
-
-Use an isolated change, preserve unrelated requirements, and obtain an independent review of material changes. Record approvals and actual verification results in the pull request or change record. A missing check is not a pass. Update the root version metadata only when preparing an approved framework version; Git history records individual edits.
-
-Installed projects follow their own verification and acceptance plans. Do not run this repository's maintenance suite against them.
-
-## Rule mapping maintenance
-
-The old rule catalog (`verification-rules.md`) is not yet moved. The setup work replaces it. See `RESTRUCTURE.md`.
-Update affected source anchors and mappings in the same change as an authoritative rule change.
-Inventory new standards and skills even when mapping is pending.
-Run the source catalog checker with the full-inventory option.
-Review new check behavior against its authoritative rule and exceptions.
-Do not claim a complete rule audit from a structurally valid catalog.
-
-## Verifying maintenance changes
-
-Verify only what a change affects. An edit to a framework document alone does not require a full test suite.
-
-1. For documentation changes, review the affected instructions and check changed links and paths.
-2. For changes to reusable checker code, run only the relevant tool tests or direct checks needed to verify that change.
-3. For setup changes, inspect selected dependencies and installation paths. Use temporary, isolated fixtures only when testing source-framework behavior actually requires them.
-4. Record commands that actually ran and their observed results. Do not report unexecuted checks as passed.
-
-`maintenance/` belongs exclusively to work on **this source repository**. Its tests may check framework-owned code and templates using disposable fixtures; they must never scan, change, or validate a user's real target project.
-
-Project-specific readiness checks, builds, linting, and tests belong to the **installed project**, using only the tools and instructions selected from `framework/`. Never distribute `maintenance/tests/` or treat it as the target project's test suite.
-
-A skipped or unavailable check is **not verified**, not a pass. Documentation tests do not prove live CI or branch protection, application security, successful deployment, or formal ASD-STE100 compliance. Record those checks separately when required.
+A project that uses the skills runs its own checks, with the tools from the skills that it installed.
 
 ## Contents
 
-- `tests/`: Optional tests of reusable framework source and configuration, not tests to run on installed projects.
-- [`SKILL_EVALUATION.md`](SKILL_EVALUATION.md): Runtime skill selection and activation evaluation procedure.
-- [`REFERENCES.md`](REFERENCES.md): Sources supporting the active framework standards.
-- Each skill's `tools.json`: the tools that the skill needs, with check and install commands.
+| Path | Use |
+| --- | --- |
+| `scripts/check_skills.py` | Checks the format of each skill in `framework/skills/`. Run it before each merge. |
+| `tests/` | Tests of the scripts that the framework ships: the checkers, `preflight.py`, and `build_agents.py`. |
+| `package.json` | The Node.js packages that the JavaScript script tests need. Install only after the owner approves: `cd maintenance && npm ci --ignore-scripts && npx playwright install chromium`. Without the packages, those tests are skipped. |
+| `scripts/run_evals.py` | Runs the evaluation cases in real Claude Code and Codex sessions. It checks that the correct skills load, and that each role agent stays inside its limits. |
+| `test-project/` | The small project that `run_evals.py` copies to a temporary folder for each run. Never install the framework into this folder. |
+| `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. |
+| `evals/results.jsonl` | The history of evaluation results: one line for each case in each run. Commit this file. |
+| [`REFERENCES.md`](REFERENCES.md) | The sources for the rules in the skills. Read it before you change a rule. |
 
-Installable standards, tools, and templates belong under [`framework/`](../framework/). Review the maintenance records for retention as the repository evolves.
+## Change the framework
+
+1. Change the framework only for an approved requirement, a defect, a technology update, or an approved improvement.
+2. Read the current rule and the files near it first. Change an existing skill before you add a new skill, script, or test.
+3. Check each technical fact against a source in `REFERENCES.md`, or add the source.
+4. Edit the correct place:
+    - setup steps, questions, and the skill catalog: `setup/`;
+    - rules, templates, checkers, and tool lists: `framework/skills/`;
+    - role agents: `framework/agents/`;
+    - work on this repository: `maintenance/`.
+5. In the same change, update the links, templates, tool commands, and tests that the change affects.
+6. Get a review by a separate agent or person before the merge.
+
+**Get the owner's written approval before you weaken or remove a control.** Controls are security rules, permissions, approval rules, accessibility rules, and required checks. Describe the current rule, the new rule, and the result. An agent cannot approve its own exception.
+
+## Check a change
+
+Run a check only when the change modified the files that the check covers, or modified the check itself.
+Do not run a check again when no file that it covers changed after its last pass.
+A missing or skipped check is NOT RUN, not a pass.
+
+| Change | Check |
+| --- | --- |
+| Any Markdown file | `python3 -I framework/skills/asd-ste100/scripts/check_writing.py <changed files>` |
+| A skill's `SKILL.md` or folder | `python3 -I maintenance/scripts/check_skills.py` |
+| A script in `framework/` or `setup/`, or its test file | That test file only, such as `python3 -I maintenance/tests/test_check_tasks.py` |
+| `setup/install.py`, `setup/catalog.json`, or `maintenance/test-project/` | `test_install.py` and `test_run_evals.py`. The evaluation runner builds its project with `install.py` |
+| `maintenance/scripts/run_evals.py` or `maintenance/evals/cases.json` | `test_run_evals.py` |
+| A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
+| A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed`. This uses model calls. |
+| Before a merge | `python3 -B -m unittest discover -s maintenance/tests`, one time. This run finds a change that breaks the test of a different script |
+| Before a release | `python3 -I maintenance/scripts/run_evals.py --all --runtime claude --runtime codex --runs 3 --max-cost 8` |
+
+1. Each script in `framework/` and `setup/` has a test file in `tests/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
+2. Tests and evaluation runs use temporary folders only. They never read or change a real project.
+3. A test that needs a tool that is not installed is skipped, and it shows as skipped. Example: the PHP tests without `php`.
+4. Record the commands that you ran and their results in the pull request.
+
+## Versions and the changelog
+
+1. The root `README.md` records the current version and the date of its last update.
+2. A Git tag marks an approved release. Git history records each change.
+3. Do not put a version or a date in each framework file.
+4. `CHANGELOG.md` stays unchanged until the first release.
+
+## Evaluation runs
+
+1. `run_evals.py` needs Claude Code, and Codex for the Codex cases. Both must be logged in. Set `CLAUDE_BIN` or `CODEX_BIN` when a program is not on the PATH.
+2. Each case runs 1 time by default. Before a release, use `--runs 3`. A case passes when 80% or more of its runs pass. The model does not choose the same way each time.
+3. Cost: a Claude Code session costs about $0.07 to $0.17. The script stops each session when its result is known, and the run stops at `--max-cost` (default $2.00). Codex sessions use the ChatGPT plan, not a separate cost.
+4. The run stops at once on a setup error. Use `--fail-fast` to also stop at the first failed case, while you develop the cases.
+5. Each run starts with a cleanup. It deletes the logs in `evals/last-run/` and each temporary project that a stopped run left. It keeps `evals/results.jsonl`.
+   When you stop a run, the run stops its current session and deletes its temporary project.
+6. Each session writes its events to `evals/last-run/` while it runs. To watch: `tail -f maintenance/evals/last-run/*.jsonl`. Git ignores that folder.
+7. When you add a skill, add a case for the work that must load the skill. Put the skill's folder in the case's `covers` list.
+8. The reviewer case does not prove that Bash cannot change files. In a headless session, Bash commands need permission, and nobody gives the permission.

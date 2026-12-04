@@ -125,7 +125,7 @@ The React organization guide is archived background, not a current requirement.
 
 ### Windows, .NET, and cross-platform files
 
-**Supports:** [`csharp`](../framework/skills/csharp/SKILL.md), [`windows-apps`](../framework/skills/windows-apps/SKILL.md), [`powershell`](../framework/skills/powershell/SKILL.md). Old `logging.md`: moves to the process skills.
+**Supports:** [`csharp`](../framework/skills/csharp/SKILL.md), [`windows-apps`](../framework/skills/windows-apps/SKILL.md), [`powershell`](../framework/skills/powershell/SKILL.md), [`logging`](../framework/skills/logging/SKILL.md).
 
 - [.NET namespace organization](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/namespaces/overview)
 - [.NET file-based programs](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps)
@@ -196,7 +196,7 @@ Sources for performance measurements, browser responsiveness, resource budgets, 
 
 ### Web performance and reliability
 
-**Supports:** [`html`](../framework/skills/html/SKILL.md), [`css`](../framework/skills/css/SKILL.md). Old `performance.md`: moves to the process skills.
+**Supports:** [`html`](../framework/skills/html/SKILL.md), [`css`](../framework/skills/css/SKILL.md), [`performance`](../framework/skills/performance/SKILL.md).
 
 - [web.dev Core Web Vitals](https://web.dev/articles/vitals)
 - [MDN web performance reference](https://developer.mozilla.org/en-US/docs/Web/Performance)
@@ -208,7 +208,7 @@ Sources for testing procedures, continuous integration, and reliable verificatio
 
 ### Testing and CI
 
-**Supports:** [`web-testing`](../framework/skills/web-testing/SKILL.md). Old `ci-checks.md` and `test-execution.md`: move to the process skills.
+**Supports:** [`web-testing`](../framework/skills/web-testing/SKILL.md), [`team-workflow`](../framework/skills/team-workflow/SKILL.md), [`definition-of-done`](../framework/skills/definition-of-done/SKILL.md).
 
 - [GitHub Actions workflow syntax (only for projects that choose GitHub CI)](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 - [OWASP Web Security Testing Guide, stable v4.2](https://wstg.owasp.org/v4.2/)

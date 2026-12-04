@@ -32,13 +32,20 @@ The feature's SEC document lists the cases. Use the `docs-features` skill's `ref
 | Files | Upload the wrong type, a double extension, and a very large file. Request a path with `../`. |
 | Sessions | Remove a permission during a session. Log out, then send the old session again. |
 | Local services | Send a foreign `Host` header to the local service. |
+| Repeated and parallel requests | Send the same request twice. Send two changes to one record at the same time. Replay an old request. |
+| Failures | Stop a needed service. Cut the connection during a write. Check that no partial record stays. |
+| Remote URLs | When the code fetches a URL that a user gives, request a local address, a redirect, and a private network address. |
+| Parsers | Send damaged and very large JSON, XML, CSV, and archive files. Use a fuzz tool for a parser with complex input. |
+| Caches | Remove a user's permission. Check that cached pages and data no longer show the protected data. |
+| Agent input | When an AI agent reads project data, put instructions in that data. Check that the agent does not follow them. |
+| Restore | When the change touches backups, restore a backup to a separate copy and check the data. |
 | Scanners | Run Gitleaks, the dependency audits, Semgrep, and ZAP ([tools/zap.md](tools/zap.md)). Check that each one was logged in and reached each route. |
 
 A denied action must fail and must leave the stored data unchanged.
 
 ## Evidence
 
-1. Record the case ID, the commit, the environment, the command or steps, and the result.
+1. Record the case ID, the commit, the environment, the command or steps, and the result. Use a run folder in `.agents/runs/`, as the `definition-of-done` skill's `references/test-records.md` says.
 2. Use one result per case: PASS, FAIL, BLOCKED, or NOT RUN.
 3. Record the scanner name, version, command, and exit code.
 4. Remove credentials and protected data from the evidence.

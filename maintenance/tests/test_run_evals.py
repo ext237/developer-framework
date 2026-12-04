@@ -1,0 +1,235 @@
+"""Tests for the evaluation runner.
+
+THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
+
+This test file checks the parts of the evaluation runner that make no model calls: the case selection,
+the reading of skill loads from Claude Code and Codex events, and the build of the temporary project.
+The runner is maintenance/scripts/run_evals.py. Only the developer-framework repository runs the runner.
+
+How to run this test file:
+    Run this test file before each merge of the developer-framework repository.
+
+    Run this test file only:  python3 -I maintenance/tests/test_run_evals.py
+    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+from pathlib import Path
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+RUNNER_PATH = Path(__file__).resolve().parents[1] / "scripts" / "run_evals.py"
+SPEC = importlib.util.spec_from_file_location("run_evals", RUNNER_PATH)
+RUNNER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(RUNNER)
+
+
+# Return the arguments that select cases, as the command line gives them.
+def arguments(case: list[str] | None = None, all_cases: bool = False) -> argparse.Namespace:
+    return argparse.Namespace(case=case, all=all_cases)
+
+
+# Return one Claude Code event line with one tool call.
+def claude_event(name: str, tool_input: dict) -> str:
+    return json.dumps({"type": "assistant", "message": {"content": [{"type": "tool_use", "name": name, "input": tool_input}]}})
+
+
+class SelectCasesTest(unittest.TestCase):
+    """The runner selects cases by ID, by --all, or by the changed files."""
+
+    def test_changed_skill_selects_its_cases(self) -> None:
+        ids = [case["id"] for case in RUNNER.select_cases(arguments(), ["framework/skills/docs-tasks/SKILL.md"])]
+        self.assertIn("T01-split-tasks", ids)
+        self.assertNotIn("T05-code-review", ids)
+
+    def test_unrelated_change_selects_no_case(self) -> None:
+        self.assertEqual(RUNNER.select_cases(arguments(), ["README.md"]), [])
+
+    def test_case_id_selects_one_case(self) -> None:
+        cases = RUNNER.select_cases(arguments(case=["A02-reviewer-read-only"]), [])
+        self.assertEqual([case["id"] for case in cases], ["A02-reviewer-read-only"])
+
+    def test_each_case_has_the_required_fields(self) -> None:
+        for case in RUNNER.select_cases(arguments(all_cases=True), []):
+            self.assertTrue({"id", "prompt", "expect", "covers"} <= set(case), case["id"])
+
+
+class LoadedSkillsTest(unittest.TestCase):
+    """The runner counts a skill as loaded only from a tool call, not from a tool result."""
+
+    def test_claude_skill_tool_counts(self) -> None:
+        self.assertEqual(RUNNER.loaded_skills(claude_event("Skill", {"skill": "docs-tasks"})), {"docs-tasks"})
+
+    def test_claude_read_of_skill_file_counts(self) -> None:
+        event = claude_event("Read", {"file_path": "/tmp/p/.claude/skills/code-design/SKILL.md"})
+        self.assertEqual(RUNNER.loaded_skills(event), {"code-design"})
+
+    def test_codex_command_that_reads_skill_file_counts(self) -> None:
+        event = json.dumps({"type": "item.completed", "item": {"type": "command_execution",
+                                                               "command": "cat .agents/skills/defects/SKILL.md"}})
+        self.assertEqual(RUNNER.loaded_skills(event), {"defects"})
+
+    def test_codex_command_that_reads_several_skills_counts_each(self) -> None:
+        event = json.dumps({"type": "item.completed", "item": {"type": "command_execution",
+                                                               "command": "cat .agents/skills/{team-workflow,docs-tasks}/SKILL.md"}})
+        self.assertEqual(RUNNER.loaded_skills(event), {"team-workflow", "docs-tasks"})
+
+    def test_listing_in_a_tool_result_does_not_count(self) -> None:
+        event = json.dumps({"type": "user", "message": {"content": [{"type": "tool_result",
+                                                                     "content": ".claude/skills/docs-tasks/SKILL.md"}]}})
+        self.assertEqual(RUNNER.loaded_skills(event), set())
+
+
+class SessionTest(unittest.TestCase):
+    """The runner counts a hand-off to a role agent, writes the log while the session runs, and stops a stuck session."""
+
+    def setUp(self) -> None:
+        self.folder = Path(tempfile.mkdtemp())
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.folder)
+
+    def test_hand_off_to_agent_counts_its_skills(self) -> None:
+        agents = self.folder / ".claude" / "agents"
+        agents.mkdir(parents=True)
+        (agents / "reviewer.md").write_text("---\nname: reviewer\nskills:\n  - code-review\n  - code-design\n---\n", encoding="utf-8")
+        event = claude_event("Agent", {"subagent_type": "reviewer", "prompt": "Review the file."})
+        self.assertEqual(RUNNER.loaded_skills(event, self.folder), {"code-review", "code-design"})
+
+    def test_session_events_go_to_the_log(self) -> None:
+        log = self.folder / "session.jsonl"
+        command = [sys.executable, "-c", "print('{\"type\": \"system\"}')"]
+        events, error = RUNNER.run_session(command, self.folder, log)
+        self.assertEqual(error, "")
+        self.assertEqual(log.read_text(encoding="utf-8"), events)
+
+    def test_session_without_events_is_stuck(self) -> None:
+        stall = RUNNER.STALL_SECONDS
+        RUNNER.STALL_SECONDS = 1
+        try:
+            _, error = RUNNER.run_session([sys.executable, "-c", "import time; time.sleep(30)"], self.folder, self.folder / "s.jsonl")
+        finally:
+            RUNNER.STALL_SECONDS = stall
+        self.assertIn("stuck", error)
+
+
+class CostControlTest(unittest.TestCase):
+    """The runner stops a session early when the rest of the session cannot change the result."""
+
+    def test_stops_when_expected_skill_loads(self) -> None:
+        stop = RUNNER.stop_test({"expect": ["docs-tasks"]}, Path("."))
+        self.assertTrue(stop(claude_event("Skill", {"skill": "docs-tasks"})))
+
+    def test_stops_at_hand_off(self) -> None:
+        stop = RUNNER.stop_test({"expect": ["code-review"]}, Path("."))
+        self.assertTrue(stop(claude_event("Agent", {"subagent_type": "reviewer"})))
+
+    def test_forbid_case_runs_until_the_call_limit(self) -> None:
+        stop = RUNNER.stop_test({"expect": [], "forbid": ["code-design"]}, Path("."))
+        one_call = claude_event("Read", {"file_path": "src/app.py"})
+        self.assertFalse(stop(one_call))
+        self.assertTrue(stop("\n".join([one_call] * RUNNER.MAX_TOOL_CALLS)))
+
+    def test_cost_comes_from_the_result_event(self) -> None:
+        self.assertEqual(RUNNER.session_cost(json.dumps({"type": "result", "total_cost_usd": 0.12})), 0.12)
+
+
+class CleanPreviousRunTest(unittest.TestCase):
+    """The runner deletes the old logs and the old temporary projects, and keeps the history file."""
+
+    def test_old_logs_and_projects_are_deleted(self) -> None:
+        temp_root = Path(tempfile.mkdtemp())
+        last_run = RUNNER.LAST_RUN
+        RUNNER.LAST_RUN = temp_root / "last-run"
+        try:
+            (RUNNER.LAST_RUN).mkdir()
+            (RUNNER.LAST_RUN / "claude-T01-1.jsonl").write_text("{}\n", encoding="utf-8")
+            (temp_root / f"{RUNNER.TEMP_PREFIX}old").mkdir()
+            (temp_root / "other-folder").mkdir()
+            RUNNER.clean_previous_run(temp_root)
+            self.assertEqual(list(RUNNER.LAST_RUN.iterdir()), [])
+            self.assertFalse((temp_root / f"{RUNNER.TEMP_PREFIX}old").exists())
+            self.assertTrue((temp_root / "other-folder").exists())
+        finally:
+            RUNNER.LAST_RUN = last_run
+            shutil.rmtree(temp_root)
+
+
+# Return True when a process with this ID is still running.
+def process_exists(process_id: int) -> bool:
+    try:
+        os.kill(process_id, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+class StoppedRunTest(unittest.TestCase):
+    """A run that is stopped with SIGTERM still deletes its temporary project. No model calls: a fake claude waits."""
+
+    def test_stopped_run_deletes_its_project(self) -> None:
+        temp_root = Path(tempfile.mkdtemp())
+        fake = temp_root / "claude"
+        pid_file = temp_root / "session.pid"
+        fake.write_text(f'#!/bin/sh\n[ "$1" = --version ] && exit 0\necho $$ > "{pid_file}"\nexec sleep 60\n', encoding="utf-8")
+        fake.chmod(0o755)
+        environment = dict(os.environ, CLAUDE_BIN=str(fake), TMPDIR=str(temp_root))
+        try:
+            runner = subprocess.Popen([sys.executable, "-I", str(RUNNER_PATH), "--case", "T10-no-skill"],
+                                      env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+            # Wait until the fake session starts. The project build runs setup/install.py first.
+            deadline = time.monotonic() + 60
+            while not pid_file.exists() and time.monotonic() < deadline:
+                time.sleep(0.2)
+            self.assertTrue(pid_file.exists(), "the session did not start")
+            self.assertTrue(list(temp_root.glob(f"{RUNNER.TEMP_PREFIX}*")), "the run made no temporary project")
+            runner.send_signal(signal.SIGTERM)
+            runner.wait(timeout=60)
+            self.assertEqual(list(temp_root.glob(f"{RUNNER.TEMP_PREFIX}*")), [])
+            session = int(pid_file.read_text(encoding="utf-8"))
+            time.sleep(0.5)
+            self.assertFalse(process_exists(session), "the session process is still running")
+        finally:
+            shutil.rmtree(temp_root, ignore_errors=True)
+
+
+class BuildProjectTest(unittest.TestCase):
+    """The runner builds a temporary project with setup/install.py, and checks the build before any model call."""
+
+    def test_project_has_skills_and_agents(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        try:
+            RUNNER.build_project(folder)
+            self.assertTrue((folder / ".claude" / "skills" / "docs-tasks" / "SKILL.md").is_file())
+            self.assertTrue((folder / ".agents" / "skills" / "docs-tasks" / "SKILL.md").is_file())
+            self.assertTrue((folder / ".claude" / "agents" / "reviewer.md").is_file())
+            self.assertTrue((folder / ".codex" / "agents" / "reviewer.toml").is_file())
+            self.assertTrue((folder / "docs" / "features" / "DEMO-001-task-history" / "DEMO-001-REQ.md").is_file())
+        finally:
+            shutil.rmtree(folder)
+
+    def test_setup_check_finds_a_case_skill_that_is_not_installed(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        try:
+            RUNNER.build_project(folder)
+            cases = RUNNER.select_cases(arguments(all_cases=True), [])
+            self.assertEqual(RUNNER.check_setup(folder, cases, {}), [])
+            problems = RUNNER.check_setup(folder, [{"id": "X01", "expect": ["swift"]}], {})
+            self.assertIn("X01: skill swift is not installed", "\n".join(problems))
+        finally:
+            shutil.rmtree(folder)
+
+
+if __name__ == "__main__":
+    unittest.main()

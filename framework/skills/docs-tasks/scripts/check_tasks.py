@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Check task maps and task files for the facts that a developer needs to start coding.
+
+Usage: check_tasks.py <docs-folder> [--root <repository root>]
+
+For each feature folder in <docs-folder>/features:
+- A task file in tasks/ has a correct name, title, status, and each section.
+- Covers, Automates, and Depends on point to real IDs.
+- Each covered requirement's text is copied into the task.
+- Each acceptance test gives exact values.
+- Each path in Current state and Changes exists, or is marked "(new)" or "added by <task ID>".
+- No word hides a missing fact, such as "applicable" or "as needed".
+- The map lists each task, and the tasks cover each requirement.
+- The same text is not copied into 3 or more task files.
+
+A problem in a Draft task is a warning. In a Ready, In progress, or Done task it is a failure.
+
+Exit codes: 0 = no failures, 1 = failures, 2 = no features folder.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+import re
+import sys
+
+FEATURE_ID = r"[A-Z][A-Z0-9]*-\d{3}"
+FOLDER = re.compile(rf"^({FEATURE_ID})-[a-z0-9]+(?:-[a-z0-9]+)*$")
+TASK_FILE = re.compile(rf"^({FEATURE_ID}-T\d{{2,}})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+TASK_ID = re.compile(rf"{FEATURE_ID}-T\d{{2,}}")
+ITEM = re.compile(rf"^\*\*({FEATURE_ID}-[RQ]\d{{2,}})\*\*(.*)$")
+FIELD = re.compile(r"^\*\*([A-Za-z ]+):\*\*\s*(.*)$")
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+CODE_SPAN = re.compile(r"`([^`]+)`")
+QUOTED = re.compile(r"\"[^\"]*\"")
+NUMBERED = re.compile(r"^\d+\.\s")
+MINUTES = re.compile(r"(\d+)\s*min")
+
+STATUSES = ("Draft", "Ready", "In progress", "Done", "Retired")
+STRICT = ("Ready", "In progress", "Done")
+SECTIONS = ("Goal", "Requirements", "Current state", "Changes", "Data and examples",
+            "Errors", "Acceptance tests", "Not in this task", "Questions")
+MAX_MINUTES = 60
+MAX_TESTS = 4
+REPEAT_FILES = 3
+REPEAT_MIN_LENGTH = 40
+
+# Each pattern means that the author did not write the fact. See references/write.md.
+VAGUE = re.compile(
+    r"\b(applicable|relevant|appropriate|as needed|if needed|where needed|necessary|"
+    r"ordinary|proper|suitable|etc\.?|the approved|confirm\b.*\bbefore coding)\b",
+    re.IGNORECASE,
+)
+
+
+@dataclass
+class Task:
+    """One task file: header fields, sections, and its path."""
+
+    path: Path
+    tid: str
+    title: str = ""
+    fields: dict[str, str] = field(default_factory=dict)
+    sections: dict[str, list[tuple[int, str]]] = field(default_factory=dict)
+    prose: list[tuple[int, str]] = field(default_factory=list)
+
+    @property
+    def status(self) -> str:
+        """Returns the status field."""
+        return self.fields.get("Status", "")
+
+    @property
+    def strict(self) -> bool:
+        """A task that a developer can start, or has started, must pass each check."""
+        return self.status in STRICT
+
+
+# Collects failures and warnings for the summary.
+class Report:
+    """Collects failures and warnings."""
+
+    # Start with empty lists.
+    def __init__(self) -> None:
+        self.failures: list[str] = []
+        self.warnings: list[str] = []
+
+    # Record one finding.
+    def add(self, failed: bool, where: object, message: str) -> None:
+        """Records one finding as a failure or a warning."""
+        (self.failures if failed else self.warnings).append(f"{where}: {message}")
+
+
+# Read the bold item IDs of one REQ or QA document, with their text.
+def read_items(path: Path) -> dict[str, str]:
+    """Returns item ID -> text for each **ID** line."""
+    if not path.is_file():
+        return {}
+    items = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = ITEM.match(line)
+        if match:
+            items[match.group(1)] = match.group(2)
+    return items
+
+
+# Read one task file into header fields, sections, and prose lines.
+def parse_task(path: Path, tid: str) -> Task:
+    """Splits the task file. Prose lines exclude fenced code, so code examples are not checked as text."""
+    task = Task(path, tid)
+    section = ""
+    fence = ""
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        marker = line.strip()[:3]
+        if marker in ("```", "~~~"):
+            fence = "" if fence == marker else (fence or marker)
+            continue
+        if fence:
+            continue
+        if line.startswith("# ") and not task.title:
+            task.title = line[2:].strip()
+        elif line.startswith("## "):
+            section = line[3:].strip()
+            task.sections.setdefault(section, [])
+        elif not section and FIELD.match(line):
+            name, value = FIELD.match(line).groups()
+            task.fields[name] = value.strip()
+        elif section and line.strip():
+            task.sections[section].append((number, line))
+            task.prose.append((number, line))
+    return task
+
+
+# Check the title, status, header fields, and section list of one task.
+def check_header(task: Task, report: Report) -> None:
+    """Checks the parts of the task that do not depend on other documents."""
+    if not task.title.startswith(f"{task.tid}:"):
+        report.add(True, task.path, f"title must start with \"{task.tid}:\"")
+    if task.status not in STATUSES:
+        report.add(True, task.path, f"status must be one of {', '.join(STATUSES)}")
+    for name in SECTIONS:
+        if name not in task.sections:
+            report.add(True, task.path, f"no \"## {name}\" section")
+        elif not task.sections[name]:
+            report.add(task.strict, task.path, f"\"## {name}\" is empty")
+    minutes = MINUTES.search(task.fields.get("Estimate", ""))
+    if minutes is None:
+        report.add(task.strict, task.path, "no **Estimate:** in minutes")
+    elif int(minutes.group(1)) > MAX_MINUTES:
+        report.add(False, task.path, f"estimate is {minutes.group(1)} min; split the task by result")
+    if task.strict and not DATE.search(task.fields.get("Ready check", "")):
+        report.add(True, task.path, f"status is {task.status} but **Ready check:** has no reader and date")
+    questions = " ".join(text.strip() for _, text in task.sections.get("Questions", []))
+    if task.strict and questions != "None.":
+        report.add(True, task.path, f"status is {task.status} but **Questions** is not \"None.\"")
+
+
+# Check that Covers, Automates, and Depends on point to real IDs, and that the requirement text is copied.
+def check_links(task: Task, requirements: dict[str, str], cases: dict[str, str],
+                task_ids: set[str], report: Report) -> None:
+    """Checks the task's links to the REQ, the QA document, and other tasks."""
+    covers = re.findall(rf"{FEATURE_ID}-R\d{{2,}}", task.fields.get("Covers", ""))
+    if not covers:
+        report.add(True, task.path, "**Covers:** lists no requirement ID")
+    copied = " ".join(text for _, text in task.sections.get("Requirements", []))
+    for rid in covers:
+        if rid not in requirements:
+            report.add(True, task.path, f"covers {rid}, which is not in the REQ")
+        elif rid not in copied:
+            report.add(task.strict, task.path, f"copy the text of {rid} into \"## Requirements\"")
+    for qid in re.findall(rf"{FEATURE_ID}-Q\d{{2,}}", task.fields.get("Automates", "")):
+        if qid not in cases:
+            report.add(True, task.path, f"automates {qid}, which is not in the QA document")
+    for dep in TASK_ID.findall(task.fields.get("Depends on", "")):
+        if dep not in task_ids:
+            report.add(True, task.path, f"depends on {dep}, which is not in the task map")
+
+
+# Check that each acceptance test has a Then line with an exact value.
+def check_tests(task: Task, report: Report) -> None:
+    """A value is a code span, a number, or a quoted string."""
+    tests: list[list[tuple[int, str]]] = []
+    for number, line in task.sections.get("Acceptance tests", []):
+        if NUMBERED.match(line):
+            tests.append([(number, line)])
+        elif tests:
+            tests[-1].append((number, line))
+    if not tests:
+        report.add(task.strict, task.path, "\"## Acceptance tests\" has no numbered test")
+        return
+    if len(tests) > MAX_TESTS:
+        report.add(False, task.path, f"{len(tests)} acceptance tests; more than {MAX_TESTS} means the task does too much")
+    for test in tests:
+        number = test[0][0]
+        then = [text for _, text in test if "Then:" in text]
+        if not then:
+            report.add(task.strict, f"{task.path}:{number}", "test has no \"Then:\" line")
+        elif not any(re.search(r"`|\d|\"", text.split("Then:", 1)[1]) for text in then):
+            report.add(task.strict, f"{task.path}:{number}", "\"Then:\" has no exact value: give a number, a quoted text, or a code value")
+
+
+# Check that each repository path in Current state and Changes exists.
+def check_paths(task: Task, root: Path, report: Report) -> None:
+    """A path is a code span with a slash and no space. Routes start with a slash and are skipped."""
+    for name in ("Current state", "Changes"):
+        for number, line in task.sections.get(name, []):
+            if "(new)" in line or re.search(r"added by " + TASK_ID.pattern, line):
+                continue
+            for span in CODE_SPAN.findall(line):
+                if "/" not in span or " " in span or span.startswith("/") or "://" in span or "(" in span:
+                    continue
+                if not (root / span.split("::")[0]).exists():
+                    report.add(task.strict, f"{task.path}:{number}",
+                               f"path {span} does not exist; mark it \"(new)\" or \"added by <task ID>\"")
+
+
+# Check for words that hide a missing fact. Code spans and quoted text are skipped.
+def check_vague(task: Task, report: Report) -> None:
+    """Reports each vague word once per line."""
+    for number, line in task.prose:
+        text = QUOTED.sub("", CODE_SPAN.sub("", line))
+        match = VAGUE.search(text)
+        if match:
+            report.add(task.strict, f"{task.path}:{number}",
+                       f"\"{match.group(0)}\" hides a fact; write the list, the path, or the condition")
+
+
+# Check one feature's task map and task files.
+def check_feature(folder: Path, fid: str, root: Path, report: Report) -> list[Task]:
+    """Returns the tasks of the feature, for the repeated-text check."""
+    tasks_dir = folder / "tasks"
+    map_path = folder / f"{fid}-TASKS.md"
+    if not tasks_dir.is_dir() and not map_path.is_file():
+        return []
+    if not map_path.is_file():
+        report.add(True, folder, f"tasks/ exists but there is no {fid}-TASKS.md map")
+        return []
+
+    # Read the map, the REQ, and the QA document.
+    map_text = map_path.read_text(encoding="utf-8")
+    map_approved = bool(re.search(r"^\*\*Status:\*\*\s*(Approved|Done)", map_text, re.M))
+    map_ids = set(TASK_ID.findall(map_text))
+    requirements = read_items(folder / f"{fid}-REQ.md")
+    cases = read_items(folder / f"{fid}-QA.md")
+
+    # Read and check each task file.
+    tasks: list[Task] = []
+    for path in sorted(tasks_dir.glob("*.md")) if tasks_dir.is_dir() else []:
+        name = TASK_FILE.match(path.name)
+        if not name or not name.group(1).startswith(fid + "-"):
+            report.add(True, path, f"file name must be {fid}-T<NN>-<description>.md")
+            continue
+        task = parse_task(path, name.group(1))
+        tasks.append(task)
+        if task.tid not in map_ids:
+            report.add(True, path, f"{task.tid} is not in {map_path.name}")
+        if task.strict and not map_approved:
+            report.add(True, path, f"status is {task.status} but the task map is not Approved")
+        check_header(task, report)
+        check_links(task, requirements, cases, map_ids, report)
+        check_tests(task, report)
+        check_paths(task, root, report)
+        check_vague(task, report)
+
+    # Each requirement that is not retired is covered by the map.
+    for rid, text in requirements.items():
+        if "-R" in rid and "[retired]" not in text and rid not in map_text:
+            report.add(map_approved, map_path, f"no task covers {rid}")
+    return tasks
+
+
+# Find prose lines that 3 or more task files share. Shared rules go in AGENTS.md.
+def check_repeats(tasks: list[Task], report: Report) -> None:
+    """Reports each repeated line once."""
+    files: dict[str, set[Path]] = defaultdict(set)
+    for task in tasks:
+        for _, line in task.prose:
+            text = line.strip()
+            if len(text) >= REPEAT_MIN_LENGTH and not text.startswith(("|", "**")):
+                files[text].add(task.path)
+    for text, paths in files.items():
+        if len(paths) >= REPEAT_FILES:
+            report.add(False, f"{len(paths)} task files", f"same text; move it to AGENTS.md: {text[:60]}")
+
+
+# Read the arguments, run the checks, and print the summary.
+def main() -> int:
+    """Checks the task documents and prints the findings."""
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("docs", nargs="?", default="docs")
+    parser.add_argument("--root", default=".", help="repository root, for path checks")
+    args = parser.parse_args()
+    features_dir = Path(args.docs) / "features"
+    if not features_dir.is_dir():
+        print(f"TASKS: no folder {features_dir}", file=sys.stderr)
+        return 2
+
+    report = Report()
+    tasks: list[Task] = []
+    for folder in sorted(p for p in features_dir.iterdir() if p.is_dir()):
+        match = FOLDER.match(folder.name)
+        if match:
+            tasks += check_feature(folder, match.group(1), Path(args.root), report)
+    check_repeats(tasks, report)
+
+    for failure in report.failures:
+        print(f"FAIL {failure}", file=sys.stderr)
+    for warning in report.warnings:
+        print(f"WARN {warning}", file=sys.stderr)
+    print(f"TASKS: {len(tasks)} tasks; {len(report.failures)} failures; {len(report.warnings)} warnings.")
+    return 1 if report.failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

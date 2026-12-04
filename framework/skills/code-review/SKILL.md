@@ -24,7 +24,7 @@ This skill gives the procedure, the general checks, and the report format.
 1. Get the diff: `git diff <base>...HEAD`, or the pull request. List the changed files.
 2. Find the feature documents. Read the REQ, if the change has one. Note the requirement IDs.
 3. Find the technology skills for the changed files. Use the most specific skill first, such as `wordpress` before `php`.
-4. Read each skill's `references/review.md` and the "Security review checks" section of its `references/security.md`.
+4. Read each skill's `references/review.md` and the "Security review checks" section of its `references/security.md`. When the change touches data, requests, jobs, errors, or logs, also read the `performance` and `logging` skills' `references/review.md`.
 5. Read [references/general.md](references/general.md). Apply the checks that fit the change.
 6. Run the `preflight` skill's script. When a required tool is missing, stop the checks that need it. Ask the project owner to install it. Do not install it yourself.
 7. Run the checks that each technology skill names: formatter, linter, static analyzer, structure checker, and tests. Record each command and exit code.

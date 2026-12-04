@@ -1,0 +1,22 @@
+<!-- Page banner: below the site header, above the page title. See references/banner.md.
+     data-banner-id changes for each new message, so a closed banner shows again for a new message. -->
+
+<!-- Info banner: the user can close it. -->
+<section class="banner banner--info" aria-labelledby="banner-title" data-banner-id="maintenance-2026-12-12">
+    <p class="banner__text">
+        <strong id="banner-title">Planned maintenance:</strong>
+        The site is read-only on 12 December from 20:00 to 22:00 UTC. Save your work before 20:00.
+    </p>
+    <button type="button" class="banner__close" aria-label="Dismiss maintenance message">&times;</button>
+</section>
+
+<!-- Warning banner: it stays until the problem ends. It has no close button. -->
+<section class="banner banner--warning" aria-labelledby="banner-warning-title">
+    <p class="banner__text">
+        <strong id="banner-warning-title">Warning:</strong>
+        Payments are delayed. Orders are saved, and we will charge them when the service is back.
+        <a href="/status">Service status</a>
+    </p>
+</section>
+
+<script type="module" src="./banner.js"></script>
