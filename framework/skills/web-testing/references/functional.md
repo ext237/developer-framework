@@ -9,6 +9,10 @@
 3. Set `baseURL` in `playwright.config.ts` to the local site, such as `http://localhost:8888`.
 4. Turn on traces for failed tests: `use: { trace: 'retain-on-failure' }`.
 5. Add `test-results/` and `playwright-report/` to `.gitignore`.
+6. Copy the report of each test run into its run folder in `.agents/runs/`. The `definition-of-done` skill gives the layout.
+7. Set `baseURL` to a local or test site. Use a production site only for read-only smoke tests, with the owner's approval.
+8. Install only the browsers that the project tests: `npx playwright install chromium`.
+9. Check the setup once: add a test that must fail, and run it. It must fail. Then delete it.
 
 ## Write each test
 
@@ -19,6 +23,8 @@
 5. Log in once per role with a setup project and saved storage state. Do not log in through the form in each test.
 6. Test the denied user too. Check the refusal message and that the data did not change.
 7. Keep test data synthetic. Give it a unique marker value, so a test can find a leak.
+8. After a partial page update, test the content, the focus, and the browser history. Also test an error from the server.
+9. Test what the browser keeps after logout: no protected page shows with the Back button.
 
 Example:
 

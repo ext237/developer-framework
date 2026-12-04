@@ -39,6 +39,8 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 
 ## Results
 
-| Case | Date | Commit | Result | Evidence |
-| --- | --- | --- | --- | --- |
-| PROJ-000-S01 | YYYY-MM-DD | `abc1234` | NOT RUN | Link |
+One row for each run of each case. Add new rows at the end. The `definition-of-done` skill explains the cleanup and the reviews.
+
+| Case | Date | Commit | Result | Duration | Run | Defect |
+| --- | --- | --- | --- | --- | --- | --- |
+| PROJ-000-S01 | YYYY-MM-DD | `abc1234` | NOT RUN | 0.0 s | `.agents/runs/[folder]` | None |

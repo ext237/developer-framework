@@ -10,6 +10,7 @@ description: Ready-made, accessible interface components with HTML, CSS, JavaScr
 Each component has a reference file with the rules, and an `assets/<component>/` folder with the files to copy.
 The components use the `html`, `css`, and `javascript` skills. Those rules apply to each component.
 For visual design, motion, navigation, charts, and hierarchies, use the `ui-design`, `ui-motion`, `ui-navigation`, `ui-charts`, and `ui-hierarchy` skills.
+For toasts, page banners, and the notification bell, use the `ui-notifications` skill.
 
 ## Components
 

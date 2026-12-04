@@ -1,0 +1,42 @@
+# Plan the tasks
+
+**Goal:** a list of small tasks, in order, that build the whole feature. Each task gives a result that a test can show.
+
+Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>-TASKS.md` in the feature folder.
+
+## Before you plan
+
+1. Read the REQ, the QA cases, and the SEC cases of the feature.
+2. Find each requirement that has no exact value: a field name, a limit, a message, or a permission. Add an open item to the REQ for each. Do not plan around a gap.
+3. Read the code that the feature touches. Find the models, services, routes, screens, and tests that exist now.
+4. Write down the project facts that the tasks use: the folders, the test command, and the names of base classes.
+
+## Split the feature
+
+1. Make the first task the thinnest path that works from end to end. For example: save one change, and read it back.
+2. Make each next task add one result to that path. For example: a second field type, an error case, or a screen.
+3. Each task gives one result that a test can show. Examples: a route answers, a row is saved, a screen shows a value.
+4. A task with no test of its own is not a task. Merge it into the task that uses it.
+5. Aim for 60 minutes of human coding. A developer who knows the project does the estimate.
+6. Split a task that is larger. Split by result, such as "the success path" and "the error path". Do not split by layer.
+7. Give each task 1 to 4 acceptance tests.
+8. When a feature needs more than 15 tasks, split the feature in the REQ.
+9. Each requirement goes in one or more tasks. Each task covers one or more requirements.
+10. Put each task after the tasks that it uses.
+
+## Write the map
+
+1. Write one row for each task: ID, title, result, covers, depends on, estimate, and status.
+2. Write the result as a test result: "`GET /tasks/7/history` returns the 2 changes." Not: "History endpoint."
+3. Under **Not in this feature**, list the work that a reader can expect, but that the feature does not include.
+4. Ask a person to approve the map. Record the name and the date on the `**Approved by:**` line.
+5. After approval, write the task files. Use [write.md](write.md).
+
+## Write the task files in steps
+
+A task file must give exact names and paths. Those names come from the code of the tasks before it.
+
+1. Write the files for the first tasks, 3 or fewer.
+2. When a task is Done, read its code. Then write the next task file.
+3. When the code differs from the map, update the map and the later task files. Record the reason in **Changes**.
+4. Do not write all the task files at the start. Files written too early hold guesses, and a developer cannot code from guesses.

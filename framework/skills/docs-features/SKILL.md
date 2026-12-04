@@ -19,6 +19,8 @@ docs/
             JAMES-001-QA.md   Test cases for people or automated tests.
             JAMES-001-SEC.md  Security test cases.
             JAMES-001-UX.md   Optional: flows, screen states, accessibility notes.
+            JAMES-001-TASKS.md  Task map. The `docs-tasks` skill.
+            tasks/            One file for each coding task.
             (other files)     Optional: mockups, sample data, evidence.
 ```
 
@@ -36,6 +38,7 @@ docs/
 | QA | Q | `JAMES-001-Q07` | Yes, before the REQ status is Approved |
 | SEC | S | `JAMES-001-S02` | Yes, when a requirement has the `[security]` tag |
 | UX | U | `JAMES-001-U01` | No |
+| TASKS | T | `JAMES-001-T02` | Yes, before development starts. The `docs-tasks` skill has the rules. |
 
 6. Never renumber or reuse an item ID. Mark a removed item `[retired]` and keep it in the document.
 
@@ -77,6 +80,8 @@ Write all feature documents with the `asd-ste100` skill.
 Give the agent the feature folder path and its goal. For example:
 
 > Read `docs/features/JAMES-001-tenant-export/`. Start with `JAMES-001-REQ.md`. Build the requirements. Make the QA and SEC cases pass.
+
+For a feature that needs more than one hour of coding, split it into tasks with the `docs-tasks` skill. Then hand over one task at a time.
 
 Add this line to the project's `AGENTS.md`:
 

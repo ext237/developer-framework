@@ -1,0 +1,39 @@
+{
+    "answers": {
+        "project_name": "Tasklog",
+        "project_code": "DEMO",
+        "runtimes": [
+            "claude",
+            "codex"
+        ],
+        "languages": [
+            "python"
+        ],
+        "frameworks": [],
+        "interfaces": [
+            "web"
+        ],
+        "features": [
+            "project-docs"
+        ],
+        "chart_level": "",
+        "extra_skills": [],
+        "exclude_skills": [],
+        "owners": {
+            "merge": "the owner",
+            "release": "the owner"
+        },
+        "branch_protection": "written-rule-only",
+        "git_tracks": {
+            "features": true,
+            "security_docs": true,
+            "project": true,
+            "defects": true,
+            "incidents": false
+        },
+        "keep_test_runs": false,
+        "pre_commit_hook": false,
+        "editorconfig": false,
+        "gitattributes": false
+    }
+}

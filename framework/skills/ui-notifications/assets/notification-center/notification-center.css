@@ -1,0 +1,112 @@
+/* Notification bell and panel. The badge styles come from the ui-components badge.
+   See references/notification-center.md. */
+
+.notification-center {
+    position: relative;
+}
+
+/* Bell button: large enough to select, with the badge on its corner. */
+.notification-center__button {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-block-size: var(--target-min, 44px);
+    min-inline-size: var(--target-min, 44px);
+}
+
+.notification-center__icon {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    fill: currentColor;
+}
+
+.notification-center__badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+}
+
+.notification-center__button[data-count="0"] .notification-center__badge {
+    display: none;
+}
+
+/* Panel: below the bell, at the inline end, above the page content. */
+.notification-center__panel {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    z-index: var(--layer-dropdown, 100);
+    inline-size: min(24rem, calc(100vw - 2 * var(--space-4, 1rem)));
+    max-block-size: 70vh;
+    overflow-y: auto;
+    padding: var(--space-3, 0.75rem);
+    border: 1px solid var(--color-border, #8a8a8a);
+    border-radius: var(--radius-md, 6px);
+    background: var(--color-surface-overlay, #fff);
+    box-shadow: var(--shadow-3, 0 4px 12px rgb(0 0 0 / 0.2));
+}
+
+.notification-center__heading {
+    margin: 0 0 var(--space-2, 0.5rem);
+    font-size: var(--text-md, 1rem);
+}
+
+.notification-center__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Item: the link fills the row. Unread items have a dot and a hidden word. */
+.notification-center__item {
+    display: grid;
+    gap: var(--space-1, 0.25rem);
+    padding: var(--space-2, 0.5rem) var(--space-2, 0.5rem) var(--space-2, 0.5rem) var(--space-6, 1.5rem);
+    border-block-end: 1px solid var(--color-border, #8a8a8a);
+}
+
+.notification-center__item--unread {
+    position: relative;
+    font-weight: var(--weight-bold, 700);
+}
+
+.notification-center__item--unread::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--space-2, 0.5rem);
+    inset-block-start: 1em;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-accent, #0b5cad);
+}
+
+.notification-center__item time {
+    color: var(--color-muted, #5f5f5f);
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: normal;
+}
+
+.notification-center__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3, 0.75rem);
+    margin-block-start: var(--space-3, 0.75rem);
+}
+
+.notification-center :focus-visible {
+    outline: var(--focus-ring, 2px solid var(--color-focus, #0b5cad));
+    outline-offset: 2px;
+}
+
+/* Narrow screens: the panel uses the full width. */
+@media (max-width: 30rem) {
+    .notification-center {
+        position: static;
+    }
+
+    .notification-center__panel {
+        inset-inline: 0;
+        inline-size: auto;
+    }
+}

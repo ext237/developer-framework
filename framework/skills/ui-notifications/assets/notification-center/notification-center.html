@@ -1,0 +1,43 @@
+<!-- Notification bell and panel, in the site header. See references/notification-center.md.
+     The panel follows the button in the DOM, so the next Tab moves into the panel.
+     The server writes the count, the items, and the button name. -->
+<div class="notification-center">
+    <button type="button" class="notification-center__button"
+            aria-expanded="false" aria-controls="notification-panel"
+            aria-label="Notifications, 3 unread" data-count="3">
+        <svg class="notification-center__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/>
+        </svg>
+        <span class="badge notification-center__badge" aria-hidden="true">3</span>
+    </button>
+
+    <section id="notification-panel" class="notification-center__panel"
+             aria-labelledby="notification-heading" hidden>
+        <h2 id="notification-heading" class="notification-center__heading">Notifications</h2>
+
+        <ul class="notification-center__list">
+            <li class="notification-center__item notification-center__item--unread">
+                <a href="/tasks/482">
+                    <span class="visually-hidden">Unread:</span>
+                    Sam assigned you task 482, "Update the price list".
+                </a>
+                <time datetime="2026-12-03T09:12">9:12</time>
+            </li>
+            <li class="notification-center__item">
+                <a href="/orders/1190#comment-7">Alex replied to your comment on order 1190.</a>
+                <time datetime="2026-12-02T16:40">Yesterday</time>
+            </li>
+        </ul>
+
+        <!-- Empty state: the script shows it when the list has no items. -->
+        <p class="notification-center__empty" hidden>No notifications.</p>
+
+        <div class="notification-center__footer">
+            <button type="button" class="notification-center__mark-read">Mark all as read</button>
+            <a href="/notifications">View all notifications</a>
+            <a href="/settings/notifications">Notification settings</a>
+        </div>
+    </section>
+</div>
+
+<script type="module" src="./notification-center.js"></script>

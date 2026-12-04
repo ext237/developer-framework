@@ -1,0 +1,5 @@
+# Leave these folders out of GitHub zip downloads and release archives. A Git clone still includes them.
+# maintenance/: for maintainers of this repository only.
+# setup/: the agent runs setup from this repository. A project does not need setup/ in its own files.
+maintenance/ export-ignore
+setup/ export-ignore

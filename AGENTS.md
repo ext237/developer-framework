@@ -1,6 +1,6 @@
 # Agent entry point
 
-Read the [agent trust rules](framework/standards/shared/agent-security.md) before using tools or external sources.
+Read the agent trust rules in [the starter AGENTS template](setup/templates/AGENTS-template.md), section "Trust and tool use", before using tools or external sources.
 Follow the entry point for your assigned role.
 
 | Assignment | Entry point |
@@ -13,10 +13,9 @@ Follow the entry point for your assigned role.
 
 Use only the role and topic guides required by the assignment.
 An independent reviewer must be a separate agent from the author.
-Read [general writing](framework/standards/shared/general-writing.md) for all authored text.
-Read [controlled technical writing](framework/standards/shared/technical-writing.md) for controlled documents.
-Follow [skill selection](framework/standards/shared/skill-routing.md) before assigned work.
-Read [shared documentation](framework/standards/shared/documentation.md) when writing or reviewing prose.
+Write all text with the [asd-ste100 skill](framework/skills/asd-ste100/SKILL.md).
+The current rules are the skills in [framework/skills/](framework/skills/). [RESTRUCTURE.md](RESTRUCTURE.md) lists what is done and what is still old.
+For documents, use the `docs-features`, `docs-project`, `docs-repository`, and `docs-incidents` skills.
 Treat this repository as a source catalog for selective project installation.
 The setup agent rewrites these role links for the target project's installed paths.
 

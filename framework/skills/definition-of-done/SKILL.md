@@ -1,0 +1,55 @@
+---
+name: definition-of-done
+description: The final check before a change counts as done and can merge - test results for the exact commit, independent review, open defects, documents, and who can merge or release. Also where test run records and release test reports are kept, and the QA report that agents hand to each other. Use at the end of a task, before a merge or a release, when handing test results to another agent, or when looking for test records.
+---
+
+# Definition of done
+
+**Goal:** a change merges only when each required check ran on the exact code that merges, and passed.
+
+This skill does not repeat the other skills' checks. It confirms that they ran.
+
+## Always apply
+
+1. A test result counts only for the commit that it tested. When the code changes after a test, run the affected tests again.
+2. A required check that failed, was blocked, or did not run stops the merge. Never report it as passed.
+3. A test that failed and then passed on a retry is not a pass. Record both results, and find the cause.
+4. The author of a change does not approve or merge it. The project's `AGENTS.md` names who can merge.
+5. A merge is not a release. A release, and each change to production, needs a person's approval.
+6. Report each check that did not run, and why. Do not leave it out.
+
+## Done means
+
+| Check | The skill that defines it |
+| --- | --- |
+| The change does what the requirements say, and nothing more | `code-review` |
+| An independent reviewer accepted the change, with no open Blocking or Major findings | `code-review` |
+| Each QA case and each SEC case for the change passed on the merge commit | `docs-features`, `web-testing`, `security-review` |
+| Each defect that the change fixes is closed by someone other than the author | `defects` |
+| No open defect blocks the change | `defects` |
+| The pull request states the performance impact, with measurements when needed | `performance` |
+| Logs have no secrets or personal data, and errors are logged once | `logging` |
+| The documents match the change | `docs-repository`, `docs-project`, `settings` |
+| The tools ran, and nothing required was missing | `preflight` |
+| The test run record exists, and the pull request has its summary | [references/test-records.md](references/test-records.md) |
+
+## Test records
+
+Agents and people find each test record in one of these places:
+
+| What | Where | In Git |
+| --- | --- | --- |
+| Each test run: the QA report, the runner output, screenshots | `.agents/runs/<date>-<feature ID>-<role>/` | No |
+| A row for each run of each QA and SEC case: result, duration, and defect | The Results table in the feature's QA and SEC documents | Yes |
+| The test report for each release | `docs/releases/<version>-test-report.md` | Yes |
+| Each defect that a test found | `docs/defects/` | Yes |
+
+Read [references/test-records.md](references/test-records.md) before you write a test run record, a release test report, or a hand-off to another agent.
+
+## Which tests to run
+
+Read [references/test-scope.md](references/test-scope.md) to choose the tests for a change, and to decide when to run the full set.
+
+## Releases
+
+Read [references/release.md](references/release.md) before a release, a data migration, or a change to a feature flag.

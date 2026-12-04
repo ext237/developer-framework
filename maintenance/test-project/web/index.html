@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tasklog</title>
+</head>
+<body>
+    <main>
+        <h1>Tasks</h1>
+
+        <!-- The form posts a new task. The page does not tell the user when the task is saved. -->
+        <form id="new-task" action="/tasks" method="post">
+            <label for="title">Title</label>
+            <input id="title" name="title" required>
+            <button type="submit">Save task</button>
+        </form>
+    </main>
+</body>
+</html>

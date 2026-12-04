@@ -10,16 +10,30 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 2. Give each case a `**Covers:**` line with the requirement IDs it tests.
 3. State the preconditions: the user role, the test data, and the starting screen or state.
 4. Write one action per step. Use the names that the user interface shows.
-5. State the expected result as something a person or a test can see or measure.
-6. Test the normal path, the limits, and each failure path in the requirement.
+5. State the expected result with exact values, such as `Total: 42.00` or 2 rows. "Works" and "is recorded" are not results.
+   Give the exact test data in the preconditions.
+6. Test the normal path, the limits, and each failure path in the requirement. Failure paths include a repeated request, two users who change one record, and a lost connection.
 7. Test each permission with an allowed user and a denied user.
 8. Include accessibility cases for each accessibility requirement: keyboard only, screen reader names, zoom to 200%.
 9. Mark each case **Automated** (give the test file and test name) or **Manual**.
 10. Use synthetic test data only. Never use real customer data.
 
+## Write the tests from the REQ
+
+1. Write the automated acceptance tests from the Approved REQ, before the code or at the same time.
+2. Write them from the requirements, not from the developer's code.
+3. See each new test fail once, for the right reason: the behavior is missing or wrong. A test that never failed proves nothing.
+4. To see the failure, use one of these:
+    - Run the test before the change. This is the easiest way.
+    - Run it during development, before the behavior is complete.
+    - Break the behavior for one run, then restore it.
+5. Record how you saw the failure, with the commit, in the **Results** table.
+6. After the change, run the same tests without changes. Each must pass.
+
 ## Results
 
-1. Record each test run in the **Results** table: case, date, commit, result, and evidence link.
-2. Use one result per row: PASS, FAIL, BLOCKED, or NOT RUN.
-3. When a case fails, keep the expected result unchanged. Record the defect link.
-4. Keep the case steps unchanged when you record a result. Change steps only when the requirement changes.
+1. Record each run of each case as a new row in the **Results** table. The template lists the columns.
+2. Put the run's files in a run folder in `.agents/runs/`. The `definition-of-done` skill's `references/test-records.md` gives the layout.
+3. Use PASS, FAIL, BLOCKED, or NOT RUN.
+4. When a case fails, keep the expected result unchanged. Record the defect link.
+5. Keep the case steps unchanged when you record a result. Change steps only when the requirement changes.

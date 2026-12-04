@@ -16,12 +16,23 @@ Apply each check that fits the change. Technology skills add their own checks in
 - Each name says what the code does. No new `utils`, `helpers`, or `common` file holds unrelated code.
 - No logic is copied in two places. A shared rule has one home.
 - Errors are handled or passed up. No error is caught and ignored without a comment that says why.
+- Each name follows the `code-design` names rules. No public name changed without approval.
+- The code says what happens for wrong, missing, denied, out-of-date, and repeated input. No failed operation reports success.
+- Writes that must succeed together are in one transaction. An operation that can be sent twice is safe to repeat.
+- The change adds no second system for permissions, logging, settings, scheduled jobs, or interface components.
+- New files and folders follow the `code-design` files rules. No generated file was edited by hand. No unrelated file was moved, renamed, or reformatted.
+- The formatter and the linter ran in check mode with the repository settings. No warning was turned off without a reason.
+- Each class, module, and file has one job. A file that collected a second job is a finding, whatever its length.
+- A fix changes the cause, not only the symptom. Use the `defects` skill.
+- A fix adds a guard only when the contract allows the case. Guards: a null check, a default value, an empty `catch`, a retry, or an early return. Report each other guard as a symptom patch.
 
 ## Tests
 
 - New behavior has a test. A fixed defect has a test that fails before the fix.
 - Tests check results, not only that the code runs without an error.
-- No test was deleted, skipped, or weakened to make the change pass.
+- No test was deleted, skipped, or weakened to make the change pass. A changed expected result has approval from someone other than the author.
+- No test passes only on a retry. A flaky test is a defect, not a pass.
+- Tests use no fixed waits, and no shared data that another test changes.
 - The test run used the reviewed commit.
 
 ## Comments and documents

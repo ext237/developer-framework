@@ -1,4 +1,17 @@
-"""Test the preflight script with temporary skills and projects."""
+"""Tests for the preflight script.
+
+THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
+
+This test file checks that the preflight script still finds missing tools correctly.
+The preflight script is framework/skills/preflight/scripts/preflight.py. Projects run the preflight script
+before work starts, to find the tools that are not installed.
+
+How to run this test file:
+    Run this test file before each merge of the developer-framework repository.
+
+    Run this test file only:  python3 -I maintenance/tests/test_preflight.py
+    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+"""
 
 from __future__ import annotations
 

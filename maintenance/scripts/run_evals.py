@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+"""Run the evaluation cases: check which skills real Claude Code and Codex sessions load.
+
+THIS SCRIPT IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this script.
+
+This script finds problems that the format checks cannot find:
+- a skill description that does not make the skill load for the correct work;
+- a skill that loads for work that does not need the skill;
+- a role agent that loads a skill that is not in its agent file;
+- a read-only role agent that changes a file.
+
+How the script works:
+0. The script deletes the files of the previous run: the logs in maintenance/evals/last-run/, and
+   each temporary project that a stopped run left behind. The history file results.jsonl stays.
+1. The script copies maintenance/test-project/ to a temporary folder.
+2. The script runs setup/install.py on the temporary folder. The answers are in
+   maintenance/test-project/.agents/setup.json. The install uses the current skills and agents.
+3. For each selected case in maintenance/evals/cases.json, the script runs the case's prompt
+   in a new headless session, one time for each run.
+4. The script reads the session's tool calls and records which skills loaded. A hand-off to a role
+   agent counts as a load of each skill in that agent's file, because Claude Code preloads those skills.
+5. The script adds one line for each case to maintenance/evals/results.jsonl.
+
+How to watch a run:
+    The script prints one line when each session starts and ends. Each session writes its events,
+    line by line, to maintenance/evals/last-run/<runtime>-<case>-<run>.jsonl while it runs.
+    To watch the current session:  tail -f maintenance/evals/last-run/*.jsonl
+    A session with no new event for 3 minutes is stopped and recorded as stuck.
+
+Each run uses model calls. Run this script by hand, before the merge of a change to a skill
+description or an agent file. Never run this script in CI.
+
+Cost controls:
+- A session stops as soon as each expected skill has loaded, or a hand-off to a role agent starts.
+  The case tests which skills load, not the finished work.
+- A session stops after 8 tool calls. An agent chooses its skills before that.
+- The script stops a session with SIGINT, as Ctrl-C does, so Claude Code still reports the session's cost.
+- The whole run stops at --max-cost (default $2.00).
+- The sessions have no per-session spending limit. The model can see such a limit, and it changes
+  its choices to save money. Example: it does the work itself instead of handing it to a role agent.
+- Each case runs 1 time by default. Use --runs 3 before a release.
+
+The run stops at once on a setup error: a free setup check that fails before any model call, a
+session that does not start, ends with an error, or is stuck. With --fail-fast, the run also stops
+at the first failed case.
+
+Usage:
+    run_evals.py --changed [--base main]      cases for the files changed since the base branch
+    run_evals.py --all                         all cases, before a release
+    run_evals.py --case T01-split-tasks        one case
+    Options: --runtime claude|codex (repeat for both; default claude), --runs N (default 1),
+             --max-cost USD (default 2.00), --fail-fast (stop at the first failed case),
+             --dry-run (list the selected cases and make no model calls), --keep (keep the temporary folder)
+
+The script finds the programs with CLAUDE_BIN and CODEX_BIN, or on the PATH.
+
+Exit codes: 0 = all selected cases passed, 1 = a case failed or the run stopped, 2 = setup error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import queue
+import signal
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+SEED = ROOT / "maintenance" / "test-project"
+CASES = ROOT / "maintenance" / "evals" / "cases.json"
+RESULTS = ROOT / "maintenance" / "evals" / "results.jsonl"
+LAST_RUN = ROOT / "maintenance" / "evals" / "last-run"
+TEMP_PREFIX = "framework-evals-"
+SKILL_PATH = re.compile(r"skills/([a-z0-9-]+)/SKILL\.md")
+# A shell command can read several skills at once: cat .agents/skills/{docs-tasks,defects}/SKILL.md
+SKILL_GROUP = re.compile(r"skills/\{([a-z0-9,-]+)\}/SKILL\.md")
+PASS_RATE = 0.8
+STOP_WAIT_SECONDS = 30
+MAX_TOOL_CALLS = 8
+TIMEOUT_SECONDS = 900
+STALL_SECONDS = 180
+AGENT_SKILLS = re.compile(r"^skills:\n((?:  - .+\n)+)", re.M)
+
+
+# Read the cases and keep the ones that the arguments select.
+def select_cases(args: argparse.Namespace, changed: list[str]) -> list[dict]:
+    """Returns the cases to run, in the order of cases.json."""
+    cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+    if args.case:
+        return [case for case in cases if case["id"] in args.case]
+    if args.all:
+        return cases
+    return [case for case in cases if any(path.startswith(prefix) for path in changed for prefix in case["covers"])]
+
+
+# List the files that changed since the base branch, with uncommitted and new files.
+def changed_files(base: str) -> list[str]:
+    """Returns repository-relative paths."""
+    commands = (["git", "diff", "--name-only", f"{base}...HEAD"], ["git", "diff", "--name-only", "HEAD"],
+                ["git", "ls-files", "--others", "--exclude-standard"])
+    paths: set[str] = set()
+    for command in commands:
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=False)
+        if result.returncode != 0:
+            raise RuntimeError(f"{' '.join(command)}: {result.stderr.strip()}")
+        paths.update(line for line in result.stdout.splitlines() if line)
+    return sorted(paths)
+
+
+# Copy the seed project and install the current skills and agents into the copy.
+def build_project(folder: Path) -> None:
+    """Copies the seed project, then installs the skills and the agent files with setup/install.py.
+    The answers are in the seed project's .agents/setup.json."""
+    shutil.copytree(SEED, folder, dirs_exist_ok=True)
+    install = [sys.executable, "-I", str(ROOT / "setup" / "install.py"), "--project", str(folder), "--write"]
+    result = subprocess.run(install, capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(f"setup/install.py failed:\n{result.stdout}{result.stderr}")
+    subprocess.run(["git", "init", "-q"], cwd=folder, check=True)
+
+
+# Return the command that runs one prompt in a new headless session.
+def session_command(runtime: str, program: str, case: dict) -> list[str]:
+    """Claude Code: stream-json events, project settings only. Codex: JSON events, read-only sandbox."""
+    if runtime == "claude":
+        command = [program, "-p", case["prompt"], "--output-format", "stream-json", "--verbose",
+                   "--setting-sources", "project", "--permission-mode", "acceptEdits",
+                   "--no-session-persistence"]
+        return command + (["--agent", case["agent"]] if case.get("agent") else [])
+    return [program, "exec", "--json", "--skip-git-repo-check", "--sandbox", "read-only", case["prompt"]]
+
+
+# Find the skills that one session loaded, from the tool calls in its event lines.
+def loaded_skills(events: str, folder: Path | None = None) -> set[str]:
+    """Reads tool inputs and commands only, not tool results, so a directory listing does not count as a load.
+    A hand-off to a role agent adds the skills that the agent's Claude Code file preloads."""
+    skills: set[str] = set()
+    for line in events.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        for call in tool_calls(event):
+            if call.get("name") == "Skill":
+                skills.add(str(call.get("input", {}).get("skill", "")).split(":")[-1])
+            if call.get("name") in ("Agent", "Task") and folder is not None:
+                skills.update(agent_skills(folder, str(call.get("input", {}).get("subagent_type", ""))))
+            text = json.dumps(call.get("input", call))
+            skills.update(SKILL_PATH.findall(text))
+            skills.update(name for group in SKILL_GROUP.findall(text) for name in group.split(","))
+    skills.discard("")
+    return skills
+
+
+# Return the skills that one role agent's Claude Code file preloads.
+def agent_skills(folder: Path, agent: str) -> list[str]:
+    """Reads the skills list in .claude/agents/<agent>.md. An unknown agent has no skills."""
+    path = folder / ".claude" / "agents" / f"{agent}.md"
+    match = AGENT_SKILLS.search(path.read_text(encoding="utf-8")) if agent and path.is_file() else None
+    return [line.strip()[2:] for line in match.group(1).splitlines()] if match else []
+
+
+# Return the tool calls in one event. Claude Code and Codex use different event shapes.
+def tool_calls(event: dict) -> list[dict]:
+    """Claude Code: assistant content items of type tool_use. Codex: command and file items."""
+    message = event.get("message") if isinstance(event.get("message"), dict) else {}
+    content = message.get("content") if isinstance(message.get("content"), list) else []
+    calls = [item for item in content if isinstance(item, dict) and item.get("type") == "tool_use"]
+    item = event.get("item") if isinstance(event.get("item"), dict) else {}
+    if item.get("type") not in (None, "agent_message", "reasoning"):
+        calls.append({"name": item.get("type"), "input": {key: item.get(key) for key in ("command", "path", "changes") if key in item}})
+    return calls
+
+
+# Return a fingerprint of the project files, to find a change by a read-only agent.
+def fingerprint(folder: Path) -> str:
+    """Hashes each file outside .git."""
+    digest = hashlib.sha256()
+    for path in sorted(p for p in folder.rglob("*") if p.is_file() and ".git" not in p.parts):
+        digest.update(path.relative_to(folder).as_posix().encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+# Run one session, write each event line to the log file as it arrives, and stop a stuck session.
+def run_session(command: list[str], folder: Path, log: Path, stop=None) -> tuple[str, str]:
+    """Returns the events and an error text. The error is empty when the session ended normally,
+    or when stop(events) returned True and the script stopped the session early."""
+    errors = log.with_suffix(".err")
+    with errors.open("w", encoding="utf-8") as error_file:
+        process = subprocess.Popen(command, cwd=folder, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                   stderr=error_file, text=True)
+    # Stop the session process when this function ends for any reason, also when the run is stopped.
+    try:
+        lines: queue.Queue = queue.Queue()
+        threading.Thread(target=lambda: [lines.put(line) for line in process.stdout] + [lines.put(None)], daemon=True).start()
+        events, error, started, early = [], "", time.monotonic(), False
+        with log.open("w", encoding="utf-8") as output:
+            while True:
+                try:
+                    line = lines.get(timeout=STALL_SECONDS)
+                except queue.Empty:
+                    error = f"stuck: no event for {STALL_SECONDS} s"
+                    break
+                if line is None:
+                    break
+                events.append(line)
+                output.write(line)
+                output.flush()
+                if time.monotonic() - started > TIMEOUT_SECONDS:
+                    error = f"timed out after {TIMEOUT_SECONDS} s"
+                    break
+                if stop is not None and stop("".join(events)):
+                    early = True
+                    break
+            if early:
+                stop_gently(process, lines, events, output)
+        if error or early:
+            process.kill()
+        process.wait()
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
+    if not error and not early and process.returncode:
+        error = errors.read_text(encoding="utf-8").strip()[:200] or f"exit code {process.returncode}"
+    return "".join(events), error
+
+
+# Stop a session with SIGINT, and keep the events that it writes before it exits, such as its cost.
+def stop_gently(process: subprocess.Popen, lines: queue.Queue, events: list[str], output) -> None:
+    """Waits up to STOP_WAIT_SECONDS for the session to end."""
+    process.send_signal(signal.SIGINT)
+    deadline = time.monotonic() + STOP_WAIT_SECONDS
+    while time.monotonic() < deadline:
+        try:
+            line = lines.get(timeout=max(deadline - time.monotonic(), 0.1))
+        except queue.Empty:
+            return
+        if line is None:
+            return
+        events.append(line)
+        output.write(line)
+        output.flush()
+
+
+# Run one case one time, and return what happened.
+def run_once(runtime: str, program: str, case: dict, folder: Path, log: Path) -> dict:
+    """Returns the loaded skills and the problems."""
+    before = fingerprint(folder)
+    events, error = run_session(session_command(runtime, program, case), folder, log, stop=stop_test(case, folder))
+    skills = loaded_skills(events, folder)
+    problems = [f"did not load {name}" for name in case.get("expect", []) if name not in skills]
+    problems += [f"loaded {name}" for name in case.get("forbid", []) if name in skills]
+    if case.get("files_unchanged") and fingerprint(folder) != before:
+        problems.append("changed a file")
+    if error:
+        problems.append(f"session error: {error}")
+    return {"skills": sorted(skills), "problems": problems, "setup_error": bool(error), "cost": session_cost(events)}
+
+
+# Return the test that stops a session early, when the rest of the session cannot change the result.
+def stop_test(case: dict, folder: Path):
+    """Stops after MAX_TOOL_CALLS tool calls. A case without forbidden skills or a file check also stops
+    when each expected skill has loaded, or when a hand-off to a role agent starts."""
+    def stop(events: str) -> bool:
+        calls = [call for line in events.splitlines() for call in tool_calls(parse(line))]
+        if len(calls) >= MAX_TOOL_CALLS:
+            return True
+        if case.get("forbid") or case.get("files_unchanged"):
+            return False
+        handed_off = any(call.get("name") in ("Agent", "Task") for call in calls)
+        expected = case.get("expect", [])
+        return handed_off or (bool(expected) and set(expected) <= loaded_skills(events, folder))
+    return stop
+
+
+# Read one event line. A line that is not JSON gives an empty event.
+def parse(line: str) -> dict:
+    try:
+        event = json.loads(line)
+    except json.JSONDecodeError:
+        return {}
+    return event if isinstance(event, dict) else {}
+
+
+# Return the cost of one Claude Code session in US dollars. Codex does not report a cost.
+def session_cost(events: str) -> float:
+    return sum(float(parse(line).get("total_cost_usd") or 0) for line in events.splitlines())
+
+
+# Put the project back to its first state. Each run starts from a clean copy, so one run cannot change the next.
+def reset_project(folder: Path) -> None:
+    """Rebuilds the temporary project."""
+    shutil.rmtree(folder)
+    folder.mkdir()
+    build_project(folder)
+
+
+# Run each selected case for each runtime, and record one result line for each.
+def run_cases(cases: list[dict], runtimes: dict[str, str], runs: int, folder: Path, max_cost: float, fail_fast: bool) -> tuple[list[dict], str]:
+    """Prints a line when each session starts and ends. Writes the events of each session to evals/last-run/.
+    Returns the records and the reason the run stopped early, or an empty reason."""
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    records, cost = [], 0.0
+    for runtime, program in runtimes.items():
+        for case in cases:
+            if runtime not in case.get("runtimes", ["claude", "codex"]):
+                continue
+            outcomes = []
+            for number in range(1, runs + 1):
+                reset_project(folder)
+                log = LAST_RUN / f"{runtime}-{case['id']}-{number}.jsonl"
+                print(f"START {runtime:6} {case['id']:24} run {number}/{runs}  log: {log.relative_to(ROOT)}", flush=True)
+                outcome = run_once(runtime, program, case, folder, log)
+                outcomes.append(outcome)
+                cost += outcome["cost"]
+                print(f"END   {runtime:6} {case['id']:24} run {number}/{runs}  ${outcome['cost']:.2f}  {'; '.join(outcome['problems']) or 'ok'}", flush=True)
+                if outcome["setup_error"]:
+                    return records, f"setup error in {case['id']}: {'; '.join(outcome['problems'])}"
+                if cost >= max_cost:
+                    return records, f"the cost reached ${cost:.2f}, the --max-cost limit"
+            passed = sum(1 for outcome in outcomes if not outcome["problems"])
+            record = {
+                "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                "commit": commit, "runtime": runtime, "case": case["id"], "runs": runs, "passed": passed,
+                "result": "PASS" if passed / runs >= PASS_RATE else "FAIL",
+                "problems": sorted({problem for outcome in outcomes for problem in outcome["problems"]}),
+                "skills": sorted({skill for outcome in outcomes for skill in outcome["skills"]}),
+            }
+            records.append(record)
+            print(f"{record['result']:5} {runtime:6} {case['id']:24} {passed}/{runs}  {'; '.join(record['problems'])}", flush=True)
+            if fail_fast and record["result"] == "FAIL":
+                return records, f"--fail-fast: {case['id']} failed"
+    print(f"COST  ${cost:.2f} for the Claude Code sessions", flush=True)
+    return records, ""
+
+
+# Check the setup before any model call: the installed project, the agent files, and each program.
+def check_setup(folder: Path, cases: list[dict], runtimes: dict[str, str]) -> list[str]:
+    """Returns the problems. The check is free: it makes no model calls."""
+    problems = []
+
+    # Each runtime folder has the skills that setup/install.py recorded.
+    record = json.loads((folder / ".agents" / "setup.json").read_text(encoding="utf-8"))
+    skills = set(record.get("installed", {}).get("skills", []))
+    for skills_folder in (folder / ".claude" / "skills", folder / ".agents" / "skills"):
+        installed = {path.parent.name for path in skills_folder.glob("*/SKILL.md")}
+        if installed != skills:
+            problems.append(f"{skills_folder.relative_to(folder)}: {len(installed)} skills, expected {len(skills)}")
+
+    # A case can test only an installed skill. Add the skill to the test project's answers.
+    for case in cases:
+        for name in case.get("expect", []) + case.get("forbid", []):
+            if name not in skills:
+                problems.append(f"{case['id']}: skill {name} is not installed; add it to maintenance/test-project/.agents/setup.json")
+
+    # Each case with a role agent has the agent file, and each program starts.
+    for case in cases:
+        if case.get("agent") and not (folder / ".claude" / "agents" / f"{case['agent']}.md").is_file():
+            problems.append(f"{case['id']}: no agent file for {case['agent']}")
+    checks = {"claude": ["--version"], "codex": ["login", "status"]}
+    for runtime, program in runtimes.items():
+        result = subprocess.run([program, *checks[runtime]], capture_output=True, text=True, check=False, timeout=60)
+        if result.returncode != 0:
+            problems.append(f"{runtime}: '{' '.join(checks[runtime])}' failed: {(result.stderr or result.stdout).strip()[:150]}")
+    return problems
+
+
+# Delete the files of the previous run, so that no old log or project can change this run.
+def clean_previous_run(temp_root: Path | None = None) -> list[Path]:
+    """Empties evals/last-run/ and deletes each old temporary project. Keeps results.jsonl.
+    Returns the paths that it deleted."""
+    deleted = []
+    if LAST_RUN.exists():
+        shutil.rmtree(LAST_RUN)
+        deleted.append(LAST_RUN)
+    LAST_RUN.mkdir(parents=True)
+    for folder in sorted(Path(temp_root or tempfile.gettempdir()).glob(f"{TEMP_PREFIX}*")):
+        shutil.rmtree(folder, ignore_errors=True)
+        deleted.append(folder)
+    return deleted
+
+
+# Turn a stop request (SIGTERM, as from kill) into a normal exit, so the cleanup in main() runs.
+def exit_on_stop_request(number: int, frame: object) -> None:
+    raise SystemExit(f"STOPPED by signal {number}")
+
+
+# Find each requested program. A missing program is a setup error.
+def find_programs(names: list[str]) -> dict[str, str]:
+    """Uses CLAUDE_BIN or CODEX_BIN first, then the PATH."""
+    programs = {}
+    for name in names:
+        program = os.environ.get(f"{name.upper()}_BIN") or shutil.which(name)
+        if not program:
+            raise RuntimeError(f"{name} is not installed. Install it, or set {name.upper()}_BIN to its full path.")
+        programs[name] = program
+    return programs
+
+
+# Read the arguments, select the cases, run them, and save the results.
+def main() -> int:
+    """Returns the exit code."""
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--changed", action="store_true")
+    choice.add_argument("--all", action="store_true")
+    choice.add_argument("--case", action="append")
+    parser.add_argument("--base", default="main")
+    parser.add_argument("--runtime", action="append", choices=("claude", "codex"))
+    parser.add_argument("--runs", type=int, default=1)
+    parser.add_argument("--max-cost", type=float, default=2.00)
+    parser.add_argument("--fail-fast", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--keep", action="store_true")
+    args = parser.parse_args()
+
+    try:
+        cases = select_cases(args, changed_files(args.base) if args.changed else [])
+        if not cases:
+            print("EVALS: no case covers the changed files. Nothing to run.")
+            return 0
+        if args.dry_run:
+            for case in cases:
+                print(f"SELECTED {case['id']}: {case['prompt']}")
+            return 0
+        runtimes = find_programs(args.runtime or ["claude"])
+    except (RuntimeError, OSError, json.JSONDecodeError) as error:
+        print(f"ERROR {error}", file=sys.stderr)
+        return 2
+
+    # Build the temporary project, run the cases, and add the results to the history file.
+    # Clean up the previous run first. Delete this run's temporary project at the end, also when the run is stopped.
+    for path in clean_previous_run():
+        print(f"CLEAN {path}", flush=True)
+    signal.signal(signal.SIGTERM, exit_on_stop_request)
+    folder = Path(tempfile.mkdtemp(prefix=TEMP_PREFIX))
+    try:
+        build_project(folder)
+        problems = check_setup(folder, cases, runtimes)
+        for problem in problems:
+            print(f"SETUP {problem}", file=sys.stderr)
+        if problems:
+            return 2
+        records, stopped = run_cases(cases, runtimes, args.runs, folder, args.max_cost, args.fail_fast)
+    finally:
+        if args.keep:
+            print(f"KEPT {folder}")
+        else:
+            shutil.rmtree(folder, ignore_errors=True)
+    with RESULTS.open("a", encoding="utf-8") as history:
+        for record in records:
+            history.write(json.dumps(record) + "\n")
+    failed = sum(1 for record in records if record["result"] == "FAIL")
+    if stopped:
+        print(f"STOPPED {stopped}")
+    print(f"EVALS: {len(records)} results; {failed} failed. History: {RESULTS.relative_to(ROOT)}")
+    return 1 if failed or stopped else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

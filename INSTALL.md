@@ -14,7 +14,7 @@ Selected checkers require compatible runtimes:
 - PHP 8 or newer for the PHP structure helper.
 - Node.js and an approved project TypeScript parser for JavaScript and TypeScript analysis.
 
-Use the [tool catalog](framework/standards/shared/tools/README.md) for specific prerequisites.
+Each skill lists its tools in its `tools.json` file. The [preflight skill](framework/skills/preflight/SKILL.md) checks that they are installed.
 Record exact selected versions during project setup.
 
 ## Installation
@@ -26,14 +26,13 @@ Do not install the source repository's maintenance files in a target project.
 
 ## Configuration
 
-Use the target project's approved setup record at `standards/asdst-project.jsonc`.
-Record the selected technologies, paths, roles, tools, and verification plan.
+Record the selected technologies, paths, roles, tools, and verification plan in the project's `AGENTS.md`.
 Keep credentials outside tracked configuration.
 
 ## Verification
 
 Run the selected environment checker and applicable project checks.
-Follow the [verification policy](framework/standards/agents/supervisor/ci-checks.md).
+Follow the [definition-of-done skill](framework/skills/definition-of-done/SKILL.md) and the [CI guide](framework/skills/team-workflow/references/ci.md).
 Verify native tool execution, skill activation, and acceptance evidence separately.
 A successful file copy does not establish installation readiness.
 

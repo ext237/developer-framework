@@ -16,7 +16,7 @@ The framework does not implement a target application's runtime behavior.
 | `framework/skills/` | Installable agent skills |
 | `framework/config/` | Optional configuration templates |
 | `maintenance/` | Source-only maintenance and verification |
-| `maintenance/tests/` | Source framework regression tests |
+| `maintenance/tests/` | Tests of the framework's scripts. For this repository only. |
 
 The project owner authorizes material policy, license, dependency, and approval changes.
 Source maintainers preserve target project authorization boundaries.

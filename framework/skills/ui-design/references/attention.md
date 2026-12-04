@@ -52,6 +52,7 @@ Choose the weakest level that the user will notice in time.
 | 4 | Dialog | A decision that the user must make before they continue | Yes |
 
 1. Announce level 2 and 3 messages with a live region. Use the notice box in the `ui-components` skill.
+   The `ui-notifications` skill has the toast, the page banner, and the notification bell.
 2. Do not use a dialog to report success.
 3. Do not show more than one level 4 message at a time.
 
