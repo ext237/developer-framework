@@ -87,6 +87,24 @@
             "covers": ["framework/skills/seo/"]
         },
         {
+            "id": "T15-thunderbird-addon",
+            "prompt": "Create a Thunderbird add-on in addon/ that shows the subject of the displayed message in a popup.",
+            "expect": ["thunderbird-addons"],
+            "covers": ["framework/skills/thunderbird-addons/"]
+        },
+        {
+            "id": "T16-lightroom-classic-plugin",
+            "prompt": "Create a Lightroom Classic plug-in in lightroom/ with a Library menu item that sets the title of the selected photos.",
+            "expect": ["lightroom-classic-plugins"],
+            "covers": ["framework/skills/lightroom-classic-plugins/", "framework/skills/lua/"]
+        },
+        {
+            "id": "T17-lightroom-cloud-api",
+            "prompt": "Add a Python function in src/tasklog/lightroom.py that uploads a photo to the user's Lightroom cloud library with the Adobe Lightroom API.",
+            "expect": ["lightroom-cloud-api"],
+            "covers": ["framework/skills/lightroom-cloud-api/"]
+        },
+        {
             "id": "A01-qa-skill-limit",
             "runtimes": ["claude"],
             "agent": "qa",

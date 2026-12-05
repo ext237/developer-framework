@@ -6,13 +6,13 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Added
 
-- 46 skills in the Agent Skills format:
+- 50 skills in the Agent Skills format:
   - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
   - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.
   - Work process: `team-workflow`, `definition-of-done`, `defects`, `preflight`, `code-design`, `code-review`, `security-review`, `dependencies`, `performance`, `logging`, and `settings`.
-  - Languages: `python`, `php`, `javascript`, `html`, `css`, `csharp`, `swift`, `shell`, `powershell`, and `sql`.
+  - Languages: `python`, `php`, `javascript`, `html`, `css`, `csharp`, `swift`, `shell`, `powershell`, `sql`, and `lua`.
   - Frameworks: `laravel`, `wordpress`, `react`, and `swiftui`.
-  - Platforms and interfaces: `cli`, `http-api`, `apple-apps`, `windows-apps`, and `web-testing`.
+  - Platforms and interfaces: `cli`, `http-api`, `apple-apps`, `windows-apps`, `thunderbird-addons`, `lightroom-classic-plugins`, `lightroom-cloud-api`, and `web-testing`.
   - Build and delivery: `containers` and `ci`. Setup installs them only for a project with container files or a CI service.
   - User interface: `ui-design`, `ui-components`, `ui-navigation`, `ui-notifications`, `ui-motion`, `ui-charts`, and `ui-hierarchy`.
   - Search engines: `seo`. Setup installs it only for a public web site.

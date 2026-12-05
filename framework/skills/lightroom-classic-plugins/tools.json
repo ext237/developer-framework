@@ -1,0 +1,31 @@
+{
+    "tools": [
+        {
+            "name": "Lightroom Classic",
+            "purpose": "Runs and tests the plug-in. Use a test catalog.",
+            "level": "manual",
+            "platforms": ["macos", "windows"],
+            "check": null,
+            "install": "Install Lightroom Classic from the Adobe Creative Cloud app",
+            "docs": "https://helpx.adobe.com/lightroom-classic/get-started.html"
+        },
+        {
+            "name": "Lightroom Classic SDK",
+            "purpose": "The Programmers Guide, the API reference, and the sample plug-ins. Use the current version.",
+            "level": "manual",
+            "platforms": ["macos", "windows"],
+            "check": null,
+            "install": "Download the SDK from the Adobe Developer Console: Lightroom Classic, then View downloads",
+            "docs": "https://developer.adobe.com/lightroom-classic/"
+        },
+        {
+            "name": "LuaJIT",
+            "purpose": "Runs the busted tests with Lua 5.1 syntax, the same as Lightroom Classic.",
+            "level": "recommended",
+            "when": "The plug-in has modules with busted tests.",
+            "check": "luajit -v",
+            "install": "brew install luajit",
+            "docs": "https://luajit.org/"
+        }
+    ]
+}
