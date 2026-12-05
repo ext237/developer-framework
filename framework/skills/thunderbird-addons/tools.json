@@ -1,0 +1,20 @@
+{
+    "tools": [
+        {
+            "name": "Thunderbird",
+            "purpose": "Runs and tests the add-on. Install the current release and the current ESR, and use a separate test profile.",
+            "level": "manual",
+            "check": null,
+            "install": "Download the release and the ESR from https://www.thunderbird.net/",
+            "docs": "https://developer.thunderbird.net/add-ons/mailextensions"
+        },
+        {
+            "name": "web-ext",
+            "purpose": "Lints and packages the add-on. Keep package.json and node_modules outside the add-on folder, so that the package does not include them.",
+            "level": "recommended",
+            "check": "npx web-ext --version",
+            "install": "npm install --save-dev --save-exact web-ext",
+            "docs": "https://github.com/mozilla/web-ext"
+        }
+    ]
+}

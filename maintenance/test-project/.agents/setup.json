@@ -11,7 +11,9 @@
         ],
         "frameworks": [],
         "interfaces": [
-            "web"
+            "web",
+            "thunderbird-addon",
+            "lightroom-classic-plugin"
         ],
         "delivery": [
             "containers",
@@ -19,7 +21,8 @@
         ],
         "features": [
             "project-docs",
-            "seo"
+            "seo",
+            "lightroom-cloud-api"
         ],
         "chart_level": "",
         "extra_skills": [],

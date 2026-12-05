@@ -7,13 +7,23 @@
 [![Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](https://docs.anthropic.com/en/docs/claude-code)
 [![Codex](https://img.shields.io/badge/works%20with-Codex-412991)](https://developers.openai.com/codex)
 [![Python 3.10 or later](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/downloads/)
-[![46 skills](https://img.shields.io/badge/skills-46-2ea44f)](framework/skills/)
+[![50 skills](https://img.shields.io/badge/skills-50-2ea44f)](framework/skills/)
 
 **New to coding with AI agents? Start here.**
 
 Agents such as Claude Code and Codex can write a feature in minutes. Without a plan, they also skip steps. They write code before anyone agrees on what it must do. They review their own work. They call a task done before anyone tests it.
 
 This framework gives your agents the habits of a good software team, from the first requirement to the release.
+
+## Quick start
+
+Open your project in your code editor or terminal. Start Claude Code or Codex, and tell the agent:
+
+```text
+Set up this project with the instructions at https://github.com/ext237/developer-framework/blob/main/START_HERE.md
+```
+
+The agent asks you a few questions, shows you the install plan, and installs only after you approve. [Getting started](#getting-started) has the full steps.
 
 ## Overview
 
@@ -51,13 +61,16 @@ Setup can ask to install tools for your project. The tools depend on your answer
 | Web pages | Playwright and its Chromium browser (about 150 MB), axe, Lighthouse |
 | Security checks | Gitleaks, Semgrep, ZAP |
 | Containers and CI | Docker, hadolint, actionlint, zizmor |
+| Lua | luacheck, StyLua, Lua Language Server, busted |
+| Thunderbird add-ons | Thunderbird (release and ESR), web-ext |
+| Lightroom Classic plug-ins | Lightroom Classic, the Lightroom Classic SDK, LuaJIT |
 
 The full list for each skill is in its `tools.json` file. The agent shows you each tool that is missing, with its site and its install command. It installs only the tools that you approve.
 
 ## Getting started
 
 1. Open your project folder in your code editor or terminal, and start Claude Code or Codex.
-2. Tell the agent: "Set up this project with https://github.com/ext237/developer-framework/blob/main/START_HERE.md"
+2. Tell the agent: "Set up this project with the instructions at https://github.com/ext237/developer-framework/blob/main/START_HERE.md"
 3. Answer the agent's questions, and approve the install plan.
 4. Read `docs/WORKING-WITH-AGENTS.md` in your project. It tells you how to work with the agents.
 

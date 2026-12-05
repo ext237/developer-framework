@@ -24,10 +24,11 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | --- | --- | --- |
 | Which programming languages does the project use? | `languages` | The package files and the source files |
 | Which frameworks does the project use? | `frameworks` | The package files |
-| Which interfaces does the project have: web pages, a command line, an HTTP API, an Apple app, a Windows app? | `interfaces` | The source folders |
+| Which interfaces does the project have? Examples: web pages, a command line, an HTTP API, an Apple app, a Windows app. Also a Thunderbird add-on, or a Lightroom Classic plug-in. | `interfaces` | The source folders. A Thunderbird add-on has a `manifest.json` with `browser_specific_settings.gecko`. A Lightroom plug-in has a `.lrplugin` or `.lrdevplugin` folder. |
 | Does the project build or run in Docker or Podman containers? This means a `Dockerfile`, a `Containerfile`, or a `compose.yaml` file. It does not mean HTML layout containers. | `delivery`: `containers` | A `Dockerfile`, `Containerfile`, `compose.yaml`, or `docker-compose.yml` file in the project |
 | Does the project run its checks in a CI service, such as GitHub Actions? CI runs the tests on each push and pull request. | `delivery`: `ci` | A `.github/workflows/` folder, or another CI service's configuration file |
 | Is the web site public, and must search engines such as Google find its pages? This selects the SEO (search engine) rules. | `features`: `seo` | Ask only when the interfaces include web pages. Default: no |
+| Does the project read or upload photos in a user's Lightroom cloud library, with the Adobe Lightroom API? This is not a Lightroom Classic plug-in. | `features`: `lightroom-cloud-api` | Calls to `lr.adobe.io` in the code. Default: no |
 | Does the project need charts, tree data, incident records, or project documents? | `features` | `["project-docs"]` |
 | Which chart level do the charts need? Use the table in the `ui-charts` skill. | `chart_level` | Ask only when the features include charts. Values: `svg`, `chartjs`, `d3` |
 | Do you want a skill that the answers do not select? | `extra_skills` | `[]` |

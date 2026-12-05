@@ -1,0 +1,54 @@
+{
+    "tools": [
+        {
+            "name": "Lua",
+            "purpose": "Runs Lua scripts and tests outside a host application. Use the host's version, or LuaJIT for a Lua 5.1 host.",
+            "level": "recommended",
+            "check": "lua -v",
+            "install": "brew install lua",
+            "docs": "https://www.lua.org/"
+        },
+        {
+            "name": "luacheck",
+            "purpose": "Finds global variables, unused variables, and other bugs in Lua code.",
+            "level": "required",
+            "check": "luacheck --version",
+            "install": "brew install luacheck",
+            "docs": "https://github.com/lunarmodules/luacheck"
+        },
+        {
+            "name": "StyLua",
+            "purpose": "Formats Lua code.",
+            "level": "required",
+            "check": "stylua --version",
+            "install": "brew install stylua",
+            "docs": "https://github.com/JohnnyMorganz/StyLua"
+        },
+        {
+            "name": "Lua Language Server",
+            "purpose": "Shows type and name problems in the editor, from the LuaLS annotations.",
+            "level": "recommended",
+            "check": "lua-language-server --version",
+            "install": "brew install lua-language-server",
+            "docs": "https://luals.github.io/"
+        },
+        {
+            "name": "LuaRocks",
+            "purpose": "Installs Lua packages, such as busted.",
+            "level": "recommended",
+            "when": "The project uses Lua packages or busted tests.",
+            "check": "luarocks --version",
+            "install": "brew install luarocks",
+            "docs": "https://luarocks.org/"
+        },
+        {
+            "name": "busted",
+            "purpose": "Test framework for Lua.",
+            "level": "recommended",
+            "when": "The project has Lua modules with tests.",
+            "check": "busted --version",
+            "install": "luarocks install busted",
+            "docs": "https://lunarmodules.github.io/busted/"
+        }
+    ]
+}

@@ -82,6 +82,18 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 - [Shell style guidance](https://google.github.io/styleguide/shellguide.html)
 - [Shell formatter](https://github.com/mvdan/sh)
 
+### Lua
+
+**Supports:** [`lua`](../framework/skills/lua/SKILL.md).
+
+Use the manual for the host's Lua version.
+
+- [Lua reference manuals, each version](https://www.lua.org/manual/)
+- [Lua version history](https://www.lua.org/versions.html)
+- [luacheck](https://github.com/lunarmodules/luacheck)
+- [StyLua](https://github.com/JohnnyMorganz/StyLua)
+- [busted](https://lunarmodules.github.io/busted/)
+
 ## Project Structure Standards
 
 Sources for required directories, file locations, package resources, and project organization.
@@ -148,6 +160,26 @@ The active API guide references OpenAPI 3.1.2. A newer edition does not automati
 
 - [OpenAPI operation IDs](https://spec.openapis.org/oas/v3.1.2.html)
 - [HTTP Semantics, RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
+
+### Add-ons and plug-ins for host applications
+
+**Supports:** [`thunderbird-addons`](../framework/skills/thunderbird-addons/SKILL.md), [`lightroom-classic-plugins`](../framework/skills/lightroom-classic-plugins/SKILL.md), [`lightroom-cloud-api`](../framework/skills/lightroom-cloud-api/SKILL.md).
+
+The Lightroom Classic SDK Guide and API reference come with the SDK download from the Adobe Developer Console. The skill was checked against SDK 15.1 (December 2025). The SDK 15.3 changes come from plug-in developers' notes, not from Adobe.
+
+- [Thunderbird add-on review policy (ATN)](https://thunderbird.github.io/atn-review-policy)
+- [Thunderbird add-on reviewer guide](https://addons-reviewer-guide.thunderbird.net/)
+- [Thunderbird MailExtensions](https://developer.thunderbird.net/add-ons/mailextensions)
+- [Thunderbird WebExtension API documentation](https://webextension-api.thunderbird.net/)
+- [Thunderbird Manifest V3 guide](https://webextension-api.thunderbird.net/en/mv3/guides/manifestV3.html)
+- [Thunderbird Experiments](https://developer.thunderbird.net/add-ons/mailextensions/experiments)
+- [Lightroom Classic SDK](https://developer.adobe.com/lightroom-classic/)
+- [Lightroom cloud API documentation](https://developer.adobe.com/lightroom/lightroom-api-docs/getting-started/)
+- [Lightroom cloud API documentation source](https://github.com/AdobeDocs/lightroom-public-apis)
+- [Lightroom Classic SDK reference by a plug-in developer, for SDK 15.3 changes](https://github.com/kevinkiklee/adobe-plugin-skills)
+- [Focus Points plug-in: log folders and command escapes](https://github.com/FocusPointsLrC/Focus-Points)
+- [MIDI2LR plug-in: require, shutdown, and reload](https://github.com/rsjaffe/MIDI2LR)
+- [Lightroom Classic plug-ins on Adobe Exchange](https://blog.developer.adobe.com/en/publish/2022/07/lightroom-classic-plugin-support-for-the-adobe-exchange-for-creative-cloud)
 
 ## Product UX/UI Standards
 
