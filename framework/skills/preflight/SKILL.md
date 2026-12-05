@@ -1,6 +1,12 @@
 ---
 name: preflight
 description: Checks that the tools and the workspace are ready - at project setup, and before each work session, task, test run, or review. Reads each skill's tools.json, runs the check commands, reviews the security status of each tool, and asks the owner to install the missing ones. Also checks the Git branch, uncommitted changes, required paths, and file names. Use before setup, before development or testing work, and when a tool seems to be missing.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Preflight
@@ -12,7 +18,7 @@ description: Checks that the tools and the workspace are ready - at project setu
 1. Run the preflight script before setup, and before each work session, task, test run, or review.
 2. The script never installs anything. It reports what is ready and what is missing.
 3. Install a tool only after the owner approves that tool. Give the owner choices: see [references/setup.md](references/setup.md).
-4. Check the current security status of a tool before you recommend it. Do this also for installed tools.
+4. Before you recommend a tool, write the dependency report with the `dependencies` skill. The report gives the current stable version and the security status. Do this also for installed tools.
 5. A missing required tool stops the work that needs it. Continue the work that does not need it.
 6. A check that did not run is "not checked". Never report it as ready or passed.
 7. When a "When" condition does not apply to the project, the tool is not needed. Say so in the report.
@@ -23,10 +29,10 @@ description: Checks that the tools and the workspace are ready - at project setu
 
 ```sh
 # Project setup: all tools, for the security review.
-python3 -I <skill-path>/scripts/preflight.py . --skills .agents/skills --setup
+python3 -I .agents/skills/preflight/scripts/preflight.py . --skills .agents/skills --setup
 
 # Before work: tools, branch, uncommitted changes, file names, required paths.
-python3 -I <skill-path>/scripts/preflight.py . --skills .agents/skills --branch main --require-path docs/README.md
+python3 -I .agents/skills/preflight/scripts/preflight.py . --skills .agents/skills --branch main --require-path docs/README.md
 ```
 
 Use `--json` for output that an agent reads. The script needs Python 3.10 or later, and nothing else.

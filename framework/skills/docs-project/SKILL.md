@@ -1,6 +1,12 @@
 ---
 name: docs-project
 description: Documents about how the product is built and why - the architecture document, components and their allowed dependencies, decision records, and design discussions that apply to more than one feature. Use before a change to the structure of the code, when choosing a framework, a service, a storage method, or a public contract, when recording a design discussion, or when reviewing these documents. Feature requirements use the docs-features skill.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Project documents

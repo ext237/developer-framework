@@ -27,9 +27,9 @@ Use a donut for five parts or fewer of one total. For more parts, or to compare 
 .donut { rotate: -90deg; }
 .donut__track,
 .donut__segment { fill: none; stroke-width: 6; }
-.donut__track { stroke: var(--color-track, #d0d4da); }
-.donut__segment--1 { stroke: var(--chart-1, #0b57d0); }
-.donut__segment--2 { stroke: var(--chart-2, #8a4b00); }
+.donut__track { stroke: var(--color-track); }
+.donut__segment--1 { stroke: var(--chart-1); }
+.donut__segment--2 { stroke: var(--chart-2); }
 .donut[data-entering] { animation: donut-in var(--motion-data) var(--ease-out); }
 
 @keyframes donut-in {

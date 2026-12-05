@@ -1,6 +1,12 @@
 ---
 name: docs-tasks
 description: Split an approved feature into small coding tasks, and write each task so that a developer or an agent can start coding from it. Use when planning the work for a feature, writing or reviewing a task document, or handing a task to a developer.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Task documents
@@ -62,8 +68,9 @@ Add this line to the project's `AGENTS.md`:
 ## Check the tasks
 
 ```sh
-python3 <skill-path>/scripts/check_tasks.py docs --root .
+python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
 ```
 
+Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds missing sections, tests without values, paths that do not exist, vague words, text copied into many tasks, and requirements with no task.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

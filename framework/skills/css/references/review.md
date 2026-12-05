@@ -4,6 +4,7 @@ Run these alongside the security checks in [security.md](security.md).
 If a framework skill is in use, also run its review checks, and accept its documented replacements.
 
 - Repeated values use existing tokens. No new token duplicates an existing one.
+- Color values are only in the tokens file. Component styles use tokens, with no fallback values, except for data values such as `--value`.
 - Space between components uses the parent's `gap`, not child margins.
 - Selectors are classes with low specificity. No ID selectors. Each `!important` has a reason.
 - Layouts use Flexbox or Grid. No tables, iframes, floats, or fixed pixel widths for layout.

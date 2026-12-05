@@ -1,15 +1,20 @@
+/* SPDX-FileCopyrightText: 2026 Joe Lippeatt
+   SPDX-License-Identifier: MIT
+   Source: https://github.com/ext237/developer-framework
+   Keep these lines in each copy of this file. */
+
 /* Toast stack and toast. See references/toast.md. */
 
 /* Stack: bottom of the window, at the inline end, above the page content. */
 .toast-stack {
     position: fixed;
-    inset-block-end: calc(var(--space-4, 1rem) + var(--toast-offset, 0px));
-    inset-inline-end: var(--space-4, 1rem);
-    z-index: var(--layer-toast, 1000);
+    inset-block-end: calc(var(--space-4) + var(--toast-offset, 0px));
+    inset-inline-end: var(--space-4);
+    z-index: var(--layer-toast);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2, 0.5rem);
-    inline-size: min(24rem, calc(100vw - 2 * var(--space-4, 1rem)));
+    gap: var(--space-2);
+    inline-size: min(24rem, calc(100vw - 2 * var(--space-4)));
     margin: 0;
     padding: 0;
     list-style: none;
@@ -17,46 +22,48 @@
 
 /* Toast: the type sets the border color. The icon and the text give the meaning. */
 .toast {
+    --toast-color: var(--color-info);
+
     display: flex;
     align-items: center;
-    gap: var(--space-3, 0.75rem);
-    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
-    border: 1px solid var(--color-border, #8a8a8a);
-    border-inline-start: 4px solid var(--toast-color, var(--color-info, #0b5cad));
-    border-radius: var(--radius-md, 6px);
-    background: var(--color-surface-overlay, #fff);
-    color: var(--color-text, #1a1a1a);
-    box-shadow: var(--shadow-3, 0 4px 12px rgb(0 0 0 / 0.2));
-    font-size: var(--text-sm, 0.875rem);
-    animation: toast-in 150ms ease-out;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-inline-start: var(--space-1) solid var(--toast-color);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-overlay);
+    color: var(--color-text);
+    box-shadow: var(--shadow-3);
+    font-size: var(--text-sm);
+    animation: toast-in var(--motion-enter) var(--ease-out);
 }
 
-.toast--success { --toast-color: var(--color-success, #1e7b34); }
-.toast--warning { --toast-color: var(--color-warning, #8a5a00); }
+.toast--success { --toast-color: var(--color-success); }
+.toast--warning { --toast-color: var(--color-warning); }
 
 .toast__text { flex: 1; }
 
 /* Action and close buttons: large enough to select. */
 .toast__action,
 .toast__close {
-    min-block-size: var(--target-min, 44px);
-    min-inline-size: var(--target-min, 44px);
+    min-block-size: var(--target-min);
+    min-inline-size: var(--target-min);
 }
 
 .toast__action:focus-visible,
 .toast__close:focus-visible {
-    outline: var(--focus-ring, 2px solid var(--color-focus, #0b5cad));
-    outline-offset: 2px;
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
 }
 
 @keyframes toast-in {
-    from { opacity: 0; translate: 0 0.5rem; }
+    from { opacity: 0; translate: 0 var(--space-2); }
 }
 
 /* Narrow screens: across the width, at the bottom. */
 @media (max-width: 30rem) {
     .toast-stack {
-        inset-inline: var(--space-2, 0.5rem);
+        inset-inline: var(--space-2);
         inline-size: auto;
     }
 }

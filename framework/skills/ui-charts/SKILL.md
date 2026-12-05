@@ -1,6 +1,12 @@
 ---
 name: ui-charts
 description: Accessible charts drawn with SVG and CSS - bar and progress bars, donuts, line charts, sparklines, and gauges, with optional entrance animation. Use when adding, changing, or reviewing a chart, a metric card, or a progress display.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # UI charts

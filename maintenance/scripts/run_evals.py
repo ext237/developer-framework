@@ -78,12 +78,19 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 SEED = ROOT / "maintenance" / "test-project"
 CASES = ROOT / "maintenance" / "evals" / "cases.json"
-RESULTS = ROOT / "maintenance" / "evals" / "results.jsonl"
-LAST_RUN = ROOT / "maintenance" / "evals" / "last-run"
+# The tests of this script set EVALS_RESULTS and EVALS_LAST_RUN, so that a test run never changes the real files.
+RESULTS = Path(os.environ.get("EVALS_RESULTS") or ROOT / "maintenance" / "evals" / "results.jsonl")
+LAST_RUN = Path(os.environ.get("EVALS_LAST_RUN") or ROOT / "maintenance" / "evals" / "last-run")
 TEMP_PREFIX = "framework-evals-"
-SKILL_PATH = re.compile(r"skills/([a-z0-9-]+)/SKILL\.md")
+# A read of a skill file counts as a load: SKILL.md, a reference, or an asset. Examples:
+#   cat .agents/skills/defects/SKILL.md      cat .agents/skills/docs-features/{references/req.md,assets/x.md}
+SKILL_PATH = re.compile(r"skills/([a-z0-9-]+)/(?:SKILL\.md|references/|assets/|\{)")
 # A shell command can read several skills at once: cat .agents/skills/{docs-tasks,defects}/SKILL.md
 SKILL_GROUP = re.compile(r"skills/\{([a-z0-9,-]+)\}/SKILL\.md")
+# After "cd .claude/skills", a command names the skill folders only: cat docs-features/SKILL.md
+SKILL_RELATIVE = re.compile(r"(?<![\w./-])([a-z0-9-]+)/(?:SKILL\.md|references/|assets/)")
+# A shell loop over skill names: for p in docs-tasks defects; do cat ".agents/skills/$p/SKILL.md"; done
+SKILL_LOOP = re.compile(r"for (\w+) in ([a-z0-9 -]+);.*?skills/\$\{?\1\}?/", re.S)
 PASS_RATE = 0.8
 STOP_WAIT_SECONDS = 30
 MAX_TOOL_CALLS = 8
@@ -158,6 +165,9 @@ def loaded_skills(events: str, folder: Path | None = None) -> set[str]:
             text = json.dumps(call.get("input", call))
             skills.update(SKILL_PATH.findall(text))
             skills.update(name for group in SKILL_GROUP.findall(text) for name in group.split(","))
+            skills.update(name for _, names in SKILL_LOOP.findall(text) for name in names.split())
+            if re.search(r"cd [^;&|]*skills\b", text):
+                skills.update(SKILL_RELATIVE.findall(text))
     skills.discard("")
     return skills
 
@@ -321,7 +331,7 @@ def run_cases(cases: list[dict], runtimes: dict[str, str], runs: int, folder: Pa
             for number in range(1, runs + 1):
                 reset_project(folder)
                 log = LAST_RUN / f"{runtime}-{case['id']}-{number}.jsonl"
-                print(f"START {runtime:6} {case['id']:24} run {number}/{runs}  log: {log.relative_to(ROOT)}", flush=True)
+                print(f"START {runtime:6} {case['id']:24} run {number}/{runs}  log: {shown(log)}", flush=True)
                 outcome = run_once(runtime, program, case, folder, log)
                 outcomes.append(outcome)
                 cost += outcome["cost"]
@@ -375,6 +385,11 @@ def check_setup(folder: Path, cases: list[dict], runtimes: dict[str, str]) -> li
         if result.returncode != 0:
             problems.append(f"{runtime}: '{' '.join(checks[runtime])}' failed: {(result.stderr or result.stdout).strip()[:150]}")
     return problems
+
+
+# Return a path for the output: relative to the repository root when the path is in the repository.
+def shown(path: Path) -> str:
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
 
 # Delete the files of the previous run, so that no old log or project can change this run.
@@ -465,7 +480,7 @@ def main() -> int:
     failed = sum(1 for record in records if record["result"] == "FAIL")
     if stopped:
         print(f"STOPPED {stopped}")
-    print(f"EVALS: {len(records)} results; {failed} failed. History: {RESULTS.relative_to(ROOT)}")
+    print(f"EVALS: {len(records)} results; {failed} failed. History: {shown(RESULTS)}")
     return 1 if failed or stopped else 0
 
 

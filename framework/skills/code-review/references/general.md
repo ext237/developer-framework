@@ -44,7 +44,7 @@ Apply each check that fits the change. Technology skills add their own checks in
 
 ## Dependencies and files
 
-- A new or upgraded package has approval. Use the `security-review` skill's `references/dependencies.md`.
+- A new or upgraded package has approval. Use the `dependencies` skill's `references/review.md`.
 - No secret, credential, personal data, or local path is in the change.
 - No generated file, build output, or log file is in the change, unless the project requires it.
 

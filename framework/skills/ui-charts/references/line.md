@@ -13,7 +13,7 @@
 ```css
 .chart__line {
     fill: none;
-    stroke: var(--chart-1, #0b57d0);
+    stroke: var(--chart-1);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -26,7 +26,7 @@
 @keyframes line-draw {
     from { stroke-dashoffset: 100; }
 }
-.chart__area { fill: color-mix(in srgb, var(--chart-1, #0b57d0) 15%, transparent); }
+.chart__area { fill: color-mix(in srgb, var(--chart-1) 15%, transparent); }
 ```
 
 6. The draw follows the path's length, not time. A steep part draws more slowly. To reveal at a steady rate left to right, use a clip rectangle that grows.

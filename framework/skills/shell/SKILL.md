@@ -1,6 +1,12 @@
 ---
 name: shell
 description: Standards for POSIX sh, Bash, and Zsh scripts - interpreter choice, quoting, errors, files, temporary data, security, ShellCheck and shfmt, and Bats tests. Use when writing, changing, reviewing, or testing a .sh file, a Bash or Zsh script, a shell function, or shell commands in CI or a Makefile.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Shell scripts

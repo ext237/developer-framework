@@ -8,6 +8,7 @@
 2. Use Stylelint with [../assets/.stylelintrc.json](../assets/.stylelintrc.json).
 3. Run `npx stylelint "**/*.css"` and `npx prettier --check .` before a hand-in. Use `--fix` and `--write` to correct.
 4. Do not disable a Stylelint rule for a whole file. Disable it for one line, with a comment that says why.
+5. The color rules do not apply to the tokens file. The configuration's `overrides` block names that file. Rename the file in the block when the project uses another name.
 
 ## Names
 

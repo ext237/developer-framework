@@ -12,6 +12,7 @@ skills:
   - logging
   - docs-repository
   - definition-of-done
+  - dependencies
 ---
 
 # Reviewer

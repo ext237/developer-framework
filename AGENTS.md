@@ -1,25 +1,26 @@
-# Agent entry point
+# Agent instructions: Developer Framework
 
-Read the agent trust rules in [the starter AGENTS template](setup/templates/AGENTS-template.md), section "Trust and tool use", before using tools or external sources.
-Follow the entry point for your assigned role.
+This repository is the source of the Developer Framework. Read this file before you change the repository.
+Projects do not get this file. Setup writes a project's `AGENTS.md` from [setup/templates/AGENTS-template.md](setup/templates/AGENTS-template.md).
 
-| Assignment | Entry point |
-| --- | --- |
-| Setup, coordination, or acceptance | [Supervisor](framework/standards/agents/supervisor/AGENTS.md) |
-| Requirements or verification documents | [Document writer](framework/standards/agents/doc-writer/AGENTS.md) |
-| Implementation or independent code review | [Developer](framework/standards/agents/dev/AGENTS.md) |
-| Functional testing or accessibility review | [QA](framework/standards/agents/qa/AGENTS.md) |
-| Security review or testing | [Security](framework/standards/agents/security/AGENTS.md) |
+## Folders
 
-Use only the role and topic guides required by the assignment.
-An independent reviewer must be a separate agent from the author.
-Write all text with the [asd-ste100 skill](framework/skills/asd-ste100/SKILL.md).
-The current rules are the skills in [framework/skills/](framework/skills/). [RESTRUCTURE.md](RESTRUCTURE.md) lists what is done and what is still old.
-For documents, use the `docs-features`, `docs-project`, `docs-repository`, and `docs-incidents` skills.
-Treat this repository as a source catalog for selective project installation.
-The setup agent rewrites these role links for the target project's installed paths.
+| Path | Contents | Read first |
+| --- | --- | --- |
+| `framework/skills/` | The skills that setup installs in projects | [framework/skill-format.md](framework/skill-format.md) |
+| `framework/agents/` | The role agents: developer, reviewer, QA, and security | `build_agents.py` |
+| `setup/` | The install procedure, the questions, and the templates. Never copied into a project. | [setup/README.md](setup/README.md) |
+| `maintenance/` | Checks, tests, and evaluation runs for this repository. Never copied into a project. | [maintenance/README.md](maintenance/README.md) |
 
-Apply the autonomous correction and draft exclusion rules in the controlled writing policy.
-Correct meaning-preserving writing defects without separate approval.
-Ask a human only about ambiguity, contradictory information, or intent that cannot be established.
-Do not use Draft or Incomplete documents as requirements, development guidance, training, or acceptance authority.
+## Rules
+
+1. Apply the "Trust and tool use" rules in [the AGENTS template](setup/templates/AGENTS-template.md) to this repository too.
+2. Read the skill and the files near it before you change a rule. Change an existing skill before you add a new skill.
+3. Write all text with the [asd-ste100 skill](framework/skills/asd-ste100/SKILL.md).
+4. Run only the checks for the files that you changed. Use the "Check a change" table in [maintenance/README.md](maintenance/README.md). Run the full set one time, before a merge.
+5. Report each check: PASS, FAIL with the reason, or NOT RUN with the reason.
+6. Ask the owner before you install a package or a tool. Give the dependency report from the [dependencies skill](framework/skills/dependencies/SKILL.md).
+7. Get the owner's written approval before you weaken or remove a control. Controls are security rules, permissions, approval rules, accessibility rules, and required checks.
+8. A separate agent or person reviews each change before the merge. Never review the work of your own session.
+9. Commit, push, and merge only when the owner tells you to.
+10. Add each new skill, template, and check to the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).

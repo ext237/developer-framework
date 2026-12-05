@@ -1,13 +1,22 @@
-# Framework change review
+# Framework change
 
-- **Purpose and related issue:**
-- **Changed files and why:**
-- **Effect on the installable framework, if any:**
-- **Authorization for changes to security, permissions, or verification policy, if applicable:**
-- **Relevant verification actually performed (commands and observed results):**
-- **Links, paths, or dependencies affected:**
-- **Remaining limitations or review questions:**
+## Change
 
-Verify only what this change affects. Do not mark unexecuted checks as passed. Documentation-only changes do not require a software test suite.
+- **Need and issue:**
+- **Changed files, and why:**
+- **Effect on installed projects:** None, or what an update changes.
 
-This template belongs to the framework's source repository. It does not impose GitHub Actions, required checks, branch protection, or review settings on this repository or on projects installing the framework.
+## Checks
+
+Use the "Check a change" table in `maintenance/README.md`. Run only the checks for the changed files. Before the merge, run the full set one time.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| | | PASS, FAIL, or NOT RUN with the reason |
+
+## Approval and review
+
+- **Weakened or removed controls:** None, or the owner's written approval.
+- **New packages or tools:** None, or the dependency report and the owner's approval.
+- **Reviewed by:** A separate agent or person, not the author.
+- **Open questions and limits:**

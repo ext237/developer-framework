@@ -13,7 +13,8 @@ Usage: check_skills.py [skills-folder] [--tests tests-folder]
     tests-folder:  default maintenance/tests
 
 For each skill folder, this script checks that:
-- SKILL.md exists, with front matter: a name that matches the folder, and a description.
+- SKILL.md exists, with front matter: a name that matches the folder, a description, the MIT license,
+  and metadata with the author, copyright, source, and notice.
 - Each relative link in each Markdown file points to a file or folder that exists.
   Templates in assets/ are skipped, because the links in a template point into the target project.
 - tools.json, when present, parses and has the required fields. Each "check" is a
@@ -39,6 +40,7 @@ LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 LEVELS = {"required", "recommended", "manual"}
 SYSTEMS = {"macos", "windows", "linux"}
 TOOL_FIELDS = ("name", "purpose", "level", "docs")
+METADATA_KEYS = ("author", "copyright", "source", "notice")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 
@@ -67,6 +69,13 @@ def check_front_matter(folder: Path, failures: list[str]) -> None:
         failures.append(f"{folder.name}/SKILL.md: description is {len(description)} characters (limit {MAX_DESCRIPTION})")
     if not text[match.end():].strip():
         failures.append(f"{folder.name}/SKILL.md: no instructions after the front matter")
+
+    # A copied skill keeps its license and its source, away from the repository's LICENSE file.
+    if fields.get("license", "").strip() != "MIT":
+        failures.append(f"{folder.name}/SKILL.md: license must be MIT")
+    for key in METADATA_KEYS:
+        if not re.search(rf"^metadata:\n(?:  .*\n)*  {key}: \S", match.group(1) + "\n", re.M):
+            failures.append(f"{folder.name}/SKILL.md: metadata has no {key}")
 
 
 # Return the lines outside fenced code blocks, with their line numbers.

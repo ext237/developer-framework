@@ -1,6 +1,12 @@
 ---
 name: logging
 description: Logging, audit records, health checks, and monitoring - log levels, structured log fields, request IDs, what never goes in a log, where logs are stored, health check endpoints, alerts, and the cost of monitoring. Use when writing or reviewing code that handles errors, records security events or business changes, adds a log line, or adds monitoring or a health check.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Logging

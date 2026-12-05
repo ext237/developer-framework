@@ -27,4 +27,15 @@ export default [
             "no-new-func": "error",
         },
     },
+
+    // Structure review flags, from the code-design skill: long functions, many branches, deep nesting.
+    // To keep a reviewed function whole, put /* eslint-disable <rule> -- <reason> */ before the function,
+    // and /* eslint-enable <rule> */ after it.
+    {
+        rules: {
+            "max-lines-per-function": ["error", { max: 60, skipBlankLines: true, skipComments: true }],
+            complexity: ["error", 15],
+            "max-depth": ["error", 3],
+        },
+    },
 ];

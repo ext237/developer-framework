@@ -8,7 +8,7 @@ The image checker checks each image, at each screen width, and fails when one im
 ## Run the checker
 
 ```sh
-node <skill-path>/scripts/check_images.mjs --markdown test-results/images.md --json test-results/images.json \
+node .agents/skills/web-testing/scripts/check_images.mjs --markdown test-results/images.md --json test-results/images.json \
     http://localhost:8888/ http://localhost:8888/about/
 ```
 
@@ -25,7 +25,7 @@ The checker is read-only. It never changes images or files.
 | `--max-kb` | `200` | Fail when one image file is larger than this |
 | `--min-kb` | `10` | Do not report size and format problems for files smaller than this |
 | `--json` | none | Write all findings as JSON |
-| `--markdown` | none | Write a report, one section per page, ready for a GitHub issue |
+| `--markdown` | none | Write a report, one section per page, ready for a defect record |
 
 Exit 0 means no failures. Exit 1 means one or more images fail. Exit 2 means Playwright is missing, no URLs were given, or a page did not load.
 
@@ -57,6 +57,8 @@ SVG files are not checked for size or format. They are vector images.
 ```
 
 4. Review each changed image by eye before you commit. Compression can blur text and edges.
+5. A converted file is usually smaller, but not always. Compare the two file sizes. Keep the new file only when it is smaller and looks the same.
+6. Use the project's image tool or build step to make the files. Ask the owner before you add a package.
 
 ### WordPress
 
@@ -67,9 +69,18 @@ WordPress makes several sizes of each upload and adds `srcset` to images it outp
 3. Turn on WebP output for new uploads with the `image_editor_output_format` filter. Check that the server's image library supports WebP.
 4. Do not edit files in `wp-content/uploads/` directly. WordPress keeps records of each size.
 
-## Report problems
+## Before a merge or a release
 
-1. Run the checker in CI on the main pages. A failure blocks the merge.
-2. When a problem is not fixed in the same change, draft one GitHub issue per page from the `--markdown` report.
-3. Ask the project owner before you create the issue, unless the project's `AGENTS.md` permits issues without asking.
-4. Before you create an issue, search for an open issue for the same page. Update it in place of a new one.
+Run the checker before each release. Run it before a merge only when the change adds or changes an image, a page, or the CSS of a page.
+
+Split the problems into two lists:
+
+| List | Problems | Who fixes them |
+| --- | --- | --- |
+| Image files | OVERSIZED, FORMAT, HEAVY, and the NO_SRCSET warning | The owner. Give the owner the list. The owner edits each file, checks the file by eye, and adds the file back to the project |
+| Page code | BROKEN, NO_DIMENSIONS, LAZY_ABOVE_FOLD, and the NOT_LAZY warning | The agent, as a normal code change. When a BROKEN image file is missing, ask the owner for the file |
+
+1. Write the report with `--markdown`. For a release, put the report beside the release test report in `docs/releases/`.
+2. An open image file problem blocks the release. It also blocks a merge that changed that image or its page.
+3. The owner can accept an image file problem. Example: a large photo at the top of the page on purpose. Write in the report: "Accepted by <name>: <reason>". An accepted problem does not block.
+4. When a problem is not fixed in the same change, record it with the `defects` skill. Write one record for each page.

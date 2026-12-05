@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Joe Lippeatt
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/ext237/developer-framework
+# Keep these lines in each copy of this file.
+
 """Write the Claude Code and Codex agent files from the role sources.
 
 Usage: build_agents.py [--source DIR] [--skills DIR] [--root DIR]

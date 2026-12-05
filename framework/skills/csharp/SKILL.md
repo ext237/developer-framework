@@ -1,6 +1,12 @@
 ---
 name: csharp
 description: C# and .NET standards for secure code, nullable types, analyzers, async code, dependency injection, errors, resources, performance, formatting, project layout, NuGet packages, and testing. Use when writing, changing, reviewing, or testing C# code - ASP.NET Core services, libraries, console tools, workers, or desktop apps.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # C# and .NET

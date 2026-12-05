@@ -1,6 +1,12 @@
 ---
 name: sql
 description: SQL and relational database standards for schema design, safe and permission-scoped queries, transactions, migrations, query performance, formatting, and testing, for PostgreSQL, MySQL, MariaDB, SQL Server, and SQLite. Use when writing, changing, reviewing, or testing SQL, a schema, a migration, or code that queries a relational database.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # SQL

@@ -1,20 +1,27 @@
+/* SPDX-FileCopyrightText: 2026 Joe Lippeatt
+   SPDX-License-Identifier: MIT
+   Source: https://github.com/ext237/developer-framework
+   Keep these lines in each copy of this file. */
+
 /* Page banner. See references/banner.md. */
 
 /* Banner: in the page flow, not sticky. The type sets the colors. */
 .banner {
+    --banner-color: var(--color-info);
+
     display: flex;
     align-items: center;
-    gap: var(--space-3, 0.75rem);
-    padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
-    border-block-end: 1px solid var(--banner-color, var(--color-info, #0b5cad));
-    border-inline-start: 4px solid var(--banner-color, var(--color-info, #0b5cad));
-    background: color-mix(in srgb, var(--banner-color, var(--color-info, #0b5cad)) 10%, var(--color-surface, #fff));
-    color: var(--color-text, #1a1a1a);
-    font-size: var(--text-sm, 0.875rem);
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+    border-block-end: 1px solid var(--banner-color);
+    border-inline-start: var(--space-1) solid var(--banner-color);
+    background: color-mix(in srgb, var(--banner-color) 10%, var(--color-surface));
+    color: var(--color-text);
+    font-size: var(--text-sm);
 }
 
-.banner--warning { --banner-color: var(--color-warning, #8a5a00); }
-.banner--error { --banner-color: var(--color-danger, #b00020); }
+.banner--warning { --banner-color: var(--color-warning); }
+.banner--error { --banner-color: var(--color-danger); }
 
 .banner__text {
     flex: 1;
@@ -22,11 +29,11 @@
 }
 
 .banner__close {
-    min-block-size: var(--target-min, 44px);
-    min-inline-size: var(--target-min, 44px);
+    min-block-size: var(--target-min);
+    min-inline-size: var(--target-min);
 }
 
 .banner__close:focus-visible {
-    outline: var(--focus-ring, 2px solid var(--color-focus, #0b5cad));
-    outline-offset: 2px;
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
 }

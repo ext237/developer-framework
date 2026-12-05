@@ -1,6 +1,12 @@
 ---
 name: defects
 description: Fixing defects at their root cause, not patching the symptom - reproduce, trace a wrong value back to where it first goes wrong, fix it there, and prove the fix with a test. Also defect records in docs/defects/, repeated failed fixes, and independent checks. Use when fixing a bug, a failing test, an error, or a crash, when reviewing a fix, or when a fix did not work.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Defects
@@ -38,7 +44,13 @@ Trace it back. Possible causes: the import drops empty cells, a form skips a fie
 ## Records
 
 A defect that you find and fix in the same change needs no record. Write the cause and the fix in the pull request.
-Write a record in `docs/defects/` for each other defect. Use [assets/defect-template.md](assets/defect-template.md) and [references/records.md](references/records.md).
+Record each other defect. This includes each review, QA, security, and image finding that is not fixed in the same change.
+
+1. Use the defect tracker in the project's `AGENTS.md`: files in `docs/defects/`, or GitHub issues.
+2. Use the same content in both trackers: [assets/defect-template.md](assets/defect-template.md).
+3. Before you write a record, search for an open record of the same defect. Update that record in place of a new one.
+4. For GitHub issues: show the owner each draft, and create the issue after approval. Do not ask when `AGENTS.md` says that agents create issues without asking.
+5. Never put a security defect in a public issue. Rules: [references/records.md](references/records.md).
 
 ## Read more only when needed
 

@@ -1,6 +1,12 @@
 ---
 name: swift
 description: Swift language standards for secure code, value types, optionals, errors, Swift 6 concurrency and data-race safety, API naming, formatting, Swift packages, and testing. Use when writing, changing, reviewing, or testing Swift code - app code, Swift packages, server code, or command-line tools.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Swift

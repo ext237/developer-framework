@@ -1,0 +1,26 @@
+{
+    "tools": [
+        {
+            "name": "actionlint",
+            "purpose": "Finds errors in GitHub Actions workflow files: wrong syntax, wrong expressions, and shell script problems.",
+            "level": "recommended",
+            "when": "The project has files in .github/workflows/.",
+            "check": "actionlint --version",
+            "install": {
+                "macos": "brew install actionlint",
+                "windows": "winget install --id rhysd.actionlint",
+                "linux": "Download the release file from https://github.com/rhysd/actionlint/releases"
+            },
+            "docs": "https://github.com/rhysd/actionlint"
+        },
+        {
+            "name": "zizmor",
+            "purpose": "Finds security problems in GitHub Actions workflows: actions with no SHA pin, too many permissions, and unsafe values in scripts.",
+            "level": "recommended",
+            "when": "The project has files in .github/workflows/.",
+            "check": "zizmor --version",
+            "install": "brew install zizmor",
+            "docs": "https://docs.zizmor.sh"
+        }
+    ]
+}

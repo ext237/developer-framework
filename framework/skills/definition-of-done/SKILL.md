@@ -1,6 +1,12 @@
 ---
 name: definition-of-done
 description: The final check before a change counts as done and can merge - test results for the exact commit, independent review, open defects, documents, and who can merge or release. Also where test run records and release test reports are kept, and the QA report that agents hand to each other. Use at the end of a task, before a merge or a release, when handing test results to another agent, or when looking for test records.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Definition of done
@@ -31,6 +37,7 @@ This skill does not repeat the other skills' checks. It confirms that they ran.
 | Logs have no secrets or personal data, and errors are logged once | `logging` |
 | The documents match the change | `docs-repository`, `docs-project`, `settings` |
 | The tools ran, and nothing required was missing | `preflight` |
+| For a web project: the image report has no open image file problem. The owner fixed or accepted each one | `web-testing` |
 | The test run record exists, and the pull request has its summary | [references/test-records.md](references/test-records.md) |
 
 ## Test records

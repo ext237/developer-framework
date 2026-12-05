@@ -32,7 +32,7 @@ Use one hover effect for each control. Do not combine the highlight bar and the 
     inset: 2px;
     z-index: -1;
     border-radius: 50%;
-    background: var(--color-hover, rgb(128 128 128 / 18%));
+    background: var(--color-hover);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--motion-fast) var(--ease-standard);
@@ -66,8 +66,8 @@ Do not scale text when it can get cut off. Do not animate `font-size`, `width`, 
     transition: background-color var(--motion-fast) var(--ease-standard);
 }
 @media (hover: hover) {
-    .row-link:hover { background-color: var(--color-hover, rgb(128 128 128 / 18%)); }
-    .row-link[aria-current="page"]:hover { background-color: var(--color-selected-hover, rgb(128 128 128 / 30%)); }
+    .row-link:hover { background-color: var(--color-hover); }
+    .row-link[aria-current="page"]:hover { background-color: var(--color-selected-hover); }
 }
 ```
 

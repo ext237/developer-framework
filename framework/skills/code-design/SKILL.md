@@ -1,6 +1,12 @@
 ---
 name: code-design
 description: Language-independent rules for code layout (four-space indents, a blank line and a comment before each major block), for splitting code into reusable, testable, maintainable functions and shared utility files, and for resolving structure-review flags. Use when writing, refactoring, or reviewing code in any language, or when a structure checker reports a function for review.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Code design
@@ -183,11 +189,13 @@ Divide code by job, not by size. Line counts do not decide where code goes.
 
 ## Structure review flags
 
-Language skills supply a checker that flags long functions, many branches, and deep nesting (more than three levels of control structures).
+Each language skill names the linter or the checker that flags long functions, many branches, and deep nesting (more than three levels of control structures).
 A flag is not a defect. It requires a review with one of two outcomes:
 
 1. **Split:** extract the separable jobs, using the signals above.
-2. **Document:** when the function must stay whole, add `structure-reviewed: <reason>` to its doc comment. Make sure the doc comment explains the structure.
+2. **Document:** when the function must stay whole, explain the structure in its doc comment. Then mark the function as reviewed, with the reason:
+    - With a linter, turn off the flagged rule for that function only, with the linter's comment. JavaScript: `/* eslint-disable <rule> -- <reason> */` before the function and `/* eslint-enable <rule> */` after it. Swift: `// swiftlint:disable:next <rule>`, and the reason in the doc comment.
+    - With a language skill's checker, add `structure-reviewed: <reason>` to the doc comment.
 
 Do not ignore a flag, and do not split code only to make the flag go away.
 Deep nesting usually hides a named decision or a loop body that deserves its own function. Check that first.

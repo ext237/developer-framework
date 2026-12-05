@@ -1,6 +1,12 @@
 ---
 name: ui-notifications
 description: Choosing and building notifications - field errors, notice boxes, toast messages, a page banner above the content, a notification bell with a count and a panel, dialogs, and browser push notifications. Use when an interface must tell the user about a result, an error, a change, or something new, or when reviewing how an interface does it.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # UI notifications

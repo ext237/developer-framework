@@ -84,6 +84,24 @@ class LoadedSkillsTest(unittest.TestCase):
                                                                "command": "cat .agents/skills/{team-workflow,docs-tasks}/SKILL.md"}})
         self.assertEqual(RUNNER.loaded_skills(event), {"team-workflow", "docs-tasks"})
 
+    def test_command_in_the_skills_folder_counts(self) -> None:
+        event = claude_event("Bash", {"command": "cd /tmp/p/.claude/skills && cat docs-features/SKILL.md ui-notifications/references/toast.md"})
+        self.assertEqual(RUNNER.loaded_skills(event), {"docs-features", "ui-notifications"})
+
+    def test_shell_loop_over_skill_names_counts(self) -> None:
+        event = json.dumps({"type": "item.completed", "item": {"type": "command_execution",
+                            "command": "for p in preflight docs-features; do cat \".agents/skills/$p/SKILL.md\"; done"}})
+        self.assertEqual(RUNNER.loaded_skills(event), {"preflight", "docs-features"})
+
+    def test_read_of_a_skill_reference_counts(self) -> None:
+        event = json.dumps({"type": "item.completed", "item": {"type": "command_execution",
+                            "command": "cat .agents/skills/docs-features/{references/req.md,assets/REQ-template.md}"}})
+        self.assertEqual(RUNNER.loaded_skills(event), {"docs-features"})
+
+    def test_project_path_outside_the_skills_folder_does_not_count(self) -> None:
+        event = claude_event("Bash", {"command": "cat docs/features/DEMO-001-task-history/DEMO-001-REQ.md src/tasklog/app.py"})
+        self.assertEqual(RUNNER.loaded_skills(event), set())
+
     def test_listing_in_a_tool_result_does_not_count(self) -> None:
         event = json.dumps({"type": "user", "message": {"content": [{"type": "tool_result",
                                                                      "content": ".claude/skills/docs-tasks/SKILL.md"}]}})
@@ -183,7 +201,8 @@ class StoppedRunTest(unittest.TestCase):
         pid_file = temp_root / "session.pid"
         fake.write_text(f'#!/bin/sh\n[ "$1" = --version ] && exit 0\necho $$ > "{pid_file}"\nexec sleep 60\n', encoding="utf-8")
         fake.chmod(0o755)
-        environment = dict(os.environ, CLAUDE_BIN=str(fake), TMPDIR=str(temp_root))
+        environment = dict(os.environ, CLAUDE_BIN=str(fake), TMPDIR=str(temp_root),
+                           EVALS_LAST_RUN=str(temp_root / "last-run"), EVALS_RESULTS=str(temp_root / "results.jsonl"))
         try:
             runner = subprocess.Popen([sys.executable, "-I", str(RUNNER_PATH), "--case", "T10-no-skill"],
                                       env=environment, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -197,6 +216,7 @@ class StoppedRunTest(unittest.TestCase):
             runner.send_signal(signal.SIGTERM)
             runner.wait(timeout=60)
             self.assertEqual(list(temp_root.glob(f"{RUNNER.TEMP_PREFIX}*")), [])
+            self.assertTrue((temp_root / "last-run").is_dir(), "the run did not use the test log folder")
             session = int(pid_file.read_text(encoding="utf-8"))
             time.sleep(0.5)
             self.assertFalse(process_exists(session), "the session process is still running")

@@ -1,6 +1,12 @@
 ---
 name: html
 description: HTML standards for semantic markup, accessibility (WCAG 2.2 AA), forms, security, resource loading, formatting, and testing. Use when writing, changing, reviewing, or testing HTML pages, templates, server-rendered views, forms, or interface components, including templates inside a framework such as WordPress.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # HTML

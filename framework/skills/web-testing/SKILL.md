@@ -1,6 +1,12 @@
 ---
 name: web-testing
 description: Automated and manual browser testing for web interfaces - functional tests with Playwright, accessibility with axe and manual checks, and performance with Lighthouse. Use when writing or running browser tests, automating QA cases, checking accessibility or page speed, or setting up these tools in a project.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Web testing
@@ -37,4 +43,4 @@ A framework skill can add helpers, such as the WordPress Playwright utilities in
 - Each page and each screen state has an axe scan with no violations.
 - The manual accessibility checks in [references/accessibility.md](references/accessibility.md) are recorded.
 - Public pages meet the performance budget, when the project has one.
-- The image checker reports no failures on the main pages.
+- The image checker reports no open problems on the main pages. Each image file problem is fixed, or the owner accepted it. See [references/images.md](references/images.md).

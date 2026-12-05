@@ -1,6 +1,12 @@
 ---
 name: laravel
 description: Laravel application standards for structure, routes, requests, policies, Eloquent, migrations, queues, Blade views, security, Pint formatting, and testing. Use when creating, changing, reviewing, or testing a Laravel application or package.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Laravel

@@ -1,0 +1,28 @@
+{
+    "tools": [
+        {
+            "name": "Docker",
+            "purpose": "Builds and runs the container images. Docker Desktop on macOS and Windows, Docker Engine on Linux.",
+            "level": "required",
+            "check": "docker --version",
+            "install": {
+                "macos": "brew install --cask docker",
+                "windows": "winget install --id Docker.DockerDesktop",
+                "linux": "Install Docker Engine with the steps for your distribution: https://docs.docker.com/engine/install/"
+            },
+            "docs": "https://docs.docker.com/"
+        },
+        {
+            "name": "hadolint",
+            "purpose": "Finds problems in Dockerfiles, such as no pinned version and unsafe shell commands.",
+            "level": "recommended",
+            "check": "hadolint --version",
+            "install": {
+                "macos": "brew install hadolint",
+                "windows": "winget install --id hadolint.hadolint",
+                "linux": "Download the release file from https://github.com/hadolint/hadolint/releases"
+            },
+            "docs": "https://github.com/hadolint/hadolint"
+        }
+    ]
+}

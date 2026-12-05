@@ -1,6 +1,12 @@
 ---
 name: docs-features
 description: Folder layout, file names, IDs, templates, and traceability for feature documents (requirements, QA tests, security tests, UX). Use when creating, finding, updating, or reviewing the documents that define and test a project feature, or when handing a feature to an agent for development or testing.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Feature documents
@@ -90,8 +96,9 @@ Add this line to the project's `AGENTS.md`:
 ## Check the documents
 
 ```sh
-python3 <skill-path>/scripts/check_feature_docs.py docs
+python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 ```
 
+Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

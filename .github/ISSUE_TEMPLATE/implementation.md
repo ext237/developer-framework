@@ -1,30 +1,31 @@
 ---
 name: Framework change
-about: A focused change to this framework source repository
+about: A new skill, a change to a rule, or an improvement to setup or the checks
+title: "Change: "
+labels: ["enhancement"]
 ---
 
-# Proposed framework change
+# Framework change
 
-## Problem or goal
+## Need
 
-Describe the observable problem, source requirement, or improvement.
+The problem or the goal. Give a source for each technical fact.
 
 ## Scope
 
-Name affected framework files or responsibilities, including anything explicitly out of scope.
+The skills, scripts, templates, or setup steps that change. Also what does not change.
 
-## Proposed correction
+## Proposed change
 
-Describe the desired behavior. Prefer an existing guide or tool over creating a new one.
+What the agents or the owner will do after the change. Prefer a change to an existing skill over a new skill.
 
-## Authorization
+## Controls
 
-Identify any effect on security, permissions, accessibility, or required verification. Obtain human approval before weakening a control.
+Does the change weaken a security rule, a permission, an approval rule, an accessibility rule, or a required check?
+When it does, the owner must approve it in writing before the work starts.
 
-## Relevant verification
+## Done when
 
-Record checks appropriate to the actual change, if any. Do not require unrelated tests or GitHub enforcement.
-
-## Completion
-
-Link the reviewed change and record remaining limitations.
+- The checks in the "Check a change" table in `maintenance/README.md` pass for the changed files.
+- `CHANGELOG.md` lists each new skill, template, or check.
+- A separate agent or person reviewed the change.

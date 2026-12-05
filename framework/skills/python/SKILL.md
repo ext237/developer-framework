@@ -1,6 +1,12 @@
 ---
 name: python
 description: Python language standards for secure code, types, design, errors, concurrency, performance, formatting, packaging, and testing. Use when writing, changing, reviewing, or testing any Python code - applications, services, scripts, command-line tools, or packages.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Python
@@ -37,4 +43,4 @@ Security, design, error, and test rules here always apply.
 
 - [tools.json](tools.json): uv, Ruff, mypy, pytest, and pip-audit, with check and install commands.
 - [assets/pyproject-template.toml](assets/pyproject-template.toml): Ruff, mypy, and pytest settings. Copy the sections into the project's `pyproject.toml`.
-- [scripts/check_py_structure.py](scripts/check_py_structure.py): flags long, highly branched, or deeply nested functions for a structure review. Run `python3 -I <skill-path>/scripts/check_py_structure.py <changed-paths>`. Exit 1 means unresolved review items. It needs only the standard library.
+- [scripts/check_py_structure.py](scripts/check_py_structure.py): flags long, highly branched, or deeply nested functions for a structure review. Run `python3 -I .agents/skills/python/scripts/check_py_structure.py <changed-paths>`. Exit 1 means unresolved review items. It needs only the standard library. Run it on the files that you created or changed, before you hand back the work.

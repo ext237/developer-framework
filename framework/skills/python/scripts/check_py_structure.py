@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Joe Lippeatt
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/ext237/developer-framework
+# Keep these lines in each copy of this file.
+
 """Flag Python functions that need a structure review.
 
 A flag is not a defect. It asks the author or reviewer to apply the code-design

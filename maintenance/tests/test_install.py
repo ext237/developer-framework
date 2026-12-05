@@ -17,12 +17,14 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 INSTALL_PATH = ROOT / "setup" / "install.py"
@@ -35,7 +37,7 @@ CATALOG = json.loads((ROOT / "setup" / "catalog.json").read_text(encoding="utf-8
 # Return a full set of valid answers for a Python command-line project.
 def good_answers(**changes: object) -> dict:
     answers = json.loads((ROOT / "setup" / "answers-template.json").read_text(encoding="utf-8"))["answers"]
-    answers.update(project_name="Demo", project_code="DEMO", languages=["python"], interfaces=["cli"],
+    answers.update(project_name="Demo", project_code="DEMO", runtimes=["claude", "codex"], languages=["python"], interfaces=["cli"],
                    owners={"merge": "Owner", "release": ""})
     answers.update(changes)
     return answers
@@ -75,11 +77,46 @@ class AnswersTest(unittest.TestCase):
         self.assertIn("docs/incidents/", block)
         self.assertNotIn(INSTALL.SECURITY_DOCS, INSTALL.gitignore_block(good_answers()))
 
+    def test_framework_is_outside_git_by_default(self) -> None:
+        self.assertIn("AGENTS.md", INSTALL.gitignore_block(good_answers()))
+
+    def test_framework_outside_git_is_ignored(self) -> None:
+        block = INSTALL.gitignore_block(good_answers(framework_in_git=False, runtimes=["codex"]))
+        for path in (".agents/", ".codex/agents/", "AGENTS.md", INSTALL.GUIDE):
+            self.assertIn(path, block)
+        self.assertNotIn(".claude/", block)
+        self.assertEqual(INSTALL.gitattributes_block(good_answers(framework_in_git=False)), "")
+
+    def test_framework_in_git_is_left_out_of_zip_downloads(self) -> None:
+        block = INSTALL.gitattributes_block(good_answers(framework_in_git=True))
+        self.assertIn(".claude/skills export-ignore", block)
+        self.assertIn("AGENTS.md export-ignore", block)
+        self.assertNotIn(".claude/skills", INSTALL.gitignore_block(good_answers(framework_in_git=True)))
+        self.assertEqual(INSTALL.gitattributes_block(good_answers(framework_in_git=True, framework_in_archives=True)), "")
+
     def test_option_adds_its_skills(self) -> None:
         skills = INSTALL.select_skills(good_answers(interfaces=["web"]), CATALOG)
         self.assertIn("web-testing", skills)
         self.assertIn("javascript", skills)
         self.assertNotIn("cli", skills)
+
+    def test_delivery_answers_add_containers_and_ci(self) -> None:
+        self.assertNotIn("containers", INSTALL.select_skills(good_answers(), CATALOG))
+        skills = INSTALL.select_skills(good_answers(delivery=["containers", "ci"]), CATALOG)
+        self.assertIn("containers", skills)
+        self.assertIn("ci", skills)
+        self.assertIn("dependencies", skills)
+
+    def test_defect_tracker_fills_agents_file(self) -> None:
+        self.assertIn("**Defect tracker:** Files in `docs/defects/`", INSTALL.agents_text(good_answers()))
+        text = INSTALL.agents_text(good_answers(defect_tracker="github"))
+        self.assertIn("**Defect tracker:** GitHub issues. Agents create issues after the owner approves each draft", text)
+        self.assertIn("without asking", INSTALL.agents_text(good_answers(defect_tracker="github", issues_without_asking=True)))
+        self.assertNotIn("[Files", text)
+
+    def test_unknown_defect_tracker_stops_the_install(self) -> None:
+        problems = "\n".join(INSTALL.check_answers(good_answers(defect_tracker="jira"), CATALOG))
+        self.assertIn("defect_tracker", problems)
 
     def test_excluded_skill_is_not_selected(self) -> None:
         self.assertNotIn("logging", INSTALL.select_skills(good_answers(exclude_skills=["logging"]), CATALOG))
@@ -121,7 +158,21 @@ class InstallTest(unittest.TestCase):
         self.assertTrue((self.project / ".codex" / "agents" / "reviewer.toml").is_file())
         self.assertIn("**Project code:** DEMO", (self.project / "AGENTS.md").read_text(encoding="utf-8"))
         record = json.loads(self.answers.read_text(encoding="utf-8"))["installed"]
-        self.assertIn(".claude/skills/cli/SKILL.md", record["files"])
+        self.assertIn(".agents/skills/cli/SKILL.md", record["files"])
+
+    def test_guide_for_people_is_installed(self) -> None:
+        self.install(good_answers())
+        self.assertTrue((self.project / "docs" / "WORKING-WITH-AGENTS.md").is_file())
+
+    def test_codex_only_project_gets_no_claude_folder(self) -> None:
+        code, output = self.install(good_answers(runtimes=["codex"]))
+        self.assertEqual(code, 0, output)
+        self.assertFalse((self.project / ".claude").exists())
+        self.assertTrue((self.project / ".agents" / "skills" / "python" / "SKILL.md").is_file())
+
+    def test_runtimes_have_no_default(self) -> None:
+        problems = "\n".join(INSTALL.check_answers(good_answers(runtimes=[]), CATALOG))
+        self.assertIn("runtimes", problems)
 
     def test_agent_files_name_no_path_on_this_computer(self) -> None:
         self.install(good_answers())
@@ -136,14 +187,14 @@ class InstallTest(unittest.TestCase):
         changed.write_text(changed.read_text(encoding="utf-8") + "\nA project rule.\n", encoding="utf-8")
         code, output = self.install(good_answers())
         self.assertEqual(code, 0, output)
-        self.assertIn("KEEP   .claude/skills/python/SKILL.md", output)
+        self.assertIn("KEEP   .agents/skills/python/SKILL.md", output)
         self.assertIn("A project rule.", changed.read_text(encoding="utf-8"))
 
     def test_removed_option_removes_its_skill_folder(self) -> None:
         self.install(good_answers())
         code, output = self.install(good_answers(interfaces=[]))
         self.assertEqual(code, 0, output)
-        self.assertIn("REMOVE .claude/skills/cli/SKILL.md", output)
+        self.assertIn("REMOVE .agents/skills/cli/SKILL.md", output)
         self.assertFalse((self.project / ".claude" / "skills" / "cli").exists())
         self.assertTrue((self.project / ".claude" / "skills" / "python").is_dir())
 
@@ -187,15 +238,61 @@ class InstallTest(unittest.TestCase):
         text = (self.project / ".gitignore").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("build/\n"))
         self.assertEqual(text.count(INSTALL.BLOCK_START), 1)
-        self.assertIn(".agents/runs/", text)
+        self.assertIn(".agents/\n", text)
 
-    def test_project_root_file_is_kept(self) -> None:
+    def test_project_attributes_are_kept_and_the_block_is_added(self) -> None:
         (self.project / ".gitattributes").write_text("* -text\n", encoding="utf-8")
         code, output = self.install(good_answers(editorconfig=True, gitattributes=True))
         self.assertEqual(code, 0, output)
-        self.assertIn("KEEP   .gitattributes", output)
-        self.assertEqual((self.project / ".gitattributes").read_text(encoding="utf-8"), "* -text\n")
+        text = (self.project / ".gitattributes").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("* -text\n"))
+        self.assertIn("* text=auto", text)
         self.assertTrue((self.project / ".editorconfig").is_file())
+        self.install(good_answers(framework_in_archives=True))
+        self.assertEqual((self.project / ".gitattributes").read_text(encoding="utf-8"), "* -text\n")
+
+    def test_claude_skills_folder_is_a_link_to_the_one_copy(self) -> None:
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        link = self.project / ".claude" / "skills"
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(os.readlink(link), "../.agents/skills")
+        self.assertTrue((link / "python" / "SKILL.md").is_file())
+        record = json.loads(self.answers.read_text(encoding="utf-8"))["installed"]
+        self.assertFalse([path for path in record["files"] if path.startswith(".claude/skills/")])
+
+    def test_project_skill_in_claude_folder_gets_a_copy(self) -> None:
+        own = self.project / ".claude" / "skills" / "our-skill"
+        own.mkdir(parents=True)
+        (own / "SKILL.md").write_text("Our skill.\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertIn("Claude Code skills: copy", output)
+        self.assertFalse((self.project / ".claude" / "skills").is_symlink())
+        self.assertTrue((own / "SKILL.md").is_file())
+        self.assertTrue((self.project / ".claude" / "skills" / "python" / "SKILL.md").is_file())
+
+    def test_old_copy_install_changes_to_a_link(self) -> None:
+        with mock.patch.object(INSTALL.os, "name", "nt"):
+            self.assertEqual(INSTALL.claude_skills_mode(self.project, good_answers(), {}), "copy")
+        answers = good_answers()
+        skills = INSTALL.select_skills(answers, CATALOG)
+        files = INSTALL.plan_files(self.project, INSTALL.managed_files(answers, skills, "copy"), {})
+        INSTALL.apply(self.project, files, [])
+        record = {"answers": answers, "installed": {"files": {relative: INSTALL.fingerprint(self.project / relative)
+                                                              for _, relative, _ in files}}}
+        self.answers.write_text(json.dumps(record), encoding="utf-8")
+        code, output = self.install(answers)
+        self.assertEqual(code, 0, output)
+        self.assertIn("LINK   .claude/skills -> ../.agents/skills", output)
+        self.assertTrue((self.project / ".claude" / "skills").is_symlink())
+
+    def test_link_is_removed_when_claude_is_not_used(self) -> None:
+        self.install(good_answers())
+        code, output = self.install(good_answers(runtimes=["codex"]))
+        self.assertEqual(code, 0, output)
+        self.assertFalse(os.path.lexists(self.project / ".claude" / "skills"))
+        self.assertTrue((self.project / ".agents" / "skills" / "python" / "SKILL.md").is_file())
 
     def test_wrong_answers_stop_the_install(self) -> None:
         code, output = self.install(good_answers(project_code=""))

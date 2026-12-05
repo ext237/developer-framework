@@ -13,7 +13,7 @@ Run each check that the change affects. Use the commands from the skills and fro
 | Unit and acceptance tests | Each change |
 | Lint, format, and type checks | Each code change |
 | Security tests and secret scan | Each change |
-| Dependency review | A dependency changes |
+| Dependency review, with the `dependencies` skill | A dependency or a workflow file changes |
 | Performance checks | The task says "Measure" for performance |
 | Repository documents | Each change. The `docs-repository` checker. |
 | Feature and task documents | A document in `docs/features/` changes |
@@ -27,7 +27,4 @@ Run each check that the change affects. Use the commands from the skills and fro
 
 ## Set up CI
 
-1. Ask the owner before you add or change a CI workflow file.
-2. Give each job the smallest permissions it needs. Never give production credentials to a job that runs code from a branch.
-3. After setup, push a change with a failing test. Confirm that the merge is blocked.
-4. When the platform cannot block the merge, write that in `AGENTS.md`.
+Use the `ci` skill to add or change a CI workflow. When the project has no `ci` skill, ask the owner before you add CI.

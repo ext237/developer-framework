@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Joe Lippeatt
+// SPDX-License-Identifier: MIT
+// Source: https://github.com/ext237/developer-framework
+// Keep these lines in each copy of this file.
+
 /**
  * Tabs: arrow keys, Home, and End move between tabs and show the tab's panel.
  * Load once per page. See references/tabs.md.

@@ -1,20 +1,24 @@
+/* SPDX-FileCopyrightText: 2026 Joe Lippeatt
+   SPDX-License-Identifier: MIT
+   Source: https://github.com/ext237/developer-framework
+   Keep these lines in each copy of this file. */
+
 /*
  * Status pill. Class names are examples. See references/status-pill.md.
- * Each text and background pair has a contrast of 7:1 or more, in the light and the dark theme.
- * light-dark() needs color-scheme from the css skill's tokens template.
+ * The colors are the status surface tokens from the css skill's tokens template. Each pair has a contrast of 7:1 or more.
  */
 .status {
-    --status-bg: light-dark(#e5e7eb, #2f343c);
-    --status-fg: light-dark(#1f2937, #e5e7eb);
+    --status-bg: var(--color-neutral-surface);
+    --status-fg: var(--color-neutral-ink);
 
     display: inline-flex;
-    gap: 0.25rem;
+    gap: var(--space-1);
     align-items: center;
-    padding: 0.125rem 0.5rem;
-    border-radius: 999px;
+    padding: 0.125rem var(--space-2);
+    border-radius: var(--radius-pill);
     background: var(--status-bg);
     color: var(--status-fg);
-    font-size: var(--text-sm, 0.875rem);
+    font-size: var(--text-sm);
     line-height: 1.4;
 }
 
@@ -30,26 +34,26 @@
 
 /* Info colors. */
 .status--info {
-    --status-bg: light-dark(#e0ecff, #1a2f4d);
-    --status-fg: light-dark(#123a6b, #cfe0ff);
+    --status-bg: var(--color-info-surface);
+    --status-fg: var(--color-info-ink);
 }
 
 /* Success colors. */
 .status--success {
-    --status-bg: light-dark(#dcfce7, #163522);
-    --status-fg: light-dark(#14532d, #bbf0cc);
+    --status-bg: var(--color-success-surface);
+    --status-fg: var(--color-success-ink);
 }
 
 /* Warning colors. */
 .status--warning {
-    --status-bg: light-dark(#fef3c7, #3a2b06);
-    --status-fg: light-dark(#713f12, #fde68a);
+    --status-bg: var(--color-warning-surface);
+    --status-fg: var(--color-warning-ink);
 }
 
 /* Error colors. */
 .status--error {
-    --status-bg: light-dark(#fee2e2, #45191a);
-    --status-fg: light-dark(#7f1d1d, #fecaca);
+    --status-bg: var(--color-danger-surface);
+    --status-fg: var(--color-danger-ink);
 }
 
 /* High contrast mode: use system colors. */

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Joe Lippeatt
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/ext237/developer-framework
+# Keep these lines in each copy of this file.
+
 """Check the repository documents: presence, headings, local links, and the changelog.
 
 Usage: check_repo_docs.py <repository-root> [--expect ...] [--since <git-ref> | --staged] [--strict]

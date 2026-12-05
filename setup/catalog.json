@@ -5,6 +5,7 @@
         "code-design",
         "code-review",
         "definition-of-done",
+        "dependencies",
         "defects",
         "docs-features",
         "docs-repository",
@@ -41,11 +42,16 @@
             "apple-app": ["apple-apps", "swift"],
             "windows-app": ["windows-apps", "csharp"]
         },
+        "delivery": {
+            "containers": ["containers"],
+            "ci": ["ci"]
+        },
         "features": {
             "charts": ["ui-charts"],
             "tree-data": ["ui-hierarchy"],
             "incidents": ["docs-incidents"],
-            "project-docs": ["docs-project"]
+            "project-docs": ["docs-project"],
+            "seo": ["seo"]
         }
     },
     "project_skills": ["python", "php", "javascript", "csharp", "swift", "shell", "powershell", "sql", "laravel", "wordpress", "react", "swiftui"]

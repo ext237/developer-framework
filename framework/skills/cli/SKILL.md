@@ -1,6 +1,12 @@
 ---
 name: cli
 description: Standards for command-line tools, maintenance scripts, and scheduled or background jobs in any language - arguments, help, output, exit codes, dry runs, destructive work, retries, interruption, and testing. Use when designing, changing, reviewing, or testing a command, a script that people or agents run, or a recurring job.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Command-line tools and jobs

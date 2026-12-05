@@ -25,8 +25,8 @@ Use a gauge for one value in a known range, such as a score or a capacity. For s
 ```css
 .gauge__track,
 .gauge__fill { fill: none; stroke-width: 8; stroke-linecap: round; }
-.gauge__track { stroke: var(--color-track, #d0d4da); }
-.gauge__fill { stroke: var(--color-accent, #0b57d0); }
+.gauge__track { stroke: var(--color-track); }
+.gauge__fill { stroke: var(--color-accent); }
 .gauge__fill[data-entering] { animation: gauge-in var(--motion-data) var(--ease-out) backwards; }
 
 @keyframes gauge-in {

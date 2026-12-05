@@ -1,6 +1,12 @@
 ---
 name: swiftui
 description: SwiftUI standards for views, state and data flow with Observation, navigation, accessibility, Dynamic Type, dark mode, rendering performance, previews, and UI tests on iOS, iPadOS, macOS, watchOS, and visionOS. Use when writing, changing, reviewing, or testing SwiftUI views or the models that drive them.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # SwiftUI

@@ -25,15 +25,6 @@
             "docs": "https://eslint.org/"
         },
         {
-            "name": "Babel parser",
-            "purpose": "Reads JavaScript and TypeScript for the structure checker in this skill.",
-            "level": "required",
-            "when": "The project uses the structure checker.",
-            "check": "npm ls @babel/parser",
-            "install": "npm install --save-dev @babel/parser",
-            "docs": "https://babeljs.io/docs/babel-parser"
-        },
-        {
             "name": "TypeScript",
             "purpose": "Type checks TypeScript code and JSDoc types.",
             "level": "required",

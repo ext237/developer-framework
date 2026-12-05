@@ -41,20 +41,20 @@ Do not let the user dismiss a notice that holds information they still need.
 
 ## Sizes and colors
 
-Each type sets its own `--notice-*` properties. Padding is block, then inline. The stripe is on the inline-start edge.
+The `.notice` block sets each `--notice-*` property from the tokens. Each type changes only the properties that differ. Padding is block, then inline. The stripe is on the inline-start edge.
 
-| Type | Padding | Stripe | Radius | Row gap | Title / body | Icon | Background / accent |
+| Type | Padding | Stripe | Radius | Row gap | Title / body | Icon | Background / accent tokens |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Info | 1rem | 0.25rem | 0.75rem | 0.5rem | 1.125rem / 1rem | 1.125em | `#eef5ff` / `#174881` |
-| Success | 0.75rem 1rem | 0.1875rem | 0.75rem | 0.375rem | 1rem / 1rem | 1.125em | `#edf8ef` / `#245c32` |
-| Warning | 1rem 1.25rem | 0.3125rem | 0.75rem | 0.625rem | 1.125rem / 1rem | 1.25em | `#fff5da` / `#704400` |
-| Error | 1.25rem | 0.375rem | 0.75rem | 0.75rem | 1.25rem / 1rem | 1.375em | `#fff0ee` / `#92271f` |
-| Log | 0.75rem | 0.125rem | 0.375rem | 0.25rem | 1rem / 0.9375rem | 1em | `#f4f5f7` / `#394451` |
+| Info | `--space-4` | `--space-1` | `--radius-lg` | `--space-2` | `--text-lg` / `--text-md` | 1.125em | `--color-info-surface` / `--color-info-ink` |
+| Success | `--space-3` `--space-4` | 0.1875rem | `--radius-lg` | 0.375rem | `--text-md` / `--text-md` | 1.125em | `--color-success-surface` / `--color-success-ink` |
+| Warning | `--space-4` 1.25rem | 0.3125rem | `--radius-lg` | 0.625rem | `--text-lg` / `--text-md` | 1.25em | `--color-warning-surface` / `--color-warning-ink` |
+| Error | 1.25rem | 0.375rem | `--radius-lg` | `--space-3` | `--text-xl` / `--text-md` | 1.375em | `--color-danger-surface` / `--color-danger-ink` |
+| Log | `--space-3` | 0.125rem | `--radius-sm` | `--space-1` | `--text-md` / 0.9375rem | 1em | `--color-neutral-surface` / `--color-neutral-ink` |
 
-1. Text color `#18212b` has a contrast of 14.6:1 or more on each background. Each accent has 7.2:1 or more.
-2. Titles use weight 700 and line height 1.3. Body text uses line height 1.5.
-3. Each close button keeps a 2.75rem square target and a 1.5rem icon, also in the log type.
-4. For a dark theme, override all `--notice-*` colors together. Check the contrast again.
+1. The colors come from the status surface tokens in the `css` skill's tokens template. The tokens change with the theme, so the notice needs no dark theme rules.
+2. Body text uses `--color-text`. Each accent has a contrast of 7:1 or more on its background, in both themes.
+3. Titles use weight 700 and line height 1.3. Body text uses line height 1.5.
+4. Each close button keeps a `--target-min` square target and an `--icon-size-lg` icon, also in the log type.
 
 ## Markup
 

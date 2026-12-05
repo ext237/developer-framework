@@ -6,7 +6,7 @@
 
 1. Build the release from the exact commit that passed review and tests. Use the locked package versions.
 2. Record the commit, the build command, the tool versions, and the name of each release file.
-3. Write the release test report. See [test-records.md](test-records.md).
+3. Write the release test report. See [test-records.md](test-records.md). For a web project, put the image report beside it. Each image file problem is fixed, or the owner accepted it. The `web-testing` skill has the rules.
 4. Update the version and the changelog with the `docs-repository` skill.
 5. A person approves the release. Approval to merge is not approval to release.
 

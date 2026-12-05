@@ -56,5 +56,5 @@ uv run ruff check .
 uv run mypy src
 uv run pytest
 uv run pip-audit
-python3 -I <skill-path>/scripts/check_py_structure.py <changed-paths>
+python3 -I .agents/skills/python/scripts/check_py_structure.py <changed-paths>
 ```

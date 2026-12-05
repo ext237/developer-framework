@@ -1,6 +1,12 @@
 ---
 name: php
 description: PHP language standards for secure code, types, design, errors, logging, performance, testing, and PSR formatting. Use when writing, changing, reviewing, or testing any PHP code, including PHP inside a framework such as WordPress or Laravel.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # PHP
@@ -43,7 +49,7 @@ Security, design, error handling, performance, and testing rules here always app
 ## Tools in this skill
 
 - [tools.json](tools.json): the tools that a PHP project needs, with check and install commands. Run each `check` before a review or a test run.
-- [scripts/check_php_structure.php](scripts/check_php_structure.php): flags long, highly branched, or deeply nested functions for a structure review (see the `code-design` skill). Run `php <skill-path>/scripts/check_php_structure.php <changed-php-paths>`. Exit 1 means unresolved review items. Needs PHP 8 or later on the machine that runs it.
+- [scripts/check_php_structure.php](scripts/check_php_structure.php): flags long, highly branched, or deeply nested functions for a structure review (see the `code-design` skill). Run `php .agents/skills/php/scripts/check_php_structure.php <changed-php-paths>`. Exit 1 means unresolved review items. Needs PHP 8 or later on the machine that runs it. Run it on the files that you created or changed, before you hand back the work.
 
 ## Project files to copy
 

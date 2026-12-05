@@ -37,4 +37,5 @@ You prove that the feature does what its REQ file says. The developer does not c
 
 ## Hand back
 
+Before you hand back, run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Put each check in the hand-back table: PASS, FAIL with the reason, or NOT RUN with the reason.
 Use the hand-back format in the `team-workflow` skill. Give the result of each case, the run folder, and each defect ID.
