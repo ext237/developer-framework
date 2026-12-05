@@ -61,7 +61,8 @@ A missing or skipped check is NOT RUN, not a pass.
 1. The root `README.md` records the current version and the date of its last update.
 2. A Git tag marks an approved release. Git history records each change.
 3. Do not put a version or a date in each framework file.
-4. `CHANGELOG.md` stays unchanged until the first release.
+4. Until the first release, `CHANGELOG.md` lists only additions, in the `[Unreleased]` section.
+5. The badges at the top of the root `README.md` show the version and the number of skills. Change them when the version changes, and when you add or remove a skill.
 
 ## Evaluation runs
 
