@@ -114,6 +114,14 @@ class AnswersTest(unittest.TestCase):
         self.assertIn("without asking", INSTALL.agents_text(good_answers(defect_tracker="github", issues_without_asking=True)))
         self.assertNotIn("[Files", text)
 
+    def test_browser_support_fills_agents_file_for_web_projects_only(self) -> None:
+        self.assertNotIn("Browser support", INSTALL.agents_text(good_answers()))
+        text = INSTALL.agents_text(good_answers(interfaces=["web"]))
+        self.assertIn("**Browser support:** Baseline Widely available", text)
+        self.assertNotIn("[Baseline", text)
+        text = INSTALL.agents_text(good_answers(frameworks=["wordpress"], browser_support="Baseline 2024"))
+        self.assertIn("**Browser support:** Baseline 2024", text)
+
     def test_unknown_defect_tracker_stops_the_install(self) -> None:
         problems = "\n".join(INSTALL.check_answers(good_answers(defect_tracker="jira"), CATALOG))
         self.assertIn("defect_tracker", problems)

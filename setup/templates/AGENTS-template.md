@@ -8,6 +8,7 @@ Each agent reads this file at the start of each task. Keep it short. Put details
 - **Project code:** [JAMES]
 - **Skills folders:** `.agents/skills/` for Codex. `.claude/skills/` for Claude Code.
 - **Agent files:** `.claude/agents/` and `.codex/agents/`. The sources are in `.agents/agents/`.
+- **Browser support:** [Baseline Widely available]
 - **Branch protection:** [Enforced by the platform, or Written rule only]
 - **Who can merge:** [name]. The author of a change never merges it.
 - **Who approves releases:** [name]

@@ -17,6 +17,12 @@ Accessibility and security rules always apply.
 
 The accessibility target is WCAG 2.2 level AA, unless the project states a stricter level.
 
+## Modern Web Guidance
+
+If the project has Modern Web Guidance, read [references/modern-web-guidance.md](references/modern-web-guidance.md) before you build or change a web feature.
+If a guide and a rule in this skill disagree about how to build a feature, follow the guide.
+A guide does not change a control: the accessibility target, a security rule, an approval rule, or a required check.
+
 ## Always apply
 
 1. Use each element for its meaning: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`. Use one `main` per page.
@@ -42,6 +48,7 @@ The accessibility target is WCAG 2.2 level AA, unless the project states a stric
 | Encoding, templates, security-sensitive markup | [references/security.md](references/security.md) |
 | Loading CSS, scripts, images, and fonts | [references/performance.md](references/performance.md) |
 | Naming, formatting, file layout | [references/coding-style.md](references/coding-style.md) |
+| Current browser features, browser support, fallbacks, modernizing old code | [references/modern-web-guidance.md](references/modern-web-guidance.md) |
 | Writing or running tests | [references/testing.md](references/testing.md) |
 | Reviewing a change | [references/review.md](references/review.md) and [references/security.md](references/security.md) |
 
@@ -49,7 +56,7 @@ Accessibility tests with axe and a screen reader are in the `web-testing` skill.
 
 ## Tools and files
 
-- [tools.json](tools.json): html-validate and Prettier, with check and install commands.
+- [tools.json](tools.json): html-validate, Prettier, and Modern Web Guidance, with check and install commands.
 - [assets/.htmlvalidate.json](assets/.htmlvalidate.json): html-validate rules.
 - [assets/page-template.html](assets/page-template.html): a starting page with landmarks, a skip link, and safe script loading.
 - The `javascript` skill's `assets/.editorconfig` covers HTML files too.

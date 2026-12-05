@@ -64,6 +64,7 @@ DEFECT_TRACKERS = ("files", "github")
 RUNTIMES = ("claude", "codex")
 DOC_GROUPS = {"features": "docs/features/", "project": "docs/project/", "defects": "docs/defects/", "incidents": "docs/incidents/"}
 CHART_LEVELS = ("svg", "chartjs", "d3")
+DEFAULT_BROWSER_SUPPORT = "Baseline Widely available"
 SECURITY_DOCS = "docs/features/*/*-SEC.md"
 GUIDE = "docs/WORKING-WITH-AGENTS.md"
 BLOCK_START, BLOCK_END = "# developer-framework start", "# developer-framework end"
@@ -182,6 +183,11 @@ def agents_text(answers: dict) -> str:
     """Fills the template's [square bracket] fields that the answers give, and removes the setup note."""
     text = (TEMPLATES / "AGENTS-template.md").read_text(encoding="utf-8")
     text = re.sub(r"^Setup copies this file.*\n", "", text, flags=re.M)
+    # The browser support line applies only to a project with web pages. The html skill marks such a project.
+    if "html" in select_skills(answers, json.loads(CATALOG.read_text(encoding="utf-8"))):
+        text = text.replace("[Baseline Widely available]", answers.get("browser_support") or DEFAULT_BROWSER_SUPPORT, 1)
+    else:
+        text = re.sub(r"^- \*\*Browser support:\*\* .*\n", "", text, flags=re.M)
     folders = f"`{SKILL_HOME}/`"
     if "claude" in answers["runtimes"]:
         folders += f". Claude Code reads `{CLAUDE_SKILLS}/`: a link to `{SKILL_HOME}/`, or a copy on Windows"

@@ -15,6 +15,16 @@
             "check": "npx prettier --version",
             "install": "npm install --save-dev --save-exact prettier",
             "docs": "https://prettier.io/"
+        },
+        {
+            "name": "Modern Web Guidance",
+            "purpose": "Gives the agent current guides for HTML, CSS, and browser JavaScript, with browser support data. Needs Node.js 22 or later. Sends anonymous usage data to Google unless DISABLE_TELEMETRY=1 is set.",
+            "level": "recommended",
+            "when": "The project has web pages.",
+            "check": "npm ls modern-web-guidance",
+            "install": "npm install --save-dev --save-exact --ignore-scripts modern-web-guidance",
+            "docs": "https://developer.chrome.com/docs/modern-web-guidance",
+            "setup": "references/modern-web-guidance.md"
         }
     ]
 }

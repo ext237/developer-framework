@@ -26,6 +26,9 @@ The next release is 0.2.0, the first public release. It lists all the content of
 - Design tokens for light and dark themes in one file. Components use the tokens with no fallback values. Stylelint rules keep color values in the tokens file.
 - UI components with accessible HTML, CSS, and JavaScript: notice box, status pill, tooltip, tabs, step indicator, and theme switch. Rules for drag and drop, the stage board, and the table with a detail panel.
 - Release checks: test results for the exact commit, an independent review, and the image report.
+- Modern Web Guidance as a recommended tool for web projects, in the `html` skill. When a guide and a skill rule disagree, the guide wins. A guide does not change a control. Agents run only the project's pinned copy.
+- A **Browser support** line in the project's `AGENTS.md`, from a new setup question. The default is Baseline Widely available.
+- Chrome DevTools for agents as a recommended tool in the `web-testing` skill, for debugging in a live browser. Rules keep it in a temporary browser profile and away from the owner's own browser. Playwright stays the tool for tests.
 
 These entries describe development changes, not a published release.
 Use Git history for individual commits and the approved release process for version and date assignments.

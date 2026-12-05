@@ -21,6 +21,7 @@ metadata:
 | Test accessibility | [references/accessibility.md](references/accessibility.md) | axe, keyboard, screen reader |
 | Test page speed | [references/performance.md](references/performance.md) | Lighthouse |
 | Check each image's size, format, weight, and loading | [references/images.md](references/images.md) | [scripts/check_images.mjs](scripts/check_images.mjs), with Playwright |
+| Look at, debug, or measure a page while you build it. This is not a test. | [references/devtools-for-agents.md](references/devtools-for-agents.md) | Chrome DevTools for agents |
 
 To test a component from a `ui-*` skill, start from [assets/component.spec-template.ts](assets/component.spec-template.ts).
 The tools and their install commands are in [tools.json](tools.json).
@@ -36,6 +37,8 @@ A framework skill can add helpers, such as the WordPress Playwright utilities in
 5. Mark each QA case that a test covers as Automated, with the test file and the test name.
 6. A test must check a result. A test that only opens a page proves nothing.
 7. Record each run in the QA document: the commit, the command, the exit code, and the result.
+8. A Chrome DevTools for agents session is not proof that a QA case passes. Prove each QA case with a test or a recorded manual check.
+   Start DevTools for agents with `--isolated`. Never connect it to the owner's own browser without written approval.
 
 ## Done when
 
