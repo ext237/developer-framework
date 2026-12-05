@@ -10,16 +10,37 @@
 
 A defect found and fixed in the same change needs no record. Write the cause and the fix in the pull request.
 
+## Tracker
+
+The project's `AGENTS.md` names the defect tracker.
+
+| Tracker | Record |
+| --- | --- |
+| Files | One file in `docs/defects/` for each defect, with the name below. |
+| GitHub issues | One issue for each defect, with the label `defect`. The issue title starts with the record ID. Each attempt is a new comment. Close the issue with the rules below. |
+
+Search before you write. Files: search `docs/defects/` for the symptom and the file names. GitHub: `gh issue list --label defect --search "<words>"`.
+When `gh` is not installed or has no login, write the draft in the hand-back. Tell the owner that the issue is not created.
+
+## Security defects
+
+A public record tells attackers about a weakness before it is fixed.
+
+1. Never put a security defect in a public issue, a public pull request, or a commit message.
+2. Use a private place. Examples: a draft GitHub security advisory, a private issue tracker, or `docs/defects/` in a private repository.
+3. In a public repository, put the record in `docs/defects/` only when Git does not track that folder.
+4. When you are not sure that a place is private, ask the owner before you write the record.
+
 ## Names
 
-Put each record in `docs/defects/`. Name it with the project code, `DEF`, a 3-digit number, and a short description:
+Put each file record in `docs/defects/`. Name it with the project code, `DEF`, a 3-digit number, and a short description:
 
 ```text
 docs/defects/JAMES-DEF-007-import-drops-quantity.md
 ```
 
 1. The project code is the one in `docs/README.md`.
-2. Never reuse a number. Use the same ID in the issue, the pull request, the commits, and the tests.
+2. Never reuse a number. Use the same ID in the issue title, the pull request, the commits, and the tests.
 3. Link each requirement ID and feature ID that the defect affects.
 
 ## Attempts

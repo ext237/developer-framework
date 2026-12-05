@@ -34,7 +34,7 @@ Name each color for its job, not its value. The `css` skill's `assets/tokens-tem
 ```
 
 1. Set `color-scheme`. The browser then draws scrollbars and native form controls in the same theme.
-2. Use `light-dark()` for each color token. It works in each current browser.
+2. Use `light-dark()` for each color token. It works in each current browser. Write color values only in the tokens file. Components use the tokens, so they need no dark theme rules.
 3. Use `@media (prefers-color-scheme: dark)` only for values that are not colors, such as an image or a shadow size.
 4. Follow the system theme by default. No class on the root element means System.
 5. When the app has a theme choice, give three options: System, Light, and Dark. Use the theme switch in the `ui-components` skill.

@@ -1,6 +1,12 @@
 ---
 name: docs-incidents
 description: Intake, triage, and closing of production incidents - user-reported failures, outages, and suspected security or data problems in a live system. Use when a user or a monitor reports that something is wrong in production, when you write or update an incident record, when you hand an incident to a developer, QA, or security, or when you write a notice to a client about an incident.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Incidents

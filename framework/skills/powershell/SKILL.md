@@ -1,6 +1,12 @@
 ---
 name: powershell
 description: PowerShell standards for scripts and modules - editions, advanced functions, parameters, pipeline output, ShouldProcess, errors, security, PSScriptAnalyzer, and Pester tests. Use when writing, changing, reviewing, or testing a .ps1, .psm1, or .psd1 file, or PowerShell commands in CI.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # PowerShell

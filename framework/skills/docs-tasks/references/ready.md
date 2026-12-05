@@ -9,7 +9,7 @@ A task can pass each writing rule and still give nothing to code. The ready chec
 1. Run the checker. Fix each failure.
 
     ```sh
-    python3 <skill-path>/scripts/check_tasks.py docs --root .
+    python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
     ```
 
 2. Give the task to a reader who did not write it. Use a separate agent with no memory of the plan.

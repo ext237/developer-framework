@@ -41,7 +41,7 @@ function moveIndicator(container, item) {
     z-index: -1;
     block-size: var(--indicator-size, 2.75rem);
     translate: 0 var(--indicator-y, 0);
-    background: var(--color-hover, rgb(128 128 128 / 18%));
+    background: var(--color-hover);
     pointer-events: none;
     transition:
         translate var(--motion-enter) var(--ease-out),

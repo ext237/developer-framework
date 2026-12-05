@@ -1,6 +1,12 @@
 ---
 name: asd-ste100
 description: Clear-writing rules based on ASD-STE100 Simplified Technical English. Use when writing or revising agent instructions, skills, AGENTS.md files, task handoffs, requirements, test procedures, acceptance criteria, source comments, or other technical documents for agents or people.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Simplified Technical English (ASD-STE100)
@@ -56,9 +62,10 @@ Add a project term there when a document introduces one.
 ## Check the text
 
 ```sh
-python3 <skill-path>/scripts/check_writing.py --profile controlled <files-or-folders>
+python3 -I .agents/skills/asd-ste100/scripts/check_writing.py --profile controlled <files-or-folders>
 ```
 
+Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker measures sentence length, vague words, and Markdown structure.
 It cannot judge meaning, vocabulary, or grammar. A person or a second agent must review those.
 Exit 0 means no failures. Exit 1 means failures. Warnings need review but do not fail.

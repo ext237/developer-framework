@@ -1,6 +1,12 @@
 ---
 name: ui-hierarchy
 description: Patterns to show parent-child data - tree tables, Miller columns, nested cards, node-link trees and dendrograms, radial trees, organization charts, and treemaps, on screen and in printed reports. Use when showing folders, categories, accounts, reporting lines, or other hierarchies.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # UI hierarchy
@@ -50,6 +56,7 @@ For a menu of links in groups, use the `ui-navigation` skill.
 4. Make selection, focus, and hover three different visible states. Do not show selection with color only.
 5. Keep the diagram at a readable size, and let it scroll. Do not shrink a large tree to fit the screen by default.
 6. Give zoom and pan controls as buttons. Do not make drag the only way to move.
+    To move a node to another parent on the same screen, use the rules in the `ui-components` skill's `references/drag-and-drop.md`.
 7. For a large tree, load children when a node opens, or let the user search. Do not draw all nodes at once.
 8. Show new nodes at once. An optional fade uses the `ui-motion` tokens.
 

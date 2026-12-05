@@ -1,6 +1,12 @@
 ---
 name: ui-design
 description: Visual design rules for application screens - visual hierarchy and attention, color roles with light and dark themes, spacing and proportion, grids, app typography, form layout, elevation and shadows, glass or glowing surfaces, and the native equivalents for Apple, Windows, and Android apps. Use when designing or reviewing how a screen, a panel, or a form looks, before or while writing its CSS.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # UI design

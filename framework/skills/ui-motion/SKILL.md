@@ -1,6 +1,12 @@
 ---
 name: ui-motion
 description: Motion for interfaces - page and panel transitions, staggered entrances, hover feedback, moving selection indicators, and count-up numbers. Use when adding or reviewing animation, transitions, or hover effects.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # UI motion

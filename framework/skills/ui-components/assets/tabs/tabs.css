@@ -1,16 +1,21 @@
+/* SPDX-FileCopyrightText: 2026 Joe Lippeatt
+   SPDX-License-Identifier: MIT
+   Source: https://github.com/ext237/developer-framework
+   Keep these lines in each copy of this file. */
+
 /* Tabs. Class names are examples. See references/tabs.md. */
 .tabs__list {
     display: flex;
-    gap: var(--space-1, 0.25rem);
+    gap: var(--space-1);
     overflow-x: auto;
-    border-block-end: 1px solid var(--color-border, #767676);
+    border-block-end: 1px solid var(--color-border);
 }
 
 /* Tab buttons: 2.75rem target, no border. */
 .tabs__tab {
     flex: none;
-    min-block-size: var(--target-min, 2.75rem);
-    padding-inline: var(--space-4, 1rem);
+    min-block-size: var(--target-min);
+    padding-inline: var(--space-4);
     border: 0;
     background: none;
     color: inherit;
@@ -20,26 +25,26 @@
 
 /* Panel spacing. */
 .tabs__panel {
-    padding-block: var(--space-4, 1rem);
+    padding-block: var(--space-4);
 }
 
 /* Selected: an underline and bold text, not color only. */
 .tabs__tab[aria-selected="true"] {
-    box-shadow: inset 0 -3px 0 var(--color-accent, #0b57d0);
-    font-weight: var(--weight-bold, 700);
+    box-shadow: inset 0 -3px 0 var(--color-accent);
+    font-weight: var(--weight-bold);
 }
 
 /* Focus ring inside the tab or panel. */
 .tabs__tab:focus-visible,
 .tabs__panel:focus-visible {
-    outline: var(--focus-ring, 2px solid #0b57d0);
+    outline: var(--focus-ring);
     outline-offset: -2px;
 }
 
 /* Hover styles, only on devices that can hover. */
 @media (hover: hover) {
     .tabs__tab:hover {
-        background: var(--color-hover, rgb(128 128 128 / 18%));
+        background: var(--color-hover);
     }
 }
 

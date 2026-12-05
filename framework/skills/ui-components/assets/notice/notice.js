@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Joe Lippeatt
+// SPDX-License-Identifier: MIT
+// Source: https://github.com/ext237/developer-framework
+// Keep these lines in each copy of this file.
+
 /**
  * Dismisses a notice box and moves focus to a named element outside it.
  * Each close button names its focus target in data-focus-return.

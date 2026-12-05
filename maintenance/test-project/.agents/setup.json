@@ -13,8 +13,13 @@
         "interfaces": [
             "web"
         ],
+        "delivery": [
+            "containers",
+            "ci"
+        ],
         "features": [
-            "project-docs"
+            "project-docs",
+            "seo"
         ],
         "chart_level": "",
         "extra_skills": [],
@@ -24,6 +29,10 @@
             "release": "the owner"
         },
         "branch_protection": "written-rule-only",
+        "defect_tracker": "files",
+        "issues_without_asking": false,
+        "framework_in_git": false,
+        "framework_in_archives": false,
         "git_tracks": {
             "features": true,
             "security_docs": true,

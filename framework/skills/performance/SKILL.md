@@ -1,6 +1,12 @@
 ---
 name: performance
 description: Performance of server code, data access, and background work - deciding if a change can affect speed or resources, measuring before and after, budgets, slow queries, large data, caching, timeouts, and safe retries. Use when writing or reviewing code that reads or writes data, handles requests, processes files or lists, calls services, or runs jobs, and when a test becomes slower. Page load speed is in the web-testing skill.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Performance

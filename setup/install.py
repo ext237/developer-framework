@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Joe Lippeatt
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/ext237/developer-framework
+# Keep these lines in each copy of this file.
+
 """Install the selected skills and role agents into a project, or update an earlier install.
 
 THIS SCRIPT IS NOT COPIED INTO PROJECTS. It runs from a copy of the developer-framework repository,
@@ -14,14 +19,20 @@ Without --write, the script only prints the plan: each file that it will add, up
 With --write, it makes the changes, and it records them in the answers file, under "installed".
 
 What the script installs:
-- The selected skills: setup/catalog.json maps the answers to skill names.
-  Claude Code: <project>/.claude/skills/. Codex: <project>/.agents/skills/.
+- The selected skills: setup/catalog.json maps the answers to skill names. The skills go in
+  <project>/.agents/skills/, which Codex reads. For Claude Code, <project>/.claude/skills is a link to
+  that folder, so the project has one copy of each skill. On Windows, or when .claude/skills has files
+  that the project made or changed, the script copies the skills into .claude/skills instead.
 - The role agent sources in <project>/.agents/agents/, with build_agents.py. The script then runs
   build_agents.py, which writes .claude/agents/ and .codex/agents/.
+- docs/WORKING-WITH-AGENTS.md, the guide for the people who work on the project.
 - AGENTS.md from setup/templates/AGENTS-template.md, when the project has none. When the project has
   an AGENTS.md, the script writes .agents/AGENTS-framework.md. A person or an agent merges it by hand.
 - A block of lines in .gitignore, between "# developer-framework start" and "# developer-framework end".
-- With the answers, the docs-repository pre-commit hook, .editorconfig, and .gitattributes.
+  When the framework files stay out of Git, the block lists them.
+- A block of lines in .gitattributes, with the same markers, when the answers need one:
+  export-ignore lines keep the framework files out of zip downloads, and "* text=auto" sets line endings.
+- With the answers, the docs-repository pre-commit hook and .editorconfig.
   A project file with the same name is kept, and the plan says KEEP.
 
 An update never overwrites a file that the project changed. The answers file records a fingerprint
@@ -36,6 +47,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -47,11 +59,13 @@ SKILLS = ROOT / "framework" / "skills"
 AGENTS = ROOT / "framework" / "agents"
 CATALOG = Path(__file__).resolve().parent / "catalog.json"
 TEMPLATES = Path(__file__).resolve().parent / "templates"
-SKILL_FOLDERS = {"claude": ".claude/skills", "codex": ".agents/skills"}
+SKILL_HOME, CLAUDE_SKILLS, LINK_TARGET = ".agents/skills", ".claude/skills", "../.agents/skills"
+DEFECT_TRACKERS = ("files", "github")
 RUNTIMES = ("claude", "codex")
 DOC_GROUPS = {"features": "docs/features/", "project": "docs/project/", "defects": "docs/defects/", "incidents": "docs/incidents/"}
 CHART_LEVELS = ("svg", "chartjs", "d3")
 SECURITY_DOCS = "docs/features/*/*-SEC.md"
+GUIDE = "docs/WORKING-WITH-AGENTS.md"
 BLOCK_START, BLOCK_END = "# developer-framework start", "# developer-framework end"
 IGNORED = ("__pycache__", ".DS_Store")
 
@@ -73,6 +87,8 @@ def check_answers(answers: dict, catalog: dict) -> list[str]:
             problems.append(f"{group}: unknown {', '.join(sorted(unknown))}. Choose from {', '.join(options)}")
     if "charts" in answers.get("features", []) and answers.get("chart_level") not in CHART_LEVELS:
         problems.append(f"chart_level: give one of {', '.join(CHART_LEVELS)}, because the features include charts")
+    if answers.get("defect_tracker", "files") not in DEFECT_TRACKERS:
+        problems.append(f"defect_tracker: give one of {', '.join(DEFECT_TRACKERS)}")
     known = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
     for key in ("extra_skills", "exclude_skills"):
         unknown = set(answers.get(key, [])) - known
@@ -92,22 +108,44 @@ def select_skills(answers: dict, catalog: dict) -> list[str]:
     return sorted(skills - set(answers.get("exclude_skills", [])))
 
 
+# Decide how Claude Code gets the skills: "link", "copy", "skip", or "none" when the project does not use Claude Code.
+def claude_skills_mode(project: Path, answers: dict, recorded: dict[str, str]) -> str:
+    """A link needs a system that makes links without special rights, so Windows gets a copy.
+    A .claude/skills folder that has a file the install did not record, or a changed file, also gets a copy.
+    A link to a different folder is skipped, so that the script never writes into that folder."""
+    folder = project / CLAUDE_SKILLS
+    if "claude" not in answers["runtimes"]:
+        return "none"
+    if folder.is_symlink():
+        return "link" if os.readlink(folder) == LINK_TARGET else "skip"
+    if os.name == "nt":
+        return "copy"
+    if not folder.exists():
+        return "link"
+    for path in folder.rglob("*"):
+        relative = path.relative_to(project).as_posix()
+        if path.is_file() and recorded.get(relative) != fingerprint(path):
+            return "copy"
+    return "link"
+
+
 # Return each file that the install manages: project path -> source file.
-def managed_files(answers: dict, skills: list[str]) -> dict[str, Path]:
-    """Skills for each runtime, the agent sources with the builder, and the optional root files."""
+def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path]:
+    """The skills in .agents/skills/, and a copy in .claude/skills/ for the copy mode. Then the agent sources
+    with the builder, and the optional root files."""
     files: dict[str, Path] = {}
-    for runtime in answers["runtimes"]:
+    folders = [SKILL_HOME] + ([CLAUDE_SKILLS] if mode == "copy" else [])
+    for folder in folders:
         for skill in skills:
             for source in sorted((SKILLS / skill).rglob("*")):
                 if source.is_file() and not any(part in IGNORED for part in source.parts):
-                    files[f"{SKILL_FOLDERS[runtime]}/{skill}/{source.relative_to(SKILLS / skill).as_posix()}"] = source
+                    files[f"{folder}/{skill}/{source.relative_to(SKILLS / skill).as_posix()}"] = source
     for source in sorted(AGENTS.rglob("*")):
         if source.is_file() and not any(part in IGNORED for part in source.parts):
             files[f".agents/agents/{source.relative_to(AGENTS).as_posix()}"] = source
+    files[GUIDE] = TEMPLATES / "WORKING-WITH-AGENTS.md"
     if answers.get("editorconfig"):
         files[".editorconfig"] = TEMPLATES / "editorconfig"
-    if answers.get("gitattributes"):
-        files[".gitattributes"] = TEMPLATES / "gitattributes"
     return files
 
 
@@ -144,24 +182,45 @@ def agents_text(answers: dict) -> str:
     """Fills the template's [square bracket] fields that the answers give, and removes the setup note."""
     text = (TEMPLATES / "AGENTS-template.md").read_text(encoding="utf-8")
     text = re.sub(r"^Setup copies this file.*\n", "", text, flags=re.M)
-    folders = [f"`{SKILL_FOLDERS[runtime]}/` for {'Claude Code' if runtime == 'claude' else 'Codex'}" for runtime in answers["runtimes"]]
+    folders = f"`{SKILL_HOME}/`"
+    if "claude" in answers["runtimes"]:
+        folders += f". Claude Code reads `{CLAUDE_SKILLS}/`: a link to `{SKILL_HOME}/`, or a copy on Windows"
     owners = answers.get("owners", {})
     protection = "Enforced by the platform" if answers.get("branch_protection") == "enforced" else "Written rule only"
+    tracker = "Files in `docs/defects/`"
+    if answers.get("defect_tracker") == "github":
+        asking = "without asking" if answers.get("issues_without_asking") else "after the owner approves each draft"
+        tracker = f"GitHub issues. Agents create issues {asking}"
     for field, value in (("[Project name]", answers.get("project_name") or answers["project_code"]),
                          ("[JAMES]", answers["project_code"]),
                          ("[Enforced by the platform, or Written rule only]", protection),
+                         ("[Files in `docs/defects/`, or GitHub issues]", tracker),
                          ("[name]. The author", f"{owners['merge']}. The author"),
                          ("[name]", owners.get("release") or owners["merge"])):
         text = text.replace(field, value, 1)
-    return re.sub(r"\*\*Skills folders:\*\* .*", "**Skills folders:** " + ". ".join(folders) + ".", text)
+    return re.sub(r"\*\*Skills folders:\*\* .*", "**Skills folders:** " + folders + ".", text)
+
+
+# Return the paths of the framework files in a project, for .gitignore and .gitattributes.
+def framework_paths(answers: dict) -> list[str]:
+    """The project's own documents and settings are not in the list. Example: .claude/settings.json.
+    .claude/skills has no end slash, so that the pattern also matches a link."""
+    paths = [".agents/"]
+    if "claude" in answers["runtimes"]:
+        paths += [CLAUDE_SKILLS, ".claude/agents/"]
+    if "codex" in answers["runtimes"]:
+        paths.append(".codex/agents/")
+    return paths + ["AGENTS.md", GUIDE]
 
 
 # Return the .gitignore block for the answers.
 def gitignore_block(answers: dict) -> str:
-    """Ignores the document groups that Git does not track, the SEC documents when Git does not track them,
-    and the test run records unless kept."""
+    """Ignores the framework files when Git does not track them, the document groups that Git does not track,
+    the SEC documents when Git does not track them, and the test run records unless kept."""
     lines = [BLOCK_START]
-    if not answers.get("keep_test_runs"):
+    if not answers.get("framework_in_git", False):
+        lines += framework_paths(answers)
+    elif not answers.get("keep_test_runs"):
         lines.append(".agents/runs/")
     tracks = answers.get("git_tracks", {})
     lines += [path for group, path in DOC_GROUPS.items() if not tracks.get(group, group != "incidents")]
@@ -170,18 +229,32 @@ def gitignore_block(answers: dict) -> str:
     return "\n".join(lines + [BLOCK_END]) + "\n"
 
 
-# Return the new .gitignore text, with the block added or replaced.
+# Return the .gitattributes block for the answers, or an empty text when the answers need no block.
+def gitattributes_block(answers: dict) -> str:
+    """Line endings when the answers select them. Export-ignore lines for the framework files when Git tracks
+    them and the zip downloads leave them out."""
+    lines = []
+    if answers.get("gitattributes"):
+        lines.append((TEMPLATES / "gitattributes").read_text(encoding="utf-8").strip())
+    if answers.get("framework_in_git", False) and not answers.get("framework_in_archives", False):
+        lines += [f"{path} export-ignore" for path in framework_paths(answers)]
+    return "\n".join([BLOCK_START, *lines, BLOCK_END]) + "\n" if lines else ""
+
+
+# Return the new text of .gitignore or .gitattributes, with the block added, replaced, or removed.
 def gitignore_text(current: str, block: str) -> str:
     pattern = re.compile(re.escape(BLOCK_START) + r".*?" + re.escape(BLOCK_END) + r"\n?", re.S)
     if pattern.search(current):
         return pattern.sub(block, current)
+    if not block:
+        return current
     return current + ("\n" if current and not current.endswith("\n") else "") + block
 
 
 # Return the pre-commit hook text, with the checker path for the first runtime.
 def hook_text(answers: dict) -> str:
     source = (SKILLS / "docs-repository" / "assets" / "pre-commit-template.sh").read_text(encoding="utf-8")
-    checker = f"{SKILL_FOLDERS[answers['runtimes'][0]]}/docs-repository/scripts/check_repo_docs.py"
+    checker = f"{SKILL_HOME}/docs-repository/scripts/check_repo_docs.py"
     return re.sub(r'^CHECKER=".*"$', f'CHECKER="{checker}"', source, flags=re.M)
 
 
@@ -208,7 +281,7 @@ def plan_agents_file(project: Path, answers: dict, recorded: dict) -> tuple[str,
     return ("MERGE", ".agents/AGENTS-framework.md", text)
 
 
-# Return the planned changes to the root files: AGENTS.md, .gitignore, and the pre-commit hook.
+# Return the planned changes to the root files: AGENTS.md, .gitignore, .gitattributes, and the pre-commit hook.
 def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) -> list[tuple[str, str, str]]:
     """Returns (action, project path, new text). recorded is the AGENTS.md part of the install record."""
     plan = [plan_agents_file(project, answers, recorded or {})]
@@ -216,6 +289,11 @@ def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) 
     current = gitignore.read_text(encoding="utf-8") if gitignore.exists() else ""
     new = gitignore_text(current, gitignore_block(answers))
     plan.append(("SAME" if new == current else "UPDATE" if current else "ADD", ".gitignore", new))
+    attributes = project / ".gitattributes"
+    current = attributes.read_text(encoding="utf-8") if attributes.exists() else ""
+    new = gitignore_text(current, gitattributes_block(answers))
+    if new != current or current:
+        plan.append(("SAME" if new == current else "UPDATE" if current else "ADD", ".gitattributes", new))
     if answers.get("pre_commit_hook"):
         hook = project / ".git" / "hooks" / "pre-commit"
         if not (project / ".git").is_dir():
@@ -233,7 +311,7 @@ def build_agents(project: Path, answers: dict, skills: list[str], catalog: dict,
     name no path on this computer, and the project can run the builder again later.
     Without --write, runs the framework copy as a plan."""
     if write:
-        builder, source, installed = ".agents/agents/build_agents.py", ".agents/agents", SKILL_FOLDERS[answers["runtimes"][0]]
+        builder, source, installed = ".agents/agents/build_agents.py", ".agents/agents", SKILL_HOME
     else:
         builder, source, installed = str(AGENTS / "build_agents.py"), str(AGENTS), str(SKILLS)
     command = [sys.executable, "-I", builder, "--source", source, "--skills", installed, "--root", ".",
@@ -268,6 +346,19 @@ def agents_record(project: Path, plan: tuple[str, str, str], record: dict) -> di
     return {"file": old.get("file", ""), "text": text_fingerprint(text)}
 
 
+# Return the planned change to the .claude/skills link.
+def plan_link(project: Path, mode: str) -> tuple[str, str, str] | None:
+    """LINK makes the link, SAME keeps it, and REMOVE deletes a link that the project no longer needs."""
+    folder = project / CLAUDE_SKILLS
+    if mode == "link":
+        return ("SAME" if folder.is_symlink() else "LINK", CLAUDE_SKILLS, LINK_TARGET)
+    if mode == "skip":
+        return ("SKIP", CLAUDE_SKILLS, f"the link goes to {os.readlink(folder)}, not {LINK_TARGET}; correct the link by hand")
+    if folder.is_symlink() and os.readlink(folder) == LINK_TARGET:
+        return ("REMOVE", CLAUDE_SKILLS, "")
+    return None
+
+
 # Apply the plan: copy, remove, and write the files.
 def apply(project: Path, files: list[tuple[str, str, Path | None]], roots: list[tuple[str, str, str]]) -> None:
     for action, relative, source in files:
@@ -279,6 +370,18 @@ def apply(project: Path, files: list[tuple[str, str, Path | None]], roots: list[
             target.unlink()
             remove_empty_folders(target.parent, project)
     for action, relative, text in roots:
+        target = project / relative
+        if relative == CLAUDE_SKILLS:
+
+            # The removed skill files left the old .claude/skills folder empty, or the folder did not exist.
+            if action == "LINK":
+                if target.is_dir():
+                    target.rmdir()
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.symlink_to(text, target_is_directory=True)
+            elif action == "REMOVE":
+                target.unlink()
+            continue
         if action in ("ADD", "UPDATE", "MERGE"):
             target = project / relative
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -310,8 +413,12 @@ def main() -> int:
     # Make the plan and print each line of it.
     skills = select_skills(answers, catalog)
     recorded = record.get("installed", {}).get("files", {})
-    files = plan_files(project, managed_files(answers, skills), recorded)
+    mode = claude_skills_mode(project, answers, recorded)
+    files = plan_files(project, managed_files(answers, skills, mode), recorded)
     roots = plan_root_files(project, answers, record.get("installed", {}).get("agents_md", {}))
+    link = plan_link(project, mode)
+    if link:
+        roots.append(link)
     print(f"SKILLS {', '.join(skills)}")
     for action, relative, _ in files:
         if action != "SAME" and not (action == "ADD" and "/skills/" in relative):
@@ -320,7 +427,7 @@ def main() -> int:
     print(f"ADD    {added} skill files")
     for action, relative, text in roots:
         if action != "SAME":
-            print(f"{action:6} {relative}" + (f": {text}" if action == "SKIP" else ""))
+            print(f"{action:6} {relative}" + (f": {text}" if action == "SKIP" else f" -> {text}" if action == "LINK" else ""))
     for action, relative, _ in files:
         if action in ("KEEP", "LEFT"):
             print(f"NOTE   {relative} was changed in the project. Compare it with the framework copy by hand.")
@@ -335,11 +442,11 @@ def main() -> int:
                      if action in ("ADD", "UPDATE", "SAME")}
         installed.update({relative: old for action, relative, _ in files if action == "KEEP" for old in [recorded.get(relative)] if old})
         record["installed"] = {**source_version(), "date": datetime.date.today().isoformat(), "skills": skills,
-                               "files": installed, "agents_md": agents_record(project, roots[0], record)}
+                               "files": installed, "agents_md": agents_record(project, roots[0], record), "claude_skills": mode}
         answers_path.parent.mkdir(parents=True, exist_ok=True)
         answers_path.write_text(json.dumps(record, indent=4) + "\n", encoding="utf-8")
-    mode = "written" if args.write else "plan only; add --write to install"
-    print(f"SETUP: {len(skills)} skills for {', '.join(answers['runtimes'])}; {mode}.")
+    result = "written" if args.write else "plan only; add --write to install"
+    print(f"SETUP: {len(skills)} skills for {', '.join(answers['runtimes'])}; Claude Code skills: {mode}; {result}.")
     return 1 if status else 0
 
 

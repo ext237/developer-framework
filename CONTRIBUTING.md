@@ -2,7 +2,7 @@
 
 ## Development setup
 
-Read [installation](INSTALL.md) and [agent instructions](AGENTS.md).
+Read the [README](README.md) and the [agent instructions](AGENTS.md).
 Use an isolated source repository branch or working copy.
 
 ## Workflow

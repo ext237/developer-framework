@@ -1,6 +1,12 @@
 ---
 name: ui-navigation
 description: Accessible navigation patterns - a sidebar that collapses to icons, nested menu groups with tree lines, and a toolbar whose actions change with the page. Use when building or reviewing site or application navigation, menus, sidebars, toolbars, or a Settings page.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # UI navigation

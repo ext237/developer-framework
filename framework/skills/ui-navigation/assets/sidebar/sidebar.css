@@ -1,3 +1,8 @@
+/* SPDX-FileCopyrightText: 2026 Joe Lippeatt
+   SPDX-License-Identifier: MIT
+   Source: https://github.com/ext237/developer-framework
+   Keep these lines in each copy of this file. */
+
 /*
  * Sidebar navigation with nested groups and tree lines.
  * Class names are examples. See references/sidebar.md and references/nested-menu.md.
@@ -12,23 +17,23 @@
 .app-shell__main {
     flex: 1;
     min-inline-size: 0;
-    padding: var(--page-padding, 1rem);
+    padding: var(--page-padding);
 }
 
 /* Sidebar panel: compact and expanded widths. */
 .sidebar {
     --sidebar-compact: 4rem;
     --sidebar-expanded: 16rem;
-    --sidebar-row: var(--target-min, 2.75rem);
+    --sidebar-row: var(--target-min);
     --sidebar-indent: 1.25rem;
-    --sidebar-line: var(--color-border, #767676);
-    --sidebar-current: var(--color-accent, #0b57d0);
+    --sidebar-line: var(--color-border);
+    --sidebar-current: var(--color-accent);
 
     flex: none;
     inline-size: var(--sidebar-expanded);
-    padding: var(--space-2, 0.5rem);
-    border-inline-end: 1px solid var(--color-border, #767676);
-    transition: inline-size var(--motion-layout, 240ms) var(--ease-standard, ease);
+    padding: var(--space-2);
+    border-inline-end: 1px solid var(--color-border);
+    transition: inline-size var(--motion-layout) var(--ease-standard);
 }
 
 /* Collapsed sidebar uses the compact width. */
@@ -49,14 +54,14 @@
 .sidebar__link,
 .sidebar__disclosure {
     display: flex;
-    gap: var(--space-3, 0.75rem);
+    gap: var(--space-3);
     align-items: center;
     box-sizing: border-box;
     inline-size: 100%;
     min-block-size: var(--sidebar-row);
-    padding-inline: var(--space-3, 0.75rem);
+    padding-inline: var(--space-3);
     border: 0;
-    border-radius: var(--radius-sm, 0.375rem);
+    border-radius: var(--radius-sm);
     background: none;
     color: inherit;
     font: inherit;
@@ -69,8 +74,8 @@
 .sidebar__icon,
 .sidebar__chevron {
     flex: none;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
     fill: none;
     stroke: currentcolor;
     stroke-linecap: round;
@@ -86,8 +91,8 @@
 
 /* The current page: a bar and bold text, not color only. */
 .sidebar__link[aria-current="page"] {
-    box-shadow: inset 0.25rem 0 0 var(--sidebar-current);
-    font-weight: var(--weight-bold, 700);
+    box-shadow: inset var(--space-1) 0 0 var(--sidebar-current);
+    font-weight: var(--weight-bold);
 }
 
 /* Current page marker flips for right-to-left pages. */
@@ -100,7 +105,7 @@
     .sidebar__toggle:hover,
     .sidebar__link:hover,
     .sidebar__disclosure:hover {
-        background: var(--color-hover, rgb(128 128 128 / 18%));
+        background: var(--color-hover);
     }
 }
 
@@ -118,7 +123,7 @@
 .sidebar__region {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows var(--motion-layout, 240ms) var(--ease-standard, ease);
+    transition: grid-template-rows var(--motion-layout) var(--ease-standard);
 }
 
 .sidebar__region[data-expanded="true"] {
@@ -136,7 +141,7 @@
 
 /* Chevron turns when the group opens. */
 .sidebar__chevron {
-    transition: rotate var(--motion-fast, 120ms) var(--ease-standard, ease);
+    transition: rotate var(--motion-fast) var(--ease-standard);
 }
 
 .sidebar__chevron:dir(rtl) {
@@ -149,7 +154,7 @@
 
 /* Tree lines: decoration only. The nested lists carry the structure. */
 .sidebar__sublist {
-    padding-inline-start: calc(var(--space-3, 0.75rem) + 0.625rem + var(--sidebar-indent));
+    padding-inline-start: calc(var(--space-3) + 0.625rem + var(--sidebar-indent));
 }
 
 .sidebar__sublist > li {
@@ -205,7 +210,7 @@
     .sidebar[data-expanded="false"] {
         inline-size: auto;
         border-inline-end: 0;
-        border-block-end: 1px solid var(--color-border, #767676);
+        border-block-end: 1px solid var(--color-border);
     }
 
     .sidebar[data-expanded="false"] .sidebar__list {

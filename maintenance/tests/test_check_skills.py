@@ -46,7 +46,9 @@ def run(root: Path, tests: Path | None = None) -> tuple[int, str]:
     return result.returncode, result.stdout
 
 
-GOOD = "---\nname: demo\ndescription: A demo skill.\n---\n\n# Demo\n\nRead [a](references/a.md).\n"
+META = ('license: MIT\nmetadata:\n  author: "A"\n  copyright: "Copyright (c) 2026 A"\n'
+        '  source: "https://example.com/repo"\n  notice: "Keep this notice."\n')
+GOOD = "---\nname: demo\ndescription: A demo skill.\n" + META + "---\n\n# Demo\n\nRead [a](references/a.md).\n"
 TOOL = {"name": "Git", "purpose": "Shows changes.", "level": "required", "check": "git --version", "docs": "https://git-scm.com/"}
 
 
@@ -63,6 +65,13 @@ class CheckSkillsTests(unittest.TestCase):
     def test_good_skill_passes(self) -> None:
         make_skill(self.root, "demo", GOOD, [TOOL])
         self.assertEqual(run(self.root)[0], 0)
+
+    def test_missing_license_and_metadata_are_found(self) -> None:
+        make_skill(self.root, "demo", GOOD.replace(META, ""))
+        code, out = run(self.root)
+        self.assertEqual(code, 1)
+        self.assertIn("license must be MIT", out)
+        self.assertIn("metadata has no source", out)
 
     def test_name_must_match_folder(self) -> None:
         make_skill(self.root, "other", GOOD)

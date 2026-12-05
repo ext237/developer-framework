@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Joe Lippeatt
+// SPDX-License-Identifier: MIT
+// Source: https://github.com/ext237/developer-framework
+// Keep these lines in each copy of this file.
+
 /**
  * Shows toast messages in the stack that is in the page when it loads.
  * Announces each message once in a polite live region. Never moves focus.

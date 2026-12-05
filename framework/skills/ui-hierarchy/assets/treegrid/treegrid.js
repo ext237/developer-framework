@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Joe Lippeatt
+// SPDX-License-Identifier: MIT
+// Source: https://github.com/ext237/developer-framework
+// Keep these lines in each copy of this file.
+
 /**
  * Tree grid: the W3C treegrid keyboard model. Focus starts on rows; Right moves into the cells.
  * Load once per page. See references/tree-table.md.

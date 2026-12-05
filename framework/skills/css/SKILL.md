@@ -1,6 +1,12 @@
 ---
 name: css
 description: CSS standards for layout, design tokens, spacing, forms, accessibility, performance, formatting, and testing. Use when writing, changing, reviewing, or testing stylesheets, component styles, layouts, or design tokens, including CSS inside a framework such as WordPress.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # CSS
@@ -24,14 +30,17 @@ Class names, token names, and file names in this skill are examples, not require
 2. Use Grid for two-dimensional layouts and Flexbox for one row or one column. Use `gap` for space between children. Never use tables, iframes, or floats for layout.
 3. Write mobile-first styles. Add media queries for wider screens, such as `@media (width >= 48rem)`.
 4. Put repeated values (colors, spacing, sizes, radii, shadows) into CSS custom properties. Reuse existing tokens.
-5. Use `rem` for font sizes and spacing, `em` for letter spacing, and no unit for line height. Use logical properties, such as `padding-inline`.
-6. Use class selectors with low specificity. Do not style IDs. Do not use `!important` without a comment that says why.
-7. Never remove the focus outline without a visible replacement. Use `:focus-visible`.
-8. Meet contrast: 4.5:1 for normal text, 3:1 for large text and for controls.
-9. Make each click target at least 24 by 24 CSS pixels. Use 44 for primary controls and touch screens.
-10. Stop or shorten animations when the user sets `prefers-reduced-motion: reduce`.
-11. Set the font size of mobile form fields to 16 pixels or more. Smaller text makes iPhones zoom.
-12. Do not use CSS to hide data or controls as a permission check.
+5. Write color values only in the tokens file. Each color token uses `light-dark()`, so each theme gets its value from one place. Component styles use the tokens.
+6. Do not give a fallback value to a token: write `var(--space-4)`, not `var(--space-4, 1rem)`. A fallback hides a missing token and a wrong theme color. A fallback is correct only for a data value that the HTML or a script sets, such as `var(--value, 0)`.
+7. Use a token for spacing, sizes, radius, type, and motion when a token has that purpose. A drawing detail that no token fits can stay a number, such as the size of a check mark.
+8. Use `rem` for font sizes and spacing, `em` for letter spacing, and no unit for line height. Use logical properties, such as `padding-inline`.
+9. Use class selectors with low specificity. Do not style IDs. Do not use `!important` without a comment that says why.
+10. Never remove the focus outline without a visible replacement. Use `:focus-visible`.
+11. Meet contrast: 4.5:1 for normal text, 3:1 for large text and for controls.
+12. Make each click target at least 24 by 24 CSS pixels. Use 44 for primary controls and touch screens.
+13. Stop or shorten animations when the user sets `prefers-reduced-motion: reduce`.
+14. Set the font size of mobile form fields to 16 pixels or more. Smaller text makes iPhones zoom.
+15. Do not use CSS to hide data or controls as a permission check.
 
 ## Read more only when needed
 

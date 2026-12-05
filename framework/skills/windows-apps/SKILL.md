@@ -1,6 +1,12 @@
 ---
 name: windows-apps
 description: Standards for Windows desktop apps and local helpers - choosing WinUI, WPF, Windows Forms, or Win32, MVVM and XAML layout, accessibility with UI Automation, high contrast and scaling, local trust boundaries, elevation, DLL loading, DPAPI and Credential Manager, MSIX and installers, Authenticode signing, updates, and testing. Use when creating, changing, reviewing, testing, or releasing a Windows desktop app, tray app, service, or installer.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Windows apps

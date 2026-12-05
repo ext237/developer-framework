@@ -1,6 +1,7 @@
 /*
  * Design tokens. Copy to tokens.css and change the values for the project.
  * Name each token for its purpose, not its value.
+ * This file is the only place for color values. Component styles use these tokens, with no fallback values.
  * See references/typography.md and references/layout.md for the reasons behind each value.
  */
 :root {
@@ -52,12 +53,17 @@
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
+    --radius-pill: 999px;
 
     /* Controls */
     --control-height-sm: 2.25rem;
     --control-height: 2.75rem;
     --control-height-lg: 3.25rem;
     --target-min: 2.75rem;
+
+    /* Icons */
+    --icon-size: 1.25rem;
+    --icon-size-lg: 1.5rem;
 
     /*
      * Colors by role, for light and dark themes. See the ui-design skill: references/color-themes.md.
@@ -79,12 +85,44 @@
     --color-focus: light-dark(#0b57d0, #8ab4f8);
     --color-hover: light-dark(rgb(0 0 0 / 8%), rgb(255 255 255 / 10%));
     --color-selected: light-dark(#e8f0fe, #233554);
+    --color-selected-hover: light-dark(#d2e3fc, #2c4570);
+    --color-glass-edge: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 18%));
 
     /* Status colors: use each one only for its meaning. Pair each with an icon or a word. */
     --color-danger: light-dark(#b3261e, #f2b8b5);
     --color-success: light-dark(#1b6e2e, #81c995);
     --color-warning: light-dark(#8a5300, #fdd663);
     --color-info: var(--color-accent);
+
+    /*
+     * Status surfaces: a tinted background and its text color, for notices and status pills.
+     * Each ink and surface pair has a contrast of 7:1 or more in both themes.
+     */
+    --color-neutral-surface: light-dark(#e5e7eb, #2f343c);
+    --color-neutral-ink: light-dark(#1f2937, #e5e7eb);
+    --color-info-surface: light-dark(#e0ecff, #1a2f4d);
+    --color-info-ink: light-dark(#123a6b, #cfe0ff);
+    --color-success-surface: light-dark(#dcfce7, #163522);
+    --color-success-ink: light-dark(#14532d, #bbf0cc);
+    --color-warning-surface: light-dark(#fef3c7, #3a2b06);
+    --color-warning-ink: light-dark(#713f12, #fde68a);
+    --color-danger-surface: light-dark(#fee2e2, #45191a);
+    --color-danger-ink: light-dark(#7f1d1d, #fecaca);
+
+    /* Inverse: a surface that stands out from the page in both themes, such as a tooltip. */
+    --color-inverse-surface: light-dark(#182433, #e8eaed);
+    --color-on-inverse: light-dark(#fff, #121418);
+
+    /*
+     * Data colors for charts. Each has a contrast of 3:1 or more against the surface in both themes.
+     * The track is the empty part of a bar or a gauge. Each data color has 3:1 or more against the track.
+     * See the ui-charts skill.
+     */
+    --chart-1: light-dark(#0b57d0, #8ab4f8);
+    --chart-2: light-dark(#8a4b00, #fdba74);
+    --chart-3: light-dark(#1b6e2e, #81c995);
+    --chart-4: light-dark(#7b1fa2, #d7aefb);
+    --color-track: light-dark(#d0d4da, #343943);
 
     /*
      * Elevation: one light source above the screen. Higher levels have larger, softer shadows.

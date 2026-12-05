@@ -1,6 +1,12 @@
 ---
 name: apple-apps
 description: Standards for iPhone, iPad, and Mac apps - platform versions, app lifecycle, permissions and privacy manifests, Keychain and data protection, App Transport Security, App Sandbox, entitlements, XPC and helpers, signing, Hardened Runtime, notarization, App Store and Developer ID distribution, Xcode project layout, and device testing. Use when creating, changing, reviewing, testing, or releasing an iOS, iPadOS, or macOS app, extension, widget, or helper.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Apple apps

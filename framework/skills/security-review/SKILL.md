@@ -1,6 +1,12 @@
 ---
 name: security-review
 description: Independent security review of code, dependencies, and running software. Use when a change touches permissions, input, personal data, files, secrets, sessions, or external services; when a requirement has the [security] tag; when a package is added or upgraded; or when asked to run security tests. Reads each technology skill's references/security.md. Reports with the code-review skill's findings format.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Security review
@@ -24,7 +30,7 @@ This skill gives the procedure, the general checks, the dependency review, and t
 | Task | Read |
 | --- | --- |
 | Review a change or a codebase | [references/checklist.md](references/checklist.md) and each technology's `references/security.md` |
-| Review a new or upgraded package | [references/dependencies.md](references/dependencies.md) |
+| Review a new or upgraded package | The `dependencies` skill |
 | Run security tests or scanners | [references/testing.md](references/testing.md) |
 | Set up or run the ZAP web scanner | [references/tools/zap.md](references/tools/zap.md) |
 
@@ -36,8 +42,9 @@ This skill gives the procedure, the general checks, the dependency review, and t
 4. Find the technology skills for the changed files. Read each `references/security.md` in full.
 5. Run each `check` command in [tools.json](tools.json) and in each technology skill's `tools.json`. When a required tool is missing, stop. Ask the project owner to install it. Record the affected checks as BLOCKED.
 6. Apply [references/checklist.md](references/checklist.md) at each trust boundary in the change.
-7. When the change adds or upgrades a package, apply [references/dependencies.md](references/dependencies.md).
+7. When the change adds or upgrades a package, apply the `dependencies` skill and its `references/review.md`.
 8. When tests are in scope, run them with [references/testing.md](references/testing.md).
 9. Report with the `code-review` skill's `references/findings.md`. Title the report "Security review".
 10. Add the threat summary and a **Not tested** list, with a reason for each item, to the report.
 11. To verify a fix, test the new revision again. Do not accept the fix description.
+12. Record each finding that is not fixed in this change with the `defects` skill. Use only a private place. Never a public issue.

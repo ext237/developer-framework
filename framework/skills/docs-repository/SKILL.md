@@ -1,6 +1,12 @@
 ---
 name: docs-repository
 description: Standards for the documents at the top of a repository - README, LICENSE, CHANGELOG, INSTALL, CONTRIBUTING, SECURITY, third-party notices, and the user, administration, and API guides. Use before each commit that changes the application, when creating a repository, when releasing a version, or when reviewing these documents. Feature requirements and test cases use the docs-features skill instead.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Repository documents
@@ -86,10 +92,11 @@ Keep existing document paths in an existing project. Record a changed path in th
 ## Check the documents
 
 ```sh
-python3 -I <skill-path>/scripts/check_repo_docs.py .
-python3 -I <skill-path>/scripts/check_repo_docs.py . --expect install,changelog --since main
+python3 -I .agents/skills/docs-repository/scripts/check_repo_docs.py .
+python3 -I .agents/skills/docs-repository/scripts/check_repo_docs.py . --expect install,changelog --since main
 ```
 
+Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds missing required documents, missing headings, broken local links, and changelog errors.
 Use `--expect` to name the documents that the project needs, from the table above.
 Missing headings are warnings, because an existing project can keep its own headings.

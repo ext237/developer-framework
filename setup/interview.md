@@ -11,7 +11,7 @@ Save the file after each group. When the setup stops, a new session reads the fi
 | --- | --- | --- |
 | What is the name of the project? | `project_name` | The repository name |
 | Which short code identifies the documents of the project? Use upper-case letters and digits. | `project_code` | No default. Example: `DEMO` |
-| Which agent programs does the team use: Claude Code, Codex, or both? | `runtimes` | `["claude", "codex"]` |
+| Which agent programs does the team use: Claude Code, Codex, or both? Setup copies the skills one time for each program. | `runtimes` | No default. Values: `claude`, `codex` |
 | Who merges changes? | `owners.merge` | No default |
 | Who approves releases? | `owners.release` | The person who merges |
 | Does the Git platform enforce the branch protection, or is it a written rule only? | `branch_protection` | `written-rule-only`. The other value is `enforced` |
@@ -25,6 +25,9 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Which programming languages does the project use? | `languages` | The package files and the source files |
 | Which frameworks does the project use? | `frameworks` | The package files |
 | Which interfaces does the project have: web pages, a command line, an HTTP API, an Apple app, a Windows app? | `interfaces` | The source folders |
+| Does the project build or run in Docker or Podman containers? This means a `Dockerfile`, a `Containerfile`, or a `compose.yaml` file. It does not mean HTML layout containers. | `delivery`: `containers` | A `Dockerfile`, `Containerfile`, `compose.yaml`, or `docker-compose.yml` file in the project |
+| Does the project run its checks in a CI service, such as GitHub Actions? CI runs the tests on each push and pull request. | `delivery`: `ci` | A `.github/workflows/` folder, or another CI service's configuration file |
+| Is the web site public, and must search engines such as Google find its pages? This selects the SEO (search engine) rules. | `features`: `seo` | Ask only when the interfaces include web pages. Default: no |
 | Does the project need charts, tree data, incident records, or project documents? | `features` | `["project-docs"]` |
 | Which chart level do the charts need? Use the table in the `ui-charts` skill. | `chart_level` | Ask only when the features include charts. Values: `svg`, `chartjs`, `d3` |
 | Do you want a skill that the answers do not select? | `extra_skills` | `[]` |
@@ -34,12 +37,16 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 
 | Question | Field | Default or source |
 | --- | --- | --- |
+| Do you want the framework files in Git? Answer yes when other people or a cloud agent work on the project. Answer no when only you use the framework, on this computer. | `framework_in_git` | `false`: the framework files go in `.gitignore` |
+| Ask only when the framework files are in Git: do you want the framework files in the zip downloads and release archives of the project? | `framework_in_archives` | `false`. Setup adds `export-ignore` lines to `.gitattributes` |
 | Does Git track the feature documents? | `git_tracks.features` | `true` |
 | Does Git track the security test documents? Ask this question for a public repository. | `git_tracks.security_docs` | `true` for a private repository |
 | Does Git track the project documents? | `git_tracks.project` | `true` |
+| Where do you track defects: files in `docs/defects/`, or GitHub issues? Security defects never go into a public issue. | `defect_tracker` | `files`. Values: `files`, `github` |
+| Ask only for GitHub issues: can agents create an issue without asking you first? | `issues_without_asking` | `false`: the agent shows each draft and asks |
 | Does Git track the defect records? | `git_tracks.defects` | `true` |
 | Does Git track the incident records? Incident records hold client data. | `git_tracks.incidents` | `false` |
 | Keep the test run records for each release? | `keep_test_runs` | `false`. The release test reports in `docs/releases/` are always in Git |
 | Install the `docs-repository` pre-commit hook? | `pre_commit_hook` | `false`. Only for a Git project |
 | Install the framework `.editorconfig`? The file has `root = true`, so the editor ignores each `.editorconfig` in a parent folder. | `editorconfig` | `false`. The script keeps an `.editorconfig` that the project has |
-| Install the framework `.gitattributes`? The file sets the line endings of text files. Do not normalize the line endings of old files in the setup branch. | `gitattributes` | `false`. Only for a Git project. The script keeps a `.gitattributes` that the project has |
+| Set the line endings of text files in `.gitattributes`? Do not normalize the line endings of old files in the setup branch. | `gitattributes` | `false`. Only for a Git project. Setup adds one line, `* text=auto`, to the setup block |

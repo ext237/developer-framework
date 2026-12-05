@@ -1,31 +1,29 @@
 ---
 name: Defect
-about: Track a requirement-linked defect that needs separate work
-title: "REQ-AREA-0000_DEF-001: "
+about: A skill, a script, a template, or setup does not work as its rules say
+title: "Defect: "
+labels: ["bug"]
 ---
 
 # Defect
 
-## Authoritative record
+<!-- Do not report a security problem in a public issue. Contact the repository owner on GitHub. -->
 
-- Defect ID:
-- Primary requirement and source revision:
-- Repository defect record path:
-- Additional affected requirements:
-- Related task or PR:
+## Details
 
-Use the same ID in the issue title and repository filename.
-For example, `REQ-SEC-0012_DEF-001: Unauthorized task modification` links to `docs/defects/req-sec-0012_def-001-unauthorized-task-modification.md`.
+| Item | Value |
+| --- | --- |
+| Where | The skill, the script, or the setup step, with the file path |
+| Expected result | What the rule or the documentation says |
+| Actual result | What happens, with the error text |
+| Steps to reproduce | Exact steps, or the failing test or evaluation case |
+| Commit and environment | The commit, the agent program and version, and the operating system |
 
-## Observed failure and impact
+## Attempts
 
-Summarize the observed failure, severity, and expected behavior.
-Link reproduction evidence and the failing revision in the defect record.
+Add each fix attempt as a comment: the cause, the fix, the test, the commit, and the result.
+After two attempts that failed, stop and ask the owner.
 
-## Assignment and disposition
+## Closing
 
-Record the supervisor's assignment and applicable blocking gate.
-Keep diagnosis, each correction attempt, independent retest, review, escalation, and closure in the authoritative repository record.
-Do not create another issue for a failed attempt.
-The supervisor closes this issue after the independent closure requirements are met.
-Do not publish sensitive evidence.
+The reviewer closes this issue when the cause and the fix are accepted and the test passes. The author of the fix does not close it.

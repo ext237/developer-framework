@@ -1,3 +1,8 @@
+/* SPDX-FileCopyrightText: 2026 Joe Lippeatt
+   SPDX-License-Identifier: MIT
+   Source: https://github.com/ext237/developer-framework
+   Keep these lines in each copy of this file. */
+
 /*
  * Step indicator. Class names are examples. See references/steps.md.
  * Needs the .visually-hidden class from the css skill's base template.
@@ -5,9 +10,9 @@
 .steps {
     --step-size: 1.5rem;
     --step-line: 2px;
-    --step-neutral: var(--color-border, #767676);
-    --step-done: var(--color-success, #1b6e2e);
-    --step-current: var(--color-accent, #0b57d0);
+    --step-neutral: var(--color-border);
+    --step-done: var(--color-success);
+    --step-current: var(--color-accent);
 
     display: flex;
     margin: 0;
@@ -20,7 +25,7 @@
     position: relative;
     display: grid;
     flex: 1;
-    gap: var(--space-2, 0.5rem);
+    gap: var(--space-2);
     justify-items: center;
     min-inline-size: 0;
     text-align: center;
@@ -51,7 +56,7 @@
     block-size: var(--step-size);
     border: 2px solid var(--step-neutral);
     border-radius: 50%;
-    background: var(--color-background, #fff);
+    background: var(--color-background);
 }
 
 /* Complete: a filled circle with a check. */
@@ -65,7 +70,7 @@
     inline-size: 0.375rem;
     block-size: 0.625rem;
     margin-block-start: -0.125rem;
-    border: solid var(--color-on-accent, #fff);
+    border: solid var(--color-on-accent);
     border-width: 0 2px 2px 0;
     content: "";
     rotate: 45deg;
@@ -75,19 +80,19 @@
 .steps__step[aria-current="step"] .steps__marker {
     border-color: var(--step-current);
     outline: 2px solid var(--step-current);
-    outline-offset: 2px;
+    outline-offset: var(--focus-offset);
 }
 
 /* Current step name is bold. */
 .steps__step[aria-current="step"] .steps__name {
-    font-weight: var(--weight-bold, 700);
+    font-weight: var(--weight-bold);
 }
 
 /* Narrow screens: steps stack in a column. */
 @media (width < 40rem) {
     .steps {
         flex-direction: column;
-        gap: var(--space-4, 1rem);
+        gap: var(--space-4);
     }
 
     .steps__step {
@@ -97,7 +102,7 @@
     }
 
     .steps__step:not(:last-child)::after {
-        inset-block: calc(var(--step-size)) calc(-1 * var(--space-4, 1rem));
+        inset-block: calc(var(--step-size)) calc(-1 * var(--space-4));
         inset-inline-start: calc((var(--step-size) - var(--step-line)) / 2);
         inline-size: var(--step-line);
         block-size: auto;

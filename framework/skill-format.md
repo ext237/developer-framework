@@ -16,6 +16,7 @@ framework/skills/<name>/
 ## SKILL.md
 
 1. Start with frontmatter: `name` is the folder name, and `description` says what the skill covers and when to use it.
+   Then add `license: MIT` and the `metadata` block with `author`, `copyright`, `source`, and `notice`. Copy the block from an existing skill.
 2. Keep the body short. Put details in `references/` and link to them from a table.
 3. Write with the `asd-ste100` skill.
 

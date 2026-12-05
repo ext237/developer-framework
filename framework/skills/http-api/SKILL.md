@@ -1,6 +1,12 @@
 ---
 name: http-api
 description: Standards for HTTP APIs that a project provides or calls - OpenAPI contracts, naming, versions, authentication and authorization, validation, status codes and problem details, pagination, idempotency, caching, rate limits, client timeouts and retries, and contract and security testing. Use when designing, changing, reviewing, or testing an API endpoint, an OpenAPI file, a webhook, or code that calls another service's API.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # HTTP APIs

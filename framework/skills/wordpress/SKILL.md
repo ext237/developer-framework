@@ -1,6 +1,12 @@
 ---
 name: wordpress
 description: WordPress plugin and theme standards for structure, security, naming, WPCS formatting, data storage, accessibility, testing, and WordPress.org release. Use when creating, changing, reviewing, or testing a WordPress plugin, a block or classic theme, a child theme, or custom code in a WordPress site.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # WordPress

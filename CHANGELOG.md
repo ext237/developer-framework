@@ -1,22 +1,31 @@
 # Release changes
 
-## Unreleased
+## [Unreleased]
 
-- Add a WordPress plugin technology guide for WordPress Coding Standards, plugin security, lifecycle, internationalization, and WordPress.org distribution.
-- Let selected framework guides replace PHP guide rules, such as strict types and callback parameter types, for files that the framework owns.
-- Add ASD-STE100-inspired source comment rules for authors and code reviewers, without mechanical conformance checks.
+The next release is 0.2.0, the first public release. It lists all the content of the framework.
 
-- Add configuration and settings, internal architecture boundaries, test integrity, operational monitoring, production incident intake, and application and API release lifecycle standards.
+### Added
 
-- Add requirement-linked defect records, evidence-led diagnosis, correction history, and independent closure.
-
-- Add permanent standards rule IDs, verification coverage metadata, and a catalog validation tool.
-
-- Establish independent QA and security test ownership, with Playwright, axe-core, and OWASP ZAP as approved web testing defaults.
-
-- Add reusable agent skills and separate general and controlled writing standards.
-- Add repository documentation requirements, document outlines, and a maintenance skill.
-- Add mechanical verification of selected repository documents and dependency records.
+- 46 skills in the Agent Skills format:
+  - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
+  - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.
+  - Work process: `team-workflow`, `definition-of-done`, `defects`, `preflight`, `code-design`, `code-review`, `security-review`, `dependencies`, `performance`, `logging`, and `settings`.
+  - Languages: `python`, `php`, `javascript`, `html`, `css`, `csharp`, `swift`, `shell`, `powershell`, and `sql`.
+  - Frameworks: `laravel`, `wordpress`, `react`, and `swiftui`.
+  - Platforms and interfaces: `cli`, `http-api`, `apple-apps`, `windows-apps`, and `web-testing`.
+  - Build and delivery: `containers` and `ci`. Setup installs them only for a project with container files or a CI service.
+  - User interface: `ui-design`, `ui-components`, `ui-navigation`, `ui-notifications`, `ui-motion`, `ui-charts`, and `ui-hierarchy`.
+  - Search engines: `seo`. Setup installs it only for a public web site.
+- Role agents for Claude Code and Codex: `developer`, `reviewer`, `qa`, and `security`. Each agent loads only its own skills. The reviewer does not edit files.
+- Setup from `START_HERE.md`: the agent asks the setup questions, shows the install plan, and installs only the selected skills. An update keeps each file that the project changed.
+- A guide for people in each project: `docs/WORKING-WITH-AGENTS.md`.
+- Checkers for writing, feature documents, task files, repository documents, Python and PHP code structure, and images. ESLint rules for JavaScript code structure.
+- Tool checks before work, with the owner's approval for each install.
+- A dependency report before each install. The report gives the current stable version from the official source, and security and reliability checks. A 7-day wait after each release. GitHub Actions pinned to a commit SHA.
+- Templates for requirements, QA and security test cases, tasks, defects, and repository documents.
+- Design tokens for light and dark themes in one file. Components use the tokens with no fallback values. Stylelint rules keep color values in the tokens file.
+- UI components with accessible HTML, CSS, and JavaScript: notice box, status pill, tooltip, tabs, step indicator, and theme switch. Rules for drag and drop, the stage board, and the table with a detail panel.
+- Release checks: test results for the exact commit, an independent review, and the image report.
 
 These entries describe development changes, not a published release.
 Use Git history for individual commits and the approved release process for version and date assignments.

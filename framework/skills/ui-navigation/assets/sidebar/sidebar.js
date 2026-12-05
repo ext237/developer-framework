@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Joe Lippeatt
+// SPDX-License-Identifier: MIT
+// Source: https://github.com/ext237/developer-framework
+// Keep these lines in each copy of this file.
+
 /**
  * Sidebar navigation: the collapse button and the group buttons.
  * Load once per page. See references/sidebar.md and references/nested-menu.md.

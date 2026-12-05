@@ -1,0 +1,13 @@
+{
+    "tools": [
+        {
+            "name": "zizmor",
+            "purpose": "Finds security problems in GitHub Actions workflows: actions with no SHA pin, too many permissions, and unsafe values in scripts.",
+            "level": "recommended",
+            "when": "The project has files in .github/workflows/.",
+            "check": "zizmor --version",
+            "install": "brew install zizmor",
+            "docs": "https://docs.zizmor.sh"
+        }
+    ]
+}

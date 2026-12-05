@@ -1,6 +1,12 @@
 ---
 name: javascript
 description: JavaScript and TypeScript standards for browser code, Node.js tools, security, design, performance, formatting, and testing. Use when writing, changing, reviewing, or testing any .js, .mjs, .cjs, .ts, or .tsx file, including JavaScript inside a framework such as WordPress.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # JavaScript and TypeScript
@@ -41,10 +47,21 @@ For TypeScript, also turn on `strict` and use `unknown`, not `any`, for data tha
 
 Browser tests with Playwright are in the `web-testing` skill.
 
+## Check the code
+
+Run these commands in the project folder, on the files that you created or changed, before you hand back the work:
+
+```sh
+npx prettier --check <changed-files>
+npx eslint <changed-files>
+```
+
+Fix each failure in those files. Use `--write` with Prettier and `--fix` with ESLint to correct the simple failures.
+The ESLint settings in [assets/eslint.config.mjs](assets/eslint.config.mjs) also flag long functions, many branches, and deep nesting for a structure review. The `code-design` skill tells you how to resolve a flag.
+
 ## Tools in this skill
 
 - [tools.json](tools.json): the tools that a JavaScript project needs, with check and install commands. Run each `check` before a review or a test run.
-- [scripts/check_js_structure.cjs](scripts/check_js_structure.cjs): flags long, highly branched, or deeply nested functions for a structure review (see the `code-design` skill). Run `node <skill-path>/scripts/check_js_structure.cjs <changed-files>` from the project folder. It needs the project's `@babel/parser` package. Exit 1 means unresolved review items.
 
 ## Project files to copy
 

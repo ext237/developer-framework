@@ -48,14 +48,14 @@ Use these for the progress of one task, or to compare a few rows on one scale, s
     display: block;
     block-size: 0.375rem;
     border-radius: 999px;
-    background: var(--color-track, #d0d4da);
+    background: var(--color-track);
     overflow: hidden;
 }
 .progress-row__fill {
     display: block;
     block-size: 100%;
     inline-size: calc(var(--value, 0) * 1%);
-    background: var(--color-accent, #0b57d0);
+    background: var(--color-accent);
     transform-origin: left center;
 }
 .progress-row__fill:dir(rtl) { transform-origin: right center; }

@@ -1,6 +1,12 @@
 ---
 name: code-review
 description: Independent review of a code change against its requirements, the technology skills' review checks, tests, and evidence. Use when asked to review a diff, a branch, a pull request, or an agent's finished work, or to verify a fix. Reads each technology skill's references/review.md. Use security-review for a deeper security review.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Code review
@@ -40,6 +46,7 @@ This skill gives the procedure, the general checks, and the report format.
 2. Confirm that each finding is fixed, or that the author gave a reason that you accept.
 3. Check that the fix did not break other code in the same files.
 4. Report the result for each finding by its number: Fixed, Not fixed, or Accepted.
+5. Record each Blocking or Major finding that is not fixed in this change. Use the `defects` skill's records rules.
 
 ## When no technology skill fits
 

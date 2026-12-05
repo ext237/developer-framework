@@ -1,6 +1,12 @@
 ---
 name: settings
 description: Settings and configuration - the settings register in docs/project/settings.md, setting scopes, defaults, who can change a setting, where users find it in the interface, deployment configuration, environment variables, and secrets. Use when adding, changing, removing, or reviewing a setting, an option, a preference, or a configuration value. The Settings page layout is in the ui-navigation skill.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Settings

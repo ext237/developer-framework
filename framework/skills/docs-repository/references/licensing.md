@@ -26,7 +26,7 @@ This is not legal advice. Send each license question that is not clear to the ow
 
 ## Packages
 
-The `security-review` skill's `references/dependencies.md` controls how a package is approved.
+The `dependencies` skill controls how a package is approved.
 Record the package's license in the approval record.
 
 ## Sections

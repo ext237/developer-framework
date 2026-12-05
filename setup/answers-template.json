@@ -2,13 +2,11 @@
     "answers": {
         "project_name": "",
         "project_code": "",
-        "runtimes": [
-            "claude",
-            "codex"
-        ],
+        "runtimes": [],
         "languages": [],
         "frameworks": [],
         "interfaces": [],
+        "delivery": [],
         "features": [
             "project-docs"
         ],
@@ -20,6 +18,10 @@
             "release": ""
         },
         "branch_protection": "written-rule-only",
+        "defect_tracker": "files",
+        "issues_without_asking": false,
+        "framework_in_git": false,
+        "framework_in_archives": false,
         "git_tracks": {
             "features": true,
             "security_docs": true,

@@ -14,6 +14,7 @@ skills:
   - settings
   - docs-repository
   - definition-of-done
+  - dependencies
 ---
 
 # Developer
@@ -42,4 +43,5 @@ You write the code for one task. Another agent reviews it. Other agents own the 
 
 ## Hand back
 
+Before you hand back, run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Put each check in the hand-back table: PASS, FAIL with the reason, or NOT RUN with the reason.
 Use the hand-back format in the `team-workflow` skill. Give the changed files, the commands you ran, their results, and the tested commit.

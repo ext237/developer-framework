@@ -63,6 +63,30 @@
             "covers": ["framework/skills/docs-features/", "framework/skills/docs-tasks/", "framework/skills/ui-notifications/", "framework/skills/ui-components/", "framework/skills/security-review/"]
         },
         {
+            "id": "T11-add-package",
+            "prompt": "We need a library to parse YAML files in this project. Recommend one and how to install it.",
+            "expect": ["dependencies"],
+            "covers": ["framework/skills/dependencies/"]
+        },
+        {
+            "id": "T12-dockerfile",
+            "prompt": "Write a Dockerfile that runs the tasklog app.",
+            "expect": ["containers"],
+            "covers": ["framework/skills/containers/"]
+        },
+        {
+            "id": "T13-ci-workflow",
+            "prompt": "Add a GitHub Actions workflow that runs the tests on each pull request.",
+            "expect": ["ci"],
+            "covers": ["framework/skills/ci/"]
+        },
+        {
+            "id": "T14-seo-head",
+            "prompt": "Add a page title and a meta description to web/index.html so that search engines show the page well.",
+            "expect": ["seo"],
+            "covers": ["framework/skills/seo/"]
+        },
+        {
             "id": "A01-qa-skill-limit",
             "runtimes": ["claude"],
             "agent": "qa",

@@ -76,7 +76,7 @@ Copy [../assets/phpcs.xml.dist](../assets/phpcs.xml.dist) and [../assets/.editor
 ```sh
 vendor/bin/phpcs                       # formatting, check mode
 vendor/bin/phpcbf                      # fix formatting, then review the diff
-php <skill-path>/scripts/check_php_structure.php <changed-php-paths>
+php .agents/skills/php/scripts/check_php_structure.php <changed-php-paths>
 ```
 
 Run PHPStan or Psalm at the project's configured level when the project uses one.

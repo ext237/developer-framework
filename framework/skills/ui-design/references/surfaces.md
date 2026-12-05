@@ -11,7 +11,7 @@ Build the panel in three steps. Each step works alone.
 ```css
 /* Step 1: solid and readable in each browser and each setting. */
 .glass {
-    border: 1px solid var(--glass-edge, rgb(255 255 255 / 18%));
+    border: 1px solid var(--color-glass-edge);
     border-radius: var(--radius-lg);
     background: var(--color-surface-overlay);
     color: var(--color-text);

@@ -1,6 +1,12 @@
 ---
 name: react
 description: React standards for components, state, effects, data loading, forms, accessibility, security, performance, and testing, including WordPress block editor components and server components in a React framework. Use when writing, changing, reviewing, or testing React components or hooks in .jsx or .tsx files.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # React

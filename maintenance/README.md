@@ -10,7 +10,7 @@ A project that uses the skills runs its own checks, with the tools from the skil
 | --- | --- |
 | `scripts/check_skills.py` | Checks the format of each skill in `framework/skills/`. Run it before each merge. |
 | `tests/` | Tests of the scripts that the framework ships: the checkers, `preflight.py`, and `build_agents.py`. |
-| `package.json` | The Node.js packages that the JavaScript script tests need. Install only after the owner approves: `cd maintenance && npm ci --ignore-scripts && npx playwright install chromium`. Without the packages, those tests are skipped. |
+| `package.json` | The Node.js packages that the JavaScript script tests and the UI component tests need: Playwright and axe-core. Install only after the owner approves: `cd maintenance && npm ci --ignore-scripts && npx playwright install chromium`. Without the packages, those tests are skipped. |
 | `scripts/run_evals.py` | Runs the evaluation cases in real Claude Code and Codex sessions. It checks that the correct skills load, and that each role agent stays inside its limits. |
 | `test-project/` | The small project that `run_evals.py` copies to a temporary folder for each run. Never install the framework into this folder. |
 | `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. |
@@ -45,6 +45,7 @@ A missing or skipped check is NOT RUN, not a pass.
 | A script in `framework/` or `setup/`, or its test file | That test file only, such as `python3 -I maintenance/tests/test_check_tasks.py` |
 | `setup/install.py`, `setup/catalog.json`, or `maintenance/test-project/` | `test_install.py` and `test_run_evals.py`. The evaluation runner builds its project with `install.py` |
 | `maintenance/scripts/run_evals.py` or `maintenance/evals/cases.json` | `test_run_evals.py` |
+| A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed`. This uses model calls. |
 | Before a merge | `python3 -B -m unittest discover -s maintenance/tests`, one time. This run finds a change that breaks the test of a different script |

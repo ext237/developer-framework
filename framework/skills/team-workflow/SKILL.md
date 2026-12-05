@@ -1,6 +1,12 @@
 ---
 name: team-workflow
 description: How the main session and the role agents (developer, reviewer, QA, security) share work - who does what, the handoff and hand-back format, branches and worktrees, and CI. Use when assigning work to an agent, handing work back, or setting up Git or CI for agent work.
+license: MIT
+metadata:
+  author: "Joe Lippeatt"
+  copyright: "Copyright (c) 2026 Joe Lippeatt"
+  source: "https://github.com/ext237/developer-framework"
+  notice: "Keep the license and copyright notice in each copy of this skill."
 ---
 
 # Team workflow
@@ -35,7 +41,7 @@ Use the folders that the project's test tools require. When the project has no f
 ## Always apply
 
 1. Give each agent one handoff with all the facts it needs. An agent starts with no memory of this session.
-2. A review is always done by a separate agent, never by the author's session.
+2. A separate `reviewer` agent does each review, also when nobody in this session wrote the code. Never review in the author's session.
 3. Give each agent that edits files its own branch or worktree. Two agents never edit one working folder at a time.
 4. Check each hand-back against the files and the test results. Do not accept a summary as proof.
 5. Show each failed, blocked, or not-run check to the owner. Never hide one in a summary.
@@ -58,4 +64,4 @@ Use the folders that the project's test tools require. When the project has no f
 | --- | --- | --- |
 | Write a handoff, or a hand-back | This file | [assets/handoff-template.md](assets/handoff-template.md) |
 | Branches, worktrees, commits, and merges for agent work | [references/git.md](references/git.md) | |
-| Set up CI, or read CI results | [references/ci.md](references/ci.md) | |
+| Read CI results, and choose the checks for CI | [references/ci.md](references/ci.md) | |
