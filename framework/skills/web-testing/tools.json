@@ -44,6 +44,16 @@
             "docs": "https://github.com/GoogleChrome/lighthouse-ci"
         },
         {
+            "name": "Chrome DevTools for agents",
+            "purpose": "Lets the agent open, debug, and measure pages in Chrome while it works. It does not replace Playwright tests. Sends usage statistics to Google unless the server starts with --no-usage-statistics.",
+            "level": "recommended",
+            "when": "The project has a user interface, and the agent program is Claude Code or Codex. Antigravity 2.0 includes the tool.",
+            "check": "npm ls chrome-devtools-mcp",
+            "install": "npm install --save-dev --save-exact --ignore-scripts chrome-devtools-mcp",
+            "docs": "https://developer.chrome.com/docs/devtools/agents",
+            "setup": "references/devtools-for-agents.md"
+        },
+        {
             "name": "Screen reader",
             "purpose": "Manual accessibility check. VoiceOver is built into macOS. NVDA is free on Windows.",
             "level": "manual",

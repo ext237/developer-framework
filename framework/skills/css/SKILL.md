@@ -55,6 +55,9 @@ Class names, token names, and file names in this skill are examples, not require
 | Writing or running tests | [references/testing.md](references/testing.md) |
 | Reviewing a change | [references/review.md](references/review.md) |
 
+If the project has Modern Web Guidance, use the `html` skill's `references/modern-web-guidance.md` for CSS too.
+If a guide and a rule in this skill disagree about how to build a feature, follow the guide. A guide does not change a control.
+
 ## Tools and files
 
 - [tools.json](tools.json): Stylelint and Prettier, with check and install commands.

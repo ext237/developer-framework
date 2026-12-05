@@ -47,6 +47,9 @@ For TypeScript, also turn on `strict` and use `unknown`, not `any`, for data tha
 
 Browser tests with Playwright are in the `web-testing` skill.
 
+If the project has Modern Web Guidance, use the `html` skill's `references/modern-web-guidance.md` for browser code.
+If a guide and a rule in this skill disagree about how to build a browser feature, follow the guide. A guide does not change a control.
+
 ## Check the code
 
 Run these commands in the project folder, on the files that you created or changed, before you hand back the work:

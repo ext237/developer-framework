@@ -14,4 +14,5 @@ If a framework skill is in use, also run its review checks, and accept its docum
 - Each `id` is unique, and each reference to an `id` points to a real element.
 - No `<table>` or `<iframe>` is used for layout.
 - Zoom is not blocked. Images have `width` and `height`.
+- Modern Web Guidance, when the project has it: the hand-back names each guide ID that the author used. The hand-back names each conflict with a skill rule. The code follows each guide, except where the guide weakens a control.
 - html-validate and axe ran. Commands and exit codes are recorded.

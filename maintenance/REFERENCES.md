@@ -68,6 +68,9 @@ Sources for coding conventions, identifier naming, linters, and formatters.
 - [React Hooks rules](https://react.dev/reference/rules/rules-of-hooks)
 - [CSS Stylelint rules](https://stylelint.io/user-guide/rules/)
 - [MDN HTML code-example style (editorial reference)](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Code_style_guide/HTML)
+- [Modern Web Guidance documentation](https://developer.chrome.com/docs/modern-web-guidance)
+- [Modern Web Guidance package and agent workflow](https://github.com/GoogleChrome/modern-web-guidance)
+- [Baseline browser support](https://web.dev/baseline)
 
 ### Apple, .NET, and command-line tools
 
@@ -244,6 +247,9 @@ Sources for testing procedures, continuous integration, and reliable verificatio
 
 - [GitHub Actions workflow syntax (only for projects that choose GitHub CI)](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 - [OWASP Web Security Testing Guide, stable v4.2](https://wstg.owasp.org/v4.2/)
+- [Chrome DevTools for agents](https://developer.chrome.com/docs/devtools/agents)
+- [Chrome DevTools for agents server options](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md)
+- [Chrome DevTools for agents client setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
 
 ## Documentation Standards
 
