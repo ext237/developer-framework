@@ -1,16 +1,37 @@
 # Developer Framework
 
+<img src=".github/images/developer-framework-banner.jpg" width="1024" alt="Developer Framework: skills, role agents, and rules for AI-assisted software projects. The developer, reviewer, QA, and security agents connect to one framework.">
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Version 0.2.0-dev](https://img.shields.io/badge/version-0.2.0--dev-orange)](CHANGELOG.md)
+[![Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](https://docs.anthropic.com/en/docs/claude-code)
+[![Codex](https://img.shields.io/badge/works%20with-Codex-412991)](https://developers.openai.com/codex)
+[![Python 3.10 or later](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/downloads/)
+[![46 skills](https://img.shields.io/badge/skills-46-2ea44f)](framework/skills/)
+
+**New to coding with AI agents? Start here.**
+
+Agents such as Claude Code and Codex can write a feature in minutes. Without a plan, they also skip steps. They write code before anyone agrees on what it must do. They review their own work. They call a task done before anyone tests it.
+
+This framework gives your agents the habits of a good software team, from the first requirement to the release.
+
 ## Overview
 
-Skills, role agents, and rules that let AI coding agents build and maintain a software project with you. For developers who use Claude Code or Codex.
+- **Plan first.** Agents write the requirements, the test cases, and the task list before the code.
+- **Separate duties.** The agent that writes the code never reviews it. A separate reviewer, QA tester, and security tester check each change.
+- **Show the checks.** Agents run the checks for the files they changed. They report each check as PASS, FAIL, or NOT RUN, with the reason.
+- **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules.
+- **You stay in charge.** Agents ask you before they install a tool, change a permission, or merge a change.
+
+For developers who use Claude Code or Codex, alone or in a team. Setup installs only the skills that your project needs. You do not copy this repository into your project.
+
+The checkers find measurable problems only. They do not prove that a project is secure, accessible, or meets its performance budget.
 
 **Version:** `0.2.0-dev` (development)
 **Last updated:** December 4, 2026
 
 Repository: [`ext237/developer-framework`](https://github.com/ext237/developer-framework).
 Maintained by Joe Lippeatt, [24Moves.com](https://24moves.com).
-
-Setup installs only the skills that your project needs. You do not copy this repository into your project.
 
 ## Requirements
 
@@ -29,6 +50,7 @@ Setup can ask to install tools for your project. The tools depend on your answer
 | WordPress | The PHP and web tools, and Docker Desktop, wp-env, WP-CLI, WordPress Coding Standards |
 | Web pages | Playwright and its Chromium browser (about 150 MB), axe, Lighthouse |
 | Security checks | Gitleaks, Semgrep, ZAP |
+| Containers and CI | Docker, hadolint, actionlint, zizmor |
 
 The full list for each skill is in its `tools.json` file. The agent shows you each tool that is missing, with its site and its install command. It installs only the tools that you approve.
 
@@ -61,10 +83,9 @@ For an existing project, setup does not change the application code. [START_HERE
 | [`framework/agents/`](framework/agents/) | The role agents (developer, reviewer, QA, security), and `build_agents.py`, which writes the agent files for Claude Code and Codex |
 | [`setup/`](setup/) | The setup script, the questions, and the templates. It stays in this repository |
 | [`maintenance/`](maintenance/) | Work on this repository only: checks, tests, and evaluation runs |
+| [`.github/`](.github/) | The issue and pull request templates, and the images for this file |
 
 Never copy the `maintenance/` and `setup/` folders into an installed project. Setup copies only the selected skills and agents. Zip downloads of this repository leave out both folders.
-
-The checkers find measurable problems only. They do not prove that a project is secure, accessible, or meets its performance budget.
 
 ## License
 
