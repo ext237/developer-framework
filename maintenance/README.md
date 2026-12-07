@@ -45,6 +45,7 @@ A missing or skipped check is NOT RUN, not a pass.
 | A script in `framework/` or `setup/`, or its test file | That test file only, such as `python3 -I maintenance/tests/test_check_tasks.py` |
 | `setup/install.py`, `setup/catalog.json`, or `maintenance/test-project/` | `test_install.py` and `test_run_evals.py`. The evaluation runner builds its project with `install.py` |
 | `maintenance/scripts/run_evals.py` or `maintenance/evals/cases.json` | `test_run_evals.py` |
+| A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `dist/` |
 | A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed`. This uses model calls. |
