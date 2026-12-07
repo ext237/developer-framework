@@ -10,6 +10,7 @@
 4. Set a maximum display, such as "99+". The accessible name gives the real count.
 5. The badge is not a separate control. Do not make it focusable or clickable.
 6. Do not announce each change of position as a new message.
+7. Show a badge only for something that needs the user's attention, such as unread items. Do not show a badge or a pulsing dot for a state that is always true.
 
 ## Position
 
@@ -53,3 +54,4 @@ Use logical properties, so the badge moves to the other side in a right-to-left 
 1. A screen reader reads the count in the control's name.
 2. Check the collapsed and open layouts, a large count, a long label, and a right-to-left page.
 3. Open and collapse five times in two seconds. Only one badge shows at each time.
+4. Each badge shows data that needs attention. No badge stays on for a state that is always true.

@@ -3,6 +3,7 @@
 **Goal:** each group is a card that holds its children's cards, so the user sees what each group contains.
 
 Use nested cards for few levels, with detail on each item. Card size does not show a value. For sizes, use a treemap.
+Use nested cards only when the data has levels. For content with no levels, show the groups with white space and headings. Do not put a card in a card.
 
 ## Rules
 

@@ -159,7 +159,7 @@ Use one of these only when the brief gives a reason.
 
 | Type | Generic default |
 | --- | --- |
-| Words | "elevate", "unlock", "seamless", "game-changer", "revolutionize", "empower", "next-level", "curated", "crafted with passion", "world-class" |
+| Words | "elevate", "unlock", "supercharge", "seamless", "game-changer", "revolutionize", "empower", "next-level", "curated", "crafted with passion", "world-class" |
 | Openings | "In today's fast-paced world", "Whether you're a beginner or a pro", "Look no further", "Welcome to our website" |
 | Patterns | "No X. No Y. Just Z." Three adjectives in each sentence. A question as each heading. A punch line at the end of each paragraph. |
 | Claims | "Your one-stop shop", "We're passionate about", "Quality you can trust", "Best in class", with no proof |
@@ -201,7 +201,7 @@ Write each part from the brand brief. A short prompt gets the average image. Eac
 | Light | The light source and the time of day | Morning window light from the left, soft shadows |
 | Camera | A real camera position and lens | Eye level, 35mm lens, medium depth of field |
 | Materials | The surfaces and their texture | Kraft paper, worn wood, matte ceramic |
-| Color | The brand colors, by name or value | Warm cream, roasted brown, one muted green |
+| Color | The brand colors, by name or value | Deep navy and brick red from the shop sign, with natural wood |
 | Composition | Where the subject is, and where the text goes | Subject in the right third. Empty wall on the left for the site title |
 | Imperfection | One or two natural details | A few coffee grounds on the counter, a slight crease in the bag |
 | Leave out | The generic items from the list below | No people, no text, no steam swirls, no lens flare |
@@ -219,7 +219,7 @@ Use one of these only when the brief gives a reason.
 | --- | --- |
 | Finish | Plastic, glossy skin and surfaces. Perfect symmetry. Each surface clean and new. |
 | Light | Lens flare, light rays, a glow on each edge, dramatic sunset light for each subject |
-| Color | Teal and orange grading. Purple and blue neon gradients. Very high saturation or HDR. |
+| Color | Teal and orange grading. Purple and blue neon gradients. Very high saturation or HDR. The same off-white, clay, and olive tones in each image. |
 | Focus | A sharp subject and a fully blurred background in each image |
 | Subjects | Floating objects, 3D blobs, glowing brains, circuit lines, holograms, and globes for "technology" |
 | Stock scenes | A handshake, smiling people at a laptop, a team that points at a screen, a lightbulb for "ideas" |
@@ -389,12 +389,13 @@ Use one of these only when the brief gives a reason.
 
 | Area | Generic default |
 | --- | --- |
-| Hero | A small pill label above the title, often with an emoji. Headline text with a gradient. Animated gradient blobs behind the text. |
+| Hero | A small pill label or an uppercase monospace label above the title, often with an emoji. Headline text with a gradient. Animated gradient blobs behind the text. |
 | Motion | Headlines that blur in or slide in on load or on scroll. Each section that fades in. |
 | Layout | Hero, three feature cards with icons, a logo strip, testimonials, and a call-to-action band, in that order |
 | Style | Purple-to-blue gradients. Glass panels on each surface. The same large radius on each element. |
 | Images | Flat illustrations of people with no faces. Stock icons as decoration. 3D blobs. |
 | Type | The default font of the template or the UI kit, with no reason from the brief |
+| "Refined" default | An olive or clay accent on an off-white page, `//` marks in headings, and a serif heading font next to tiny code-font labels |
 
 ## Common bugs
 

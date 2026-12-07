@@ -13,7 +13,7 @@ Write each part from the brand brief. A short prompt gets the average image. Eac
 | Light | The light source and the time of day | Morning window light from the left, soft shadows |
 | Camera | A real camera position and lens | Eye level, 35mm lens, medium depth of field |
 | Materials | The surfaces and their texture | Kraft paper, worn wood, matte ceramic |
-| Color | The brand colors, by name or value | Warm cream, roasted brown, one muted green |
+| Color | The brand colors, by name or value | Deep navy and brick red from the shop sign, with natural wood |
 | Composition | Where the subject is, and where the text goes | Subject in the right third. Empty wall on the left for the site title |
 | Imperfection | One or two natural details | A few coffee grounds on the counter, a slight crease in the bag |
 | Leave out | The generic items from the list below | No people, no text, no steam swirls, no lens flare |
@@ -31,7 +31,7 @@ Use one of these only when the brief gives a reason.
 | --- | --- |
 | Finish | Plastic, glossy skin and surfaces. Perfect symmetry. Each surface clean and new. |
 | Light | Lens flare, light rays, a glow on each edge, dramatic sunset light for each subject |
-| Color | Teal and orange grading. Purple and blue neon gradients. Very high saturation or HDR. |
+| Color | Teal and orange grading. Purple and blue neon gradients. Very high saturation or HDR. The same off-white, clay, and olive tones in each image. |
 | Focus | A sharp subject and a fully blurred background in each image |
 | Subjects | Floating objects, 3D blobs, glowing brains, circuit lines, holograms, and globes for "technology" |
 | Stock scenes | A handshake, smiling people at a laptop, a team that points at a screen, a lightbulb for "ideas" |

@@ -122,6 +122,7 @@ When the app cannot read the link, attach the file. For the same rules each time
 | [CHANGELOG.md](CHANGELOG.md) | Release changes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change this framework |
 | [maintenance/README.md](maintenance/README.md) | Checks, tests, and evaluation runs for this repository |
+| [maintenance/REFERENCES.md](maintenance/REFERENCES.md) | The sources behind the framework's rules: standards, platform documents, and articles. Read it to learn how the framework was made |
 
 ## Project map
 

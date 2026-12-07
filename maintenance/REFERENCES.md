@@ -14,6 +14,8 @@ A reference does not prove that its source was consulted when the original rule 
 - [Performance and Reliability Standards](#performance-and-reliability-standards)
 - [Testing and Quality Standards](#testing-and-quality-standards)
 - [Documentation Standards](#documentation-standards)
+- [Agent Skills](#agent-skills)
+- [Agent harness and enforcement](#agent-harness-and-enforcement)
 
 ## How to use this file
 
@@ -207,6 +209,15 @@ Use a platform's guidance only when that platform applies.
 - [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/)
 - [Microsoft Fluent 2 layout and spacing guidance](https://fluent2.microsoft.design/layout)
 
+### Brand content and generic interface patterns
+
+**Supports:** [`brand`](../framework/skills/brand/SKILL.md), [`ui-design`](../framework/skills/ui-design/SKILL.md), [`ui-components`](../framework/skills/ui-components/SKILL.md), [`ui-hierarchy`](../framework/skills/ui-hierarchy/SKILL.md).
+
+These are opinion pieces, not standards. They gave the lists of generic defaults and the rule that each effect needs a job. The rules and the wording in the skills are the framework's own.
+
+- [Ahmad Shadeed, "Web personality": brand character and the common signs of generated sites](https://ishadeed.com/article/web-personality/)
+- [birep, "LLM UI Smells": generic patterns in generated interfaces, with fixes](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
+
 ## Security and Privacy Standards
 
 Sources for protecting user data, enforcing permissions, reviewing application security, and managing supply-chain risks.
@@ -266,8 +277,20 @@ The framework is inspired by ASD-STE100. The references do not establish formal 
 
 ## Agent Skills
 
+**Supports:** [`skill-format.md`](../framework/skill-format.md), [`dependencies`](../framework/skills/dependencies/SKILL.md), the version rules in the [AGENTS template](../setup/templates/AGENTS-template.md), and the `CLAUDE.md` import in [`install.py`](../setup/install.py).
+
 - [Agent Skills specification](https://agentskills.io/specification)
 - [OpenAI skill evaluation guidance](https://developers.openai.com/blog/eval-skills)
+- [Flavio Copes, "Framework agent skills": version-matched documents in packages, and upgrade checklists](https://flaviocopes.com/framework-agent-skills/)
+- [Claude Code: how Claude Code reads CLAUDE.md and AGENTS.md](https://code.claude.com/docs/en/memory)
+
+## Agent harness and enforcement
+
+**Supports:** [`framework/hooks/`](../framework/hooks/), the Lessons section in the [AGENTS template](../setup/templates/AGENTS-template.md), and the hooks in [`install.py`](../setup/install.py).
+
+- [LogRocket, "Build a Claude Code harness with hooks and tests"](https://blog.logrocket.com/build-claude-code-harness-hooks-and-tests/)
+- [Claude Code hooks reference](https://code.claude.com/docs/en/hooks)
+- [Claude Code permission rules](https://code.claude.com/docs/en/permissions)
 
 ## Settings and operational lifecycle references
 

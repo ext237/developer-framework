@@ -16,7 +16,7 @@ Use one of these only when the brief gives a reason.
 
 | Type | Generic default |
 | --- | --- |
-| Words | "elevate", "unlock", "seamless", "game-changer", "revolutionize", "empower", "next-level", "curated", "crafted with passion", "world-class" |
+| Words | "elevate", "unlock", "supercharge", "seamless", "game-changer", "revolutionize", "empower", "next-level", "curated", "crafted with passion", "world-class" |
 | Openings | "In today's fast-paced world", "Whether you're a beginner or a pro", "Look no further", "Welcome to our website" |
 | Patterns | "No X. No Y. Just Z." Three adjectives in each sentence. A question as each heading. A punch line at the end of each paragraph. |
 | Claims | "Your one-stop shop", "We're passionate about", "Quality you can trust", "Best in class", with no proof |

@@ -27,12 +27,13 @@ Use one of these only when the brief gives a reason.
 
 | Area | Generic default |
 | --- | --- |
-| Hero | A small pill label above the title, often with an emoji. Headline text with a gradient. Animated gradient blobs behind the text. |
+| Hero | A small pill label or an uppercase monospace label above the title, often with an emoji. Headline text with a gradient. Animated gradient blobs behind the text. |
 | Motion | Headlines that blur in or slide in on load or on scroll. Each section that fades in. |
 | Layout | Hero, three feature cards with icons, a logo strip, testimonials, and a call-to-action band, in that order |
 | Style | Purple-to-blue gradients. Glass panels on each surface. The same large radius on each element. |
 | Images | Flat illustrations of people with no faces. Stock icons as decoration. 3D blobs. |
 | Type | The default font of the template or the UI kit, with no reason from the brief |
+| "Refined" default | An olive or clay accent on an off-white page, `//` marks in headings, and a serif heading font next to tiny code-font labels |
 
 ## Common bugs
 
