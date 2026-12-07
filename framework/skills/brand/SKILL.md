@@ -25,6 +25,14 @@ Other skills decide how to build them: `css` for tokens and code, `ui-design` fo
 2. When the project has no brief, copy [assets/brand-brief-template.md](assets/brand-brief-template.md) to `docs/brand.md`. Ask the owner the questions. Do not invent the answers. Mark each unknown answer "unknown".
 3. For a small task with no brief, ask three questions first. Who is the content for? What must people feel? What must never appear?
 
+## Outside a project
+
+In a chat app with no project folder:
+
+1. Ask the owner to attach or paste the brand brief. When the brand has no brief, offer to make one from the template.
+2. Give each change to the brief and each new image log row in the reply. The owner adds them to the brief.
+3. When this skill names a skill that is not available, use the rules in this skill only.
+
 ## Always apply
 
 1. Start from the real content: the real text, products, places, and photos. Do not design around placeholder sections.
