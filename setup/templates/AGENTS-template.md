@@ -34,6 +34,8 @@ When the project has no `docs/README.md`, the first task is to make the project 
 1. Run the `preflight` skill's script.
 2. Read `docs/README.md`. It lists the features and where each document is.
 3. Read the checks that your work will be tested against, before you write code. The `code-design` skill lists them.
+4. Read the installed version of each framework and library that the task uses, from the lock file or the manifest. Use the API of that version, not the API that you remember.
+5. When a package has its own documents or agent skills in the project, read them first. Examples: `node_modules/next/dist/docs/`, or Laravel Boost. The framework skills add the project rules only. When a skill and the package documents disagree about an API, use the package documents. Tell the owner.
 
 ## Coordinate the work
 
@@ -56,3 +58,10 @@ The main session is the coordinator. Use the `team-workflow` skill.
 - When a checker finds a problem in a file that you did not change, do not change that file. Report the problem to the owner, and ask what to do.
 - Use the `definition-of-done` skill before you say a task is done.
 - Write test run records in `.agents/runs/`.
+- In Claude Code, hooks can block an edit or a stop. Read the reason. Do not try a different command to get past a block. When a stop check fails, fix the failures in the files that you changed, or report each one as FAIL.
+
+## Lessons
+
+Add a rule here when a review, a test, or the owner finds a mistake that an agent can make again. Write the rule, not the story. Each rule needs the owner's approval.
+
+- No lessons yet.

@@ -32,6 +32,7 @@ The agent asks you a few questions, shows you the install plan, and installs onl
 - **Show the checks.** Agents run the checks for the files they changed. They report each check as PASS, FAIL, or NOT RUN, with the reason.
 - **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules.
 - **You stay in charge.** Agents ask you before they install a tool, change a permission, or merge a change.
+- **Rules that hold in Claude Code.** Optional hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers.
 
 For developers who use Claude Code or Codex, alone or in a team. Setup installs only the skills that your project needs. You do not copy this repository into your project.
 
@@ -94,6 +95,7 @@ For an existing project, setup does not change the application code. [START_HERE
 | [`AGENTS.md`](AGENTS.md) | The instructions for agents that work on this repository |
 | [`framework/skills/`](framework/skills/) | The skills, in the Agent Skills format. Each skill has its rules, templates in `assets/`, checkers in `scripts/`, and tools in `tools.json` |
 | [`framework/agents/`](framework/agents/) | The role agents (developer, reviewer, QA, security), and `build_agents.py`, which writes the agent files for Claude Code and Codex |
+| [`framework/hooks/`](framework/hooks/) | The Claude Code hooks, their rules in `checks.json`, and the settings template. Setup installs them when the owner selects them |
 | [`setup/`](setup/) | The setup script, the questions, and the templates. It stays in this repository |
 | [`maintenance/`](maintenance/) | Work on this repository only: checks, tests, and evaluation runs |
 | [`.github/`](.github/) | The issue and pull request templates, and the images for this file |

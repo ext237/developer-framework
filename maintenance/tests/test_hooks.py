@@ -1,0 +1,200 @@
+"""Tests for the Claude Code hooks.
+
+THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
+
+This test file checks framework/hooks/hooks.py: the guard blocks the edits and the commands that the rules
+do not allow, the after-edit hook records each changed file, and the stop gate blocks one time on a failed
+check. Each test runs the hook as Claude Code runs it, in a temporary project folder.
+
+How to run this test file:
+    Run this test file before each merge of the developer-framework repository.
+
+    Run this test file only:  python3 -I maintenance/tests/test_hooks.py
+    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+HOOKS = ROOT / "framework" / "hooks"
+
+
+class HookTest(unittest.TestCase):
+    """Each test copies the hooks into a temporary project, and sends the hook input on standard input."""
+
+    def setUp(self) -> None:
+        self.project = Path(os.path.realpath(tempfile.mkdtemp()))
+        (self.project / ".claude" / "hooks").mkdir(parents=True)
+        for name in ("hooks.py", "checks.json"):
+            shutil.copy2(HOOKS / name, self.project / ".claude" / "hooks" / name)
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.project)
+
+    # Run one hook with the event. Return the exit code, standard output, and standard error.
+    def hook(self, name: str, event: dict) -> tuple[int, str, str]:
+        event = {"cwd": str(self.project), "session_id": "s1", **event}
+        env = {**os.environ, "CLAUDE_PROJECT_DIR": str(self.project)}
+        result = subprocess.run([sys.executable, "-I", str(self.project / ".claude" / "hooks" / "hooks.py"), name],
+                                input=json.dumps(event), capture_output=True, text=True, env=env, check=False)
+        return result.returncode, result.stdout, result.stderr
+
+    # Return the exit code of the guard for one file edit by one role.
+    def edit(self, path: str, role: str = "", tool: str = "Write") -> int:
+        event = {"tool_name": tool, "tool_input": {"file_path": path}}
+        if role:
+            event["agent_type"] = role
+        return self.hook("guard", event)[0]
+
+    # Install a skill with one checker script that fails when a file contains "BAD".
+    def add_skill_with_checker(self) -> None:
+        folder = self.project / ".agents" / "skills" / "python"
+        (folder / "scripts").mkdir(parents=True)
+        (folder / "SKILL.md").write_text("---\nname: python\n---\n", encoding="utf-8")
+        (folder / "scripts" / "check_py_structure.py").write_text(
+            "import sys\nsys.exit(1 if any('BAD' in open(p).read() for p in sys.argv[1:]) else 0)\n", encoding="utf-8")
+
+    def test_framework_and_secrets_files_are_blocked_for_each_role(self) -> None:
+        for role in ("", "developer"):
+            self.assertEqual(self.edit(".claude/hooks/checks.json", role), 2)
+            self.assertEqual(self.edit(".agents/skills/python/SKILL.md", role), 2)
+            self.assertEqual(self.edit("config/.env", role), 2)
+        self.assertEqual(self.edit(".env.example"), 0)
+        self.assertEqual(self.edit("src/app.py"), 0)
+
+    def test_edit_outside_the_project_is_blocked(self) -> None:
+        outside = Path(tempfile.mkdtemp())
+        try:
+            self.assertEqual(self.edit(str(outside / "file.txt")), 2)
+            self.assertEqual(self.hook("guard", {"tool_name": "Write", "tool_input": {"file_path": str(outside / "a")},
+                                                 "scratchpad_dir": str(outside)})[0], 0)
+        finally:
+            shutil.rmtree(outside)
+
+    def test_link_to_a_folder_outside_the_project_is_blocked(self) -> None:
+        outside = Path(tempfile.mkdtemp())
+        try:
+            (self.project / "link").symlink_to(outside, target_is_directory=True)
+            self.assertEqual(self.edit("link/file.txt"), 2)
+        finally:
+            shutil.rmtree(outside)
+
+    def test_developer_cannot_edit_qa_and_security_tests(self) -> None:
+        self.assertEqual(self.edit("tests/e2e/login.spec.ts", "developer"), 2)
+        self.assertEqual(self.edit("tests/security/auth.py", "developer"), 2)
+        self.assertEqual(self.edit("docs/features/DEMO-001-x/DEMO-001-QA.md", "developer"), 2)
+        self.assertEqual(self.edit("tests/unit/test_app.py", "developer"), 0)
+
+    def test_qa_and_security_edit_only_their_files(self) -> None:
+        self.assertEqual(self.edit("tests/e2e/login.spec.ts", "qa"), 0)
+        self.assertEqual(self.edit("docs/defects/DEMO-D01.md", "qa"), 0)
+        self.assertEqual(self.edit("src/app.py", "qa", "Edit"), 2)
+        self.assertEqual(self.edit("tests/security/auth.py", "qa"), 2)
+        self.assertEqual(self.edit("tests/security/auth.py", "security"), 0)
+        self.assertEqual(self.edit("src/app.py", "security", "MultiEdit"), 2)
+
+    def test_reviewer_edits_nothing(self) -> None:
+        self.assertEqual(self.edit("src/app.py", "reviewer", "Edit"), 2)
+        self.assertEqual(self.edit(".agents/runs/review.md", "reviewer"), 2)
+
+    def test_project_test_folders_replace_the_defaults(self) -> None:
+        (self.project / ".agents").mkdir()
+        (self.project / ".agents" / "hooks.json").write_text('{"qa_tests": ["e2e/**"]}', encoding="utf-8")
+        self.assertEqual(self.edit("e2e/home.spec.ts", "developer"), 2)
+        self.assertEqual(self.edit("e2e/home.spec.ts", "qa"), 0)
+        self.assertEqual(self.edit("tests/e2e/home.spec.ts", "developer"), 0)
+
+    def test_git_push_is_blocked_with_or_without_options(self) -> None:
+        for command in ("git push", "cd src && git -C .. push origin main", "GIT_TRACE=1 git push -f", "git -c a=b push"):
+            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 2, command)
+        for command in ("git commit -m 'push it'", "git status", "echo push"):
+            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
+
+    def test_other_tools_are_allowed(self) -> None:
+        self.assertEqual(self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "/etc/hosts"}})[0], 0)
+
+    def test_after_edit_records_the_changed_file(self) -> None:
+        (self.project / "app.py").write_text("x = 1\n", encoding="utf-8")
+        code, _, error = self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}, "agent_id": "a1"})
+        self.assertEqual(code, 0, error)
+        record = self.project / ".claude" / "hooks" / "state" / "s1" / "a1.txt"
+        self.assertEqual(record.read_text(encoding="utf-8"), "app.py\n")
+
+    def test_stop_gate_allows_a_stop_with_no_changed_files(self) -> None:
+        self.assertEqual(self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})[0], 0)
+
+    def test_stop_gate_blocks_one_time_then_reports_needs_review(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "app.py").write_text("BAD = 1\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
+        code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        self.assertEqual(code, 2)
+        self.assertIn("FAIL Python structure", error)
+        code, output, _ = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": True})
+        self.assertEqual(code, 0)
+        self.assertIn("needs-review", json.loads(output)["systemMessage"])
+        last = json.loads((self.project / ".claude" / "hooks" / "state" / "last-check.json").read_text(encoding="utf-8"))
+        self.assertEqual(last["status"], "needs-review")
+
+    def test_stop_gate_passes_after_the_fix(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "app.py").write_text("GOOD = 1\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
+        code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        self.assertEqual(code, 0, error)
+
+    def test_missing_tool_is_not_run_and_does_not_block(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "app.py").write_text("GOOD = 1\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
+        code, output, _ = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        self.assertEqual(code, 0)
+        self.assertIn("NOT RUN Ruff lint", json.loads(output)["systemMessage"])
+
+    def test_subagent_stop_checks_only_the_files_of_that_agent(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "bad.py").write_text("BAD = 1\n", encoding="utf-8")
+        (self.project / "good.py").write_text("GOOD = 1\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "bad.py"}, "agent_id": "a1"})
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "good.py"}, "agent_id": "a2"})
+        event = {"hook_event_name": "SubagentStop", "agent_type": "developer", "stop_hook_active": False}
+        self.assertEqual(self.hook("stop-gate", {**event, "agent_id": "a2"})[0], 0)
+        self.assertEqual(self.hook("stop-gate", {**event, "agent_id": "a1"})[0], 2)
+
+    def test_reviewer_stop_is_not_gated(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "bad.py").write_text("BAD = 1\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "bad.py"}, "agent_id": "r1"})
+        event = {"hook_event_name": "SubagentStop", "agent_type": "reviewer", "agent_id": "r1", "stop_hook_active": False}
+        self.assertEqual(self.hook("stop-gate", event)[0], 0)
+
+    @unittest.skipUnless(shutil.which("ruff"), "ruff is not installed")
+    def test_python_file_is_formatted_after_the_edit(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "pyproject.toml").write_text('[project]\nname = "demo"\nversion = "0"\n', encoding="utf-8")
+        (self.project / "app.py").write_text("x=[1,2]\n", encoding="utf-8")
+        if not shutil.which("uv"):
+            self.skipTest("uv is not installed")
+        code, _, error = self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
+        self.assertEqual(code, 0, error)
+        self.assertEqual((self.project / "app.py").read_text(encoding="utf-8"), "x = [1, 2]\n")
+
+    def test_settings_template_starts_each_hook(self) -> None:
+        settings = json.loads((HOOKS / "settings-template.json").read_text(encoding="utf-8"))
+        commands = json.dumps(settings["hooks"])
+        for name in ("guard", "after-edit", "stop-gate"):
+            self.assertIn(f'hooks.py\\" {name}', commands)
+        self.assertIn("Bash(git push *)", settings["permissions"]["deny"])
+
+
+if __name__ == "__main__":
+    unittest.main()

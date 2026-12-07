@@ -7,10 +7,13 @@ This guide is for the people who work on this project. The agents read `AGENTS.m
 | Path | Content |
 | --- | --- |
 | `AGENTS.md` | The rules for each agent: trust, who merges, and the order of work. Claude Code and Codex read this file at the start of each session |
+| `CLAUDE.md` | For Claude Code: the one line `@AGENTS.md`. Claude Code skips `AGENTS.md` when the project has a `CLAUDE.md` without this line. Put project rules in `AGENTS.md`, not here |
 | `.agents/skills/` | The skills: the detailed rules for each type of work. An agent reads a skill only when the work needs it |
 | `.claude/skills` | For Claude Code: a link to `.agents/skills/`, or a copy on Windows. Edit the files in `.agents/skills/` |
 | `.claude/agents/`, `.codex/agents/` | The role agents: `developer`, `reviewer`, `qa`, and `security` |
 | `.agents/setup.json` | Your setup answers. Setup reads this file when you update the framework |
+| `.claude/hooks/` | For Claude Code, when you selected the hooks: the hook script and its rules. See "Claude Code hooks" |
+| `.claude/settings.json` or `.claude/settings.local.json` | For Claude Code, when you selected the hooks: the permission rules, and the commands that start the hooks. Setup uses `settings.local.json` when the framework files are not in Git |
 
 Do not edit the skill files to change a project rule. Put the project rule in `AGENTS.md`.
 
@@ -59,6 +62,34 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Architecture and decisions | `docs/project/` |
 | Defect records | `docs/defects/` |
 | The list of features and documents | `docs/README.md` |
+
+## Claude Code hooks
+
+When you select the hooks at setup, Claude Code runs them for each agent. The hooks change instructions into rules that the agent cannot skip.
+
+| Hook | What it does |
+| --- | --- |
+| Permission rules | Block `git push`, merges and releases with `gh`, `npm publish`, and some deploy commands. Block reading `.env` files, keys, and the `~/.ssh` and `~/.aws` folders. Block edits to the framework files |
+| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push` |
+| Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
+| Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
+
+A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the agent, but you see a message.
+
+### Change the rules
+
+The agents cannot edit the hook files. You edit them.
+
+1. To use different test folders, make `.agents/hooks.json`. Example: `{"qa_tests": ["e2e/**"], "security_tests": ["e2e/security/**"]}`. The keys are `qa_tests`, `security_tests`, and `developer_tests`.
+2. To change a permission rule, edit the settings file.
+3. To stop the hooks, set `claude_hooks` to `false` in `.agents/setup.json`. Then update the framework. Or remove the `hooks` part of the settings file.
+4. Claude Code reads the hooks when a session starts. Start a new session after a change.
+
+### What the hooks do not do
+
+1. A Bash command can change a file in ways that the guard does not see. The review and the CI checks are still necessary.
+2. The stop check runs lint and the skill checkers only. It does not run the full test suite. The `qa` agent and CI run the tests.
+3. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills.
 
 ## Update the framework
 

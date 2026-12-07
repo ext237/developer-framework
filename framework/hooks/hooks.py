@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Joe Lippeatt
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/ext237/developer-framework
+# Keep these lines in each copy of this file.
+
+"""Claude Code hooks that make the framework rules hard to skip.
+
+Usage (Claude Code runs these commands from .claude/settings.json):
+    hooks.py guard        PreToolUse for Edit, Write, MultiEdit, NotebookEdit, and Bash
+    hooks.py after-edit   PostToolUse for Edit, Write, MultiEdit, and NotebookEdit
+    hooks.py stop-gate    Stop and SubagentStop
+
+Claude Code sends the hook input as JSON on standard input.
+
+guard       Blocks an edit outside the project, an edit to a secrets file, an edit to the
+            framework files, and an edit that the role agent does not own. Blocks "git push"
+            in a Bash command. Exit 2 blocks the tool call, and the reason goes to the agent.
+after-edit  Records each changed file for the stop gate. Then runs the formatter for the file,
+            when the project has that formatter. This hook cannot undo an edit.
+stop-gate   Runs the fast checks (lint and the skill checkers) on the files that the agent
+            changed. A failure blocks the stop one time, so that the agent fixes it. When the
+            checks fail again, the agent can stop, and the result is "needs-review".
+            A check whose tool is missing is NOT RUN. NOT RUN does not block, and the owner
+            sees it.
+
+The rules for each role, and the checks for each skill, are in checks.json next to this file.
+A project can set its own test folders in .agents/hooks.json. See docs/WORKING-WITH-AGENTS.md.
+
+The hooks find measurable problems only. They do not stop each file change that a Bash command
+can make. Keep the review and the CI checks.
+
+Uses only the Python standard library. Run with Python 3.10 or later.
+Exit codes: 0 = allow, 2 = block. Other codes are errors that do not block.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+CHECKS_FILE = HERE / "checks.json"
+STATE = ".claude/hooks/state"
+PROJECT_RULES = ".agents/hooks.json"
+SKILL_FOLDERS = (".agents/skills", ".claude/skills")
+EDIT_TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
+OUTPUT_LINES = 40
+
+# Stop check commands from installing or syncing packages as a side effect. The preflight script does the same.
+SAFE_ENV = {"npm_config_yes": "false", "UV_NO_SYNC": "1"}
+
+
+# Return the project root folder, with each link resolved.
+def project_root(event: dict) -> Path:
+    """Claude Code sets CLAUDE_PROJECT_DIR. The folder of the session is the fallback."""
+    return Path(os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or "."))
+
+
+# Read checks.json, and add the project's own test folders from .agents/hooks.json.
+def load_rules(project: Path) -> dict:
+    rules = json.loads(CHECKS_FILE.read_text(encoding="utf-8"))
+    local = project / PROJECT_RULES
+    if local.is_file():
+        try:
+            override = json.loads(local.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            override = {}
+        for key in ("qa_tests", "security_tests", "developer_tests"):
+            if isinstance(override.get(key), list):
+                rules["paths"][key] = override[key]
+    return rules
+
+
+# Change a glob pattern into a regular expression. "**" matches folders, "*" and "?" do not match "/".
+def glob_regex(pattern: str) -> re.Pattern:
+    parts, index = [], 0
+    while index < len(pattern):
+        if pattern.startswith("**/", index):
+            parts.append("(?:.*/)?")
+            index += 3
+        elif pattern.startswith("**", index):
+            parts.append(".*")
+            index += 2
+        elif pattern[index] == "*":
+            parts.append("[^/]*")
+            index += 1
+        elif pattern[index] == "?":
+            parts.append("[^/]")
+            index += 1
+        else:
+            parts.append(re.escape(pattern[index]))
+            index += 1
+    return re.compile("".join(parts) + r"\Z")
+
+
+# Return True when the path matches one of the patterns. A pattern with no "/" matches the file name at each depth.
+def matches(relative: str, patterns: list[str]) -> bool:
+    for pattern in patterns:
+        target = relative if "/" in pattern else relative.rsplit("/", 1)[-1]
+        if glob_regex(pattern).match(target):
+            return True
+    return False
+
+
+# Expand the names of path groups, such as "@qa_tests", into their patterns.
+def expand(patterns: list[str], groups: dict) -> list[str]:
+    result = []
+    for pattern in patterns:
+        result += groups.get(pattern[1:], []) if pattern.startswith("@") else [pattern]
+    return result
+
+
+# Return the path of a file in the project, with each link resolved. Return None for a path outside the project.
+def project_path(project: Path, path: str, cwd: str) -> str | None:
+    full = Path(os.path.realpath(Path(cwd or project, path)))
+    try:
+        return full.relative_to(project).as_posix()
+    except ValueError:
+        return None
+
+
+# Return True when an edit outside the project goes to a folder that Claude Code uses for its own work.
+def allowed_outside(path: str, event: dict) -> bool:
+    full = os.path.realpath(path)
+    folders = [os.path.expanduser("~/.claude")]
+    if event.get("scratchpad_dir"):
+        folders.append(event["scratchpad_dir"])
+    return any(full == os.path.realpath(folder) or full.startswith(os.path.realpath(folder) + os.sep) for folder in folders)
+
+
+# Return the reason to block one file edit, or "" to allow it.
+def edit_problem(relative: str, role: str, rules: dict) -> str:
+    """Each role can edit the paths in its "allow" list only, when the role has one. The paths in its "deny" list
+    are always blocked. The "all" entry applies to each role, the main session too."""
+    groups, roles = rules["paths"], rules["roles"]
+    for name in ("all", role):
+        entry = roles.get(name, {})
+        if matches(relative, expand(entry.get("deny", []), groups)):
+            return entry.get("deny_reason", "This file is not yours to edit.")
+    entry = roles.get(role, {})
+    if "allow" in entry and not matches(relative, expand(entry["allow"], groups)):
+        return entry.get("allow_reason", "This role cannot edit this file.")
+    return ""
+
+
+# Return True when a Bash command has a "git push", also with options before "push", such as "git -C . push".
+def has_git_push(command: str) -> bool:
+    for segment in re.split(r"&&|\|\||[;|&\n()`]|\$\(", command):
+        try:
+            words = shlex.split(segment)
+        except ValueError:
+            words = segment.split()
+        while words and "=" in words[0] and not words[0].startswith("-"):
+            words = words[1:]
+        if not words or os.path.basename(words[0]) != "git":
+            continue
+        index = 1
+        while index < len(words) and words[index].startswith("-"):
+            index += 2 if words[index] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") else 1
+        if index < len(words) and words[index] == "push":
+            return True
+    return False
+
+
+# The PreToolUse hook: block a file edit or a command that breaks a rule.
+def guard(event: dict) -> int:
+    project, role = project_root(event), event.get("agent_type") or "main"
+    tool, data = event.get("tool_name", ""), event.get("tool_input") or {}
+    if tool == "Bash":
+        if has_git_push(str(data.get("command", ""))):
+            return block("Agents do not push. Tell the owner that the branch is ready to push.")
+        return 0
+    if tool not in EDIT_TOOLS:
+        return 0
+    path = data.get("file_path") or data.get("notebook_path")
+    if not path:
+        return 0
+    relative = project_path(project, path, event.get("cwd", ""))
+    if relative is None:
+        if allowed_outside(path, event):
+            return 0
+        return block(f"{path} is outside the project folder. Work only in {project}.")
+    problem = edit_problem(relative, role, load_rules(project))
+    if problem:
+        return block(f"Blocked: {relative} ({role}). {problem}")
+    return 0
+
+
+# Send the reason to the agent, and block the tool call or the stop.
+def block(reason: str) -> int:
+    print(reason, file=sys.stderr)
+    return 2
+
+
+# Return the state file that lists the files that one agent changed in one session.
+def changes_file(project: Path, event: dict) -> Path:
+    session = re.sub(r"[^A-Za-z0-9_-]", "_", event.get("session_id") or "session")
+    agent = re.sub(r"[^A-Za-z0-9_-]", "_", event.get("agent_id") or "main")
+    return project / STATE / session / f"{agent}.txt"
+
+
+# Return True when the project has each file and each program that the entry needs.
+def ready(project: Path, needs: list[str]) -> tuple[bool, str]:
+    """A name with a "/" or a "." is a file in the project. Other names are programs.
+    "a|b" means that one of the two is sufficient."""
+    for need in needs:
+        if not any(shutil.which(choice) if "/" not in choice and "." not in choice else (project / choice).exists()
+                   for choice in need.split("|")):
+            return False, f"{need.replace('|', ' or ')} is missing"
+    return True, ""
+
+
+# Return True when the project installed one of the skills.
+def has_skill(project: Path, skills: str | list[str]) -> bool:
+    names = [skills] if isinstance(skills, str) else skills
+    return any((project / folder / name / "SKILL.md").is_file() for folder in SKILL_FOLDERS for name in names)
+
+
+# Run one command in the project folder, with a time limit. Return the exit code and the output.
+def run(project: Path, command: list[str], timeout: int) -> tuple[int, str]:
+    """"{python}" is the Python program that runs this hook. A program name gets its full path, so that
+    Windows also finds programs such as npx.cmd."""
+    command = [sys.executable if part == "{python}" else part for part in command]
+    if "/" not in command[0]:
+        command[0] = shutil.which(command[0]) or command[0]
+    env = {**os.environ, **SAFE_ENV}
+    try:
+        result = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired:
+        return 124, f"stopped after {timeout} seconds"
+    except OSError as error:
+        return 127, str(error)
+    return result.returncode, (result.stdout + result.stderr).strip()
+
+
+# The PostToolUse hook: record the changed file, then format it.
+def after_edit(event: dict) -> int:
+    """A formatter problem does not block. Exit 2 shows the output to the agent, after the edit."""
+    project = project_root(event)
+    data = event.get("tool_input") or {}
+    path = data.get("file_path") or data.get("notebook_path")
+    relative = project_path(project, path, event.get("cwd", "")) if path else None
+    if relative is None or not (project / relative).is_file():
+        return 0
+    record = changes_file(project, event)
+    record.parent.mkdir(parents=True, exist_ok=True)
+    with record.open("a", encoding="utf-8") as handle:
+        handle.write(relative + "\n")
+    rules = load_rules(project)
+    for formatter in rules.get("formatters", []):
+        if not has_skill(project, formatter["skill"]) or not matches(relative, formatter["files"]):
+            continue
+        if not ready(project, formatter.get("needs", []))[0]:
+            continue
+        command = [relative if part == "{file}" else part for part in formatter["command"]]
+        code, output = run(project, command, formatter.get("timeout", 30))
+        if code not in formatter.get("ok_codes", [0]):
+            print(f"{formatter['name']} could not format {relative} (exit {code}):\n{tail(output)}", file=sys.stderr)
+            return 2
+        break
+    return 0
+
+
+# Return the last lines of a command output.
+def tail(output: str) -> str:
+    lines = output.splitlines()
+    return "\n".join((["..."] if len(lines) > OUTPUT_LINES else []) + lines[-OUTPUT_LINES:])
+
+
+# Return the files that the agent changed in this session, which still exist in the project.
+def changed_files(project: Path, event: dict) -> list[str]:
+    """SubagentStop reads the record of that agent. Stop reads each record of the session."""
+    record = changes_file(project, event)
+    records = [record] if event.get("hook_event_name") == "SubagentStop" else sorted(record.parent.glob("*.txt"))
+    files = set()
+    for path in records:
+        if path.is_file():
+            files.update(line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    return sorted(file for file in files if (project / file).is_file())
+
+
+# Run each check that applies to the changed files. Return one result for each check.
+def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
+    results = []
+    for check in rules.get("checks", []):
+        if not has_skill(project, check["skill"]):
+            continue
+        selected = [file for file in files if matches(file, check["files"])]
+        if not selected:
+            continue
+        ok, reason = ready(project, check.get("needs", []))
+        if not ok:
+            results.append({"name": check["name"], "result": "NOT RUN", "detail": reason})
+            continue
+        command = []
+        for part in check["command"]:
+            command += selected if part == "{files}" else [part]
+        code, output = run(project, command, check.get("timeout", 60))
+        if code == 127 or code == 124:
+            results.append({"name": check["name"], "result": "NOT RUN", "detail": output[:200]})
+        else:
+            results.append({"name": check["name"], "result": "PASS" if code == 0 else "FAIL", "detail": tail(output) if code else ""})
+    return results
+
+
+# Return a fingerprint of the changed files and the rules, so that the gate does not run the same checks two times.
+def state_fingerprint(project: Path, files: list[str]) -> str:
+    digest = hashlib.sha256(CHECKS_FILE.read_bytes())
+    for file in files:
+        digest.update(file.encode("utf-8") + b"\0" + (project / file).read_bytes())
+    return digest.hexdigest()
+
+
+# The Stop and SubagentStop hook: block the stop one time when a fast check fails.
+def stop_gate(event: dict) -> int:
+    project, role = project_root(event), event.get("agent_type") or "main"
+    rules = load_rules(project)
+    if role in rules.get("stop_gate_skip", []):
+        return 0
+    files = changed_files(project, event)
+    if not files:
+        return 0
+    last_file = project / STATE / "last-check.json"
+    fingerprint = state_fingerprint(project, files)
+    try:
+        last = json.loads(last_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        last = {}
+    if last.get("fingerprint") == fingerprint and last.get("status") == "PASS":
+        return 0
+    results = run_checks(project, files, rules)
+    failed = [result for result in results if result["result"] == "FAIL"]
+    not_run = [result for result in results if result["result"] == "NOT RUN"]
+    status = "PASS" if not failed else "needs-review" if event.get("stop_hook_active") else "FAIL"
+    last_file.parent.mkdir(parents=True, exist_ok=True)
+    last_file.write_text(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "role": role, "status": status,
+                                     "fingerprint": fingerprint, "files": files, "results": results}, indent=2) + "\n",
+                         encoding="utf-8")
+    if status == "FAIL":
+        lines = [(f"Stop check: {len(failed)} check(s) failed on the files that you changed. Fix each failure in those files,"
+                  " then run the check again. When you cannot fix a failure, or it is in a file that you did not change,"
+                  " stop and report it as FAIL with the reason.")]
+        for result in failed:
+            lines += [f"FAIL {result['name']}", result["detail"]]
+        return block("\n".join(lines))
+    notes = []
+    if status == "needs-review":
+        notes.append("Stop check: the checks still fail after one more try. Result: needs-review. "
+                     "Report each failed check to the owner. See .claude/hooks/state/last-check.json.")
+    notes += [f"Stop check: NOT RUN {result['name']}: {result['detail']}" for result in not_run]
+    if notes:
+        print(json.dumps({"systemMessage": "\n".join(notes)}))
+    return 0
+
+
+# Read the hook input, and run the hook that the first argument names.
+def main(arguments: list[str]) -> int:
+    hooks = {"guard": guard, "after-edit": after_edit, "stop-gate": stop_gate}
+    if len(arguments) != 1 or arguments[0] not in hooks:
+        print(f"usage: hooks.py {{{'|'.join(hooks)}}}", file=sys.stderr)
+        return 1
+    try:
+        event = json.load(sys.stdin)
+    except json.JSONDecodeError:
+        print("hooks.py: the hook input is not JSON", file=sys.stderr)
+        return 1
+    return hooks[arguments[0]](event if isinstance(event, dict) else {})
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

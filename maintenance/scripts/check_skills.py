@@ -21,7 +21,7 @@ For each skill folder, this script checks that:
   command, not a sentence. A manual tool has no check command.
 - Each file in scripts/ has a test file in the tests folder. A test file covers a script
   when the test file contains the script's path, such as "docs-tasks/scripts/check_tasks.py".
-  The scripts in the agents/ folder next to the skills folder are checked the same way.
+  The scripts in the agents/ and hooks/ folders next to the skills folder are checked the same way.
 
 Exit codes: 0 = no failures, 1 = failures, 2 = the skills folder does not exist.
 """
@@ -172,6 +172,7 @@ def check_script_tests(skills: Path, tests: Path, failures: list[str]) -> None:
     test_text = "\n".join(path.read_text(encoding="utf-8") for path in sorted(tests.glob("test_*.py")))
     scripts = [path for path in sorted(skills.glob("*/scripts/*")) if path.is_file()]
     scripts += sorted((skills.parent / "agents").glob("*.py"))
+    scripts += sorted((skills.parent / "hooks").glob("*.py"))
     scripts += sorted((skills.parent.parent / "setup").glob("*.py"))
     for script in scripts:
         name = f"{script.parents[1].name}/{script.parent.name}/{script.name}" if script.parent.name == "scripts" else f"{script.parent.name}/{script.name}"

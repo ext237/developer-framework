@@ -1,0 +1,157 @@
+{
+    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, and developer_tests.",
+    "paths": {
+        "framework": [".claude/hooks/**", ".claude/settings.json", ".claude/settings.local.json", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/skills/**", ".agents/agents/**", ".agents/hooks.json"],
+        "secrets": [".env", ".env.local", ".env.*.local", ".env.production", ".env.staging", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa", "id_ed25519"],
+        "developer_tests": ["tests/unit/**", "tests/integration/**"],
+        "qa_tests": ["tests/e2e/**", "tests/accessibility/**"],
+        "qa_docs": ["docs/features/**/*-QA.md"],
+        "security_tests": ["tests/security/**"],
+        "security_docs": ["docs/features/**/*-SEC.md"],
+        "records": ["tests/fixtures/**", "docs/defects/**", ".agents/runs/**"]
+    },
+    "roles": {
+        "all": {
+            "deny": ["@framework", "@secrets"],
+            "deny_reason": "Only the owner changes the framework files, the hook rules, and the secrets files. Tell the owner which change you need, and why."
+        },
+        "developer": {
+            "deny": ["@qa_tests", "@qa_docs", "@security_tests", "@security_docs"],
+            "deny_reason": "The qa and security agents own their tests and documents. When a test is wrong, report it to the coordinator."
+        },
+        "qa": {
+            "allow": ["@qa_tests", "@qa_docs", "@records"],
+            "allow_reason": "The qa agent edits only the acceptance tests, the test data, the QA documents, the defect records, and the test run records. Report a code problem as a defect."
+        },
+        "security": {
+            "allow": ["@security_tests", "@security_docs", "@records"],
+            "allow_reason": "The security agent edits only the security tests, the test data, the SEC documents, the defect records, and the test run records. Report a code problem as a finding."
+        },
+        "reviewer": {
+            "allow": [],
+            "allow_reason": "The reviewer does not edit files. Report each problem as a finding."
+        }
+    },
+    "stop_gate_skip": ["reviewer"],
+    "formatters": [
+        {
+            "name": "Prettier",
+            "skill": ["javascript", "css", "html"],
+            "files": ["*.js", "*.mjs", "*.cjs", "*.jsx", "*.ts", "*.mts", "*.cts", "*.tsx", "*.css", "*.scss", "*.html"],
+            "needs": ["node_modules/.bin/prettier"],
+            "command": ["npx", "--no-install", "prettier", "--write", "--log-level", "warn", "{file}"]
+        },
+        {
+            "name": "Ruff format",
+            "skill": "python",
+            "files": ["*.py", "*.pyi"],
+            "needs": ["uv", "pyproject.toml", ".venv/bin/ruff|.venv/Scripts/ruff.exe|ruff"],
+            "command": ["uv", "run", "ruff", "format", "--quiet", "{file}"]
+        },
+        {
+            "name": "PHP Code Beautifier",
+            "skill": ["php", "wordpress"],
+            "files": ["*.php"],
+            "needs": ["php", "vendor/bin/phpcbf", "phpcs.xml|phpcs.xml.dist|.phpcs.xml|.phpcs.xml.dist"],
+            "command": ["php", "vendor/bin/phpcbf", "-q", "{file}"],
+            "ok_codes": [
+                0,
+                1,
+                2
+            ]
+        },
+        {
+            "name": "StyLua",
+            "skill": "lua",
+            "files": ["*.lua"],
+            "needs": ["stylua", "stylua.toml|.stylua.toml"],
+            "command": ["stylua", "{file}"]
+        },
+        {
+            "name": "shfmt",
+            "skill": "shell",
+            "files": ["*.sh", "*.bash"],
+            "needs": ["shfmt"],
+            "command": ["shfmt", "-w", "{file}"]
+        }
+    ],
+    "checks": [
+        {
+            "name": "Ruff lint",
+            "skill": "python",
+            "files": ["*.py", "*.pyi"],
+            "needs": ["uv", "pyproject.toml", ".venv/bin/ruff|.venv/Scripts/ruff.exe|ruff"],
+            "command": ["uv", "run", "ruff", "check", "--quiet", "{files}"]
+        },
+        {
+            "name": "Python structure",
+            "skill": "python",
+            "files": ["*.py"],
+            "needs": [".agents/skills/python/scripts/check_py_structure.py"],
+            "command": ["{python}", "-I", ".agents/skills/python/scripts/check_py_structure.py", "{files}"]
+        },
+        {
+            "name": "ESLint",
+            "skill": "javascript",
+            "files": ["*.js", "*.mjs", "*.cjs", "*.jsx", "*.ts", "*.mts", "*.cts", "*.tsx"],
+            "needs": ["node_modules/.bin/eslint"],
+            "command": ["npx", "--no-install", "eslint", "{files}"]
+        },
+        {
+            "name": "Stylelint",
+            "skill": "css",
+            "files": ["*.css", "*.scss"],
+            "needs": ["node_modules/.bin/stylelint"],
+            "command": ["npx", "--no-install", "stylelint", "{files}"]
+        },
+        {
+            "name": "HTML validate",
+            "skill": "html",
+            "files": ["*.html"],
+            "needs": ["node_modules/.bin/html-validate"],
+            "command": ["npx", "--no-install", "html-validate", "{files}"]
+        },
+        {
+            "name": "PHP_CodeSniffer",
+            "skill": ["php", "wordpress"],
+            "files": ["*.php"],
+            "needs": ["php", "vendor/bin/phpcs", "phpcs.xml|phpcs.xml.dist|.phpcs.xml|.phpcs.xml.dist"],
+            "command": ["php", "vendor/bin/phpcs", "-q", "{files}"]
+        },
+        {
+            "name": "PHP structure",
+            "skill": "php",
+            "files": ["*.php"],
+            "needs": ["php", ".agents/skills/php/scripts/check_php_structure.php"],
+            "command": ["php", ".agents/skills/php/scripts/check_php_structure.php", "{files}"]
+        },
+        {
+            "name": "Luacheck",
+            "skill": "lua",
+            "files": ["*.lua"],
+            "needs": ["luacheck"],
+            "command": ["luacheck", "--no-color", "{files}"]
+        },
+        {
+            "name": "ShellCheck",
+            "skill": "shell",
+            "files": ["*.sh", "*.bash"],
+            "needs": ["shellcheck"],
+            "command": ["shellcheck", "{files}"]
+        },
+        {
+            "name": "Feature documents",
+            "skill": "docs-features",
+            "files": ["docs/features/**"],
+            "needs": [".agents/skills/docs-features/scripts/check_feature_docs.py"],
+            "command": ["{python}", "-I", ".agents/skills/docs-features/scripts/check_feature_docs.py", "docs"]
+        },
+        {
+            "name": "Task files",
+            "skill": "docs-tasks",
+            "files": ["docs/features/**/tasks/**", "docs/features/**/*-TASKS.md"],
+            "needs": [".agents/skills/docs-tasks/scripts/check_tasks.py"],
+            "command": ["{python}", "-I", ".agents/skills/docs-tasks/scripts/check_tasks.py", "docs", "--root", "."]
+        }
+    ]
+}

@@ -28,6 +28,11 @@ The next release is 0.2.0, the first public release. It lists all the content of
 - Release checks: test results for the exact commit, an independent review, and the image report.
 - Modern Web Guidance as a recommended tool for web projects, in the `html` skill. When a guide and a skill rule disagree, the guide wins. A guide does not change a control. Agents run only the project's pinned copy.
 - A **Browser support** line in the project's `AGENTS.md`, from a new setup question. The default is Baseline Widely available.
+- Claude Code hooks, from a new setup question. Permission rules block `git push`, releases, some deploy commands, and reading secrets files. A guard blocks edits outside the project, edits to the framework files, and edits that a role does not own. A format hook formats each changed file. A stop check runs lint and the skill checkers on the changed files. After a failure, the agent tries again one time. Then the result is `needs-review`.
+- `CLAUDE.md` with the line `@AGENTS.md`, for Claude Code. Claude Code skips `AGENTS.md` when a project has a `CLAUDE.md` without the import. Setup tells the owner when a project file has no import.
+- Version rules: agents read the installed version before they use an API. They read the documents that a package has in the project first. New rules in the `laravel`, `wordpress`, and `react` skills.
+- `dependencies` skill: `references/upgrade.md`, an upgrade procedure with an upgrade table of searches, before and after code, and checks.
+- A **Lessons** section in the project's `AGENTS.md`, for rules that come from mistakes that an agent can make again.
 - Chrome DevTools for agents as a recommended tool in the `web-testing` skill, for debugging in a live browser. Rules keep it in a temporary browser profile and away from the owner's own browser. Playwright stays the tool for tests.
 
 These entries describe development changes, not a published release.

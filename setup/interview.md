@@ -50,5 +50,6 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Does Git track the incident records? Incident records hold client data. | `git_tracks.incidents` | `false` |
 | Keep the test run records for each release? | `keep_test_runs` | `false`. The release test reports in `docs/releases/` are always in Git |
 | Install the `docs-repository` pre-commit hook? | `pre_commit_hook` | `false`. Only for a Git project |
+| Ask only when the runtimes include Claude Code: install the Claude Code hooks? The hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers. | `claude_hooks` | `true`. `docs/WORKING-WITH-AGENTS.md` tells the owner what the hooks do |
 | Install the framework `.editorconfig`? The file has `root = true`, so the editor ignores each `.editorconfig` in a parent folder. | `editorconfig` | `false`. The script keeps an `.editorconfig` that the project has |
 | Set the line endings of text files in `.gitattributes`? Do not normalize the line endings of old files in the setup branch. | `gitattributes` | `false`. Only for a Git project. Setup adds one line, `* text=auto`, to the setup block |

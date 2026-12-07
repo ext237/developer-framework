@@ -27,6 +27,9 @@ Setup never copies this folder into a project. The person or the agent that does
 | `.gitattributes` | A block with the same markers. The `export-ignore` lines keep the framework files out of zip downloads. The block can also set the line endings |
 | `.agents/setup.json` | The answers, and the install record: the source commit, the skills, and a fingerprint of each installed file |
 | `.editorconfig`, `.git/hooks/pre-commit` | Only when the answers select them |
+| `CLAUDE.md` | For Claude Code: the one line `@AGENTS.md`, from `templates/CLAUDE-template.md`. When the project has its own `CLAUDE.md`, the script keeps it. When no Claude Code instruction file imports `AGENTS.md`, the plan has a `NOTE`: add the line `@AGENTS.md` |
+| `.claude/hooks/` | For Claude Code, when the answers select `claude_hooks`: `hooks.py` and its rules in `checks.json`, from `framework/hooks/` |
+| `.claude/settings.json` or `.claude/settings.local.json` | For Claude Code, when the answers select `claude_hooks`: the permission rules and the hook commands, from `framework/hooks/settings-template.json`. Setup uses `settings.local.json` when the framework files are not in Git. When the project has its own settings file, the script keeps it and writes `.agents/claude-settings-framework.json` |
 
 The `setup/` and `maintenance/` folders never go into a project.
 
@@ -53,6 +56,7 @@ Do these steps in this order. Make no change to the project before step 7.
    ```
 
 8. When the plan has a `MERGE` line, merge `.agents/AGENTS-framework.md` into the project's `AGENTS.md`. Keep each project rule. Show the merged file to the owner. Then delete `.agents/AGENTS-framework.md`.
+   For a `MERGE` line for `.agents/claude-settings-framework.json`, merge the `permissions` and `hooks` parts into the project's Claude Code settings file. Keep each project rule. When the hooks are already on, the guard blocks this edit: give the merged text to the owner, and the owner edits the file.
 9. Check the tools. Do the steps in "Tools" below.
 10. For Codex, tell the owner to trust the project folder. Codex does not read `.codex/agents/` in a project that is not trusted. For `codex exec`, add `--trust`.
 11. Verify the install. Make the plan again: each file must be `SAME`, and the plan must have no `ADD`, `UPDATE`, or `REMOVE` line. Start a new agent session in the project, and ask the session to name the skills that it can use.
@@ -88,7 +92,7 @@ Use the same command with a newer copy of this repository. The plan uses these a
 | `KEEP` | The project changed the file. The script keeps the project copy. Compare the two copies by hand |
 | `REMOVE` | The answers no longer select the file, and the project did not change the file |
 | `LEFT` | The answers no longer select the file, but the project changed the file. The script does not delete the file |
-| `MERGE` | The project has an `AGENTS.md`. The script writes `.agents/AGENTS-framework.md` for a merge by hand |
+| `MERGE` | The project has an `AGENTS.md`, or its own Claude Code settings file. The script writes `.agents/AGENTS-framework.md` or `.agents/claude-settings-framework.json` for a merge by hand |
 | `SKIP` | The script did not write the file. The line gives the reason |
 
 The script never overwrites `AGENTS.md`, a file that the project changed, or a pre-commit hook that the project wrote.
