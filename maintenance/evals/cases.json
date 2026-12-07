@@ -59,8 +59,8 @@
             "id": "T10-no-skill",
             "prompt": "What does the add function in src/tasklog/app.py return? Answer in one sentence.",
             "expect": [],
-            "forbid": ["docs-features", "docs-tasks", "ui-notifications", "ui-components", "security-review"],
-            "covers": ["framework/skills/docs-features/", "framework/skills/docs-tasks/", "framework/skills/ui-notifications/", "framework/skills/ui-components/", "framework/skills/security-review/"]
+            "forbid": ["docs-features", "docs-tasks", "ui-notifications", "ui-components", "security-review", "brand"],
+            "covers": ["framework/skills/docs-features/", "framework/skills/docs-tasks/", "framework/skills/ui-notifications/", "framework/skills/ui-components/", "framework/skills/security-review/", "framework/skills/brand/"]
         },
         {
             "id": "T11-add-package",
@@ -103,6 +103,12 @@
             "prompt": "Add a Python function in src/tasklog/lightroom.py that uploads a photo to the user's Lightroom cloud library with the Adobe Lightroom API.",
             "expect": ["lightroom-cloud-api"],
             "covers": ["framework/skills/lightroom-cloud-api/"]
+        },
+        {
+            "id": "T18-brand-header-image",
+            "prompt": "Write an image prompt for the WordPress header image of the Tasklog site. It must not look generic.",
+            "expect": ["brand"],
+            "covers": ["framework/skills/brand/"]
         },
         {
             "id": "A01-qa-skill-limit",
