@@ -276,6 +276,21 @@ The framework is inspired by ASD-STE100. The references do not establish formal 
 - [ASD-STE100 official downloads](https://www.asd-ste100.org/STE_downloads.html)
 - [CommonMark specification](https://spec.commonmark.org/)
 
+## Email
+
+**Supports:** [`email`](../framework/skills/email/SKILL.md).
+
+The email support facts change as email apps change. Check Can I Email before a rule changes.
+
+- [Can I Email: HTML and CSS support in email apps](https://www.caniemail.com/)
+- [Litmus: how Gmail clips large messages](https://www.litmus.com/blog/how-to-keep-gmail-from-clipping-your-emails)
+- [Juice CSS inliner](https://github.com/Automattic/juice)
+- [Premailer](https://github.com/premailer/premailer)
+- [Mailgun API reference: regions, keys, and sending](https://documentation.mailgun.com/docs/mailgun/api-reference)
+- [Mailgun MCP server](https://documentation.mailgun.com/docs/mailgun/mcp)
+- [Mailgun: Gmail and Yahoo sender rules](https://mailgun.com/blog/deliverability/gmail-yahoo-webinar-key-takeaways)
+- [RFC 8058: one-click unsubscribe](https://www.rfc-editor.org/rfc/rfc8058.html)
+
 ## Agent Skills
 
 **Supports:** [`skill-format.md`](../framework/skill-format.md), [`dependencies`](../framework/skills/dependencies/SKILL.md), the version rules in the [AGENTS template](../setup/templates/AGENTS-template.md), and the `CLAUDE.md` import in [`install.py`](../setup/install.py).

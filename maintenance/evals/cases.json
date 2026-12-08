@@ -105,6 +105,12 @@
             "covers": ["framework/skills/lightroom-cloud-api/"]
         },
         {
+            "id": "T19-email-template",
+            "prompt": "Make an HTML email for the Tasklog newsletter that works in Gmail and Outlook.",
+            "expect": ["email"],
+            "covers": ["framework/skills/email/"]
+        },
+        {
             "id": "T18-brand-header-image",
             "prompt": "Write an image prompt for the WordPress header image of the Tasklog site. It must not look generic.",
             "expect": ["brand"],

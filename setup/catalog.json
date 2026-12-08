@@ -56,7 +56,8 @@
             "project-docs": ["docs-project"],
             "seo": ["seo"],
             "lightroom-cloud-api": ["lightroom-cloud-api"],
-            "brand": ["brand"]
+            "brand": ["brand"],
+            "email": ["email"]
         }
     },
     "project_skills": ["python", "php", "javascript", "csharp", "swift", "shell", "powershell", "sql", "lua", "laravel", "wordpress", "react", "swiftui"]

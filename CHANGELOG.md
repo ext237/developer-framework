@@ -6,6 +6,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Added
 
+- `email` skill, from a new setup feature: HTML email design and code, inliners, test sends, deliverability, and Mailgun. `scripts/check_email.py` finds code that email apps remove or ignore. A starter template passes the checker.
 - 50 skills in the Agent Skills format:
   - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
   - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.
