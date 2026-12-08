@@ -6,6 +6,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Added
 
+- `ecwid` skill, from a new setup feature. It covers storefront CSS, the JS API, the REST API, and webhooks. It compares five options for WordPress code.
 - 50 skills in the Agent Skills format:
   - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
   - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.

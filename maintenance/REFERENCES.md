@@ -276,6 +276,18 @@ The framework is inspired by ASD-STE100. The references do not establish formal 
 - [ASD-STE100 official downloads](https://www.asd-ste100.org/STE_downloads.html)
 - [CommonMark specification](https://spec.commonmark.org/)
 
+## Ecwid
+
+**Supports:** [`ecwid`](../framework/skills/ecwid/SKILL.md).
+
+- [Ecwid: storefront customization options](https://docs.ecwid.com/storefronts/get-started/storefront-customization-options)
+- [Ecwid: "Page is loaded" events in the JS API](https://docs.ecwid.com/storefronts/track-storefront-events/page-is-loaded-events)
+- [Ecwid: app settings, access tokens, and scopes](https://docs.ecwid.com/develop-apps/app-settings)
+- [Ecwid: REST API overview and rate limit](https://docs.ecwid.com/api-reference)
+- [Ecwid: CSS for certain pages only](https://support.ecwid.com/hc/en-us/articles/207101429)
+- [Ecwid: design settings on a WordPress site](https://support.ecwid.com/hc/en-us/articles/360000635709)
+- [Ecwid by Lightspeed Ecommerce Shopping Cart, the WordPress plugin](https://wordpress.org/plugins/ecwid-shopping-cart/)
+
 ## Agent Skills
 
 **Supports:** [`skill-format.md`](../framework/skill-format.md), [`dependencies`](../framework/skills/dependencies/SKILL.md), the version rules in the [AGENTS template](../setup/templates/AGENTS-template.md), and the `CLAUDE.md` import in [`install.py`](../setup/install.py).
