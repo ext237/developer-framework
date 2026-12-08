@@ -39,6 +39,11 @@ class BundleTest(unittest.TestCase):
     def test_output_is_the_same_each_time(self) -> None:
         self.assertEqual(BUNDLE.outputs(), BUNDLE.outputs())
 
+    def test_zip_entries_have_no_compression(self) -> None:
+        for name in BUNDLE.CHAT_SKILLS:
+            with zipfile.ZipFile(io.BytesIO(BUNDLE.skill_zip(BUNDLE.SKILLS / name))) as archive:
+                self.assertEqual({entry.compress_type for entry in archive.infolist()}, {zipfile.ZIP_STORED})
+
     def test_zip_has_the_skill_folder(self) -> None:
         for name in BUNDLE.CHAT_SKILLS:
             with zipfile.ZipFile(io.BytesIO(BUNDLE.skill_zip(BUNDLE.SKILLS / name))) as archive:

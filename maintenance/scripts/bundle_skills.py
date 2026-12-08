@@ -55,11 +55,13 @@ def anchor(relative: str) -> str:
 
 # Return the zip file of a skill, with a fixed date on each entry.
 def skill_zip(folder: Path) -> bytes:
+    """The entries are stored with no compression. Compressed bytes change with the zlib version on the computer,
+    and then the check in CI finds a difference in a file that did not change."""
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as archive:
         for path in skill_files(folder):
             entry = zipfile.ZipInfo(f"{folder.name}/{path.relative_to(folder).as_posix()}", FIXED_TIME)
-            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.compress_type = zipfile.ZIP_STORED
             entry.external_attr = 0o644 << 16
             archive.writestr(entry, path.read_bytes())
     return buffer.getvalue()
