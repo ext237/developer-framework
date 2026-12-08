@@ -25,7 +25,8 @@
             "lightroom-cloud-api",
             "brand",
             "email",
-            "ecwid"
+            "ecwid",
+            "site-operations"
         ],
         "chart_level": "",
         "extra_skills": [],

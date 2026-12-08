@@ -7,7 +7,7 @@
 [![Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](https://docs.anthropic.com/en/docs/claude-code)
 [![Codex](https://img.shields.io/badge/works%20with-Codex-412991)](https://developers.openai.com/codex)
 [![Python 3.10 or later](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/downloads/)
-[![52 skills](https://img.shields.io/badge/skills-52-2ea44f)](framework/skills/)
+[![54 skills](https://img.shields.io/badge/skills-54-2ea44f)](framework/skills/)
 
 **New to coding with AI agents? Start here.**
 

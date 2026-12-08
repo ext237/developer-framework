@@ -303,6 +303,17 @@ The email support facts change as email apps change. Check Can I Email before a 
 - [Ecwid: design settings on a WordPress site](https://support.ecwid.com/hc/en-us/articles/360000635709)
 - [Ecwid by Lightspeed Ecommerce Shopping Cart, the WordPress plugin](https://wordpress.org/plugins/ecwid-shopping-cart/)
 
+## Site operations
+
+**Supports:** [`site-operations`](../framework/skills/site-operations/SKILL.md).
+
+- [SiteGround: SSH with keys, on port 18765](https://www.siteground.com/kb/what-is-ssh)
+- [SiteGround: connect to a site with SSH](https://www.siteground.com/kb/access-site-ssh-connection)
+- [SiteGround: Site Tools SSH, Git, and cron articles](https://www.siteground.com/kb/category/tools/)
+- [SiteGround: WP-CLI on each server](https://eu.siteground.com/blog/wp-cli)
+- [WP-CLI commands](https://developer.wordpress.org/cli/commands/)
+- [InstaWP comparison of hosts with MCP servers (October 2026; a competitor of SiteGround)](https://instawp.com/best-wordpress-hosting-with-mcp/)
+
 ## Agent Skills
 
 **Supports:** [`skill-format.md`](../framework/skill-format.md), [`dependencies`](../framework/skills/dependencies/SKILL.md), the version rules in the [AGENTS template](../setup/templates/AGENTS-template.md), and the `CLAUDE.md` import in [`install.py`](../setup/install.py).

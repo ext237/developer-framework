@@ -58,7 +58,8 @@
             "lightroom-cloud-api": ["lightroom-cloud-api"],
             "brand": ["brand"],
             "email": ["email"],
-            "ecwid": ["ecwid"]
+            "ecwid": ["ecwid"],
+            "site-operations": ["site-operations"]
         }
     },
     "project_skills": ["python", "php", "javascript", "csharp", "swift", "shell", "powershell", "sql", "lua", "laravel", "wordpress", "react", "swiftui"]
