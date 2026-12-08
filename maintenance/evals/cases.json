@@ -111,6 +111,12 @@
             "covers": ["framework/skills/email/"]
         },
         {
+            "id": "T21-ecwid-product-page-css",
+            "prompt": "Make the price larger on the Ecwid product pages of the Tasklog store.",
+            "expect": ["ecwid"],
+            "covers": ["framework/skills/ecwid/"]
+        },
+        {
             "id": "T18-brand-header-image",
             "prompt": "Write an image prompt for the WordPress header image of the Tasklog site. It must not look generic.",
             "expect": ["brand"],

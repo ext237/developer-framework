@@ -11,6 +11,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 - Rules for Claude Code's own memory notes, in the AGENTS template and `WORKING-WITH-AGENTS.md`. Project rules go in the **Lessons** section, not only in the notes.
 - `docs-repository` rules: each file in `docs/` has a name that says its subject. Its first line after the title says what it is for. The document templates have this line before their status fields. The feature and task checkers warn when it is missing.
 - `email` skill, from a new setup feature: HTML email design and code, inliners, test sends, deliverability, and Mailgun. `scripts/check_email.py` finds code that email apps remove or ignore. A starter template passes the checker.
+- `ecwid` skill, from a new setup feature. It covers storefront CSS, the JS API, the REST API, and webhooks. It compares five options for WordPress code.
 - 50 skills in the Agent Skills format:
   - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
   - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.
