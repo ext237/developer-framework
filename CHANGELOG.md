@@ -6,6 +6,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Added
 
+- `site-operations` skill, from a new setup feature. It covers SSH, WordPress checks and updates with WP-CLI, backups, an operations log, and SiteGround. Each change to a live site needs a backup and the owner's approval.
 - 50 skills in the Agent Skills format:
   - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
   - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.

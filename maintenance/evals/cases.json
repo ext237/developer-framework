@@ -105,6 +105,12 @@
             "covers": ["framework/skills/lightroom-cloud-api/"]
         },
         {
+            "id": "T20-site-plugin-updates",
+            "prompt": "Update the plugins on the client's live WordPress site on SiteGround.",
+            "expect": ["site-operations"],
+            "covers": ["framework/skills/site-operations/"]
+        },
+        {
             "id": "T18-brand-header-image",
             "prompt": "Write an image prompt for the WordPress header image of the Tasklog site. It must not look generic.",
             "expect": ["brand"],
