@@ -30,6 +30,11 @@ Apply each check that fits the change. Technology skills add their own checks in
 
 - New behavior has a test. A fixed defect has a test that fails before the fix.
 - Tests check results, not only that the code runs without an error.
+- Tests send bad values to each new or changed input that comes from outside the code. Inputs: a form field, a command-line argument, an API request, a file, or a public function. Bad values: a missing value, `null`, the wrong type, and a value out of range. Skip a value that the type system rejects before the code runs.
+- Tests use the exact limits and the values next to them. Example: for an integer from 1 to 5, send no value, `null`, `"abc"`, 2.5, 0, 1, 5, and 6.
+- Tests make each condition in the change true at least one time and false at least one time. For `a and b`, do this for `a` and for `b`.
+- For a positive or negative value, or a direction, tests check both sides and zero. Example: time zones east of UTC, west of UTC, and UTC.
+- Do not accept high line coverage as proof that the tests are sufficient. Check the test rules above.
 - No test was deleted, skipped, or weakened to make the change pass. A changed expected result has approval from someone other than the author.
 - No test passes only on a retry. A flaky test is a defect, not a pass.
 - Tests use no fixed waits, and no shared data that another test changes.

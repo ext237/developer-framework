@@ -6,6 +6,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Added
 
+- `code-review` `references/general.md`: test checks for all technologies, also in the `code-design` test list. Tests send bad values and the exact limits to each input. Each condition is true one time and false one time. High line coverage is not enough evidence.
 - CI for this repository in `.github/workflows/checks.yml`. Each pull request runs the skill, `dist/`, and writing checks, and all tests.
 - A **Work log** section in task files, for what each session tried, the result, and the next step. New `docs-tasks` rules: write it before a session ends with a task not done, and read it before work starts.
 - Rules for Claude Code's own memory notes, in the AGENTS template and `WORKING-WITH-AGENTS.md`. Project rules go in the **Lessons** section, not only in the notes.

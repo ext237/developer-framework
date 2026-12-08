@@ -121,6 +121,7 @@ When a check is not clear, ask before you write the code, not after the review.
 4. A test that passes on a retry after a failure is a flaky test. Keep the failure in the results, and find the cause with the `defects` skill.
 5. Do not use fixed waits, such as `sleep`. Wait for the result or the event.
 6. Use separate test data for each test, so that tests do not change each other's results.
+7. Send bad values and the exact limits to each new or changed input. Make each condition true at least one time and false at least one time. The `code-review` skill's `references/general.md` gives the examples.
 
 ## Errors and failures
 

@@ -12,7 +12,7 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 4. Write one action per step. Use the names that the user interface shows.
 5. State the expected result with exact values, such as `Total: 42.00` or 2 rows. "Works" and "is recorded" are not results.
    Give the exact test data in the preconditions.
-6. Test the normal path, the limits, and each failure path in the requirement. Failure paths include a repeated request, two users who change one record, and a lost connection.
+6. Test the normal path, the limits, and each failure path in the requirement. Bad input includes a missing value, the wrong type, and a value out of range. Failure paths include a repeated request, two users who change one record, and a lost connection.
 7. Test each permission with an allowed user and a denied user.
 8. Include accessibility cases for each accessibility requirement: keyboard only, screen reader names, zoom to 200%.
 9. Mark each case **Automated** (give the test file and test name) or **Manual**.
