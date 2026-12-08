@@ -65,4 +65,6 @@ The main session is the coordinator. Use the `team-workflow` skill.
 
 Add a rule here when a review, a test, or the owner finds a mistake that an agent can make again. Write the rule, not the story. Each rule needs the owner's approval.
 
+Claude Code also keeps its own memory notes for each project. Those notes stay on one computer, nobody reviews them, and Codex does not read them. Put each rule for the project here, not only in those notes. When a note does not agree with this file, this file wins.
+
 - No lessons yet.

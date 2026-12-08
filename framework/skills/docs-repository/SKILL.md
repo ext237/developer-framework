@@ -29,6 +29,8 @@ Write all documents with the `asd-ste100` skill.
 9. You are responsible for the documents at each commit. This applies when you made the change, and when a person made it.
 10. When a person asks you to commit, first read the diff. Run the checker with `--since` and the base branch. Tell the person which documents are missing or out of date. Then ask to update them, or to commit without them.
 11. Do not wait for a request or a failed check. The checker finds only some gaps. You can read the diff, and find the rest.
+12. Give each file in `docs/` a name that says its subject. Agents find documents by their names and first lines.
+13. When a document in `docs/` has no template, start it with one line after the title that says what it is for. A template sets the first lines of its own documents.
 
 ## Before each commit
 

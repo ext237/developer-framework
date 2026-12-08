@@ -92,6 +92,14 @@ The agents cannot edit the hook files. You edit them.
 2. The stop check runs lint and the skill checkers only. It does not run the full test suite. The `qa` agent and CI run the tests.
 3. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills.
 
+## Claude Code memory notes
+
+Claude Code writes its own notes about each project, such as build commands and your corrections. Type `/memory` in a session to see and edit them.
+
+1. The notes stay on your computer. They are not in Git, and Codex does not read them.
+2. When a note holds a project rule, ask the agent to add it to **Lessons** in `AGENTS.md`. Then delete the note.
+3. Read the notes from time to time. Delete a note that does not agree with `AGENTS.md` or a skill.
+
 ## Update the framework
 
 Give an agent the `START_HERE.md` link of the developer-framework repository again, and ask for an update. Setup reads `.agents/setup.json`. Setup keeps each file that you changed, and tells you which files those are.

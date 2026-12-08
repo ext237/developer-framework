@@ -45,6 +45,8 @@ docs/features/JAMES-004-field-history/
 10. Do not repeat project rules in each task. Rules for test data, evidence, and commits go in `AGENTS.md`.
 11. A task is Ready only after the ready check passes. The developer does not start a Draft task.
 12. When the code differs from a task, update the next tasks before you write more.
+13. Before a session ends with a task not done, add a row to its **Work log**. Write the date, what you tried, the result, and the next step. Also add a row for each approach that failed.
+14. Read the **Work log** before you start work on a task. Do not try a failed approach again without a new reason.
 
 ## Read more only when needed
 
