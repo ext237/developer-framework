@@ -12,6 +12,7 @@
         ],
         "chart_level": "",
         "browser_support": "",
+        "ui_detector": "ask",
         "extra_skills": [],
         "exclude_skills": [],
         "owners": {

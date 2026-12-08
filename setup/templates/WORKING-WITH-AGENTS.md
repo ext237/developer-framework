@@ -53,6 +53,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 2. Each package or tool install.
 3. Each merge and each release.
 4. Each change to a permission, and each deletion of data.
+5. Each run of the generic UI detector before a merge, when `AGENTS.md` says "Ask before each merge". This applies to projects with interface code. To stop the questions, change the line to "Run before each merge" or "Not used".
 
 ## Where the documents go
 

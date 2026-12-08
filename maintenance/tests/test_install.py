@@ -56,6 +56,15 @@ class CatalogTest(unittest.TestCase):
 class AnswersTest(unittest.TestCase):
     """The install script stops on a wrong answer, and selects the skills for each answer."""
 
+    def test_ui_detector_line_follows_the_answer(self) -> None:
+        web = INSTALL.agents_text(good_answers(interfaces=["web"], ui_detector="always"))
+        self.assertIn("**Generic UI detector:** Run before each merge.", web)
+        self.assertIn("**Generic UI detector:** Ask before each merge.", INSTALL.agents_text(good_answers(interfaces=["web"])))
+        self.assertNotIn("Generic UI detector", INSTALL.agents_text(good_answers(interfaces=["cli"])))
+
+    def test_wrong_ui_detector_value_is_a_problem(self) -> None:
+        self.assertIn("ui_detector", "\n".join(INSTALL.check_answers(good_answers(ui_detector="sometimes"), CATALOG)))
+
     def test_good_answers_have_no_problems(self) -> None:
         self.assertEqual(INSTALL.check_answers(good_answers(), CATALOG), [])
 

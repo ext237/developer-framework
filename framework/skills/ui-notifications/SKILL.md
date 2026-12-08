@@ -33,6 +33,7 @@ Use the weakest type that the user will notice in time.
 ## Always apply
 
 1. Say the result and the next step in words. Do not show the meaning with color or an icon only.
+   For an error, name the failure and the next step for the user. Do not write a cheerful message with no cause, such as "Oops! Something went wrong".
 2. Announce a message that appears after the page loads. Use a live region that is in the page when it loads.
 3. Do not move focus to a message. Exceptions: a dialog, and an error summary that the user must act on.
 4. A message that needs an action stays until the user acts on it or closes it.

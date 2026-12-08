@@ -29,6 +29,7 @@ Class and token names in this skill are examples. Use the project's recorded con
 | A translucent glass panel or a glowing edge | [references/surfaces.md](references/surfaces.md) |
 | A native app: SwiftUI, AppKit, WinUI, Compose, or Electron | [references/platforms.md](references/platforms.md) |
 | The screen looks generic, or each effect needs a reason | [references/smells.md](references/smells.md) |
+| Before a merge, when `AGENTS.md` has a **Generic UI detector** line | [references/detector.md](references/detector.md) |
 
 Start from the color, elevation, and layer tokens in the `css` skill's `assets/tokens-template.css`.
 

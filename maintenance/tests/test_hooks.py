@@ -119,6 +119,16 @@ class HookTest(unittest.TestCase):
         for command in ("git commit -m 'push it'", "git status", "echo push"):
             self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
 
+    def test_detector_installer_is_blocked_and_detect_is_allowed(self) -> None:
+        for command in ("npx unslop-anything", "npx unslop-anything --agent codex", "npx --yes unslop-anything@3.2.0 --project",
+                        "cd web && npx unslop-anything"):
+            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 2, command)
+        for command in ("npx --no-install unslop-anything detect src --fail-on noticeable",
+                        "npx --yes unslop-anything@3.2.0 detect web --json",
+                        "npm install --save-dev --save-exact --ignore-scripts unslop-anything@3.2.0",
+                        "cat .unslop-anything/config.json"):
+            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
+
     def test_other_tools_are_allowed(self) -> None:
         self.assertEqual(self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "/etc/hosts"}})[0], 0)
 

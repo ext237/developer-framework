@@ -217,6 +217,7 @@ These are opinion pieces, not standards. They gave the lists of generic defaults
 
 - [Ahmad Shadeed, "Web personality": brand character and the common signs of generated sites](https://ishadeed.com/article/web-personality/)
 - [birep, "LLM UI Smells": generic patterns in generated interfaces, with fixes](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
+- [Erkam Yaman, "unslop-anything": an agent skill and a static detector for generic patterns in web and mobile code. Its rule list showed the gaps that the mobile, copy, and icon rows in `smells.md` fill. `references/detector.md` uses its `detect` command as an optional tool. Version 3.2.0 was checked](https://github.com/erkamyaman/unslop-anything)
 
 ## Security and Privacy Standards
 

@@ -15,7 +15,8 @@ Claude Code sends the hook input as JSON on standard input.
 
 guard       Blocks an edit outside the project, an edit to a secrets file, an edit to the
             framework files, and an edit that the role agent does not own. Blocks "git push"
-            in a Bash command. Exit 2 blocks the tool call, and the reason goes to the agent.
+            in a Bash command, and the unslop-anything installer. Exit 2 blocks the tool call, and the reason
+            goes to the agent.
 after-edit  Records each changed file for the stop gate. Then runs the formatter for the file,
             when the project has that formatter. This hook cannot undo an edit.
 stop-gate   Runs the fast checks (lint and the skill checkers) on the files that the agent
@@ -171,6 +172,18 @@ def has_git_push(command: str) -> bool:
     return False
 
 
+# Return True when a Bash command runs the unslop-anything installer. Only its "detect" command is allowed.
+def runs_detector_installer(command: str) -> bool:
+    """Without "detect", the package copies its own skill into the agent folders and deletes older copies there."""
+    for match in re.finditer(r"\bunslop-anything(?:@[\w.^~-]+)?", command):
+        rest = command[match.end():]
+        if re.match(r"[\w./-]", rest):
+            continue
+        if not re.match(r"\s+detect\b", rest) and not re.search(r"(?:npm|pnpm|yarn)\s+(?:install|add|i)\b[^;&|]*$", command[:match.start()]):
+            return True
+    return False
+
+
 # The PreToolUse hook: block a file edit or a command that breaks a rule.
 def guard(event: dict) -> int:
     project, role = project_root(event), event.get("agent_type") or "main"
@@ -178,6 +191,9 @@ def guard(event: dict) -> int:
     if tool == "Bash":
         if has_git_push(str(data.get("command", ""))):
             return block("Agents do not push. Tell the owner that the branch is ready to push.")
+        if runs_detector_installer(str(data.get("command", ""))):
+            return block("Run unslop-anything only with its detect command. Without it, the package installs its own skill "
+                         "into the agent folders. See the ui-design skill's references/detector.md.")
         return 0
     if tool not in EDIT_TOOLS:
         return 0

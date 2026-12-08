@@ -38,6 +38,7 @@ This skill does not repeat the other skills' checks. It confirms that they ran.
 | The documents match the change | `docs-repository`, `docs-project`, `settings` |
 | The tools ran, and nothing required was missing | `preflight` |
 | For a web project: the image report has no open image file problem. The owner fixed or accepted each one | `web-testing` |
+| For a change to interface code: the generic UI detector ran, or the owner said no, as the **Generic UI detector** line in `AGENTS.md` says | `ui-design` |
 | The test run record exists, and the pull request has its summary | [references/test-records.md](references/test-records.md) |
 
 ## Test records

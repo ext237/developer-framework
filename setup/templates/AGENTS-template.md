@@ -9,6 +9,7 @@ Each agent reads this file at the start of each task. Keep it short. Put details
 - **Skills folders:** `.agents/skills/` for Codex. `.claude/skills/` for Claude Code.
 - **Agent files:** `.claude/agents/` and `.codex/agents/`. The sources are in `.agents/agents/`.
 - **Browser support:** [Baseline Widely available]
+- **Generic UI detector:** [Ask before each merge]. The `ui-design` skill's `references/detector.md` has the rules.
 - **Branch protection:** [Enforced by the platform, or Written rule only]
 - **Who can merge:** [name]. The author of a change never merges it.
 - **Who approves releases:** [name]
