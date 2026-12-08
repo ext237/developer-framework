@@ -28,7 +28,7 @@ APPROVED = "**Status:** Approved\n**Approved by:** Owner, 2026-12-03.\n"
 
 # Return the text of one feature document with the given items.
 def document(kind: str, status: str, items: str) -> str:
-    return f"# {FID}-{kind}: Field history\n\n{status}\n{items}"
+    return f"# {FID}-{kind}: Field history\n\nThe {kind} document for the field history feature.\n\n{status}\n{items}"
 
 
 REQ = document("REQ", APPROVED, f"**{FID}-R01** The system must save the field key.\n")
@@ -59,6 +59,12 @@ class FeatureDocsTest(unittest.TestCase):
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(self.docs)],
                                 capture_output=True, text=True, check=False)
         return result.returncode, result.stdout + result.stderr
+
+    def test_missing_purpose_line_is_a_warning(self) -> None:
+        self.files[f"{FID}-QA.md"] = f"# {FID}-QA: Field history\n\n{APPROVED}**{FID}-Q01** Saves rows.\n**Covers:** {FID}-R01\n"
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("QA.md: no purpose line", output)
 
     def test_complete_feature_passes(self) -> None:
         code, output = self.run_check()

@@ -78,8 +78,9 @@ Report each check: PASS, FAIL with the reason, or NOT RUN with the reason.
 
 # Brand brief: [Brand name]
 
+The brand rules for [Brand name]. Each piece of brand content starts from this file: the site, the images, the copy, the social posts, and the print.
+
 Setup or an agent copies this file to `docs/brand.md`. The owner answers the questions. An agent does not invent answers. Write "unknown" for each answer that is not known yet.
-Each piece of brand content starts from this file: the site, the images, the copy, the social posts, and the print.
 
 **Last change:** [date] by [name]
 

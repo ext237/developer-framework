@@ -1,5 +1,7 @@
 # PROJ-000-SEC: Feature name
 
+[One sentence: the security tests for the feature, for the security agent and the owner.]
+
 **Status:** Draft
 **Approved by:** Not approved.
 

@@ -1,5 +1,7 @@
 # PROJ-000-QA: Feature name
 
+[One sentence: the acceptance tests that show that the feature works, for the QA agent and the owner.]
+
 **Status:** Draft
 **Approved by:** Not approved.
 

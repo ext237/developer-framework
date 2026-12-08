@@ -1,5 +1,7 @@
 # PROJ-INC-000: Short description
 
+[One sentence: what stopped working, for whom, and when.]
+
 **Status:** Open
 **Urgency:** Critical, High, or Normal
 **Owner:** Name of the person who closes this record.

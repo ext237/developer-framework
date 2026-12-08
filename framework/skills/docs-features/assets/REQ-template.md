@@ -1,5 +1,7 @@
 # PROJ-000-REQ: Feature name
 
+[One sentence: what this feature does, and for whom.]
+
 **Status:** Draft
 **Approved by:** Not approved.
 **Sources:** Links to the tickets, messages, or notes that this feature comes from.

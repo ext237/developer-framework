@@ -1,5 +1,7 @@
 # Project documents
 
+The index of the project documents: each feature, its status, and where each document is.
+
 **Project code:** PROJ
 
 Copy this file to `docs/README.md`. Replace `PROJ` with the project code. Delete this line.

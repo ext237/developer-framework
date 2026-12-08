@@ -1,5 +1,7 @@
 # PROJ-000-UX: Feature name
 
+[One sentence: the screens and the user flow of the feature, for the developer and the reviewer.]
+
 **Status:** Draft
 **Approved by:** Not approved.
 

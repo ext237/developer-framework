@@ -45,6 +45,7 @@ class Doc:
     kind: str
     status: str | None = None
     title: str | None = None
+    purpose: str | None = None  # The first line after the title, when it is not a field or a heading.
     approved_by: str | None = None
     items: dict[str, str] = field(default_factory=dict)   # Item ID -> text after the ID.
     links: dict[str, list[str]] = field(default_factory=dict)  # Case ID -> requirement IDs.
@@ -82,6 +83,9 @@ def parse_doc(path: Path, kind: str, report: Report) -> Doc:
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         if doc.title is None and line.startswith("# "):
             doc.title = line[2:].strip()
+            continue
+        if doc.title is not None and doc.purpose is None and line.strip():
+            doc.purpose = "" if line.startswith(("**", "#")) else line.strip()
         status = STATUS.match(line)
         if status and doc.status is None:
             doc.status = status.group(1)
@@ -108,6 +112,8 @@ def check_doc_header(feature: Feature, doc: Doc, report: Report) -> None:
         report.add(True, doc.path, f"title must start with \"{expected}\"")
     if doc.status not in STATUSES:
         report.add(True, doc.path, f"status must be one of {', '.join(STATUSES)}")
+    if not doc.purpose:
+        report.add(False, doc.path, "no purpose line: put one line after the title that says what the document is for")
     if doc.status in ("Approved", "Done") and not DATE.search(doc.approved_by or ""):
         report.add(True, doc.path, f"status is {doc.status} but **Approved by:** has no name and date")
     for item_id in doc.items:

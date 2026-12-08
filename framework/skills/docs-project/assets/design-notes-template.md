@@ -1,5 +1,7 @@
 # Design discussion: [subject]
 
+[One sentence: the question that this discussion answers.]
+
 **Date:** [YYYY-MM-DD]
 
 Save the copy as `docs/project/design/YYYY-MM-DD-short-description.md`. Delete this line.

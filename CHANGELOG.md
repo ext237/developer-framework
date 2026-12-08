@@ -7,6 +7,9 @@ The next release is 0.2.0, the first public release. It lists all the content of
 ### Added
 
 - CI for this repository in `.github/workflows/checks.yml`. Each pull request runs the skill, `dist/`, and writing checks, and all tests.
+- A **Work log** section in task files, for what each session tried, the result, and the next step. New `docs-tasks` rules: write it before a session ends with a task not done, and read it before work starts.
+- Rules for Claude Code's own memory notes, in the AGENTS template and `WORKING-WITH-AGENTS.md`. Project rules go in the **Lessons** section, not only in the notes.
+- `docs-repository` rules: each file in `docs/` has a name that says its subject. Its first line after the title says what it is for. The document templates have this line before their status fields. The feature and task checkers warn when it is missing.
 - 50 skills in the Agent Skills format:
   - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
   - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.
