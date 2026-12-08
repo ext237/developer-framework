@@ -1,0 +1,30 @@
+{
+    "tools": [
+        {
+            "name": "Juice",
+            "purpose": "Inlines the CSS of an HTML email into style attributes.",
+            "level": "recommended",
+            "when": "The project builds HTML email and has Node.js.",
+            "check": "npx --no-install juice --version",
+            "install": "npm install --save-dev --save-exact --ignore-scripts juice",
+            "docs": "https://github.com/Automattic/juice"
+        },
+        {
+            "name": "Mailgun MCP server",
+            "purpose": "Lets an agent read Mailgun logs and stats, manage templates, and send test email. The owner approves each send.",
+            "level": "manual",
+            "when": "The project sends email with Mailgun, and the owner wants an agent to use the Mailgun account.",
+            "check": null,
+            "install": "After the owner approves the dependency report: claude mcp add mailgun -e MAILGUN_API_KEY=<key> -- npx -y @mailgun/mcp-server@<approved version>",
+            "docs": "https://documentation.mailgun.com/docs/mailgun/mcp"
+        },
+        {
+            "name": "Test email accounts",
+            "purpose": "Receive test sends in Gmail, Outlook, and Apple Mail.",
+            "level": "manual",
+            "check": null,
+            "install": "The owner makes test addresses in each email app, and gives them to the agents.",
+            "docs": "https://www.caniemail.com/"
+        }
+    ]
+}

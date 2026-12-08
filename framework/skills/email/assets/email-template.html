@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+SPDX-FileCopyrightText: 2026 Joe Lippeatt
+SPDX-License-Identifier: MIT
+Source: https://github.com/ext237/developer-framework
+A starter HTML email: one column, 600 pixels wide, with the CSS inlined.
+Replace each part in [square brackets]. Take the colors and fonts from the brand brief.
+The <style> block holds only the rules that cannot be inline: the narrow screen and the dark theme.
+Run scripts/check_email.py before each test send.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>[Subject line]</title>
+<style>
+@media (max-width: 620px) {
+    .email-body { width: 100% !important; }
+    .email-pad { padding-left: 20px !important; padding-right: 20px !important; }
+}
+@media (prefers-color-scheme: dark) {
+    .email-bg { background-color: #1b1b1b !important; }
+    .email-card { background-color: #262626 !important; }
+    .email-text { color: #f2f2f2 !important; }
+}
+</style>
+</head>
+<body class="email-bg" style="margin: 0; padding: 0; background-color: #f4f1ec;">
+<div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">[Preheader: one sentence that the inbox shows after the subject.]</div>
+<table role="presentation" class="email-bg" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f1ec" style="background-color: #f4f1ec;">
+<tr>
+<td align="center" style="padding: 24px 0;">
+<table role="presentation" class="email-body email-card" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width: 600px; background-color: #ffffff;">
+<tr>
+<td class="email-pad" style="padding: 32px 40px 8px 40px;">
+<a href="[https://example.com]"><img src="[https://example.com/logo.png]" width="160" height="48" alt="[Brand name]" style="display: block; border: 0;"></a>
+</td>
+</tr>
+<tr>
+<td class="email-pad email-text" style="padding: 16px 40px; font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.5; color: #2b2b2b;">
+<h1 style="margin: 0 0 16px 0; font-size: 26px; line-height: 1.25; font-weight: bold;">[Headline]</h1>
+<p style="margin: 0 0 16px 0;">[Body text. Say the one thing that this email is for.]</p>
+</td>
+</tr>
+<tr>
+<td class="email-pad" style="padding: 8px 40px 32px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td bgcolor="#8a3b12" style="border-radius: 4px; background-color: #8a3b12;">
+<a href="[https://example.com/action]" style="display: inline-block; padding: 14px 28px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: bold; color: #ffffff; text-decoration: none;">[Verb and object, such as Book a table]</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="email-pad email-text" style="padding: 24px 40px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.5; color: #5c5c5c; border-top: 1px solid #e3ded6;">
+<p style="margin: 0 0 8px 0;">[Business name], [street address], [city, state, postal code]</p>
+<p style="margin: 0;">[Why the reader gets this email.] <a href="%unsubscribe_url%" style="color: #5c5c5c;">Unsubscribe</a></p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
