@@ -1,5 +1,7 @@
 # Architecture
 
+How the product is built: its parts, how they connect, and what each part can use.
+
 **Updated with commit:** [commit]
 
 Replace each part in [square brackets] with facts from the code. Delete this line.

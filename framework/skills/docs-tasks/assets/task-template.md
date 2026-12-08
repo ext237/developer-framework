@@ -1,5 +1,7 @@
 # PROJ-000-T01: Task title
 
+[One sentence: the result of this task.]
+
 **Status:** Draft
 **Feature:** [PROJ-000-REQ.md](../PROJ-000-REQ.md)
 **Covers:** PROJ-000-R01

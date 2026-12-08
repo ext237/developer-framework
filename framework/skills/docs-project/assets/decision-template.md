@@ -1,5 +1,7 @@
 # PROJ-ADR-000: Short decision title
 
+[One sentence: the decision, and the problem that it solves.]
+
 **Status:** Proposed
 **Accepted by:** Not accepted.
 **Replaces:** None.

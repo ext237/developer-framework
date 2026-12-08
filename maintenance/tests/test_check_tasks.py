@@ -91,6 +91,14 @@ class CheckTasksTests(unittest.TestCase):
         code, output = self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})
         self.assertEqual(code, 0, output)
 
+    def test_missing_purpose_line_is_a_warning(self) -> None:
+        self.assertNotIn("no purpose line", self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})[1])
+        task = GOOD_TASK.replace("Saves each change to a task's fields in the task history.\n\n", "")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 0, output)
+        self.assertIn("no purpose line", output)
+        self.assertNotIn("status must be", output)
+
     def test_then_without_value_fails(self) -> None:
         task = GOOD_TASK.replace("Then: `field_changes` has 0 rows for task 7.", "Then: no history is recorded.")
         code, output = self.check({f"{FID}-T02-record-task-changes.md": task})

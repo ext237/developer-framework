@@ -1,5 +1,7 @@
 # PROJ-DEF-000: Short description
 
+[One sentence: what is wrong, and where the user sees it.]
+
 **Status:** Open
 **Affects:** [requirement IDs and feature IDs, such as JAMES-001-R03]
 **Found by:** [name or agent, and how: test, review, incident, or user report]

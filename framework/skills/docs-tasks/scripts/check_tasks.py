@@ -68,6 +68,7 @@ class Task:
     path: Path
     tid: str
     title: str = ""
+    purpose: str | None = None  # The first line after the title, when it is not a field or a heading.
     fields: dict[str, str] = field(default_factory=dict)
     sections: dict[str, list[tuple[int, str]]] = field(default_factory=dict)
     prose: list[tuple[int, str]] = field(default_factory=list)
@@ -135,7 +136,17 @@ def parse_task(path: Path, tid: str) -> Task:
         elif section and line.strip():
             task.sections[section].append((number, line))
             task.prose.append((number, line))
+    task.purpose = purpose_line(path.read_text(encoding="utf-8"))
     return task
+
+
+# Return the first line after the title, or "" when that line is a field or a heading.
+def purpose_line(text: str) -> str:
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    title = next((index for index, line in enumerate(lines) if line.startswith("# ")), None)
+    if title is None or title + 1 >= len(lines) or lines[title + 1].startswith(("**", "#")):
+        return ""
+    return lines[title + 1]
 
 
 # Check the title, status, header fields, and section list of one task.
@@ -145,6 +156,8 @@ def check_header(task: Task, report: Report) -> None:
         report.add(True, task.path, f"title must start with \"{task.tid}:\"")
     if task.status not in STATUSES:
         report.add(True, task.path, f"status must be one of {', '.join(STATUSES)}")
+    if not task.purpose:
+        report.add(False, task.path, "no purpose line: put one line after the title that says the result of the task")
     for name in SECTIONS:
         if name not in task.sections:
             report.add(True, task.path, f"no \"## {name}\" section")

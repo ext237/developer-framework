@@ -54,6 +54,8 @@ The project names and values here are examples.
 ~~~~markdown
 # JAMES-004-T02: Record changes to task fields
 
+Saves each change to a task's fields in the task history.
+
 **Status:** Ready
 **Feature:** [JAMES-004-REQ.md](../JAMES-004-REQ.md)
 **Covers:** JAMES-004-R01, JAMES-004-R02
