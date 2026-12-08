@@ -1,0 +1,47 @@
+# Run the repository checks on each pull request and on each push to main.
+# The checks are the same as the "Before a merge" row in maintenance/README.md.
+# Pin each action to a full commit SHA. The dependencies skill gives the rule.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show the tool versions
+        run: |
+          python3 --version
+          node --version || true
+          php --version || true
+
+      - name: Check the skill format
+        run: python3 -I maintenance/scripts/check_skills.py
+
+      - name: Check that the chat versions in dist/ are current
+        run: python3 -I maintenance/scripts/bundle_skills.py --check
+
+      - name: Check the writing
+        # The CLAUDE.md template is one import line, with no title.
+        run: |
+          git ls-files '*.md' | grep -v -e '^dist/' -e '^setup/templates/CLAUDE-template.md$' \
+            | xargs python3 -I framework/skills/asd-ste100/scripts/check_writing.py
+
+      - name: Run the tests
+        run: python3 -B -m unittest discover -s maintenance/tests -v

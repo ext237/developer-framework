@@ -50,12 +50,14 @@ A missing or skipped check is NOT RUN, not a pass.
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed`. This uses model calls. |
 | Before a merge | `python3 -B -m unittest discover -s maintenance/tests`, one time. This run finds a change that breaks the test of a different script |
+| A file in `.github/workflows/` | `zizmor .github/workflows`, when zizmor is installed. Pin each action to a full commit SHA |
 | Before a release | `python3 -I maintenance/scripts/run_evals.py --all --runtime claude --runtime codex --runs 3 --max-cost 8` |
 
-1. Each script in `framework/` and `setup/` has a test file in `tests/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
-2. Tests and evaluation runs use temporary folders only. They never read or change a real project.
-3. A test that needs a tool that is not installed is skipped, and it shows as skipped. Example: the PHP tests without `php`.
-4. Record the commands that you ran and their results in the pull request.
+1. GitHub runs the checks on each pull request and each push to `main`: skills, `dist/`, writing, and all tests. The workflow is `.github/workflows/checks.yml`. A pull request merges only when the checks pass.
+2. Each script in `framework/` and `setup/` has a test file in `tests/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
+3. Tests and evaluation runs use temporary folders only. They never read or change a real project.
+4. A test that needs a tool that is not installed is skipped, and it shows as skipped. Example: the PHP tests without `php`.
+5. Record the commands that you ran and their results in the pull request.
 
 ## Versions and the changelog
 
