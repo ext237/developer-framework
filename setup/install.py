@@ -34,6 +34,13 @@ What the script installs:
   export-ignore lines keep the framework files out of zip downloads, and "* text=auto" sets line endings.
 - With the answers, the docs-repository pre-commit hook and .editorconfig.
   A project file with the same name is kept, and the plan says KEEP.
+- For Claude Code, CLAUDE.md with the one line "@AGENTS.md". Claude Code reads AGENTS.md only when the
+  project has no CLAUDE.md, so the import makes sure that it reads the framework rules. When the project
+  has its own CLAUDE.md without the import, the script keeps the file and the plan tells a person to add it.
+- With the claude_hooks answer, for Claude Code: the hooks in .claude/hooks/ and the Claude Code settings
+  that use them. The settings go in .claude/settings.json when the framework files are in Git, else in
+  .claude/settings.local.json. When the project has its own settings file, the script keeps it and writes
+  .agents/claude-settings-framework.json. A person merges it by hand.
 
 An update never overwrites a file that the project changed. The answers file records a fingerprint
 of each installed file. A file whose fingerprint no longer matches is kept, and the plan says so.
@@ -57,6 +64,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "framework" / "skills"
 AGENTS = ROOT / "framework" / "agents"
+HOOKS = ROOT / "framework" / "hooks"
 CATALOG = Path(__file__).resolve().parent / "catalog.json"
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 SKILL_HOME, CLAUDE_SKILLS, LINK_TARGET = ".agents/skills", ".claude/skills", "../.agents/skills"
@@ -64,9 +72,13 @@ DEFECT_TRACKERS = ("files", "github")
 RUNTIMES = ("claude", "codex")
 DOC_GROUPS = {"features": "docs/features/", "project": "docs/project/", "defects": "docs/defects/", "incidents": "docs/incidents/"}
 CHART_LEVELS = ("svg", "chartjs", "d3")
+UI_DETECTOR = {"ask": "Ask before each merge", "always": "Run before each merge", "never": "Not used"}
+UI_SKILLS = ("ui-design", "swiftui", "apple-apps", "windows-apps", "react")
 DEFAULT_BROWSER_SUPPORT = "Baseline Widely available"
 SECURITY_DOCS = "docs/features/*/*-SEC.md"
 GUIDE = "docs/WORKING-WITH-AGENTS.md"
+CLAUDE_FILE, CLAUDE_IMPORT = "CLAUDE.md", "@AGENTS.md"
+HOOK_FOLDER, HOOK_STATE, SETTINGS_MERGE = ".claude/hooks/", ".claude/hooks/state/", ".agents/claude-settings-framework.json"
 BLOCK_START, BLOCK_END = "# developer-framework start", "# developer-framework end"
 IGNORED = ("__pycache__", ".DS_Store")
 
@@ -88,6 +100,8 @@ def check_answers(answers: dict, catalog: dict) -> list[str]:
             problems.append(f"{group}: unknown {', '.join(sorted(unknown))}. Choose from {', '.join(options)}")
     if "charts" in answers.get("features", []) and answers.get("chart_level") not in CHART_LEVELS:
         problems.append(f"chart_level: give one of {', '.join(CHART_LEVELS)}, because the features include charts")
+    if answers.get("ui_detector", "ask") not in UI_DETECTOR:
+        problems.append(f"ui_detector: give one of {', '.join(UI_DETECTOR)}")
     if answers.get("defect_tracker", "files") not in DEFECT_TRACKERS:
         problems.append(f"defect_tracker: give one of {', '.join(DEFECT_TRACKERS)}")
     known = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
@@ -130,6 +144,18 @@ def claude_skills_mode(project: Path, answers: dict, recorded: dict[str, str]) -
     return "link"
 
 
+# Return True when the answers select the Claude Code hooks. An older answers file has no claude_hooks field.
+def uses_hooks(answers: dict) -> bool:
+    return bool(answers.get("claude_hooks")) and "claude" in answers.get("runtimes", [])
+
+
+# Return the project path of the Claude Code settings file that holds the hooks.
+def settings_path(answers: dict) -> str:
+    """A shared settings file only when the framework files are in Git. Else the hooks would name files
+    that the other copies of the project do not have."""
+    return ".claude/settings.json" if answers.get("framework_in_git", False) else ".claude/settings.local.json"
+
+
 # Return each file that the install manages: project path -> source file.
 def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path]:
     """The skills in .agents/skills/, and a copy in .claude/skills/ for the copy mode. Then the agent sources
@@ -145,6 +171,12 @@ def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path
         if source.is_file() and not any(part in IGNORED for part in source.parts):
             files[f".agents/agents/{source.relative_to(AGENTS).as_posix()}"] = source
     files[GUIDE] = TEMPLATES / "WORKING-WITH-AGENTS.md"
+    if "claude" in answers["runtimes"]:
+        files[CLAUDE_FILE] = TEMPLATES / "CLAUDE-template.md"
+    if uses_hooks(answers):
+        files[HOOK_FOLDER + "hooks.py"] = HOOKS / "hooks.py"
+        files[HOOK_FOLDER + "checks.json"] = HOOKS / "checks.json"
+        files[settings_path(answers)] = HOOKS / "settings-template.json"
     if answers.get("editorconfig"):
         files[".editorconfig"] = TEMPLATES / "editorconfig"
     return files
@@ -184,7 +216,13 @@ def agents_text(answers: dict) -> str:
     text = (TEMPLATES / "AGENTS-template.md").read_text(encoding="utf-8")
     text = re.sub(r"^Setup copies this file.*\n", "", text, flags=re.M)
     # The browser support line applies only to a project with web pages. The html skill marks such a project.
-    if "html" in select_skills(answers, json.loads(CATALOG.read_text(encoding="utf-8"))):
+    # The detector line applies only to a project with interface code.
+    skills = select_skills(answers, json.loads(CATALOG.read_text(encoding="utf-8")))
+    if any(name in skills for name in UI_SKILLS):
+        text = text.replace("[Ask before each merge]", UI_DETECTOR[answers.get("ui_detector", "ask")], 1)
+    else:
+        text = re.sub(r"^- \*\*Generic UI detector:\*\* .*\n", "", text, flags=re.M)
+    if "html" in skills:
         text = text.replace("[Baseline Widely available]", answers.get("browser_support") or DEFAULT_BROWSER_SUPPORT, 1)
     else:
         text = re.sub(r"^- \*\*Browser support:\*\* .*\n", "", text, flags=re.M)
@@ -213,10 +251,10 @@ def framework_paths(answers: dict) -> list[str]:
     .claude/skills has no end slash, so that the pattern also matches a link."""
     paths = [".agents/"]
     if "claude" in answers["runtimes"]:
-        paths += [CLAUDE_SKILLS, ".claude/agents/"]
+        paths += [CLAUDE_SKILLS, ".claude/agents/"] + ([HOOK_FOLDER] if uses_hooks(answers) else [])
     if "codex" in answers["runtimes"]:
         paths.append(".codex/agents/")
-    return paths + ["AGENTS.md", GUIDE]
+    return paths + ["AGENTS.md", GUIDE] + ([CLAUDE_FILE] if "claude" in answers["runtimes"] else [])
 
 
 # Return the .gitignore block for the answers.
@@ -225,9 +263,10 @@ def gitignore_block(answers: dict) -> str:
     the SEC documents when Git does not track them, and the test run records unless kept."""
     lines = [BLOCK_START]
     if not answers.get("framework_in_git", False):
-        lines += framework_paths(answers)
-    elif not answers.get("keep_test_runs"):
-        lines.append(".agents/runs/")
+        lines += framework_paths(answers) + ([settings_path(answers)] if uses_hooks(answers) else [])
+    else:
+        lines += [] if answers.get("keep_test_runs") else [".agents/runs/"]
+        lines += [HOOK_STATE] if uses_hooks(answers) else []
     tracks = answers.get("git_tracks", {})
     lines += [path for group, path in DOC_GROUPS.items() if not tracks.get(group, group != "incidents")]
     if tracks.get("features", True) and not tracks.get("security_docs", True):
@@ -309,6 +348,36 @@ def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) 
         else:
             plan.append(("ADD", ".git/hooks/pre-commit", hook_text(answers)))
     return plan
+
+
+# Return the planned merge file for the Claude Code settings, when the project keeps its own settings file.
+def plan_settings_merge(files: list[tuple[str, str, Path | None]], answers: dict, recorded: str) -> list[tuple[str, str, str]]:
+    """The script never overwrites the project's settings. It writes the framework settings to a separate file
+    for a merge by hand. recorded is the fingerprint of the framework settings at the last install. When the
+    framework settings did not change after that install, the plan says SAME and writes nothing."""
+    if not uses_hooks(answers):
+        return []
+    for action, relative, source in files:
+        if relative == settings_path(answers) and action == "KEEP" and source:
+            text = source.read_text(encoding="utf-8")
+            return [("SAME" if text_fingerprint(text) == recorded else "MERGE", SETTINGS_MERGE, text)]
+    return []
+
+
+# Return the notes for the end of the plan: the changed framework files, and a CLAUDE.md that does not import AGENTS.md.
+def plan_notes(project: Path, answers: dict, files: list[tuple[str, str, Path | None]]) -> list[str]:
+    """A CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md makes Claude Code skip AGENTS.md, unless one of them imports it.
+    The CLAUDE.md that the script installs has the import."""
+    notes = [f"{relative} was changed in the project. Compare it with the framework copy by hand."
+             for action, relative, _ in files if action in ("KEEP", "LEFT") and relative != CLAUDE_FILE]
+    installs_import = any(relative == CLAUDE_FILE and action in ("ADD", "UPDATE", "SAME") for action, relative, _ in files)
+    if "claude" in answers["runtimes"] and not installs_import:
+        found = [name for name in (CLAUDE_FILE, ".claude/CLAUDE.md", "CLAUDE.local.md") if (project / name).is_file()]
+        texts = [(project / name).read_text(encoding="utf-8", errors="replace") for name in found]
+        if found and not any(re.search(r"^\s*" + re.escape(CLAUDE_IMPORT) + r"\s*$", text, re.M) for text in texts):
+            notes.append(f"{', '.join(found)} does not import AGENTS.md. Claude Code then skips the framework rules. "
+                         f"Add the line {CLAUDE_IMPORT} at the top of {found[0]}.")
+    return notes
 
 
 # Run build_agents.py in the project, for the selected runtimes and language skills.
@@ -422,6 +491,7 @@ def main() -> int:
     mode = claude_skills_mode(project, answers, recorded)
     files = plan_files(project, managed_files(answers, skills, mode), recorded)
     roots = plan_root_files(project, answers, record.get("installed", {}).get("agents_md", {}))
+    roots += plan_settings_merge(files, answers, record.get("installed", {}).get("claude_settings", ""))
     link = plan_link(project, mode)
     if link:
         roots.append(link)
@@ -434,9 +504,8 @@ def main() -> int:
     for action, relative, text in roots:
         if action != "SAME":
             print(f"{action:6} {relative}" + (f": {text}" if action == "SKIP" else f" -> {text}" if action == "LINK" else ""))
-    for action, relative, _ in files:
-        if action in ("KEEP", "LEFT"):
-            print(f"NOTE   {relative} was changed in the project. Compare it with the framework copy by hand.")
+    for note in plan_notes(project, answers, files):
+        print(f"NOTE   {note}")
 
     # Apply the plan, build the agent files, and record the install.
     if args.write:
@@ -449,6 +518,8 @@ def main() -> int:
         installed.update({relative: old for action, relative, _ in files if action == "KEEP" for old in [recorded.get(relative)] if old})
         record["installed"] = {**source_version(), "date": datetime.date.today().isoformat(), "skills": skills,
                                "files": installed, "agents_md": agents_record(project, roots[0], record), "claude_skills": mode}
+        if uses_hooks(answers):
+            record["installed"]["claude_settings"] = fingerprint(HOOKS / "settings-template.json")
         answers_path.parent.mkdir(parents=True, exist_ok=True)
         answers_path.write_text(json.dumps(record, indent=4) + "\n", encoding="utf-8")
     result = "written" if args.write else "plan only; add --write to install"

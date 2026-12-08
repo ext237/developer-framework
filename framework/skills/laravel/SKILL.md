@@ -17,7 +17,7 @@ The `sql` skill applies to migrations and raw queries. The `html`, `css`, and `j
 
 ## Always apply
 
-1. Record the Laravel and PHP versions in `composer.json`. Use a supported Laravel release.
+1. Record the Laravel and PHP versions in `composer.json`. Use a supported Laravel release. Read the installed version in `composer.lock` before you use an API.
 2. Keep controllers thin: map the request to a service or an action, and the result to a response.
 3. Validate each request with a form request class or `$request->validate()`. Use only `validated()` data.
 4. Authorize each protected action with a policy or a gate: `$this->authorize()`, `Gate::authorize()`, or the `can` middleware.
@@ -28,6 +28,7 @@ The `sql` skill applies to migrations and raw queries. The `html`, `css`, and `j
 9. Put schema changes in migrations. Never change a migration that has run in production.
 10. Run Pint, Larastan, and the tests before you hand in a change.
 11. Do not add a Composer package without human approval.
+12. When the project has Laravel Boost, use its documents and skills for the installed versions. They come before the APIs that you remember. Do not install Boost without the owner's approval.
 
 ## What these rules replace
 

@@ -7,7 +7,7 @@
 [![Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-d97757)](https://docs.anthropic.com/en/docs/claude-code)
 [![Codex](https://img.shields.io/badge/works%20with-Codex-412991)](https://developers.openai.com/codex)
 [![Python 3.10 or later](https://img.shields.io/badge/python-3.10%2B-3776ab)](https://www.python.org/downloads/)
-[![50 skills](https://img.shields.io/badge/skills-50-2ea44f)](framework/skills/)
+[![51 skills](https://img.shields.io/badge/skills-51-2ea44f)](framework/skills/)
 
 **New to coding with AI agents? Start here.**
 
@@ -32,6 +32,7 @@ The agent asks you a few questions, shows you the install plan, and installs onl
 - **Show the checks.** Agents run the checks for the files they changed. They report each check as PASS, FAIL, or NOT RUN, with the reason.
 - **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules.
 - **You stay in charge.** Agents ask you before they install a tool, change a permission, or merge a change.
+- **Rules that hold in Claude Code.** Optional hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers.
 
 For developers who use Claude Code or Codex, alone or in a team. Setup installs only the skills that your project needs. You do not copy this repository into your project.
 
@@ -76,6 +77,42 @@ The full list for each skill is in its `tools.json` file. The agent shows you ea
 
 For an existing project, setup does not change the application code. [START_HERE.md](START_HERE.md) has the details.
 
+## Use a skill in a chat app
+
+You can use some skills in the web or desktop version of a chat app, with no project folder. Now: the `brand` skill, for brand websites, images, copy, social posts, and print.
+The [`dist/`](dist/) folder has two versions of each skill:
+
+| File | Use it when |
+| --- | --- |
+| [`dist/brand.skill`](dist/brand.skill) | The chat app accepts skill files, such as Claude |
+| [`dist/brand-skill.md`](dist/brand-skill.md) | Each other chat app. The file holds the full skill. |
+
+Give the app your brand brief too. Start a new brief from the [brief template](framework/skills/brand/assets/brand-brief-template.md).
+
+1. **The app accepts skills:** add `brand.skill` as a skill. The app loads it for brand work. Attach the brief to the chat.
+2. **The app has projects:** add `brand-skill.md` and the brief to the project files. Examples: ChatGPT Projects, Gemini Gems, and Claude Projects. Paste the instructions below into the project instructions.
+3. **Each other chat app:** attach `brand-skill.md` and the brief to the chat. Paste the instructions below at the start of the chat.
+
+```text
+Use the attached brand skill (brand-skill.md) for this work.
+Read the SKILL.md part first. Then read only the reference part for this kind of work.
+Use the attached brand brief. Do not invent anything that the brief does not say. Ask me.
+Before you answer, do the generic defaults check and the swap test. Tell me the results.
+```
+
+### Link to the skill
+
+An app that can read web pages can read the skill from its link. Then you do not attach the skill file. This works only when this repository is public.
+
+```text
+Read the brand skill at https://raw.githubusercontent.com/ext237/developer-framework/main/dist/brand-skill.md
+and use it for this work. Read the SKILL.md part first. Then read only the reference part for this kind of work.
+Use the attached brand brief. Do not invent anything that the brief does not say. Ask me.
+Before you answer, do the generic defaults check and the swap test. Tell me the results.
+```
+
+When the app cannot read the link, attach the file. For the same rules each time, put a release tag in the link in place of `main`.
+
 ## Documentation
 
 | Document | Contents |
@@ -85,6 +122,7 @@ For an existing project, setup does not change the application code. [START_HERE
 | [CHANGELOG.md](CHANGELOG.md) | Release changes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change this framework |
 | [maintenance/README.md](maintenance/README.md) | Checks, tests, and evaluation runs for this repository |
+| [maintenance/REFERENCES.md](maintenance/REFERENCES.md) | The sources behind the framework's rules: standards, platform documents, and articles. Read it to learn how the framework was made |
 
 ## Project map
 
@@ -94,7 +132,9 @@ For an existing project, setup does not change the application code. [START_HERE
 | [`AGENTS.md`](AGENTS.md) | The instructions for agents that work on this repository |
 | [`framework/skills/`](framework/skills/) | The skills, in the Agent Skills format. Each skill has its rules, templates in `assets/`, checkers in `scripts/`, and tools in `tools.json` |
 | [`framework/agents/`](framework/agents/) | The role agents (developer, reviewer, QA, security), and `build_agents.py`, which writes the agent files for Claude Code and Codex |
+| [`framework/hooks/`](framework/hooks/) | The Claude Code hooks, their rules in `checks.json`, and the settings template. Setup installs them when the owner selects them |
 | [`setup/`](setup/) | The setup script, the questions, and the templates. It stays in this repository |
+| [`dist/`](dist/) | The chat versions of some skills, for chat apps. `maintenance/scripts/bundle_skills.py` builds them. Do not edit them |
 | [`maintenance/`](maintenance/) | Work on this repository only: checks, tests, and evaluation runs |
 | [`.github/`](.github/) | The issue and pull request templates, and the images for this file |
 

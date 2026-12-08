@@ -44,6 +44,7 @@ A dependency is code or a service from outside the project. Examples: a library,
 
 1. Update one dependency, or one group of related dependencies, in each change.
 2. Read the release notes from the current version to the new version. List each breaking change.
+   For a major version, or a framework or platform upgrade, use [references/upgrade.md](references/upgrade.md).
 3. Apply the same report and the same 7-day wait as for a new dependency.
 4. When the project uses Dependabot or Renovate, set a 7-day wait in its configuration.
 
@@ -58,4 +59,5 @@ Run the project's audit command when a manifest or a lock file changed. Run `ziz
 | Write the dependency report, and ask the owner | [references/report.md](references/report.md) |
 | Find the current version, and the safe install command for each package manager | [references/package-managers.md](references/package-managers.md) |
 | Add or update a GitHub Action | [references/github-actions.md](references/github-actions.md) |
+| Upgrade a framework, a platform, or a major version | [references/upgrade.md](references/upgrade.md) |
 | Review a change to a manifest, a lock file, or a workflow file | [references/review.md](references/review.md) |

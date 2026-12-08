@@ -29,7 +29,9 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Does the project run its checks in a CI service, such as GitHub Actions? CI runs the tests on each push and pull request. | `delivery`: `ci` | A `.github/workflows/` folder, or another CI service's configuration file |
 | Is the web site public, and must search engines such as Google find its pages? This selects the SEO (search engine) rules. | `features`: `seo` | Ask only when the interfaces include web pages. Default: no |
 | Does the project read or upload photos in a user's Lightroom cloud library, with the Adobe Lightroom API? This is not a Lightroom Classic plug-in. | `features`: `lightroom-cloud-api` | Calls to `lr.adobe.io` in the code. Default: no |
+| Does the project make brand content: a brand or marketing site, brand images, copy, social posts, or print? This selects the `brand` skill. | `features`: `brand` | Default: yes when the interfaces include web pages, else no |
 | Which browsers must the web pages support? Give a Baseline target, such as Baseline Widely available or Baseline 2024, or a browser list. Setup writes the answer into the **Browser support** line of `AGENTS.md`. | `browser_support` | Ask only when the interfaces include web pages. Default: `Baseline Widely available` |
+| Ask only when the project has interface code: run the generic UI detector before merges? The detector finds generic patterns and some accessibility problems in the code. It needs an npm package that the owner approves first. | `ui_detector` | `ask`. Values: `ask` (the agent asks before each merge), `always`, `never` |
 | Does the project need charts, tree data, incident records, or project documents? | `features` | `["project-docs"]` |
 | Which chart level do the charts need? Use the table in the `ui-charts` skill. | `chart_level` | Ask only when the features include charts. Values: `svg`, `chartjs`, `d3` |
 | Do you want a skill that the answers do not select? | `extra_skills` | `[]` |
@@ -50,5 +52,6 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Does Git track the incident records? Incident records hold client data. | `git_tracks.incidents` | `false` |
 | Keep the test run records for each release? | `keep_test_runs` | `false`. The release test reports in `docs/releases/` are always in Git |
 | Install the `docs-repository` pre-commit hook? | `pre_commit_hook` | `false`. Only for a Git project |
+| Ask only when the runtimes include Claude Code: install the Claude Code hooks? The hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers. | `claude_hooks` | `true`. `docs/WORKING-WITH-AGENTS.md` tells the owner what the hooks do |
 | Install the framework `.editorconfig`? The file has `root = true`, so the editor ignores each `.editorconfig` in a parent folder. | `editorconfig` | `false`. The script keeps an `.editorconfig` that the project has |
 | Set the line endings of text files in `.gitattributes`? Do not normalize the line endings of old files in the setup branch. | `gitattributes` | `false`. Only for a Git project. Setup adds one line, `* text=auto`, to the setup block |

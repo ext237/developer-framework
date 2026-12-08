@@ -2,6 +2,8 @@
 
 Read this file when the project uses a React framework with server components, such as Next.js App Router or React Router in framework mode.
 
+Next.js 16.2 and later has its documents in `node_modules/next/dist/docs/`. They match the installed version. Read them before the APIs that you remember.
+
 ## Boundaries
 
 1. Components are server components by default. Add `"use client"` only at the top of a file that needs state, effects, or browser APIs.

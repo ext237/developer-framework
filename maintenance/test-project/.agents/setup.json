@@ -22,7 +22,8 @@
         "features": [
             "project-docs",
             "seo",
-            "lightroom-cloud-api"
+            "lightroom-cloud-api",
+            "brand"
         ],
         "chart_level": "",
         "extra_skills": [],

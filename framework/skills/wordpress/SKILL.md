@@ -38,6 +38,7 @@ Features that must survive a theme switch belong in a plugin, not a theme: post 
 7. Use `$wpdb->prepare()` for every query that contains a variable.
 8. Make every user-facing string translatable with the slug as a literal text domain.
 9. Do not add a build step, `src/`, or `build/` unless the task asks for one.
+10. Read the minimum versions in the `Requires at least` and `Requires PHP` headers. Use only functions and hooks that are in those versions. The `@since` tag in the WordPress code reference gives the version.
 
 ## What these rules replace
 

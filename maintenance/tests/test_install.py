@@ -56,6 +56,15 @@ class CatalogTest(unittest.TestCase):
 class AnswersTest(unittest.TestCase):
     """The install script stops on a wrong answer, and selects the skills for each answer."""
 
+    def test_ui_detector_line_follows_the_answer(self) -> None:
+        web = INSTALL.agents_text(good_answers(interfaces=["web"], ui_detector="always"))
+        self.assertIn("**Generic UI detector:** Run before each merge.", web)
+        self.assertIn("**Generic UI detector:** Ask before each merge.", INSTALL.agents_text(good_answers(interfaces=["web"])))
+        self.assertNotIn("Generic UI detector", INSTALL.agents_text(good_answers(interfaces=["cli"])))
+
+    def test_wrong_ui_detector_value_is_a_problem(self) -> None:
+        self.assertIn("ui_detector", "\n".join(INSTALL.check_answers(good_answers(ui_detector="sometimes"), CATALOG)))
+
     def test_good_answers_have_no_problems(self) -> None:
         self.assertEqual(INSTALL.check_answers(good_answers(), CATALOG), [])
 
@@ -197,6 +206,81 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("KEEP   .agents/skills/python/SKILL.md", output)
         self.assertIn("A project rule.", changed.read_text(encoding="utf-8"))
+
+    def test_claude_file_imports_the_agents_file(self) -> None:
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertEqual((self.project / "CLAUDE.md").read_text(encoding="utf-8"), "@AGENTS.md\n")
+        self.assertIn("CLAUDE.md", (self.project / ".gitignore").read_text(encoding="utf-8"))
+
+    def test_codex_only_project_gets_no_claude_file(self) -> None:
+        self.install(good_answers(runtimes=["codex"]))
+        self.assertFalse((self.project / "CLAUDE.md").exists())
+
+    def test_project_claude_file_without_the_import_is_kept_with_a_note(self) -> None:
+        (self.project / "CLAUDE.md").write_text("# Project notes\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertEqual((self.project / "CLAUDE.md").read_text(encoding="utf-8"), "# Project notes\n")
+        self.assertIn("NOTE   CLAUDE.md does not import AGENTS.md", output)
+
+    def test_project_claude_file_with_the_import_gets_no_note(self) -> None:
+        (self.project / "CLAUDE.md").write_text("@AGENTS.md\n\n# Project notes\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("does not import", output)
+
+    def test_local_claude_file_also_needs_the_import(self) -> None:
+        (self.project / "CLAUDE.local.md").write_text("My notes\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("does not import", output)
+        (self.project / "CLAUDE.md").write_text("Team notes\n", encoding="utf-8")
+        code, output = self.install(good_answers())
+        self.assertIn("NOTE   CLAUDE.md, CLAUDE.local.md does not import AGENTS.md", output)
+
+    def test_hooks_go_in_the_local_settings_when_the_framework_is_outside_git(self) -> None:
+        code, output = self.install(good_answers(claude_hooks=True))
+        self.assertEqual(code, 0, output)
+        self.assertTrue((self.project / ".claude" / "hooks" / "hooks.py").is_file())
+        self.assertTrue((self.project / ".claude" / "hooks" / "checks.json").is_file())
+        settings = json.loads((self.project / ".claude" / "settings.local.json").read_text(encoding="utf-8"))
+        self.assertIn("Stop", settings["hooks"])
+        self.assertFalse((self.project / ".claude" / "settings.json").exists())
+        gitignore = (self.project / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn(".claude/hooks/", gitignore)
+        self.assertIn(".claude/settings.local.json", gitignore)
+
+    def test_hooks_go_in_the_shared_settings_when_the_framework_is_in_git(self) -> None:
+        code, output = self.install(good_answers(claude_hooks=True, framework_in_git=True))
+        self.assertEqual(code, 0, output)
+        self.assertTrue((self.project / ".claude" / "settings.json").is_file())
+        self.assertIn(".claude/hooks/state/", (self.project / ".gitignore").read_text(encoding="utf-8"))
+
+    def test_no_hooks_without_the_answer_or_without_claude(self) -> None:
+        self.install(good_answers(claude_hooks=False))
+        self.assertFalse((self.project / ".claude" / "hooks").exists())
+        self.install(good_answers(claude_hooks=True, runtimes=["codex"]))
+        self.assertFalse((self.project / ".claude" / "hooks").exists())
+
+    def test_project_settings_are_kept_and_a_merge_file_is_written(self) -> None:
+        own = self.project / ".claude" / "settings.local.json"
+        own.parent.mkdir()
+        own.write_text('{"permissions": {"allow": ["Bash(ls *)"]}}\n', encoding="utf-8")
+        code, output = self.install(good_answers(claude_hooks=True))
+        self.assertEqual(code, 0, output)
+        self.assertIn("MERGE  .agents/claude-settings-framework.json", output)
+        self.assertIn("Bash(ls *)", own.read_text(encoding="utf-8"))
+        self.assertTrue((self.project / ".agents" / "claude-settings-framework.json").is_file())
+        code, output = self.install(good_answers(claude_hooks=True))
+        self.assertNotIn("MERGE  .agents/claude-settings-framework.json", output)
+
+    def test_second_plan_with_hooks_has_no_change(self) -> None:
+        self.install(good_answers(claude_hooks=True))
+        code, output = self.install(good_answers(claude_hooks=True), write=False)
+        self.assertEqual(code, 0, output)
+        for action in ("ADD    .claude", "UPDATE", "REMOVE", "MERGE"):
+            self.assertNotIn(action, output)
 
     def test_removed_option_removes_its_skill_folder(self) -> None:
         self.install(good_answers())
