@@ -6,6 +6,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Added
 
+- CI for this repository in `.github/workflows/checks.yml`. Each pull request runs the skill, `dist/`, and writing checks, and all tests.
 - 50 skills in the Agent Skills format:
   - Writing: `asd-ste100`, controlled English for instructions, requirements, and code comments.
   - Documents: `docs-features`, `docs-tasks`, `docs-project`, `docs-repository`, and `docs-incidents`.
