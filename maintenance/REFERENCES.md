@@ -336,7 +336,7 @@ The email support facts change as email apps change. Check Can I Email before a 
 
 **Supports:** [`ci/references/ai-review.md`](../framework/skills/ci/references/ai-review.md), [`ci/assets/ai-review-instructions-template.md`](../framework/skills/ci/assets/ai-review-instructions-template.md), [`team-workflow/references/ci.md`](../framework/skills/team-workflow/references/ci.md), and step 12 of [`code-review`](../framework/skills/code-review/SKILL.md).
 
-- Owner-supplied advice on AI review in pull requests (December 2026; the author was not recorded). It gave three steps. Add an AI reviewer to each pull request. Tell it to find production defects, not style. Stop the merge on its severe findings. The framework rules are rewritten, not copied.
+- The Faction Group LLC, a video on AI review in pull requests. The owner supplied its advice in December 2026. It gave three steps. Add an AI reviewer to each pull request. Tell it to find production defects, not style. Stop the merge on its severe findings. The framework rules are rewritten, not copied.
 - [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
 - [Claude Code GitHub Action inputs and structured output](https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md)
 - [Claude Code GitHub Action security](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md)
