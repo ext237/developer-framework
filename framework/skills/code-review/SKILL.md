@@ -38,7 +38,7 @@ This skill gives the procedure, the general checks, and the report format.
 9. Compare the change with the REQ. Report missing requirements, extra work, and changed behavior.
 10. Check the repository documents with the `docs-repository` skill's `references/review.md`. Run its checker with `--since` and the base branch.
 11. Report the findings with [references/findings.md](references/findings.md).
-12. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`.
+12. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`. Security-sensitive functions include authentication, permissions, payments, and data deletion.
 
 ## Verify a fix
 

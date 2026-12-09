@@ -16,6 +16,7 @@ A reference does not prove that its source was consulted when the original rule 
 - [Documentation Standards](#documentation-standards)
 - [Agent Skills](#agent-skills)
 - [Agent harness and enforcement](#agent-harness-and-enforcement)
+- [AI review in CI](#ai-review-in-ci)
 
 ## How to use this file
 
@@ -330,6 +331,20 @@ The email support facts change as email apps change. Check Can I Email before a 
 - [LogRocket, "Build a Claude Code harness with hooks and tests"](https://blog.logrocket.com/build-claude-code-harness-hooks-and-tests/)
 - [Claude Code hooks reference](https://code.claude.com/docs/en/hooks)
 - [Claude Code permission rules](https://code.claude.com/docs/en/permissions)
+
+## AI review in CI
+
+**Supports:** [`ci/references/ai-review.md`](../framework/skills/ci/references/ai-review.md), [`ci/assets/ai-review-instructions-template.md`](../framework/skills/ci/assets/ai-review-instructions-template.md), [`team-workflow/references/ci.md`](../framework/skills/team-workflow/references/ci.md), and step 12 of [`code-review`](../framework/skills/code-review/SKILL.md).
+
+- The Faction Group LLC, a video on AI review in pull requests. The owner supplied its advice in December 2026. It gave three steps. Add an AI reviewer to each pull request. Tell it to find production defects, not style. Stop the merge on its severe findings. The framework rules are rewritten, not copied.
+- [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
+- [Claude Code GitHub Action inputs and structured output](https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md)
+- [Claude Code GitHub Action security](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md)
+- [Claude Code Code Review](https://code.claude.com/docs/en/code-review)
+- [CodeRabbit path instructions](https://docs.coderabbit.ai/configuration/path-instructions)
+- [CodeRabbit request changes workflow](https://docs.coderabbit.ai/pr-reviews/request-changes-workflow)
+- [Sourcery code reviews](https://docs.sourcery.ai/Code-Review)
+- [GitHub about protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 
 ## Settings and operational lifecycle references
 

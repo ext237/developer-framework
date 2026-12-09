@@ -1,6 +1,6 @@
 ---
 name: ci
-description: Rules to write and change CI workflow files, such as GitHub Actions files in .github/workflows/. Covers triggers, permissions, secrets, pinned actions, caches, time limits, and the checks that block a merge. Use when a task adds or changes a CI workflow, a CI job fails because of the workflow, or a review includes a workflow file. To read CI results, use the team-workflow skill.
+description: Rules to write and change CI workflow files, such as GitHub Actions files in .github/workflows/. Covers triggers, permissions, secrets, pinned actions, caches, time limits, the checks that block a merge, and an AI reviewer for pull requests. Use when a task adds or changes a CI workflow, adds an AI code review to pull requests, a CI job fails because of the workflow, or a review includes a workflow file. To read CI results, use the team-workflow skill.
 license: MIT
 metadata:
   author: "Joe Lippeatt"
@@ -36,6 +36,17 @@ The examples use GitHub Actions. Apply the same rules to other CI services.
 1. Make each check a required status check in the branch protection rules, or in a ruleset.
 2. Push a change with a failing test. Confirm that the merge is blocked.
 3. When the platform cannot block the merge, write that in `AGENTS.md`.
+
+## AI review of pull requests
+
+An AI reviewer can read each pull request before the merge. Use it only when the owner selects it.
+
+1. Tell the reviewer to find business logic errors, injection, edge cases, and N+1 queries, not style.
+    Also tell it to mark each change to authentication, payments, or data deletion.
+2. Make the AI review a required status check. A Blocking finding fails the check. Major and Minor findings are comments.
+3. The AI review does not replace the `reviewer` agent or the owner's approval.
+
+[references/ai-review.md](references/ai-review.md) has the tool choices, the workflow, and the merge rule.
 
 ## Workflow shape
 
@@ -83,4 +94,5 @@ Report PASS, FAIL, or NOT RUN with a reason.
 | When the task involves | Read |
 | --- | --- |
 | Review a workflow file | [references/review.md](references/review.md) |
+| Add an AI reviewer to pull requests | [references/ai-review.md](references/ai-review.md), with [assets/ai-review-instructions-template.md](assets/ai-review-instructions-template.md) |
 | Read CI results | The `team-workflow` skill's `references/ci.md` |
