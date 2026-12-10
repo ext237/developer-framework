@@ -9,16 +9,20 @@
 Usage (Claude Code runs these commands from .claude/settings.json):
     hooks.py guard        PreToolUse for Edit, Write, MultiEdit, NotebookEdit, and Bash
     hooks.py after-edit   PostToolUse for Edit, Write, MultiEdit, and NotebookEdit
+    hooks.py after-read   PostToolUse for Read and Bash
     hooks.py stop-gate    Stop and SubagentStop
 
 Claude Code sends the hook input as JSON on standard input.
 
 guard       Blocks an edit outside the project, an edit to a secrets file, an edit to the
-            framework files, and an edit that the role agent does not own. Blocks "git push"
-            in a Bash command, and the unslop-anything installer. Exit 2 blocks the tool call, and the reason
-            goes to the agent.
+            framework files, and an edit that the role agent does not own. Blocks an edit to an
+            interface file until the agent read the project's pattern register ("read_first" in
+            checks.json). Blocks "git push" in a Bash command, and the unslop-anything installer.
+            Exit 2 blocks the tool call, and the reason goes to the agent.
 after-edit  Records each changed file for the stop gate. Then runs the formatter for the file,
             when the project has that formatter. This hook cannot undo an edit.
+after-read  Records each "read_first" file that the agent read, with the Read tool or in a Bash
+            command, for the guard.
 stop-gate   Runs the fast checks (lint and the skill checkers) on the files that the agent
             changed. A failure blocks the stop one time, so that the agent fixes it. When the
             checks fail again, the agent can stop, and the result is "needs-review".
@@ -75,7 +79,7 @@ def load_rules(project: Path) -> dict:
             override = json.loads(local.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             override = {}
-        for key in ("qa_tests", "security_tests", "developer_tests"):
+        for key in ("qa_tests", "security_tests", "developer_tests", "ui_files"):
             if isinstance(override.get(key), list):
                 rules["paths"][key] = override[key]
     return rules
@@ -205,10 +209,24 @@ def guard(event: dict) -> int:
         if allowed_outside(path, event):
             return 0
         return block(f"{path} is outside the project folder. Work only in {project}.")
-    problem = edit_problem(relative, role, load_rules(project))
+    rules = load_rules(project)
+    problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules)
     if problem:
         return block(f"Blocked: {relative} ({role}). {problem}")
     return 0
+
+
+# Return the reason to block an edit until the agent reads a file, or "" to allow it.
+def read_first_problem(project: Path, relative: str, event: dict, rules: dict) -> str:
+    """A "read_first" rule applies only when the project has the file to read. An edit to that file is always allowed."""
+    done = recorded_reads(project, event)
+    for rule in rules.get("read_first", []):
+        source = rule.get("read", "")
+        if not source or relative == source or source in done or not (project / source).is_file():
+            continue
+        if matches(relative, expand(rule.get("files", []), rules["paths"])):
+            return rule.get("reason", f"Read {source} first.")
+    return ""
 
 
 # Send the reason to the agent, and block the tool call or the stop.
@@ -222,6 +240,39 @@ def changes_file(project: Path, event: dict) -> Path:
     session = re.sub(r"[^A-Za-z0-9_-]", "_", event.get("session_id") or "session")
     agent = re.sub(r"[^A-Za-z0-9_-]", "_", event.get("agent_id") or "main")
     return project / STATE / session / f"{agent}.txt"
+
+
+# Return the state file that lists the "read_first" files that one agent read in one session.
+def reads_file(project: Path, event: dict) -> Path:
+    """The suffix is not ".txt", so that the stop gate does not read it as a list of changed files."""
+    return changes_file(project, event).with_suffix(".reads")
+
+
+# Return the "read_first" files that the agent read in this session.
+def recorded_reads(project: Path, event: dict) -> set[str]:
+    record = reads_file(project, event)
+    return set(record.read_text(encoding="utf-8").split("\n")) - {""} if record.is_file() else set()
+
+
+# The PostToolUse hook for Read and Bash: record each "read_first" file that the agent read.
+def after_read(event: dict) -> int:
+    """A Bash command counts as a read when it names the file. This hook never blocks."""
+    project = project_root(event)
+    data = event.get("tool_input") or {}
+    sources = [rule.get("read", "") for rule in load_rules(project).get("read_first", [])]
+    if event.get("tool_name") == "Read":
+        path = data.get("file_path")
+        relative = project_path(project, path, event.get("cwd", "")) if path else None
+        found = [source for source in sources if source and source == relative]
+    else:
+        command = str(data.get("command", ""))
+        found = [source for source in sources if source and source in command]
+    if found:
+        record = reads_file(project, event)
+        record.parent.mkdir(parents=True, exist_ok=True)
+        with record.open("a", encoding="utf-8") as handle:
+            handle.write("".join(source + "\n" for source in found))
+    return 0
 
 
 # Return True when the project has each file and each program that the entry needs.
@@ -380,7 +431,7 @@ def stop_gate(event: dict) -> int:
 
 # Read the hook input, and run the hook that the first argument names.
 def main(arguments: list[str]) -> int:
-    hooks = {"guard": guard, "after-edit": after_edit, "stop-gate": stop_gate}
+    hooks = {"guard": guard, "after-edit": after_edit, "after-read": after_read, "stop-gate": stop_gate}
     if len(arguments) != 1 or arguments[0] not in hooks:
         print(f"usage: hooks.py {{{'|'.join(hooks)}}}", file=sys.stderr)
         return 1

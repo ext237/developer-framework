@@ -14,6 +14,7 @@ metadata:
 **Goal:** the user notices each message in time, understands it, and can act on it. No message interrupts more than it must, and no message disappears before the user can read it.
 
 The `html`, `css`, and `javascript` skills apply. Class names are examples. Use the project's recorded convention.
+This skill gives the types. The project's pattern register, `docs/project/patterns.md`, gives the implementation that each type uses. The `docs-project` skill has the rules.
 
 ## Choose the type
 
@@ -41,6 +42,7 @@ Use the weakest type that the user will notice in time.
 6. Show one message for one event. Do not repeat it as a toast, a banner, and a notice.
 7. Let each user choose which notifications they get. Record each choice in the settings register, with the `settings` skill.
 8. Keep motion short, and turn it off for users who ask for reduced motion. The `ui-motion` skill has the rules.
+9. Read `docs/project/patterns.md` first. Use the call of the entry for each message. When no entry exists, find the implementation in the code, or add a Provisional entry.
 
 ## Push notifications
 
@@ -52,6 +54,7 @@ Use the weakest type that the user will notice in time.
 ## Tests
 
 1. Run the tests in each component's reference file.
-2. Run the component test template in the `web-testing` skill.
-3. With a screen reader, check that each message is announced once, and that focus stays where the user left it.
-4. Check each component at 320 CSS pixels, at 200% zoom, and with reduced motion.
+2. Each message in the change uses the call of its entry in `docs/project/patterns.md`.
+3. Run the component test template in the `web-testing` skill.
+4. With a screen reader, check that each message is announced once, and that focus stays where the user left it.
+5. Check each component at 320 CSS pixels, at 200% zoom, and with reduced motion.

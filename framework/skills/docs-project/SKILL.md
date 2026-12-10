@@ -1,6 +1,6 @@
 ---
 name: docs-project
-description: Documents about how the product is built and why - the architecture document, components and their allowed dependencies, decision records, and design discussions that apply to more than one feature. Use before a change to the structure of the code, when choosing a framework, a service, a storage method, or a public contract, when recording a design discussion, or when reviewing these documents. Feature requirements use the docs-features skill.
+description: Documents about how the product is built and why - the architecture document, components and their allowed dependencies, decision records, the pattern register for interface behavior that repeats (feedback, notifications, confirmations), and design discussions that apply to more than one feature. Use before writing interface code that shows feedback or a notification, before a change to the structure of the code, when choosing a framework, a service, a storage method, or a public contract, when recording a design discussion, or when reviewing these documents. Feature requirements use the docs-features skill.
 license: MIT
 metadata:
   author: "Joe Lippeatt"
@@ -19,6 +19,7 @@ metadata:
 docs/project/
     architecture.md                    The components, how they connect, and the allowed dependencies.
     settings.md                        The settings register. The settings skill controls it.
+    patterns.md                        The pattern register: one implementation for each interface behavior that repeats.
     decisions/
         JAMES-ADR-001-use-postgres.md  One decision for each file. ADR: architecture decision record.
     design/
@@ -39,10 +40,14 @@ docs/project/
 6. A decision does not change a requirement. Change the requirement with the `docs-features` skill.
 7. A design discussion is not authority. Record its result as a decision or a requirement change.
 8. Write all project documents with the `asd-ste100` skill.
+9. Read `patterns.md` before you write interface code. Use the entry for each behavior that repeats. When no entry exists, follow [references/patterns.md](references/patterns.md).
+10. An agent never sets a pattern entry to Accepted. Only the owner accepts an entry.
 
-Add this line to the project's `AGENTS.md`:
+Add these lines to the project's `AGENTS.md`:
 
 > Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
+>
+> Read `docs/project/patterns.md` before you write or change interface code.
 
 ## Read more only when needed
 
@@ -50,5 +55,6 @@ Add this line to the project's `AGENTS.md`:
 | --- | --- | --- |
 | The architecture document, components, allowed dependencies | [references/architecture.md](references/architecture.md) | [assets/architecture-template.md](assets/architecture-template.md) |
 | Decision records | [references/decisions.md](references/decisions.md) | [assets/decision-template.md](assets/decision-template.md) |
+| The pattern register: feedback, notifications, and other interface behavior that repeats | [references/patterns.md](references/patterns.md) | [assets/patterns-template.md](assets/patterns-template.md) |
 | Design discussion notes | [references/design.md](references/design.md) | [assets/design-notes-template.md](assets/design-notes-template.md) |
 | Reviewing project documents | [references/review.md](references/review.md) | |

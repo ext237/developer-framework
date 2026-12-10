@@ -49,6 +49,10 @@ Start from the color, elevation, and layer tokens in the `css` skill's `assets/t
 12. When a design rule conflicts with an accessibility rule, the accessibility rule wins.
 13. Give each effect a job: it tells the user what is happening, where they are, or what they can do. Remove an effect with no job. The patterns to avoid are in [references/smells.md](references/smells.md).
 14. Write the interface text for the user. Do not show library names, internal state names, or IDs without a user reason.
+15. Give feedback for each user action at once. The control shows its pressed or busy state before the result arrives.
+    Then show the result, or the progress of a long action. Announce the result to screen readers.
+16. Use the project's pattern register, `docs/project/patterns.md`, for each feedback, notification, and interaction that occurs more than one time.
+    The `docs-project` skill's [patterns reference](../docs-project/references/patterns.md) gives the rules.
 
 ## Tests
 
@@ -60,3 +64,5 @@ Start from the color, elevation, and layer tokens in the `css` skill's `assets/t
 6. Compare the screen with one other screen in the product. The same parts look the same.
 7. Run the checks in each reference file that the screen uses.
 8. Run the checks in [references/smells.md](references/smells.md).
+9. Select each control that changes data or state. A visible change shows at once, and a screen reader announces the result.
+10. Compare each feedback and notification with `docs/project/patterns.md`. Each one uses the function or component that its entry names.

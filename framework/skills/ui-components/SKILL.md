@@ -17,6 +17,7 @@ Each component has a reference file with the rules, and an `assets/<component>/`
 The components use the `html`, `css`, and `javascript` skills. Those rules apply to each component.
 For visual design, motion, navigation, charts, and hierarchies, use the `ui-design`, `ui-motion`, `ui-navigation`, `ui-charts`, and `ui-hierarchy` skills.
 For toasts, page banners, and the notification bell, use the `ui-notifications` skill.
+Before you copy a component, read the project's pattern register, `docs/project/patterns.md`. When the project already has an entry for the behavior, use that entry. The `docs-project` skill has the rules.
 
 ## Components
 

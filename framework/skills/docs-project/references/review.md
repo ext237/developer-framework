@@ -11,4 +11,6 @@ Report each finding with the file, the heading, and the fix.
 - Each decision record has at least two options, its effects, and the way to go back.
 - Each Agreed result in design notes links to a decision record or a requirement change.
 - Diagrams are text, such as Mermaid, not images only.
+- Each new interface behavior that repeats has a pattern entry, and the code uses the call of the entry. See [patterns.md](patterns.md).
+- No agent set a pattern entry to Accepted. Each Provisional and Conflict entry has its test steps.
 - The writing follows the `asd-ste100` skill.

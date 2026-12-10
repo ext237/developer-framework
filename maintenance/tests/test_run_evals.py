@@ -141,6 +141,19 @@ class SessionTest(unittest.TestCase):
         self.assertIn("stuck", error)
 
 
+class ReadFilesTest(unittest.TestCase):
+    """The runner counts a project file as read from a Read call or a command that names it, not from an edit."""
+
+    def test_read_call_and_command_count(self) -> None:
+        path = "docs/project/patterns.md"
+        self.assertEqual(RUNNER.read_files(claude_event("Read", {"file_path": f"/tmp/p/{path}"}), [path]), {path})
+        self.assertEqual(RUNNER.read_files(claude_event("Bash", {"command": f"cat {path}"}), [path]), {path})
+
+    def test_edit_of_the_file_does_not_count(self) -> None:
+        path = "docs/project/patterns.md"
+        self.assertEqual(RUNNER.read_files(claude_event("Write", {"file_path": path, "content": "x"}), [path]), set())
+
+
 class CostControlTest(unittest.TestCase):
     """The runner stops a session early when the rest of the session cannot change the result."""
 
@@ -151,6 +164,14 @@ class CostControlTest(unittest.TestCase):
     def test_stops_at_hand_off(self) -> None:
         stop = RUNNER.stop_test({"expect": ["code-review"]}, Path("."))
         self.assertTrue(stop(claude_event("Agent", {"subagent_type": "reviewer"})))
+
+    def test_case_with_expected_reads_does_not_stop_at_hand_off(self) -> None:
+        stop = RUNNER.stop_test({"expect": ["ui-notifications"], "expect_reads": ["docs/project/patterns.md"]}, Path("."))
+        hand_off = claude_event("Agent", {"subagent_type": "developer"})
+        self.assertFalse(stop(hand_off))
+        read = claude_event("Read", {"file_path": "docs/project/patterns.md"})
+        skill = claude_event("Skill", {"skill": "ui-notifications"})
+        self.assertTrue(stop("\n".join([hand_off, read, skill])))
 
     def test_forbid_case_runs_until_the_call_limit(self) -> None:
         stop = RUNNER.stop_test({"expect": [], "forbid": ["code-design"]}, Path("."))
@@ -247,6 +268,9 @@ class BuildProjectTest(unittest.TestCase):
             self.assertEqual(RUNNER.check_setup(folder, cases, {}), [])
             problems = RUNNER.check_setup(folder, [{"id": "X01", "expect": ["swift"]}], {})
             self.assertIn("X01: skill swift is not installed", "\n".join(problems))
+            problems = RUNNER.check_setup(folder, [{"id": "X02", "expect": [], "expect_reads": ["docs/missing.md"], "severity": 5}], {})
+            self.assertIn("X02: docs/missing.md is not in the project", "\n".join(problems))
+            self.assertIn("X02: severity must be 1, 2, 3, or 4", "\n".join(problems))
         finally:
             shutil.rmtree(folder)
 
