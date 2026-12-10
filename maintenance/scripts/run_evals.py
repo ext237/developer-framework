@@ -38,7 +38,8 @@ description or an agent file. Never run this script in CI.
 
 Cost controls:
 - A session stops as soon as each expected skill has loaded and each expected file was read, or a
-  hand-off to a role agent starts. A case with expected reads does not stop at a hand-off.
+  hand-off to a role agent starts. The main session must read each expected file before a hand-off,
+  because the AGENTS template tells the coordinator to read the pattern register for interface work.
   The case tests which skills load, not the finished work.
 - A session stops after 8 tool calls. An agent chooses its skills before that.
 - The script stops a session with SIGINT, as Ctrl-C does, so Claude Code still reports the session's cost.
@@ -182,7 +183,8 @@ def loaded_skills(events: str, folder: Path | None = None) -> set[str]:
 
 # Find the expected project files that one session read.
 def read_files(events: str, expected: list[str]) -> set[str]:
-    """A Read call, or a shell command that names the file, counts as a read. An edit of the file does not count."""
+    """A Read call, or a shell command that names the file, counts as a read.
+    An edit of the file does not count. A command that writes to the file with ">" or ">>" does not count."""
     found: set[str] = set()
     for line in events.splitlines():
         for call in tool_calls(parse(line)):
@@ -193,7 +195,7 @@ def read_files(events: str, expected: list[str]) -> set[str]:
                 text = str(data.get("command", ""))
             else:
                 continue
-            found.update(path for path in expected if path in text)
+            found.update(path for path in expected if path in text and not re.search(r">>?\s*\S*" + re.escape(path), text))
     return found
 
 
@@ -309,8 +311,9 @@ def run_once(runtime: str, program: str, case: dict, folder: Path, log: Path) ->
 # Return the test that stops a session early, when the rest of the session cannot change the result.
 def stop_test(case: dict, folder: Path):
     """Stops after MAX_TOOL_CALLS tool calls. A case without forbidden skills or a file check also stops
-    when each expected skill has loaded and each expected file was read. A case without expected reads
-    also stops when a hand-off to a role agent starts."""
+    when each expected skill has loaded and each expected file was read, or when a hand-off to a role
+    agent starts. A read must come before the hand-off, so the result does not depend on whether the
+    session's events include the tool calls of the role agent."""
     def stop(events: str) -> bool:
         calls = [call for line in events.splitlines() for call in tool_calls(parse(line))]
         if len(calls) >= MAX_TOOL_CALLS:
@@ -319,7 +322,7 @@ def stop_test(case: dict, folder: Path):
             return False
         handed_off = any(call.get("name") in ("Agent", "Task") for call in calls)
         expected, reads = case.get("expect", []), case.get("expect_reads", [])
-        if handed_off and not reads:
+        if handed_off:
             return True
         done_reading = set(reads) <= read_files(events, reads)
         return bool(expected or reads) and done_reading and set(expected) <= loaded_skills(events, folder)
@@ -412,7 +415,8 @@ def check_setup(folder: Path, cases: list[dict], runtimes: dict[str, str]) -> li
         for path in case.get("expect_reads", []):
             if not (folder / path).is_file():
                 problems.append(f"{case['id']}: {path} is not in the project; add it to maintenance/test-project/")
-        if case.get("severity", DEFAULT_SEVERITY) not in (1, 2, 3, 4):
+        severity = case.get("severity", DEFAULT_SEVERITY)
+        if type(severity) is not int or severity not in (1, 2, 3, 4):
             problems.append(f"{case['id']}: severity must be 1, 2, 3, or 4")
 
     # Each case with a role agent has the agent file, and each program starts.

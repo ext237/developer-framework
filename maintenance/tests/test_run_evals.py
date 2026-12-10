@@ -152,6 +152,7 @@ class ReadFilesTest(unittest.TestCase):
     def test_edit_of_the_file_does_not_count(self) -> None:
         path = "docs/project/patterns.md"
         self.assertEqual(RUNNER.read_files(claude_event("Write", {"file_path": path, "content": "x"}), [path]), set())
+        self.assertEqual(RUNNER.read_files(claude_event("Bash", {"command": f"echo x > {path}"}), [path]), set())
 
 
 class CostControlTest(unittest.TestCase):
@@ -165,13 +166,13 @@ class CostControlTest(unittest.TestCase):
         stop = RUNNER.stop_test({"expect": ["code-review"]}, Path("."))
         self.assertTrue(stop(claude_event("Agent", {"subagent_type": "reviewer"})))
 
-    def test_case_with_expected_reads_does_not_stop_at_hand_off(self) -> None:
+    def test_case_with_expected_reads_waits_for_the_read(self) -> None:
         stop = RUNNER.stop_test({"expect": ["ui-notifications"], "expect_reads": ["docs/project/patterns.md"]}, Path("."))
-        hand_off = claude_event("Agent", {"subagent_type": "developer"})
-        self.assertFalse(stop(hand_off))
-        read = claude_event("Read", {"file_path": "docs/project/patterns.md"})
         skill = claude_event("Skill", {"skill": "ui-notifications"})
-        self.assertTrue(stop("\n".join([hand_off, read, skill])))
+        self.assertFalse(stop(skill))
+        read = claude_event("Read", {"file_path": "docs/project/patterns.md"})
+        self.assertTrue(stop("\n".join([skill, read])))
+        self.assertTrue(stop(claude_event("Agent", {"subagent_type": "developer"})))
 
     def test_forbid_case_runs_until_the_call_limit(self) -> None:
         stop = RUNNER.stop_test({"expect": [], "forbid": ["code-design"]}, Path("."))
@@ -268,7 +269,7 @@ class BuildProjectTest(unittest.TestCase):
             self.assertEqual(RUNNER.check_setup(folder, cases, {}), [])
             problems = RUNNER.check_setup(folder, [{"id": "X01", "expect": ["swift"]}], {})
             self.assertIn("X01: skill swift is not installed", "\n".join(problems))
-            problems = RUNNER.check_setup(folder, [{"id": "X02", "expect": [], "expect_reads": ["docs/missing.md"], "severity": 5}], {})
+            problems = RUNNER.check_setup(folder, [{"id": "X02", "expect": [], "expect_reads": ["docs/missing.md"], "severity": True}], {})
             self.assertIn("X02: docs/missing.md is not in the project", "\n".join(problems))
             self.assertIn("X02: severity must be 1, 2, 3, or 4", "\n".join(problems))
         finally:

@@ -20,7 +20,7 @@ Apply each check that fits the change. Technology skills add their own checks in
 - The code says what happens for wrong, missing, denied, out-of-date, and repeated input. No failed operation reports success.
 - Writes that must succeed together are in one transaction. An operation that can be sent twice is safe to repeat.
 - The change adds no second system for permissions, logging, settings, scheduled jobs, notifications, or interface components.
-- Each feedback, notification, and repeated interaction uses the call of its entry in `docs/project/patterns.md`. A new behavior has a Found, Provisional, or Conflict entry in the same change. The `docs-project` skill has the rules.
+- When the project has `docs/project/patterns.md`: each feedback, notification, and repeated interaction uses the call of its entry. A new behavior has a Found, Provisional, or Conflict entry in the same change. The `docs-project` skill has the rules.
 - New files and folders follow the `code-design` files rules. No generated file was edited by hand. No unrelated file was moved, renamed, or reformatted.
 - The formatter and the linter ran in check mode with the repository settings. No warning was turned off without a reason.
 - Each class, module, and file has one job. A file that collected a second job is a finding, whatever its length.

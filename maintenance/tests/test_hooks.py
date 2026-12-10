@@ -172,6 +172,28 @@ class HookTest(unittest.TestCase):
         self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": "cat docs/project/patterns.md"}})
         self.assertEqual(self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})[0], 0)
 
+    def test_only_a_read_program_in_bash_counts_as_a_read(self) -> None:
+        self.add_pattern_register()
+        edit = {"tool_name": "Write", "tool_input": {"file_path": "web/index.html"}}
+        for command in ("ls docs/project/patterns.md", 'grep -r "docs/project/patterns.md" .',
+                        "cat > docs/project/patterns.md <<EOF\nx\nEOF"):
+            self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": command}, "agent_id": "a1"})
+            self.assertEqual(self.hook("guard", {**edit, "agent_id": "a1"})[0], 2, command)
+        self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": "cd docs/project && cat patterns.md"}, "agent_id": "a2"})
+        self.assertEqual(self.hook("guard", {**edit, "agent_id": "a2"})[0], 0)
+
+    def test_agent_that_writes_the_pattern_register_can_edit_interface_files(self) -> None:
+        self.add_pattern_register()
+        write = {"tool_name": "Write", "tool_input": {"file_path": "docs/project/patterns.md"}, "agent_id": "a1"}
+        self.assertEqual(self.hook("after-edit", write)[0], 0)
+        self.assertEqual(self.hook("guard", {"tool_name": "Write", "tool_input": {"file_path": "web/index.html"}, "agent_id": "a1"})[0], 0)
+
+    def test_test_files_and_records_do_not_need_the_pattern_register(self) -> None:
+        self.add_pattern_register()
+        self.assertEqual(self.edit("tests/fixtures/page.html", "qa"), 0)
+        self.assertEqual(self.edit("tests/e2e/page.html", "qa"), 0)
+        self.assertEqual(self.edit("web/page.html", "developer"), 2)
+
     def test_project_interface_files_replace_the_defaults(self) -> None:
         self.add_pattern_register()
         (self.project / ".agents").mkdir()

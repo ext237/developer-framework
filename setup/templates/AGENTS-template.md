@@ -44,6 +44,7 @@ The main session is the coordinator. Use the `team-workflow` skill.
 
 1. Give coding to the `developer` agent, reviews to `reviewer`, tests to `qa`, and security work to `security`.
 2. Give each agent one handoff with all the facts. Use the template in the `team-workflow` skill.
+   For interface work, read `docs/project/patterns.md` first, when it exists. Name the entries that the work uses in the handoff.
 3. Give each review to the `reviewer` agent, also when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
 4. Check each hand-back against the files and the test results, then report to the owner.
 
@@ -51,14 +52,14 @@ The main session is the coordinator. Use the `team-workflow` skill.
 
 - Feature documents are in `docs/features/<ID>-<description>/`. Read the REQ file first. Do not build from a Draft REQ.
 - Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
-- Read `docs/project/patterns.md` before you write or change interface code. Use the entry for each feedback, notification, and repeated interaction. When no entry exists, follow the `docs-project` skill's `references/patterns.md`. Never set an entry to Accepted.
+- When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. Use the entry for each feedback, notification, and repeated interaction. When no entry exists, follow that skill's `references/patterns.md`. Never set an entry to Accepted.
 - Before each commit, update the repository documents for the change. Use the table in the `docs-repository` skill. Tell the owner which documents changed, or why none needed a change. This applies to each commit, also when the owner wrote the code.
 
 ## Finishing
 
 - Before you hand back or report work, run your checks. Run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Report each check to the owner or the coordinator: PASS, FAIL with the reason, or NOT RUN with the reason.
 - When a checker finds a problem in a file that you did not change, do not change that file. Report the problem to the owner, and ask what to do.
-- List each pattern entry that you added or changed, with its ID and its status.
+- List each pattern entry that you added or changed in `docs/project/patterns.md`, with its ID and its status.
 - Use the `definition-of-done` skill before you say a task is done.
 - Write test run records in `.agents/runs/`.
 - In Claude Code, hooks can block an edit or a stop. Read the reason. Do not try a different command to get past a block. When a stop check fails, fix the failures in the files that you changed, or report each one as FAIL.

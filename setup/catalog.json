@@ -37,7 +37,7 @@
             "swiftui": ["swiftui", "swift"]
         },
         "interfaces": {
-            "web": ["html", "css", "javascript", "ui-design", "ui-components", "ui-notifications", "ui-navigation", "ui-motion", "web-testing"],
+            "web": ["html", "css", "javascript", "ui-design", "ui-components", "ui-notifications", "ui-navigation", "ui-motion", "web-testing", "docs-project"],
             "cli": ["cli"],
             "http-api": ["http-api"],
             "apple-app": ["apple-apps", "swift"],

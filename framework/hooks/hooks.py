@@ -21,8 +21,9 @@ guard       Blocks an edit outside the project, an edit to a secrets file, an ed
             Exit 2 blocks the tool call, and the reason goes to the agent.
 after-edit  Records each changed file for the stop gate. Then runs the formatter for the file,
             when the project has that formatter. This hook cannot undo an edit.
-after-read  Records each "read_first" file that the agent read, with the Read tool or in a Bash
-            command, for the guard.
+after-read  Records each "read_first" file that the agent read, with the Read tool or with a read
+            program in a Bash command, for the guard. after-edit records a "read_first" file
+            that the agent wrote, because the agent knows its content.
 stop-gate   Runs the fast checks (lint and the skill checkers) on the files that the agent
             changed. A failure blocks the stop one time, so that the agent fixes it. When the
             checks fail again, the agent can stop, and the result is "needs-review".
@@ -58,6 +59,7 @@ STATE = ".claude/hooks/state"
 PROJECT_RULES = ".agents/hooks.json"
 SKILL_FOLDERS = (".agents/skills", ".claude/skills")
 EDIT_TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
+READ_PROGRAMS = ("cat", "head", "tail", "less", "more", "sed", "awk", "grep", "egrep", "rg", "bat", "nl")
 OUTPUT_LINES = 40
 
 # Stop check commands from installing or syncing packages as a side effect. The preflight script does the same.
@@ -218,13 +220,17 @@ def guard(event: dict) -> int:
 
 # Return the reason to block an edit until the agent reads a file, or "" to allow it.
 def read_first_problem(project: Path, relative: str, event: dict, rules: dict) -> str:
-    """A "read_first" rule applies only when the project has the file to read. An edit to that file is always allowed."""
+    """A "read_first" rule applies only when the project has the file to read. An edit to that file is always allowed.
+    Test files and records are not interface code, so the "except" groups are always allowed."""
     done = recorded_reads(project, event)
+    groups = rules["paths"]
     for rule in rules.get("read_first", []):
         source = rule.get("read", "")
         if not source or relative == source or source in done or not (project / source).is_file():
             continue
-        if matches(relative, expand(rule.get("files", []), rules["paths"])):
+        if matches(relative, expand(rule.get("except", []), groups)):
+            continue
+        if matches(relative, expand(rule.get("files", []), groups)):
             return rule.get("reason", f"Read {source} first.")
     return ""
 
@@ -254,9 +260,55 @@ def recorded_reads(project: Path, event: dict) -> set[str]:
     return set(record.read_text(encoding="utf-8").split("\n")) - {""} if record.is_file() else set()
 
 
+# Record "read_first" files in the reads file of the agent.
+def record_reads(project: Path, event: dict, found: list[str]) -> None:
+    if found:
+        record = reads_file(project, event)
+        record.parent.mkdir(parents=True, exist_ok=True)
+        with record.open("a", encoding="utf-8") as handle:
+            handle.write("".join(source + "\n" for source in found))
+
+
+# Return the project files that a Bash command reads with a read program, such as "cat" or "grep".
+def files_read_by_command(project: Path, command: str, cwd: str) -> set[str]:
+    """Follows "cd" in the same command. Skips redirect targets. For grep and rg, the first operand is the pattern."""
+    found: set[str] = set()
+    folder = cwd or str(project)
+    for segment in re.split(r"&&|\|\||[;|\n]", command):
+        try:
+            words = shlex.split(segment)
+        except ValueError:
+            continue
+        while words and "=" in words[0] and not words[0].startswith("-"):
+            words = words[1:]
+        if not words:
+            continue
+        program = os.path.basename(words[0])
+        if program == "cd" and len(words) > 1:
+            folder = os.path.join(folder, os.path.expanduser(words[1]))
+            continue
+        if program not in READ_PROGRAMS:
+            continue
+        operands, skip_next = [], False
+        for word in words[1:]:
+            if skip_next:
+                skip_next = False
+            elif word in (">", ">>", "<", "<<", "2>"):
+                skip_next = True
+            elif not word.startswith(("-", ">", "<", "2>")):
+                operands.append(word)
+        if program in ("grep", "rg", "egrep") and operands:
+            operands = operands[1:]
+        for operand in operands:
+            relative = project_path(project, operand, folder)
+            if relative is not None:
+                found.add(relative)
+    return found
+
+
 # The PostToolUse hook for Read and Bash: record each "read_first" file that the agent read.
 def after_read(event: dict) -> int:
-    """A Bash command counts as a read when it names the file. This hook never blocks."""
+    """A Bash command counts as a read only when a read program, such as "cat", opens the file. This hook never blocks."""
     project = project_root(event)
     data = event.get("tool_input") or {}
     sources = [rule.get("read", "") for rule in load_rules(project).get("read_first", [])]
@@ -265,13 +317,9 @@ def after_read(event: dict) -> int:
         relative = project_path(project, path, event.get("cwd", "")) if path else None
         found = [source for source in sources if source and source == relative]
     else:
-        command = str(data.get("command", ""))
-        found = [source for source in sources if source and source in command]
-    if found:
-        record = reads_file(project, event)
-        record.parent.mkdir(parents=True, exist_ok=True)
-        with record.open("a", encoding="utf-8") as handle:
-            handle.write("".join(source + "\n" for source in found))
+        read = files_read_by_command(project, str(data.get("command", "")), event.get("cwd", ""))
+        found = [source for source in sources if source and source in read]
+    record_reads(project, event, found)
     return 0
 
 
@@ -323,6 +371,7 @@ def after_edit(event: dict) -> int:
     with record.open("a", encoding="utf-8") as handle:
         handle.write(relative + "\n")
     rules = load_rules(project)
+    record_reads(project, event, [rule["read"] for rule in rules.get("read_first", []) if rule.get("read") == relative])
     for formatter in rules.get("formatters", []):
         if not has_skill(project, formatter["skill"]) or not matches(relative, formatter["files"]):
             continue

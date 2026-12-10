@@ -7,7 +7,7 @@ The rules are in the `docs-project` skill's `references/patterns.md`. Agents rea
 
 | ID | Behavior | Status | Call |
 | --- | --- | --- | --- |
-| JAMES-P01 | The result of a record save | Provisional | `notify.saved(name)`, `notify.saveFailed(reason)` |
+| JAMES-P01 | The result of a record save | Provisional | `notify.saving(button)`, `notify.saved(name)`, `notify.saveFailed(reason)` |
 
 ## JAMES-P01: The result of a record save
 
@@ -17,10 +17,10 @@ The rules are in the `docs-project` skill's `references/patterns.md`. Agents rea
 | Field | Value |
 | --- | --- |
 | Need | The user saves one record and must know the result. |
-| Call | `notify.saved(name)` and `notify.saveFailed(reason)` in `src/ui/notify.js` |
+| Call | `notify.saving(button)` when the save starts. Then `notify.saved(name)` or `notify.saveFailed(reason)`, which also end the busy state. All in `src/ui/notify.js` |
 | Behavior | Success: a toast at the top right of the window, with the text "[name] saved". It closes after 6 seconds. A polite live region announces it. |
 | Failure | A notice box above the form, with the text "Record not saved: [reason]" and the next step. It stays until the user fixes the problem. Never a toast only. |
-| Feedback before the result | The Save button shows its busy state at once, and the form cannot send a second time. |
+| Feedback before the result | `notify.saving(button)` shows the busy state of the Save button at once. The form cannot send a second time. |
 | Based on | The `ui-notifications` skill: a toast for the result of the user's own action, and a notice box for an error that stops the work. |
 | Do not | Use `alert()`, add toast markup in a screen, or add a second toast library. |
 | Exceptions | None. |

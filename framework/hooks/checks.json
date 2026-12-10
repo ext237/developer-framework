@@ -1,5 +1,5 @@
 {
-    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. read_first: an edit to these files is blocked until the agent reads the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
+    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
     "paths": {
         "framework": [".claude/hooks/**", ".claude/settings.json", ".claude/settings.local.json", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/skills/**", ".agents/agents/**", ".agents/hooks.json"],
         "secrets": [".env", ".env.local", ".env.*.local", ".env.production", ".env.staging", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa", "id_ed25519"],
@@ -36,6 +36,7 @@
     "read_first": [
         {
             "files": ["@ui_files"],
+            "except": ["@records", "@developer_tests", "@qa_tests", "@security_tests"],
             "read": "docs/project/patterns.md",
             "reason": "Read docs/project/patterns.md before you change interface code. Use the entry for each feedback, notification, and repeated interaction. The docs-project skill's references/patterns.md has the rules."
         }
