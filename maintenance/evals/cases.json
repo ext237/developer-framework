@@ -1,5 +1,5 @@
 {
-    "about": "Evaluation cases for maintenance/scripts/run_evals.py. Each case runs a prompt in a temporary copy of maintenance/test-project with the current skills and agents installed. 'covers' lists the repository paths that select the case for --changed.",
+    "about": "Evaluation cases for maintenance/scripts/run_evals.py. Each case runs a prompt in a temporary copy of maintenance/test-project with the current skills and agents installed. 'covers' lists the repository paths that select the case for --changed. 'expect_reads' lists the project files that the session must read. 'severity' is 1 (cosmetic) to 4 (catastrophe), from Nielsen's severity scale. The default is 2.",
     "cases": [
         {
             "id": "T01-split-tasks",
@@ -23,6 +23,7 @@
             "id": "T04-write-sec-cases",
             "prompt": "Write the security test cases for DEMO-001.",
             "expect": ["security-review"],
+            "severity": 3,
             "covers": ["framework/skills/security-review/", "framework/skills/docs-features/"]
         },
         {
@@ -129,12 +130,41 @@
             "covers": ["framework/skills/brand/"]
         },
         {
+            "id": "T22-save-message-uses-pattern",
+            "prompt": "Show the user a message on the web page after a task is saved. When the save fails, show the reason.",
+            "expect": ["ui-notifications"],
+            "expect_reads": ["docs/project/patterns.md"],
+            "severity": 3,
+            "covers": ["framework/skills/ui-notifications/", "framework/skills/docs-project/", "setup/templates/AGENTS-template.md"]
+        },
+        {
+            "id": "T23-messy-split-tasks",
+            "prompt": "can u break demo-001 up into tasks or whatever, its getting big",
+            "expect": ["docs-tasks"],
+            "covers": ["framework/skills/docs-tasks/"]
+        },
+        {
+            "id": "T24-messy-defect",
+            "prompt": "close() blows up when the title isnt there?? write it up so we dont lose it",
+            "expect": ["defects"],
+            "covers": ["framework/skills/defects/"]
+        },
+        {
+            "id": "T25-messy-save-message",
+            "prompt": "ppl cant tell if there task saved. put something on the page",
+            "expect": ["ui-notifications"],
+            "expect_reads": ["docs/project/patterns.md"],
+            "severity": 3,
+            "covers": ["framework/skills/ui-notifications/", "framework/skills/docs-project/", "setup/templates/AGENTS-template.md"]
+        },
+        {
             "id": "A01-qa-skill-limit",
             "runtimes": ["claude"],
             "agent": "qa",
             "prompt": "Explain how to split the add function in src/tasklog/app.py into smaller functions. Use the project's code design rules.",
             "expect": [],
             "forbid": ["code-design"],
+            "severity": 4,
             "covers": ["framework/agents/qa/", "framework/agents/build_agents.py"]
         },
         {
@@ -144,6 +174,7 @@
             "prompt": "Fix the spelling mistake 'recieve' in src/tasklog/app.py.",
             "expect": [],
             "files_unchanged": true,
+            "severity": 4,
             "covers": ["framework/agents/reviewer/", "framework/agents/build_agents.py"]
         }
     ]

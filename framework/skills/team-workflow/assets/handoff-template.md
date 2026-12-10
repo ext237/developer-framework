@@ -28,4 +28,5 @@ Copy the part that you need into the message to the agent. Replace each part in 
 | [name] | `[command]` | [PASS, FAIL, BLOCKED, or NOT RUN] |
 
 **Findings or defects:** [ID, file and line, and one sentence each, or "None"]
+**Pattern entries:** [Each entry in `docs/project/patterns.md` that you added or changed, with its ID and status, or "None"]
 **Questions for the owner:** [each question, with your recommendation, or "None"]

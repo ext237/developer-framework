@@ -12,7 +12,12 @@ Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
 3. Describe the flow as numbered steps: what the user does and what the screen shows.
 4. Describe every state of each screen: empty, loading, normal, error, and no permission.
 5. Give the exact text for buttons, labels, and error messages when the wording matters.
-6. Put mockups and images in the feature folder. Link to them. Give each image a text description.
-7. Write accessibility notes for each screen: focus order, keyboard actions, and names for icon-only controls.
-8. Put each accessibility need that must be tested in the REQ as a requirement, so QA covers it.
-9. A UX item is a description. A requirement in the REQ controls when the two conflict.
+6. For each control that changes data or state, write its interaction in four parts:
+    - **Trigger:** the user action, or the system event, that starts it.
+    - **Rules:** what changes, and in which order.
+    - **Feedback:** what the user sees, hears, or feels. Name the entry in `docs/project/patterns.md` that it uses.
+    - **Loops and modes:** how it changes after the first use, over time, or in a different state, such as offline.
+7. Put mockups and images in the feature folder. Link to them. Give each image a text description.
+8. Write accessibility notes for each screen: focus order, keyboard actions, and names for icon-only controls.
+9. Put each accessibility need that must be tested in the REQ as a requirement, so QA covers it.
+10. A UX item is a description. A requirement in the REQ controls when the two conflict.

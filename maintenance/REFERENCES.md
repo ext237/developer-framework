@@ -220,6 +220,18 @@ These are opinion pieces, not standards. They gave the lists of generic defaults
 - [birep, "LLM UI Smells": generic patterns in generated interfaces, with fixes](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
 - [Erkam Yaman, "unslop-anything": an agent skill and a static detector for generic patterns in web and mobile code. Its rule list showed the gaps that the mobile, copy, and icon rows in `smells.md` fill. `references/detector.md` uses its `detect` command as an optional tool. Version 3.2.0 was checked](https://github.com/erkamyaman/unslop-anything)
 
+### Micro-interactions and the pattern register
+
+**Supports:** [`ui-design`](../framework/skills/ui-design/SKILL.md), [`ui-notifications`](../framework/skills/ui-notifications/SKILL.md), the UX template in [`docs-features`](../framework/skills/docs-features/SKILL.md), and the pattern register in [`docs-project`](../framework/skills/docs-project/SKILL.md).
+
+The first two sources gave three rules. The UX template describes each interaction in four parts. Each control gives feedback at once. A form can show its known rules while the user types. The other sources show how agent frameworks keep project decisions in files that each agent reads. The register, its status values, and the wording are the framework's own. Nothing is copied.
+
+- [Interaction Design Foundation, "Micro-interactions in UX"](https://ixdf.org/literature/article/micro-interactions-ux)
+- Dan Saffer, *Microinteractions: Designing with Details*, O'Reilly, 2013. The four parts: trigger, rules, feedback, and loops and modes.
+- [Kiro steering files: files that each session reads. Kiro can make them from the code](https://kiro.dev/docs/steering/)
+- [BMad Method: a UX specification and an architecture before development starts](https://github.com/bmad-code-org/BMAD-METHOD)
+- [GitHub Spec Kit: a project constitution, then a specification for each feature](https://github.github.com/spec-kit/)
+
 ## Security and Privacy Standards
 
 Sources for protecting user data, enforcing permissions, reviewing application security, and managing supply-chain risks.
@@ -321,6 +333,8 @@ The email support facts change as email apps change. Check Can I Email before a 
 
 - [Agent Skills specification](https://agentskills.io/specification)
 - [OpenAI skill evaluation guidance](https://developers.openai.com/blog/eval-skills)
+- [UX Collective, "The human-centered approach designers bring to AI evals": test with untidy requests. Rank failures by their effect on users. It gave the untidy cases and the `severity` field in `maintenance/evals/cases.json`](https://uxdesign.cc/the-human-centered-approach-designers-bring-to-ai-evals-bb92a2244265)
+- [Nielsen Norman Group, "Severity Ratings for Usability Problems": the 0 to 4 scale that the `severity` field uses](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/)
 - [Flavio Copes, "Framework agent skills": version-matched documents in packages, and upgrade checklists](https://flaviocopes.com/framework-agent-skills/)
 - [Claude Code: how Claude Code reads CLAUDE.md and AGENTS.md](https://code.claude.com/docs/en/memory)
 
@@ -329,7 +343,7 @@ The email support facts change as email apps change. Check Can I Email before a 
 **Supports:** [`framework/hooks/`](../framework/hooks/), the Lessons section in the [AGENTS template](../setup/templates/AGENTS-template.md), and the hooks in [`install.py`](../setup/install.py).
 
 - [LogRocket, "Build a Claude Code harness with hooks and tests"](https://blog.logrocket.com/build-claude-code-harness-hooks-and-tests/)
-- [Claude Code hooks reference](https://code.claude.com/docs/en/hooks)
+- [Claude Code hooks reference](https://code.claude.com/docs/en/hooks). A PostToolUse hook records reads of the pattern register for the guard.
 - [Claude Code permission rules](https://code.claude.com/docs/en/permissions)
 
 ## AI review in CI

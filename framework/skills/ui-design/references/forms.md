@@ -37,6 +37,10 @@ The field styles are in the `css` skill's `references/layout.md`. The markup rul
 4. Put each error message below its field, with an icon and the danger color. Say what to change: "Enter a date after 1 March 2027."
 5. On submit, show an error summary at the top with a link to each field. Move focus to the summary.
 6. Keep the user's data after an error. Do not clear the form.
+7. Some rules are known before the user types, such as password rules. Show a list of these rules as the help text of rule 1.
+   Mark each rule as met while the user types. This list shows progress, so rule 3 does not apply to the marks.
+   Show each mark as text and an icon, not with color only. Connect the list to the field with `aria-describedby`.
+   Do not announce each change while the user types. Show errors for unmet rules with rules 3 and 4.
 
 ## Buttons
 
@@ -53,3 +57,4 @@ The field styles are in the `css` skill's `references/layout.md`. The markup rul
 3. With a screen reader, each field reads its label, its help text, its required state, and its error.
 4. Check at 320px and at 200% zoom. Labels wrap, and no field overflows.
 5. Fill each field with a long real value. Each field shows the value without a cut-off.
+6. Type into a field that has a list of rules. Each rule shows as met when the value meets it, and no error shows before the user leaves the field.
