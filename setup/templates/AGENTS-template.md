@@ -42,10 +42,12 @@ When the project has no `docs/README.md`, the first task is to make the project 
 
 The main session is the coordinator. Use the `team-workflow` skill.
 
-1. Give coding to the `developer` agent, reviews to `reviewer`, tests to `qa`, and security work to `security`.
+1. Give coding to the `developer` agent, reviews to `reviewer`, tests to `qa`, and security work to `security`. Give measurements to `performance` only when the performance impact is "Measure", or when the owner asks.
 2. Give each agent one handoff with all the facts. Use the template in the `team-workflow` skill.
-3. Give each review to the `reviewer` agent, also when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
-4. Check each hand-back against the files and the test results, then report to the owner.
+3. Give each task to the agent for its **Tier:**, `t0` to `t4`. Use "Model tiers" in the `team-workflow` skill. Only `.agents/agents/models.json` names the models.
+4. Give each review to the `reviewer` agent, also when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
+5. Start the reviewers at the same time, and combine their findings in one list. Use the "Review stage" in the `team-workflow` skill.
+6. Check each hand-back against the files and the test results, then report to the owner.
 
 ## Documents
 

@@ -28,18 +28,19 @@ The agent asks you a few questions, shows you the install plan, and installs onl
 ## Overview
 
 - **Plan first.** Agents write the requirements, the test cases, and the task list before the code.
-- **Separate duties.** The agent that writes the code never reviews it. A separate reviewer, QA tester, and security tester check each change.
+- **Separate duties.** The agent that writes the code never reviews it. A separate reviewer, QA tester, and security tester check each change. An optional performance agent proves faster code with a benchmark.
 - **Show the checks.** Agents run the checks for the files they changed. They report each check as PASS, FAIL, or NOT RUN, with the reason.
 - **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules.
+- **Spend tokens where the risk is.** Each task has a model tier, from `t0` (a local model) to `t4` (security code only). One file, `models.json`, names the models and the runtime of each tier. Every run's token use goes to `docs/token-usage.csv`, for a spreadsheet.
 - **You stay in charge.** Agents ask you before they install a tool, change a permission, or merge a change.
-- **Rules that hold in Claude Code.** Optional hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers.
+- **Rules that hold in Claude Code.** Optional hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers. At each stop, they record the token use in `.claude/hooks/state/usage.jsonl`.
 
 For developers who use Claude Code or Codex, alone or in a team. Setup installs only the skills that your project needs. You do not copy this repository into your project.
 
 The checkers find measurable problems only. They do not prove that a project is secure, accessible, or meets its performance budget.
 
 **Version:** `0.2.0-dev` (development)
-**Last updated:** December 4, 2026
+**Last updated:** December 11, 2026
 
 Repository: [`ext237/developer-framework`](https://github.com/ext237/developer-framework).
 Maintained by Joe Lippeatt, [24Moves.com](https://24moves.com).
@@ -131,7 +132,7 @@ When the app cannot read the link, attach the file. For the same rules each time
 | [`START_HERE.md`](START_HERE.md) | The setup entry point. Give its link to your agent |
 | [`AGENTS.md`](AGENTS.md) | The instructions for agents that work on this repository |
 | [`framework/skills/`](framework/skills/) | The skills, in the Agent Skills format. Each skill has its rules, templates in `assets/`, checkers in `scripts/`, and tools in `tools.json` |
-| [`framework/agents/`](framework/agents/) | The role agents (developer, reviewer, QA, security), and `build_agents.py`, which writes the agent files for Claude Code and Codex |
+| [`framework/agents/`](framework/agents/) | The role agents (developer, reviewer, QA, security, performance). `build_agents.py` writes the agent files for Claude Code and Codex. `models.json` names the model of each tier |
 | [`framework/hooks/`](framework/hooks/) | The Claude Code hooks, their rules in `checks.json`, and the settings template. Setup installs them when the owner selects them |
 | [`setup/`](setup/) | The setup script, the questions, and the templates. It stays in this repository |
 | [`dist/`](dist/) | The chat versions of some skills, for chat apps. `maintenance/scripts/bundle_skills.py` builds them. Do not edit them |

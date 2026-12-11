@@ -47,6 +47,7 @@ docs/features/JAMES-004-field-history/
 12. When the code differs from a task, update the next tasks before you write more.
 13. Before a session ends with a task not done, add a row to its **Work log**. Write the date, what you tried, the result, and the next step. Also add a row for each approach that failed.
 14. Read the **Work log** before you start work on a task. Do not try a failed approach again without a new reason.
+15. Give each task a model tier, `t0` to `t4`. A task that covers a `[security]` requirement is `t3` or `t4`. See [references/tiers.md](references/tiers.md).
 
 ## Read more only when needed
 
@@ -54,6 +55,7 @@ docs/features/JAMES-004-field-history/
 | --- | --- | --- |
 | Split a feature into tasks, and write the task map | [references/plan.md](references/plan.md) | [assets/TASKS-template.md](assets/TASKS-template.md) |
 | Write one task file | [references/write.md](references/write.md) | [assets/task-template.md](assets/task-template.md) |
+| Choose the model tier of a task, or run a `t0` task | [references/tiers.md](references/tiers.md) | |
 | Run the ready check, or review a task | [references/ready.md](references/ready.md) | |
 | See a failed task and the same task rewritten | [references/example.md](references/example.md) | |
 
@@ -75,4 +77,5 @@ python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
 
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds missing sections, tests without values, paths that do not exist, vague words, text copied into many tasks, and requirements with no task.
+It also finds a missing or wrong **Tier:**, and a `[security]` task below `t3`.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

@@ -10,6 +10,7 @@ Usage (Claude Code runs these commands from .claude/settings.json):
     hooks.py guard        PreToolUse for Edit, Write, MultiEdit, NotebookEdit, and Bash
     hooks.py after-edit   PostToolUse for Edit, Write, MultiEdit, and NotebookEdit
     hooks.py stop-gate    Stop and SubagentStop
+    hooks.py usage-log    Stop and SubagentStop
 
 Claude Code sends the hook input as JSON on standard input.
 
@@ -24,6 +25,11 @@ stop-gate   Runs the fast checks (lint and the skill checkers) on the files that
             checks fail again, the agent can stop, and the result is "needs-review".
             A check whose tool is missing is NOT RUN. NOT RUN does not block, and the owner
             sees it.
+usage-log   Adds the token use of the session or the agent run to .claude/hooks/state/usage.jsonl,
+            in the main working folder of the repository. Each line is a total up to that stop:
+            the agent, its tier, the task ID from its first message, and the tokens of each model.
+            The line has no prompt text. The team-workflow skill's scripts/usage_report.py reads
+            the file. This hook never blocks.
 
 The rules for each role, and the checks for each skill, are in checks.json next to this file.
 A project can set its own test folders in .agents/hooks.json. See docs/WORKING-WITH-AGENTS.md.
@@ -51,6 +57,10 @@ import time
 HERE = Path(__file__).resolve().parent
 CHECKS_FILE = HERE / "checks.json"
 STATE = ".claude/hooks/state"
+USAGE_LOG = "usage.jsonl"
+MODELS_FILE = ".agents/agents/models.json"
+TASK_ID = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}-T\d{2,}\b")
+TIER_SUFFIX = re.compile(r"-(t\d+)$")
 PROJECT_RULES = ".agents/hooks.json"
 SKILL_FOLDERS = (".agents/skills", ".claude/skills")
 EDIT_TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
@@ -64,6 +74,12 @@ SAFE_ENV = {"npm_config_yes": "false", "UV_NO_SYNC": "1"}
 def project_root(event: dict) -> Path:
     """Claude Code sets CLAUDE_PROJECT_DIR. The folder of the session is the fallback."""
     return Path(os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or "."))
+
+
+# Return the role of the agent that sent the event. A tier copy, such as reviewer-t3, has the rules of its role.
+def event_role(event: dict) -> str:
+    """build_agents.py names a tier copy <role>-t<N>. Without this, a copy gets no role limits."""
+    return re.sub(r"-t\d+$", "", event.get("agent_type") or "main")
 
 
 # Read checks.json, and add the project's own test folders from .agents/hooks.json.
@@ -186,7 +202,7 @@ def runs_detector_installer(command: str) -> bool:
 
 # The PreToolUse hook: block a file edit or a command that breaks a rule.
 def guard(event: dict) -> int:
-    project, role = project_root(event), event.get("agent_type") or "main"
+    project, role = project_root(event), event_role(event)
     tool, data = event.get("tool_name", ""), event.get("tool_input") or {}
     if tool == "Bash":
         if has_git_push(str(data.get("command", ""))):
@@ -338,7 +354,7 @@ def state_fingerprint(project: Path, files: list[str]) -> str:
 
 # The Stop and SubagentStop hook: block the stop one time when a fast check fails.
 def stop_gate(event: dict) -> int:
-    project, role = project_root(event), event.get("agent_type") or "main"
+    project, role = project_root(event), event_role(event)
     rules = load_rules(project)
     if role in rules.get("stop_gate_skip", []):
         return 0
@@ -378,9 +394,113 @@ def stop_gate(event: dict) -> int:
     return 0
 
 
+# Return the main working folder of the repository, so that a run in a worktree logs to one file.
+def main_folder(project: Path) -> Path:
+    try:
+        result = subprocess.run(["git", "-C", str(project), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                capture_output=True, text=True, timeout=5, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return project
+    common = Path(result.stdout.strip())
+    return common.parent if result.returncode == 0 and common.name == ".git" else project
+
+
+# Return the first user message of a transcript, as text.
+def first_message(entries: list[dict]) -> str:
+    for entry in entries:
+        if entry.get("type") == "user":
+            content = (entry.get("message") or {}).get("content", "")
+            if isinstance(content, list):
+                return " ".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
+            return str(content)
+    return ""
+
+
+# Add the tokens of each model in a transcript. Count each message ID one time.
+def transcript_usage(entries: list[dict]) -> dict[str, dict[str, int]]:
+    """Claude Code can write one message on more than one line, with the same usage. The last line wins."""
+    messages: dict[str, tuple[str, dict]] = {}
+    for number, entry in enumerate(entries):
+        message = entry.get("message") or {}
+        usage = message.get("usage")
+        if entry.get("type") == "assistant" and isinstance(usage, dict):
+            messages[message.get("id") or f"line-{number}"] = (message.get("model") or "unknown", usage)
+    models: dict[str, dict[str, int]] = {}
+    for model, usage in messages.values():
+        total = models.setdefault(model, {"requests": 0, "input": 0, "cache_write": 0, "cache_read": 0, "output": 0})
+        total["requests"] += 1
+        total["input"] += int(usage.get("input_tokens") or 0)
+        total["cache_write"] += int(usage.get("cache_creation_input_tokens") or 0)
+        total["cache_read"] += int(usage.get("cache_read_input_tokens") or 0)
+        total["output"] += int(usage.get("output_tokens") or 0)
+    return models
+
+
+# Return the name of the agent: from the event, or from the .meta.json file next to the agent transcript.
+def agent_name(event: dict, transcript: Path) -> str:
+    if event.get("hook_event_name") != "SubagentStop":
+        return "main"
+    if event.get("agent_type"):
+        return str(event["agent_type"])
+    try:
+        meta = json.loads(transcript.with_suffix(".meta.json").read_text(encoding="utf-8"))
+        return str(meta.get("agentType") or "unknown")
+    except (OSError, json.JSONDecodeError):
+        return "unknown"
+
+
+# Return the tier of an agent: the suffix of a tier copy, or the role tier in models.json.
+def agent_tier(name: str, project: Path) -> str:
+    suffix = TIER_SUFFIX.search(name)
+    if suffix:
+        return suffix.group(1)
+    try:
+        models = json.loads((project / MODELS_FILE).read_text(encoding="utf-8"))
+        return str(models.get("roles", {}).get(name, {}).get("tier", ""))
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return ""
+
+
+# The Stop and SubagentStop hook: add the token use of the run to the usage log. Never blocks.
+def usage_log(event: dict) -> int:
+    try:
+        project = project_root(event)
+        path = event.get("agent_transcript_path") if event.get("hook_event_name") == "SubagentStop" else None
+        transcript = Path(path or event.get("transcript_path") or "")
+        if not transcript.is_file():
+            return 0
+        entries = []
+        for line in transcript.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                entries.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+        models = transcript_usage(entries)
+        if not models:
+            return 0
+        name = agent_name(event, transcript)
+        task = TASK_ID.search(first_message(entries))
+        record = {
+            "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "session": str(event.get("session_id", "")),
+            "agent_id": str(event.get("agent_id", "")) if name != "main" else "",
+            "agent": name,
+            "tier": agent_tier(name, project) if name != "main" else "",
+            "task": task.group(0) if task else "",
+            "models": models,
+        }
+        log = main_folder(project) / STATE / USAGE_LOG
+        log.parent.mkdir(parents=True, exist_ok=True)
+        with log.open("a", encoding="utf-8") as file:
+            file.write(json.dumps(record, sort_keys=True) + "\n")
+    except Exception as error:  # noqa: BLE001 - The usage log must never stop the session. Report and allow.
+        print(f"hooks.py usage-log: {error}", file=sys.stderr)
+    return 0
+
+
 # Read the hook input, and run the hook that the first argument names.
 def main(arguments: list[str]) -> int:
-    hooks = {"guard": guard, "after-edit": after_edit, "stop-gate": stop_gate}
+    hooks = {"guard": guard, "after-edit": after_edit, "stop-gate": stop_gate, "usage-log": usage_log}
     if len(arguments) != 1 or arguments[0] not in hooks:
         print(f"usage: hooks.py {{{'|'.join(hooks)}}}", file=sys.stderr)
         return 1

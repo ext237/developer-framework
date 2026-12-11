@@ -19,7 +19,7 @@ Setup never copies this folder into a project. The person or the agent that does
 | --- | --- |
 | `.agents/skills/` | The selected skills. Codex reads this folder |
 | `.claude/skills` | For Claude Code: a link to `.agents/skills/`, so the project has one copy of each skill. On Windows, or when the folder has the project's own skills, a copy |
-| `.agents/agents/` | The role agent sources and `build_agents.py`. The project can build the agent files again |
+| `.agents/agents/` | The role agent sources, `build_agents.py`, and `models.json`. `models.json` names the model of each tier. The project can build the agent files again |
 | `.claude/agents/`, `.codex/agents/` | The role agent files, from `build_agents.py` |
 | `AGENTS.md` | The agent rules, from `templates/AGENTS-template.md`. When the project has an `AGENTS.md`, the script writes `.agents/AGENTS-framework.md` for a merge by hand |
 | `docs/WORKING-WITH-AGENTS.md` | The guide for the people who work on the project, from `templates/WORKING-WITH-AGENTS.md` |

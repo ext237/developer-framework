@@ -4,7 +4,9 @@ Copy the part that you need into the message to the agent. Replace each part in 
 
 ## Handoff (coordinator to agent)
 
-**Agent:** [developer, reviewer, qa, or security]
+**Agent:** [developer, reviewer, qa, security, or performance. For a tier copy: developer-t1, developer-t3, developer-t4, reviewer-t3, or security-t4]
+**Tier:** [t0, t1, t2, t3, or t4, from the task file]
+**Task:** [task ID, such as JAMES-004-T02, or the defect ID. The usage log reads the ID from the handoff.]
 **Work:** [one sentence: the result that the agent must give]
 **Read first:** [task file, REQ, QA, SEC, or defect record path]
 **Branch or worktree:** [name and path]
@@ -16,7 +18,7 @@ Copy the part that you need into the message to the agent. Replace each part in 
 
 ## Hand-back (agent to coordinator)
 
-**Agent:** [developer, reviewer, qa, or security]
+**Agent:** [developer, reviewer, qa, security, or performance]
 **Result:** [Done, Changes needed, Blocked, or Stopped]
 **Tested commit:** [commit]
 **Changed files:** [paths, or "None". A reviewer always writes "None". The coordinator checks it with `git status --porcelain`.]
@@ -27,5 +29,6 @@ Copy the part that you need into the message to the agent. Replace each part in 
 | --- | --- | --- |
 | [name] | `[command]` | [PASS, FAIL, BLOCKED, or NOT RUN] |
 
-**Findings or defects:** [ID, file and line, and one sentence each, or "None"]
+**Findings or defects:** [ID, area, severity, file and line, and one sentence each, or "None"]
+**For other reviewers:** [area, file and line, and one sentence each, or "None"]
 **Questions for the owner:** [each question, with your recommendation, or "None"]

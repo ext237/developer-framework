@@ -47,7 +47,10 @@ function applyTheme(theme) {
 1. Use the formatter and linter settings in the repository. Do not use your own settings.
 2. Run them in check mode on the files that you changed.
 3. Do not reformat code that the task does not change.
-4. Do not turn off a warning without a comment that says why.
+4. Do not turn off a warning without a reason. Write ` -- <reason>` after the suppression, or a comment that starts with `Reason:` on the line before it.
+5. Give each `TODO`, `FIXME`, or `HACK` note a task, defect, or issue ID: `TODO(JAMES-004-T03): add the archive filter`. Without an ID, do the work now or remove the note.
+6. Remove debug statements and merge conflict markers before you hand back the work. Debug statements include `debugger`, `breakpoint()`, `var_dump()`, `print_r()`, and `dd()`.
+7. The `code-review` skill's `scripts/check_diff.py` finds these problems in the review. Its `references/diff-checks.md` lists each check.
 
 ## Names
 
@@ -117,7 +120,7 @@ When a check is not clear, ask before you write the code, not after the review.
 
 1. Write the tests for the feature's QA cases with the code, or before it. Start each test name with the case ID.
 2. A test checks a result, not only that the code runs without an error.
-3. Do not delete, skip, or weaken a test, or change an expected result, without approval from someone other than you.
+3. Do not delete, skip, or weaken a test, or change an expected result, without approval from someone other than you. Never commit a focused test, such as `test.only()`.
 4. A test that passes on a retry after a failure is a flaky test. Keep the failure in the results, and find the cause with the `defects` skill.
 5. Do not use fixed waits, such as `sleep`. Wait for the result or the event.
 6. Use separate test data for each test, so that tests do not change each other's results.
@@ -131,6 +134,7 @@ When a check is not clear, ask before you write the code, not after the review.
 4. Make an operation safe to repeat when a user or a job can send it again. The second request gives the same result.
 5. When work stops before it ends, clean up what it started: files, locks, and partial records.
 6. Keep secrets and personal data out of error messages. The `logging` skill has the rules.
+7. Do not catch an error and ignore it. When the code must ignore an error, put a comment in the `catch` or `except` block that says why.
 
 ## When rules compete
 
@@ -176,10 +180,11 @@ Divide code by job, not by size. Line counts do not decide where code goes.
 3. Put each kind of file in one folder. Do not add a second folder for the same job.
 4. Create a folder only when its first file needs it.
 5. Name a file for what it does. Never use names such as `new`, `temp`, `final2`, or a date.
-6. Keep generated files apart from source files. Never edit a generated file by hand.
+6. Keep generated files apart from source files. Never edit a generated file by hand. Do not commit build output, logs, or caches, unless the project requires them.
 7. Do not copy a file to make a broken link or import work. Fix the link.
 8. Do not move, rename, or reformat files that the task does not change.
 9. Ask the owner before you change a public path, such as a URL or a package path.
+10. Do not put the local path of one computer in a file, such as a path in `/Users/` or `C:\Users\`. Use a path from the project root, or a setting.
 
 ## Quick tests
 
@@ -195,7 +200,7 @@ A flag is not a defect. It requires a review with one of two outcomes:
 
 1. **Split:** extract the separable jobs, using the signals above.
 2. **Document:** when the function must stay whole, explain the structure in its doc comment. Then mark the function as reviewed, with the reason:
-    - With a linter, turn off the flagged rule for that function only, with the linter's comment. JavaScript: `/* eslint-disable <rule> -- <reason> */` before the function and `/* eslint-enable <rule> */` after it. Swift: `// swiftlint:disable:next <rule>`, and the reason in the doc comment.
+    - With a linter, turn off the flagged rule for that function only, with the linter's comment. JavaScript: `/* eslint-disable <rule> -- <reason> */` before the function and `/* eslint-enable <rule> */` after it. Swift: `// swiftlint:disable:next <rule>`, with the line `/// Reason: <reason>` at the end of the doc comment, just before it.
     - With a language skill's checker, add `structure-reviewed: <reason>` to the doc comment.
 
 Do not ignore a flag, and do not split code only to make the flag go away.

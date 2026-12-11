@@ -43,7 +43,7 @@ This skill gives the procedure, the general checks, the dependency review, and t
 5. Run each `check` command in [tools.json](tools.json) and in each technology skill's `tools.json`. When a required tool is missing, stop. Ask the project owner to install it. Record the affected checks as BLOCKED.
 6. Apply [references/checklist.md](references/checklist.md) at each trust boundary in the change.
 7. When the change adds or upgrades a package, apply the `dependencies` skill and its `references/review.md`.
-8. When tests are in scope, run them with [references/testing.md](references/testing.md).
+8. When tests are in scope, add the cases from the code with the `docs-features` skill's `references/sec.md`. Then run them with [references/testing.md](references/testing.md).
 9. Report with the `code-review` skill's `references/findings.md`. Title the report "Security review".
 10. Add the threat summary and a **Not tested** list, with a reason for each item, to the report.
 11. To verify a fix, test the new revision again. Do not accept the fix description.

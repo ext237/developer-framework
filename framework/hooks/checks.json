@@ -27,6 +27,10 @@
             "allow": ["@security_tests", "@security_docs", "@records"],
             "allow_reason": "The security agent edits only the security tests, the test data, the SEC documents, the defect records, and the test run records. Report a code problem as a finding."
         },
+        "performance": {
+            "allow": [".agents/runs/**"],
+            "allow_reason": "The performance agent edits only its run folder in .agents/runs/. Report a faster version as a finding, with a patch file in the run folder."
+        },
         "reviewer": {
             "allow": [],
             "allow_reason": "The reviewer does not edit files. Report each problem as a finding."

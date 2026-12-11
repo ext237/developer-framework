@@ -22,6 +22,7 @@ The `security-review` skill uses this format too.
 | **Blocking** | Wrong behavior, a security weakness, data loss, a failing test, or a missed requirement. Do not merge. |
 | **Major** | A broken project rule that makes the code hard to change or test, such as a missing test for new behavior. Fix before merge. |
 | **Minor** | Style or naming. The behavior is correct. Fix now or later. |
+| **Advisory** | An improvement that is not a defect, such as a faster version that a benchmark proves. The owner decides. It does not stop the merge. |
 
 ## Result
 
@@ -29,7 +30,7 @@ Give one result for the review:
 
 | Result | When |
 | --- | --- |
-| **Approved** | No findings, or only Minor findings. |
+| **Approved** | No findings, or only Minor and Advisory findings. |
 | **Changes required** | One or more Blocking or Major findings. |
 | **Not reviewed** | A required check did not run, or the diff or the evidence is missing. Say what is missing. |
 
@@ -55,11 +56,11 @@ Use this structure. Number the findings, so the author can reply with "F2: fixed
 
 ## Findings
 
-**F1 (Blocking)** `src/Export.php:42`: rule `php` security, input 3.
+**F1 (Blocking, Correctness)** `src/Export.php:42`: rule `php` security, input 3.
 The `limit` value goes to the query without a range check.
 **Fix:** Validate `limit` as an integer from 1 to 500. Reject other values.
 
-**D1 (Major)** `src/Export.php:88`: requirement JAMES-001-R04 does not say what happens to an empty export.
+**D1 (Major, Correctness)** `src/Export.php:88`: requirement JAMES-001-R04 does not say what happens to an empty export.
 **A.** Return a file with only the header row. (Recommended: the importer expects a header.)
 **B.** Return a 204 response with no file.
 **C.** Show the message "No records to export."
@@ -67,7 +68,14 @@ The `limit` value goes to the query without a range check.
 
 ## Summary
 
-Blocking: 1. Major: 1. Minor: 0.
+Blocking: 1. Major: 1. Minor: 0. Advisory: 0.
+
+## For other reviewers
+
+None.
 ```
 
 Count the findings from the final list, after you remove duplicates.
+Give the area of each finding: Correctness, Security, Performance, Tests, or Documents.
+Report only the findings in your own area. The `team-workflow` skill's "Review stage" gives the owner of each area.
+For a problem in a different area, write one line under "For other reviewers".

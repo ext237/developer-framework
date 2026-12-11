@@ -59,6 +59,11 @@
                         "type": "command",
                         "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/hooks.py\" stop-gate",
                         "timeout": 300
+                    },
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/hooks.py\" usage-log",
+                        "timeout": 30
                     }
                 ]
             }
@@ -70,6 +75,11 @@
                         "type": "command",
                         "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/hooks.py\" stop-gate",
                         "timeout": 300
+                    },
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/hooks.py\" usage-log",
+                        "timeout": 30
                     }
                 ]
             }

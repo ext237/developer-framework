@@ -10,7 +10,8 @@ This guide is for the people who work on this project. The agents read `AGENTS.m
 | `CLAUDE.md` | For Claude Code: the one line `@AGENTS.md`. Claude Code skips `AGENTS.md` when the project has a `CLAUDE.md` without this line. Put project rules in `AGENTS.md`, not here |
 | `.agents/skills/` | The skills: the detailed rules for each type of work. An agent reads a skill only when the work needs it |
 | `.claude/skills` | For Claude Code: a link to `.agents/skills/`, or a copy on Windows. Edit the files in `.agents/skills/` |
-| `.claude/agents/`, `.codex/agents/` | The role agents: `developer`, `reviewer`, `qa`, and `security` |
+| `.claude/agents/`, `.codex/agents/` | The role agents: `developer`, `reviewer`, `qa`, `security`, and `performance`. Also the tier copies, such as `developer-t1`. See "Models and cost" |
+| `.agents/agents/models.json` | The model of each tier, and the tier of each role agent. See "Models and cost" |
 | `.agents/setup.json` | Your setup answers. Setup reads this file when you update the framework |
 | `.claude/hooks/` | For Claude Code, when you selected the hooks: the hook script and its rules. See "Claude Code hooks" |
 | `.claude/settings.json` or `.claude/settings.local.json` | For Claude Code, when you selected the hooks: the permission rules, and the commands that start the hooks. Setup uses `settings.local.json` when the framework files are not in Git |
@@ -43,7 +44,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 1. The coordinator writes the requirements (REQ). You read the REQ and approve the REQ. Agents do not build from a Draft REQ.
 2. The `qa` and `security` agents write their test cases before the code.
 3. The coordinator splits the work into tasks.
-4. For each task, `developer` writes the code, `reviewer` reviews the code, and `qa` and `security` test the code.
+4. For each task, `developer` writes the code. Then `reviewer`, `security`, and sometimes `performance` review the code at the same time. The coordinator puts their findings in one list, and the developer fixes them in one pass. Then `qa` and `security` test the code.
 5. The coordinator checks the definition of done, and reports to you.
 6. You merge. An agent never merges its own change.
 
@@ -63,6 +64,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Architecture and decisions | `docs/project/` |
 | Defect records | `docs/defects/` |
 | The list of features and documents | `docs/README.md` |
+| The token use of each agent run, for a spreadsheet | `docs/token-usage.csv` |
 
 ## Claude Code hooks
 
@@ -71,9 +73,10 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 | Hook | What it does |
 | --- | --- |
 | Permission rules | Block `git push`, merges and releases with `gh`, `npm publish`, and some deploy commands. Block reading `.env` files, keys, and the `~/.ssh` and `~/.aws` folders. Block edits to the framework files |
-| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push` |
+| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push` |
 | Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
 | Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
+| Usage log, at each stop | Records the agent, its tier, the task, and the tokens of each model in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
 
 A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the agent, but you see a message.
 
@@ -91,6 +94,36 @@ The agents cannot edit the hook files. You edit them.
 1. A Bash command can change a file in ways that the guard does not see. The review and the CI checks are still necessary.
 2. The stop check runs lint and the skill checkers only. It does not run the full test suite. The `qa` agent and CI run the tests.
 3. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills.
+
+## Models and cost
+
+The agents use lower-cost models for simple work, and the strongest model for high-risk work. This keeps your usage limits for the work that needs them.
+
+1. Each task file has a **Tier:** from `t0` (simple) to `t4` (highest). The coordinator gives the task to the agent of that tier.
+2. A task for a `[security]` requirement is `t3` or higher. The task checker fails a Ready task that is lower.
+3. `t4` is the most expensive tier. It is only for the code that enforces security, such as a permission check. It is also for high-risk code, such as payments or data deletion. A `[security]` tag alone does not make a task `t4`.
+4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file. Then ask the agent: "Build the agent files again."
+5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a REQ or a task map. In Claude Code, type `/model`.
+6. `runner` in `models.json` chooses the runtime that codes each tier: Claude Code or Codex. Claude Code and Codex have separate usage limits. When one runtime is near its limit, change the runner of a tier to the other runtime.
+7. `t0` can use a free local model, such as Qwen through Ollama. It is off until you set the `t0` command in `models.json`. You approve the install of Ollama and of each model. Until then, `t0` tasks go to the `t1` model.
+
+### Audit the token use
+
+In Claude Code, the hooks record the token use of each session and each agent run in `.claude/hooks/state/usage.jsonl`. Each line gives the agent, its tier, the task, and the tokens of each model. The log has no message text.
+
+1. At the end of each feature, the coordinator adds the runs to `docs/token-usage.csv`. Open the file in a spreadsheet. Sort or filter by feature, task, runtime, tier, or model.
+2. For a report at another time, ask the agent: "Report the token use for JAMES-004." Or run the report yourself:
+
+    ```sh
+    python3 -I .agents/skills/team-workflow/scripts/usage_report.py --by task --export docs/token-usage.csv
+    ```
+
+3. The report flags 3 types of run:
+    - a run on a higher tier than its task;
+    - a main session on a `t3` or `t4` model;
+    - a `t4` run with no task.
+4. "Cache read" tokens come from the cache, and use less of the limits than other input. A large total of other input or of output is the problem to look for.
+5. Codex keeps its own session files in `~/.codex/sessions/`. The report reads the files for this project, so Codex runs are in the report too.
 
 ## Claude Code memory notes
 

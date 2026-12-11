@@ -18,6 +18,19 @@ QA cases test that allowed actions work. SEC cases test that misuse fails.
 9. Use these finding statuses: Open, Fixed, or Accepted risk. An Accepted risk needs the owner's name and a reason.
 10. Put the reproduction steps in the defect record, not in the SEC document. Do not put exploit details in public places.
 11. List each area from the table below that you did not test in **Not tested**, with the reason.
+12. Give each case a `**Source:**` line. Write `REQ` for a case that you wrote before the code.
+
+## Cases from the code
+
+Cases from the REQ find missing protection. Cases from the code find the entry points that the REQ does not name.
+
+1. After the review stage, read the diff at the final commit.
+2. List each new or changed entry point. Entry points: routes, form fields, API parameters, file uploads, and command-line arguments.
+    Webhooks and calls to external services are entry points too.
+3. Add a case for each entry point that no case covers. Use the "Cases to consider" table.
+4. Write `**Source:** Code at commit <commit>` in each new case. In **Covers**, write the requirement that the entry point serves.
+5. Keep each REQ case. Do not change a REQ case to match the code. When the code and a REQ case do not agree, report a finding.
+6. When an entry point serves no requirement, report a Decision finding. Do not write a case for it.
 
 ## Cases to consider
 

@@ -8,6 +8,7 @@
 **Automates:** PROJ-000-Q01
 **Depends on:** None
 **Estimate:** 45 min
+**Tier:** t2. [One reason, from the rules in the `docs-tasks` skill's `references/tiers.md`.]
 **Ready check:** Not done.
 
 Replace `PROJ-000-T01` and the title. Save the copy as `tasks/PROJ-000-T01-short-description.md`. Delete this line.

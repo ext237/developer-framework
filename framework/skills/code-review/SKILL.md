@@ -24,6 +24,7 @@ This skill gives the procedure, the general checks, and the report format.
 4. Report a finding only when you can name the file, the line, and the rule or requirement.
 5. When a framework skill replaces a language rule, apply the framework rule. Do not report the replaced language rule.
 6. Do not change the code during the review, unless the author asks you to fix the findings.
+7. Do not check by hand what a tool checks. Read the tool output. Use your review time on logic, design, structure, and requirements.
 
 ## Procedure
 
@@ -34,11 +35,12 @@ This skill gives the procedure, the general checks, and the report format.
 5. Read [references/general.md](references/general.md). Apply the checks that fit the change.
 6. Run the `preflight` skill's script. When a required tool is missing, stop the checks that need it. Ask the project owner to install it. Do not install it yourself.
 7. Run the checks that each technology skill names: formatter, linter, static analyzer, structure checker, and tests. Record each command and exit code.
-8. Read each changed file. Apply the checks. Record each finding with its file and line.
-9. Compare the change with the REQ. Report missing requirements, extra work, and changed behavior.
-10. Check the repository documents with the `docs-repository` skill's `references/review.md`. Run its checker with `--since` and the base branch.
-11. Report the findings with [references/findings.md](references/findings.md).
-12. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`. Security-sensitive functions include authentication, permissions, payments, and data deletion.
+8. Run `scripts/check_diff.py --base <base>`. Record the command and the exit code. Report each FAIL as a finding, and confirm each CHECK. [references/diff-checks.md](references/diff-checks.md) gives the rule for each check ID.
+9. Read each changed file. Apply the checks that need a person: the logic, the design, and the structure. Record each finding with its file and line.
+10. Compare the change with the REQ. Report missing requirements, extra work, and changed behavior.
+11. Check the repository documents with the `docs-repository` skill's `references/review.md`. Run its checker with `--since` and the base branch.
+12. Report the findings with [references/findings.md](references/findings.md).
+13. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`. Security-sensitive functions include authentication, permissions, payments, and data deletion.
 
 ## Verify a fix
 

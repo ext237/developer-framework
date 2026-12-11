@@ -20,13 +20,15 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 5. Aim for 60 minutes of human coding. A developer who knows the project does the estimate.
 6. Split a task that is larger. Split by result, such as "the success path" and "the error path". Do not split by layer.
 7. Give each task 1 to 4 acceptance tests.
+    When a small part of a task can be `t0` or `t1`, such as stubs or test data, make the part its own task. Keep each part that needs a stronger tier in one task.
 8. When a feature needs more than 15 tasks, split the feature in the REQ.
 9. Each requirement goes in one or more tasks. Each task covers one or more requirements.
 10. Put each task after the tasks that it uses.
 
 ## Write the map
 
-1. Write one row for each task: ID, title, result, covers, depends on, estimate, and status.
+1. Write one row for each task: ID, title, result, covers, depends on, estimate, tier, and status.
+    Choose the tier with [tiers.md](tiers.md). Write the plan on a `t3` model.
 2. Write the result as a test result: "`GET /tasks/7/history` returns the 2 changes." Not: "History endpoint."
 3. Under **Not in this feature**, list the work that a reader can expect, but that the feature does not include.
 4. Ask a person to approve the map. Record the name and the date on the `**Approved by:**` line.

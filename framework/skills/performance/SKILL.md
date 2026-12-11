@@ -33,5 +33,6 @@ metadata:
 | How to measure, and what to record | [references/measuring.md](references/measuring.md) |
 | Queries, loops, large data, caching, timeouts, retries, jobs | [references/server-data.md](references/server-data.md) |
 | Reviewing a change for performance | [references/review.md](references/review.md) |
+| Finding faster versions of changed code, and proving them with a benchmark | [references/opportunities.md](references/opportunities.md) |
 | Page load speed and images | The `web-testing` skill's `references/performance.md` and `references/images.md` |
 | A test that becomes slower | The `definition-of-done` skill's performance review |

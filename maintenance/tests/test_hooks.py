@@ -102,9 +102,52 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit("tests/security/auth.py", "security"), 0)
         self.assertEqual(self.edit("src/app.py", "security", "MultiEdit"), 2)
 
+    def test_performance_edits_only_its_run_folder(self) -> None:
+        self.assertEqual(self.edit(".agents/runs/T01/performance/bench.py", "performance"), 0)
+        self.assertEqual(self.edit("src/app.py", "performance", "Edit"), 2)
+        self.assertEqual(self.edit("tests/unit/test_app.py", "performance"), 2)
+
     def test_reviewer_edits_nothing(self) -> None:
         self.assertEqual(self.edit("src/app.py", "reviewer", "Edit"), 2)
         self.assertEqual(self.edit(".agents/runs/review.md", "reviewer"), 2)
+
+    def test_tier_copy_has_the_rules_of_its_role(self) -> None:
+        self.assertEqual(self.edit("src/app.py", "reviewer-t3", "Edit"), 2)
+        self.assertEqual(self.edit("src/app.py", "developer-t1", "Edit"), 0)
+        self.assertEqual(self.edit("tests/e2e/home.spec.ts", "developer-t3"), 2)
+
+    # Write a transcript with one assistant message on 2 lines, and a second message.
+    def write_transcript(self, path: Path, prompt: str) -> Path:
+        usage = {"input_tokens": 10, "cache_creation_input_tokens": 100, "cache_read_input_tokens": 1000, "output_tokens": 5}
+        lines = [
+            {"type": "user", "message": {"role": "user", "content": prompt}},
+            {"type": "assistant", "message": {"id": "m1", "model": "claude-haiku-5-5", "usage": usage}},
+            {"type": "assistant", "message": {"id": "m1", "model": "claude-haiku-5-5", "usage": usage}},
+            {"type": "assistant", "message": {"id": "m2", "model": "claude-haiku-5-5", "usage": usage}},
+        ]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(json.dumps(line) for line in lines) + "\nnot json\n", encoding="utf-8")
+        return path
+
+    def test_usage_log_records_the_agent_task_and_tokens(self) -> None:
+        transcript = self.write_transcript(self.project / "t" / "agent-a1.jsonl", "Read docs/features/JAMES-004-x/tasks/JAMES-004-T02-a.md")
+        (transcript.with_suffix(".meta.json")).write_text('{"agentType": "developer-t1"}', encoding="utf-8")
+        event = {"hook_event_name": "SubagentStop", "agent_type": "", "agent_id": "a1", "agent_transcript_path": str(transcript)}
+        self.assertEqual(self.hook("usage-log", event)[0], 0)
+        log = self.project / ".claude" / "hooks" / "state" / "usage.jsonl"
+        record = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+        self.assertEqual((record["agent"], record["tier"], record["task"], record["agent_id"]), ("developer-t1", "t1", "JAMES-004-T02", "a1"))
+        self.assertEqual(record["models"]["claude-haiku-5-5"], {"requests": 2, "input": 20, "cache_write": 200, "cache_read": 2000, "output": 10})
+        self.assertNotIn("Read docs", log.read_text(encoding="utf-8"))
+
+    def test_usage_log_never_blocks(self) -> None:
+        event = {"hook_event_name": "Stop", "transcript_path": str(self.project / "missing.jsonl")}
+        self.assertEqual(self.hook("usage-log", event)[0], 0)
+        self.assertFalse((self.project / ".claude" / "hooks" / "state" / "usage.jsonl").exists())
+        transcript = self.write_transcript(self.project / "main.jsonl", "Plan the work.")
+        self.assertEqual(self.hook("usage-log", {"hook_event_name": "Stop", "transcript_path": str(transcript)})[0], 0)
+        record = json.loads((self.project / ".claude" / "hooks" / "state" / "usage.jsonl").read_text(encoding="utf-8"))
+        self.assertEqual((record["agent"], record["tier"], record["task"]), ("main", "", ""))
 
     def test_project_test_folders_replace_the_defaults(self) -> None:
         (self.project / ".agents").mkdir()

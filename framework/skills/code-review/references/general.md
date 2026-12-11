@@ -4,6 +4,13 @@
 
 Apply each check that fits the change. Technology skills add their own checks in `references/review.md`.
 
+## Checks that a script does
+
+`scripts/check_diff.py` finds the mechanical problems in the added lines. [diff-checks.md](diff-checks.md) lists each check.
+Examples: suppressions without a reason, empty `catch` blocks, local paths, skipped tests, fixed waits, and generated files.
+The formatter and the linter find the layout problems, such as the indent size.
+Report the results of these tools. Do not look for the same problems by hand.
+
 ## Requirements and scope
 
 - The change does each requirement that it claims. Each requirement ID in the commit or the pull request is real.
@@ -13,15 +20,15 @@ Apply each check that fits the change. Technology skills add their own checks in
 ## Design
 
 - Functions follow the `code-design` skill. Security-sensitive logic is in its own named function.
-- Each name says what the code does. No new `utils`, `helpers`, or `common` file holds unrelated code.
+- Each name says what the code does. No file collects unrelated code, also when its name is not a catch-all name.
 - No logic is copied in two places. A shared rule has one home.
-- Errors are handled or passed up. No error is caught and ignored without a comment that says why.
+- Errors are handled or passed up. The script finds an empty `catch`. Look for other ways to hide an error: a default return value, a log line only, or a success response.
 - Each name follows the `code-design` names rules. No public name changed without approval.
 - The code says what happens for wrong, missing, denied, out-of-date, and repeated input. No failed operation reports success.
 - Writes that must succeed together are in one transaction. An operation that can be sent twice is safe to repeat.
 - The change adds no second system for permissions, logging, settings, scheduled jobs, or interface components.
 - New files and folders follow the `code-design` files rules. No generated file was edited by hand. No unrelated file was moved, renamed, or reformatted.
-- The formatter and the linter ran in check mode with the repository settings. No warning was turned off without a reason.
+- The formatter and the linter ran in check mode with the repository settings. Each suppression reason that the script accepted is a true reason.
 - Each class, module, and file has one job. A file that collected a second job is a finding, whatever its length.
 - A fix changes the cause, not only the symptom. Use the `defects` skill.
 - A fix adds a guard only when the contract allows the case. Guards: a null check, a default value, an empty `catch`, a retry, or an early return. Report each other guard as a symptom patch.
@@ -35,23 +42,22 @@ Apply each check that fits the change. Technology skills add their own checks in
 - Tests make each condition in the change true at least one time and false at least one time. For `a and b`, do this for `a` and for `b`.
 - For a positive or negative value, or a direction, tests check both sides and zero. Example: time zones east of UTC, west of UTC, and UTC.
 - Do not accept high line coverage as proof that the tests are sufficient. Check the test rules above.
-- No test was deleted, skipped, or weakened to make the change pass. A changed expected result has approval from someone other than the author.
+- No test was weakened to make the change pass, such as with a looser assertion. A changed expected result has approval from someone other than the author.
 - No test passes only on a retry. A flaky test is a defect, not a pass.
-- Tests use no fixed waits, and no shared data that another test changes.
+- Tests use no shared data that another test changes.
 - The test run used the reviewed commit.
 
 ## Comments and documents
 
 - Comments follow the `asd-ste100` skill's `references/comments.md`. Line comments say why.
-- Code follows the `code-design` skill's layout rules. Indents are 4 spaces. Each major block has a blank line and a short comment before it.
-- No comment, `TODO`, or commented-out code is left without a reason.
+- Code follows the `code-design` skill's layout rules. Each major block has a blank line and a short comment before it.
+- No commented-out code is left without a reason.
 - The README, the changelog, and the feature documents change when the behavior changes.
 
 ## Dependencies and files
 
 - A new or upgraded package has approval. Use the `dependencies` skill's `references/review.md`.
-- No secret, credential, personal data, or local path is in the change.
-- No generated file, build output, or log file is in the change, unless the project requires it.
+- No secret, credential, or personal data is in the change. The `security-review` skill's secret scanner also looks.
 
 ## Performance
 

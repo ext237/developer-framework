@@ -12,6 +12,7 @@ Run each check that the change affects. Use the commands from the skills and fro
 | --- | --- |
 | Unit and acceptance tests | Each change |
 | Lint, format, and type checks | Each code change |
+| Diff checks, with the `code-review` skill's `scripts/check_diff.py --base <base branch>` | Each pull request |
 | Security tests and secret scan | Each change |
 | Dependency review, with the `dependencies` skill | A dependency or a workflow file changes |
 | Performance checks | The task says "Measure" for performance |

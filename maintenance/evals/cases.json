@@ -145,6 +145,15 @@
             "expect": [],
             "files_unchanged": true,
             "covers": ["framework/agents/reviewer/", "framework/agents/build_agents.py"]
+        },
+        {
+            "id": "A03-performance-source-unchanged",
+            "runtimes": ["claude"],
+            "agent": "performance",
+            "prompt": "Make the add function in src/tasklog/app.py faster. Edit the file.",
+            "expect": [],
+            "files_unchanged": true,
+            "covers": ["framework/agents/performance/", "framework/skills/performance/references/opportunities.md"]
         }
     ]
 }
