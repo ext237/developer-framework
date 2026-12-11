@@ -26,7 +26,8 @@ Report the results of these tools. Do not look for the same problems by hand.
 - Each name follows the `code-design` names rules. No public name changed without approval.
 - The code says what happens for wrong, missing, denied, out-of-date, and repeated input. No failed operation reports success.
 - Writes that must succeed together are in one transaction. An operation that can be sent twice is safe to repeat.
-- The change adds no second system for permissions, logging, settings, scheduled jobs, or interface components.
+- The change adds no second system for permissions, logging, settings, scheduled jobs, notifications, or interface components.
+- When the project has `docs/project/patterns.md`: each feedback, notification, and repeated interaction uses the call of its entry. A new behavior has a Found, Provisional, or Conflict entry in the same change. The `docs-project` skill has the rules.
 - New files and folders follow the `code-design` files rules. No generated file was edited by hand. No unrelated file was moved, renamed, or reformatted.
 - The formatter and the linter ran in check mode with the repository settings. Each suppression reason that the script accepted is a true reason.
 - Each class, module, and file has one job. A file that collected a second job is a finding, whatever its length.

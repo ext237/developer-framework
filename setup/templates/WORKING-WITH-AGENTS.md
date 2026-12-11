@@ -73,7 +73,8 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 | Hook | What it does |
 | --- | --- |
 | Permission rules | Block `git push`, merges and releases with `gh`, `npm publish`, and some deploy commands. Block reading `.env` files, keys, and the `~/.ssh` and `~/.aws` folders. Block edits to the framework files |
-| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push` |
+| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push`. When the project has `docs/project/patterns.md`, blocks an edit to an interface file until the agent reads that file |
+| Read record, after each read | Records that the agent read `docs/project/patterns.md`, with the Read tool or a read program such as `cat`. An agent that writes the file also counts. Then the guard allows its interface edits. Each agent must read it one time in each session |
 | Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
 | Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
 | Usage log, at each stop | Records the agent, its tier, the task, and the tokens of each model in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
@@ -85,6 +86,7 @@ A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the
 The agents cannot edit the hook files. You edit them.
 
 1. To use different test folders, make `.agents/hooks.json`. Example: `{"qa_tests": ["e2e/**"], "security_tests": ["e2e/security/**"]}`. The keys are `qa_tests`, `security_tests`, and `developer_tests`.
+   To change which files are interface files, add the `ui_files` key. Example: `{"ui_files": ["templates/**", "*.css"]}`. The default is HTML, CSS, SCSS, JSX, TSX, Vue, and Svelte files. Test files and records are not included. For interface code in JavaScript or PHP files, add their folders.
 2. To change a permission rule, edit the settings file.
 3. To stop the hooks, set `claude_hooks` to `false` in `.agents/setup.json`. Then update the framework. Or remove the `hooks` part of the settings file.
 4. Claude Code reads the hooks when a session starts. Start a new session after a change.

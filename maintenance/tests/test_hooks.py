@@ -3,8 +3,8 @@
 THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
 
 This test file checks framework/hooks/hooks.py: the guard blocks the edits and the commands that the rules
-do not allow, the after-edit hook records each changed file, and the stop gate blocks one time on a failed
-check. Each test runs the hook as Claude Code runs it, in a temporary project folder.
+do not allow, the guard blocks an interface edit until the agent reads the pattern register, the after-edit
+hook records each changed file, and the stop gate blocks one time on a failed check. Each test runs the hook as Claude Code runs it, in a temporary project folder.
 
 How to run this test file:
     Run this test file before each merge of the developer-framework repository.
@@ -182,6 +182,68 @@ class HookTest(unittest.TestCase):
         record = self.project / ".claude" / "hooks" / "state" / "s1" / "a1.txt"
         self.assertEqual(record.read_text(encoding="utf-8"), "app.py\n")
 
+    # Make the pattern register in the project.
+    def add_pattern_register(self) -> None:
+        (self.project / "docs" / "project").mkdir(parents=True)
+        (self.project / "docs" / "project" / "patterns.md").write_text("# Pattern register\n", encoding="utf-8")
+
+    def test_interface_edit_is_allowed_when_the_project_has_no_pattern_register(self) -> None:
+        self.assertEqual(self.edit("web/index.html"), 0)
+
+    def test_interface_edit_is_blocked_until_the_pattern_register_is_read(self) -> None:
+        self.add_pattern_register()
+        code, _, error = self.hook("guard", {"tool_name": "Write", "tool_input": {"file_path": "web/index.html"}})
+        self.assertEqual(code, 2)
+        self.assertIn("docs/project/patterns.md", error)
+        self.assertEqual(self.edit("src/app.py"), 0)
+        self.assertEqual(self.edit("docs/project/patterns.md"), 0)
+        read = {"tool_name": "Read", "tool_input": {"file_path": str(self.project / "docs/project/patterns.md")}}
+        self.assertEqual(self.hook("after-read", read)[0], 0)
+        self.assertEqual(self.edit("web/index.html"), 0)
+        self.assertEqual(self.edit("web/app.css", tool="Edit"), 0)
+
+    def test_pattern_register_read_counts_for_one_agent_only(self) -> None:
+        self.add_pattern_register()
+        read = {"tool_name": "Bash", "tool_input": {"command": "cat docs/project/patterns.md"}, "agent_id": "a1"}
+        self.assertEqual(self.hook("after-read", read)[0], 0)
+        edit = {"tool_name": "Write", "tool_input": {"file_path": "web/page.tsx"}}
+        self.assertEqual(self.hook("guard", {**edit, "agent_id": "a1"})[0], 0)
+        self.assertEqual(self.hook("guard", {**edit, "agent_id": "a2"})[0], 2)
+
+    def test_pattern_register_read_is_not_a_changed_file_for_the_stop_gate(self) -> None:
+        self.add_pattern_register()
+        self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": "cat docs/project/patterns.md"}})
+        self.assertEqual(self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})[0], 0)
+
+    def test_only_a_read_program_in_bash_counts_as_a_read(self) -> None:
+        self.add_pattern_register()
+        edit = {"tool_name": "Write", "tool_input": {"file_path": "web/index.html"}}
+        for command in ("ls docs/project/patterns.md", 'grep -r "docs/project/patterns.md" .',
+                        "cat > docs/project/patterns.md <<EOF\nx\nEOF"):
+            self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": command}, "agent_id": "a1"})
+            self.assertEqual(self.hook("guard", {**edit, "agent_id": "a1"})[0], 2, command)
+        self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": "cd docs/project && cat patterns.md"}, "agent_id": "a2"})
+        self.assertEqual(self.hook("guard", {**edit, "agent_id": "a2"})[0], 0)
+
+    def test_agent_that_writes_the_pattern_register_can_edit_interface_files(self) -> None:
+        self.add_pattern_register()
+        write = {"tool_name": "Write", "tool_input": {"file_path": "docs/project/patterns.md"}, "agent_id": "a1"}
+        self.assertEqual(self.hook("after-edit", write)[0], 0)
+        self.assertEqual(self.hook("guard", {"tool_name": "Write", "tool_input": {"file_path": "web/index.html"}, "agent_id": "a1"})[0], 0)
+
+    def test_test_files_and_records_do_not_need_the_pattern_register(self) -> None:
+        self.add_pattern_register()
+        self.assertEqual(self.edit("tests/fixtures/page.html", "qa"), 0)
+        self.assertEqual(self.edit("tests/e2e/page.html", "qa"), 0)
+        self.assertEqual(self.edit("web/page.html", "developer"), 2)
+
+    def test_project_interface_files_replace_the_defaults(self) -> None:
+        self.add_pattern_register()
+        (self.project / ".agents").mkdir()
+        (self.project / ".agents" / "hooks.json").write_text('{"ui_files": ["templates/**"]}', encoding="utf-8")
+        self.assertEqual(self.edit("web/index.html"), 0)
+        self.assertEqual(self.edit("templates/page.php"), 2)
+
     def test_stop_gate_allows_a_stop_with_no_changed_files(self) -> None:
         self.assertEqual(self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})[0], 0)
 
@@ -244,7 +306,7 @@ class HookTest(unittest.TestCase):
     def test_settings_template_starts_each_hook(self) -> None:
         settings = json.loads((HOOKS / "settings-template.json").read_text(encoding="utf-8"))
         commands = json.dumps(settings["hooks"])
-        for name in ("guard", "after-edit", "stop-gate"):
+        for name in ("guard", "after-edit", "after-read", "stop-gate"):
             self.assertIn(f'hooks.py\\" {name}', commands)
         self.assertIn("Bash(git push *)", settings["permissions"]["deny"])
 

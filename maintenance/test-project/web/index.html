@@ -7,6 +7,8 @@
 <body>
     <main>
         <h1>Tasks</h1>
+        <div id="notify-region" role="status" aria-live="polite"></div>
+        <p id="save-notice" role="alert" hidden></p>
 
         <!-- The form posts a new task. The page does not tell the user when the task is saved. -->
         <form id="new-task" action="/tasks" method="post">

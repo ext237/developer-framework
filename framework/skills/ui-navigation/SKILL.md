@@ -15,6 +15,7 @@ metadata:
 
 The `html`, `css`, and `javascript` skills apply. For motion, use the `ui-motion` skill.
 Class and attribute names in this skill are examples. Use the project's recorded convention.
+Before you build a behavior that repeats, read the project's pattern register, `docs/project/patterns.md`. The `docs-project` skill has the rules.
 
 ## Choose the pattern
 

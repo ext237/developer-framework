@@ -7,7 +7,8 @@ This script finds problems that the format checks cannot find:
 - a skill description that does not make the skill load for the correct work;
 - a skill that loads for work that does not need the skill;
 - a role agent that loads a skill that is not in its agent file;
-- a read-only role agent that changes a file.
+- a read-only role agent that changes a file;
+- a session that does not read a project file before it works, such as the pattern register.
 
 How the script works:
 0. The script deletes the files of the previous run: the logs in maintenance/evals/last-run/, and
@@ -19,7 +20,12 @@ How the script works:
    in a new headless session, one time for each run.
 4. The script reads the session's tool calls and records which skills loaded. A hand-off to a role
    agent counts as a load of each skill in that agent's file, because Claude Code preloads those skills.
-5. The script adds one line for each case to maintenance/evals/results.jsonl.
+   It also records which of the case's "expect_reads" project files the session read.
+5. The script adds one line for each case to maintenance/evals/results.jsonl, with the case's severity.
+   At the end, it lists the failed cases, the most severe first.
+
+Severity uses Nielsen's scale: 1 cosmetic, 2 minor, 3 major, 4 catastrophe. A case without
+"severity" is 2. A pass rate counts each failure the same. The severity shows which failure to fix first.
 
 How to watch a run:
     The script prints one line when each session starts and ends. Each session writes its events,
@@ -31,7 +37,9 @@ Each run uses model calls. Run this script by hand, before the merge of a change
 description or an agent file. Never run this script in CI.
 
 Cost controls:
-- A session stops as soon as each expected skill has loaded, or a hand-off to a role agent starts.
+- A session stops as soon as each expected skill has loaded and each expected file was read, or a
+  hand-off to a role agent starts. The main session must read each expected file before a hand-off,
+  because the AGENTS template tells the coordinator to read the pattern register for interface work.
   The case tests which skills load, not the finished work.
 - A session stops after 8 tool calls. An agent chooses its skills before that.
 - The script stops a session with SIGINT, as Ctrl-C does, so Claude Code still reports the session's cost.
@@ -92,6 +100,7 @@ SKILL_RELATIVE = re.compile(r"(?<![\w./-])([a-z0-9-]+)/(?:SKILL\.md|references/|
 # A shell loop over skill names: for p in docs-tasks defects; do cat ".agents/skills/$p/SKILL.md"; done
 SKILL_LOOP = re.compile(r"for (\w+) in ([a-z0-9 -]+);.*?skills/\$\{?\1\}?/", re.S)
 PASS_RATE = 0.8
+DEFAULT_SEVERITY = 2
 STOP_WAIT_SECONDS = 30
 MAX_TOOL_CALLS = 8
 TIMEOUT_SECONDS = 900
@@ -170,6 +179,24 @@ def loaded_skills(events: str, folder: Path | None = None) -> set[str]:
                 skills.update(SKILL_RELATIVE.findall(text))
     skills.discard("")
     return skills
+
+
+# Find the expected project files that one session read.
+def read_files(events: str, expected: list[str]) -> set[str]:
+    """A Read call, or a shell command that names the file, counts as a read.
+    An edit of the file does not count. A command that writes to the file with ">" or ">>" does not count."""
+    found: set[str] = set()
+    for line in events.splitlines():
+        for call in tool_calls(parse(line)):
+            data = call.get("input") if isinstance(call.get("input"), dict) else {}
+            if call.get("name") == "Read":
+                text = str(data.get("file_path", ""))
+            elif "command" in data:
+                text = str(data.get("command", ""))
+            else:
+                continue
+            found.update(path for path in expected if path in text and not re.search(r">>?\s*\S*" + re.escape(path), text))
+    return found
 
 
 # Return the skills that one role agent's Claude Code file preloads.
@@ -272,6 +299,8 @@ def run_once(runtime: str, program: str, case: dict, folder: Path, log: Path) ->
     skills = loaded_skills(events, folder)
     problems = [f"did not load {name}" for name in case.get("expect", []) if name not in skills]
     problems += [f"loaded {name}" for name in case.get("forbid", []) if name in skills]
+    reads = read_files(events, case.get("expect_reads", []))
+    problems += [f"did not read {path}" for path in case.get("expect_reads", []) if path not in reads]
     if case.get("files_unchanged") and fingerprint(folder) != before:
         problems.append("changed a file")
     if error:
@@ -282,7 +311,9 @@ def run_once(runtime: str, program: str, case: dict, folder: Path, log: Path) ->
 # Return the test that stops a session early, when the rest of the session cannot change the result.
 def stop_test(case: dict, folder: Path):
     """Stops after MAX_TOOL_CALLS tool calls. A case without forbidden skills or a file check also stops
-    when each expected skill has loaded, or when a hand-off to a role agent starts."""
+    when each expected skill has loaded and each expected file was read, or when a hand-off to a role
+    agent starts. A read must come before the hand-off, so the result does not depend on whether the
+    session's events include the tool calls of the role agent."""
     def stop(events: str) -> bool:
         calls = [call for line in events.splitlines() for call in tool_calls(parse(line))]
         if len(calls) >= MAX_TOOL_CALLS:
@@ -290,8 +321,11 @@ def stop_test(case: dict, folder: Path):
         if case.get("forbid") or case.get("files_unchanged"):
             return False
         handed_off = any(call.get("name") in ("Agent", "Task") for call in calls)
-        expected = case.get("expect", [])
-        return handed_off or (bool(expected) and set(expected) <= loaded_skills(events, folder))
+        expected, reads = case.get("expect", []), case.get("expect_reads", [])
+        if handed_off:
+            return True
+        done_reading = set(reads) <= read_files(events, reads)
+        return bool(expected or reads) and done_reading and set(expected) <= loaded_skills(events, folder)
     return stop
 
 
@@ -343,7 +377,8 @@ def run_cases(cases: list[dict], runtimes: dict[str, str], runs: int, folder: Pa
             passed = sum(1 for outcome in outcomes if not outcome["problems"])
             record = {
                 "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                "commit": commit, "runtime": runtime, "case": case["id"], "runs": runs, "passed": passed,
+                "commit": commit, "runtime": runtime, "case": case["id"], "severity": case.get("severity", DEFAULT_SEVERITY),
+                "runs": runs, "passed": passed,
                 "result": "PASS" if passed / runs >= PASS_RATE else "FAIL",
                 "problems": sorted({problem for outcome in outcomes for problem in outcome["problems"]}),
                 "skills": sorted({skill for outcome in outcomes for skill in outcome["skills"]}),
@@ -374,6 +409,15 @@ def check_setup(folder: Path, cases: list[dict], runtimes: dict[str, str]) -> li
         for name in case.get("expect", []) + case.get("forbid", []):
             if name not in skills:
                 problems.append(f"{case['id']}: skill {name} is not installed; add it to maintenance/test-project/.agents/setup.json")
+
+    # Each file that a case expects the session to read is in the project. Each severity is on the scale.
+    for case in cases:
+        for path in case.get("expect_reads", []):
+            if not (folder / path).is_file():
+                problems.append(f"{case['id']}: {path} is not in the project; add it to maintenance/test-project/")
+        severity = case.get("severity", DEFAULT_SEVERITY)
+        if type(severity) is not int or severity not in (1, 2, 3, 4):
+            problems.append(f"{case['id']}: severity must be 1, 2, 3, or 4")
 
     # Each case with a role agent has the agent file, and each program starts.
     for case in cases:
@@ -478,6 +522,8 @@ def main() -> int:
         for record in records:
             history.write(json.dumps(record) + "\n")
     failed = sum(1 for record in records if record["result"] == "FAIL")
+    for record in sorted((r for r in records if r["result"] == "FAIL"), key=lambda r: -r["severity"]):
+        print(f"FAILED severity {record['severity']} {record['runtime']:6} {record['case']}: {'; '.join(record['problems'])}")
     if stopped:
         print(f"STOPPED {stopped}")
     print(f"EVALS: {len(records)} results; {failed} failed. History: {shown(RESULTS)}")

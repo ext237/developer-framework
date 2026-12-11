@@ -27,4 +27,10 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 | Error | The error text and the recovery action. |
 | No permission | The refusal text. |
 
+**Interactions:**
+
+| Control | Trigger | Rules | Feedback | Loops and modes |
+| --- | --- | --- | --- | --- |
+| Save button | The user selects Save. | Check the fields, then save the record. | Busy state at once. Then the result, with pattern PROJ-P01 from `docs/project/patterns.md`. | None. |
+
 **Accessibility:** Focus order, keyboard actions, and names for icon-only controls.

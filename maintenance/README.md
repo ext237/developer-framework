@@ -13,7 +13,7 @@ A project that uses the skills runs its own checks, with the tools from the skil
 | `package.json` | The Node.js packages that the JavaScript script tests and the UI component tests need: Playwright and axe-core. Install only after the owner approves: `cd maintenance && npm ci --ignore-scripts && npx playwright install chromium`. Without the packages, those tests are skipped. |
 | `scripts/run_evals.py` | Runs the evaluation cases in real Claude Code and Codex sessions. It checks that the correct skills load, and that each role agent stays inside its limits. |
 | `test-project/` | The small project that `run_evals.py` copies to a temporary folder for each run. Never install the framework into this folder. |
-| `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. |
+| `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. Also the project files that the session must read, and the severity of a failure. |
 | `evals/results.jsonl` | The history of evaluation results: one line for each case in each run. Commit this file. |
 | [`REFERENCES.md`](REFERENCES.md) | The sources for the rules in the skills. Read it before you change a rule. |
 
