@@ -13,8 +13,6 @@ metadata:
 
 **Goal:** each change to a live site has the owner's approval, a backup that can be restored, and a record. A failed change goes back in minutes.
 
-A live site belongs to a client. A mistake there costs the client money and trust. Read first, change second, and change one thing at a time.
-
 ## Always apply
 
 1. Start with read-only commands. Find the current state before you plan a change.
@@ -25,7 +23,7 @@ A live site belongs to a client. A mistake there costs the client money and trus
 6. Stop at the first failure. Undo the change, and tell the owner.
 7. Run a command that deletes or replaces data only with the owner's approval for that command. Run `wp search-replace` with `--dry-run` first.
 8. Record each change in the site's operations log, from [assets/operations-log-template.md](assets/operations-log-template.md).
-9. Do not read or copy private keys, passwords, or `wp-config.php` secrets. The SSH program uses the key. The agent does not need to see it.
+9. Do not read or copy private keys, passwords, or `wp-config.php` secrets.
 10. Do not change DNS, SSL, email records, the hosting plan, or a user's access without the owner's approval.
 11. Deploy only a reviewed commit from Git. Do not edit files on a live server by hand.
 

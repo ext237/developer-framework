@@ -11,7 +11,7 @@ metadata:
 
 # Command-line tools and jobs
 
-These rules describe how a command behaves. The language skill describes how to write it: `shell`, `powershell`, `python`, `javascript`, `php`, `csharp`, or `swift`.
+Use the language skill for implementation: `shell`, `powershell`, `python`, `javascript`, `php`, `csharp`, or `swift`.
 
 ## Always apply
 

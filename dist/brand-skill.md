@@ -144,8 +144,6 @@ Add one row for each brand image, so that the next image can match it.
 
 # Brand copy
 
-Read this file for headlines, taglines, about pages, product descriptions, calls to action, and email.
-
 Brand copy uses the brand voice from the brief. The `asd-ste100` skill applies to technical documents, not to brand copy. Readability rules still apply.
 
 ## Find the voice
@@ -189,11 +187,9 @@ Use one of these only when the brief gives a reason.
 
 # Brand images
 
-Read this file for a header or hero image, a product photo, an illustration, a social image, or an image prompt for an image tool.
-
 ## Write the image prompt
 
-Write each part from the brand brief. A short prompt gets the average image. Each specific part moves the image away from the average.
+Write each part from the brand brief.
 
 | Part | Write | Example |
 | --- | --- | --- |
@@ -332,7 +328,7 @@ Also read [images.md](#file-referencesimagesmd) for the image and [copy.md](#fil
 ## Rules
 
 1. Get the image sizes and the text limits from the platform's current help pages at the time of the task. Do not use sizes from memory. Platforms change them.
-2. Use one brand frame for each type of post: the same fonts, colors, and layout. A frame is consistent. A template from a tool is generic.
+2. Use one brand frame for each type of post: the same fonts, colors, and layout.
 3. Give each post one point. Put the main message in the first line.
 4. Keep the text on the image short. Put the full text in the post, so that screen readers and search can read it.
 5. Write alt text for each image.

@@ -7,7 +7,6 @@ Apply each check that fits the change. Technology skills add their own checks in
 ## Checks that a script does
 
 `scripts/check_diff.py` finds the mechanical problems in the added lines. [diff-checks.md](diff-checks.md) lists each check.
-Examples: suppressions without a reason, empty `catch` blocks, local paths, skipped tests, fixed waits, and generated files.
 The formatter and the linter find the layout problems, such as the indent size.
 Report the results of these tools. Do not look for the same problems by hand.
 

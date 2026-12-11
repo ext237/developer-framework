@@ -60,10 +60,10 @@ Use this structure. Number the findings, so the author can reply with "F2: fixed
 The `limit` value goes to the query without a range check.
 **Fix:** Validate `limit` as an integer from 1 to 500. Reject other values.
 
-**D1 (Major, Correctness)** `src/Export.php:88`: requirement JAMES-001-R04 does not say what happens to an empty export.
-**A.** Return a file with only the header row. (Recommended: the importer expects a header.)
-**B.** Return a 204 response with no file.
-**C.** Show the message "No records to export."
+**D1 (Major, Correctness)** `src/Export.php:88`: JAMES-001-R04 omits the empty-export result.
+**A.** Return a header-only file. (Recommended: the importer needs the header.)
+**B.** Return HTTP 204 with no file.
+**C.** Show "No records to export."
 **D.** None of these.
 
 ## Summary

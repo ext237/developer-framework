@@ -13,8 +13,7 @@ Run the `php` skill's `references/testing.md` cases too. WordPress adds:
 7. Test an update over an existing installation. Content, settings, menus, and intentional editor customizations must survive.
 8. Record the WordPress version with the other test evidence.
 
-**Not verified:** exact `@wordpress/env` commands depend on the installed package version.
-Record the verified commands in the project notes before relying on them.
+Verify the `@wordpress/env` commands for the installed version. Record them in the project notes before use.
 
 ## Plugins
 

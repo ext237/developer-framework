@@ -39,7 +39,6 @@ Do not report formatting, names, or typos that the formatter or the linter finds
 
 ## Report
 
-1. Post each finding as an inline comment on its line. Start the comment with its severity, such as "Blocking:".
-2. Give the file, the line, the rule or the requirement, and the fix.
-3. Report a finding only when you can name its file and its line.
-4. Return the number of Blocking, Major, and Minor findings, and a summary of one or two sentences.
+1. Report a finding only when you can name its file and line. Post an inline comment on that line.
+2. Start the comment with the severity, such as "Blocking:". Give the file, line, rule or requirement, and fix.
+3. Return the number of Blocking, Major, and Minor findings, and a summary of one or two sentences.

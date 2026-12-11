@@ -61,9 +61,7 @@ docs/features/JAMES-004-field-history/
 
 ## Hand a task to a developer
 
-Give the developer the task file path. For example:
-
-> Read `docs/features/JAMES-004-field-history/tasks/JAMES-004-T02-record-task-changes.md`. Make its acceptance tests pass. Change only the files in **Changes**.
+Give the developer the task file path. Tell the developer to make its acceptance tests pass and change only the files in **Changes**.
 
 Add this line to the project's `AGENTS.md`:
 

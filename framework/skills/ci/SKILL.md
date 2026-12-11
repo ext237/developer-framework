@@ -39,7 +39,7 @@ The examples use GitHub Actions. Apply the same rules to other CI services.
 
 ## AI review of pull requests
 
-An AI reviewer can read each pull request before the merge. Use it only when the owner selects it.
+Use AI review only when the owner selects it.
 
 1. Tell the reviewer to find business logic errors, injection, edge cases, and N+1 queries, not style.
     Also tell it to mark each change to authentication, payments, or data deletion.

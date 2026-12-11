@@ -1,7 +1,6 @@
 # Upgrade a framework or a major version
 
 Use this procedure for a major version of a dependency, or an upgrade of a framework or a platform. Examples: Laravel 11 to 12, Drupal 9 to 10, a new Lightroom Classic SDK, or a Thunderbird ESR.
-An upgrade table changes each breaking change into a search, a fix, and a check. The same table works again for the next project.
 
 ## Procedure
 

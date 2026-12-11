@@ -29,8 +29,6 @@ Class and token names in this skill are examples. Use the project's recorded con
 When the parts of a whole are more than five, use bars. When a hierarchy has sizes, use the treemap in the `ui-hierarchy` skill.
 ## Chart level
 
-Setup picks one level from the project's goals and records it.
-
 | Project goal | Level |
 | --- | --- |
 | Static charts that show values: reports, dashboards, metric cards | Plain SVG and CSS, with this skill's assets |

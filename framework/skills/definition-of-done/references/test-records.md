@@ -99,5 +99,5 @@ Write `docs/releases/<version>-test-report.md` before each release, from the fin
 
 ## Keeping test evidence
 
-Most projects keep only the release test reports and the defect records. These answer the usual audit questions: was the release tested, did it pass, and were failures fixed.
+Most projects keep only release test reports and defect records.
 When a client or a contract requires more, setup records the rule. Then keep the run folders of each release in the place that the owner chose.

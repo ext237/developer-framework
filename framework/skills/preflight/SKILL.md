@@ -45,7 +45,7 @@ Use `--json` for output that an agent reads. The script needs Python 3.10 or lat
 
 ## What it checks in a project
 
-The script checks only the tools of the skills in `--skills`. Setup copies only the project's selected skills there, so each project gets its own list.
+The script checks only the tools of the skills in `--skills`. Setup puts only the project's skills there.
 Add tools that no skill names, such as a project build tool, to `.agents/tools.json`. Use the format in `framework/skill-format.md`.
 
 ## Read more only when needed

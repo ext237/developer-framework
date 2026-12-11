@@ -1,7 +1,5 @@
 # Brand copy
 
-Read this file for headlines, taglines, about pages, product descriptions, calls to action, and email.
-
 Brand copy uses the brand voice from the brief. The `asd-ste100` skill applies to technical documents, not to brand copy. Readability rules still apply.
 
 ## Find the voice

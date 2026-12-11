@@ -44,7 +44,7 @@ The main session is the coordinator. Use the `team-workflow` skill.
 
 1. Give coding to the `developer` agent, reviews to `reviewer`, tests to `qa`, and security work to `security`. Give measurements to `performance` only when the performance impact is "Measure", or when the owner asks.
 2. Give each agent one handoff with all the facts. Use the template in the `team-workflow` skill.
-   For interface work, read `docs/project/patterns.md` first, when it exists. Name the entries that the work uses in the handoff.
+   Name the pattern entries that the work uses in the handoff.
 3. Give each task to the agent for its **Tier:**, `t0` to `t4`. Use "Model tiers" in the `team-workflow` skill. Only `.agents/agents/models.json` names the models.
 4. Give each review to the `reviewer` agent, also when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
 5. Start the reviewers at the same time, and combine their findings in one list. Use the "Review stage" in the `team-workflow` skill.
@@ -70,6 +70,6 @@ The main session is the coordinator. Use the `team-workflow` skill.
 
 Add a rule here when a review, a test, or the owner finds a mistake that an agent can make again. Write the rule, not the story. Each rule needs the owner's approval.
 
-Claude Code also keeps its own memory notes for each project. Those notes stay on one computer, nobody reviews them, and Codex does not read them. Put each rule for the project here, not only in those notes. When a note does not agree with this file, this file wins.
+Put each project rule here, not only in Claude Code memory notes. When a note does not agree with this file, this file wins.
 
 - No lessons yet.

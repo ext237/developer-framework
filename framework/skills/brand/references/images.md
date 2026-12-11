@@ -1,10 +1,8 @@
 # Brand images
 
-Read this file for a header or hero image, a product photo, an illustration, a social image, or an image prompt for an image tool.
-
 ## Write the image prompt
 
-Write each part from the brand brief. A short prompt gets the average image. Each specific part moves the image away from the average.
+Write each part from the brand brief.
 
 | Part | Write | Example |
 | --- | --- | --- |

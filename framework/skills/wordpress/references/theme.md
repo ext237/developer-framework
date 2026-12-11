@@ -91,7 +91,6 @@ The `css` skill's `references/typography.md` and `references/layout.md` give the
         "typography": {
             "fluid": true,
             "fontSizes": [
-                { "slug": "caption", "name": "Caption", "size": "0.875rem", "fluid": false },
                 { "slug": "body", "name": "Body", "size": "1rem", "fluid": false },
                 { "slug": "heading-large", "name": "Heading large", "size": "2.5rem", "fluid": { "min": "2rem", "max": "2.5rem" } }
             ]

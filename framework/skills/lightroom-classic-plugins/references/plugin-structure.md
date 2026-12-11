@@ -41,7 +41,7 @@ return {
 }
 ```
 
-The version numbers in this example are suggestions. Use the SDK version from the Programmers Guide that you downloaded.
+The version numbers are examples.
 
 1. `LrSdkVersion`, `LrToolkitIdentifier`, and `LrPluginName` are necessary.
 2. Increase `VERSION` for each release. `build` is a string.

@@ -48,4 +48,4 @@ Use the hand-back format in the `team-workflow` skill, with the area "Performanc
 4. The command that runs the benchmark, and the run folder.
 5. The patch file, for an Advisory finding.
 
-Add the **Tried** list: one line for each theory that you did not prove, with the result. Then the next agent does not try the same theory again.
+Add the **Tried** list: one line for each theory that you did not prove, with the result.

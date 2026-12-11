@@ -7,7 +7,7 @@ Copy [../assets/REQ-template.md](../assets/REQ-template.md) to start.
 ## Rules
 
 1. Start with the goal: the outcome for the user, and why it matters. One to three sentences.
-2. State the scope: what is included and what is not. The "not included" list stops an agent from adding work.
+2. State the scope: what is included and what is not.
 3. Write each requirement in the form and with the checks in the `asd-ste100` skill's `references/requirements.md`.
 4. Give each requirement an ID: `**JAMES-001-R01**`. Put the ID at the start of the line.
 5. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.

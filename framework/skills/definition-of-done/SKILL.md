@@ -13,8 +13,6 @@ metadata:
 
 **Goal:** a change merges only when each required check ran on the exact code that merges, and passed.
 
-This skill does not repeat the other skills' checks. It confirms that they ran.
-
 ## Always apply
 
 1. A test result counts only for the commit that it tested. When the code changes after a test, run the affected tests again.

@@ -24,7 +24,7 @@
 }
 ```
 
-The names and the ID in this example are suggestions. Record the project's own values, and follow them.
+Record and use the project's own names and ID.
 
 1. Use an ID in email form, on a domain that the owner controls, such as `name-of-addon@example.com`. Other permitted forms: `<atn-user-name>.<add-on-name>@addons.thunderbird.net`, or a UUID in braces.
 2. Set `strict_min_version` to the oldest version that you test. Do not set `strict_max_version` unless the add-on has an Experiment. This is the Thunderbird documentation's advice.

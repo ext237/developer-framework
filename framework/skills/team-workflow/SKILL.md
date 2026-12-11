@@ -26,9 +26,6 @@ The main session is the coordinator. It talks to the owner, gives work to the ro
 | `security` | Writes and runs SEC cases, reviews security | Security tests and SEC documents | `security` |
 | `performance` | Measures a change, and tests faster versions in a separate folder. Optional. | Its run folder only | `performance` |
 
-Setup writes the agent files to `.claude/agents/` for Claude Code and `.codex/agents/` for Codex.
-Some roles also have tier copies with a different model, such as `developer-t1`, `reviewer-t3`, and `security-t4`. See "Model tiers".
-
 ## Model tiers
 
 **Goal:** low-risk work goes to a lower-cost model. High-risk work always goes to the strongest model.
@@ -48,7 +45,7 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 
 2. When a task file has no **Tier:**, use `t2`.
 3. Write each REQ and each task map on a `t3` model. When the main session uses a lower model, tell the owner before you start.
-4. Use a `t2` model for the main session for other work. Each read and each handoff in the main session costs at the main session's tier.
+4. Use a `t2` model for the main session for other work.
 5. When an agent stops because the work is above its tier, give the task to the next tier up.
     Do the same when its change fails the acceptance tests. The `docs-tasks` skill's `references/tiers.md` has the steps.
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.
@@ -67,10 +64,10 @@ The line gives the agent, its tier, the task ID, and the tokens of each model. T
     python3 -I .agents/skills/team-workflow/scripts/usage_report.py --by task --export docs/token-usage.csv
     ```
 
-    `docs/token-usage.csv` is the one record of the token use of the project. It has one row for each model of each run, with the feature and the task. Commit it with the feature. A spreadsheet opens it.
+    `docs/token-usage.csv` is the one record of the token use of the project. It has one row for each model of each run, with the feature and the task. Commit it with the feature.
 
 2. Use `--by agent`, `--by tier`, or `--by model` for other totals. Use `--since 2026-12-01` for one period.
-3. For each flag, tell the owner the cause and one change. Example: "T03 ran on `t3`, but its tier is `t1`. The `t1` agent stopped two times, because the task had no types."
+3. For each flag, tell the owner the cause and one change.
 4. Do not edit or delete the usage log or `docs/token-usage.csv` by hand. Only the report adds rows. Only the owner deletes rows.
 5. The report also reads the Codex session files in `~/.codex/sessions/` for this project. Use `--by runtime` to compare Claude Code and Codex.
 6. The report also reads the Claude Code session files of each worktree. Example: a `t0` run in a worktree without the hooks. These runs show as agent `worktree`, with the tier of their task.

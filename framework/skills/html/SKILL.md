@@ -11,7 +11,6 @@ metadata:
 
 # HTML
 
-These rules apply to all HTML, including templates that a server language produces.
 A framework skill (such as `wordpress`) can replace a formatting or file-layout rule for the files that framework owns.
 Accessibility and security rules always apply.
 

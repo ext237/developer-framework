@@ -2,9 +2,6 @@
 
 **Goal:** an agent completes the task correctly without making a decision that belongs to the author.
 
-An agent fills every gap with an assumption. An unstated goal, limit, or boundary becomes a guess.
-Each guess can produce code that works today and fails later.
-
 ## Parts of an instruction
 
 Give these parts in this order. Leave out a part only when it does not apply.

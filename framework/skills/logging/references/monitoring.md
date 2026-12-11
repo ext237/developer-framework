@@ -2,7 +2,7 @@
 
 **Goal:** the operator knows when the product fails, before users report it, and monitoring does not slow the product down.
 
-Choose monitoring for the size of the product. A small site does not need a large monitoring system.
+Choose monitoring for the size of the product.
 
 ## Health checks
 

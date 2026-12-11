@@ -1,6 +1,6 @@
 # Query performance
 
-1. Measure with realistic row counts. A query that runs in 5 ms on 100 rows can time out on 1 million.
+1. Measure with realistic row counts.
 2. Read the query plan for each new or changed query on a large table. Use `EXPLAIN ANALYZE` in PostgreSQL and MySQL 8, or the actual plan in SQL Server.
 3. Add an index for a measured access pattern. Put equality columns first, then range or sort columns.
 4. Measure the cost of each new index on inserts, updates, and storage.

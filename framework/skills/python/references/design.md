@@ -25,9 +25,9 @@ class InvoiceLookup:
 
 
 def find_invoice(request: InvoiceLookup, actor: Actor) -> Invoice:
-    """Return the invoice when the actor may read it.
+    """Return the invoice if the actor may read it.
 
-    Raises InvoiceNotFoundError when the invoice does not exist or the actor may not see it.
+    Raise InvoiceNotFoundError if missing or denied.
     """
 ```
 

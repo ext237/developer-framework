@@ -12,8 +12,6 @@ metadata:
 # Simplified Technical English (ASD-STE100)
 
 **Goal:** a reader, human or agent, does the right thing the first time, without guessing.
-Guessing causes wrong decisions, rework, and technical debt.
-Short sentences, a stated goal, and explicit instructions remove the need to guess.
 
 ## Choose the level
 
@@ -72,6 +70,5 @@ Exit 0 means no failures. Exit 1 means failures. Warnings need review but do not
 
 ## Conformance
 
-These rules are based on ASD-STE100 Issue 9. They are not the full standard.
 Do not claim formal ASD-STE100 conformance. Formal conformance needs the official rules and dictionary.
 Get the official specification from [asd-ste100.org](https://www.asd-ste100.org/).

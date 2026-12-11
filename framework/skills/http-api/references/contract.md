@@ -2,7 +2,7 @@
 
 ## OpenAPI
 
-1. Keep one OpenAPI file for each provided API, such as `api/openapi.yaml`. Use OpenAPI 3.1, or a later version that the project's tools support.
+1. Use OpenAPI 3.1 or a later version that the project's tools support. For example, use `api/openapi.yaml`.
 2. Describe each operation: its purpose, parameters, request body, each response, errors, and the security it needs.
 3. Give each operation a unique `operationId`: verb + resource, such as `listOrders` or `createOrder`.
 4. Put shared schemas in `components/schemas`. Mark required fields. Set `additionalProperties: false` when unknown fields are rejected.
