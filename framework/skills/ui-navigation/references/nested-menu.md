@@ -29,15 +29,7 @@ Files: [../assets/sidebar/](../assets/sidebar/). The groups and lines work outsi
 
 Animate the region's grid row from `0fr` to `1fr`. Do not guess a `max-height`.
 
-```css
-.sidebar__region {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows var(--motion-layout) var(--ease-standard);
-}
-.sidebar__region[data-expanded="true"] { grid-template-rows: 1fr; }
-.sidebar__region > * { min-block-size: 0; overflow: hidden; }
-```
+Set `min-block-size: 0` and `overflow: hidden` on the region's child, or the group does not close fully. The rules are in [../assets/sidebar/sidebar.css](../assets/sidebar/sidebar.css).
 
 1. Rotate the chevron icon 90 degrees when the group is open. Use an SVG icon, not a text character.
 2. In a right-to-left page, the closed chevron points left.

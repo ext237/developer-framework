@@ -26,68 +26,15 @@ When both work, use the simpler one. Do not nest many flex containers to fake a 
 
 ## Common layouts
 
-### Stack: items in a column with even space
-
-```css
-.stack { display: flex; flex-direction: column; gap: var(--space-4); }
-```
-
-### Cluster: a row that wraps
-
-For buttons, tags, and toolbars.
-
-```css
-.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-```
-
-### Sidebar: a fixed-width side and a flexible main area
-
-The two parts sit side by side when there is space, and stack when there is not. No media query is needed.
-
-```css
-.with-sidebar { display: flex; flex-wrap: wrap; gap: var(--space-6); }
-.with-sidebar > :first-child { flex-basis: 16rem; flex-grow: 1; }
-.with-sidebar > :last-child { flex-basis: 0; flex-grow: 999; min-inline-size: 60%; }
-```
-
-### Auto grid: cards that fill each row
-
-Each card is at least 16rem wide. The grid fits as many columns as the width allows.
-
-```css
-.auto-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
-    gap: var(--space-4);
-}
-```
-
-### Center: content with a maximum width in the middle
-
-```css
-.center { box-sizing: content-box; max-inline-size: 70rem; margin-inline: auto; padding-inline: var(--page-padding); }
-```
-
-### Page: header, main, and footer, with the footer at the bottom
-
-```css
-.page { display: grid; grid-template-rows: auto 1fr auto; min-block-size: 100vh; }
-```
-
-### Column grid: fixed column counts at named widths
-
-Use this when a design needs exact columns, such as a two-column form.
-
-```css
-.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--field-gap); }
-
-@media (width >= 48rem) {
-    .columns--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .columns--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .span-2 { grid-column: span 2; }
-    .span-full { grid-column: 1 / -1; }
-}
-```
+| Layout | Use it for | Classes |
+| --- | --- | --- |
+| Stack | Items in a column with even space | `.stack` |
+| Cluster | A row that wraps: buttons, tags, and toolbars | `.cluster` |
+| Sidebar | A fixed-width side and a flexible main area. The two parts stack when there is not sufficient space. No media query is needed. | `.with-sidebar` |
+| Auto grid | Cards that fill each row. Each card is at least 16rem wide. | `.auto-grid` |
+| Center | Content with a maximum width in the middle | `.center` |
+| Page | Header, main, and footer, with the footer at the bottom | `.page` |
+| Column grid | Exact columns, such as a two-column form. One column below 48rem. | `.columns`, `.columns--2`, `.columns--3`, `.span-2`, `.span-full` |
 
 ## Rules
 

@@ -43,7 +43,6 @@ metadata:
 | Unclear | Clear |
 | --- | --- |
 | "Handle errors appropriately." | If the API returns 4xx, show the error message to the user. If it returns 5xx, retry once, then log the error. |
-| "Make sure the data is validated before it's saved, and that permissions are checked." | Validate the input. Check that the user can edit the record. Then save the record. |
 | "You should probably avoid large queries." | Limit each query to 500 rows. |
 | "Update it when it changes." | When the price table changes, clear the price cache. |
 

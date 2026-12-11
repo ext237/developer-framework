@@ -3,7 +3,7 @@
 Working notes. Do not commit. Line numbers are from 2026-12-11. Saving is in bytes.
 Each item: the text, the change, the saving, the risk, and a recommendation (Do / Ask / Keep).
 
-**Status 2026-12-11:** all Do items done, checks PASS. Item 1: no change (setup already removes line 3). Keep items: closed, owner agreed. Ask items: open.
+**Status 2026-12-11:** all Do items done, checks PASS. Item 1: no change (setup already removes line 3). Keep items: closed, owner agreed. Ask items: open, except items 4, 8, 19, 26, 28, and 29: owner decision Keep, closed, no change. Item 13: owner decision, cut row 2 only ("Make sure the data is validated ..."). Keep row 3. Done.
 
 ## setup/templates/AGENTS-template.md
 
@@ -129,6 +129,16 @@ Done 2026-12-11: Codex applied 59 Do cuts; Claude read the full diff and reverte
 ### Ask items from the survey (owner decides)
 
 Full text: `cleanup/survey2/batch*.md`, by ID.
+
+**Owner decision 2026-12-11: Keep** each item that saves less than 100 bytes (18 items, about 1.2 KB): http-api-1, wordpress-2, javascript-1, javascript-2, php-2, site-operations-1, sql-2, lightroom-cloud-api-2, ui-notifications-2, swift-2, react-1, email-2, react-2, thunderbird-addons-1, settings-1, csharp-1, seo-1, docs-features-1. Closed. No change.
+
+**Owner decision 2026-12-11: Keep** docs-incidents-2 and docs-incidents-3. The files load rarely. Closed. No change.
+
+**Owner rule 2026-12-11 for swaps (code example to asset link):** do the swap when the reference already sends the agent to the asset. Then the agent usually loads both files, and the swap removes the second copy.
+
+**css-1: Done.** Replaced the code blocks with a table of each layout, its use, and its classes. The table keeps the 16rem minimum, the 48rem breakpoint, and the span classes. Saved 1,059 bytes.
+
+**ui-components-1, ui-charts-1, ui-charts-2, ui-navigation-1: Done.** Each asset holds the same values. Kept the two rules that the assets do not give: negative bars grow from the top, and the region's child needs `min-block-size: 0` and `overflow: hidden`.
 
 - **ui-charts-1** (long example, 784 bytes). framework/skills/ui-charts/references/bar.md, lines 36-71. Change: replace with "Use the progress-list markup in [chart-template.html](../assets/chart-template.html) and its styles in [chart-template.css](../assets/chart-tem... Risk: An agent that skips the templates can omit `aria-hidden` on the decorative track or animate from the wrong edge on a right-to-left page.
 - **ui-charts-2** (long example, 254 bytes). framework/skills/ui-charts/references/bar.md, lines 13-28. Change: replace with "Use the bar animation in [chart-template.css](../assets/chart-template.css). Set `transform-origin: center top` on negative bars." Risk: An agent that skips the template can omit `transform-box: fill-box`, which can make a bar grow from the wrong point.
