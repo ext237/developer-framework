@@ -126,6 +126,7 @@ In Claude Code, the hooks record the token use of each session and each agent ru
     - a `t4` run with no task.
 4. "Cache read" tokens come from the cache, and use less of the limits than other input. A large total of other input or of output is the problem to look for.
 5. Codex keeps its own session files in `~/.codex/sessions/`. The report reads the files for this project, so Codex runs are in the report too.
+6. A worktree can have no hooks, when Git does not track the framework files. The report also reads the Claude Code session files of each worktree. Thus a `t0` run is in the report too.
 
 ## Claude Code memory notes
 
