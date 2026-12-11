@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -61,8 +62,8 @@ class UsageReportTests(unittest.TestCase):
         self.folder.cleanup()
 
     def run_report(self, *extra: str) -> subprocess.CompletedProcess:
-        """The tests never read the real Codex folder in the home folder."""
-        codex = ["--codex-sessions", str(self.root / "codex")]
+        """The tests never read the real Codex or Claude Code folders in the home folder."""
+        codex = ["--codex-sessions", str(self.root / "codex"), "--claude-sessions", str(self.root / "claude")]
         return subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(self.root), *codex, *extra],
                               capture_output=True, text=True, check=False)
 
@@ -123,6 +124,35 @@ class UsageReportTests(unittest.TestCase):
         self.write_codex("w2", Path("/elsewhere/other"), None, "gpt-6.2-sol", "Other.", "https://example.com/team/other.git")
         runs = json.loads(self.run_report("--json", "--since", "2026-12-04").stdout)
         self.assertEqual([run["session"] for run in runs], ["w1"])
+
+    # Write one Claude Code session file of a worktree, in the format of Claude Code 2.4.
+    def write_claude(self, worktree: Path, session: str, prompt: str) -> None:
+        folder = self.root / "claude" / re.sub(r"[^A-Za-z0-9]", "-", str(worktree.resolve()))
+        folder.mkdir(parents=True, exist_ok=True)
+        usage = {"input_tokens": 5, "cache_creation_input_tokens": 50, "cache_read_input_tokens": 500, "output_tokens": 8}
+        lines = [
+            {"type": "user", "timestamp": "2026-12-05T10:00:00Z", "message": {"role": "user", "content": prompt}},
+            {"type": "assistant", "message": {"id": "m1", "model": "qwen3-coder", "usage": usage}},
+            {"type": "assistant", "message": {"id": "m1", "model": "qwen3-coder", "usage": usage}},
+        ]
+        (folder / f"{session}.jsonl").write_text("\n".join(json.dumps(line) for line in lines) + "\n", encoding="utf-8")
+
+    def test_reads_worktree_sessions_that_the_log_does_not_have(self) -> None:
+        git = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com"]
+        subprocess.run([*git, "init", "-q"], cwd=self.root, check=True)
+        subprocess.run([*git, "commit", "-q", "--allow-empty", "-m", "start"], cwd=self.root, check=True)
+        worktree = Path(self.folder.name + "-t02")
+        self.addCleanup(subprocess.run, ["rm", "-rf", str(worktree)], check=False)
+        subprocess.run([*git, "worktree", "add", "-q", str(worktree)], cwd=self.root, check=True)
+        self.write_claude(worktree, "t0-run", "Task: JAMES-004-T02. Add the stub.")
+        self.write_claude(worktree, "s1", "Task: JAMES-004-T02. The log has this session.")
+        self.write_claude(self.root, "main-run", "The main folder has the hooks.")
+        runs = json.loads(self.run_report("--json", "--since", "2026-12-05").stdout)
+        self.assertEqual([run["session"] for run in runs], ["t0-run"])
+        run = runs[0]
+        self.assertEqual((run["runtime"], run["agent"], run["tier"], run["task"]), ("claude", "worktree", "t1", "JAMES-004-T02"))
+        self.assertEqual(run["models"]["qwen3-coder"]["requests"], 1)
+        self.assertEqual(run["models"]["qwen3-coder"]["cache_read"], 500)
 
     def test_export_merges_runs_into_one_csv(self) -> None:
         sheet = self.root / "docs" / "token-usage.csv"

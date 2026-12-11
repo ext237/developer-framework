@@ -73,6 +73,7 @@ The line gives the agent, its tier, the task ID, and the tokens of each model. T
 3. For each flag, tell the owner the cause and one change. Example: "T03 ran on `t3`, but its tier is `t1`. The `t1` agent stopped two times, because the task had no types."
 4. Do not edit or delete the usage log or `docs/token-usage.csv` by hand. Only the report adds rows. Only the owner deletes rows.
 5. The report also reads the Codex session files in `~/.codex/sessions/` for this project. Use `--by runtime` to compare Claude Code and Codex.
+6. The report also reads the Claude Code session files of each worktree. Example: a `t0` run in a worktree without the hooks. These runs show as agent `worktree`, with the tier of their task.
 
 ## Test folders
 

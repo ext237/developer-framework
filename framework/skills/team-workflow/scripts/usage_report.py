@@ -6,7 +6,7 @@
 
 """Report the token use of each agent run: Claude Code runs and Codex runs.
 
-Usage: usage_report.py [--log FILE] [--root DIR] [--codex-sessions DIR] [--since YYYY-MM-DD]
+Usage: usage_report.py [--log FILE] [--root DIR] [--codex-sessions DIR] [--claude-sessions DIR] [--since YYYY-MM-DD]
                        [--by agent|task|tier|model|runtime] [--top N] [--json] [--export FILE]
 
 --export adds each run to a CSV file that a spreadsheet can open, such as docs/token-usage.csv.
@@ -21,6 +21,10 @@ Codex does not run those hooks. Codex saves each session and each subagent in it
 ~/.codex/sessions/. The report reads each file of this project: its folder is the project root, a
 worktree of the project, or a folder in one of them, or its repository URL is the project's origin.
 Codex counts cached tokens in its input total. The report moves them to cache_read.
+
+A t0 run starts Claude Code in a worktree. When Git does not track the framework files, the worktree
+has no hooks, so the log does not have the run. The report also reads the Claude Code session files of
+each worktree in ~/.claude/projects/. It skips each session that the log has already.
 
 Flags: the report flags each run that can use too much of the usage limits.
 - A run on a higher tier than the **Tier:** of its task file.
@@ -51,6 +55,7 @@ TIER_LINE = re.compile(r"^\*\*Tier:\*\*\s*(t\d)\b", re.M)
 TASK_ID = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}-T\d{2,}\b")
 TIER_SUFFIX = re.compile(r"-(t\d+)$")
 CODEX_SESSIONS = Path.home() / ".codex" / "sessions"
+CLAUDE_SESSIONS = Path.home() / ".claude" / "projects"
 HIGH_TIERS = ("t3", "t4")
 CSV_FIELDS = ("time", "feature", "task", "runtime", "agent", "tier", "model", "input", "cache_write", "cache_read",
               "output", "total", "flags", "session", "agent_id")
@@ -164,6 +169,68 @@ def read_codex_runs(folder: Path, root: Path, since: str) -> list[dict]:
         run = codex_run(path, folders, origin, roles)
         if run and run["time"] >= since:
             runs.append(run)
+    return runs
+
+
+# Return the name of the Claude Code session folder of a project folder: each character that is not a letter or a digit is "-".
+def claude_folder_name(folder: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]", "-", folder)
+
+
+# Add the tokens of each model in a Claude Code session file. Count each message ID one time.
+def claude_usage(entries: list[dict]) -> dict[str, dict[str, int]]:
+    """The same rule as the hooks.py usage-log hook: one message can be on more than one line, and the last line wins."""
+    messages: dict[str, tuple[str, dict]] = {}
+    for number, entry in enumerate(entries):
+        message = entry.get("message") or {}
+        if entry.get("type") == "assistant" and isinstance(message.get("usage"), dict):
+            messages[message.get("id") or f"line-{number}"] = (message.get("model") or "unknown", message["usage"])
+    models: dict[str, dict[str, int]] = {}
+    for model, usage in messages.values():
+        total = models.setdefault(model, {"requests": 0, "input": 0, "cache_write": 0, "cache_read": 0, "output": 0})
+        total["requests"] += 1
+        total["input"] += int(usage.get("input_tokens") or 0)
+        total["cache_write"] += int(usage.get("cache_creation_input_tokens") or 0)
+        total["cache_read"] += int(usage.get("cache_read_input_tokens") or 0)
+        total["output"] += int(usage.get("output_tokens") or 0)
+    return models
+
+
+# Read one Claude Code session file of a worktree. Return a run in the format of the usage log, or None.
+def worktree_run(path: Path, tasks: dict[str, str]) -> dict | None:
+    """The tier comes from the task file, because the hooks did not record the agent."""
+    entries = []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(entry, dict):
+            entries.append(entry)
+    models = claude_usage(entries)
+    if not models:
+        return None
+    time = next((str(entry["timestamp"]) for entry in entries if entry.get("timestamp")), "")
+    prompt = next((json.dumps((entry.get("message") or {}).get("content")) for entry in entries if entry.get("type") == "user"), "")
+    task = TASK_ID.search(prompt)
+    task_id = task.group(0) if task else ""
+    return {"time": time, "session": path.stem, "agent_id": "", "agent": "worktree", "runtime": "claude",
+            "task": task_id, "tier": tasks.get(task_id, ""), "models": models}
+
+
+# Read the Claude Code session files of each worktree of the project. Skip each session that the log has.
+def read_worktree_runs(folder: Path, root: Path, since: str, logged: set[str]) -> list[dict]:
+    """The main folder is not read: its sessions have the hooks. Subagent files are in a subfolder, and are not read."""
+    raw = [line[9:] for line in git(root, "worktree", "list", "--porcelain").splitlines() if line.startswith("worktree ")]
+    main = {str(root.resolve()), str(Path(raw[0]).resolve())} if raw else {str(root.resolve())}
+    names = {claude_folder_name(item) for path in raw for item in (path, str(Path(path).resolve())) if item not in main}
+    tasks = task_tiers(root)
+    runs = []
+    for name in sorted(names):
+        for path in sorted((folder / name).glob("*.jsonl")):
+            run = None if path.stem in logged else worktree_run(path, tasks)
+            if run and run["time"] >= since:
+                runs.append(run)
     return runs
 
 
@@ -291,11 +358,14 @@ def export_csv(runs: list[dict], path: Path) -> tuple[int, int]:
     return len(rows), len(rows) - before
 
 
-# Read the Claude Code runs from the usage log, and the Codex runs from the session folder.
-def collect_runs(log: Path, codex: Path | None, root: Path, since: str) -> list[dict]:
+# Read the Claude Code runs from the usage log and the worktree session files, and the Codex runs from the session folder.
+def collect_runs(log: Path, codex: Path | None, claude: Path | None, root: Path, since: str) -> list[dict]:
     runs = read_runs(log, since) if log.is_file() else []
     for record in runs:
         record.setdefault("runtime", "claude")
+    if claude is not None and claude.is_dir():
+        logged = {str(record.get("session", "")) for record in (read_runs(log, "") if log.is_file() else [])}
+        runs += read_worktree_runs(claude, root, since, logged)
     if codex is not None and codex.is_dir():
         runs += read_codex_runs(codex, root, since)
     return runs
@@ -322,6 +392,7 @@ def main() -> int:
     parser.add_argument("--log", help=f"usage log; default <root>/{DEFAULT_LOG}")
     parser.add_argument("--since", default="", help="only runs on or after this date, such as 2026-12-01")
     parser.add_argument("--codex-sessions", default=str(CODEX_SESSIONS), help="Codex session folder; \"none\" to skip")
+    parser.add_argument("--claude-sessions", default=str(CLAUDE_SESSIONS), help="Claude Code session folder; \"none\" to skip")
     parser.add_argument("--by", choices=("agent", "task", "tier", "model", "runtime"), default="agent")
     parser.add_argument("--top", type=int, default=10, help="the number of largest runs to list")
     parser.add_argument("--json", action="store_true", help="write the runs and flags as JSON")
@@ -330,9 +401,10 @@ def main() -> int:
     root = Path(args.root)
     log = Path(args.log) if args.log else root / DEFAULT_LOG
     codex = Path(args.codex_sessions)
-    runs = collect_runs(log, codex if args.codex_sessions != "none" else None, root, args.since)
+    claude = Path(args.claude_sessions) if args.claude_sessions != "none" else None
+    runs = collect_runs(log, codex if args.codex_sessions != "none" else None, claude, root, args.since)
     if not log.is_file() and not runs:
-        print(f"USAGE: no usage log at {log}, and no Codex session for this project.", file=sys.stderr)
+        print(f"USAGE: no usage log at {log}, and no Codex or worktree session for this project.", file=sys.stderr)
         return 2
 
     names, tasks = model_tiers(root), task_tiers(root)
