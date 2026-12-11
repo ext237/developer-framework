@@ -2,7 +2,7 @@
 
 **Goal:** each layout uses Flexbox or Grid and adapts to the screen width. The HTML order stays the same as the visual order.
 
-Copy [../assets/layout-template.css](../assets/layout-template.css) for the examples as reusable classes.
+Copy [../assets/layout-template.css](../assets/layout-template.css) for these layouts as reusable classes.
 
 ## Choose Flexbox or Grid
 
