@@ -107,7 +107,8 @@ The runner applies to developer work only. Reviews, QA, and security work stay w
     - Replace `{model}` with the model of the tier for that runtime. Replace `{agent}` with the developer agent of the tier.
     - For Codex, when the tier sets `codex_effort`, add `-c model_reasoning_effort="<effort>"`.
     - Give the handoff text to the command. Start the handoff with this line: "Follow the developer instructions in `.codex/agents/<agent>.toml`." Codex cannot start a named agent from the command line.
-3. The hooks do not apply the developer limits to a Codex run. Codex runs are not Claude Code role agents.
+    - When the task changes interface code and the project has `docs/project/patterns.md`, add this line to the handoff: "Read `docs/project/patterns.md` before you change interface code."
+3. The Claude Code hooks do not run for a Codex run. The hooks do not apply the developer limits. The guard does not make Codex read the pattern register first.
     After the run, run `git status --porcelain` in the worktree. Each changed file must be in the task's **Changes**.
     Discard each other change, and report it to the owner.
 4. The other runtime can be missing, logged out, or out of usage. Then give the task to the developer agent of the tier. Tell the owner.
