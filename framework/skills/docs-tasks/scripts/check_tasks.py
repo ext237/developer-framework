@@ -17,6 +17,8 @@ For each feature folder in <docs-folder>/features:
 - No word hides a missing fact, such as "applicable" or "as needed".
 - The map lists each task, and the tasks cover each requirement.
 - The same text is not copied into 3 or more task files.
+- The **Tier:** is t0 to t4. A task that covers a [security] requirement is t3 or t4.
+  Without a **Tier:**, the coordinator uses t2, so the checker warns.
 
 A problem in a Draft task is a warning. In a Ready, In progress, or Done task it is a failure.
 
@@ -43,7 +45,10 @@ CODE_SPAN = re.compile(r"`([^`]+)`")
 QUOTED = re.compile(r"\"[^\"]*\"")
 NUMBERED = re.compile(r"^\d+\.\s")
 MINUTES = re.compile(r"(\d+)\s*min")
+TIER = re.compile(r"^(t[0-4])\b")
 
+DEFAULT_TIER = "t2"  # The tier that the coordinator uses for a task without a **Tier:** line.
+SECURITY_TIERS = ("t3", "t4")  # The lowest tier for a [security] task is t3. The tier rules choose t4.
 STATUSES = ("Draft", "Ready", "In progress", "Done", "Retired")
 STRICT = ("Ready", "In progress", "Done")
 SECTIONS = ("Goal", "Requirements", "Current state", "Changes", "Data and examples",
@@ -196,6 +201,25 @@ def check_links(task: Task, requirements: dict[str, str], cases: dict[str, str],
             report.add(True, task.path, f"depends on {dep}, which is not in the task map")
 
 
+# Check the model tier. A task that covers a [security] requirement must be t3. See references/tiers.md.
+def check_tier(task: Task, requirements: dict[str, str], report: Report) -> None:
+    """A missing tier is a warning, because the coordinator uses t2. A wrong tier fails a Ready task."""
+    value = task.fields.get("Tier", "").strip()
+    match = TIER.match(value)
+    if not value:
+        report.add(False, task.path, f"no **Tier:**; the coordinator uses {DEFAULT_TIER}. Add t0, t1, t2, t3, or t4")
+    elif not match:
+        report.add(task.strict, task.path, f"**Tier:** \"{value[:20]}\" must start with t0, t1, t2, t3, or t4")
+        return
+    tier = match.group(1) if match else DEFAULT_TIER
+    covers = re.findall(rf"{FEATURE_ID}-R\d{{2,}}", task.fields.get("Covers", ""))
+    secure = [rid for rid in covers if "[security]" in requirements.get(rid, "")]
+    if secure and tier not in SECURITY_TIERS:
+        report.add(task.strict, task.path,
+                   f"covers [security] requirement {secure[0]} but **Tier:** is {tier}; use t3, "
+                   f"or t4 for the code that enforces the control")
+
+
 # Check that each acceptance test has a Then line with an exact value.
 def check_tests(task: Task, report: Report) -> None:
     """A value is a code span, a number, or a quoted string."""
@@ -278,6 +302,7 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report) -> list[Ta
             report.add(True, path, f"status is {task.status} but the task map is not Approved")
         check_header(task, report)
         check_links(task, requirements, cases, map_ids, report)
+        check_tier(task, requirements, report)
         check_tests(task, report)
         check_paths(task, root, report)
         check_vague(task, report)

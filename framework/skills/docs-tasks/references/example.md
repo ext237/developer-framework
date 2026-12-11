@@ -62,6 +62,7 @@ Saves each change to a task's fields in the task history.
 **Automates:** JAMES-004-Q01, JAMES-004-Q02
 **Depends on:** JAMES-004-T01
 **Estimate:** 50 min
+**Tier:** t2. The task changes a service that other features call.
 **Ready check:** Review agent, 2026-12-03.
 
 ## Goal

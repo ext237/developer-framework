@@ -19,6 +19,7 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 **PROJ-000-S01** Short name of the misuse attempt.
 
 **Covers:** PROJ-000-R02
+**Source:** REQ, or Code at commit `abc1234`
 **Type:** Manual, or Automated (`tests/path/file`, `test name`)
 **Preconditions:** The attacker's role, the data, and the start state.
 

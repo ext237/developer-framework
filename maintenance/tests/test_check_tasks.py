@@ -36,6 +36,8 @@ REQ = f"""# {FID}-REQ: Field history
 **{FID}-R01** When a user changes an audited field of a task, the system must save the field key.
 
 **{FID}-R02** The system must not save a history row when the new value is the same as the old value.
+
+**{FID}-R03** [security] Only users with `tasks.history.view` can read the history.
 """
 
 QA = f"# {FID}-QA: Field history\n\n**{FID}-Q01** Saves rows.\n\n**{FID}-Q02** Saves no row.\n"
@@ -47,7 +49,7 @@ MAP = f"""# {FID}-TASKS: Field history
 
 | Task | Title | Result | Covers | Depends on | Estimate | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| {FID}-T01 | Table | Table exists. | {FID}-R01 | None | 30 min | Done |
+| {FID}-T01 | Table | Table exists. | {FID}-R01, {FID}-R03 | None | 30 min | Done |
 | {FID}-T02 | Record | 2 rows saved. | {FID}-R01, {FID}-R02 | {FID}-T01 | 50 min | Ready |
 | {FID}-T03 | Archive | Archive row. | {FID}-R01 | {FID}-T02 | 30 min | Draft |
 | {FID}-T04 | Screen | History shows. | {FID}-R01 | {FID}-T02 | 60 min | Draft |
@@ -128,6 +130,30 @@ class CheckTasksTests(unittest.TestCase):
         code, output = self.check({f"{FID}-T09-extra.md": task})
         self.assertEqual(code, 1)
         self.assertIn("not in", output)
+
+    def test_missing_tier_is_a_warning(self) -> None:
+        self.assertNotIn("**Tier:**", self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})[1])
+        task = GOOD_TASK.replace("**Tier:** t2. The task changes a service that other features call.\n", "")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 0, output)
+        self.assertIn("no **Tier:**", output)
+
+    def test_wrong_tier_fails(self) -> None:
+        task = GOOD_TASK.replace("**Tier:** t2.", "**Tier:** strong.")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("must start with t0", output)
+
+    def test_security_task_below_t3_fails(self) -> None:
+        task = GOOD_TASK.replace(f"**Covers:** {FID}-R01, {FID}-R02", f"**Covers:** {FID}-R01, {FID}-R02, {FID}-R03")
+        task = task.replace("## Requirements\n", f"## Requirements\n\n**{FID}-R03** [security] Only users can read.\n")
+        self.assertIn(f"{FID}-R03", task)
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("[security] requirement", output)
+        for tier in ("t3", "t4"):
+            code, output = self.check({f"{FID}-T02-record-task-changes.md": task.replace("**Tier:** t2.", f"**Tier:** {tier}.")})
+            self.assertEqual(code, 0, output)
 
     def test_text_in_three_tasks_warns(self) -> None:
         line = "\nUse only disposable synthetic fixtures and approved local runners in each test.\n"

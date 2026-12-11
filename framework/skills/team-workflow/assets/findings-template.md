@@ -1,0 +1,35 @@
+# Findings: [task ID or branch]
+
+The coordinator keeps this file. Reviewers hand back their findings, and the coordinator copies each finding here.
+Save the file as `.agents/runs/[task ID]/findings.md`. Replace each part in [square brackets].
+
+**Reviewed commit:** [commit]
+**Reviewers:** [such as reviewer, security, performance]
+**Fix commit:** [commit, or "None yet"]
+
+## Findings
+
+One row for each finding, after the coordinator removes duplicates. Number the findings in one series for all areas.
+
+| ID | Area | Severity | File and line | Finding | Found by | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| F1 | Correctness | Blocking | `src/export.py:42` | The `limit` value goes to the query without a range check. | reviewer, security | Open |
+| F2 | Performance | Advisory | `src/report.py:88` | One query for all rows was 4 times faster in the benchmark. Run: `.agents/runs/[task ID]/performance/`. | performance | Open |
+
+Area: Correctness, Security, Performance, Tests, or Documents.
+Severity: Blocking, Major, Minor, or Advisory. The `code-review` skill's `references/findings.md` gives each meaning.
+Status: Open, Fixed, Accepted, or Task. Task means that the owner made a new task for the finding.
+
+## For other reviewers
+
+The lines that a reviewer wrote for a different area. The coordinator gives each line to the owner of that area.
+
+| From | To | File and line | Note |
+| --- | --- | --- | --- |
+| [reviewer] | [security] | [`src/upload.py:12`] | [one sentence] |
+
+## Verification
+
+| Finding | Verified by | Commit | Result |
+| --- | --- | --- | --- |
+| F1 | reviewer | [commit] | Fixed |

@@ -346,6 +346,18 @@ The email support facts change as email apps change. Check Can I Email before a 
 - [Claude Code hooks reference](https://code.claude.com/docs/en/hooks). A PostToolUse hook records reads of the pattern register for the guard.
 - [Claude Code permission rules](https://code.claude.com/docs/en/permissions)
 
+## Model tiers
+
+**Supports:** the `usage-log` hook in [`hooks.py`](../framework/hooks/hooks.py), [`usage_report.py`](../framework/skills/team-workflow/scripts/usage_report.py), [`framework/agents/models.json`](../framework/agents/models.json), [`build_agents.py`](../framework/agents/build_agents.py), [`docs-tasks/references/tiers.md`](../framework/skills/docs-tasks/references/tiers.md), and "Model tiers" in [`team-workflow`](../framework/skills/team-workflow/SKILL.md).
+
+- [Claude Code subagents: the `model` field accepts an alias, a full model ID, or `inherit`](https://code.claude.com/docs/en/sub-agents)
+- [Codex subagents: a custom agent file can set `model` and `model_reasoning_effort`](https://developers.openai.com/codex/subagents)
+- [Codex models: the model names for `models.json`](https://developers.openai.com/codex/models)
+- [Claude Code hooks: the SubagentStop input gives `agent_id` and `agent_transcript_path` from version 2.0.42](https://code.claude.com/docs/en/hooks)
+- [Codex hooks](https://developers.openai.com/codex/hooks). The usage report reads the Codex session files instead. The format was checked with Codex CLI 0.174.
+- [Ollama Anthropic compatibility, from version 0.14](https://docs.ollama.com/api/anthropic-compatibility)
+- [Ollama: Claude Code with a local model](https://docs.ollama.com/integrations/claude-code)
+
 ## AI review in CI
 
 **Supports:** [`ci/references/ai-review.md`](../framework/skills/ci/references/ai-review.md), [`ci/assets/ai-review-instructions-template.md`](../framework/skills/ci/assets/ai-review-instructions-template.md), [`team-workflow/references/ci.md`](../framework/skills/team-workflow/references/ci.md), and step 12 of [`code-review`](../framework/skills/code-review/SKILL.md).

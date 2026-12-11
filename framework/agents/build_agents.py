@@ -13,9 +13,17 @@ Usage: build_agents.py [--source DIR] [--skills DIR] [--root DIR]
 Each role source is <source>/<role>/AGENT.md: front matter (name, description,
 access, project_skills, skills) and the role instructions.
 
+<source>/models.json is the one place that names the models. It gives a model for
+each tier, t0 (weakest) to t4 (strongest), and a tier for each role. A role can also
+have tier copies, such as developer-t1, with the same instructions and a different
+model. An empty model name makes the agent use the model of the main session.
+A tier can also set the reasoning effort for each target. An empty effort writes no line.
+Without models.json, each agent uses the model of the main session.
+
 - Claude Code: <root>/.claude/agents/<role>.md. The Skill tool is not in the tool
   list, so the agent gets only the skills that its file preloads.
 - Codex: <root>/.codex/agents/<role>.toml. The skill names go in the instructions.
+  The model goes in the file only when models.json gives a Codex name.
   Codex agents inherit the main session's sandbox, so a Codex file cannot make an
   agent read-only. A read-only role gets an instruction not to edit files.
 
@@ -24,7 +32,8 @@ the agent file, with a note. Setup uses it: a project without a web interface ha
 web-testing skill. Without the option, a missing skill is a problem.
 
 Without --write, the script only prints what it will write. It never overwrites a
-file that it did not generate. It installs nothing.
+file that it did not generate. It removes a generated file that no role makes now,
+such as a tier copy that models.json no longer lists. It installs nothing.
 
 Exit codes: 0 = no problems, 1 = problems, 2 = wrong arguments.
 """
@@ -45,6 +54,10 @@ CLAUDE_TOOLS = {
     "full": "Read, Grep, Glob, Bash, Edit, Write",
 }
 SKILL_FOLDERS = {"claude": ".claude/skills", "codex": ".agents/skills"}
+MODELS_FILE = "models.json"
+TIERS = ("t0", "t1", "t2", "t3", "t4")
+RUNNERS = ("claude", "codex", "command")  # "command" is for t0 only: the local model command.
+AGENT_TIERS = TIERS[1:]  # t0 is a local model. It runs as a separate command, not as an agent file.
 SKILL_LIMIT = ("Use only the skills in this file. Do not read the files of other skills. "
                "When the work needs another skill, stop and hand the work back with the name of the skill.")
 
@@ -92,23 +105,86 @@ def role_skills(path: Path, fields: dict, project_skills: list[str], skills_dir:
     return [skill for skill in skills if skill not in missing] if allow_missing else skills
 
 
+# Read models.json. Return an empty setting when the file is not there.
+def read_models(source: Path, problems: list[str]) -> dict:
+    """Checks the tier names, and that each role tier and copy is an agent tier (t1 to t4)."""
+    path = source / MODELS_FILE
+    if not path.is_file():
+        return {"tiers": {}, "roles": {}}
+    try:
+        models = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        problems.append(f"{path}: not valid JSON: {error}")
+        return {"tiers": {}, "roles": {}}
+    tiers, roles = models.get("tiers", {}), models.get("roles", {})
+    for tier, entry in tiers.items():
+        if tier not in TIERS:
+            problems.append(f"{path}: tier {tier} must be one of {', '.join(TIERS)}")
+        runner = entry.get("runner", "claude")
+        if runner not in RUNNERS or (runner == "command") != (tier == "t0"):
+            problems.append(f"{path}: tier {tier}: runner {runner} must be claude or codex, or command for t0 only")
+    for role, entry in roles.items():
+        for tier in [entry.get("tier", "")] + list(entry.get("copies", [])):
+            if tier not in AGENT_TIERS:
+                problems.append(f"{path}: role {role}: tier {tier or '(none)'} must be one of {', '.join(AGENT_TIERS)}")
+        if entry.get("tier") in entry.get("copies", []):
+            problems.append(f"{path}: role {role}: copy {entry['tier']} is the same as the role tier")
+    return {"tiers": tiers, "roles": roles}
+
+
+# Return each agent to build for one role: (agent name, tier). The first is the role itself.
+def role_variants(name: str, models: dict) -> list[tuple[str, str]]:
+    """A role that models.json does not name has no tier and no copies."""
+    entry = models["roles"].get(name, {})
+    variants = [(name, entry.get("tier", ""))]
+    variants += [(f"{name}-{tier}", tier) for tier in entry.get("copies", [])]
+    return variants
+
+
+# Return the model name of one tier for one target, or "" for the model of the main session.
+def tier_model(models: dict, tier: str, target: str) -> str:
+    return str(models["tiers"].get(tier, {}).get(target, "")).strip()
+
+
+# Return the reasoning effort of one tier for one target, or "" for the default of the client.
+def tier_effort(models: dict, tier: str, target: str) -> str:
+    """The values differ between clients and change often, so the builder does not check them."""
+    return str(models["tiers"].get(tier, {}).get(f"{target}_effort", "")).strip()
+
+
+# Return the fields of one tier copy of a role.
+def copy_fields(fields: dict, name: str, tier: str) -> dict:
+    """The copy has the role's skills and access. Its description tells the coordinator when to use it."""
+    copy = dict(fields)
+    copy["name"] = name
+    if name != fields["name"]:
+        copy["description"] = (f"The {fields['name']} agent on the {tier} model. Use only for work of tier {tier}. "
+                               f"The team-workflow skill gives the tier of each work. {fields['description']}")
+    return copy
+
+
 # Build the Claude Code agent file.
-def claude_file(fields: dict, skills: list[str], body: str, source: Path) -> str:
-    """Markdown with YAML front matter. JSON strings are valid YAML strings."""
+def claude_file(fields: dict, skills: list[str], body: str, source: Path, model: str = "", tier: str = "",
+                effort: str = "") -> str:
+    """Markdown with YAML front matter. JSON strings are valid YAML strings.
+    An empty model writes "inherit", because the default model of a subagent differs between Claude Code versions."""
     lines = ["---", f"name: {fields['name']}", f"description: {json.dumps(fields['description'])}",
-             f"tools: {CLAUDE_TOOLS[fields['access']]}", "skills:"]
+             f"tools: {CLAUDE_TOOLS[fields['access']]}", f"model: {model or 'inherit'}",
+             *([f"effort: {effort}"] if effort else []), "skills:"]
     lines += [f"  - {skill}" for skill in skills]
     lines += ["---", "", f"<!-- {MARKER} from {source.as_posix()}. Edit the source, then run the script again. -->", ""]
     note = (f"Your skills are in `{SKILL_FOLDERS['claude']}/`. Read their reference files from there.\n"
-            f"{SKILL_LIMIT}\n\n")
+            f"{SKILL_LIMIT}\n{tier_note(tier)}\n")
     return "\n".join(lines) + note + body
 
 
 # Build the Codex agent file.
-def codex_file(fields: dict, skills: list[str], body: str, source: Path) -> str:
-    """TOML. The instructions are a literal multi-line string, so they need no escapes."""
+def codex_file(fields: dict, skills: list[str], body: str, source: Path, model: str = "", tier: str = "",
+               effort: str = "") -> str:
+    """TOML. The instructions are a literal multi-line string, so they need no escapes.
+    Without a model line, Codex uses the model of the main session."""
     note = (f"Before you start, read the SKILL.md file of each of these skills in `{SKILL_FOLDERS['codex']}/`: "
-            f"{', '.join(skills)}.\n{SKILL_LIMIT}\n\n")
+            f"{', '.join(skills)}.\n{SKILL_LIMIT}\n{tier_note(tier)}\n")
     if fields["access"] == "read-only":
         note += "Do not create, edit, or delete files. Report each change that you recommend.\n\n"
     instructions = note + body
@@ -118,9 +194,49 @@ def codex_file(fields: dict, skills: list[str], body: str, source: Path) -> str:
         f"# {MARKER} from {source.as_posix()}. Edit the source, then run the script again.",
         f"name = {json.dumps(fields['name'])}",
         f"description = {json.dumps(fields['description'])}",
+        *([f"model = {json.dumps(model)}"] if model else []),
+        *([f"model_reasoning_effort = {json.dumps(effort)}"] if effort else []),
         f"developer_instructions = '''\n{instructions}'''",
         "",
     ])
+
+
+# Tell the agent its tier, so that it can stop and hand back work above its tier.
+def tier_note(tier: str) -> str:
+    if not tier:
+        return ""
+    return (f"Your model tier is {tier}. When the task file gives a higher **Tier:**, or the work is harder than "
+            f"the task says, stop and hand the work back. Write the reason in the task's **Work log**.\n")
+
+
+# Remove each generated agent file that no role makes now.
+def remove_stale(folder: Path, suffix: str, keep: set[str], write: bool) -> None:
+    """Removes only files with the generated marker. A file that a person wrote stays."""
+    if not folder.is_dir():
+        return
+    for path in sorted(folder.glob(f"*{suffix}")):
+        if path.stem not in keep and MARKER in path.read_text(encoding="utf-8"):
+            print(f"REMOVE {path}")
+            if write:
+                path.unlink()
+
+
+# Write the agent files of one role and of its tier copies. Return the agent names.
+def build_role(path: Path, fields: dict, skills: list[str], body: str, models: dict, root: Path,
+               targets: list[str], write: bool, problems: list[str]) -> list[str]:
+    names = []
+    for name, tier in role_variants(fields["name"], models):
+        agent = copy_fields(fields, name, tier)
+        names.append(name)
+        if "claude" in targets:
+            text = claude_file(agent, skills, body, path, tier_model(models, tier, "claude"), tier,
+                               tier_effort(models, tier, "claude"))
+            write_file(root / ".claude" / "agents" / f"{name}.md", text, write, problems)
+        if "codex" in targets:
+            text = codex_file(agent, skills, body, path, tier_model(models, tier, "codex"), tier,
+                              tier_effort(models, tier, "codex"))
+            write_file(root / ".codex" / "agents" / f"{name}.toml", text, write, problems)
+    return names
 
 
 # Write one file, unless a person wrote it.
@@ -157,26 +273,30 @@ def main() -> int:
     targets = args.target or ["claude", "codex"]
     project_skills = [s.strip() for s in args.project_skills.split(",") if s.strip()]
     roles = sorted(source.glob("*/AGENT.md"))
+    models = read_models(source, problems)
+    built: set[str] = set()
 
-    # Build each role for each target.
+    # Build each role, and each tier copy of the role, for each target.
     for path in roles:
         try:
             fields, body = read_role(path)
             skills = role_skills(path, fields, project_skills, Path(args.skills), problems, args.allow_missing)
-            if fields.get("access") not in ACCESS:
-                continue
-            name = fields["name"]
-            if "claude" in targets:
-                write_file(root / ".claude" / "agents" / f"{name}.md", claude_file(fields, skills, body, path), args.write, problems)
-            if "codex" in targets:
-                write_file(root / ".codex" / "agents" / f"{name}.toml", codex_file(fields, skills, body, path), args.write, problems)
+            if fields.get("access") in ACCESS:
+                built.update(build_role(path, fields, skills, body, models, root, targets, args.write, problems))
         except ValueError as error:
             problems.append(str(error))
+
+    # Remove the generated files of tier copies that models.json no longer lists.
+    # After a problem, a role can be missing from the built set, so remove nothing.
+    if "claude" in targets and not problems:
+        remove_stale(root / ".claude" / "agents", ".md", built, args.write)
+    if "codex" in targets and not problems:
+        remove_stale(root / ".codex" / "agents", ".toml", built, args.write)
 
     for problem in problems:
         print(f"PROBLEM {problem}", file=sys.stderr)
     mode = "written" if args.write else "plan only; add --write to write"
-    print(f"AGENTS: {len(roles)} roles, targets {', '.join(targets)}; {len(problems)} problems; {mode}.")
+    print(f"AGENTS: {len(roles)} roles, {len(built)} agents, targets {', '.join(targets)}; {len(problems)} problems; {mode}.")
     return 1 if problems else 0
 
 

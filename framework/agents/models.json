@@ -1,0 +1,53 @@
+{
+    "about": "The one place that names the models. tiers: t0 is the weakest and t4 is the strongest. t4 is only for security code and high-risk code. Each tier gives a model name for each runtime. An empty name means that the agent uses the model of the main session. claude_effort and codex_effort set the reasoning effort, such as low, medium, high, or xhigh. An empty effort uses the default of the client. t0 is a local model: it runs as a separate command, not as an agent file. An empty t0 command means that t0 tasks go to t1. roles: the tier of each role agent, and the extra tier copies of the role. A copy is named <role>-<tier>, such as developer-t1. runner: the runtime that codes the tasks of the tier: claude, codex, or command (t0 only). runners: the command line that starts each runtime for one task, from the other runtime. After a change, run build_agents.py again. The docs-tasks skill's references/tiers.md has the rules.",
+    "tiers": {
+        "t0": {
+            "use": "Simple, local: stubs, scaffolding, renames, and simple code from a Ready task that names each function",
+            "runner": "command",
+            "command": ""
+        },
+        "t1": {
+            "use": "Light: simple code to a given design, test data, and small document updates",
+            "runner": "codex",
+            "claude": "haiku",
+            "claude_effort": "",
+            "codex": "gpt-6-luna",
+            "codex_effort": "high"
+        },
+        "t2": {
+            "use": "Standard: most tasks, task files, code comments, tests, and reviews",
+            "runner": "codex",
+            "claude": "sonnet",
+            "claude_effort": "",
+            "codex": "gpt-6.2-sol",
+            "codex_effort": ""
+        },
+        "t3": {
+            "use": "Strong: requirements, task maps, security cases and reviews, complex code, and reviews of t3 and t4 code",
+            "runner": "claude",
+            "claude": "opus",
+            "claude_effort": "",
+            "codex": "gpt-6.1-sol",
+            "codex_effort": "high"
+        },
+        "t4": {
+            "use": "Highest: only the code that enforces a security control, and high-risk code. Not each task with a [security] tag",
+            "runner": "claude",
+            "claude": "opus",
+            "claude_effort": "high",
+            "codex": "gpt-6.2-astra",
+            "codex_effort": ""
+        }
+    },
+    "runners": {
+        "claude": "claude -p --agent {agent} --model {model} --output-format json --permission-mode acceptEdits",
+        "codex": "codex exec --json -m {model} -s workspace-write -c approval_policy=\"never\""
+    },
+    "roles": {
+        "developer": {"tier": "t2", "copies": ["t1", "t3", "t4"]},
+        "reviewer": {"tier": "t2", "copies": ["t3"]},
+        "qa": {"tier": "t2", "copies": []},
+        "security": {"tier": "t3", "copies": ["t4"]},
+        "performance": {"tier": "t2", "copies": []}
+    }
+}
