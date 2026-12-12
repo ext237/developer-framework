@@ -1,8 +1,7 @@
 /*
- * Design tokens. Copy to tokens.css and change the values for the project.
+ * Design tokens. Change the values for the project.
  * Name each token for its purpose, not its value.
  * This file is the only place for color values. Component styles use these tokens, with no fallback values.
- * See references/typography.md and references/layout.md for the reasons behind each value.
  */
 :root {
     /* Fonts: one family by default. Add a heading family only for a brand voice. */

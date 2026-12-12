@@ -6,11 +6,7 @@ Files: [../assets/banner/banner.html](../assets/banner/banner.html), [../assets/
 
 ## When to use it
 
-Use a banner for a state of the whole site or account:
-
-- Planned maintenance: "The site is read-only on 12 December from 20:00 to 22:00 UTC."
-- A problem now: "Payments are delayed. We are working on it."
-- An account state: "Your trial ends in 3 days."
+Use a banner for a state of the whole site or account, such as planned maintenance, a problem now, or an account state.
 
 Do not use a banner for a message about one page or one form. Use a notice box.
 
