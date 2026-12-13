@@ -13,8 +13,6 @@ metadata:
 
 **Goal:** each container image is small, current, and safe. It builds the same way each time, and it runs with the smallest permissions.
 
-A container is a packaged copy of an application and its system files, built from a `Dockerfile` or a `Containerfile`. This skill is not about HTML or CSS layout containers.
-
 ## Always apply
 
 1. Use an official base image, or an image from a verified publisher. Write the dependency report with the `dependencies` skill before you add or change a base image.

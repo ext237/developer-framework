@@ -3,7 +3,6 @@
 **Goal:** scan the running site for common web weaknesses, with a scanner that can reach only the local test site.
 
 ZAP is a free, open-source web security scanner. It runs here in Docker.
-ZAP finds missing headers, cookie problems, injection signs, and information leaks.
 ZAP cannot prove that authorization works. Use the authorization tests in [../testing.md](../testing.md) for that.
 
 ## Install

@@ -24,4 +24,4 @@ Read this file before a change to a live site, and when a change must be undone.
 
 ## Test the backups
 
-Restore a backup to a staging copy one time each quarter, or after a host change. A backup that was never restored is not a known backup.
+Restore a backup to a staging copy one time each quarter, or after a host change.

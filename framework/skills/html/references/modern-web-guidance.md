@@ -2,7 +2,7 @@
 
 **Goal:** the agent builds each web feature with current browser features and correct fallbacks, from guides that the browser makers keep up to date.
 
-Modern Web Guidance is a set of guides for HTML, CSS, and browser JavaScript. The Chrome, Edge, and Firefox teams and MDN maintain the guides.
+Modern Web Guidance is a set of guides for HTML, CSS, and browser JavaScript.
 Each guide includes browser support data from Baseline.
 Use these rules only when the project has the tool. The `html` skill's [tools.json](../tools.json) lists the tool.
 

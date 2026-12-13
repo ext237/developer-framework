@@ -13,11 +13,10 @@ The names here are examples. Use the project's recorded convention when it has o
 
 1. Keep each view with the feature that owns its workflow: `Orders/OrderDetailView.swift`.
 2. Name a view model `<Feature>Model.swift` or `<Feature>ViewModel.swift`, by the project's convention, and only when one is needed.
-3. A small `private` subview can stay in the file of the view that uses it.
-4. Move a control to `Shared/Components/` only after a second feature uses it.
-5. Do not add `UI/`, `Views/`, and `Screens/` roots side by side.
-6. Keep domain rules, data access, and permission checks out of view files.
-7. Put named colors and images in the target's `Assets.xcassets`.
+3. Move a control to `Shared/Components/` only after a second feature uses it.
+4. Do not add `UI/`, `Views/`, and `Screens/` roots side by side.
+5. Keep domain rules, data access, and permission checks out of view files.
+6. Put named colors and images in the target's `Assets.xcassets`.
 
 ## Previews
 

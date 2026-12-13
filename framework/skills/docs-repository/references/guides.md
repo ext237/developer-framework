@@ -12,7 +12,7 @@ Put the guide in `docs/user-guide/README.md`. Split it into one file for each ta
 4. Give the errors that a user can see, what they mean, and what to do.
 5. State the limits: file sizes, numbers of items, and supported browsers or devices.
 6. Use the names that the interface shows, with the same spelling and case.
-7. Give each section the feature ID that it documents, such as `JAMES-001`. Then a writer can find the section when the feature changes.
+7. Give each section the feature ID that it documents, such as `JAMES-001`.
 8. Update the guide in the same change as the feature. A feature is not done until its user guide is correct.
 9. Use screenshots only when text is not enough. Give each one alternative text. Do not show real user data.
 

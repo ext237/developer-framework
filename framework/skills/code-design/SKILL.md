@@ -13,13 +13,12 @@ metadata:
 
 Write functions that are reusable, testable on their own, and easy for a person to maintain.
 Decide what becomes a function by what the code does, not by how many lines it has.
-Example: a 100-line function holds four separate 25-line jobs. Make four functions, plus one short function that calls them.
 
 ## Layout for reading: framework rule
 
 These rules apply to code, config files, templates, and code examples in each language. They replace the language's usual indent width.
 
-1. Indent with 4 spaces. Do not use 2 spaces.
+1. Indent with 4 spaces.
 2. Put a blank line before each major code block. Then put a short comment that says what the block does. Then put the code.
 3. A major code block is a function, a class, a CSS rule group, or a config section. A group of steps in a long function is also one.
 4. Write the block comment in plain words, as a person types a note. Say what the block does for the task, not how the code works. It does not need to explain the design.
@@ -95,8 +94,6 @@ A reviewer must be able to find, read, and test each one alone.
 
 ## Shared utility files
 
-Shared utility files are good when they hold code used in several places. Prevent them from becoming dumping grounds:
-
 1. A function goes in a utility file only when two or more modules, classes, or files use it. Until then, keep it next to the code it serves.
 2. Give each utility file one topic, named for that topic: `date-format`, `money`, `slug`. Never a catch-all `utils`, `helpers`, or `common` file.
 3. Keep utility functions small, pure where possible, and free of hidden side effects. A function that writes data or calls a service belongs in a named service, not a utility file.
@@ -105,7 +102,7 @@ Shared utility files are good when they hold code used in several places. Preven
 
 ## Know the checks before you write code
 
-Reviewers, QA, and security test your code against written checks. Read them before you start, so that the first version passes:
+Read these checks before you write code.
 
 1. The feature's REQ, QA, and SEC documents.
 2. The `references/review.md` file and the "Security review checks" of each technology skill that the change uses.

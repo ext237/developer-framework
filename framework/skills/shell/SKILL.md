@@ -11,7 +11,7 @@ metadata:
 
 # Shell scripts
 
-These rules apply to POSIX `sh`, Bash, and Zsh scripts. The `cli` skill applies to each script that people or other programs run: help, output, exit codes, and dry runs.
+The `cli` skill applies to each script that people or other programs run: help, output, exit codes, and dry runs.
 
 ## Always apply
 
@@ -40,4 +40,4 @@ These rules apply to POSIX `sh`, Bash, and Zsh scripts. The `cli` skill applies 
 ## Tools and files
 
 - [tools.json](tools.json): ShellCheck, shfmt, and Bats.
-- [assets/script-template.sh](assets/script-template.sh): a Bash script with strict mode, help, argument parsing, cleanup, and a `main` function. Copy it for a new script.
+- Copy [assets/script-template.sh](assets/script-template.sh) for a new script.

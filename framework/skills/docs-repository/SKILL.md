@@ -26,17 +26,16 @@ Write all documents with the `asd-ste100` skill.
 6. The owner chooses the license. Never choose or change a license, a support policy, or a security contact for the owner.
 7. Use sample values in examples. Never put a password, a key, a token, or private data in a document.
 8. Test changed installation steps in a clean environment before the change is accepted.
-9. You are responsible for the documents at each commit. This applies when you made the change, and when a person made it.
-10. When a person asks you to commit, first read the diff. Run the checker with `--since` and the base branch. Tell the person which documents are missing or out of date. Then ask to update them, or to commit without them.
-11. Do not wait for a request or a failed check. The checker finds only some gaps. You can read the diff, and find the rest.
-12. Give each file in `docs/` a name that says its subject. Agents find documents by their names and first lines.
-13. Put one line after the title of each document in `docs/`, before the status fields. The line says what the document is for. The templates have this line.
+9. When a person asks you to commit, first read the diff. Run the checker with `--since` and the base branch. Tell the person which documents are missing or out of date. Then ask to update them, or to commit without them.
+10. Do not wait for a request or a failed check. The checker finds only some gaps. You can read the diff, and find the rest.
+11. Give each file in `docs/` a name that says its subject. Agents find documents by their names and first lines.
+12. Put one line after the title of each document in `docs/`, before the status fields. The line says what the document is for. The templates have this line.
 
 ## Before each commit
 
 **Goal:** the documents in a commit match the code in the same commit. Nobody fixes them in a second commit.
 
-The agent, or the person, that made the change does these steps. The checker and the hook find only some gaps. The author finds the rest.
+The agent, or the person, that made the change does these steps.
 
 1. Read the diff. Find each change in the table below.
 2. Update the documents that the table names, in the same commit.
@@ -129,4 +128,3 @@ The hook finds likely gaps, not all gaps. It cannot tell if the changelog text i
 ## Tools and files
 
 - [tools.json](tools.json): license list tools for each package manager.
-- [assets/pre-commit-template.sh](assets/pre-commit-template.sh): the pre-commit hook.

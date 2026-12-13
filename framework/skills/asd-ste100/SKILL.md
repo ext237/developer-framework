@@ -12,8 +12,6 @@ metadata:
 # Simplified Technical English (ASD-STE100)
 
 **Goal:** a reader, human or agent, does the right thing the first time, without guessing.
-Guessing causes wrong decisions, rework, and technical debt.
-Short sentences, a stated goal, and explicit instructions remove the need to guess.
 
 ## Choose the level
 
@@ -45,7 +43,6 @@ Short sentences, a stated goal, and explicit instructions remove the need to gue
 | Unclear | Clear |
 | --- | --- |
 | "Handle errors appropriately." | If the API returns 4xx, show the error message to the user. If it returns 5xx, retry once, then log the error. |
-| "Make sure the data is validated before it's saved, and that permissions are checked." | Validate the input. Check that the user can edit the record. Then save the record. |
 | "You should probably avoid large queries." | Limit each query to 500 rows. |
 | "Update it when it changes." | When the price table changes, clear the price cache. |
 
@@ -72,6 +69,5 @@ Exit 0 means no failures. Exit 1 means failures. Warnings need review but do not
 
 ## Conformance
 
-These rules are based on ASD-STE100 Issue 9. They are not the full standard.
 Do not claim formal ASD-STE100 conformance. Formal conformance needs the official rules and dictionary.
 Get the official specification from [asd-ste100.org](https://www.asd-ste100.org/).

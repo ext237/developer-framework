@@ -13,7 +13,6 @@ metadata:
 
 **Goal:** each email looks correct in its readers' email apps and reaches the inbox. It never goes to a person who did not ask for it.
 
-An email app is not a browser. Each app removes or ignores different HTML and CSS. An inliner moves the CSS into the HTML, but it does not show whether the email works. This skill adds the checks and the test sends.
 For the look and the words, use the `brand` skill. For the code rules of the site that sends the email, use the skill for its language.
 
 ## Always apply

@@ -11,8 +11,7 @@ metadata:
 
 # Laravel
 
-Use this skill together with the `php` skill. The `php` skill holds the language rules: security principles, types, design, errors, performance, and testing.
-This skill adds only the Laravel APIs for those rules, and the changes listed in [What these rules replace](#what-these-rules-replace).
+Apply the `php` skill with these Laravel rules. Use [What these rules replace](#what-these-rules-replace) for the listed exceptions.
 The `sql` skill applies to migrations and raw queries. The `html`, `css`, and `javascript` skills apply to Blade views and front-end files.
 
 ## Always apply

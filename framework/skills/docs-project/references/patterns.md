@@ -32,7 +32,7 @@ A behavior on one screen only goes in the feature's UX document. The `docs-featu
 2. The entry names the call and its file.
 3. A change to a pattern changes the function or the component, and the entry, in the same change.
 
-Because each pattern has one call, a change to a Provisional entry changes one place. For this reason, you can build on a Provisional entry before the owner accepts it. This is different from a Proposed decision record.
+You can build on a Provisional entry before the owner accepts it. This is different from a Proposed decision record.
 
 ## Status
 

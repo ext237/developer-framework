@@ -3,7 +3,6 @@
 **Goal:** the agent can look at, debug, and measure a page in a real Chrome browser while it builds the page.
 The agent gets no access to the owner's own browser data.
 
-Chrome DevTools for agents is a server that gives an agent program the Chrome DevTools functions.
 The agent can open pages, click, read console messages and network requests, take screenshots, record performance traces, and run Lighthouse audits.
 
 ## Playwright or DevTools for agents

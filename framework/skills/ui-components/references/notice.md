@@ -41,15 +41,7 @@ Do not let the user dismiss a notice that holds information they still need.
 
 ## Sizes and colors
 
-The `.notice` block sets each `--notice-*` property from the tokens. Each type changes only the properties that differ. Padding is block, then inline. The stripe is on the inline-start edge.
-
-| Type | Padding | Stripe | Radius | Row gap | Title / body | Icon | Background / accent tokens |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Info | `--space-4` | `--space-1` | `--radius-lg` | `--space-2` | `--text-lg` / `--text-md` | 1.125em | `--color-info-surface` / `--color-info-ink` |
-| Success | `--space-3` `--space-4` | 0.1875rem | `--radius-lg` | 0.375rem | `--text-md` / `--text-md` | 1.125em | `--color-success-surface` / `--color-success-ink` |
-| Warning | `--space-4` 1.25rem | 0.3125rem | `--radius-lg` | 0.625rem | `--text-lg` / `--text-md` | 1.25em | `--color-warning-surface` / `--color-warning-ink` |
-| Error | 1.25rem | 0.375rem | `--radius-lg` | `--space-3` | `--text-xl` / `--text-md` | 1.375em | `--color-danger-surface` / `--color-danger-ink` |
-| Log | `--space-3` | 0.125rem | `--radius-sm` | `--space-1` | `--text-md` / 0.9375rem | 1em | `--color-neutral-surface` / `--color-neutral-ink` |
+Use the size and color values for each type in [../assets/notice/notice.css](../assets/notice/notice.css). The `.notice` block sets each `--notice-*` property from the tokens. Each type changes only the properties that differ.
 
 1. The colors come from the status surface tokens in the `css` skill's tokens template. The tokens change with the theme, so the notice needs no dark theme rules.
 2. Body text uses `--color-text`. Each accent has a contrast of 7:1 or more on its background, in both themes.

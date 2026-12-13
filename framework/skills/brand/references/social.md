@@ -6,7 +6,7 @@ Also read [images.md](images.md) for the image and [copy.md](copy.md) for the wo
 ## Rules
 
 1. Get the image sizes and the text limits from the platform's current help pages at the time of the task. Do not use sizes from memory. Platforms change them.
-2. Use one brand frame for each type of post: the same fonts, colors, and layout. A frame is consistent. A template from a tool is generic.
+2. Use one brand frame for each type of post: the same fonts, colors, and layout.
 3. Give each post one point. Put the main message in the first line.
 4. Keep the text on the image short. Put the full text in the post, so that screen readers and search can read it.
 5. Write alt text for each image.

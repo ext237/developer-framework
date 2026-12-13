@@ -4,8 +4,8 @@
 
 ## When to use it
 
-1. Use drag and drop when an item moves to another place on the same screen. Examples: to another list, to a board column, into a group, or to a new position in its list.
-2. Do not use drag and drop when the destination is not on the screen. Example: a folder in another view. Use a "Move to" button or menu.
+1. Use drag and drop for moves on the same screen only.
+2. For a destination outside the current screen, use a "Move to" button or menu.
 3. The feature's REQ names the items that move and the places that they can go to. It also names the moves that are not allowed. When the REQ does not say, ask the owner.
 
 ## Rules

@@ -6,7 +6,7 @@ Send notices for Critical and High incidents that a client can see. A Normal inc
 
 ## The usual sequence
 
-Status pages and service providers use these stages. Send one notice for each stage that the incident reaches.
+Send one notice for each stage that the incident reaches.
 
 | Notice | When | Template |
 | --- | --- | --- |

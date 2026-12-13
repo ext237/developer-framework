@@ -8,7 +8,7 @@ Read this file before you design or code an HTML email.
 2. Use nested tables with `role="presentation"`, `cellpadding="0"`, `cellspacing="0"`, and `border="0"`.
 3. Set the width of the content table to 600 pixels, with `width="600"` and `style="width: 600px;"`. A rule in the `<style>` block makes it 100% on a narrow screen.
 4. Use padding on table cells for space. Do not use margin for layout. Classic Outlook for Windows ignores some margins.
-5. Do not use grid, flexbox, `position`, or `float` for layout. Classic Outlook for Windows uses a word processor engine to show email.
+5. Do not use grid, flexbox, `position`, or `float` for layout.
 6. Put a hidden preheader at the top of the body: one sentence that the inbox shows after the subject.
 
 ## Text and fonts

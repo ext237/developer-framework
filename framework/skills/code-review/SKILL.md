@@ -13,9 +13,6 @@ metadata:
 
 **Goal:** find the defects in a change before it merges, and report each one so the author can fix it without a guess.
 
-The technology rules are not in this skill. Each technology skill has a `references/review.md` file with its checks.
-This skill gives the procedure, the general checks, and the report format.
-
 ## Rules
 
 1. Do not review your own work. The reviewer must be a different agent or person from the author.

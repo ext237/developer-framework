@@ -13,9 +13,6 @@ metadata:
 
 **Goal:** prove that the software refuses what it must refuse and protects what it must protect. Report each weakness so the author can fix it.
 
-The technology rules are not in this skill. Each technology skill has a `references/security.md` file with its rules.
-This skill gives the procedure, the general checks, the dependency review, and the test method.
-
 ## Rules
 
 1. Do not review your own work. The reviewer must be a different agent or person from the author.

@@ -35,7 +35,7 @@ docs/
 1. **Project code:** uppercase letters and digits, such as `JAMES`. Record it in `docs/README.md`. Use one code per repository.
 2. **Feature ID:** project code and a 3-digit number: `JAMES-001`. Never reuse a number, even for a deleted feature.
 3. **Folder:** feature ID and a short lowercase description with hyphens: `JAMES-001-tenant-export`.
-4. **File:** feature ID and the document type: `JAMES-001-REQ.md`. The full ID stays in the file name, so a file sent alone still says what it is.
+4. **File:** feature ID and the document type: `JAMES-001-REQ.md`.
 5. **Item IDs** inside a document: feature ID, a type letter, and a 2-digit number.
 
 | Document | Item letter | Example | Required |

@@ -13,7 +13,7 @@ metadata:
 
 **Goal:** the app uses the user's Lightroom cloud library only with the user's permission. It protects the tokens, and follows Adobe's partner rules.
 
-The Lightroom cloud API is a REST API at `https://lr.adobe.io`. It works with the photos that the cloud Lightroom apps store. For Lightroom Classic plug-ins, use the `lightroom-classic-plugins` skill.
+The Lightroom cloud API is a REST API at `https://lr.adobe.io`. For Lightroom Classic plug-ins, use the `lightroom-classic-plugins` skill.
 Use this skill with the `http-api` skill when the project has its own API, and with the project's language skill.
 
 ## Always apply

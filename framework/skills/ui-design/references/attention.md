@@ -37,7 +37,7 @@
 2. Use the accent for actions, links, focus, and the current selection. Do not use it for decoration.
 3. Keep each status color for one meaning. Danger is for errors and destruction, and warning is for risk. Success is for completion, and info is for neutral news.
 4. Do not use red for a brand or a decoration. Users read it as an error.
-5. Pair each status color with an icon and a word. About 1 man in 12 has a color vision deficiency.
+5. Pair each status color with an icon and a word.
 6. Use a badge or a dot for a count or a new item. Remove it when the user opens the item.
 
 ## Message levels

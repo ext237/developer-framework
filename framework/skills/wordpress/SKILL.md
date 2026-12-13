@@ -11,9 +11,7 @@ metadata:
 
 # WordPress
 
-Use this skill together with the `php` skill. The `php` skill holds the language rules: security principles, types, design, errors, performance, and testing.
-This skill adds only the WordPress APIs for those rules, and the overrides listed in [What these rules replace](#what-these-rules-replace).
-The same applies to the `javascript`, `css`, and `html` skills, if installed.
+Apply the `php` skill and any installed `javascript`, `css`, and `html` skills. Use [What these rules replace](#what-these-rules-replace) for the listed exceptions.
 
 ## First, identify the project type
 
@@ -57,8 +55,6 @@ Features that must survive a theme switch belong in a plugin, not a theme: post 
 
 | When the task involves | Read |
 | --- | --- |
-| Plugin main file, load order, activation, upgrade, uninstall, hooks, admin screens, plugin folder layout | [references/plugin.md](references/plugin.md) |
-| Theme files, template hierarchy, `theme.json`, child themes, theme accessibility, images | [references/theme.md](references/theme.md) |
 | Capabilities, nonces, REST permissions, input, output, SQL, uploads, remote requests, logging | [references/security.md](references/security.md) |
 | Post types, meta, options, transients, caching, custom tables, query performance | [references/data.md](references/data.md) |
 | Scripts, styles, shortcodes, templates, blocks | [references/frontend.md](references/frontend.md) |

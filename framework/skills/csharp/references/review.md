@@ -2,7 +2,7 @@
 
 Run these with the checks in [security.md](security.md).
 
-- Methods follow the `code-design` skill. Security-sensitive logic is in its own named method. No C# structure checker exists here, so check method length, branches, and nesting by reading the code.
+- Follow the `code-design` skill. Put security-sensitive logic in its own named method. Check method length, branches, and nesting by reading the code.
 - The build has no new warnings. No new `#pragma warning disable` or `!` without a reason.
 - Data transfer types are records or typed classes, not dictionaries.
 - Async code passes `CancellationToken` and does not block on tasks.

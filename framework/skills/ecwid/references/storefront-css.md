@@ -15,7 +15,7 @@ Use one place for each store. Record it in the project documents.
 
 ## Selectors
 
-1. Start each rule with `.ec-size .ec-store`. Ecwid's own CSS examples use this prefix.
+1. Start each rule with `.ec-size .ec-store`.
 2. Find the class names in the browser's developer tools. Use Ecwid's `ec-` classes and their part names, such as `.grid-product__title-inner` or `.form-control__button`.
 3. For one page type, use Ecwid's page classes, such as `.ec-store__product-page`, `.ec-store__category-page`, and `.ec-confirmation`.
 4. Do not use class names from the old storefront, such as `ecwid-productBrowser-` or `gwt-`. They do not apply to the current storefront.

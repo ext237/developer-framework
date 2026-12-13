@@ -14,7 +14,7 @@ metadata:
 **Goal:** the user notices each message in time, understands it, and can act on it. No message interrupts more than it must, and no message disappears before the user can read it.
 
 The `html`, `css`, and `javascript` skills apply. Class names are examples. Use the project's recorded convention.
-This skill gives the types. The project's pattern register, `docs/project/patterns.md`, gives the implementation that each type uses. The `docs-project` skill has the rules.
+Use the `docs-project` skill for the pattern register.
 
 ## Choose the type
 

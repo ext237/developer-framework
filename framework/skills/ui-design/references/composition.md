@@ -35,7 +35,7 @@ Use one ratio for related sizes, so the sizes look related.
 | 1.333 to 1.5 | Perfect fourth to perfect fifth | Headings on content and marketing pages |
 | 1.618 | Golden ratio | Large display text, a hero area, a sidebar and main area split |
 
-1. The golden ratio is one option, not a law. Studies show weak evidence that users prefer it. A ratio near it looks as good.
+1. The golden ratio is one option, not a law.
 2. Use the golden ratio for a two-part split when nothing else sets the sizes: about 38% and 62%.
 3. Do not force content into a ratio. The content width and the reading width come first.
 4. Use common image ratios. Avatars are 1:1, photos and cards are 4:3 or 3:2, and video is 16:9. Set them with `aspect-ratio`.

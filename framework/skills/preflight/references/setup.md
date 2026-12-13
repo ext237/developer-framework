@@ -14,7 +14,7 @@
 ## Report and ask
 
 Use the `dependencies` skill's `references/report.md` for the checks, the report format, and the owner's choices.
-Check each tool against current sources. A tool that was safe when the framework was written can be unsafe now.
+Check each tool against current sources.
 For each installed tool, compare the installed version with the latest stable release.
 Give the link to each tool's site, so the owner can read about it first.
 

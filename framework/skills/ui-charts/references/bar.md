@@ -9,65 +9,15 @@
 3. Use the same scale for each bar in one chart. Show the scale with axis labels or direct value labels.
 4. For negative values, put the zero line inside the plot. Grow positive bars up and negative bars down from it.
 5. Make the SVG `viewBox` width equal to the drawn width. Then SVG text keeps its CSS size on each screen.
-
-```css
-.chart__bar {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-}
-.chart__bar--negative { transform-origin: center top; }
-.chart[data-entering] .chart__bar {
-    animation: bar-grow var(--motion-data) var(--ease-out)
-        min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
-}
-
-@keyframes bar-grow {
-    from { scale: 1 0; }
-}
-```
-
-6. Set `--index` on each bar in reading order. Remove `data-entering` after the first entrance.
-7. Keep the axes, labels, and the data table still during the entrance.
+6. Use the bar animation in [../assets/chart-template.css](../assets/chart-template.css). Set `transform-origin: center top` on negative bars.
+7. Set `--index` on each bar in reading order. Remove `data-entering` after the first entrance.
+8. Keep the axes, labels, and the data table still during the entrance.
 
 ## Horizontal progress bars
 
 Use these for the progress of one task, or to compare a few rows on one scale, such as a top-ten list.
 
-```html
-<li class="progress-row">
-    <span class="progress-row__label">North branch</span>
-    <span class="progress-row__value">72%</span>
-    <span class="progress-row__track" aria-hidden="true">
-        <span class="progress-row__fill" data-value="72"></span>
-    </span>
-</li>
-```
-
-```css
-.progress-row__track {
-    display: block;
-    block-size: 0.375rem;
-    border-radius: 999px;
-    background: var(--color-track);
-    overflow: hidden;
-}
-.progress-row__fill {
-    display: block;
-    block-size: 100%;
-    inline-size: calc(var(--value, 0) * 1%);
-    background: var(--color-accent);
-    transform-origin: left center;
-}
-.progress-row__fill:dir(rtl) { transform-origin: right center; }
-.progress-row__fill[data-entering] {
-    animation: fill-grow var(--motion-data) var(--ease-out)
-        min(calc(var(--index, 0) * var(--stagger-step)), var(--stagger-cap)) backwards;
-}
-
-@keyframes fill-grow {
-    from { scale: 0 1; }
-}
-```
+Use the progress-list markup in [../assets/chart-template.html](../assets/chart-template.html) and its styles in [../assets/chart-template.css](../assets/chart-template.css). The track is decoration. Keep `aria-hidden="true"` on it.
 
 1. Set `--value` from the data. [../assets/chart-template.js](../assets/chart-template.js) copies `data-value` to `--value`.
 2. Show the value as text beside each bar.
