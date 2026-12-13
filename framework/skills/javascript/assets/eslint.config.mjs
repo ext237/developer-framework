@@ -1,5 +1,4 @@
 // ESLint flat config for browser ES modules.
-// For TypeScript, install typescript-eslint and add its recommended config.
 import js from "@eslint/js";
 import globals from "globals";
 
@@ -28,7 +27,7 @@ export default [
         },
     },
 
-    // Structure review flags, from the code-design skill: long functions, many branches, deep nesting.
+    // Structure review flags: long functions, many branches, deep nesting.
     // To keep a reviewed function whole, put /* eslint-disable <rule> -- <reason> */ before the function,
     // and /* eslint-enable <rule> */ after it.
     {

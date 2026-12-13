@@ -43,5 +43,8 @@ jobs:
           git ls-files '*.md' | grep -v -e '^dist/' -e '^setup/templates/CLAUDE-template.md$' \
             | xargs python3 -I framework/skills/asd-ste100/scripts/check_writing.py
 
+      - name: Check that the token review has no open items
+        run: python3 -I maintenance/scripts/token_review.py open-items
+
       - name: Run the tests
         run: python3 -B -m unittest discover -s maintenance/tests -v

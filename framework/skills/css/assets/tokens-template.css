@@ -1,5 +1,5 @@
 /*
- * Design tokens. Change the values for the project.
+ * Design tokens.
  * Name each token for its purpose, not its value.
  * This file is the only place for color values. Component styles use these tokens, with no fallback values.
  */
@@ -48,7 +48,7 @@
     --page-padding: var(--space-4);
     --section-gap: var(--space-8);
 
-    /* Radius. Use the nested-radius formula in references/layout.md for inner corners. */
+    /* Radius. */
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
@@ -65,10 +65,9 @@
     --icon-size-lg: 1.5rem;
 
     /*
-     * Colors by role, for light and dark themes. See the ui-design skill: references/color-themes.md.
+     * Colors by role, for light and dark themes.
      * light-dark() picks the first value in the light theme and the second in the dark theme.
-     * Check the contrast of each text and background pair in both themes.
-     */
+         */
     color-scheme: light dark;
 
     --color-text: light-dark(#1a1a1a, #e8eaed);
@@ -115,8 +114,7 @@
     /*
      * Data colors for charts. Each has a contrast of 3:1 or more against the surface in both themes.
      * The track is the empty part of a bar or a gauge. Each data color has 3:1 or more against the track.
-     * See the ui-charts skill.
-     */
+         */
     --chart-1: light-dark(#0b57d0, #8ab4f8);
     --chart-2: light-dark(#8a4b00, #fdba74);
     --chart-3: light-dark(#1b6e2e, #81c995);
@@ -126,8 +124,7 @@
     /*
      * Elevation: one light source above the screen. Higher levels have larger, softer shadows.
      * Dark surfaces get lighter with height, because a shadow is hard to see on a dark page.
-     * See the ui-design skill: references/elevation.md.
-     */
+         */
     --shadow-color-near: light-dark(rgb(16 24 40 / 10%), rgb(0 0 0 / 45%));
     --shadow-color-far: light-dark(rgb(16 24 40 / 8%), rgb(0 0 0 / 35%));
     --shadow-1: 0 1px 2px var(--shadow-color-near), 0 1px 3px var(--shadow-color-far);
@@ -146,7 +143,7 @@
     --focus-offset: 2px;
 }
 
-/* A theme choice in the app overrides the system setting. See the ui-components theme switch. */
+/* A theme choice in the app overrides the system setting. */
 :root.light-mode {
     color-scheme: light;
 }

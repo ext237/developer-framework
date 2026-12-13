@@ -42,5 +42,5 @@ These rules apply to all Swift code. The `swiftui` skill adds the rules for Swif
 ## Tools and files
 
 - [tools.json](tools.json): swift-format, SwiftLint, and Swift Testing.
-- [assets/swiftlint-template.yml](assets/swiftlint-template.yml): SwiftLint rules, with the structure limits from the `code-design` skill. Copy it to `.swiftlint.yml`.
+- [assets/swiftlint-template.yml](assets/swiftlint-template.yml): SwiftLint rules, with the structure limits from the `code-design` skill. Copy it to `.swiftlint.yml` at the project root, and change the paths to the project's targets. SwiftLint does not check `if`, loop, or `switch` nesting. Read the code for nesting deeper than 3.
 - [assets/swift-format-template.json](assets/swift-format-template.json): swift-format settings. Copy it to `.swift-format`.

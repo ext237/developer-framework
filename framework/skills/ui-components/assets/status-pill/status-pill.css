@@ -1,11 +1,10 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
 /*
- * Status pill. Class names are examples. See references/status-pill.md.
- * The colors are the status surface tokens from the css skill's tokens template. Each pair has a contrast of 7:1 or more.
+ * Status pill.
+ * The colors are the status surface tokens. Each pair has a contrast of 7:1 or more.
  */
 .status {
     --status-bg: var(--color-neutral-surface);

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-    A starting privacy manifest. Change each entry to the app's real data use.
-    Remove entries the app does not need. Each reason code must match the actual use.
     Reason codes: https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api
 -->
 <plist version="1.0">

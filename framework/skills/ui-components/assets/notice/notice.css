@@ -1,12 +1,10 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
 /*
- * Notice box component. Copy to the project's component styles.
- * Colors and sizes come from the css skill's tokens. The variant blocks set only the notice variables.
- * See references/notice.md.
+ * Notice box component.
+ * Colors and sizes come from the design tokens. The variant blocks set only the notice variables.
  */
 .notice {
     --notice-bg: var(--color-info-surface);

@@ -2,7 +2,6 @@
 # SPDX-FileCopyrightText: 2026 Joe Lippeatt
 # SPDX-License-Identifier: MIT
 # Source: https://github.com/ext237/developer-framework
-# Keep these lines in each copy of this file.
 
 """Report the token use of each agent run: Claude Code runs and Codex runs.
 

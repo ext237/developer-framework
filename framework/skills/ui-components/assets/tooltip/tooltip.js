@@ -1,12 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Joe Lippeatt
 // SPDX-License-Identifier: MIT
 // Source: https://github.com/ext237/developer-framework
-// Keep these lines in each copy of this file.
 
 /**
  * Tooltips for each element with data-tooltip="<tooltip id>".
  * Shows on hover after a delay and at once on keyboard focus. Escape closes it.
- * Load once per page. See references/tooltip.md.
+ * Load once per page.
  */
 
 const HOVER_DELAY = 300;

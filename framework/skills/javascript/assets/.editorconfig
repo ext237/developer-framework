@@ -1,4 +1,4 @@
-# Four-space indentation for web files. Framework skills, such as wordpress, replace this.
+# Four-space indentation for web files.
 root = true
 
 [*]

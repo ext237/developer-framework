@@ -1,12 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Joe Lippeatt
 // SPDX-License-Identifier: MIT
 // Source: https://github.com/ext237/developer-framework
-// Keep these lines in each copy of this file.
 
 /**
  * Opens and closes the notification panel, and keeps the bell's count and name correct.
  * The panel is a disclosure. Escape and a selection outside close it.
- * See references/notification-center.md.
  */
 
 const center = document.querySelector(".notification-center");

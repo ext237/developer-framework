@@ -1,12 +1,10 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
 /*
  * Sidebar navigation with nested groups and tree lines.
- * Class names are examples. See references/sidebar.md and references/nested-menu.md.
- * Uses tokens from the css skill and the ui-motion skill. Each var() has a fallback.
+ * Uses the design and motion tokens. Each var() has a fallback.
  */
 .app-shell {
     display: flex;
@@ -119,7 +117,7 @@
     white-space: nowrap;
 }
 
-/* Groups open and close with a grid row. See references/nested-menu.md. */
+/* Groups open and close with a grid row. */
 .sidebar__region {
     display: grid;
     grid-template-rows: 0fr;

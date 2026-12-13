@@ -1,6 +1,7 @@
 # HTML email design and code
 
 Read this file before you design or code an HTML email.
+To start from [../assets/email-template.html](../assets/email-template.html), replace each part in [square brackets]. Take the colors and fonts from the brand brief.
 
 ## Layout
 

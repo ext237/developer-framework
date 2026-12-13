@@ -1,5 +1,4 @@
-# Tool settings for a Python project. Copy these sections into pyproject.toml.
-# See references/coding-style.md. Change the values only with a reason.
+# Tool settings for a Python project.
 
 # Ruff: line length and source folders.
 [tool.ruff]

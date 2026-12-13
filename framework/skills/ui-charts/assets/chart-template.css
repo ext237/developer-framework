@@ -1,7 +1,6 @@
 /*
- * Chart styles for chart-template.html. Class names are examples.
- * Uses tokens from the css skill and the ui-motion skill. Each var() has a fallback.
- * See references/bar.md.
+ * Chart styles.
+ * Uses the design and motion tokens. Each var() has a fallback.
  */
 .chart {
     display: grid;

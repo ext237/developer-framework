@@ -1,9 +1,8 @@
 #!/bin/sh
 # Git pre-commit hook: warn when staged code changes have no matching document changes.
-# Copy to .git/hooks/pre-commit and make it executable. Setup does this with the owner's approval.
 # It does not block a commit. Set REPO_DOCS_STRICT=1 to block when the check finds a problem.
 
-# Where this project keeps the checker, and the documents it needs. Setup sets both.
+# Where this project keeps the checker, and the documents it needs.
 CHECKER=".agents/skills/docs-repository/scripts/check_repo_docs.py"
 EXPECT=""
 

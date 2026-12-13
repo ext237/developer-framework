@@ -15,6 +15,8 @@ A project that uses the skills runs its own checks, with the tools from the skil
 | `test-project/` | The small project that `run_evals.py` copies to a temporary folder for each run. Never install the framework into this folder. |
 | `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. Also the project files that the session must read, and the severity of a failure. |
 | `evals/results.jsonl` | The history of evaluation results: one line for each case in each run. Commit this file. |
+| [`token-review.md`](token-review.md) | The procedure to find excess text in a change to the framework, and the open items of the current review. |
+| `scripts/token_review.py` | Measures the framework text that agents load, and compares it to `token-baseline.tsv`. |
 | [`REFERENCES.md`](REFERENCES.md) | The sources for the rules in the skills. Read it before you change a rule. |
 
 ## Change the framework
@@ -50,10 +52,11 @@ A missing or skipped check is NOT RUN, not a pass.
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed`. This uses model calls. |
 | Before a merge | `python3 -B -m unittest discover -s maintenance/tests`, one time. This run finds a change that breaks the test of a different script |
+| `maintenance/scripts/token_review.py` or `maintenance/token-review.md` | `python3 -I maintenance/tests/test_token_review.py` |
 | A file in `.github/workflows/` | `zizmor .github/workflows`, when zizmor is installed. Pin each action to a full commit SHA |
 | Before a release | `python3 -I maintenance/scripts/run_evals.py --all --runtime claude --runtime codex --runs 3 --max-cost 8` |
 
-1. GitHub runs the checks on each pull request and each push to `main`: skills, `dist/`, writing, and all tests. The workflow is `.github/workflows/checks.yml`. A pull request merges only when the checks pass.
+1. GitHub runs the checks on each pull request and each push to `main`. The checks are skills, `dist/`, writing, token review open items, and all tests. The workflow is `.github/workflows/checks.yml`. A pull request merges only when the checks pass.
 2. Each script in `framework/` and `setup/` has a test file in `tests/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
 3. Tests and evaluation runs use temporary folders only. They never read or change a real project.
 4. A test that needs a tool that is not installed is skipped, and it shows as skipped. Example: the PHP tests without `php`.

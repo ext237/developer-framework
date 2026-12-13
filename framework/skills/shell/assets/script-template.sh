@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 # Copies the files in one folder to a backup folder.
-# Replace this description, the options, and run_backup with the script's own work.
-# See the shell skill and the cli skill for the rules.
 set -euo pipefail
 
 readonly SCRIPT_NAME="${0##*/}"

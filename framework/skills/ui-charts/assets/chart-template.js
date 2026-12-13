@@ -1,7 +1,7 @@
 /**
  * Sets the size and the entrance order of each chart shape from its data attributes.
  * Removes the entrance state after the first entrance, so a data refresh does not replay it.
- * Load once per page. See references/bar.md.
+ * Load once per page.
  */
 
 /** Copies data-value to the --value custom property. */

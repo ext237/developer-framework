@@ -1,13 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Joe Lippeatt
 // SPDX-License-Identifier: MIT
 // Source: https://github.com/ext237/developer-framework
-// Keep these lines in each copy of this file.
 
 /**
  * Theme switch: System, Light, and Dark. System follows the computer's setting.
  * Sends a "themechange" event on document when the shown theme changes. Code that draws
  * with JavaScript, such as a canvas chart, listens for it and redraws.
- * Load once per page. See references/theme-switch.md.
+ * Load once per page.
  */
 
 const THEME_KEY = "theme";

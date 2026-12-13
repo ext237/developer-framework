@@ -1,10 +1,8 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
-/* Notification bell and panel. The badge styles come from the ui-components badge.
-   See references/notification-center.md. */
+/* Notification bell and panel. The badge styles come from the badge component. */
 
 .notification-center {
     position: relative;

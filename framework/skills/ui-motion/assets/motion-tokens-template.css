@@ -1,8 +1,6 @@
 /*
- * Motion tokens. Copy into the project's tokens.css and change the values for the project.
- * The names are examples. Use the project's naming convention.
+ * Motion tokens.
  * Under reduced motion, each duration, stagger, and travel is 0, so each effect shows its final state at once.
- * See references/ in the ui-motion skill for the effect that uses each token.
  */
 :root {
     /* Durations */

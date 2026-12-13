@@ -42,5 +42,5 @@ Security, design, error, and test rules here always apply.
 ## Tools and files
 
 - [tools.json](tools.json): uv, Ruff, mypy, pytest, and pip-audit, with check and install commands.
-- [assets/pyproject-template.toml](assets/pyproject-template.toml): Ruff, mypy, and pytest settings. Copy the sections into the project's `pyproject.toml`.
+- [assets/pyproject-template.toml](assets/pyproject-template.toml): Ruff, mypy, and pytest settings. Copy the sections into the project's `pyproject.toml`. Change a value only with a reason.
 - [scripts/check_py_structure.py](scripts/check_py_structure.py): flags long, highly branched, or deeply nested functions for a structure review. Run `python3 -I .agents/skills/python/scripts/check_py_structure.py <changed-paths>`. Exit 1 means unresolved review items. It needs only the standard library. Run it on the files that you created or changed, before you hand back the work.

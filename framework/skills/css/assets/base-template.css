@@ -1,7 +1,6 @@
 /*
- * Base styles. Copy to base.css. Load it after tokens.css.
+ * Base styles. Load this file after tokens.css.
  * A small modern reset, body text, headings and text flow, focus, buttons, and fields.
- * See references/typography.md and references/layout.md.
  */
 
 /* Reset: only what browsers still do differently or badly. */

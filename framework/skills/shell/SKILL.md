@@ -40,4 +40,4 @@ The `cli` skill applies to each script that people or other programs run: help, 
 ## Tools and files
 
 - [tools.json](tools.json): ShellCheck, shfmt, and Bats.
-- Copy [assets/script-template.sh](assets/script-template.sh) for a new script.
+- Copy [assets/script-template.sh](assets/script-template.sh) for a new script. Replace its description, options, and `run_backup` with the script's own work.

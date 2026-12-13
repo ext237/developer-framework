@@ -27,7 +27,7 @@ Before you build a behavior that repeats, read the project's pattern register, `
 | One shape that moves to the hovered, selected, or current item | [references/indicators.md](references/indicators.md) |
 | A number that counts up to its value | [references/count-up.md](references/count-up.md) |
 
-Copy [assets/motion-tokens-template.css](assets/motion-tokens-template.css) into the project's tokens.
+Copy [assets/motion-tokens-template.css](assets/motion-tokens-template.css) into the project's tokens, and change the values for the project.
 
 ## Rules
 
