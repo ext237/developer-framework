@@ -24,6 +24,7 @@ metadata:
 | Look at, debug, or measure a page while you build it. This is not a test. | [references/devtools-for-agents.md](references/devtools-for-agents.md) | Chrome DevTools for agents |
 
 To test a component from a `ui-*` skill, start from [assets/component.spec-template.ts](assets/component.spec-template.ts).
+Name the copy `<component>.spec.ts`. Change the case ID, the URL, and the component locator. Add the checks from the component's reference file.
 The tools and their install commands are in [tools.json](tools.json).
 A framework skill can add helpers, such as the WordPress Playwright utilities in the `wordpress` skill.
 

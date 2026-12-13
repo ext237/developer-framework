@@ -2,7 +2,6 @@
 // SPDX-FileCopyrightText: 2026 Joe Lippeatt
 // SPDX-License-Identifier: MIT
 // Source: https://github.com/ext237/developer-framework
-// Keep these lines in each copy of this file.
 
 /**
  * Checks each image on web pages for size, format, weight, and loading problems.

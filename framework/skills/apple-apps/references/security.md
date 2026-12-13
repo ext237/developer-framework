@@ -9,7 +9,7 @@
 
 ## Privacy manifest
 
-1. Keep a `PrivacyInfo.xcprivacy` file in the app target. Start from [../assets/PrivacyInfo-template.xcprivacy](../assets/PrivacyInfo-template.xcprivacy).
+1. Keep a `PrivacyInfo.xcprivacy` file in the app target. Start from [../assets/PrivacyInfo-template.xcprivacy](../assets/PrivacyInfo-template.xcprivacy). Remove the entries that the app does not need.
 2. Declare each collected data type, its purpose, and whether it is linked to the user or used for tracking.
 3. Declare each required reason API that the app uses, such as `UserDefaults` or file timestamps, with an approved reason code.
 4. Check that each embedded third-party SDK has its own privacy manifest and signature.

@@ -2,7 +2,6 @@
 # SPDX-FileCopyrightText: 2026 Joe Lippeatt
 # SPDX-License-Identifier: MIT
 # Source: https://github.com/ext237/developer-framework
-# Keep these lines in each copy of this file.
 
 """Check Markdown for measurable writing problems: sentence length, vague words, and structure.
 

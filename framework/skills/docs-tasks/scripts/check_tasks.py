@@ -2,7 +2,6 @@
 # SPDX-FileCopyrightText: 2026 Joe Lippeatt
 # SPDX-License-Identifier: MIT
 # Source: https://github.com/ext237/developer-framework
-# Keep these lines in each copy of this file.
 
 """Check task maps and task files for the facts that a developer needs to start coding.
 

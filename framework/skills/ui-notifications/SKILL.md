@@ -6,7 +6,7 @@ metadata:
   author: "Joe Lippeatt"
   copyright: "Copyright (c) 2026 Joe Lippeatt"
   source: "https://github.com/ext237/developer-framework"
-  notice: "Keep the license and copyright notice in each copy of this skill."
+  notice: "Keep the license and copyright notice in each copy of this skill and of its asset files."
 ---
 
 # UI notifications

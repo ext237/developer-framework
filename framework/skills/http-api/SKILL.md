@@ -42,5 +42,5 @@ These rules apply in each language and framework. The language or framework skil
 ## Tools and files
 
 - [tools.json](tools.json): Spectral for contract linting and Schemathesis for contract tests. The `security-review` skill lists ZAP.
-- [assets/openapi-template.yaml](assets/openapi-template.yaml): a starting OpenAPI 3.1 file with security, problem details, and a paginated list.
+- [assets/openapi-template.yaml](assets/openapi-template.yaml): a starting OpenAPI 3.1 file. Replace the names, paths, and fields with the project's own. Keep its security, problem details, and pagination patterns.
 - [assets/api-guide-template.md](assets/api-guide-template.md): the outline of the guide for API users.

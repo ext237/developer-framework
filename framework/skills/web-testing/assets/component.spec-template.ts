@@ -1,7 +1,5 @@
 /*
- * Component test template for the ui-* skills.
- * Copy to tests/e2e/<component>.spec.ts. Change the case ID, the URL, and the component locator.
- * Add the checks from the component's reference file. See references/functional.md.
+ * Component tests.
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";

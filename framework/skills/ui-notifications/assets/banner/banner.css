@@ -1,9 +1,8 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
-/* Page banner. See references/banner.md. */
+/* Page banner. */
 
 /* Banner: in the page flow, not sticky. The type sets the colors. */
 .banner {

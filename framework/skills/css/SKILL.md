@@ -36,7 +36,7 @@ Class names, token names, and file names in this skill are examples, not require
 8. Use `rem` for font sizes and spacing, `em` for letter spacing, and no unit for line height. Use logical properties, such as `padding-inline`.
 9. Use class selectors with low specificity. Do not style IDs. Do not use `!important` without a comment that says why.
 10. Never remove the focus outline without a visible replacement. Use `:focus-visible`.
-11. Meet contrast: 4.5:1 for normal text, 3:1 for large text and for controls.
+11. Meet contrast in each theme: 4.5:1 for normal text, 3:1 for large text and for controls.
 12. Make each click target at least 24 by 24 CSS pixels. Use 44 for primary controls and touch screens.
 13. Stop or shorten animations when the user sets `prefers-reduced-motion: reduce`.
 14. Set the font size of mobile form fields to 16 pixels or more. Smaller text makes iPhones zoom.
@@ -62,7 +62,7 @@ If a guide and a rule in this skill disagree about how to build a feature, follo
 
 - [tools.json](tools.json): Stylelint and Prettier, with check and install commands.
 - [assets/.stylelintrc.json](assets/.stylelintrc.json): Stylelint rules.
-- [assets/tokens-template.css](assets/tokens-template.css): design tokens for type, spacing, radius, controls, light and dark colors, shadows, and layers. Copy to `tokens.css`. The `ui-design` skill explains the color, shadow, and layer choices.
+- [assets/tokens-template.css](assets/tokens-template.css): design tokens for type, spacing, radius, controls, light and dark colors, shadows, and layers. Copy to `tokens.css`, and change the values for the project. The `ui-design` skill explains the color, shadow, and layer choices.
 - [assets/layout-template.css](assets/layout-template.css): example layout classes for the layouts in `flex-grid.md`. Copy to `layout.css`.
 - [assets/base-template.css](assets/base-template.css): a small reset, body text, article headings, focus, buttons, and fields. Copy to `base.css`.
 - The `javascript` skill's `assets/.editorconfig` covers CSS files too.

@@ -1,11 +1,10 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
 /*
- * Theme switch. Class names are examples. See references/theme-switch.md.
- * The light-mode and dark-mode classes on the root element are in the css skill's tokens template.
+ * Theme switch.
+ * The light-mode and dark-mode classes on the root element are in the design tokens.
  */
 .theme-switch {
     display: inline-flex;
@@ -76,7 +75,7 @@
     outline-offset: var(--focus-offset);
 }
 
-/* Icons only: the text stays for screen readers. Add a tooltip from the tooltip component if needed. */
+/* Icons only: the text stays for screen readers. */
 .theme-switch--icons .theme-switch__text {
     position: absolute;
     inline-size: 1px;

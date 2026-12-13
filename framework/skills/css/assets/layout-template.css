@@ -1,7 +1,5 @@
 /*
- * Layout classes. Copy to layout.css. Load it after tokens.css.
- * The class names are examples. Rename them to the project's convention, and record the names.
- * See references/flex-grid.md.
+ * Layout classes. Load this file after tokens.css.
  */
 
 /* Stack: items in a column with even space. */

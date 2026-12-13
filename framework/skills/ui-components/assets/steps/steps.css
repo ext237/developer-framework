@@ -1,11 +1,10 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
 /*
- * Step indicator. Class names are examples. See references/steps.md.
- * Needs the .visually-hidden class from the css skill's base template.
+ * Step indicator.
+ * Needs the .visually-hidden class from the base styles.
  */
 .steps {
     --step-size: 1.5rem;

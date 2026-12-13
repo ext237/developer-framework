@@ -73,5 +73,5 @@ Features that must survive a theme switch belong in a plugin, not a theme: post 
 Copy these into a new plugin or theme, then replace `acme-board`, `acme_board`, `Acme_Board`, and the minimum WordPress version.
 
 - [assets/phpcs.xml.dist](assets/phpcs.xml.dist): WPCS ruleset
-- [assets/.editorconfig](assets/.editorconfig): editor indentation
+- [assets/.editorconfig](assets/.editorconfig): editor indentation. It replaces the `javascript` skill's `.editorconfig`.
 - [assets/package-scripts.json](assets/package-scripts.json): lint and format scripts for `package.json`

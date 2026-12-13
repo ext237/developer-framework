@@ -1,6 +1,4 @@
-# StyLua configuration. Copy this file to the project root.
-# Set syntax to the host's Lua version: Lua51, LuaJIT, Lua53, or Lua54.
-# Use the same version as std in .luacheckrc.
+# StyLua configuration. syntax is the host's Lua version, the same as std in .luacheckrc.
 syntax = "Lua54"
 column_width = 120
 indent_type = "Spaces"

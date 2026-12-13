@@ -1,9 +1,8 @@
 /* SPDX-FileCopyrightText: 2026 Joe Lippeatt
    SPDX-License-Identifier: MIT
-   Source: https://github.com/ext237/developer-framework
-   Keep these lines in each copy of this file. */
+   Source: https://github.com/ext237/developer-framework */
 
-/* Toast stack and toast. See references/toast.md. */
+/* Toast stack and toast. */
 
 /* Stack: bottom of the window, at the inline end, above the page content. */
 .toast-stack {

@@ -16,7 +16,7 @@ Do not use a banner for a message about one page or one form. Use a notice box.
 2. Put the banner below the site header and above the page title. Do not cover the navigation.
 3. Say what happens, when, and what the user must do, in one or two sentences.
 4. Use the notice box colors for the types: info, warning, and error. Add the icon and a word, such as "Warning:".
-5. An info banner can have a close button. Remember the choice for that message and that user.
+5. An info banner can have a close button. Remember the choice for that message and that user. When the project has user accounts, also save the choice on the server.
    After the user closes it, focus moves to `<main tabindex="-1">`.
 6. A warning or error banner stays until the problem ends. The user cannot close it.
 7. Use the same text on each page. Change it only when the state changes.

@@ -13,6 +13,10 @@ Projects do not get this file. Setup writes a project's `AGENTS.md` from [setup/
 | `setup/` | The install procedure, the questions, and the templates. Never copied into a project. | [setup/README.md](setup/README.md) |
 | `maintenance/` | Checks, tests, and evaluation runs for this repository. Never copied into a project. | [maintenance/README.md](maintenance/README.md) |
 
+## Start of a session
+
+At the start of each session, run `gh issue list --state open`. When issues are open, list them for the owner. Ask which issues to work on today.
+
 ## Rules
 
 1. Apply the "Trust and tool use" rules in [the AGENTS template](setup/templates/AGENTS-template.md) to this repository too.
@@ -25,3 +29,4 @@ Projects do not get this file. Setup writes a project's `AGENTS.md` from [setup/
 8. A separate agent or person reviews each change before the merge. Never review the work of your own session.
 9. Commit, push, and merge only when the owner tells you to.
 10. Add each new skill, template, and check to the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
+11. Before you open a pull request that changes `framework/` or `setup/templates/`, do the token review in [maintenance/token-review.md](maintenance/token-review.md).

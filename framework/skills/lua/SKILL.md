@@ -48,4 +48,4 @@ Report PASS, FAIL, or NOT RUN with a reason.
 ## Tools and files
 
 - [tools.json](tools.json): Lua, luacheck, StyLua, Lua Language Server, busted, and LuaRocks.
-- [assets/.luacheckrc](assets/.luacheckrc) and [assets/stylua.toml](assets/stylua.toml): copy them to the project root, and set the Lua version.
+- [assets/.luacheckrc](assets/.luacheckrc) and [assets/stylua.toml](assets/stylua.toml): copy them to the project root. Set the host's Lua version in both files. Add each global that the host sets to `read_globals`, with a comment.
