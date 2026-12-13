@@ -13,6 +13,8 @@ metadata:
 
 **Goal:** each change to a live site has the owner's approval, a backup that can be restored, and a record. A failed change goes back in minutes.
 
+Read first, change second, and change one thing at a time.
+
 ## Always apply
 
 1. Start with read-only commands. Find the current state before you plan a change.

@@ -57,7 +57,7 @@ Name each color for its job, not its value. The `css` skill's `assets/tokens-tem
 2. Keep the hue the same across the shades. Change the lightness, and lower the chroma at the light and dark ends.
 3. Make component colors with `color-mix(in oklch, var(--color-accent) 12%, var(--color-surface))`. They then follow the theme.
 4. Write the final tokens in any format. Check each pair with a contrast checker.
-5. `contrast-color(var(--color-accent))` returns black or white text for a color. Add a `@supports` fallback for older browsers.
+5. `contrast-color(var(--color-accent))` returns black or white text for a color. It became Baseline in April 2026. Add a `@supports` fallback for older browsers.
 
 ## Contrast
 

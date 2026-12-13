@@ -15,7 +15,7 @@ metadata:
 
 ## Always apply
 
-1. Record the host's Lua version. Use only features of that version. Lightroom Classic uses Lua 5.1. Neovim and OpenResty use LuaJIT.
+1. Record the host's Lua version. Use only features of that version. Lightroom Classic uses Lua 5.1. Neovim and OpenResty use LuaJIT. The current standalone Lua is 5.5.
 2. Make each variable and function `local`. Use a global variable only when the host needs it, and declare the global in the luacheck configuration.
 3. Write each module as a file that returns one table. Do not change other modules or the standard library tables.
 4. Return `nil` and an error message for an expected failure, such as a missing file. Call `error` for a programming error.
