@@ -16,6 +16,7 @@ Each result has a check ID. references/diff-checks.md gives the rule for each ID
     CHECK  The change needs a decision that a script cannot make, such as an approval.
            The reviewer confirms it, and reports it only when the decision is missing.
 
+CR14 and CR15 apply only in a project that setup installed: the root has .agents/setup.json.
 A project can tell the script to ignore some paths, with the owner's approval.
 Put the glob patterns in .agents/check-diff.json: {"ignore": ["tests/fixtures/**"]}.
 
@@ -108,6 +109,26 @@ GENERATED_TOP_FOLDER = {"dist", "build", "coverage"}
 GENERATED_NAMES = ("*.log", "*.pyc", ".DS_Store", "Thumbs.db", "*.min.js", "*.min.css", "*.map", "*.tmp", "*.swp", ".coverage")
 
 CATCH_ALL_NAMES = {"utils", "util", "helpers", "helper", "common", "misc"}
+
+# Secrets: API keys, tokens, and private keys. Gitleaks is the full scan. This is a fast first check.
+SECRET = re.compile(
+    r"\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{22,}"
+    r"|\bxox[baprs]-[A-Za-z0-9-]{10,}|\b[sr]k_live_[A-Za-z0-9]{16,}|\bAIza[0-9A-Za-z_-]{35}"
+    r"|\bsk-(proj-|ant-)?[A-Za-z0-9_-]{32,}|\bkey-[0-9a-f]{32}\b|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----"
+    r"|(api[_-]?key|secret|token|passw(or)?d)[\"']?\s*[:=]\s*[\"'][^\"'\s]{16,}[\"']",
+    re.IGNORECASE,
+)
+PLACEHOLDER = re.compile(r"example|placeholder|your[_-]|x{6}|changeme|<[^>]*>|\$\{|\{\{|\*{4}", re.IGNORECASE)
+
+# The framework folders. A project that ships does not include them. Keep the same as check_framework_use.py.
+FRAMEWORK_PATH = re.compile(r"(?<![\w.])\.(agents|claude|codex)/(skills|agents|hooks)\b")
+FRAMEWORK_FOLDERS = (".agents/skills/**", ".agents/agents/**", ".claude/skills/**", ".claude/agents/**",
+                     ".codex/agents/**", ".claude/hooks/**")
+# Files that can name a framework path: the framework files, and the tool settings that do not ship.
+FRAMEWORK_REFERENCE_ALLOWED = (
+    ".agents/**", ".claude/**", ".codex/**", "AGENTS.md", "CLAUDE.md", "docs/WORKING-WITH-AGENTS.md",
+    ".github/**", ".gitlab-ci.yml", ".circleci/**", ".pre-commit-config.yaml", ".gitignore", ".gitattributes", ".vscode/**",
+)
 
 DEPENDENCY_FILES = (
     "package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lockb",
@@ -209,8 +230,9 @@ def is_code_file(path: str) -> bool:
     return suffix not in NOT_CODE and not path_matches(path, DEPENDENCY_FILES)
 
 
-# Check the path of a file that the change adds: generated files and catch-all names.
-def check_new_path(change: FileChange, results: list[Result]) -> None:
+# Check the path of a file that the change adds: generated files, catch-all names, and framework folders.
+def check_new_path(change: FileChange, results: list[Result], installed: bool) -> None:
+    """installed: the project has .agents/setup.json. The framework folder checks apply only then."""
     parts = PurePosixPath(change.path).parts
     generated = (
         GENERATED_ANY_FOLDER.intersection(parts)
@@ -221,6 +243,8 @@ def check_new_path(change: FileChange, results: list[Result]) -> None:
         results.append(Result("FAIL", "CR11", change.path, "Generated, build, or log file added."))
     if PurePosixPath(change.path).stem.lower() in CATCH_ALL_NAMES and is_code_file(change.path):
         results.append(Result("FAIL", "CR12", change.path, "Catch-all file name. Name the file for its one topic."))
+    if installed and path_matches(change.path, FRAMEWORK_FOLDERS) and not path_matches(change.path, (".claude/hooks/state/**",)):
+        results.append(Result("CHECK", "CR15", change.path, "New file in a framework folder. Only setup adds files there."))
 
 
 # Check the tests that the change removes: a deleted test file, or fewer test definitions.
@@ -271,7 +295,7 @@ def check_code_line(path: str, number: int, text: str, previous: str, results: l
 
 
 # Check the lines that one file adds.
-def check_lines(change: FileChange, results: list[Result]) -> None:
+def check_lines(change: FileChange, results: list[Result], installed: bool) -> None:
     code = is_code_file(change.path)
     previous_number, previous = -1, ""
     for number, text in change.added:
@@ -281,24 +305,34 @@ def check_lines(change: FileChange, results: list[Result]) -> None:
             results.append(Result("FAIL", "CR01", place, "Merge conflict marker."))
         if LOCAL_PATH.search(text):
             results.append(Result("FAIL", "CR06", place, "Local path of one computer or one person."))
+        if installed and FRAMEWORK_PATH.search(text) and not path_matches(change.path, FRAMEWORK_REFERENCE_ALLOWED):
+            results.append(Result("FAIL", "CR14", place, "Path in a framework folder. The shipped project does not have it."))
         if code:
             check_code_line(change.path, number, text, before, results)
         previous_number, previous = number, text
 
 
-# Run each check on each file that the ignore patterns do not exclude.
-def check_changes(files: list[FileChange], ignore: list[str]) -> list[Result]:
+# Check only for secrets. The ignore patterns of a project cannot turn off this check.
+def check_secrets(change: FileChange, results: list[Result]) -> None:
+    for number, text in change.added:
+        if SECRET.search(text) and not PLACEHOLDER.search(text):
+            results.append(Result("FAIL", "CR16", f"{change.path}:{number}", "Secret, such as an API key. Remove it, and tell the owner to rotate it."))
+
+
+# Run each check on each file. The ignore patterns exclude a file from each check except the secret check.
+def check_changes(files: list[FileChange], ignore: list[str], installed: bool = True) -> list[Result]:
     results: list[Result] = []
     for change in files:
+        check_secrets(change, results)
         if path_matches(change.path, ignore):
             continue
         if change.status == "added":
-            check_new_path(change, results)
+            check_new_path(change, results, installed)
         if path_matches(change.path, DEPENDENCY_FILES) and change.status != "deleted":
             results.append(Result("CHECK", "CR13", change.path, "Dependency file changed. Apply the dependencies review."))
         check_removed_tests(change, results)
         if change.status != "deleted":
-            check_lines(change, results)
+            check_lines(change, results, installed)
     return results
 
 
@@ -350,7 +384,8 @@ def main() -> int:
 
     # Run the checks and print one line for each result, then the summary.
     files = parse_diff(text)
-    results = check_changes(files, read_ignore(Path(args.root)))
+    # The framework folder checks apply only in a project that setup installed, not in the framework source.
+    results = check_changes(files, read_ignore(Path(args.root)), (Path(args.root) / ".agents" / "setup.json").is_file())
     for result in results:
         print(f"{result.level} {result.check} {result.place}: {result.message}")
     failures = sum(1 for result in results if result.level == "FAIL")

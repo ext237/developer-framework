@@ -250,6 +250,20 @@ Sources for protecting user data, enforcing permissions, reviewing application s
 
 - [OWASP Software Supply Chain Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html)
 
+### Security findings, validation, and full audits
+
+**Supports:** [`security-review`](../framework/skills/security-review/SKILL.md) `references/validation.md` and `references/full-audit.md`, [`security-validator`](../framework/agents/security-validator/AGENT.md), and the coverage grid in [`definition-of-done`](../framework/skills/definition-of-done/SKILL.md) `references/coverage-runs.md`. Issues #46, #48, and #49.
+
+- [Cloudflare, "Build your own vulnerability harness" (2026-06-18)](https://blog.cloudflare.com/build-your-own-vulnerability-harness). Source of these ideas: a finding names the attacker and the broken boundary, a finding has a proof-of-concept test and a proposed fix, a separate validator tries to disprove each finding and files no findings, a different model validates, a hunt with no result is shallow and runs again, and a grid of code areas and attack types finds thin coverage. The framework adds the safeguards against a wrong rejection (Unconfirmed, owner-only rejection of high findings, kept rejections) and the planted weaknesses that measure misses. Cloudflare does not measure misses.
+- [Cloudflare, "Open-sourcing the new security-audit skill" (2026-12-09)](https://blog.cloudflare.com/new-security-audit-skill/) and the [security-audit-skill repository](https://github.com/cloudflare/security-audit-skill) (MIT). Source of the full audit engine, its incremental mode, and its cost. Also the benchmark of 451 cases from 90 public advisories. `maintenance/evals/security-bench-sample.json` names 20 of the cases.
+
+### Secrets
+
+**Supports:** [`code-design`](../framework/skills/code-design/SKILL.md) "Secrets: hard rule", the CR16 check of `code-review` `scripts/check_diff.py`, and the secret scan in [`team-workflow`](../framework/skills/team-workflow/references/ci.md) and this repository's CI.
+
+- [Gitleaks](https://github.com/gitleaks/gitleaks) (MIT). The full secret scan. The CR16 patterns are only a first check.
+- [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+
 ## Performance and Reliability Standards
 
 Sources for performance measurements, browser responsiveness, resource budgets, and operational monitoring.
@@ -272,6 +286,7 @@ Sources for testing procedures, continuous integration, and reliable verificatio
 
 - [GitHub Actions workflow syntax (only for projects that choose GitHub CI)](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
 - [OWASP Web Security Testing Guide, stable v4.2](https://wstg.owasp.org/v4.2/)
+- [Ephyra, Datadog Labs](https://github.com/datadog-labs/ephyra) (MIT). Source of the idea in `definition-of-done` `references/coverage-runs.md`. Each run measures the code that no test reached. The next run changes its tests to reach that code. Failed inputs are kept and run first. Issue #45.
 - [Chrome DevTools for agents](https://developer.chrome.com/docs/devtools/agents)
 - [Chrome DevTools for agents server options](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md)
 - [Chrome DevTools for agents client setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)

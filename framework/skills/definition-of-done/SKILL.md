@@ -28,7 +28,9 @@ metadata:
 | --- | --- |
 | The change does what the requirements say, and nothing more | `code-review` |
 | An independent reviewer accepted the change, with no open Blocking or Major findings | `code-review` |
+| Gitleaks found no secret in the change, and `check_diff.py` gave no CR16. Each change, also with no security review. Nobody can accept a found secret | `security-review`, `code-design` "Secrets" |
 | Each QA case and each SEC case for the change passed on the merge commit | `docs-features`, `web-testing`, `security-review` |
+| For a task in manual-verification mode: the owner approved the mode in writing, and a person recorded PASS for each manual case | `docs-features` `references/qa.md` |
 | Each defect that the change fixes is closed by someone other than the author | `defects` |
 | No open defect blocks the change | `defects` |
 | The pull request states the performance impact, with measurements when needed | `performance` |
@@ -52,6 +54,8 @@ Agents and people find each test record in one of these places:
 | Each defect that a test found | `docs/defects/` | Yes |
 
 Read [references/test-records.md](references/test-records.md) before you write a test run record, a release test report, or a hand-off to another agent.
+
+Read [references/coverage-runs.md](references/coverage-runs.md) before each automated QA run or security run. Each run reads the coverage record of the last run, and writes its own.
 
 ## Which tests to run
 

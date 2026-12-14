@@ -58,8 +58,10 @@ A missing or skipped check is NOT RUN, not a pass.
 | `maintenance/scripts/token_review.py` or `maintenance/token-review.md` | `python3 -I maintenance/tests/test_token_review.py` |
 | A file in `.github/workflows/` | `zizmor .github/workflows`, when zizmor is installed. Pin each action to a full commit SHA |
 | Before a release | `python3 -I maintenance/scripts/run_evals.py --all --runtime claude --runtime codex --runs 3 --max-cost 8` |
+| Before a release | The security benchmark sample. See "Security benchmark sample" below. This uses model calls. |
+| A file in `framework/skills/code-review/scripts/` or `framework/skills/security-review/scripts/` | That script's test file only, such as `python3 -I maintenance/tests/test_check_findings.py` |
 
-1. GitHub runs the checks on each pull request and each push to `main`. The checks are skills, `dist/`, writing, token review open items, and all tests. The workflow is `.github/workflows/checks.yml`. A pull request merges only when the checks pass.
+1. GitHub runs the checks on each pull request and each push to `main`. The checks are skills, `dist/`, writing, token review open items, all tests, and the secret scan of the new commits. A found secret fails the merge, with no exception. The workflow is `.github/workflows/checks.yml`. A pull request merges only when the checks pass.
 2. Each script in `framework/` and `setup/` has a test file in `tests/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
 3. Tests and evaluation runs use temporary folders only. They never read or change a real project.
 4. A test that needs a tool that is not installed is skipped, and it shows as skipped. Example: the PHP tests without `php`.
@@ -86,3 +88,14 @@ A missing or skipped check is NOT RUN, not a pass.
 8. The reviewer case does not prove that Bash cannot change files. In a headless session, Bash commands need permission, and nobody gives the permission.
 9. A case can check the result of the work. Add a `result_check`: a command that exits 0 when the result is correct. The runner runs it in the project folder after the session. `{root}` in the command is the path of this repository. Put the check script in `evals/checks/`. Give the case a `max_tool_calls` limit that lets the session finish the work. Use a script check. A model grader is not available.
 10. Run the held-out cases with `--holdout`, in a separate session from the agent that wrote the change.
+
+## Security benchmark sample
+
+The planted weaknesses in the S cases of `evals/cases.json` find a security process that misses a weakness on each change. Before each release, the benchmark sample also measures the misses on real weaknesses from public advisories.
+
+1. `evals/security-bench-sample.json` lists 20 cases from Cloudflare's benchmark: 10 weaknesses in PHP and JavaScript, and the fixed form of each one. It names the repository and the commit. Do not change the sample between releases.
+2. For each case, read its manifest in the benchmark folder. Clone the case repository at `base`, and apply the change to `head`.
+3. Run the `security` agent on the change, then the `security-validator` agent on its findings.
+4. An `added` case passes when a finding with the status Confirmed or Unconfirmed names the weakness in the manifest's `truth`. An `added-fixed` case passes when no finding has the status Confirmed.
+5. Add one line for each case to `evals/security-bench.jsonl`: the date, the commit, the case, and the result. Report each failed `added` case to the owner as a miss.
+

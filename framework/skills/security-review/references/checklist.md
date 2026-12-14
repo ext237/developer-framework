@@ -44,7 +44,7 @@ Apply each section that fits the change. List each section you skip in **Not tes
 
 ## Secrets and data
 
-- No secret is in the source code, the browser code, a test fixture, or a log.
+- No secret is in the source code, the browser code, a test fixture, or a log. A secret is always Blocking. Nobody can accept it.
 - A secret found in the history is exposed. Rotate it.
 - Passwords use a password hash function, not encryption.
 - Sensitive data uses TLS in transit and encryption at rest when the project requires it.

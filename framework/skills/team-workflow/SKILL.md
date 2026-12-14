@@ -26,6 +26,7 @@ The main session is the coordinator. It talks to the owner, gives work to the ro
 | `reviewer` | Reviews a change that it did not write | Nothing | `reviewer` |
 | `qa` | Writes and runs QA cases and acceptance tests | Tests and QA documents | `qa` |
 | `security` | Writes and runs SEC cases, reviews security | Security tests and SEC documents | `security` |
+| `security-validator` | Tries to disprove each security finding | Its run folder only | `security-validator` |
 | `performance` | Measures a change, and tests faster versions in a separate folder. Optional. | Its run folder only | `performance` |
 
 ## Test folders
@@ -50,7 +51,7 @@ Use the folders that the project's test tools require. When the project has no f
 7. For small work, the main session can code. A separate `reviewer` agent still reviews it.
 8. After a `reviewer` hand-back, run `git status --porcelain` in the reviewer's working folder. The output must be empty.
     A change by the reviewer fails the review. Discard the change, and give the review to a new `reviewer` agent.
-9. After a `performance` hand-back, run `git status --porcelain` in its working folder. The output can show only files in `.agents/runs/`.
+9. After a `performance` or `security-validator` hand-back, run `git status --porcelain` in its working folder. The output can show only files in `.agents/runs/`.
     Discard each other change, and report it to the owner.
 
 ## Review stage
@@ -59,7 +60,7 @@ Use the folders that the project's test tools require. When the project has no f
 
 1. Start the reviewers at the same time, on the same final commit. Give each one its own working folder.
     - `reviewer`: for each change.
-    - `security`: when the change touches a `[security]` requirement, permissions, input, personal data, files, secrets, or external services.
+    - `security`: when the change touches a `[security]` requirement, permissions, input, personal data, files, secrets, or external services. When it reports findings, start `security-validator` on them before step 6.
     - `performance`: when the developer wrote "Measure" for the performance impact, or when the owner asks. Do not start it for other changes.
 2. Each reviewer reports only the findings in its own area. See the table below.
     For a problem in a different area, the reviewer writes one line under "For other reviewers". It does not write a finding.
@@ -86,6 +87,7 @@ Use the folders that the project's test tools require. When the project has no f
 | Choose a tier, run a `t0` task, or raise the tier of a task | The `docs-tasks` skill's `references/tiers.md` | |
 | Plan the order of work, assign a tier, or report the token use | [references/coordinator.md](references/coordinator.md) | |
 | Combine the findings of the review stage | "Review stage" in this file | [assets/findings-template.md](assets/findings-template.md) |
+| Plan QA for work that automated tests cannot test, such as a Lightroom Classic plug-in | The `docs-features` skill's `references/qa.md`, "Manual-verification mode" | |
 | Record a lesson for the framework, or send one | [references/lessons.md](references/lessons.md) | [assets/lessons-template.md](assets/lessons-template.md) |
 | Branches, worktrees, commits, and merges for agent work | [references/git.md](references/git.md) | |
 | Read CI results, and choose the checks for CI | [references/ci.md](references/ci.md) | |

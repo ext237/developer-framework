@@ -69,6 +69,18 @@ PROJECT_RULES = ".agents/hooks.json"
 SKILL_FOLDERS = (".agents/skills", ".claude/skills")
 EDIT_TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
 READ_PROGRAMS = ("cat", "head", "tail", "less", "more", "sed", "awk", "grep", "egrep", "rg", "bat", "nl")
+# The read programs whose first operand is a pattern or a script, not a file.
+SCRIPT_PROGRAMS = ("grep", "egrep", "rg", "sed", "awk")
+# The options that give the pattern or the script. When one is present, the first operand is a file.
+SCRIPT_OPTIONS = ("-e", "-f", "--regexp", "--file", "--expression")
+# The options of each program that take the next word as their value.
+OPTION_VALUES = {
+    "grep": ("-e", "-f", "-m", "-A", "-B", "-C", "--regexp", "--file"),
+    "egrep": ("-e", "-f", "-m", "-A", "-B", "-C", "--regexp", "--file"),
+    "rg": ("-e", "-f", "-m", "-A", "-B", "-C", "-g", "-t", "-T", "--regexp", "--file", "--glob", "--type"),
+    "sed": ("-e", "-f", "-l", "--expression", "--file"),
+    "awk": ("-f", "-v", "-F", "--file"),
+}
 OUTPUT_LINES = 40
 
 # Stop check commands from installing or syncing packages as a side effect. The preflight script does the same.
@@ -284,16 +296,61 @@ def record_reads(project: Path, event: dict, found: list[str]) -> None:
             handle.write("".join(source + "\n" for source in found))
 
 
+# Return the words of each command in a Bash command line. Split only on operators outside quotes.
+def command_segments(command: str) -> list[list[str]]:
+    """Splits on "&&", "||", ";", "|", "&", and a new line. A "|" inside quotes stays in its word.
+    A line with a quote that does not close gives no segments."""
+    lexer = shlex.shlex(command.replace("\n", " ; "), posix=True, punctuation_chars=";&|")
+    lexer.whitespace_split = True
+    segments: list[list[str]] = [[]]
+    try:
+        for word in lexer:
+            if word and set(word) <= set(";&|"):
+                segments.append([])
+            else:
+                segments[-1].append(word)
+    except ValueError:
+        return []
+    return [words for words in segments if words]
+
+
+# Return True when a "sed" command changes its files in place. An in-place edit is not a read.
+def sed_in_place(words: list[str]) -> bool:
+    for word in words[1:]:
+        if word == "--" or not word.startswith("-"):
+            continue
+        if word.startswith("--in-place") or (not word.startswith("--") and "i" in word[1:]):
+            return True
+    return False
+
+
+# Return the file operands of one read program. Skip the options, the redirect targets, and the script.
+def read_operands(program: str, words: list[str]) -> list[str]:
+    """For grep, rg, sed, and awk, the first operand is the pattern or the script, unless an option such as
+    "-e" gives it."""
+    takes_value = OPTION_VALUES.get(program, ())
+    operands, skip_next, script_given = [], False, False
+    for word in words:
+        if skip_next:
+            skip_next = False
+        elif word in (">", ">>", "<", "<<", "2>", "&>"):
+            skip_next = True
+        elif word in takes_value:
+            skip_next = True
+            script_given = script_given or word in SCRIPT_OPTIONS
+        elif not word.startswith(("-", ">", "<", "2>", "&>")):
+            operands.append(word)
+    if program in SCRIPT_PROGRAMS and operands and not script_given:
+        operands = operands[1:]
+    return operands
+
+
 # Return the project files that a Bash command reads with a read program, such as "cat" or "grep".
 def files_read_by_command(project: Path, command: str, cwd: str) -> set[str]:
-    """Follows "cd" in the same command. Skips redirect targets. For grep and rg, the first operand is the pattern."""
+    """Follows "cd" in the same command. "sed -i" changes the file, so it is not a read."""
     found: set[str] = set()
     folder = cwd or str(project)
-    for segment in re.split(r"&&|\|\||[;|\n]", command):
-        try:
-            words = shlex.split(segment)
-        except ValueError:
-            continue
+    for words in command_segments(command):
         while words and "=" in words[0] and not words[0].startswith("-"):
             words = words[1:]
         if not words:
@@ -301,23 +358,9 @@ def files_read_by_command(project: Path, command: str, cwd: str) -> set[str]:
         program = os.path.basename(words[0])
         if program == "cd" and len(words) > 1:
             folder = os.path.join(folder, os.path.expanduser(words[1]))
-            continue
-        if program not in READ_PROGRAMS:
-            continue
-        operands, skip_next = [], False
-        for word in words[1:]:
-            if skip_next:
-                skip_next = False
-            elif word in (">", ">>", "<", "<<", "2>"):
-                skip_next = True
-            elif not word.startswith(("-", ">", "<", "2>")):
-                operands.append(word)
-        if program in ("grep", "rg", "egrep") and operands:
-            operands = operands[1:]
-        for operand in operands:
-            relative = project_path(project, operand, folder)
-            if relative is not None:
-                found.add(relative)
+        elif program in READ_PROGRAMS and not (program == "sed" and sed_in_place(words)):
+            paths = (project_path(project, operand, folder) for operand in read_operands(program, words[1:]))
+            found.update(path for path in paths if path is not None)
     return found
 
 

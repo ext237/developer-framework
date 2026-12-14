@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import functools
 import http.server
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -63,10 +64,10 @@ class ImageCheckTest(unittest.TestCase):
 
     # Write one page, run the checker on the page at one screen width, and return the exit code and the output.
     # The checker finds Playwright from its working folder.
-    def run_check(self, image: str, folder: Path = MAINTENANCE) -> tuple[int, str]:
+    def run_check(self, image: str, folder: Path = MAINTENANCE, env: dict | None = None) -> tuple[int, str]:
         (self.site / "index.html").write_text(page(image), encoding="utf-8")
         url = f"http://127.0.0.1:{self.server.server_address[1]}/index.html"
-        result = subprocess.run([NODE, str(CHECKER), "--viewports", "375", url], cwd=folder,
+        result = subprocess.run([NODE, str(CHECKER), "--viewports", "375", url], cwd=folder, env=env,
                                 capture_output=True, text=True, check=False, timeout=120)
         return result.returncode, result.stdout + result.stderr
 
@@ -75,8 +76,12 @@ class ImageCheckTest(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
         self.assertIn("Give one or more URLs", result.stderr)
 
+    # Node.js also finds packages in NODE_PATH and in the global folders below HOME. The test removes both,
+    # so that the result does not depend on the packages of this computer.
     def test_missing_playwright_is_exit_2(self) -> None:
-        code, output = self.run_check(GOOD_IMAGE, folder=self.site)
+        env = {key: value for key, value in os.environ.items() if key != "NODE_PATH"}
+        env["HOME"] = str(self.site)
+        code, output = self.run_check(GOOD_IMAGE, folder=self.site, env=env)
         self.assertEqual(code, 2, output)
         self.assertIn("Playwright is not installed", output)
 

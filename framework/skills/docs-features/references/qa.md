@@ -37,3 +37,14 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 3. Use PASS, FAIL, BLOCKED, or NOT RUN.
 4. When a case fails, keep the expected result unchanged. Record the defect link.
 5. Keep the case steps unchanged when you record a result. Change steps only when the requirement changes.
+
+## Manual-verification mode
+
+Use this mode only for work that automated QA cannot test. Examples: a Thunderbird add-on, a Lightroom Classic plug-in, or other work inside a host application.
+
+1. The owner approves the mode for each task, in writing. Record the approval and the date in the QA document. Without the approval, write automated tests.
+2. Write manual cases in place of automated acceptance tests. Give each step one action and an exact expected result, as for each other case. Mark each case **Manual**.
+3. The owner or another person does the steps, and records PASS or FAIL for each case in the **Results** table. An agent never records a result for a manual case.
+4. The independent review, lint, and the skill checkers still apply.
+5. Add a **Not automated** list to the QA document. List each part of the work that has no automated test, with the reason.
+6. Write automated tests for each part that a tool can test, such as a function with no host application. The mode covers only the other parts.

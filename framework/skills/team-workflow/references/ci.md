@@ -13,7 +13,9 @@ Run each check that the change affects. Use the commands from the skills and fro
 | Unit and acceptance tests | Each change |
 | Lint, format, and type checks | Each code change |
 | Diff checks, with the `code-review` skill's `scripts/check_diff.py --base <base branch>` | Each pull request |
-| Security tests and secret scan | Each change |
+| Framework folder use, with the `code-review` skill's `scripts/check_framework_use.py` | Each pull request, when Git tracks the framework files. Else locally before a release |
+| Secret scan: `gitleaks git --redact --log-opts=<base branch>..HEAD`. A required check. A found secret stops the merge, with no exception | Each change |
+| Security tests | Each change |
 | Dependency review, with the `dependencies` skill | A dependency or a workflow file changes |
 | Performance checks | The task says "Measure" for performance |
 | Repository documents | Each change. The `docs-repository` checker. |

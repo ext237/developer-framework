@@ -100,6 +100,7 @@ When a task has a small `t4` part, make the `t4` part its own task. Then the res
 
 The `runner` of each tier in `models.json` names the runtime that codes the tasks of that tier: `claude` or `codex`.
 The runner applies to developer work only. Reviews, QA, and security work stay with the role agents of the coordinator's runtime.
+Exception: the `security-validator` runs in the other runtime from the `security` agent. The `security-review` skill's `references/validation.md` has the rule.
 
 1. When the runner is the coordinator's runtime, give the task to the developer agent of the tier, such as `developer-t1`.
 2. When the runner is the other runtime, run the command for that runtime from `runners` in `models.json`.

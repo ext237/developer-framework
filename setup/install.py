@@ -157,6 +157,13 @@ def settings_path(answers: dict) -> str:
     return ".claude/settings.json" if answers.get("framework_in_git", False) else ".claude/settings.local.json"
 
 
+# Return each file below a source folder that setup copies: relative path -> source file.
+def source_files(folder: Path) -> dict[str, Path]:
+    """Skips the files in an ignored folder, such as __pycache__."""
+    return {source.relative_to(folder).as_posix(): source for source in sorted(folder.rglob("*"))
+            if source.is_file() and not any(part in IGNORED for part in source.parts)}
+
+
 # Return each file that the install manages: project path -> source file.
 def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path]:
     """The skills in .agents/skills/, and a copy in .claude/skills/ for the copy mode. Then the agent sources
@@ -165,12 +172,8 @@ def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path
     folders = [SKILL_HOME] + ([CLAUDE_SKILLS] if mode == "copy" else [])
     for folder in folders:
         for skill in skills:
-            for source in sorted((SKILLS / skill).rglob("*")):
-                if source.is_file() and not any(part in IGNORED for part in source.parts):
-                    files[f"{folder}/{skill}/{source.relative_to(SKILLS / skill).as_posix()}"] = source
-    for source in sorted(AGENTS.rglob("*")):
-        if source.is_file() and not any(part in IGNORED for part in source.parts):
-            files[f".agents/agents/{source.relative_to(AGENTS).as_posix()}"] = source
+            files.update({f"{folder}/{skill}/{relative}": source for relative, source in source_files(SKILLS / skill).items()})
+    files.update({f".agents/agents/{relative}": source for relative, source in source_files(AGENTS).items()})
     files[GUIDE] = TEMPLATES / "WORKING-WITH-AGENTS.md"
     if "claude" in answers["runtimes"]:
         files[CLAUDE_FILE] = TEMPLATES / "CLAUDE-template.md"
@@ -438,6 +441,27 @@ def plan_link(project: Path, mode: str) -> tuple[str, str, str] | None:
     return None
 
 
+# Apply the planned link change for .claude/skills.
+def apply_link(target: Path, action: str, link_target: str) -> None:
+    """The removed skill files left the old .claude/skills folder empty, or the folder did not exist."""
+    if action == "LINK":
+        if target.is_dir():
+            target.rmdir()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.symlink_to(link_target, target_is_directory=True)
+    elif action == "REMOVE":
+        target.unlink()
+
+
+# Write one root file. Make the pre-commit hook executable.
+def write_root_file(project: Path, relative: str, text: str) -> None:
+    target = project / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+    if relative == ".git/hooks/pre-commit":
+        target.chmod(0o755)
+
+
 # Apply the plan: copy, remove, and write the files.
 def apply(project: Path, files: list[tuple[str, str, Path | None]], roots: list[tuple[str, str, str]]) -> None:
     for action, relative, source in files:
@@ -449,24 +473,54 @@ def apply(project: Path, files: list[tuple[str, str, Path | None]], roots: list[
             target.unlink()
             remove_empty_folders(target.parent, project)
     for action, relative, text in roots:
-        target = project / relative
         if relative == CLAUDE_SKILLS:
+            apply_link(project / relative, action, text)
+        elif action in ("ADD", "UPDATE", "MERGE"):
+            write_root_file(project, relative, text)
 
-            # The removed skill files left the old .claude/skills folder empty, or the folder did not exist.
-            if action == "LINK":
-                if target.is_dir():
-                    target.rmdir()
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.symlink_to(text, target_is_directory=True)
-            elif action == "REMOVE":
-                target.unlink()
-            continue
-        if action in ("ADD", "UPDATE", "MERGE"):
-            target = project / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8")
-            if relative == ".git/hooks/pre-commit":
-                target.chmod(0o755)
+
+# Read the answers file. Return the record and the catalog, or None after an error message.
+def load_answers(project: Path, answers_path: Path) -> tuple[dict, dict] | None:
+    if not project.is_dir() or not answers_path.is_file():
+        print(f"ERROR no project folder {project}, or no answers file {answers_path}", file=sys.stderr)
+        return None
+    record = json.loads(answers_path.read_text(encoding="utf-8"))
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    problems = check_answers(record.get("answers", {}), catalog)
+    for problem in problems:
+        print(f"ANSWER {problem}", file=sys.stderr)
+    return None if problems else (record, catalog)
+
+
+# Print each line of the plan. Give the skill files as one count.
+def print_plan(skills: list[str], files: list[tuple[str, str, Path | None]], roots: list[tuple[str, str, str]], notes: list[str]) -> None:
+    print(f"SKILLS {', '.join(skills)}")
+    for action, relative, _ in files:
+        if action != "SAME" and not (action == "ADD" and "/skills/" in relative):
+            print(f"{action:6} {relative}")
+    added = sum(1 for action, relative, _ in files if action == "ADD" and "/skills/" in relative)
+    print(f"ADD    {added} skill files")
+    for action, relative, text in roots:
+        if action != "SAME":
+            print(f"{action:6} {relative}" + (f": {text}" if action == "SKIP" else f" -> {text}" if action == "LINK" else ""))
+    for note in notes:
+        print(f"NOTE   {note}")
+
+
+# Write the install record to the answers file: the source version, the skills, and the file fingerprints.
+def record_install(project: Path, answers_path: Path, record: dict, install: tuple[list[str], str, list, list]) -> None:
+    """install: the skills, the Claude Code skills mode, the planned files, and the planned root files."""
+    skills, mode, files, roots = install
+    recorded = record.get("installed", {}).get("files", {})
+    installed = {relative: fingerprint(project / relative) for action, relative, _ in files
+                 if action in ("ADD", "UPDATE", "SAME")}
+    installed.update({relative: recorded[relative] for action, relative, _ in files if action == "KEEP" and recorded.get(relative)})
+    record["installed"] = {**source_version(), "date": datetime.date.today().isoformat(), "skills": skills,
+                           "files": installed, "agents_md": agents_record(project, roots[0], record), "claude_skills": mode}
+    if uses_hooks(record.get("answers", {})):
+        record["installed"]["claude_settings"] = fingerprint(HOOKS / "settings-template.json")
+    answers_path.parent.mkdir(parents=True, exist_ok=True)
+    answers_path.write_text(json.dumps(record, indent=4) + "\n", encoding="utf-8")
 
 
 # Read the arguments, make the plan, print it, and apply it with --write.
@@ -478,38 +532,23 @@ def main() -> int:
     args = parser.parse_args()
     project = args.project.resolve()
     answers_path = args.answers or project / ".agents" / "setup.json"
-    if not project.is_dir() or not answers_path.is_file():
-        print(f"ERROR no project folder {project}, or no answers file {answers_path}", file=sys.stderr)
+    loaded = load_answers(project, answers_path)
+    if loaded is None:
         return 2
-    record = json.loads(answers_path.read_text(encoding="utf-8"))
-    answers, catalog = record.get("answers", {}), json.loads(CATALOG.read_text(encoding="utf-8"))
-    problems = check_answers(answers, catalog)
-    for problem in problems:
-        print(f"ANSWER {problem}", file=sys.stderr)
-    if problems:
-        return 2
+    record, catalog = loaded
+    answers, installed = record.get("answers", {}), record.get("installed", {})
 
-    # Make the plan and print each line of it.
+    # Make the plan and print it.
     skills = select_skills(answers, catalog)
-    recorded = record.get("installed", {}).get("files", {})
+    recorded = installed.get("files", {})
     mode = claude_skills_mode(project, answers, recorded)
     files = plan_files(project, managed_files(answers, skills, mode), recorded)
-    roots = plan_root_files(project, answers, record.get("installed", {}).get("agents_md", {}))
-    roots += plan_settings_merge(files, answers, record.get("installed", {}).get("claude_settings", ""))
+    roots = plan_root_files(project, answers, installed.get("agents_md", {}))
+    roots += plan_settings_merge(files, answers, installed.get("claude_settings", ""))
     link = plan_link(project, mode)
     if link:
         roots.append(link)
-    print(f"SKILLS {', '.join(skills)}")
-    for action, relative, _ in files:
-        if action != "SAME" and not (action == "ADD" and "/skills/" in relative):
-            print(f"{action:6} {relative}")
-    added = sum(1 for action, relative, _ in files if action == "ADD" and "/skills/" in relative)
-    print(f"ADD    {added} skill files")
-    for action, relative, text in roots:
-        if action != "SAME":
-            print(f"{action:6} {relative}" + (f": {text}" if action == "SKIP" else f" -> {text}" if action == "LINK" else ""))
-    for note in plan_notes(project, answers, files):
-        print(f"NOTE   {note}")
+    print_plan(skills, files, roots, plan_notes(project, answers, files))
 
     # Apply the plan, build the agent files, and record the install.
     if args.write:
@@ -517,15 +556,7 @@ def main() -> int:
     sys.stdout.flush()
     status = build_agents(project, answers, skills, catalog, args.write)
     if args.write:
-        installed = {relative: fingerprint(project / relative) for action, relative, _ in files
-                     if action in ("ADD", "UPDATE", "SAME")}
-        installed.update({relative: old for action, relative, _ in files if action == "KEEP" for old in [recorded.get(relative)] if old})
-        record["installed"] = {**source_version(), "date": datetime.date.today().isoformat(), "skills": skills,
-                               "files": installed, "agents_md": agents_record(project, roots[0], record), "claude_skills": mode}
-        if uses_hooks(answers):
-            record["installed"]["claude_settings"] = fingerprint(HOOKS / "settings-template.json")
-        answers_path.parent.mkdir(parents=True, exist_ok=True)
-        answers_path.write_text(json.dumps(record, indent=4) + "\n", encoding="utf-8")
+        record_install(project, answers_path, record, (skills, mode, files, roots))
     result = "written" if args.write else "plan only; add --write to install"
     print(f"SETUP: {len(skills)} skills for {', '.join(answers['runtimes'])}; Claude Code skills: {mode}; {result}.")
     return 1 if status else 0

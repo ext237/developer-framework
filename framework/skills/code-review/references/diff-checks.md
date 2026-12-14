@@ -11,8 +11,12 @@ The script is [../scripts/check_diff.py](../scripts/check_diff.py). It reads onl
 | Review the commits on a branch | `python3 -I .agents/skills/code-review/scripts/check_diff.py --base main` |
 | Include the changes that are not committed | Add `--worktree` |
 | Read a saved diff | `python3 -I .agents/skills/code-review/scripts/check_diff.py --diff change.diff` |
+| Check the full project for files in, and paths to, the framework folders | `python3 -I .agents/skills/code-review/scripts/check_framework_use.py` |
 
 Exit codes: 0 = no FAIL results, 1 = one or more FAIL results, 2 = the script cannot read the diff.
+
+CR14 and CR15 apply only in a project that setup installed: the project has `.agents/setup.json`.
+`check_framework_use.py` reads the full project, not a diff. Run it on existing code and before a release. FU01 is a file in a framework folder that setup did not install. FU02 is a project file that names a framework path. Both are FAIL, with the same author rule as CR14.
 
 ## Results
 
@@ -38,6 +42,9 @@ Exit codes: 0 = no FAIL results, 1 = one or more FAIL results, 2 = the script ca
 | CR11 | FAIL | A new generated file, build output, or log file | `code-design`, "Files and folders" |
 | CR12 | FAIL | A new file with a catch-all name: `utils`, `helpers`, `common`, or `misc` | `code-design`, "Shared utility files" |
 | CR13 | CHECK | A changed dependency file, such as `package.json` | The `dependencies` skill |
+| CR14 | FAIL | A project file that names a path in a framework folder, such as `.agents/skills/` | `code-design`, "Files and folders" |
+| CR15 | CHECK | A new file in a framework folder. Only setup adds files there. | `code-design`, "Files and folders" |
+| CR16 | FAIL | A secret, such as an API key, a token, or a private key. The ignore patterns cannot turn off this check. Gitleaks is the full scan | `code-design`, "Secrets: hard rule" |
 
 ## Give a reason for a suppression
 

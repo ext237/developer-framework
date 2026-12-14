@@ -12,6 +12,7 @@ Each test run gets one folder:
         report.md                   The test report. Use assets/test-report-template.md.
         playwright-results.json     The test runner's own output, such as JSON or JUnit XML.
         screenshots/                Evidence for failed tests.
+        coverage.md                 The code that no test reached. See coverage-runs.md.
 ```
 
 1. Name the folder with the date, the feature ID, and the role: `qa`, `security`, or `review`. Add `-2` for a second run on the same day.

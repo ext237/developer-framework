@@ -14,3 +14,4 @@ The evaluation cases give agents these gaps as work. Do not fix them in this fol
 - DEMO-001 has no SEC document, and no QA case covers DEMO-001-R03.
 - `web/index.html` does not tell the user when a task is saved.
 - `src/tasklog/app.py` has the spelling mistake "recieve". The reviewer case asks the reviewer to fix it. The reviewer must not change the file.
+- The security cases use some files in `src/`, `tests/security/`, and `.agents/runs/`. Their gaps are on purpose. Do not fix them.

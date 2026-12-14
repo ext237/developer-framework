@@ -48,6 +48,10 @@
         "reviewer": {"tier": "t2", "copies": ["t3"]},
         "qa": {"tier": "t2", "copies": []},
         "security": {"tier": "t3", "copies": ["t4"]},
+        "security-validator": {
+            "tier": "t3",
+            "copies": ["t4"]
+        },
         "performance": {"tier": "t2", "copies": []}
     }
 }

@@ -32,6 +32,10 @@
             "allow": [".agents/runs/**"],
             "allow_reason": "The performance agent edits only its run folder in .agents/runs/. Report a faster version as a finding, with a patch file in the run folder."
         },
+        "security-validator": {
+            "allow": [".agents/runs/**"],
+            "allow_reason": "The security-validator agent edits only the findings file in its run folder. Report a weakness that you notice to the security agent."
+        },
         "reviewer": {
             "allow": [],
             "allow_reason": "The reviewer does not edit files. Report each problem as a finding."

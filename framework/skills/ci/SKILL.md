@@ -30,6 +30,7 @@ The examples use GitHub Actions. Apply the same rules to other CI services.
 10. Set `concurrency` so that a new push cancels the old run of the same branch. Do not cancel runs on the main branch.
 11. Cache dependencies with a key from the lock file. Never cache secrets or build output that the next job trusts.
 12. A skipped, cancelled, or empty check is not a pass.
+13. Each workflow for pull requests runs the secret scan as a required check. A found secret fails the check. Nobody can accept it.
 
 ## Make a failed check stop the merge
 

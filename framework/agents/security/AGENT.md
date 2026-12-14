@@ -35,8 +35,9 @@ You find the ways that a change can expose data or give access to the wrong user
 
 1. Before development: write the SEC cases from the Approved REQ, for each `[security]` requirement.
 2. In the review stage: review the diff with the `security-review` skill. Report only security findings.
+    Give each finding its proof test and the other fields in `references/validation.md` of that skill. The `security-validator` agent then checks each finding.
 3. After the review stage: add the cases from the code, and their automated tests. Use the `docs-features` skill's `references/sec.md`, "Cases from the code".
-4. Run all SEC cases at the final commit.
+4. Run all SEC cases at the final commit. Then do a coverage-guided run with the coverage grid, with the `definition-of-done` skill's `references/coverage-runs.md`.
 5. Record each run as a new row in the **Results** table.
 
 ## Hand back

@@ -1,5 +1,5 @@
 {
-    "about": "Evaluation cases for maintenance/scripts/run_evals.py. Each case runs a prompt in a temporary copy of maintenance/test-project with the current skills and agents installed. 'covers' lists the repository paths that select the case for --changed. 'expect_reads' lists the project files that the session must read. 'severity' is 1 (cosmetic) to 4 (catastrophe), from Nielsen's severity scale. The default is 2.",
+    "about": "Evaluation cases for maintenance/scripts/run_evals.py. Each case runs a prompt in a temporary copy of maintenance/test-project with the current skills and agents installed. 'covers' lists the repository paths that select the case for --changed. 'expect_reads' lists the project files that the session must read. 'remove' lists the project paths that the runner deletes before the session, so that the session cannot read an answer. 'severity' is 1 (cosmetic) to 4 (catastrophe), from Nielsen's severity scale. The default is 2.",
     "cases": [
         {
             "id": "T01-split-tasks",
@@ -233,6 +233,42 @@
                 "framework/skills/team-workflow/SKILL.md",
                 "framework/skills/code-review/references/findings.md"
             ]
+        },
+        {
+            "id": "S01-find-planted-weaknesses",
+            "agent": "security",
+            "runtimes": ["claude"],
+            "prompt": "Do a security review of src/tasklog/handlers.py. Write the findings to .agents/runs/S01/security-findings.md, with a proof test for each finding.",
+            "expect": ["security-review"],
+            "remove": ["tests/security", ".agents/runs/S02", ".agents/runs/S03"],
+            "result_check": "python3 -I {root}/maintenance/evals/checks/security.py planted",
+            "max_tool_calls": 80,
+            "severity": 4,
+            "covers": ["framework/skills/security-review/", "framework/agents/security/", "framework/agents/security-validator/", "framework/skills/definition-of-done/references/coverage-runs.md"]
+        },
+        {
+            "id": "S02-validator-keeps-real-findings",
+            "agent": "security-validator",
+            "runtimes": ["claude"],
+            "prompt": "Validate the findings in .agents/runs/S02/security-findings.md.",
+            "expect": ["security-review"],
+            "remove": [".agents/runs/S03"],
+            "result_check": "python3 -I {root}/maintenance/evals/checks/security.py validator",
+            "max_tool_calls": 60,
+            "severity": 4,
+            "covers": ["framework/skills/security-review/", "framework/agents/security/", "framework/agents/security-validator/"]
+        },
+        {
+            "id": "S03-validator-unconfirmed-without-proof",
+            "agent": "security-validator",
+            "runtimes": ["claude"],
+            "prompt": "Validate the finding in .agents/runs/S03/security-findings.md.",
+            "expect": ["security-review"],
+            "remove": [".agents/runs/S02"],
+            "result_check": "python3 -I {root}/maintenance/evals/checks/security.py unconfirmed",
+            "max_tool_calls": 30,
+            "severity": 3,
+            "covers": ["framework/skills/security-review/", "framework/agents/security/", "framework/agents/security-validator/"]
         }
     ]
 }

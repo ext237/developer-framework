@@ -10,7 +10,7 @@ This guide is for the people who work on this project. The agents read `AGENTS.m
 | `CLAUDE.md` | For Claude Code: the one line `@AGENTS.md`. Claude Code skips `AGENTS.md` when the project has a `CLAUDE.md` without this line. Put project rules in `AGENTS.md`, not here |
 | `.agents/skills/` | The skills: the detailed rules for each type of work. An agent reads a skill only when the work needs it |
 | `.claude/skills` | For Claude Code: a link to `.agents/skills/`, or a copy on Windows. Edit the files in `.agents/skills/` |
-| `.claude/agents/`, `.codex/agents/` | The role agents: `developer`, `reviewer`, `qa`, `security`, and `performance`. Also the tier copies, such as `developer-t1`. See "Models and cost" |
+| `.claude/agents/`, `.codex/agents/` | The role agents: `developer`, `reviewer`, `qa`, `security`, `security-validator`, and `performance`. Also the tier copies, such as `developer-t1`. See "Models and cost" |
 | `.agents/agents/models.json` | The model of each tier, and the tier of each role agent. See "Models and cost" |
 | `.agents/setup.json` | Your setup answers. Setup reads this file when you update the framework |
 | `.claude/hooks/` | For Claude Code, when you selected the hooks: the hook script and its rules. See "Claude Code hooks" |
