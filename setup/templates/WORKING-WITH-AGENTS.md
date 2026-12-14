@@ -63,6 +63,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Feature requirements, QA cases, and security cases | `docs/features/` |
 | Architecture and decisions | `docs/project/` |
 | Defect records | `docs/defects/` |
+| Lessons for the framework: problems in a framework file, with a proposed fix. When `AGENTS.md` says "Sent", agents send each repeated lesson to the framework repository with your GitHub account. Lessons that did not send wait in `.agents/lessons-outbox/`. | `docs/project/lessons.md` |
 | The list of features and documents | `docs/README.md` |
 | The token use of each agent run, for a spreadsheet | `docs/token-usage.csv` |
 

@@ -5,6 +5,7 @@
 **Status:** Open
 **Affects:** [requirement IDs and feature IDs, such as JAMES-001-R03]
 **Found by:** [name or agent, and how: test, review, incident, or user report]
+**Missed by:** [The review that missed the defect: reviewer, security, qa, or performance. Or "None".]
 **Incident:** [incident ID, or "None"]
 
 Replace `PROJ-DEF-000` with the next defect ID. Save the copy as `docs/defects/PROJ-DEF-000-short-description.md`. Delete this line.

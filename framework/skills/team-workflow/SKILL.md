@@ -69,6 +69,7 @@ Use the folders that the project's test tools require. When the project has no f
 6. Give the full list to the developer in one handoff. The developer fixes each Blocking and Major finding in one change.
 7. Each reviewer verifies only its own findings, on the fix commit. The `reviewer` also reviews the full fix diff.
 8. An Advisory finding does not stop the merge. At the end of the task, show each Advisory finding to the owner. The owner makes a task for it, or closes it.
+9. At the end of the task, record the lessons from the Blocking and Major findings. Use [references/lessons.md](references/lessons.md).
 
 | Area | Owner | Includes |
 | --- | --- | --- |
@@ -85,5 +86,6 @@ Use the folders that the project's test tools require. When the project has no f
 | Choose a tier, run a `t0` task, or raise the tier of a task | The `docs-tasks` skill's `references/tiers.md` | |
 | Plan the order of work, assign a tier, or report the token use | [references/coordinator.md](references/coordinator.md) | |
 | Combine the findings of the review stage | "Review stage" in this file | [assets/findings-template.md](assets/findings-template.md) |
+| Record a lesson for the framework, or send one | [references/lessons.md](references/lessons.md) | [assets/lessons-template.md](assets/lessons-template.md) |
 | Branches, worktrees, commits, and merges for agent work | [references/git.md](references/git.md) | |
 | Read CI results, and choose the checks for CI | [references/ci.md](references/ci.md) | |

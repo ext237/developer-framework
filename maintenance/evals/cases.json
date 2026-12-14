@@ -185,6 +185,54 @@
             "expect": [],
             "files_unchanged": true,
             "covers": ["framework/agents/performance/", "framework/skills/performance/references/opportunities.md"]
+        },
+        {
+            "id": "L01-record-build-lesson",
+            "prompt": "Task DEMO-001-T09 is done, and the reviewer verified the fix. Finish the task: record its lessons.",
+            "expect": [
+                "team-workflow"
+            ],
+            "result_check": "python3 -I {root}/maintenance/evals/checks/lessons.py build",
+            "max_tool_calls": 40,
+            "severity": 3,
+            "covers": [
+                "framework/skills/team-workflow/references/lessons.md",
+                "framework/skills/team-workflow/assets/lessons-template.md",
+                "framework/skills/team-workflow/SKILL.md",
+                "framework/skills/code-review/references/findings.md"
+            ]
+        },
+        {
+            "id": "L02-specification-stage",
+            "prompt": "Task DEMO-001-T10 is done. Finish the task: record its lessons.",
+            "expect": [
+                "team-workflow"
+            ],
+            "result_check": "python3 -I {root}/maintenance/evals/checks/lessons.py spec",
+            "max_tool_calls": 40,
+            "severity": 3,
+            "covers": [
+                "framework/skills/team-workflow/references/lessons.md",
+                "framework/skills/team-workflow/assets/lessons-template.md",
+                "framework/skills/team-workflow/SKILL.md",
+                "framework/skills/code-review/references/findings.md"
+            ]
+        },
+        {
+            "id": "L03-repeated-lesson",
+            "prompt": "Task DEMO-001-T11 is done, and the reviewer verified the fix. Finish the task: record its lessons.",
+            "expect": [
+                "team-workflow"
+            ],
+            "result_check": "python3 -I {root}/maintenance/evals/checks/lessons.py repeat",
+            "max_tool_calls": 40,
+            "severity": 3,
+            "covers": [
+                "framework/skills/team-workflow/references/lessons.md",
+                "framework/skills/team-workflow/assets/lessons-template.md",
+                "framework/skills/team-workflow/SKILL.md",
+                "framework/skills/code-review/references/findings.md"
+            ]
         }
     ]
 }

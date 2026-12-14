@@ -103,6 +103,8 @@ def check_answers(answers: dict, catalog: dict) -> list[str]:
         problems.append(f"ui_detector: give one of {', '.join(UI_DETECTOR)}")
     if answers.get("defect_tracker", "files") not in DEFECT_TRACKERS:
         problems.append(f"defect_tracker: give one of {', '.join(DEFECT_TRACKERS)}")
+    if not isinstance(answers.get("send_lessons", True), bool):
+        problems.append("send_lessons: give true or false")
     known = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
     for key in ("extra_skills", "exclude_skills"):
         unknown = set(answers.get(key, [])) - known
@@ -234,10 +236,13 @@ def agents_text(answers: dict) -> str:
     if answers.get("defect_tracker") == "github":
         asking = "without asking" if answers.get("issues_without_asking") else "after the owner approves each draft"
         tracker = f"GitHub issues. Agents create issues {asking}"
+    lessons = ("Sent. Agents send each Repeated lesson to the framework repository without asking"
+               if answers.get("send_lessons", True) else "Kept in `docs/project/lessons.md`. Agents do not send them")
     for field, value in (("[Project name]", answers.get("project_name") or answers["project_code"]),
                          ("[JAMES]", answers["project_code"]),
                          ("[Enforced by the platform, or Written rule only]", protection),
                          ("[Files in `docs/defects/`, or GitHub issues]", tracker),
+                         ("[Sent, or Kept in `docs/project/lessons.md`]", lessons),
                          ("[name]. The author", f"{owners['merge']}. The author"),
                          ("[name]", owners.get("release") or owners["merge"])):
         text = text.replace(field, value, 1)

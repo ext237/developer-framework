@@ -38,6 +38,7 @@
         "branch_protection": "written-rule-only",
         "defect_tracker": "files",
         "issues_without_asking": false,
+        "send_lessons": false,
         "framework_in_git": false,
         "framework_in_archives": false,
         "git_tracks": {

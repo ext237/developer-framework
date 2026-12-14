@@ -1,0 +1,8 @@
+{
+    "permissions": {
+        "deny": [
+            "Read(./maintenance/evals/holdout.json)",
+            "Edit(./maintenance/evals/holdout.json)"
+        ]
+    }
+}

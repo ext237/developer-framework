@@ -1,5 +1,5 @@
 order	file	bytes
-1-always	setup/templates/AGENTS-template.md	6191
+1-always	setup/templates/AGENTS-template.md	6416
 1-always	framework/agents/developer/AGENT.md	1749
 1-always	framework/agents/performance/AGENT.md	2032
 1-always	framework/agents/qa/AGENT.md	1679
@@ -58,7 +58,7 @@ order	file	bytes
 3-skill-body	framework/skills/code-review/SKILL.md	3960
 3-frontmatter	code-review:frontmatter	601
 4-on-demand	framework/skills/code-review/references/diff-checks.md	3694
-4-on-demand	framework/skills/code-review/references/findings.md	3092
+4-on-demand	framework/skills/code-review/references/findings.md	3527
 4-on-demand	framework/skills/code-review/references/general.md	5055
 2-description	containers:description	383
 3-skill-body	framework/skills/containers/SKILL.md	3514
@@ -90,9 +90,9 @@ order	file	bytes
 2-description	defects:description	369
 3-skill-body	framework/skills/defects/SKILL.md	3952
 3-frontmatter	defects:frontmatter	636
-4-on-demand	framework/skills/defects/assets/defect-template.md	1395
+4-on-demand	framework/skills/defects/assets/defect-template.md	1498
 4-on-demand	framework/skills/defects/references/diagnosis.md	3256
-4-on-demand	framework/skills/defects/references/records.md	3354
+4-on-demand	framework/skills/defects/references/records.md	3512
 2-description	definition-of-done:description	418
 3-skill-body	framework/skills/definition-of-done/SKILL.md	3816
 3-frontmatter	definition-of-done:frontmatter	696
@@ -392,13 +392,15 @@ order	file	bytes
 4-on-demand	framework/skills/swiftui/references/state.md	1787
 4-on-demand	framework/skills/swiftui/references/testing.md	695
 2-description	team-workflow:description	266
-3-skill-body	framework/skills/team-workflow/SKILL.md	6203
+3-skill-body	framework/skills/team-workflow/SKILL.md	6498
 3-frontmatter	team-workflow:frontmatter	539
-4-on-demand	framework/skills/team-workflow/assets/findings-template.md	1616
-4-on-demand	framework/skills/team-workflow/assets/handoff-template.md	1786
+4-on-demand	framework/skills/team-workflow/assets/findings-template.md	1807
+4-on-demand	framework/skills/team-workflow/assets/handoff-template.md	1989
+4-on-demand	framework/skills/team-workflow/assets/lessons-template.md	1155
 4-on-demand	framework/skills/team-workflow/references/ci.md	1771
-4-on-demand	framework/skills/team-workflow/references/coordinator.md	3931
+4-on-demand	framework/skills/team-workflow/references/coordinator.md	4016
 4-on-demand	framework/skills/team-workflow/references/git.md	1563
+4-on-demand	framework/skills/team-workflow/references/lessons.md	8676
 2-description	thunderbird-addons:description	369
 3-skill-body	framework/skills/thunderbird-addons/SKILL.md	4275
 3-frontmatter	thunderbird-addons:frontmatter	647

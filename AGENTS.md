@@ -15,7 +15,7 @@ Projects do not get this file. Setup writes a project's `AGENTS.md` from [setup/
 
 ## Start of a session
 
-At the start of each session, run `gh issue list --state open`. When issues are open, list them for the owner. Ask which issues to work on today.
+At the start of each session, run `gh issue list --state open`. When issues are open, list them for the owner. List the lessons from projects separately, and do their triage first. [maintenance/lessons.md](maintenance/lessons.md) has the steps. Ask which issues to work on today.
 
 ## Rules
 

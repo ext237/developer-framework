@@ -14,6 +14,7 @@ Each agent reads this file at the start of each task. Keep it short. Put details
 - **Who can merge:** [name]. The author of a change never merges it.
 - **Who approves releases:** [name]
 - **Defect tracker:** [Files in `docs/defects/`, or GitHub issues]. Security defects never go into a public issue. The `defects` skill has the rules.
+- **Framework lessons:** [Sent, or Kept in `docs/project/lessons.md`]. The `team-workflow` skill's `references/lessons.md` has the rules.
 
 ## Trust and tool use
 
@@ -71,5 +72,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 Add a rule here when a review, a test, or the owner finds a mistake that an agent can make again. Write the rule, not the story. Each rule needs the owner's approval.
 
 Put each project rule here, not only in Claude Code memory notes. When a note does not agree with this file, this file wins.
+
+A problem in a framework file is not a project rule. Record it as a framework lesson.
 
 - No lessons yet.
