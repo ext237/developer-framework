@@ -15,6 +15,9 @@ A project that uses the skills runs its own checks, with the tools from the skil
 | `test-project/` | The small project that `run_evals.py` copies to a temporary folder for each run. Never install the framework into this folder. |
 | `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. Also the project files that the session must read, and the severity of a failure. |
 | `evals/results.jsonl` | The history of evaluation results: one line for each case in each run. Commit this file. |
+| `evals/holdout.json` | The held-out cases. The agent that writes a change never reads this file. [`lessons.md`](lessons.md) has the rules. |
+| `evals/checks/` | The result checks of the cases. They stay outside the test project, so that a session cannot read them. |
+| [`lessons.md`](lessons.md) | The procedure for the lessons that projects send: triage, the change, and security lessons. |
 | [`token-review.md`](token-review.md) | The procedure to find excess text in a change to the framework, and the open items of the current review. |
 | `scripts/token_review.py` | Measures the framework text that agents load, and compares it to `token-baseline.tsv`. |
 | [`REFERENCES.md`](REFERENCES.md) | The sources for the rules in the skills. Read it before you change a rule. |
@@ -46,7 +49,7 @@ A missing or skipped check is NOT RUN, not a pass.
 | A skill's `SKILL.md` or folder | `python3 -I maintenance/scripts/check_skills.py` |
 | A script in `framework/` or `setup/`, or its test file | That test file only, such as `python3 -I maintenance/tests/test_check_tasks.py` |
 | `setup/install.py`, `setup/catalog.json`, or `maintenance/test-project/` | `test_install.py` and `test_run_evals.py`. The evaluation runner builds its project with `install.py` |
-| `maintenance/scripts/run_evals.py` or `maintenance/evals/cases.json` | `test_run_evals.py` |
+| `maintenance/scripts/run_evals.py`, `maintenance/evals/cases.json`, or `maintenance/evals/holdout.json` | `test_run_evals.py` |
 | A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `dist/` |
 | A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
@@ -81,3 +84,5 @@ A missing or skipped check is NOT RUN, not a pass.
 6. Each session writes its events to `evals/last-run/` while it runs. To watch: `tail -f maintenance/evals/last-run/*.jsonl`. Git ignores that folder.
 7. When you add a skill, add a case for the work that must load the skill. Put the skill's folder in the case's `covers` list.
 8. The reviewer case does not prove that Bash cannot change files. In a headless session, Bash commands need permission, and nobody gives the permission.
+9. A case can check the result of the work. Add a `result_check`: a command that exits 0 when the result is correct. The runner runs it in the project folder after the session. `{root}` in the command is the path of this repository. Put the check script in `evals/checks/`. Give the case a `max_tool_calls` limit that lets the session finish the work. Use a script check. A model grader is not available.
+10. Run the held-out cases with `--holdout`, in a separate session from the agent that wrote the change.

@@ -45,7 +45,14 @@ def claude_event(name: str, tool_input: dict) -> str:
 
 
 class SelectCasesTest(unittest.TestCase):
-    """The runner selects cases by ID, by --all, or by the changed files."""
+    """The runner selects cases by ID, by --all, by --holdout, or by the changed files."""
+
+    def test_holdout_selects_only_the_held_out_cases(self) -> None:
+        held_out = json.loads(RUNNER.HOLDOUT.read_text(encoding="utf-8"))["cases"]
+        args = argparse.Namespace(case=None, all=False, holdout=True)
+        self.assertEqual(RUNNER.select_cases(args, ["framework/skills/docs-tasks/SKILL.md"]), held_out)
+        public = {case["id"] for case in RUNNER.select_cases(arguments(all_cases=True), [])}
+        self.assertFalse(public & {case["id"] for case in held_out})
 
     def test_changed_skill_selects_its_cases(self) -> None:
         ids = [case["id"] for case in RUNNER.select_cases(arguments(), ["framework/skills/docs-tasks/SKILL.md"])]
@@ -180,8 +187,40 @@ class CostControlTest(unittest.TestCase):
         self.assertFalse(stop(one_call))
         self.assertTrue(stop("\n".join([one_call] * RUNNER.MAX_TOOL_CALLS)))
 
+    def test_result_case_runs_until_its_own_call_limit(self) -> None:
+        stop = RUNNER.stop_test({"expect": ["team-workflow"], "result_check": "true", "max_tool_calls": 30}, Path("."))
+        skill = claude_event("Skill", {"skill": "team-workflow"})
+        self.assertFalse(stop(skill))
+        self.assertFalse(stop("\n".join([skill] * RUNNER.MAX_TOOL_CALLS)))
+        self.assertTrue(stop("\n".join([skill] * 30)))
+
     def test_cost_comes_from_the_result_event(self) -> None:
         self.assertEqual(RUNNER.session_cost(json.dumps({"type": "result", "total_cost_usd": 0.12})), 0.12)
+
+
+class ResultCheckTest(unittest.TestCase):
+    """A case with a result check passes only when its command exits 0 in the project folder."""
+
+    def setUp(self) -> None:
+        self.folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.folder)
+
+    def test_case_without_check_has_no_problem(self) -> None:
+        self.assertEqual(RUNNER.result_problems({"id": "X"}, self.folder), [])
+
+    def test_check_runs_in_the_project_folder(self) -> None:
+        (self.folder / "done.txt").write_text("yes", encoding="utf-8")
+        self.assertEqual(RUNNER.result_problems({"result_check": "test -f done.txt"}, self.folder), [])
+        problems = RUNNER.result_problems({"result_check": "echo no lesson; exit 1"}, self.folder)
+        self.assertEqual(problems, ["result check failed: no lesson"])
+
+    def test_root_is_the_repository_path(self) -> None:
+        case = {"result_check": "test -f {root}/maintenance/scripts/run_evals.py"}
+        self.assertEqual(RUNNER.result_problems(case, self.folder), [])
+
+    def test_codex_can_write_only_for_a_result_case(self) -> None:
+        self.assertIn("read-only", RUNNER.session_command("codex", "codex", {"prompt": "x"}))
+        self.assertIn("workspace-write", RUNNER.session_command("codex", "codex", {"prompt": "x", "result_check": "true"}))
 
 
 class CleanPreviousRunTest(unittest.TestCase):
@@ -272,6 +311,9 @@ class BuildProjectTest(unittest.TestCase):
             problems = RUNNER.check_setup(folder, [{"id": "X02", "expect": [], "expect_reads": ["docs/missing.md"], "severity": True}], {})
             self.assertIn("X02: docs/missing.md is not in the project", "\n".join(problems))
             self.assertIn("X02: severity must be 1, 2, 3, or 4", "\n".join(problems))
+            problems = RUNNER.check_setup(folder, [{"id": "X03", "expect": [], "result_check": " ", "max_tool_calls": 0}], {})
+            self.assertIn("X03: result_check must be a command", "\n".join(problems))
+            self.assertIn("X03: max_tool_calls must be a whole number above 0", "\n".join(problems))
         finally:
             shutil.rmtree(folder)
 

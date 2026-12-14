@@ -8,6 +8,8 @@
 - A defect found by QA, security, or a reviewer that the current change does not fix.
 - A defect that an incident led to. Link the incident record.
 
+When a review missed the defect, write the review in **Missed by**. The defect then needs a lesson. Use the `team-workflow` skill's `references/lessons.md`.
+
 A defect found and fixed in the same change needs no record. Write the cause and the fix in the pull request.
 
 ## Tracker

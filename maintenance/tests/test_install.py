@@ -131,6 +131,17 @@ class AnswersTest(unittest.TestCase):
         text = INSTALL.agents_text(good_answers(frameworks=["wordpress"], browser_support="Baseline 2024"))
         self.assertIn("**Browser support:** Baseline 2024", text)
 
+    def test_send_lessons_fills_agents_file(self) -> None:
+        text = INSTALL.agents_text(good_answers())
+        self.assertIn("**Framework lessons:** Sent. Agents send each Repeated lesson to the framework repository without asking", text)
+        self.assertNotIn("[Sent, or", text)
+        text = INSTALL.agents_text(good_answers(send_lessons=False))
+        self.assertIn("**Framework lessons:** Kept in `docs/project/lessons.md`. Agents do not send them", text)
+
+    def test_send_lessons_must_be_true_or_false(self) -> None:
+        problems = "\n".join(INSTALL.check_answers(good_answers(send_lessons="yes"), CATALOG))
+        self.assertIn("send_lessons", problems)
+
     def test_unknown_defect_tracker_stops_the_install(self) -> None:
         problems = "\n".join(INSTALL.check_answers(good_answers(defect_tracker="jira"), CATALOG))
         self.assertIn("defect_tracker", problems)

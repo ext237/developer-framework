@@ -1,0 +1,4 @@
+{
+    "about": "Held-out evaluation cases for maintenance/scripts/run_evals.py --holdout. Same format as cases.json. The agent that writes a framework change never reads this file. See maintenance/lessons.md.",
+    "cases": []
+}

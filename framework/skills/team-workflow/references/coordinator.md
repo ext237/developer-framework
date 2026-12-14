@@ -9,7 +9,7 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 3. The coordinator plans the tasks with the `docs-tasks` skill.
 4. For each Ready task: `developer` codes. Then the review stage starts. See "Review stage" in `SKILL.md`.
 5. After the review stage, `security` adds the cases for the code, then `qa` and `security` test.
-6. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding.
+6. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
 
 ## Model tiers
 

@@ -8,7 +8,8 @@ This script finds problems that the format checks cannot find:
 - a skill that loads for work that does not need the skill;
 - a role agent that loads a skill that is not in its agent file;
 - a read-only role agent that changes a file;
-- a session that does not read a project file before it works, such as the pattern register.
+- a session that does not read a project file before it works, such as the pattern register;
+- a session that does not give the correct result, when the case has a "result_check".
 
 How the script works:
 0. The script deletes the files of the previous run: the logs in maintenance/evals/last-run/, and
@@ -21,6 +22,9 @@ How the script works:
 4. The script reads the session's tool calls and records which skills loaded. A hand-off to a role
    agent counts as a load of each skill in that agent's file, because Claude Code preloads those skills.
    It also records which of the case's "expect_reads" project files the session read.
+   When the case has a "result_check", the script runs that command in the project folder after
+   the session. The command must exit 0. "{root}" in the command is the path of this repository,
+   so the check scripts stay outside the project, where the session cannot read them.
 5. The script adds one line for each case to maintenance/evals/results.jsonl, with the case's severity.
    At the end, it lists the failed cases, the most severe first.
 
@@ -40,8 +44,10 @@ Cost controls:
 - A session stops as soon as each expected skill has loaded and each expected file was read, or a
   hand-off to a role agent starts. The main session must read each expected file before a hand-off,
   because the AGENTS template tells the coordinator to read the pattern register for interface work.
-  The case tests which skills load, not the finished work.
-- A session stops after 8 tool calls. An agent chooses its skills before that.
+  The case tests which skills load, not the finished work. A case with a "result_check" does not
+  stop early, because it tests the finished work.
+- A session stops after 8 tool calls. An agent chooses its skills before that. A case can set a
+  higher limit with "max_tool_calls", when it tests the finished work.
 - The script stops a session with SIGINT, as Ctrl-C does, so Claude Code still reports the session's cost.
 - The whole run stops at --max-cost (default $2.00).
 - The sessions have no per-session spending limit. The model can see such a limit, and it changes
@@ -56,6 +62,8 @@ Usage:
     run_evals.py --changed [--base main]      cases for the files changed since the base branch
     run_evals.py --all                         all cases, before a release
     run_evals.py --case T01-split-tasks        one case
+    run_evals.py --holdout                     all held-out cases in maintenance/evals/holdout.json.
+                                               The agent that writes a change never runs this.
     Options: --runtime claude|codex (repeat for both; default claude), --runs N (default 1),
              --max-cost USD (default 2.00), --fail-fast (stop at the first failed case),
              --dry-run (list the selected cases and make no model calls), --keep (keep the temporary folder)
@@ -86,6 +94,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 SEED = ROOT / "maintenance" / "test-project"
 CASES = ROOT / "maintenance" / "evals" / "cases.json"
+HOLDOUT = ROOT / "maintenance" / "evals" / "holdout.json"
 # The tests of this script set EVALS_RESULTS and EVALS_LAST_RUN, so that a test run never changes the real files.
 RESULTS = Path(os.environ.get("EVALS_RESULTS") or ROOT / "maintenance" / "evals" / "results.jsonl")
 LAST_RUN = Path(os.environ.get("EVALS_LAST_RUN") or ROOT / "maintenance" / "evals" / "last-run")
@@ -105,12 +114,15 @@ STOP_WAIT_SECONDS = 30
 MAX_TOOL_CALLS = 8
 TIMEOUT_SECONDS = 900
 STALL_SECONDS = 180
+RESULT_TIMEOUT_SECONDS = 120
 AGENT_SKILLS = re.compile(r"^skills:\n((?:  - .+\n)+)", re.M)
 
 
 # Read the cases and keep the ones that the arguments select.
 def select_cases(args: argparse.Namespace, changed: list[str]) -> list[dict]:
-    """Returns the cases to run, in the order of cases.json."""
+    """Returns the cases to run, in the order of cases.json. --holdout returns all held-out cases."""
+    if getattr(args, "holdout", False):
+        return json.loads(HOLDOUT.read_text(encoding="utf-8"))["cases"]
     cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
     if args.case:
         return [case for case in cases if case["id"] in args.case]
@@ -147,13 +159,15 @@ def build_project(folder: Path) -> None:
 
 # Return the command that runs one prompt in a new headless session.
 def session_command(runtime: str, program: str, case: dict) -> list[str]:
-    """Claude Code: stream-json events, project settings only. Codex: JSON events, read-only sandbox."""
+    """Claude Code: stream-json events, project settings only. Codex: JSON events, read-only sandbox.
+    A case with a "result_check" must write files, so Codex gets a sandbox that can write in the project."""
     if runtime == "claude":
         command = [program, "-p", case["prompt"], "--output-format", "stream-json", "--verbose",
                    "--setting-sources", "project", "--permission-mode", "acceptEdits",
                    "--no-session-persistence"]
         return command + (["--agent", case["agent"]] if case.get("agent") else [])
-    return [program, "exec", "--json", "--skip-git-repo-check", "--sandbox", "read-only", case["prompt"]]
+    sandbox = "workspace-write" if case.get("result_check") else "read-only"
+    return [program, "exec", "--json", "--skip-git-repo-check", "--sandbox", sandbox, case["prompt"]]
 
 
 # Find the skills that one session loaded, from the tool calls in its event lines.
@@ -303,9 +317,28 @@ def run_once(runtime: str, program: str, case: dict, folder: Path, log: Path) ->
     problems += [f"did not read {path}" for path in case.get("expect_reads", []) if path not in reads]
     if case.get("files_unchanged") and fingerprint(folder) != before:
         problems.append("changed a file")
+    problems += result_problems(case, folder)
     if error:
         problems.append(f"session error: {error}")
     return {"skills": sorted(skills), "problems": problems, "setup_error": bool(error), "cost": session_cost(events)}
+
+
+# Run the result check of a case in the project folder, and return the problems.
+def result_problems(case: dict, folder: Path) -> list[str]:
+    """A case without "result_check" has no problems. The command must exit 0."""
+    command = case.get("result_check")
+    if not command:
+        return []
+    command = command.replace("{root}", str(ROOT))
+    try:
+        result = subprocess.run(command, shell=True, cwd=folder, capture_output=True, text=True,
+                                check=False, timeout=RESULT_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        return [f"result check did not end in {RESULT_TIMEOUT_SECONDS} seconds"]
+    if result.returncode == 0:
+        return []
+    output = (result.stdout + result.stderr).strip().splitlines()
+    return [f"result check failed: {output[-1] if output else f'exit {result.returncode}'}"]
 
 
 # Return the test that stops a session early, when the rest of the session cannot change the result.
@@ -316,9 +349,9 @@ def stop_test(case: dict, folder: Path):
     session's events include the tool calls of the role agent."""
     def stop(events: str) -> bool:
         calls = [call for line in events.splitlines() for call in tool_calls(parse(line))]
-        if len(calls) >= MAX_TOOL_CALLS:
+        if len(calls) >= case.get("max_tool_calls", MAX_TOOL_CALLS):
             return True
-        if case.get("forbid") or case.get("files_unchanged"):
+        if case.get("forbid") or case.get("files_unchanged") or case.get("result_check"):
             return False
         handed_off = any(call.get("name") in ("Agent", "Task") for call in calls)
         expected, reads = case.get("expect", []), case.get("expect_reads", [])
@@ -418,6 +451,11 @@ def check_setup(folder: Path, cases: list[dict], runtimes: dict[str, str]) -> li
         severity = case.get("severity", DEFAULT_SEVERITY)
         if type(severity) is not int or severity not in (1, 2, 3, 4):
             problems.append(f"{case['id']}: severity must be 1, 2, 3, or 4")
+        if "result_check" in case and not (isinstance(case["result_check"], str) and case["result_check"].strip()):
+            problems.append(f"{case['id']}: result_check must be a command")
+        limit = case.get("max_tool_calls", MAX_TOOL_CALLS)
+        if type(limit) is not int or limit < 1:
+            problems.append(f"{case['id']}: max_tool_calls must be a whole number above 0")
 
     # Each case with a role agent has the agent file, and each program starts.
     for case in cases:
@@ -476,6 +514,7 @@ def main() -> int:
     choice.add_argument("--changed", action="store_true")
     choice.add_argument("--all", action="store_true")
     choice.add_argument("--case", action="append")
+    choice.add_argument("--holdout", action="store_true")
     parser.add_argument("--base", default="main")
     parser.add_argument("--runtime", action="append", choices=("claude", "codex"))
     parser.add_argument("--runs", type=int, default=1)

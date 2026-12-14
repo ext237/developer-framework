@@ -24,6 +24,10 @@ The `security-review` skill uses this format too.
 | **Minor** | Style or naming. The behavior is correct. Fix now or later. |
 | **Advisory** | An improvement that is not a defect, such as a faster version that a benchmark proves. The owner decides. It does not stop the merge. |
 
+## Lesson
+
+For each Blocking and Major finding, suggest the stage and the cause of the lesson, such as `Build / Ignored rule`. The `team-workflow` skill's `references/lessons.md` gives each value. Read the instructions that the author had: the REQ, the task file, and the skills. The agent that fixes the finding confirms the lesson.
+
 ## Result
 
 Give one result for the review:
@@ -59,8 +63,10 @@ Use this structure. Number the findings, so the author can reply with "F2: fixed
 **F1 (Blocking, Correctness)** `src/Export.php:42`: rule `php` security, input 3.
 The `limit` value goes to the query without a range check.
 **Fix:** Validate `limit` as an integer from 1 to 500. Reject other values.
+**Lesson:** Build / Ignored rule (suggested).
 
 **D1 (Major, Correctness)** `src/Export.php:88`: JAMES-001-R04 omits the empty-export result.
+**Lesson:** Specification / Missing rule (suggested).
 **A.** Return a header-only file. (Recommended: the importer needs the header.)
 **B.** Return HTTP 204 with no file.
 **C.** Show "No records to export."
