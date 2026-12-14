@@ -254,6 +254,22 @@ class CheckDiffTest(unittest.TestCase):
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(root)], capture_output=True, text=True, check=False)
         self.assertIn("FAIL CR16 leak.py:1", result.stdout)
 
+    def test_binary_file_in_the_change_does_not_stop_the_script(self) -> None:
+        if not shutil.which("git"):
+            self.skipTest("git is not installed")
+        root = Path(os.path.realpath(tempfile.mkdtemp()))
+        self.addCleanup(shutil.rmtree, root, True)
+        git = ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com"]
+        subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
+        subprocess.run(git + ["commit", "-q", "--allow-empty", "-m", "base"], check=True)
+        subprocess.run(git + ["checkout", "-q", "-b", "work"], check=True)
+        (root / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n" + bytes(range(256)) * 8)
+        subprocess.run(git + ["add", "."], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "work"], check=True)
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(root)], capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("0 failures", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

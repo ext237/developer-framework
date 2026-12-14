@@ -379,7 +379,9 @@ def read_diff(args: argparse.Namespace) -> str:
         command.append(base.stdout.strip())
     else:
         command.append(f"{args.base}...HEAD")
-    return subprocess.run(command, cwd=args.root, capture_output=True, text=True, check=True).stdout
+    # "--text" shows a file that .gitattributes marks as binary, so that a secret cannot hide in it. A real binary
+    # file, such as an image, then has bytes that are not UTF-8. Replace them, so the script does not stop.
+    return subprocess.run(command, cwd=args.root, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
 
 
 # Read the arguments, run the checks, and print the results.
