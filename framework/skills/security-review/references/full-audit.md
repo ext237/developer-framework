@@ -13,24 +13,27 @@ A full audit uses Cloudflare's `security-audit` skill as its engine (MIT license
 5. Keep the reports private. Never put them in a public issue or in the project's Git history. They list weaknesses that are not fixed.
 6. Do not use the skill's mode that runs the target code. It needs a sandbox that the operating system enforces. Use it only when the owner approves a sandbox.
 7. The skill's dependency check sends the names and versions of public packages to OSV and the package registries. Ask the owner before that step.
+8. An incremental audit reads only the code that changed. It can miss a weakness in code that the change did not touch: Cloudflare measured 2 misses in 69 findings. Tell the owner the date of the last full audit. The owner decides when to run a new one.
 
 ## Install the skill
 
-1. Use the commit that `tools.json` names. The owner approved that commit after a dependency review. Use the `dependencies` skill before you change it.
-2. Clone the repository, and check out that commit: `git clone https://github.com/cloudflare/security-audit-skill` then `git -C security-audit-skill checkout <commit>`.
-3. Copy `skills/security-audit` into the skills folder of the runtime, such as `~/.claude/skills/`. Use a copy, not a link. A link can mix two versions during an audit.
-4. Keep the skill outside the project folders. The framework folders ship with no project, and the audit skill is not a project file.
+1. The skill needs Node.js 18 or later and Git.
+2. Use the commit that `tools.json` names. The owner approved that commit after a dependency review. Use the `dependencies` skill before you change it.
+3. Clone the repository, and check out that commit: `git clone https://github.com/cloudflare/security-audit-skill` then `git -C security-audit-skill checkout <commit>`.
+4. Make an audit folder outside each project: `~/security-audit/`. Copy `skills/security-audit` into `~/security-audit/.claude/skills/`, and into `~/security-audit/.agents/skills/` for Codex. Use a copy, not a link. A link can mix two versions during an audit.
+5. Do not install the skill in `~/.claude/skills/` or in a project. Then its description loads in each session, and it competes with this skill.
+6. Put the local copy of the codebase in a subfolder of the audit folder. Start each audit session in the audit folder.
 
 ## Steps
 
 1. Confirm the codebase, the commit, the local copy, and the limit with the owner.
 2. Read the last audit report of the codebase, if one exists. The skill also reads the findings of its earlier runs.
 3. Run the skill: full audit mode for the first audit, and incremental mode after that. Give it an output folder outside the project.
-4. Map the verdicts of the skill to the statuses in [validation.md](validation.md):
-    - `confirmed` to Reported;
-    - `needs_validation` to Unconfirmed;
-    - `rejected` to Rejected, with its reason as the evidence.
-5. For each Reported finding, the `security` agent writes the proof test in the local copy. Then the `security-validator` checks it.
+4. Copy the results of the skill into the findings file of [validation.md](validation.md):
+    - `confirmed`: the `security` agent writes the proof test in the local copy. Then the finding is Reported, and the `security-validator` checks it.
+    - `needs_validation`: put it under **Ideas not proved**. When the `security` agent writes a proof test for it, it becomes Reported.
+    - `rejected`: put it in the report under **Rejected by the audit**, with the reason of the skill. It is not a finding. Give each one with Critical or High impact to the owner, who reads the reason.
+5. The validator rules apply to each Reported finding. Only the owner rejects a Blocking, Critical, or High finding.
 6. Record each open finding with the `defects` skill, in a private place.
 7. Write the report with the `security-review` report format. Include:
     - the threat summary of the skill's recon;

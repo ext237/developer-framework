@@ -1,16 +1,23 @@
 #!/bin/sh
 # Git pre-commit hook: warn when staged code changes have no matching document changes,
 # and when project files use the framework folders.
-# It does not block a commit. Set REPO_DOCS_STRICT=1 to block when the check finds a problem.
+# It does not block a commit. Set REPO_DOCS_STRICT=1 to block when a check finds a problem.
 
 # Where this project keeps the checker, and the documents it needs.
 CHECKER=".agents/skills/docs-repository/scripts/check_repo_docs.py"
 EXPECT=""
 
 # Warn when a project file is in, or names a path in, a framework folder. The shipped project does not have them.
+# Run only in a project that setup installed. Show the output only when the check finds a problem.
 FRAMEWORK_CHECKER=".agents/skills/code-review/scripts/check_framework_use.py"
-if command -v python3 >/dev/null 2>&1 && [ -f "$FRAMEWORK_CHECKER" ]; then
-    python3 -I "$FRAMEWORK_CHECKER" >&2 || echo "framework check: move or copy the files above into the project." >&2
+if command -v python3 >/dev/null 2>&1 && [ -f "$FRAMEWORK_CHECKER" ] && [ -f ".agents/setup.json" ]; then
+    if ! framework_output=$(python3 -I "$FRAMEWORK_CHECKER" 2>&1); then
+        echo "$framework_output" >&2
+        echo "framework check: copy each asset into the project, and remove each framework path from project files." >&2
+        if [ "${REPO_DOCS_STRICT:-0}" = "1" ]; then
+            exit 1
+        fi
+    fi
 fi
 
 # Skip with a note when Python or the checker is missing. A missing tool is not a pass.

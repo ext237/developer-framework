@@ -167,10 +167,26 @@ class CheckDiffTest(unittest.TestCase):
             ("config/app.yml", "api_key: \"" + "Zq7" * 6 + "\""),
             ("docs/setup.md", "-----BEGIN " + "PRIVATE KEY-----"),
         )
+        google = "AIza" + "B1" * 17 + "c"
+        mailgun = "key-" + "0f" * 16
+        aws = "AKIA" + "Q" * 16
+        fakes += (
+            ("web/map.html", '<script src="https://maps.example.com/api.js?key=' + google + '"></script>'),
+            ("src/mail.php", "<?php $mg = '" + mailgun + "'; ?>"),
+            ("web/app.js", "const url = `${base}/send?key=" + mailgun + "`;"),
+            ("src/aws.py", 'AWS = "' + aws + '"  # not an example'),
+            ("wp-config.php", "define( 'DB_PASSWORD', '" + "Zq7" * 6 + "' );"),
+            ("wp-config.php", "define( 'SECURE_AUTH_SALT', '" + "h4" * 12 + "' );"),
+        )
         for path, line in fakes:
             self.assert_finds(path, line, "CR16")
         self.assert_clean("src/settings.py", ['API_KEY = os.environ["MAILGUN_API_KEY"]', 'api_key = "your-api-key-here-from-mailgun"',
                                               'token: "${GITHUB_TOKEN}"', 'password = "' + "x" * 20 + '"'])
+
+    def test_gitleaks_allowlist_file_fails(self) -> None:
+        for path in (".gitleaks.toml", "config/.gitleaksignore"):
+            code, output = self.run_diff(file_diff(path, ["x"], status="added"))
+            self.assertIn(f"FAIL CR16 {path}:", output, path)
 
     def test_project_ignore_patterns_do_not_skip_secrets(self) -> None:
         root = Path(tempfile.mkdtemp())

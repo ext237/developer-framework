@@ -237,7 +237,8 @@ class HookTest(unittest.TestCase):
         edit = {"tool_name": "Write", "tool_input": {"file_path": "web/index.html"}}
         commands = ('grep "a|b" docs/project/patterns.md', "grep -E 'a|b' docs/project/patterns.md",
                     "grep -e a -e b docs/project/patterns.md", "sed -n 1,20p docs/project/patterns.md",
-                    "awk '{print}' docs/project/patterns.md")
+                    "awk '{print}' docs/project/patterns.md", "cat 2>&1 docs/project/patterns.md",
+                    "cat docs/project/patterns.md &>/dev/null")
         for number, command in enumerate(commands):
             agent = f"pipe{number}"
             self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": command}, "agent_id": agent})
@@ -247,7 +248,9 @@ class HookTest(unittest.TestCase):
         self.add_pattern_register()
         edit = {"tool_name": "Write", "tool_input": {"file_path": "web/index.html"}}
         for number, command in enumerate(("sed -i s/a/b/ docs/project/patterns.md", "sed -i.bak s/a/b/ docs/project/patterns.md",
-                                          "sed --in-place -e s/a/b/ docs/project/patterns.md", 'echo "x | y')):
+                                          "sed --in-place -e s/a/b/ docs/project/patterns.md", 'echo "x | y',
+                                          "sed -I s/a/b/ docs/project/patterns.md", "sed --in-pl s/a/b/ docs/project/patterns.md",
+                                          "awk -i inplace '{print}' docs/project/patterns.md")):
             agent = f"sed{number}"
             self.hook("after-read", {"tool_name": "Bash", "tool_input": {"command": command}, "agent_id": agent})
             self.assertEqual(self.hook("guard", {**edit, "agent_id": agent})[0], 2, command)

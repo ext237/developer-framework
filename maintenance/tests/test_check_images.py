@@ -76,11 +76,12 @@ class ImageCheckTest(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
         self.assertIn("Give one or more URLs", result.stderr)
 
-    # Node.js also finds packages in NODE_PATH and in the global folders below HOME. The test removes both,
-    # so that the result does not depend on the packages of this computer.
+    # Node.js also finds packages in NODE_PATH and in the global folders below HOME, or USERPROFILE on Windows.
+    # The test removes these, so that the result does not depend on the packages of this computer.
+    # On Windows, Node.js also looks in each parent folder of the temporary folder, such as the home folder.
     def test_missing_playwright_is_exit_2(self) -> None:
         env = {key: value for key, value in os.environ.items() if key != "NODE_PATH"}
-        env["HOME"] = str(self.site)
+        env["HOME"] = env["USERPROFILE"] = str(self.site)
         code, output = self.run_check(GOOD_IMAGE, folder=self.site, env=env)
         self.assertEqual(code, 2, output)
         self.assertIn("Playwright is not installed", output)

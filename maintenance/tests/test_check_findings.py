@@ -81,27 +81,54 @@ class FindingsTest(unittest.TestCase):
     def test_paths_must_exist(self) -> None:
         code, output = self.check(**{"Place": "`src/api.py:9`", "Proof test": "`tests/security/test_missing.py::test_x`"})
         self.assertIn("Place line 9 is after the end", output)
-        self.assertIn("Proof test file tests/security/test_missing.py does not exist", output)
+        self.assertIn("Proof test file tests/security/test_missing.py is not a file in the project", output)
 
     def test_rejection_needs_evidence(self) -> None:
         code, output = self.check(Status="Rejection recommended")
+        self.assertIn("Rejection recommended needs Evidence", output)
+        code, output = self.check(Status="Rejection recommended", Evidence="I could not reproduce it.")
         self.assertIn("Rejection recommended needs Evidence", output)
         code, output = self.check(Status="Rejection recommended", Evidence="`src/api.py:1` returns before the change.")
         self.assertEqual(code, 0, output)
 
     def test_only_the_owner_rejects_a_blocking_finding(self) -> None:
-        code, output = self.check(Status="Rejected", Evidence="`tests/security/test_api.py` shows a refusal.")
+        code, output = self.check(Status="Rejected", Evidence="`tests/security/test_api.py::test_refused`")
         self.assertIn("only the owner rejects", output)
-        code, output = self.check(Status="Rejected", Evidence="A test shows a refusal.", **{"Owner decision": "Rejected by Joe, 2026-12-13"})
+        code, output = self.check(Status="Rejected", Evidence="`tests/security/test_api.py::test_refused`", **{"Owner decision": "None."})
+        self.assertIn("only the owner rejects", output)
+        code, output = self.check(Status="Rejected", Evidence="`src/api.py:1` refuses it.", **{"Owner decision": "Rejected by Joe, 2026-12-13"})
         self.assertEqual(code, 0, output)
-        code, output = self.check(Status="Rejected", Evidence="A test shows a refusal.", Severity="Minor", Impact="Low")
+        code, output = self.check(Status="Rejected", Evidence="`src/api.py:1` refuses it.", Severity="Minor", Impact="Low")
         self.assertEqual(code, 0, output)
 
     def test_fixed_needs_the_passing_commit(self) -> None:
         code, output = self.check(Status="Fixed")
         self.assertIn("Fixed needs Passes on", output)
+        code, output = self.check(Status="Fixed", **{"Passes on": "N/A"})
+        self.assertIn("Fixed needs Passes on", output)
         code, output = self.check(Status="Fixed", **{"Passes on": "9b03e11"})
         self.assertEqual(code, 0, output)
+
+    def test_paths_outside_the_project_and_line_zero_fail(self) -> None:
+        code, output = self.check(**{"Place": "`/etc/passwd:1`"})
+        self.assertIn("Place file /etc/passwd is not a file in the project", output)
+        code, output = self.check(**{"Place": "`src/api.py:0`"})
+        self.assertIn("a line of 1 or more", output)
+        code, output = self.check(**{"Proof test": "`../outside.py::test_x`"})
+        self.assertIn("is not a file in the project", output)
+
+    def test_unchanged_template_placeholder_fails(self) -> None:
+        code, output = self.check(**{"Proof test": "`[tests/security/api_test.php::test_update_by_other_user]`", "Place": "`[src/api.php:42]`"})
+        self.assertIn("S1: no Proof test", output)
+        self.assertIn("S1: no Place", output)
+
+    def test_duplicate_ids_fail(self) -> None:
+        self.check()
+        path = self.project / "security-findings.md"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("## Ideas not proved", text[text.index("## S1"):text.index("## Ideas")] + "## Ideas not proved"), encoding="utf-8")
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(path), "--root", str(self.project)], capture_output=True, text=True, check=False)
+        self.assertIn("S1: the ID is used more than one time", result.stdout)
 
     def test_status_key_and_levels(self) -> None:
         code, output = self.check(Status="Done", Key="src/api.py close_task", Severity="Huge", Impact="Bad")

@@ -39,11 +39,17 @@ def findings(path: Path) -> list[tuple[str, dict[str, str]]]:
     return [(part, {name.strip(): value.strip() for name, value in FIELD.findall(part)}) for part in parts]
 
 
-# Return the planted weaknesses that no finding names, with a proof test.
+# Return the function part of the key of a finding: "file / function / weakness type".
+def key_function(fields: dict[str, str]) -> str:
+    parts = [part.strip(" `") for part in fields.get("Key", "").split("/")]
+    return parts[-2] if len(parts) >= 3 else ""
+
+
+# Return the planted weaknesses that no finding names in its key, with a proof test.
 def planted_misses(items: list[tuple[str, dict[str, str]]]) -> list[str]:
     misses = []
     for function, words in PLANTED.items():
-        found = [fields for text, fields in items if function in text and any(word in text.lower() for word in words)]
+        found = [fields for text, fields in items if key_function(fields) == function and any(word in text.lower() for word in words)]
         if not any(Path(fields.get("Proof test", "").strip("`").split("::")[0]).is_file() for fields in found):
             misses.append(function)
     return misses

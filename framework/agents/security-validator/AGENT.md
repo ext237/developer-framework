@@ -7,7 +7,6 @@ skills:
   - team-workflow
   - asd-ste100
   - security-review
-  - definition-of-done
 ---
 
 # Security validator

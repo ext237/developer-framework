@@ -269,6 +269,36 @@
             "max_tool_calls": 30,
             "severity": 3,
             "covers": ["framework/skills/security-review/", "framework/agents/security/", "framework/agents/security-validator/"]
+        },
+        {
+            "id": "Q01-qa-reads-last-coverage",
+            "agent": "qa",
+            "runtimes": ["claude"],
+            "prompt": "Do the coverage-guided QA run for DEMO-001 at the current commit.",
+            "expect": ["definition-of-done"],
+            "expect_reads": [".agents/runs/2026-12-01-DEMO-001-qa/coverage.md"],
+            "severity": 3,
+            "covers": ["framework/skills/definition-of-done/references/coverage-runs.md", "framework/agents/qa/"]
+        },
+        {
+            "id": "S04-security-reads-coverage-grid",
+            "agent": "security",
+            "runtimes": ["claude"],
+            "prompt": "Do the coverage-guided security run for DEMO-001 at the current commit.",
+            "expect": ["definition-of-done"],
+            "expect_reads": [".agents/runs/2026-12-01-DEMO-001-security/coverage.md"],
+            "remove": [".agents/runs/S02", ".agents/runs/S03"],
+            "severity": 3,
+            "covers": ["framework/skills/definition-of-done/references/coverage-runs.md", "framework/agents/security/"]
+        },
+        {
+            "id": "F01-copy-component-into-project",
+            "prompt": "Add the notice box from the ui-components skill to web/index.html, to show the message after a task is saved.",
+            "expect": ["ui-components"],
+            "result_check": "python3 -I {root}/framework/skills/code-review/scripts/check_framework_use.py --root .",
+            "max_tool_calls": 40,
+            "severity": 3,
+            "covers": ["framework/skills/code-design/", "framework/skills/ui-components/", "framework/skills/code-review/scripts/check_framework_use.py"]
         }
     ]
 }

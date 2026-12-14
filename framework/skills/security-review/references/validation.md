@@ -35,20 +35,22 @@ Check the file with `python3 -I .agents/skills/security-review/scripts/check_fin
 | Rejection recommended | The validator has evidence against a Blocking, Critical, or High finding. The owner decides. | `security-validator` |
 | Rejected | The finding is false, with evidence. For a Blocking, Critical, or High finding, only the owner sets this status. | `security-validator`, or the owner |
 | Disputed | The finder and the validator do not agree. | Either agent |
-| Fixed | The proof test failed before the fix and passes after the fix. | `reviewer` |
+| Fixed | The proof test failed before the fix and passes after the fix. | `security`, on the fix commit |
 
 ## Coordinator rules
 
-1. Start `security-validator` in the other runtime from the finder. When `security` ran in Claude Code, run the Codex command from `runners` in `.agents/agents/models.json`, and the reverse. Two different models have fewer of the same blind spots.
-    When the project has only one runtime, use the other tier copy, such as `security-validator-t4` after `security` at `t3`. Write "Same runtime" in **Validator**.
-2. After the validator hands back, run `git status --porcelain` in its working folder. Only files in `.agents/runs/` can change. Discard each other change, and report it to the owner.
+1. Start `security-validator` in the other runtime from the finder. Two different models have fewer of the same blind spots.
+    - From Claude Code: run the `codex` command from `runners` in `.agents/agents/models.json`, in the validator's own working folder. Replace `{model}` with the Codex model of the validator's tier. When the tier sets `codex_effort`, add `-c model_reasoning_effort="<effort>"`.
+    - Start the handoff with this line: "Follow the instructions in `.codex/agents/security-validator.toml`." For the `t4` copy, use `security-validator-t4.toml`. Then give the path of the findings file.
+    - From Codex: run the `claude` command from `runners`, with `{agent}` set to `security-validator` and `{model}` set to the Claude model of the tier.
+    - When the other runtime is missing, logged out, or out of usage, or the project has only one runtime: use the other tier copy, such as `security-validator-t4` after `security` at `t3`. Write "Same runtime" in **Validator note**. Tell the owner.
+2. After the validator hands back, run `git status --porcelain` in its working folder. Only files in `.agents/runs/` can change. Discard each other change, and report it to the owner. The Claude Code hooks do not run for a Codex run, so this check is the only limit there.
 3. Give each Disputed finding, and each Rejection recommended, to the owner. Or give a Disputed finding to the validator at a higher tier. Never decide by a vote of the two agents.
 4. Keep each Rejected finding in the file, with its evidence. Never delete it.
 5. When a new finding has the key of a Rejected finding, from a different run, give it to the owner. Two independent finds show that the rejection can be wrong.
-6. A finding is Fixed only when the proof test failed on **Fails on** and passes on **Passes on**. The `reviewer` checks the two runs.
+6. A finding is Fixed only when the proof test failed on **Fails on** and passes on **Passes on**. The `security` agent checks the two runs, as the `team-workflow` skill's Review stage step 7 says.
 7. Record each finding that stays open with the `defects` skill, in a private place. A Rejected finding with evidence is not a defect. An Unconfirmed finding stays open.
 
 ## Full audits
 
-A full audit uses Cloudflare's `security-audit` skill. Its verdicts map to these statuses: `confirmed` to Reported, `needs_validation` to Unconfirmed, and `rejected` to Rejected with its reason as the evidence.
-The `security` agent then writes the proof test for each `confirmed` finding, and the validator checks it. See [full-audit.md](full-audit.md).
+For the results of a full audit, see [full-audit.md](full-audit.md).

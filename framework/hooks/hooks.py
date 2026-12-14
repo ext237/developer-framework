@@ -79,7 +79,7 @@ OPTION_VALUES = {
     "egrep": ("-e", "-f", "-m", "-A", "-B", "-C", "--regexp", "--file"),
     "rg": ("-e", "-f", "-m", "-A", "-B", "-C", "-g", "-t", "-T", "--regexp", "--file", "--glob", "--type"),
     "sed": ("-e", "-f", "-l", "--expression", "--file"),
-    "awk": ("-f", "-v", "-F", "--file"),
+    "awk": ("-f", "-v", "-F", "-i", "--file", "--include"),
 }
 OUTPUT_LINES = 40
 
@@ -300,6 +300,10 @@ def record_reads(project: Path, event: dict, found: list[str]) -> None:
 def command_segments(command: str) -> list[list[str]]:
     """Splits on "&&", "||", ";", "|", "&", and a new line. A "|" inside quotes stays in its word.
     A line with a quote that does not close gives no segments."""
+    # Remove each copy of one output to another, such as "2>&1". Make "&>" and ">&" a plain redirect, so that
+    # the "&" does not split the command.
+    command = re.sub(r"\d*>&(\d+|-)", " ", command)
+    command = re.sub(r"&>|>&", ">", command)
     lexer = shlex.shlex(command.replace("\n", " ; "), posix=True, punctuation_chars=";&|")
     lexer.whitespace_split = True
     segments: list[list[str]] = [[]]
@@ -314,12 +318,18 @@ def command_segments(command: str) -> list[list[str]]:
     return [words for words in segments if words]
 
 
-# Return True when a "sed" command changes its files in place. An in-place edit is not a read.
-def sed_in_place(words: list[str]) -> bool:
+# Return True when a "sed" or "awk" command changes its files in place. An in-place edit is not a read.
+def edits_in_place(program: str, words: list[str]) -> bool:
+    """sed: -i, -I (BSD), -i.bak, a short option group with i, and --in-place or a short form of it, such as --in.
+    awk: -i inplace, as gawk uses it."""
+    if program == "awk":
+        return any(word == "-i" and following in ("inplace", "inplace.awk") or word.startswith("--include=inplace")
+                   for word, following in zip(words, words[1:] + [""]))
     for word in words[1:]:
-        if word == "--" or not word.startswith("-"):
-            continue
-        if word.startswith("--in-place") or (not word.startswith("--") and "i" in word[1:]):
+        option = word.split("=")[0]
+        if word.startswith("--") and len(option) >= 3 and "--in-place".startswith(option):
+            return True
+        if word.startswith("-") and not word.startswith("--") and ("i" in word[1:] or "I" in word[1:]):
             return True
     return False
 
@@ -333,12 +343,12 @@ def read_operands(program: str, words: list[str]) -> list[str]:
     for word in words:
         if skip_next:
             skip_next = False
-        elif word in (">", ">>", "<", "<<", "2>", "&>"):
+        elif word in (">", ">>", "<", "<<", "2>"):
             skip_next = True
         elif word in takes_value:
             skip_next = True
             script_given = script_given or word in SCRIPT_OPTIONS
-        elif not word.startswith(("-", ">", "<", "2>", "&>")):
+        elif not word.startswith(("-", ">", "<", "2>")):
             operands.append(word)
     if program in SCRIPT_PROGRAMS and operands and not script_given:
         operands = operands[1:]
@@ -347,7 +357,7 @@ def read_operands(program: str, words: list[str]) -> list[str]:
 
 # Return the project files that a Bash command reads with a read program, such as "cat" or "grep".
 def files_read_by_command(project: Path, command: str, cwd: str) -> set[str]:
-    """Follows "cd" in the same command. "sed -i" changes the file, so it is not a read."""
+    """Follows "cd" in the same command. "sed -i" and "awk -i inplace" change the file, so they are not reads."""
     found: set[str] = set()
     folder = cwd or str(project)
     for words in command_segments(command):
@@ -358,7 +368,7 @@ def files_read_by_command(project: Path, command: str, cwd: str) -> set[str]:
         program = os.path.basename(words[0])
         if program == "cd" and len(words) > 1:
             folder = os.path.join(folder, os.path.expanduser(words[1]))
-        elif program in READ_PROGRAMS and not (program == "sed" and sed_in_place(words)):
+        elif program in READ_PROGRAMS and not (program in ("sed", "awk") and edits_in_place(program, words)):
             paths = (project_path(project, operand, folder) for operand in read_operands(program, words[1:]))
             found.update(path for path in paths if path is not None)
     return found

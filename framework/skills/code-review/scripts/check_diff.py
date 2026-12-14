@@ -110,15 +110,30 @@ GENERATED_NAMES = ("*.log", "*.pyc", ".DS_Store", "Thumbs.db", "*.min.js", "*.mi
 
 CATCH_ALL_NAMES = {"utils", "util", "helpers", "helper", "common", "misc"}
 
-# Secrets: API keys, tokens, and private keys. Gitleaks is the full scan. This is a fast first check.
-SECRET = re.compile(
+# Secrets: API keys, tokens, and private keys. Gitleaks is the full scan. This is a first check only.
+# A key with a fixed prefix is always a secret. A value after a name such as "api_key =" is a secret, unless the
+# value itself is a placeholder. The rest of the line never turns off the check.
+FIXED_SECRET = re.compile(
     r"\bAKIA[0-9A-Z]{16}\b|\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{22,}"
     r"|\bxox[baprs]-[A-Za-z0-9-]{10,}|\b[sr]k_live_[A-Za-z0-9]{16,}|\bAIza[0-9A-Za-z_-]{35}"
     r"|\bsk-(proj-|ant-)?[A-Za-z0-9_-]{32,}|\bkey-[0-9a-f]{32}\b|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----"
-    r"|(api[_-]?key|secret|token|passw(or)?d)[\"']?\s*[:=]\s*[\"'][^\"'\s]{16,}[\"']",
+)
+NAMED_SECRET = re.compile(
+    r"(api[_-]?key|secret|token|passw(or)?d|auth_key|salt)[\"']?\s*(=>|[:=,])\s*[\"']([^\"'\s]{16,})[\"']",
     re.IGNORECASE,
 )
-PLACEHOLDER = re.compile(r"example|placeholder|your[_-]|x{6}|changeme|<[^>]*>|\$\{|\{\{|\*{4}", re.IGNORECASE)
+PLACEHOLDER = re.compile(r"^(.*example.*|.*placeholder.*|your[_-].*|.*x{6}.*|changeme.*|<[^>]*>|\$\{.*\}|\{\{.*\}\}|\*{4}.*)$",
+                         re.IGNORECASE)
+# A change must not add a Gitleaks allowlist or ignore file. It would turn off the scan for the change.
+SECRET_SCAN_FILES = (".gitleaks.toml", ".gitleaksignore")
+
+
+# Return True when the line has a secret: a key with a fixed prefix, or a named value that is not a placeholder.
+def has_secret(text: str) -> bool:
+    if FIXED_SECRET.search(text):
+        return True
+    return any(not PLACEHOLDER.match(match.group(4)) for match in NAMED_SECRET.finditer(text))
+
 
 # The framework folders. A project that ships does not include them. Keep the same as check_framework_use.py.
 FRAMEWORK_PATH = re.compile(r"(?<![\w.])\.(agents|claude|codex)/(skills|agents|hooks)\b")
@@ -314,8 +329,10 @@ def check_lines(change: FileChange, results: list[Result], installed: bool) -> N
 
 # Check only for secrets. The ignore patterns of a project cannot turn off this check.
 def check_secrets(change: FileChange, results: list[Result]) -> None:
+    if PurePosixPath(change.path).name in SECRET_SCAN_FILES and change.status != "deleted":
+        results.append(Result("FAIL", "CR16", change.path, "Gitleaks allowlist or ignore file. Nobody can turn off the secret scan."))
     for number, text in change.added:
-        if SECRET.search(text) and not PLACEHOLDER.search(text):
+        if has_secret(text):
             results.append(Result("FAIL", "CR16", f"{change.path}:{number}", "Secret, such as an API key. Remove it, and tell the owner to rotate it."))
 
 

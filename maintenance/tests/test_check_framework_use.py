@@ -43,7 +43,8 @@ class FrameworkUseTest(unittest.TestCase):
             self.write(path, "framework file\n")
         self.write(".claude/agents/developer.md", "built\n")
         self.write(".claude/agents/developer-t1.md", "built\n")
-        record = {"answers": {"runtimes": ["claude"]}, "installed": {"files": {path: "x" for path in INSTALLED}}}
+        self.write(".agents/agents/models.json", json.dumps({"tiers": {"t1": {}, "t2": {}}}))
+        record = {"answers": {"runtimes": ["claude"]}, "installed": {"files": {path: "x" for path in INSTALLED + (".agents/agents/models.json",)}}}
         self.write(".agents/setup.json", json.dumps(record))
         self.write("web/notice.css", "/* Copied from the ui-components skill. */\n.notice { color: red; }\n")
 
@@ -75,6 +76,25 @@ class FrameworkUseTest(unittest.TestCase):
         self.assertIn("FAIL FU01 .agents/skills/ui-components/assets/notice/my-page.js", output)
         self.assertIn("FAIL FU01 .claude/agents/invoice-helper.md", output)
         self.assertNotIn("developer-t1.md", output)
+
+    def test_agent_folders_hold_only_built_agent_files(self) -> None:
+        for path in (".claude/agents/developer.js", ".codex/agents/developer-t9.toml", ".claude/agents/sub/developer.md",
+                     ".codex/agents/developer.md"):
+            self.write(path, "x\n")
+        self.write(".codex/agents/developer-t2.toml", "built\n")
+        code, output = self.check()
+        for path in (".claude/agents/developer.js", ".codex/agents/developer-t9.toml", ".claude/agents/sub/developer.md",
+                     ".codex/agents/developer.md"):
+            self.assertIn(f"FAIL FU01 {path}", output, path)
+        self.assertNotIn("developer-t2.toml", output)
+
+    def test_package_folders_are_not_read(self) -> None:
+        if not shutil.which("git"):
+            self.skipTest("git is not installed")
+        subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)
+        self.write("vendor/lib/readme.txt", "See .agents/skills/x.\n")
+        code, output = self.check()
+        self.assertEqual(code, 0, output)
 
     def test_project_file_that_names_a_framework_path(self) -> None:
         self.write("web/app.js", "import { notice } from '../.agents/skills/ui-components/assets/notice/notice.js';\n")

@@ -77,6 +77,32 @@ jobs:
             # Install from the lock file, then run the project's checks.
             - run: <install command from the dependencies skill>
             - run: <check commands from AGENTS.md>
+
+    secrets:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@<40-character-sha> # v<version>
+              with:
+                  persist-credentials: false
+                  fetch-depth: 0
+            # Install the pinned Gitleaks release, and check its SHA-256 from the release's checksums file.
+            - env:
+                  VERSION: <gitleaks version>
+                  SHA256: <sha-256 of the linux_x64 archive>
+              run: |
+                  curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+                  echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+                  tar -xzf gitleaks.tar.gz gitleaks
+            # Run the secret scan command of the team-workflow skill's references/ci.md, in RUNNER_TEMP.
+            - env:
+                  BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+              run: |
+                  mkdir -p "${RUNNER_TEMP}/gitleaks-ignore"
+                  printf '[extend]\nuseDefault = true\n' > "${RUNNER_TEMP}/gitleaks.toml"
+                  ./gitleaks git --redact --ignore-gitleaks-allow --config "${RUNNER_TEMP}/gitleaks.toml" \
+                      --gitleaks-ignore-path "${RUNNER_TEMP}/gitleaks-ignore" --log-opts="${BASE_SHA}..${HEAD_SHA}" .
 ```
 
 Replace each value in angle brackets. Get each action version and SHA with the `dependencies` skill.

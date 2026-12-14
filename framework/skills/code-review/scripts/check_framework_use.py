@@ -40,10 +40,10 @@ MAX_BYTES = 1_000_000
 # The framework folders. Keep the same as check_diff.py.
 FRAMEWORK_PATH = re.compile(r"(?<![\w.])\.(agents|claude|codex)/(skills|agents|hooks)\b")
 SKILL_FOLDERS = (".agents/skills", ".claude/skills", ".claude/hooks")
-AGENT_FOLDERS = (".claude/agents", ".codex/agents")
+AGENT_FOLDERS = {".claude/agents": ".md", ".codex/agents": ".toml"}
+MODELS = ".agents/agents/models.json"
 SOURCE_AGENTS = ".agents/agents"
 HOOK_STATE = ".claude/hooks/state"
-TIER_SUFFIX = re.compile(r"-t\d+$")
 
 # Files that can name a framework path: the framework files, and the tool settings that do not ship.
 REFERENCE_ALLOWED = (
@@ -77,18 +77,29 @@ def files_below(root: Path, folder: str) -> list[str]:
                   if path.is_file() and not SKIP_FOLDERS.intersection(path.relative_to(root).parts))
 
 
+# Return the names of the agent files that the agent builder can write: each role, and each tier copy of a role.
+def built_agent_names(root: Path) -> set[str]:
+    source = root / SOURCE_AGENTS
+    roles = {path.name for path in source.iterdir() if (path / "AGENT.md").is_file()} if source.is_dir() else set()
+    try:
+        tiers = set(json.loads((root / MODELS).read_text(encoding="utf-8")).get("tiers", {}))
+    except (OSError, ValueError, AttributeError):
+        tiers = set()
+    return roles | {f"{role}-{tier}" for role in roles for tier in tiers}
+
+
 # FU01: return each file in a framework folder that setup did not install or build.
 def unknown_framework_files(root: Path, installed: set[str]) -> list[str]:
-    """Setup copies the skills and the hooks, and records each file. The agent builder writes the agent files
-    from the sources in .agents/agents/, so an agent file is correct when its role has a source folder."""
+    """Setup copies the skills and the hooks, and records each file. The agent builder writes one file for each
+    role and tier copy, directly in the agent folder, with the file type of the runtime."""
     found = [path for folder in SKILL_FOLDERS for path in files_below(root, folder)
              if path not in installed and not path.startswith(HOOK_STATE + "/")]
     found += [path for path in files_below(root, SOURCE_AGENTS) if path not in installed]
-    roles = {path.name for path in (root / SOURCE_AGENTS).iterdir() if path.is_dir()} if (root / SOURCE_AGENTS).is_dir() else set()
-    for folder in AGENT_FOLDERS:
+    names = built_agent_names(root)
+    for folder, suffix in AGENT_FOLDERS.items():
         for path in files_below(root, folder):
-            stem = TIER_SUFFIX.sub("", PurePosixPath(path).stem)
-            if stem not in roles:
+            relative = PurePosixPath(path)
+            if relative.parent.as_posix() != folder or relative.suffix != suffix or relative.stem not in names:
                 found.append(path)
     return found
 
@@ -102,7 +113,8 @@ def project_files(root: Path) -> list[str]:
     except (OSError, subprocess.CalledProcessError):
         listed = [path.relative_to(root).as_posix() for path in root.rglob("*")
                   if path.is_file() and not SKIP_FOLDERS.intersection(path.relative_to(root).parts)]
-    return sorted(path for path in listed if (root / path).is_file())
+    return sorted(path for path in listed
+                  if (root / path).is_file() and not SKIP_FOLDERS.intersection(PurePosixPath(path).parts))
 
 
 # FU02: return each line of a project file that names a path in a framework folder.
@@ -111,7 +123,11 @@ def framework_references(root: Path, paths: list[str]) -> list[tuple[str, int, s
     for path in paths:
         if path_matches(path, REFERENCE_ALLOWED):
             continue
-        data = (root / path).read_bytes()[:MAX_BYTES]
+        try:
+            with open(root / path, "rb") as file:
+                data = file.read(MAX_BYTES)
+        except OSError:
+            continue
         if b"\0" in data:
             continue
         for number, line in enumerate(data.decode("utf-8", errors="replace").splitlines(), start=1):

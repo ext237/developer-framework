@@ -70,7 +70,14 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks
 
       - name: Scan the new commits for secrets
+        # The scanned code cannot turn off the scan: the job ignores "gitleaks:allow" comments, and it uses a
+        # config file and an ignore folder outside the checkout, not .gitleaks.toml or .gitleaksignore.
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: ./gitleaks git --redact --no-banner --log-opts="${BASE_SHA}..${HEAD_SHA}" .
+        run: |
+          mkdir -p "${RUNNER_TEMP}/gitleaks-ignore"
+          printf '[extend]\nuseDefault = true\n' > "${RUNNER_TEMP}/gitleaks.toml"
+          ./gitleaks git --redact --no-banner --ignore-gitleaks-allow \
+            --config "${RUNNER_TEMP}/gitleaks.toml" --gitleaks-ignore-path "${RUNNER_TEMP}/gitleaks-ignore" \
+            --log-opts="${BASE_SHA}..${HEAD_SHA}" .
