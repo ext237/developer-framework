@@ -12,6 +12,8 @@
 | Before a release | The full automated set, and the manual checks in the release plan |
 | After the final commit changes | The checks that the new commit affects, again |
 
+Start with the tests of the review scope: the changed code, the code that calls it, and the code that it calls. The `code-review` skill's procedure step 1 finds the scope. Run the full set only where this file says so.
+
 ## Make the set larger for risky changes
 
 Run more than the tests of the changed code when the change touches one of these:

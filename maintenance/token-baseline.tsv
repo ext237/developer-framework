@@ -56,7 +56,7 @@ order	file	bytes
 3-skill-body	framework/skills/code-design/SKILL.md	13706
 3-frontmatter	code-design:frontmatter	647
 2-description	code-review:description	330
-3-skill-body	framework/skills/code-review/SKILL.md	4168
+3-skill-body	framework/skills/code-review/SKILL.md	4460
 3-frontmatter	code-review:frontmatter	601
 4-on-demand	framework/skills/code-review/references/diff-checks.md	4660
 4-on-demand	framework/skills/code-review/references/findings.md	3527
@@ -101,7 +101,7 @@ order	file	bytes
 4-on-demand	framework/skills/definition-of-done/references/coverage-runs.md	3501
 4-on-demand	framework/skills/definition-of-done/references/release.md	1993
 4-on-demand	framework/skills/definition-of-done/references/test-records.md	5436
-4-on-demand	framework/skills/definition-of-done/references/test-scope.md	1626
+4-on-demand	framework/skills/definition-of-done/references/test-scope.md	1846
 2-description	dependencies:description	434
 3-skill-body	framework/skills/dependencies/SKILL.md	4788
 3-frontmatter	dependencies:frontmatter	706

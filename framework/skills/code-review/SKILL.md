@@ -26,6 +26,7 @@ metadata:
 ## Procedure
 
 1. Get the diff: `git diff <base>...HEAD`, or the pull request. List the changed files.
+    Then find the review scope: the changed functions, the code that calls them, and the code that they call. Search for each changed name, such as `grep -rn "save_task(" src/`. Review the diff and this code only. Read other code only when a finding needs it. Record the scope in the report.
 2. Find the feature documents. Read the REQ, if the change has one. Note the requirement IDs.
 3. Find the technology skills for the changed files. Use the most specific skill first, such as `wordpress` before `php`.
 4. Read each skill's `references/review.md` and the "Security review checks" section of its `references/security.md`. When the change touches data, requests, jobs, errors, or logs, also read the `performance` and `logging` skills' `references/review.md`.
