@@ -38,6 +38,7 @@ A full audit uses Cloudflare's `security-audit` skill as its engine (MIT license
 7. Write the report with the `security-review` report format. Include:
     - the threat summary of the skill's recon;
     - the findings, with their statuses;
+    - the **Rejected by the audit** list;
     - the coverage record;
     - the **Not tested** list. Put the third-party library code in it: the skill does not read it.
 8. Resume an audit that stopped at its limit from its output folder. Do not start it again.

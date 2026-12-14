@@ -177,6 +177,7 @@ class CheckDiffTest(unittest.TestCase):
             ("src/aws.py", 'AWS = "' + aws + '"  # not an example'),
             ("wp-config.php", "define( 'DB_PASSWORD', '" + "Zq7" * 6 + "' );"),
             ("wp-config.php", "define( 'SECURE_AUTH_SALT', '" + "h4" * 12 + "' );"),
+            ("src/config.php", "$config['api_key'] => '" + "Zq7" * 6 + "',"),
         )
         for path, line in fakes:
             self.assert_finds(path, line, "CR16")

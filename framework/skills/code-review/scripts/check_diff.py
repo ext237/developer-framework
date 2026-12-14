@@ -119,7 +119,7 @@ FIXED_SECRET = re.compile(
     r"|\bsk-(proj-|ant-)?[A-Za-z0-9_-]{32,}|\bkey-[0-9a-f]{32}\b|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----"
 )
 NAMED_SECRET = re.compile(
-    r"(api[_-]?key|secret|token|passw(or)?d|auth_key|salt)[\"']?\s*(=>|[:=,])\s*[\"']([^\"'\s]{16,})[\"']",
+    r"(api[_-]?key|secret|token|passw(or)?d|auth_key|salt)[\"']?\]?\s*(=>|[:=,])\s*[\"']([^\"'\s]{16,})[\"']",
     re.IGNORECASE,
 )
 PLACEHOLDER = re.compile(r"^(.*example.*|.*placeholder.*|your[_-].*|.*x{6}.*|changeme.*|<[^>]*>|\$\{.*\}|\{\{.*\}\}|\*{4}.*)$",

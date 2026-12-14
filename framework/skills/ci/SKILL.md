@@ -99,6 +99,9 @@ jobs:
                   BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
                   HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
               run: |
+                  if find . -path ./.git -prune -o \( -name .gitleaksignore -o -name .gitleaks.toml \) -print | grep -q .; then
+                      echo "Remove .gitleaksignore and .gitleaks.toml." >&2; exit 1
+                  fi
                   mkdir -p "${RUNNER_TEMP}/gitleaks-ignore"
                   printf '[extend]\nuseDefault = true\n' > "${RUNNER_TEMP}/gitleaks.toml"
                   ./gitleaks git --redact --ignore-gitleaks-allow --config "${RUNNER_TEMP}/gitleaks.toml" \
