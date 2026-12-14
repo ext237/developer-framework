@@ -99,13 +99,13 @@ jobs:
                   BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
                   HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
               run: |
-                  if find . -path ./.git -prune -o \( -name .gitleaksignore -o -name .gitleaks.toml \) -print | grep -q .; then
+                  if find . -path ./.git -prune -o \( -iname .gitleaksignore -o -iname .gitleaks.toml \) -print | grep -q .; then
                       echo "Remove .gitleaksignore and .gitleaks.toml." >&2; exit 1
                   fi
                   mkdir -p "${RUNNER_TEMP}/gitleaks-ignore"
                   printf '[extend]\nuseDefault = true\n' > "${RUNNER_TEMP}/gitleaks.toml"
                   ./gitleaks git --redact --ignore-gitleaks-allow --config "${RUNNER_TEMP}/gitleaks.toml" \
-                      --gitleaks-ignore-path "${RUNNER_TEMP}/gitleaks-ignore" --log-opts="${BASE_SHA}..${HEAD_SHA}" .
+                      --gitleaks-ignore-path "${RUNNER_TEMP}/gitleaks-ignore" --log-opts="--text ${BASE_SHA}..${HEAD_SHA}" .
 ```
 
 Replace each value in angle brackets. Get each action version and SHA with the `dependencies` skill.

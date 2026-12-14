@@ -24,15 +24,16 @@ Run each check that the change affects. Use the commands from the skills and fro
 
 ## The secret scan
 
-Use these commands, locally and in CI. The scanned code cannot turn off the scan. The commands ignore `gitleaks:allow` comments, and use a config file outside the project. Gitleaks also reads `.gitleaksignore` in the project, so the commands fail when the project has that file or a `.gitleaks.toml`.
+Use these commands, locally and in CI. The scanned code cannot turn off the scan. The commands ignore `gitleaks:allow` comments, and use a config file outside the project. Gitleaks also reads `.gitleaksignore` in the project, so the commands fail when the project has that file or a `.gitleaks.toml`. `--text` shows each file as text, also when `.gitattributes` marks it as binary.
+Run the commands as a script, such as `sh secret-scan.sh`, not in an open terminal: `exit 1` closes the terminal.
 
 ```sh
-if find . -path ./.git -prune -o \( -name .gitleaksignore -o -name .gitleaks.toml \) -print | grep -q .; then
+if find . -path ./.git -prune -o \( -iname .gitleaksignore -o -iname .gitleaks.toml \) -print | grep -q .; then
     echo "Remove .gitleaksignore and .gitleaks.toml. Nobody can turn off the secret scan." >&2; exit 1
 fi
 scan=$(mktemp -d) && mkdir "$scan/ignore" && printf '[extend]\nuseDefault = true\n' > "$scan/gitleaks.toml"
 gitleaks git --redact --ignore-gitleaks-allow --config "$scan/gitleaks.toml" \
-  --gitleaks-ignore-path "$scan/ignore" --log-opts="<base branch>..HEAD" .
+  --gitleaks-ignore-path "$scan/ignore" --log-opts="--text <base branch>..HEAD" .
 ```
 
 ## Read the results

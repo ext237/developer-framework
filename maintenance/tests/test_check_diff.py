@@ -237,6 +237,23 @@ class CheckDiffTest(unittest.TestCase):
                                 capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2)
 
+    # A ".gitattributes" line with "-diff" shows a file as binary in "git diff". The checker must still read it.
+    def test_secret_in_a_file_marked_binary_is_found(self) -> None:
+        if not shutil.which("git"):
+            self.skipTest("git is not installed")
+        root = Path(os.path.realpath(tempfile.mkdtemp()))
+        self.addCleanup(shutil.rmtree, root, True)
+        git = ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com"]
+        subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
+        subprocess.run(git + ["commit", "-q", "--allow-empty", "-m", "base"], check=True)
+        subprocess.run(git + ["checkout", "-q", "-b", "work"], check=True)
+        (root / ".gitattributes").write_text("*.py -diff\n", encoding="utf-8")
+        (root / "leak.py").write_text('TOKEN = "' + "ghp_" + "a1" * 18 + '"\n', encoding="utf-8")
+        subprocess.run(git + ["add", "."], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "work"], check=True)
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(root)], capture_output=True, text=True, check=False)
+        self.assertIn("FAIL CR16 leak.py:1", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

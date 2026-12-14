@@ -373,7 +373,7 @@ def read_diff(args: argparse.Namespace) -> str:
         return sys.stdin.read()
     if args.diff:
         return Path(args.diff).read_text(encoding="utf-8")
-    command = ["git", "-c", "core.quotePath=false", "diff", "--no-color", "--no-ext-diff", "--unified=0", "--find-renames"]
+    command = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-color", "--no-ext-diff", "--unified=0", "--find-renames"]
     if args.worktree:
         base = subprocess.run(["git", "merge-base", args.base, "HEAD"], cwd=args.root, capture_output=True, text=True, check=True)
         command.append(base.stdout.strip())

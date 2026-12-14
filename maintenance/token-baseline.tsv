@@ -37,7 +37,7 @@ order	file	bytes
 4-on-demand	framework/skills/brand/references/social.md	1610
 4-on-demand	framework/skills/brand/references/web.md	3009
 2-description	ci:description	456
-3-skill-body	framework/skills/ci/SKILL.md	6564
+3-skill-body	framework/skills/ci/SKILL.md	6573
 3-frontmatter	ci:frontmatter	718
 4-on-demand	framework/skills/ci/assets/ai-review-instructions-template.md	2585
 4-on-demand	framework/skills/ci/references/ai-review.md	8893
@@ -402,7 +402,7 @@ order	file	bytes
 4-on-demand	framework/skills/team-workflow/assets/findings-template.md	1807
 4-on-demand	framework/skills/team-workflow/assets/handoff-template.md	1989
 4-on-demand	framework/skills/team-workflow/assets/lessons-template.md	1155
-4-on-demand	framework/skills/team-workflow/references/ci.md	2872
+4-on-demand	framework/skills/team-workflow/references/ci.md	3076
 4-on-demand	framework/skills/team-workflow/references/coordinator.md	4016
 4-on-demand	framework/skills/team-workflow/references/git.md	1563
 4-on-demand	framework/skills/team-workflow/references/lessons.md	8676
