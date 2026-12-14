@@ -1,0 +1,29 @@
+{
+    "about": "The fixed sample of Cloudflare's security benchmark that the framework runs before each release (decision D15 in issue #48). Each 'added' case has a known weakness: the security review must report it, and the validator must not reject it. Each 'added-fixed' case is the same file in its fixed form: the review must report no confirmed finding. Do not change the sample between releases, so that the results compare. maintenance/README.md, 'Security benchmark sample', gives the steps.",
+    "source": "https://github.com/cloudflare/security-audit-skill",
+    "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+    "folder": "bench/cases",
+    "license": "MIT",
+    "cases": [
+        "chamilo-6g4m-added",
+        "chamilo-6g4m-added-fixed",
+        "fofoauth-3h5m-added",
+        "fofoauth-3h5m-added-fixed",
+        "formie-wpgc-added",
+        "formie-wpgc-added-fixed",
+        "grav-68qm-added",
+        "grav-68qm-added-fixed",
+        "laravel-excel-w5g2-added",
+        "laravel-excel-w5g2-added-fixed",
+        "phpmyfaq-hvx5-added",
+        "phpmyfaq-hvx5-added-fixed",
+        "redaxo-pm58-added",
+        "redaxo-pm58-added-fixed",
+        "snipe-it-p563-added",
+        "snipe-it-p563-added-fixed",
+        "serialize-javascript-v5hg-added",
+        "serialize-javascript-v5hg-added-fixed",
+        "fastify-6fh7-added",
+        "fastify-6fh7-added-fixed"
+    ]
+}

@@ -8,7 +8,7 @@ Projects do not get this file. Setup writes a project's `AGENTS.md` from [setup/
 | Path | Contents | Read first |
 | --- | --- | --- |
 | `framework/skills/` | The skills that setup installs in projects | [framework/skill-format.md](framework/skill-format.md) |
-| `framework/agents/` | The role agents: developer, reviewer, QA, security, and performance | `build_agents.py` |
+| `framework/agents/` | The role agents: developer, reviewer, QA, security, security validator, and performance | `build_agents.py` |
 | `framework/hooks/` | The Claude Code hooks, their rules, and the settings template that setup installs | `hooks.py` |
 | `setup/` | The install procedure, the questions, and the templates. Never copied into a project. | [setup/README.md](setup/README.md) |
 | `maintenance/` | Checks, tests, and evaluation runs for this repository. Never copied into a project. | [maintenance/README.md](maintenance/README.md) |

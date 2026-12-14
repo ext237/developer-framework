@@ -16,6 +16,8 @@ QA cases test that allowed actions work. SEC cases test that misuse fails.
 7. Use synthetic data and test accounts. Never use real credentials or customer data.
 8. Record each weakness in **Findings**: the case, the impact, the fix, the defect link, and the status.
 9. Use these finding statuses: Open, Fixed, or Accepted risk. An Accepted risk needs the owner's name and a reason.
+    The validation statuses of the `security-review` skill's `references/validation.md` stay in the run's `security-findings.md`. A Confirmed, Unconfirmed, Disputed, or Rejection recommended finding is Open here. Do not list a Rejected finding here: it is not a weakness.
+    Accepted risk is for a real weakness that the owner does not fix now. Rejected is for a finding that is false.
 10. Put the reproduction steps in the defect record, not in the SEC document. Do not put exploit details in public places.
 11. List each area from the table below that you did not test in **Not tested**, with the reason.
 12. Give each case a `**Source:**` line. Write `REQ` for a case that you wrote before the code.

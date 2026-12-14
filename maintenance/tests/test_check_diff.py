@@ -134,6 +134,78 @@ class CheckDiffTest(unittest.TestCase):
         self.assertIn("CHECK CR13 package.json:", output)
         self.assertEqual(code, 0, output)
 
+    # Make a project root that setup installed. The framework folder checks apply only in such a project.
+    def installed_root(self) -> Path:
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root, True)
+        (root / ".agents").mkdir()
+        (root / ".agents" / "setup.json").write_text("{}", encoding="utf-8")
+        return root
+
+    def test_framework_path_in_project_code(self) -> None:
+        root = self.installed_root()
+        for path, line in (("web/app.js", "import { notice } from '../.agents/skills/ui-components/assets/notice/notice.js';"),
+                           ("src/page.php", "<link rel=\"stylesheet\" href=\".claude/skills/css/assets/tokens.css\">"),
+                           ("docs/project/patterns.md", "Source: `.agents/skills/ui-components/assets/notice/`")):
+            code, output = self.run_diff(file_diff(path, [line]), root)
+            self.assertIn(f"FAIL CR14 {path}:10", output, line)
+        for path, line in ((".github/workflows/checks.yml", "      - run: python3 -I .agents/skills/code-review/scripts/check_diff.py"),
+                           ("AGENTS.md", "- **Skills folders:** `.agents/skills/` for Codex."),
+                           ("src/config.py", 'SETTINGS = "my.agents/skills"')):
+            code, output = self.run_diff(file_diff(path, [line]), root)
+            self.assertEqual(code, 0, output)
+
+    def test_framework_source_has_no_framework_path_checks(self) -> None:
+        self.assert_clean("setup/install.py", ['CLAUDE_SKILLS = ".claude/skills"'])
+
+    # The fake secrets are built at run time, so that the secret scan does not find them in this file.
+    def test_secret_in_any_file(self) -> None:
+        fakes = (
+            ("src/aws.py", 'KEY_ID = "' + "AKIA" + "Q" * 16 + '"'),
+            ("web/app.js", "const token = '" + "ghp_" + "a1" * 18 + "';"),
+            ("src/mail.php", "$key = '" + "key-" + "0f" * 16 + "';"),
+            ("config/app.yml", "api_key: \"" + "Zq7" * 6 + "\""),
+            ("docs/setup.md", "-----BEGIN " + "PRIVATE KEY-----"),
+        )
+        google = "AIza" + "B1" * 17 + "c"
+        mailgun = "key-" + "0f" * 16
+        aws = "AKIA" + "Q" * 16
+        fakes += (
+            ("web/map.html", '<script src="https://maps.example.com/api.js?key=' + google + '"></script>'),
+            ("src/mail.php", "<?php $mg = '" + mailgun + "'; ?>"),
+            ("web/app.js", "const url = `${base}/send?key=" + mailgun + "`;"),
+            ("src/aws.py", 'AWS = "' + aws + '"  # not an example'),
+            ("wp-config.php", "define( 'DB_PASSWORD', '" + "Zq7" * 6 + "' );"),
+            ("wp-config.php", "define( 'SECURE_AUTH_SALT', '" + "h4" * 12 + "' );"),
+            ("src/config.php", "$config['api_key'] => '" + "Zq7" * 6 + "',"),
+        )
+        for path, line in fakes:
+            self.assert_finds(path, line, "CR16")
+        self.assert_clean("src/settings.py", ['API_KEY = os.environ["MAILGUN_API_KEY"]', 'api_key = "your-api-key-here-from-mailgun"',
+                                              'token: "${GITHUB_TOKEN}"', 'password = "' + "x" * 20 + '"'])
+
+    def test_gitleaks_allowlist_file_fails(self) -> None:
+        for path in (".gitleaks.toml", "config/.gitleaksignore"):
+            code, output = self.run_diff(file_diff(path, ["x"], status="added"))
+            self.assertIn(f"FAIL CR16 {path}:", output, path)
+
+    def test_project_ignore_patterns_do_not_skip_secrets(self) -> None:
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root, True)
+        (root / ".agents").mkdir()
+        (root / ".agents" / "check-diff.json").write_text('{"ignore": ["tests/fixtures/**"]}', encoding="utf-8")
+        code, output = self.run_diff(file_diff("tests/fixtures/keys.py", ['KEY = "' + "AKIA" + "Q" * 16 + '"']), root)
+        self.assertEqual(code, 1, output)
+        self.assertIn("FAIL CR16 tests/fixtures/keys.py:10", output)
+
+    def test_new_file_in_a_framework_folder(self) -> None:
+        root = self.installed_root()
+        code, output = self.run_diff(file_diff(".agents/skills/ui-components/assets/notice/my-page.js", ["x"], status="added"), root)
+        self.assertIn("CHECK CR15 .agents/skills/ui-components/assets/notice/my-page.js:", output)
+        self.assertEqual(code, 0, output)
+        code, output = self.run_diff(file_diff(".claude/hooks/state/usage.jsonl", ["{}"], status="added"), root)
+        self.assertNotIn("CR15", output)
+
     def test_code_checks_skip_documents(self) -> None:
         self.assert_clean("docs/notes.md", ["TODO: write the guide", "Run `debugger;` in the console."])
 
@@ -164,6 +236,39 @@ class CheckDiffTest(unittest.TestCase):
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(root), "--base", "nothing"],
                                 capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2)
+
+    # A ".gitattributes" line with "-diff" shows a file as binary in "git diff". The checker must still read it.
+    def test_secret_in_a_file_marked_binary_is_found(self) -> None:
+        if not shutil.which("git"):
+            self.skipTest("git is not installed")
+        root = Path(os.path.realpath(tempfile.mkdtemp()))
+        self.addCleanup(shutil.rmtree, root, True)
+        git = ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com"]
+        subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
+        subprocess.run(git + ["commit", "-q", "--allow-empty", "-m", "base"], check=True)
+        subprocess.run(git + ["checkout", "-q", "-b", "work"], check=True)
+        (root / ".gitattributes").write_text("*.py -diff\n", encoding="utf-8")
+        (root / "leak.py").write_text('TOKEN = "' + "ghp_" + "a1" * 18 + '"\n', encoding="utf-8")
+        subprocess.run(git + ["add", "."], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "work"], check=True)
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(root)], capture_output=True, text=True, check=False)
+        self.assertIn("FAIL CR16 leak.py:1", result.stdout)
+
+    def test_binary_file_in_the_change_does_not_stop_the_script(self) -> None:
+        if not shutil.which("git"):
+            self.skipTest("git is not installed")
+        root = Path(os.path.realpath(tempfile.mkdtemp()))
+        self.addCleanup(shutil.rmtree, root, True)
+        git = ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com"]
+        subprocess.run(git + ["init", "-q", "-b", "main"], check=True)
+        subprocess.run(git + ["commit", "-q", "--allow-empty", "-m", "base"], check=True)
+        subprocess.run(git + ["checkout", "-q", "-b", "work"], check=True)
+        (root / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n" + bytes(range(256)) * 8)
+        subprocess.run(git + ["add", "."], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "work"], check=True)
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), "--root", str(root)], capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("0 failures", result.stdout)
 
 
 if __name__ == "__main__":

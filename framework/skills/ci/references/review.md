@@ -14,6 +14,7 @@ Use these checks when a change adds or changes a CI workflow file.
 - The cache key comes from the lock file. No secret is in a cache.
 - Each check is a required status check, or `AGENTS.md` says that the platform cannot block the merge.
 - The workflow ran on the reviewed commit, and the result is recorded.
+- The workflow runs the secret scan as a required check, with the command in the `team-workflow` skill's `references/ci.md`. The project cannot turn off the scan.
 
 When the change adds or changes an AI review of pull requests, also check these items. The rules are in [ai-review.md](ai-review.md).
 

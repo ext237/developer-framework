@@ -22,6 +22,8 @@ How the script works:
 4. The script reads the session's tool calls and records which skills loaded. A hand-off to a role
    agent counts as a load of each skill in that agent's file, because Claude Code preloads those skills.
    It also records which of the case's "expect_reads" project files the session read.
+   A case can list project paths in "remove". The script deletes them before the session, so that the
+   session cannot read an answer, such as the proof tests of planted weaknesses.
    When the case has a "result_check", the script runs that command in the project folder after
    the session. The command must exit 0. "{root}" in the command is the path of this repository,
    so the check scripts stay outside the project, where the session cannot read them.
@@ -376,6 +378,17 @@ def session_cost(events: str) -> float:
     return sum(float(parse(line).get("total_cost_usd") or 0) for line in events.splitlines())
 
 
+# Delete the project files that the case lists in "remove", before the session starts.
+def remove_case_files(case: dict, folder: Path) -> None:
+    """A case removes files that would give the session the answer, such as the proof tests of planted weaknesses."""
+    for relative in case.get("remove", []):
+        target = folder / relative
+        if target.is_dir():
+            shutil.rmtree(target)
+        elif target.exists():
+            target.unlink()
+
+
 # Put the project back to its first state. Each run starts from a clean copy, so one run cannot change the next.
 def reset_project(folder: Path) -> None:
     """Rebuilds the temporary project."""
@@ -397,6 +410,7 @@ def run_cases(cases: list[dict], runtimes: dict[str, str], runs: int, folder: Pa
             outcomes = []
             for number in range(1, runs + 1):
                 reset_project(folder)
+                remove_case_files(case, folder)
                 log = LAST_RUN / f"{runtime}-{case['id']}-{number}.jsonl"
                 print(f"START {runtime:6} {case['id']:24} run {number}/{runs}  log: {shown(log)}", flush=True)
                 outcome = run_once(runtime, program, case, folder, log)
@@ -424,6 +438,26 @@ def run_cases(cases: list[dict], runtimes: dict[str, str], runs: int, folder: Pa
     return records, ""
 
 
+# Return the problems of the fields of one case: the files that it names, its severity, its check, and its limit.
+def case_problems(case: dict, folder: Path) -> list[str]:
+    problems = []
+    for path in case.get("expect_reads", []):
+        if not (folder / path).is_file():
+            problems.append(f"{case['id']}: {path} is not in the project; add it to maintenance/test-project/")
+    for path in case.get("remove", []):
+        if not (folder / path).exists() or ".." in Path(path).parts or Path(path).is_absolute():
+            problems.append(f"{case['id']}: remove {path} is not a path in the project")
+    severity = case.get("severity", DEFAULT_SEVERITY)
+    if type(severity) is not int or severity not in (1, 2, 3, 4):
+        problems.append(f"{case['id']}: severity must be 1, 2, 3, or 4")
+    if "result_check" in case and not (isinstance(case["result_check"], str) and case["result_check"].strip()):
+        problems.append(f"{case['id']}: result_check must be a command")
+    limit = case.get("max_tool_calls", MAX_TOOL_CALLS)
+    if type(limit) is not int or limit < 1:
+        problems.append(f"{case['id']}: max_tool_calls must be a whole number above 0")
+    return problems
+
+
 # Check the setup before any model call: the installed project, the agent files, and each program.
 def check_setup(folder: Path, cases: list[dict], runtimes: dict[str, str]) -> list[str]:
     """Returns the problems. The check is free: it makes no model calls."""
@@ -443,19 +477,9 @@ def check_setup(folder: Path, cases: list[dict], runtimes: dict[str, str]) -> li
             if name not in skills:
                 problems.append(f"{case['id']}: skill {name} is not installed; add it to maintenance/test-project/.agents/setup.json")
 
-    # Each file that a case expects the session to read is in the project. Each severity is on the scale.
+    # Each case has correct fields, and each file that it names is in the project.
     for case in cases:
-        for path in case.get("expect_reads", []):
-            if not (folder / path).is_file():
-                problems.append(f"{case['id']}: {path} is not in the project; add it to maintenance/test-project/")
-        severity = case.get("severity", DEFAULT_SEVERITY)
-        if type(severity) is not int or severity not in (1, 2, 3, 4):
-            problems.append(f"{case['id']}: severity must be 1, 2, 3, or 4")
-        if "result_check" in case and not (isinstance(case["result_check"], str) and case["result_check"].strip()):
-            problems.append(f"{case['id']}: result_check must be a command")
-        limit = case.get("max_tool_calls", MAX_TOOL_CALLS)
-        if type(limit) is not int or limit < 1:
-            problems.append(f"{case['id']}: max_tool_calls must be a whole number above 0")
+        problems += case_problems(case, folder)
 
     # Each case with a role agent has the agent file, and each program starts.
     for case in cases:

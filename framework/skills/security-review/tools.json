@@ -43,6 +43,19 @@
             "install": "docker pull ghcr.io/zaproxy/zaproxy:stable",
             "docs": "https://www.zaproxy.org/docs/",
             "setup": "references/tools/zap.md"
+        },
+        {
+            "name": "Cloudflare security-audit skill",
+            "purpose": "The engine of a full security audit of a codebase. MIT license. Pinned to one commit that the owner approved. Needs Node.js 18 or later.",
+            "level": "recommended",
+            "when": "The owner starts a full audit. See references/full-audit.md.",
+            "check": {
+                "macos": "test -f \"$HOME/security-audit/.claude/skills/security-audit/SKILL.md\" && node --version",
+                "linux": "test -f \"$HOME/security-audit/.claude/skills/security-audit/SKILL.md\" && node --version",
+                "windows": "powershell -NoProfile -Command \"if ((Test-Path \\\"$HOME/security-audit/.claude/skills/security-audit/SKILL.md\\\") -and (Get-Command node -ErrorAction SilentlyContinue)) { exit 0 } else { exit 1 }\""
+            },
+            "install": "git clone https://github.com/cloudflare/security-audit-skill, then git checkout b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6, then copy skills/security-audit (not a link) into ~/security-audit/.claude/skills/. See references/full-audit.md.",
+            "docs": "https://github.com/cloudflare/security-audit-skill"
         }
     ]
 }

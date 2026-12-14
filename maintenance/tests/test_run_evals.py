@@ -218,6 +218,14 @@ class ResultCheckTest(unittest.TestCase):
         case = {"result_check": "test -f {root}/maintenance/scripts/run_evals.py"}
         self.assertEqual(RUNNER.result_problems(case, self.folder), [])
 
+    def test_remove_deletes_the_listed_files_and_folders(self) -> None:
+        (self.folder / "tests" / "security").mkdir(parents=True)
+        (self.folder / "tests" / "security" / "test_x.py").write_text("x", encoding="utf-8")
+        (self.folder / "keep.txt").write_text("x", encoding="utf-8")
+        RUNNER.remove_case_files({"remove": ["tests/security", "missing.txt"]}, self.folder)
+        self.assertFalse((self.folder / "tests" / "security").exists())
+        self.assertTrue((self.folder / "keep.txt").exists())
+
     def test_codex_can_write_only_for_a_result_case(self) -> None:
         self.assertIn("read-only", RUNNER.session_command("codex", "codex", {"prompt": "x"}))
         self.assertIn("workspace-write", RUNNER.session_command("codex", "codex", {"prompt": "x", "result_check": "true"}))

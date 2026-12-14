@@ -74,6 +74,13 @@ Security-sensitive logic includes:
 
 A reviewer must be able to find, read, and test each one alone.
 
+## Secrets: hard rule
+
+Never put an API key, a token, a password, or a private key in a file that Git tracks. This includes code, tests, fixtures, examples, comments, and documents.
+Read each secret from an environment variable or the platform's secret store. The `settings` skill's `references/deployment.md` has the rules.
+A secret in a change fails the merge. Nobody can accept it as an exception. When a secret reaches a commit, tell the owner at once: the owner rotates it, also when the commit is not pushed.
+A test value that looks like a secret also fails the scan. Build it when the test runs, such as `"sk_" + "test"`. Do not add an allowlist entry.
+
 ## Extract a function when the code
 
 | Signal | Why | Example |
@@ -182,6 +189,7 @@ Divide code by job, not by size. Line counts do not decide where code goes.
 8. Do not move, rename, or reformat files that the task does not change.
 9. Ask the owner before you change a public path, such as a URL or a package path.
 10. Do not put the local path of one computer in a file, such as a path in `/Users/` or `C:\Users\`. Use a path from the project root, or a setting.
+11. The framework folders do not ship with the project: `.agents/skills/`, `.agents/agents/`, `.claude/skills`, `.claude/agents/`, `.codex/agents/`, and `.claude/hooks/`. Never put project code, tests, or assets in them. Never import, link, or name a path in them in a project file. This includes comments and project documents. To use a skill asset, copy it into the project, then use the copy. Name a skill by its name, such as "the `ui-components` skill".
 
 ## Quick tests
 

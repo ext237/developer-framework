@@ -29,6 +29,8 @@ metadata:
 | Review a change or a codebase | [references/checklist.md](references/checklist.md) and each technology's `references/security.md` |
 | Review a new or upgraded package | The `dependencies` skill |
 | Run security tests or scanners | [references/testing.md](references/testing.md) |
+| Write, prove, or validate a security finding | [references/validation.md](references/validation.md) |
+| Audit a full codebase that exists | [references/full-audit.md](references/full-audit.md) |
 | Set up or run the ZAP web scanner | [references/tools/zap.md](references/tools/zap.md) |
 
 ## Procedure
@@ -42,6 +44,7 @@ metadata:
 7. When the change adds or upgrades a package, apply the `dependencies` skill and its `references/review.md`.
 8. When tests are in scope, add the cases from the code with the `docs-features` skill's `references/sec.md`. Then run them with [references/testing.md](references/testing.md).
 9. Report with the `code-review` skill's `references/findings.md`. Title the report "Security review".
+    Give each security finding its proof in `.agents/runs/<task ID>/security-findings.md`, as [references/validation.md](references/validation.md) says. A finding without a proof test is an idea, not a finding.
 10. Add the threat summary and a **Not tested** list, with a reason for each item, to the report.
 11. To verify a fix, test the new revision again. Do not accept the fix description.
 12. Record each finding that is not fixed in this change with the `defects` skill. Use only a private place. Never a public issue.

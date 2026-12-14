@@ -13,12 +13,28 @@ Run each check that the change affects. Use the commands from the skills and fro
 | Unit and acceptance tests | Each change |
 | Lint, format, and type checks | Each code change |
 | Diff checks, with the `code-review` skill's `scripts/check_diff.py --base <base branch>` | Each pull request |
-| Security tests and secret scan | Each change |
+| Framework folder use, with the `code-review` skill's `scripts/check_framework_use.py` | Each pull request, when Git tracks the framework files. Else locally before a release |
+| Secret scan. A required check. A found secret stops the merge, with no exception. See "The secret scan" below | Each change |
+| Security tests | Each change |
 | Dependency review, with the `dependencies` skill | A dependency or a workflow file changes |
 | Performance checks | The task says "Measure" for performance |
 | Repository documents | Each change. The `docs-repository` checker. |
 | Feature and task documents | A document in `docs/features/` changes |
 | AI review, with the `ci` skill's `references/ai-review.md` | Each pull request, when the owner selected an AI reviewer |
+
+## The secret scan
+
+Use these commands, locally and in CI. The scanned code cannot turn off the scan. The commands ignore `gitleaks:allow` comments, and use a config file outside the project. Gitleaks also reads `.gitleaksignore` in the project, so the commands fail when the project has that file or a `.gitleaks.toml`. `--text` shows each file as text, also when `.gitattributes` marks it as binary.
+Run the commands as a script, such as `sh secret-scan.sh`, not in an open terminal: `exit 1` closes the terminal.
+
+```sh
+if find . -path ./.git -prune -o \( -iname .gitleaksignore -o -iname .gitleaks.toml \) -print | grep -q .; then
+    echo "Remove .gitleaksignore and .gitleaks.toml. Nobody can turn off the secret scan." >&2; exit 1
+fi
+scan=$(mktemp -d) && mkdir "$scan/ignore" && printf '[extend]\nuseDefault = true\n' > "$scan/gitleaks.toml"
+gitleaks git --redact --ignore-gitleaks-allow --config "$scan/gitleaks.toml" \
+  --gitleaks-ignore-path "$scan/ignore" --log-opts="--text <base branch>..HEAD" .
+```
 
 ## Read the results
 
