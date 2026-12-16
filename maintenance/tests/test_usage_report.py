@@ -222,8 +222,22 @@ class UsageReportTests(unittest.TestCase):
     def test_rejected_claim_in_the_work_log_fails_the_task(self) -> None:
         self.write_activity([("2026-12-01", "t1", "luna", "JAMES-004-T02", "Done")])
         task = self.root / "docs" / "features" / "JAMES-004-history" / "tasks" / "JAMES-004-T02-record.md"
-        task.write_text(task.read_text(encoding="utf-8") + "\n## Work log\n\nRejected Escalated: the fact is in Errors.\n", encoding="utf-8")
+        task.write_text(task.read_text(encoding="utf-8") + "\n## Work log\n\nRejected Escalated (t0): the fact is in Errors.\n", encoding="utf-8")
+        self.assertNotIn("Last failed task", self.run_report("--probation").stdout)
+        task.write_text(task.read_text(encoding="utf-8") + "Rejected Question (t1): the task gives the table.\n", encoding="utf-8")
         self.assertIn("Last failed task: JAMES-004-T02", self.run_report("--probation").stdout)
+
+    def test_failure_after_trust_starts_the_probation_again(self) -> None:
+        self.write_activity([
+            ("2026-12-01", "t1", "luna", "JAMES-004-T01", "Done"),
+            ("2026-12-02", "t1", "luna", "JAMES-004-T02", "Done"),
+            ("2026-12-03", "t1", "luna", "JAMES-004-T03", "Done"),
+            ("2026-12-04", "t1", "luna", "JAMES-004-T04", "Done"),
+        ])
+        findings = self.root / ".agents" / "runs" / "JAMES-004-T04"
+        findings.mkdir(parents=True)
+        (findings / "findings.md").write_text("| ID | Area | Severity |\n| F1 | Security | Blocking | x |\n", encoding="utf-8")
+        self.assertIn("t1  luna  ON PROBATION: 0/3 clean tasks. Last failed task: JAMES-004-T04", self.run_report("--probation").stdout)
 
     def test_probation_without_activity_file_exits_2(self) -> None:
         result = self.run_report("--probation")

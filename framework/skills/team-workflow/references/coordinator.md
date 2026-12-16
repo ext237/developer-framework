@@ -65,7 +65,7 @@ The line gives the agent, its tier, the task ID, and the tokens of each model. T
 
 **Goal:** a new model proves itself on real work, with no separate evaluation runs.
 
-A model is on probation at its tier until it has 3 clean tasks in a row. A clean task has a **Done** result, no Blocking or Major finding, and no rejected question or claim. A failed task starts the count again. The report calculates the status from the activity file:
+A model is on probation at its tier until it has 3 clean tasks in a row. A clean task has a **Done** result, no Blocking or Major finding, and no rejected question or claim. A failed task starts the count again, also after the model was trusted. The report calculates the status from the activity file:
 
 ```sh
 python3 -I .agents/skills/team-workflow/scripts/usage_report.py --probation

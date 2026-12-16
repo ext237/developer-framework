@@ -18,7 +18,8 @@ Escalated. A row keeps its first result. So export after each hand-back.
 --probation prints the probation status of the developer model of each tier, from the activity file.
 A tier is on probation until its model has 3 clean tasks in a row. A clean task has a Done result,
 no Blocking or Major finding in .agents/runs/<task ID>/findings.md, and no "Rejected" line in the
-Work log of the task. A failed task starts the count again. Agents run this option, and never open
+Work log of the task, such as "Rejected Escalated (t0): ...". A failed task starts the count again, also
+after the model was trusted. Agents run this option, and never open
 the activity file.
 
 The hooks.py usage-log hook writes one line at each stop: the agent, its tier, the task ID,
@@ -388,14 +389,14 @@ def export_csv(runs: list[dict], path: Path) -> tuple[int, int]:
     return len(rows), len(rows) - before
 
 
-# Return True when the task failed the probation: a serious finding, or a rejected question or claim.
-def task_failed(root: Path, task: str) -> bool:
+# Return True when the task failed the probation of the tier: a serious finding, or a rejected question or claim of the tier.
+def task_failed(root: Path, task: str, tier: str) -> bool:
     findings = root / RUNS_FOLDER / task / "findings.md"
     if findings.is_file() and SERIOUS.search(findings.read_text(encoding="utf-8", errors="replace")):
         return True
     for path in (root / "docs" / "features").glob(f"*/tasks/{task}-*.md"):
         log = path.read_text(encoding="utf-8", errors="replace").split("## Work log", 1)
-        if len(log) == 2 and "Rejected " in log[1]:
+        if len(log) == 2 and re.search(rf"Rejected \w+ \({tier}\)", log[1]):
             return True
     return False
 
@@ -422,8 +423,8 @@ def probation(root: Path, activity: Path) -> list[str]:
                     done.add(row["task"])
         streak, trusted, failed = 0, False, ""
         for task in sorted(last, key=last.get):
-            if task_failed(root, task):
-                streak, failed = 0, task
+            if task_failed(root, task, tier):
+                streak, failed, trusted = 0, task, False
             elif task in done:
                 streak += 1
                 trusted = trusted or streak >= CLEAN_TASKS
