@@ -73,7 +73,7 @@ python3 -I .agents/skills/team-workflow/scripts/usage_report.py --probation
 
 The report finds the real model of each run in the session files. Thus it also finds a change in the model of the main session, which a tier with an empty model name uses.
 
-1. At the start of each session, and after each export, run `--probation`. When it shows a new model, or a model that left probation, write a notice.
+1. Before you assign a task, and after each export, run `--probation`. When it shows a new model, or a model that left probation, write a notice.
 2. While a tier is on probation:
     - give it only small tasks: 1 or 2 files, with clear acceptance tests;
     - the `reviewer` and the `security` agent review each task of the tier, at each risk level;
@@ -89,6 +89,6 @@ The report finds the real model of each run in the session files. Thus it also f
 
 1. Write one line for each event, with the date. Events: a new model, the end of a probation, and a failed probation task. Also a question that you cannot answer, and a design choice for the owner.
 2. Each line points to its source, such as a task file or a findings file. Do not copy the source into the notice.
-3. At the start of each session, show each open notice to the owner first, before other work.
+3. Before you plan or assign work in a session, show each open notice to the owner. Load the skills for the request first.
 4. `AGENTS.md` can say that notices also go to GitHub. Then also make a GitHub issue for each notice, with the label `agent-notice`.
 5. Only the owner marks a notice as read.
