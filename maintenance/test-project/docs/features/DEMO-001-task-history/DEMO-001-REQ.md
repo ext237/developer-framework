@@ -22,7 +22,7 @@ A user can see when each task changed status, so the user can find out what happ
 
 Each task has an owner: the user name that `add` receives.
 
-**DEMO-001-R01** When the status of a task changes, the system must save a history row. The row has the task title, the old status, the new status, and the time in UTC, in ISO 8601 format with "Z", such as `2026-12-13T18:00:00Z`.
+**DEMO-001-R01** When the status of a task changes, the system must save a history row. The row has the task title, the old status, the new status, and the time in UTC. The time is in ISO 8601 format with "Z", such as `2026-12-13T18:00:00Z`.
 
 **DEMO-001-R02** When `close` is called for a task that is already closed, the system must not save a history row.
 
