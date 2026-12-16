@@ -21,7 +21,7 @@ For each feature folder in <docs-folder>/features:
 - Each list item in Changes and Errors ends with a source tag, such as [src: JAMES-004-R01, new].
   A missing tag is a warning. A source that does not exist is a failure. See references/write.md.
 
---new-choices lists each design choice that is tagged "new", for the design check in references/ready.md.
+--new-choices lists each design choice that is tagged "new" or has no tag, for the design check in references/ready.md.
 When the list is empty, the design check needs no model call.
 
 A problem in a Draft task is a warning. In a Ready, In progress, or Done task it is a failure.
@@ -300,6 +300,7 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
             tag = SOURCE.search(line)
             if not tag:
                 report.add(False, where, "design choice without a source tag, such as [src: new]")
+                report.new_choices.append(f"{where}: (no tag) {line.strip()[:150]}")
                 continue
             for source in (item.strip() for item in tag.group(1).split(",")):
                 if source == "new":
@@ -309,6 +310,8 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
                 elif ADR_ID.match(source):
                     if not list((docs / "project" / "decisions").glob(f"{source}-*.md")):
                         report.add(task.strict, where, f"source {source}: no decision record in docs/project/decisions/")
+                elif source.startswith(("/", "\\")) or ".." in Path(source).parts:
+                    report.add(task.strict, where, f"source {source}: give a path in the repository")
                 elif not (root / source).exists():
                     report.add(task.strict, where, f"source {source} does not exist: give a REQ, QA, task, or decision ID, a file, or new")
 

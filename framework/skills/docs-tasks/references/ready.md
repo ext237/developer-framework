@@ -28,7 +28,7 @@ A task can pass each writing rule and still give nothing to code. The ready chec
 
 The ready check proves that a reader can code from a task. It does not prove that the design is correct. Do the design check one time for each feature, after the ready check of each task, and before the first task goes to a developer.
 
-1. List the new design choices. The script uses no model calls.
+1. List the new design choices, and the choices without a source tag. The script uses no model calls.
 
     ```sh
     python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root . --new-choices

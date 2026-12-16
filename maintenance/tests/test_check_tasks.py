@@ -153,9 +153,15 @@ class CheckTasksTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("design choice without a source tag", output)
         self.assertNotIn("without a source tag", self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})[1])
+        with tempfile.TemporaryDirectory() as folder:
+            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": task})
+            result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(Path(folder) / "docs"), "--root", folder, "--new-choices"],
+                                    capture_output=True, text=True, check=False)
+        self.assertIn("(no tag)", result.stdout)
 
     def test_source_that_does_not_exist_fails(self) -> None:
         for source, message in (("app/Missing.php", "does not exist"), (f"{FID}-R09", "does not exist"),
+                                ("../outside.php", "a path in the repository"), ("/etc/hosts", "a path in the repository"),
                                 ("JAMES-ADR-004", "no decision record")):
             task = GOOD_TASK.replace("[src: new]", f"[src: {source}]")
             code, output = self.check({f"{FID}-T02-record-task-changes.md": task})

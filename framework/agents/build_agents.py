@@ -209,8 +209,8 @@ def tier_note(tier: str) -> str:
     if not tier:
         return ""
     return (f"Your model tier is {tier}. Never guess on a gap in the task: hand back **Question**. When the task file "
-            f"gives a higher **Tier:**, or the work is above your tier, hand back **Escalated** with a claim. "
-            f"The docs-tasks skill's references/tiers.md gives the claims.\n")
+            f"gives a higher **Tier:**, or the work breaks a tier rule, hand back **Escalated** with the claim "
+            f"`Tier rule, row <number>` of the docs-tasks skill's references/tiers.md.\n")
 
 
 # Remove each generated agent file that no role makes now.
