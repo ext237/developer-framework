@@ -56,6 +56,8 @@ Use the first row that applies.
     - the task adds no package, changes no database schema, and changes no function that other features call.
 6. `t2` for each other task.
 
+Write each task to the lowest tier that it can fit. Try row 4 first, then row 5. To fit a lower row, split the task, or add the signatures, the types, and the examples. `t0` is the default developer for each first-pass task.
+
 Size is not the test. A rename in 200 files can be `t0` with a script. A 10-line change to a login check is `t4`.
 
 A `[security]` tag alone does not make a task `t4`. The tag sets the lowest tier to `t3`. Only the code that enforces the control is `t4`.
@@ -77,15 +79,58 @@ When a task has a small `t4` part, make the `t4` part its own task. Then the res
 | A REQ, and a task map | `t3`. Tell the owner when the main session uses a lower tier. |
 | QA cases | `t2`, with the `qa` agent |
 | SEC cases, and each security review | `t3`, with the `security` agent. For `t4` code, `security-t4`. |
-| A task file | `t2` |
+| A task file | `t3`, to the standard of the lowest tier that the task fits |
 | The reader of the ready check | The tier of the task. See [ready.md](ready.md). |
 | Code comments | `t2`. The reviewer compares each comment with the code. |
 | The review of a change | `t2` with `reviewer`. For a `t3` or `t4` task, `reviewer-t3`. |
 
+## Questions and escalation claims
+
+**Goal:** give a weak model time and help, but do not accept a lazy hand-back.
+
+A developer never guesses on a gap in the task. A developer hands back one of these results, from the handoff template in the `team-workflow` skill:
+
+| Result | When | The developer gives |
+| --- | --- | --- |
+| **Question** | The task does not give a fact that the work needs. | **Gap:** a quote of 3 or more words from the task, in double quotes, where the fact is missing. **Question:** one question. |
+| **Escalated** | The work breaks a tier rule. | **Claim:** `Tier rule, row <number>`. **Gap:** a quote of 3 or more words from the task, in double quotes, that breaks the row. |
+| **Escalated** | An acceptance test still fails after the work. | **Claim:** `Test fails`. **Evidence:** the test command and its output. |
+
+A free-text reason, such as "too complex", is not a claim.
+
+### Check a question or a claim
+
+1. Run the hand-back checker. It uses no model calls.
+
+    ```sh
+    python3 -I .agents/skills/team-workflow/scripts/check_handback.py HAND_BACK_FILE --task TASK_FILE --session SESSION_FILE
+    ```
+
+    The session file is the Claude Code or Codex session file of the run. The usage report finds it. For a **Done** result of a `t0` or `t1` task, give `--base` with the base commit of the handoff. `--help` lists each check.
+
+2. Read the claim or the question. When the task already gives the fact, reject it. Send the task back to the same tier one time, with a pointer to the fact. After a second rejected hand-back, raise the tier, so that the build does not stop.
+3. Record each rejected question or claim in the **Work log** of the task, with the tier of the agent: `Rejected <Question or Escalated> (t0): <reason>`. The usage report counts it for that tier only.
+
+### Answer a question
+
+1. The coordinator knows the full app and the REQ. Write the question and the answer in **Questions** in the task file:
+
+    ```markdown
+    **Q1** (t0, 2026-12-15) Gap: "Save the task with its title." The task gives no result for an empty title.
+    Answer (coordinator): Return 422 with `title_required`. Added to **Errors**.
+    ```
+
+2. Also write the fact in the body of the task, such as in **Data and examples** or **Errors**. The body gives the current facts. **Questions** gives the history.
+3. The answer is a new fact. Send the task back to the same tier, in the same worktree, so that the work stays.
+4. Never write in the REQ. When an answer changes a requirement, stop and tell the owner.
+5. When you do not know the answer, ask the owner. Do not give the question to a higher tier.
+6. Each task has a maximum of 2 questions, for all tiers together. After 2 questions, raise the tier. Your answer is final. A question that argues with an answer is a rejected question.
+7. Each answered question shows a fact that the task file did not give. Record a Specification lesson. The `team-workflow` skill's `references/lessons.md` has the steps.
+
 ## Raise the tier
 
-1. An agent stops when the work is above its tier. The agent hands back the reason.
-2. When the agent stops, give the task to the next tier up.
+1. An agent stops when the work is above its tier. The agent hands back an **Escalated** result with a claim. See "Questions and escalation claims".
+2. When the claim passes the check, give the task to the next tier up.
     Do the same when its change fails the acceptance tests at hand-back.
 3. Give a failed `t3` task to `t4` only when the task matches row 1 of the tier rules above.
     For each other failed `t3` task, stop and tell the owner. Split the task, or add facts to the task.

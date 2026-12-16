@@ -15,11 +15,16 @@ Copy the part that you need into the message to the agent. Replace each part in 
 **Files the agent can change:** [paths, or "None" for a review]
 **Done when:** [the tests or checks that must pass]
 **Stop and report when:** [the task is wrong, a file outside the list must change, or a check cannot run]
+**Gaps:** Never guess. When the task does not give a fact, hand back **Question**. When the work is above your tier, hand back **Escalated** with a claim. The `docs-tasks` skill's `references/tiers.md` gives the claims.
 
 ## Hand-back (agent to coordinator)
 
 **Agent:** [developer, reviewer, qa, security, or performance]
-**Result:** [Done, Changes needed, Blocked, or Stopped]
+**Result:** [Done, Changes needed, Blocked, Stopped, Question, or Escalated]
+**Gap:** [For Question and Escalated: a quote of 3 or more words from the task, in double quotes. The quoted text does not give the fact, or breaks the tier row. Else "None".]
+**Question:** [For Question: one question. Else "None".]
+**Claim:** [For Escalated: `Tier rule, row <number>` or `Test fails`. Else "None".]
+**Evidence:** [For a `Test fails` claim: the test command and its output. Else "None".]
 **Tested commit:** [commit]
 **Changed files:** [paths, or "None". A reviewer always writes "None". The coordinator checks it with `git status --porcelain`.]
 

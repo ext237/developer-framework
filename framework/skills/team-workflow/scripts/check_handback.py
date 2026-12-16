@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Joe Lippeatt
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/ext237/developer-framework
+
+"""Check a developer hand-back before the coordinator accepts a question, an escalation, or a Done result.
+
+Usage: check_handback.py HAND_BACK_FILE --task TASK_FILE [--session SESSION_FILE] [--base COMMIT] [--root DIR]
+
+The hand-back uses the format in assets/handoff-template.md. The docs-tasks skill's
+references/tiers.md gives the rules, in "Questions and escalation claims".
+
+The script fails these hand-backs:
+1. A result that is not in the template.
+2. A Question or an Escalated result without a quote of 3 or more words from the task.
+3. A question after the task has 2 questions. Then raise the tier.
+4. A claim that is not "Tier rule, row <1 to 6>" or "Test fails". A "Test fails" claim needs evidence.
+5. An escalation with fewer than 5 tool calls in the session file.
+6. A "Test fails" claim with no test command in the session file.
+7. A Done result of a t0 or t1 task with a stub or a TODO marker in a line that the change added.
+
+The session file is the Claude Code or the Codex session file of the run. The usage report finds it.
+Uses only the Python standard library. Run with Python 3.10 or later.
+Exit codes: 0 = PASS, 1 = one or more FAIL results, 2 = a file cannot be read.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+RESULTS = ("Done", "Changes needed", "Blocked", "Stopped", "Question", "Escalated")
+MAX_QUESTIONS = 2
+MIN_TOOL_CALLS = 5
+TIER_ROWS = range(1, 7)
+WEAK_TIERS = ("t0", "t1")
+FIELD = re.compile(r"^\*\*([A-Za-z ]+):\*\*[ \t]*(.*)$")
+QUOTE = re.compile(r"\"([^\"]+)\"|“([^”]+)”")
+QUESTION_ENTRY = re.compile(r"^\*\*Q\d+\*\*", re.M)
+TIER_LINE = re.compile(r"^\*\*Tier:\*\*\s*(t\d)\b", re.M)
+TEST_FILE = re.compile(r"\*\*Test file:\*\*\s*`([^`]+)`")
+TEST_COMMAND = re.compile(
+    r"\b(pytest|unittest|phpunit|pest|jest|vitest|mocha|rspec|go test|cargo test|swift test|xcodebuild test|"
+    r"dotnet test|npm (?:run )?test|pnpm (?:run )?test|yarn test|composer test|artisan test|make test|ctest|"
+    r"busted|Invoke-Pester)\b"
+)
+# Case matters: a "todo" app has the word "todo" in its code.
+STUB = re.compile(r"\b(TODO|FIXME|XXX)\b|NotImplementedError|[Nn]ot implemented|unimplemented!|todo!\(")
+TEXT_FILES = (".md", ".txt", ".rst")  # Documents can name a TODO marker. The stub check reads only code.
+
+
+# Split the hand-back into its fields. A value continues until the next field line.
+def read_fields(text: str) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    name = ""
+    for line in text.splitlines():
+        match = FIELD.match(line)
+        if match:
+            name = match.group(1).strip()
+            fields[name] = match.group(2)
+        elif name:
+            fields[name] += "\n" + line
+    return {key: value.strip() for key, value in fields.items()}
+
+
+# Return True when the field has no value.
+def empty(value: str) -> bool:
+    return value in ("", "None", "None.") or bool(re.fullmatch(r"\[.*\]", value, re.S))
+
+
+# Make text comparable: one space between words, and no case.
+def normal(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+# Return each quote of 3 or more words in the gap that the task contains.
+def task_quotes(gap: str, task_text: str) -> list[str]:
+    task = normal(task_text)
+    quotes = [first or second for first, second in QUOTE.findall(gap)]
+    return [quote for quote in quotes if len(quote.split()) >= 3 and normal(quote) in task]
+
+
+# Return the tool calls of a Claude Code or a Codex session file, as one text each.
+def tool_calls(path: Path) -> list[str]:
+    """Claude Code: assistant messages with tool_use items. Codex: response items of a call type."""
+    calls = []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(entry, dict):
+            continue
+
+        # Claude Code session file.
+        message = entry.get("message") or {}
+        if entry.get("type") == "assistant" and isinstance(message.get("content"), list):
+            for item in message["content"]:
+                if isinstance(item, dict) and item.get("type") == "tool_use":
+                    calls.append(f"{item.get('name', '')} {json.dumps(item.get('input'))}")
+
+        # Codex session file.
+        payload = entry.get("payload") or {}
+        if entry.get("type") == "response_item" and payload.get("type") in ("function_call", "custom_tool_call", "local_shell_call"):
+            body = payload.get("arguments") or payload.get("input") or payload.get("action")
+            calls.append(f"{payload.get('name', '')} {body if isinstance(body, str) else json.dumps(body)}")
+    return calls
+
+
+# Return the lines that the change added since the base commit, with their files.
+def added_lines(root: Path, base: str) -> list[tuple[str, str]]:
+    result = subprocess.run(["git", "diff", "--unified=0", f"{base}..HEAD"], cwd=root, capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        raise OSError(result.stderr.strip() or f"git diff {base}..HEAD failed")
+    lines, name = [], ""
+    for line in result.stdout.splitlines():
+        if line.startswith("+++ "):
+            name = line[6:] if line.startswith("+++ b/") else ""
+        elif line.startswith("+") and name and not name.endswith(TEXT_FILES):
+            lines.append((name, line[1:]))
+    return lines
+
+
+# Check a question: the quote, and the cap.
+def check_question(fields: dict[str, str], task_text: str) -> list[str]:
+    problems = []
+    if empty(fields.get("Question", "")):
+        problems.append("Question: give one question")
+    section = task_text.split("## Questions", 1)
+    count = len(QUESTION_ENTRY.findall(section[1].split("\n## ", 1)[0])) if len(section) == 2 else 0
+    if count >= MAX_QUESTIONS:
+        problems.append(f"the task has {count} questions, the maximum. Raise the tier")
+    return problems
+
+
+# Check an escalation: the claim, its evidence, and the work in the session file.
+def check_claim(fields: dict[str, str], session: Path | None) -> list[str]:
+    problems = []
+    claim = fields.get("Claim", "")
+    row = re.fullmatch(r"`?Tier rule, row (\d+)`?\.?", claim)
+    test = re.fullmatch(r"`?Test fails`?\.?", claim)
+    if row and int(row.group(1)) not in TIER_ROWS:
+        problems.append(f"Claim: row {row.group(1)} is not a tier rule row (1 to 6)")
+    elif not row and not test:
+        problems.append("Claim: give `Tier rule, row <number>` or `Test fails`. A free-text reason is not a claim")
+    if test and empty(fields.get("Evidence", "")):
+        problems.append("Evidence: give the test command and its output")
+    if session is None:
+        problems.append("give --session: an escalation needs the session file of the run")
+        return problems
+    calls = tool_calls(session)
+    if len(calls) < MIN_TOOL_CALLS:
+        problems.append(f"the session has {len(calls)} tool calls. An escalation needs {MIN_TOOL_CALLS} or more")
+    if test and not any(TEST_COMMAND.search(call) for call in calls):
+        problems.append("the session ran no test command, but the claim is `Test fails`")
+    return problems
+
+
+# Check a Done result of a weak tier: no stub and no TODO marker in an added line.
+def check_done(tier: str, root: Path, base: str | None) -> list[str]:
+    if tier not in WEAK_TIERS:
+        return []
+    if not base:
+        return [f"give --base: a Done result of a {tier} task needs the stub check"]
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True, check=False)
+    if status.stdout.strip():
+        return ["the worktree has changes that are not committed. Commit the work, then hand back Done"]
+    problems = []
+    for name, line in added_lines(root, base):
+        if STUB.search(line):
+            problems.append(f"{name}: stub or TODO marker in an added line: {line.strip()[:80]}")
+    return problems
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("handback")
+    parser.add_argument("--task", required=True)
+    parser.add_argument("--session")
+    parser.add_argument("--base")
+    parser.add_argument("--root", default=".")
+    args = parser.parse_args()
+
+    # Read the files.
+    try:
+        fields = read_fields(Path(args.handback).read_text(encoding="utf-8"))
+        task_text = Path(args.task).read_text(encoding="utf-8")
+        session = Path(args.session) if args.session else None
+        if session and not session.is_file():
+            raise OSError(f"no session file: {session}")
+    except OSError as error:
+        print(f"ERROR {error}", file=sys.stderr)
+        return 2
+
+    # Check the result and its fields.
+    result = fields.get("Result", "")
+    tier_match = TIER_LINE.search(task_text)
+    tier = tier_match.group(1) if tier_match else ""
+    problems = []
+    if result not in RESULTS:
+        problems.append(f"Result: give one of {', '.join(RESULTS)}")
+    if result in ("Question", "Escalated") and not task_quotes(fields.get("Gap", ""), task_text):
+        problems.append("Gap: quote 3 or more words of the task, in double quotes. The quote must be in the task")
+    try:
+        if result == "Question":
+            problems += check_question(fields, task_text)
+        elif result == "Escalated":
+            problems += check_claim(fields, session)
+        elif result == "Done":
+            problems += check_done(tier, Path(args.root), args.base)
+    except OSError as error:
+        print(f"ERROR {error}", file=sys.stderr)
+        return 2
+
+    # Report.
+    for problem in problems:
+        print(f"FAIL {problem}")
+    print("HAND-BACK CHECK: PASS" if not problems else f"HAND-BACK CHECK: {len(problems)} failures. Reject the hand-back.")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

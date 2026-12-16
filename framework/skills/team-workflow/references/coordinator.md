@@ -29,10 +29,11 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
     | `t4` | `developer-t4` | `reviewer-t3`, and `security-t4` |
 
 2. When a task file has no **Tier:**, use `t2`.
-3. Write each REQ and each task map on a `t3` model. When the main session uses a lower model, tell the owner before you start.
+3. Write each REQ, each task map, and each task file on a `t3` model. Write each task to the lowest tier that it can fit. When the main session uses a lower model, tell the owner before you start.
 4. Use a `t2` model for the main session for other work.
-5. When an agent stops because the work is above its tier, give the task to the next tier up.
-    Do the same when its change fails the acceptance tests. The `docs-tasks` skill's `references/tiers.md` has the steps.
+5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs, and on each **Done** hand-back of a `t0` or `t1` task.
+    Answer each question in the task file. Give an escalated task to the next tier up. Do the same when its change fails the acceptance tests.
+    The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims".
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.
 7. Write the task ID on the **Task:** line of each handoff. The usage log finds the task ID in the handoff.
 
