@@ -13,10 +13,10 @@ approves the install of the packages in maintenance/package.json:
     cd maintenance && npm ci --ignore-scripts && npx playwright install chromium
 
 How to run this test file:
-    Run this test file when a file in a ui-* skill's assets/, the css tokens template, or this test changes.
+    Run this test file when a file in a ui-* skill's assets/, the css tokens template, or this test changes. Also run it when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_ui_assets.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_ui_assets.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ import tempfile
 import threading
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 SKILLS = ROOT / "framework" / "skills"
 MAINTENANCE = ROOT / "maintenance"
 HELPER = Path(__file__).resolve().parent / "ui_themes.mjs"
@@ -43,6 +43,13 @@ NODE = shutil.which("node")
 HAS_PACKAGES = (MAINTENANCE / "node_modules" / "@playwright" / "test").is_dir() and (
     MAINTENANCE / "node_modules" / "axe-core"
 ).is_dir()
+
+
+# A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.
+def require(test: unittest.TestCase, ready: object, tool: str, install: str) -> None:
+    """Fail with MISSING DEPENDENCY when the tool is not ready."""
+    if not ready:
+        test.fail(f"MISSING DEPENDENCY: {tool}. The test did not run. Ask the owner to approve the install: {install}")
 
 # Data values that the HTML or a script sets. Only these can have a fallback value.
 DATA_VALUES = {"--value", "--index", "--depth", "--toast-offset", "--target"}
@@ -149,12 +156,13 @@ def test_page(component: dict, folder: Path) -> str:
     )
 
 
-@unittest.skipUnless(NODE and HAS_PACKAGES, "needs node, Playwright, and axe-core in maintenance/node_modules")
 class ThemeTest(unittest.TestCase):
     """Each component in the light theme, the dark theme, and the dark theme at 320 pixels."""
 
     # Build a temporary site with one test page for each component, and serve it.
     def setUp(self) -> None:
+        require(self, NODE, "node", "brew install node")
+        require(self, HAS_PACKAGES, "Playwright and axe-core in maintenance/", "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium")
         self.folder = tempfile.TemporaryDirectory()
         site = Path(self.folder.name)
         shutil.copy(TOKENS, site / "tokens.css")

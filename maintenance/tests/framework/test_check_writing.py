@@ -7,10 +7,10 @@ The checker is framework/skills/asd-ste100/scripts/check_writing.py. Projects ru
 The developer-framework repository also runs the checker on its own Markdown documents.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_writing.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_writing.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "framework" / "skills" / "asd-ste100" / "scripts" / "check_writing.py"
+SCRIPT = Path(__file__).resolve().parents[3] / "framework" / "skills" / "asd-ste100" / "scripts" / "check_writing.py"
 
 GOOD = "# Guide\n\nRun the check before each merge.\n"
 LONG = ("# Guide\n\nRun the check on each file in the folder and then record the result "

@@ -5,8 +5,10 @@ THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-fr
 The script is maintenance/scripts/token_review.py. The procedure is maintenance/token-review.md.
 
 How to run this test file:
-    Run this test file only:  python3 -I maintenance/tests/test_token_review.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+
+    Run this test file only:  python3 -I maintenance/tests/repo/test_token_review.py
+    Run all the repo tests:  python3 -B -m unittest discover -s maintenance/tests/repo
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "token_review.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "token_review.py"
 
 
 # Run one command of the script and return the exit code and the output

@@ -27,26 +27,45 @@ jobs:
         with:
           persist-credentials: false
 
+      # Install each tool that the checks need. A missing tool fails its check with MISSING DEPENDENCY.
+      # Each version is pinned. The dependencies skill gives the rule.
+      - name: Install Gitleaks and check its checksum
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          mkdir -p "${RUNNER_TEMP}/bin"
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz -C "${RUNNER_TEMP}/bin" gitleaks
+          rm gitleaks.tar.gz
+          echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
+
+      - name: Install uv, Ruff, and pytest
+        run: |
+          pipx install uv==0.13.16
+          pipx install ruff==0.17.7
+          pipx install pytest==9.2.0
+
+      - name: Install PHP when the runner does not have it
+        run: command -v php || (sudo apt-get update && sudo apt-get install -y --no-install-recommends php-cli)
+
+      - name: Install the Playwright and axe-core packages, and Chromium
+        working-directory: maintenance
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+
       - name: Show the tool versions
         run: |
           python3 --version
-          node --version || true
-          php --version || true
+          node --version
+          php --version
+          gitleaks version
+          uv --version
+          ruff --version
+          pytest --version
 
-      - name: Check the skill format
-        run: python3 -I maintenance/scripts/check_skills.py
-
-      - name: Check that the chat versions in dist/ are current
-        run: python3 -I maintenance/scripts/bundle_skills.py --check
-
-      - name: Check the writing
-        # The CLAUDE.md template is one import line, with no title.
-        run: |
-          git ls-files '*.md' | grep -v -e '^dist/' -e '^setup/templates/CLAUDE-template.md$' \
-            | xargs python3 -I framework/skills/asd-ste100/scripts/check_writing.py
-
-      - name: Check that the token review has no open items
-        run: python3 -I maintenance/scripts/token_review.py open-items
-
-      - name: Run the tests
-        run: python3 -B -m unittest discover -s maintenance/tests -v
+      # The same checks as on the owner's computer: the repo, framework, and project groups.
+      - name: Run the checks
+        run: python3 -I maintenance/scripts/run_checks.py --verbose

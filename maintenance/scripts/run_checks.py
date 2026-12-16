@@ -3,19 +3,38 @@
 THIS SCRIPT IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use it.
 Run it only when the owner asks, and before a release. Issue #64 records the reason.
 
+The checks are in three groups:
+    repo       The health of this repository: the skill format, dist/, the writing, the token review,
+               the tests in maintenance/tests/repo/, and the secret scan. These checks are fast.
+    framework  The tests of the scripts that setup copies into projects: the tests in
+               maintenance/tests/framework/.
+    project    The checks that a project owner runs before a merge, in the local test project:
+               maintenance/scripts/project_pass.py.
+The evaluation runs use model calls. They are not in this script. See maintenance/scripts/run_evals.py.
+
 Commands:
     python3 -I maintenance/scripts/run_checks.py
-        Run all the checks. Show one line for each check.
+        Run the checks of the three groups. Do this before a release. Show one line for each check.
+    python3 -I maintenance/scripts/run_checks.py --repo
+        Run only the repo checks. Also --framework and --project.
+    python3 -I maintenance/scripts/run_checks.py --csv
+        Also add one row for each test and each action to test-times.csv. Temporary, for issue #64.
     python3 -I maintenance/scripts/run_checks.py --verbose
         Also show the full output of each check.
 
 The checks are the same as the "checks" job in .github/workflows/checks.yml.
-Gitleaks runs only when it is installed. Otherwise its line is NOT RUN.
+Before any check runs, the script finds each tool that the selected groups need. The tests name their tools
+in require() calls. When a tool is missing, no check runs. The script stops, names each missing tool and its
+install command, and exits 3. Then give the owner the dependency report, and ask:
+"Do you want to install it, or should I?"
+
+Exit codes: 0 = each check passed, 1 = a check failed, 3 = a tool is missing, so no check ran.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +43,41 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TAIL_LINES = 20
+MODULES = ROOT / "maintenance" / "node_modules"
+NPM = "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium"
+
+# Each tool that a check or a test needs: how to find it, and its install command.
+TOOLS = {
+    "git": (lambda: shutil.which("git"), "brew install git"),
+    "gitleaks": (lambda: shutil.which("gitleaks"), "brew install gitleaks"),
+    "node": (lambda: shutil.which("node"), "brew install node"),
+    "php": (lambda: shutil.which("php"), "brew install php"),
+    "ruff": (lambda: shutil.which("ruff"), "brew install ruff"),
+    "uv": (lambda: shutil.which("uv"), "brew install uv"),
+    "pytest": (lambda: shutil.which("pytest"), "pipx install pytest"),
+    "Playwright in maintenance/": (lambda: (MODULES / "@playwright" / "test").is_dir(), NPM),
+    "Playwright and axe-core in maintenance/": (lambda: (MODULES / "@playwright" / "test").is_dir()
+                                                and (MODULES / "axe-core").is_dir(), NPM),
+}
+# The tools of the checks that are not unit tests. The unit tests name their tools in require() calls.
+GROUP_TOOLS = {"repo": ["git", "gitleaks"], "framework": [], "project": ["git", "gitleaks", "pytest", "uv", "ruff"]}
+TEST_FOLDERS = {"repo": "maintenance/tests/repo", "framework": "maintenance/tests/framework"}
+REQUIRE = re.compile(r'require\(self, [^,]+, "([^"]+)"')
+
+
+# Return each missing tool, with the groups that need it. A tool that is not in TOOLS is missing too.
+def missing_tools(groups: list[str]) -> dict[str, list[str]]:
+    needed: dict[str, list[str]] = {}
+    for group in groups:
+        names = list(GROUP_TOOLS[group])
+        if group in TEST_FOLDERS:
+            for path in sorted((ROOT / TEST_FOLDERS[group]).glob("test_*.py")):
+                names += REQUIRE.findall(path.read_text(encoding="utf-8"))
+        for name in names:
+            needed.setdefault(name, [])
+            if group not in needed[name]:
+                needed[name].append(group)
+    return {name: used for name, used in needed.items() if name not in TOOLS or not TOOLS[name][0]()}
 
 
 def markdown_files() -> list[str]:
@@ -33,39 +87,97 @@ def markdown_files() -> list[str]:
     return [f for f in out.stdout.splitlines() if not f.startswith(skip)]
 
 
-def checks() -> list[tuple[str, list[str] | None]]:
+def repo_checks() -> list[tuple[str, list[str] | None]]:
     py = sys.executable
     items: list[tuple[str, list[str] | None]] = [
         ("Skill format", [py, "-I", "maintenance/scripts/check_skills.py"]),
         ("Chat versions in dist/", [py, "-I", "maintenance/scripts/bundle_skills.py", "--check"]),
         ("Writing", [py, "-I", "framework/skills/asd-ste100/scripts/check_writing.py", *markdown_files()]),
         ("Token review open items", [py, "-I", "maintenance/scripts/token_review.py", "open-items"]),
-        ("Unit tests", [py, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests"]),
+        ("Repo tests", [py, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests/repo"]),
     ]
-    # Gitleaks is optional on this computer. GitHub runs it on each pull request.
-    if shutil.which("gitleaks"):
-        items.append(("Secret scan (Gitleaks)", ["gitleaks", "git", "--redact", "--no-banner", "--ignore-gitleaks-allow", "."]))
-    else:
-        items.append(("Secret scan (Gitleaks)", None))
+    # missing_tools() stops the run before this check when Gitleaks is missing.
+    items.append(("Secret scan (Gitleaks)", ["gitleaks", "git", "--redact", "--no-banner", "--ignore-gitleaks-allow", "."]))
     return items
+
+
+def framework_checks() -> list[tuple[str, list[str] | None]]:
+    py = sys.executable
+    return [("Framework tests", [py, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests/framework"])]
+
+
+def project_checks() -> list[tuple[str, list[str] | None]]:
+    return [("Project pass", [sys.executable, "-I", "maintenance/scripts/project_pass.py"])]
+
+
+# With --csv, each test group and the project pass add their own rows: one for each test or action.
+def with_csv(name: str, cmd: list[str]) -> list[str]:
+    py = sys.executable
+    folders = {"Repo tests": ("maintenance/tests/repo", "repo"), "Framework tests": ("maintenance/tests/framework", "framework")}
+    if name in folders:
+        folder, group = folders[name]
+        return [py, "-B", "maintenance/scripts/timing.py", "unittest", folder, "--group", group]
+    if name == "Project pass":
+        return [*cmd, "--csv"]
+    return cmd
+
+
+GROUPS = {"Skill format": "repo", "Chat versions in dist/": "repo", "Writing": "repo", "Token review open items": "repo",
+          "Repo tests": "repo", "Secret scan (Gitleaks)": "repo", "Framework tests": "framework", "Project pass": "project"}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--repo", action="store_true", help="run only the repo checks")
+    group.add_argument("--framework", action="store_true", help="run only the framework checks")
+    group.add_argument("--project", action="store_true", help="run only the project pass")
+    parser.add_argument("--csv", action="store_true", help="add one row for each test and action to test-times.csv")
     parser.add_argument("--verbose", action="store_true", help="show the full output of each check")
     args = parser.parse_args()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import timing
 
-    failed = 0
+    # Select the groups. With no group option, run the three groups.
+    every = not (args.repo or args.framework or args.project)
+    selected: list[tuple[str, list[str] | None]] = []
+    if every or args.repo:
+        selected += repo_checks()
+    if every or args.framework:
+        selected += framework_checks()
+    if every or args.project:
+        selected += project_checks()
+    if args.csv:
+        timing.run_id()
+
+    # Find each tool first. When one is missing, run no check: the run would only fail.
+    groups = [group for group, chosen in (("repo", args.repo), ("framework", args.framework), ("project", args.project))
+              if every or chosen]
+    missing = missing_tools(groups)
+    if missing:
+        line = "=" * 72
+        print(f"{line}\nSTOPPED: no check ran. {len(missing)} tool(s) are missing:")
+        for name, used in missing.items():
+            install = TOOLS[name][1] if name in TOOLS else "add the tool to TOOLS in maintenance/scripts/run_checks.py"
+            print(f"  MISSING DEPENDENCY {name} (needed by the {', '.join(used)} checks): {install}")
+        print("Give the owner the dependency report for each tool (the dependencies skill), and ask:")
+        print('"Do you want to install it, or should I?"')
+        print(line)
+        return 3
+
+    failed: list[str] = []
+    missing: set[str] = set()
     total = 0.0
-    for name, cmd in checks():
-        if cmd is None:
-            print(f"NOT RUN         {name}: the tool is not installed")
-            continue
+    for name, cmd in selected:
         start = time.monotonic()
-        result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        result = subprocess.run(with_csv(name, cmd) if args.csv else cmd, cwd=ROOT, capture_output=True, text=True)
         seconds = time.monotonic() - start
         total += seconds
         status = "PASS" if result.returncode == 0 else "FAIL"
+        if args.csv:
+            # One row for the whole check. A test group or the project pass also has a row for each test or action.
+            label = name if name not in ("Repo tests", "Framework tests", "Project pass") else f"(all) {name}"
+            timing.add_row(GROUPS[name], label, "yes", "yes" if result.returncode == 0 else "no", seconds)
         print(f"{status:<6} {seconds:7.1f}s  {name}", flush=True)
         output = (result.stdout + result.stderr).rstrip()
         if args.verbose and output:
@@ -74,8 +186,21 @@ def main() -> int:
             # Show only the end of the output of a failed check.
             print("\n".join(output.splitlines()[-TAIL_LINES:]))
         if result.returncode != 0:
-            failed += 1
-    print(f"Total {total:.1f}s, {failed} failed")
+            failed.append(name)
+        # Find each missing tool in the output, also in the lines that are not shown.
+        missing.update(re.findall(r"MISSING DEPENDENCY:? ([A-Za-z][\w+-]*)[.:]", output))
+
+    # End with one summary that a person sees without reading the lines above.
+    line = "=" * 72
+    print(line)
+    if not failed:
+        print(f"CHECKS PASS: each check passed, in {total:.1f} seconds.")
+    else:
+        print(f"CHECKS BLOCKED: {len(failed)} check(s) failed: {', '.join(failed)}. Time: {total:.1f} seconds.")
+        if missing:
+            print(f"  MISSING DEPENDENCY: {', '.join(sorted(missing))}. Ask the owner to approve each install.")
+        print("Run the failed checks with --verbose to see each failure.")
+    print(line)
     return 1 if failed else 0
 
 

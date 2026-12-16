@@ -8,10 +8,14 @@ A project that uses the skills runs its own checks, with the tools from the skil
 
 | Path | Use |
 | --- | --- |
-| `scripts/run_checks.py` | Runs all the checks of the GitHub "Checks" workflow on this computer, one at a time. It shows the time of each check. |
+| `scripts/run_checks.py` | Runs all the checks of the GitHub "Checks" workflow on this computer, one at a time. It shows the time of each check. Use `--repo`, `--framework`, or `--project` to run only one group. With `--csv`, it adds one row for each test and each action to `test-times.csv`. |
+| `scripts/project_pass.py` | Runs the checks that a project owner runs before a merge, in the local test project. It shows the time of each action. |
+| `local-project/` | The local test project of `project_pass.py`. Git ignores it. Do not delete it. `base/` is built one time. Each run copies it to `work/`, and can change or break `work/`. |
+| `scripts/timing.py` | Temporary, for issue #64. Writes `test-times.csv` in the root: the run, the group, the test or the action, finished, passed, the cost, and the time in seconds. |
 | `scripts/check_skills.py` | Checks the format of each skill in `framework/skills/`. |
-| `tests/` | Tests of the scripts that the framework ships: the checkers, `preflight.py`, and `build_agents.py`. |
-| `package.json` | The Node.js packages that the JavaScript script tests and the UI component tests need: Playwright and axe-core. Install only after the owner approves: `cd maintenance && npm ci --ignore-scripts && npx playwright install chromium`. Without the packages, those tests are skipped. |
+| `tests/repo/` | Tests of the tools of this repository: `check_skills.py`, `bundle_skills.py`, `token_review.py`, and `run_evals.py`. |
+| `tests/framework/` | Tests of the scripts that setup copies into projects: the checkers, `preflight.py`, the hooks, `install.py`, `build_agents.py`, and the UI assets. A project gets the scripts, not these tests. |
+| `package.json` | The Node.js packages that the JavaScript script tests and the UI component tests need: Playwright and axe-core. Install only after the owner approves: `cd maintenance && npm ci --ignore-scripts && npx playwright install chromium`. Without the packages, those tests fail with `MISSING DEPENDENCY`. |
 | `scripts/run_evals.py` | Runs the evaluation cases in real Claude Code and Codex sessions. It checks that the correct skills load, and that each role agent stays inside its limits. |
 | `test-project/` | The small project that `run_evals.py` copies to a temporary folder for each run. Never install the framework into this folder. |
 | `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. Also the project files that the session must read, and the severity of a failure. |
@@ -51,25 +55,27 @@ A missing or skipped check is NOT RUN, not a pass.
 | --- | --- |
 | Any Markdown file | `python3 -I framework/skills/asd-ste100/scripts/check_writing.py <changed files>` |
 | A skill's `SKILL.md` or folder | `python3 -I maintenance/scripts/check_skills.py` |
-| A script in `framework/` or `setup/`, or its test file | That test file only, such as `python3 -I maintenance/tests/test_check_tasks.py` |
+| A script in `framework/` or `setup/`, or its test file | That test file only, such as `python3 -I maintenance/tests/framework/test_check_tasks.py` |
 | `setup/install.py`, `setup/catalog.json`, or `maintenance/test-project/` | `test_install.py` and `test_run_evals.py`. The evaluation runner builds its project with `install.py` |
 | `maintenance/scripts/run_evals.py`, `maintenance/evals/cases.json`, or `maintenance/evals/holdout.json` | `test_run_evals.py` |
 | A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `dist/` |
-| A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
-| A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
+| A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/framework/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
+| A new skill, or a file in `setup/` | `python3 -I maintenance/tests/framework/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed --dry-run`, then the run after the owner approves it. This uses model calls. |
-| All the checks, when the owner asks, and before a release | `python3 -I maintenance/scripts/run_checks.py`. It includes `python3 -B -m unittest discover -s maintenance/tests`, which finds a change that breaks the test of a different script |
-| `maintenance/scripts/token_review.py` or `maintenance/token-review.md` | `python3 -I maintenance/tests/test_token_review.py` |
+| All the checks, when the owner asks, and before a release | `python3 -I maintenance/scripts/run_checks.py`. It runs the two test groups, `maintenance/tests/repo/` and `maintenance/tests/framework/`. A full run finds a change that breaks the test of a different script |
+| Only the health of this repository, when the owner asks | `python3 -I maintenance/scripts/run_checks.py --repo`. It does not run the framework tests |
+| The checks that a project runs before a merge, when the owner asks, and before a release | `python3 -I maintenance/scripts/run_checks.py --project` |
+| `maintenance/scripts/token_review.py` or `maintenance/token-review.md` | `python3 -I maintenance/tests/repo/test_token_review.py` |
 | A file in `.github/workflows/` | `zizmor .github/workflows`, when zizmor is installed. Pin each action to a full commit SHA |
 | Before a release | `python3 -I maintenance/scripts/run_evals.py --all --dry-run`, then the run with `--max-cost` set to the dry-run cost, after the owner approves it. Add `--runtime codex` and `--runs 3` only when the owner asks. `--runs 3` makes the cost 3 times larger |
 | Before a release | The security benchmark sample. See "Security benchmark sample" below. This uses model calls. |
-| A file in `framework/skills/code-review/scripts/` or `framework/skills/security-review/scripts/` | That script's test file only, such as `python3 -I maintenance/tests/test_check_findings.py` |
+| A file in `framework/skills/code-review/scripts/` or `framework/skills/security-review/scripts/` | That script's test file only, such as `python3 -I maintenance/tests/framework/test_check_findings.py` |
 
 1. GitHub runs the secret scan of the new commits on each pull request and each push to `main`. A found secret fails the merge, with no exception. The workflow is `.github/workflows/secrets.yml`.
-    GitHub runs the other checks only when the owner starts them (Actions, Checks, Run workflow), and for each release tag `v*`. The checks are skills, `dist/`, writing, token review open items, and all tests. The workflow is `.github/workflows/checks.yml`.
-2. Each script in `framework/` and `setup/` has a test file in `tests/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
-3. Tests and evaluation runs use temporary folders only. They never read or change a real project.
-4. A test that needs a tool that is not installed is skipped, and it shows as skipped. Example: the PHP tests without `php`.
+    GitHub runs the other checks only when the owner starts them (Actions, Checks, Run workflow), and for each release tag `v*`. The workflow installs each tool that the checks need, then runs `run_checks.py`: the repo, framework, and project groups. The workflow is `.github/workflows/checks.yml`.
+2. Each script in `framework/` and `setup/` has a test file in `tests/framework/`. Put the test of a script in `maintenance/` in `tests/repo/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
+3. Tests and evaluation runs use temporary folders only. They never read or change a real project. The one exception is `local-project/`, the test project of `project_pass.py`. Git ignores it.
+4. A test that needs a tool that is not installed fails with `MISSING DEPENDENCY`, the tool, and its install command. Example: the PHP tests without `php`. Ask the owner to approve the install. Give the dependency report from the `dependencies` skill.
 5. Record the commands that you ran and their results in the pull request.
 
 ## Versions and the changelog

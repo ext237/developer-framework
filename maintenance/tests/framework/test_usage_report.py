@@ -7,10 +7,10 @@ The usage report is framework/skills/team-workflow/scripts/usage_report.py. The 
 writes the log. The coordinator and the owner run the report to audit the token use of each agent run.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_usage_report.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_usage_report.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "framework" / "skills" / "team-workflow" / "scripts" / "usage_report.py"
 MODELS = ROOT / "framework" / "agents" / "models.json"
 

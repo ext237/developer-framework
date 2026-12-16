@@ -7,10 +7,10 @@ do not allow, the guard blocks an interface edit until the agent reads the patte
 hook records each changed file, and the stop gate blocks one time on a failed check. Each test runs the hook as Claude Code runs it, in a temporary project folder.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_hooks.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_hooks.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -24,8 +24,15 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 HOOKS = ROOT / "framework" / "hooks"
+
+
+# A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.
+def require(test: unittest.TestCase, ready: object, tool: str, install: str) -> None:
+    """Fail with MISSING DEPENDENCY when the tool is not ready."""
+    if not ready:
+        test.fail(f"MISSING DEPENDENCY: {tool}. The test did not run. Ask the owner to approve the install: {install}")
 
 
 class HookTest(unittest.TestCase):
@@ -205,12 +212,12 @@ class HookTest(unittest.TestCase):
             self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
 
     def test_detector_installer_is_blocked_and_detect_is_allowed(self) -> None:
-        for command in ("npx unslop-anything", "npx unslop-anything --agent codex", "npx --yes unslop-anything@3.2.0 --project",
+        for command in ("npx unslop-anything", "npx unslop-anything --agent codex", "npx unslop-anything@3.5.0 hook", "npx --yes unslop-anything@3.5.0 --project",
                         "cd web && npx unslop-anything"):
             self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 2, command)
         for command in ("npx --no-install unslop-anything detect src --fail-on noticeable",
-                        "npx --yes unslop-anything@3.2.0 detect web --json",
-                        "npm install --save-dev --save-exact --ignore-scripts unslop-anything@3.2.0",
+                        "npx --yes unslop-anything@3.5.0 detect web --json",
+                        "npm install --save-dev --save-exact --ignore-scripts unslop-anything@3.5.0",
                         "cat .unslop-anything/config.json", 'git commit -m "add unslop-anything"', "rg unslop-anything docs"):
             self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
 
@@ -332,7 +339,24 @@ class HookTest(unittest.TestCase):
         code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
         self.assertEqual(code, 0, error)
 
-    def test_missing_tool_is_not_run_and_does_not_block(self) -> None:
+    def test_missing_program_stops_the_work_and_runs_no_check(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "pyproject.toml").write_text('[project]\nname = "demo"\nversion = "0"\n', encoding="utf-8")
+        (self.project / "app.py").write_text("BAD = 1\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
+        env_path = os.environ["PATH"]
+        os.environ["PATH"] = os.path.dirname(sys.executable)
+        try:
+            code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        finally:
+            os.environ["PATH"] = env_path
+        self.assertEqual(code, 2)
+        self.assertIn("STOPPED. No check ran, because a tool is missing", error)
+        self.assertIn("Do you want to install it, or should I?", error)
+        self.assertIn("(needed by: Ruff lint)", error)
+        self.assertNotIn("FAIL Python structure", error)
+
+    def test_missing_config_file_is_not_run_and_does_not_block(self) -> None:
         self.add_skill_with_checker()
         (self.project / "app.py").write_text("GOOD = 1\n", encoding="utf-8")
         self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
@@ -357,13 +381,12 @@ class HookTest(unittest.TestCase):
         event = {"hook_event_name": "SubagentStop", "agent_type": "reviewer", "agent_id": "r1", "stop_hook_active": False}
         self.assertEqual(self.hook("stop-gate", event)[0], 0)
 
-    @unittest.skipUnless(shutil.which("ruff"), "ruff is not installed")
     def test_python_file_is_formatted_after_the_edit(self) -> None:
+        require(self, shutil.which("ruff"), "ruff", "brew install ruff")
+        require(self, shutil.which("uv"), "uv", "brew install uv")
         self.add_skill_with_checker()
         (self.project / "pyproject.toml").write_text('[project]\nname = "demo"\nversion = "0"\n', encoding="utf-8")
         (self.project / "app.py").write_text("x=[1,2]\n", encoding="utf-8")
-        if not shutil.which("uv"):
-            self.skipTest("uv is not installed")
         code, _, error = self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
         self.assertEqual(code, 0, error)
         self.assertEqual((self.project / "app.py").read_text(encoding="utf-8"), "x = [1, 2]\n")

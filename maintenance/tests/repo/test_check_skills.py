@@ -7,10 +7,10 @@ The skill format checker is maintenance/scripts/check_skills.py. Only the develo
 runs the skill format checker, on the skills in framework/skills/.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_skills.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/repo/test_check_skills.py
+    Run all the repo tests:  python3 -B -m unittest discover -s maintenance/tests/repo
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_skills.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "check_skills.py"
 
 
 # Write one skill folder with the given SKILL.md text and tools.
@@ -100,13 +100,34 @@ class CheckSkillsTests(unittest.TestCase):
         self.assertIn("demo/scripts/check_demo.py: no test file", out)
 
     def test_script_with_test_file_passes(self) -> None:
-        make_skill(self.root, "demo", GOOD)
+        make_skill(self.root, "demo", GOOD + "\nRun `scripts/check_demo.py`.\n")
         (self.root / "demo" / "scripts").mkdir()
         (self.root / "demo" / "scripts" / "check_demo.py").write_text("print('demo')\n", encoding="utf-8")
         tests = self.root.parent / "tests"
         tests.mkdir()
         (tests / "test_check_demo.py").write_text('"""Tests for demo/scripts/check_demo.py."""\n', encoding="utf-8")
         self.assertEqual(run(self.root, tests)[0], 0)
+
+    def test_script_that_nothing_names_is_found(self) -> None:
+        make_skill(self.root, "demo", GOOD)
+        (self.root / "demo" / "scripts").mkdir()
+        (self.root / "demo" / "scripts" / "check_demo.py").write_text("print('demo')\n", encoding="utf-8")
+        self.assertIn("demo/scripts/check_demo.py: no instruction, tools.json, or hook setting names this script", run(self.root)[1])
+
+    def test_script_named_in_tools_json_passes_the_use_check(self) -> None:
+        make_skill(self.root, "demo", GOOD, [dict(TOOL, check="python3 scripts/check_demo.py --version")])
+        (self.root / "demo" / "scripts").mkdir()
+        (self.root / "demo" / "scripts" / "check_demo.py").write_text("print('demo')\n", encoding="utf-8")
+        self.assertNotIn("names this script", run(self.root)[1])
+
+    def test_hook_script_needs_a_setting_that_names_it(self) -> None:
+        make_skill(self.root, "demo", GOOD)
+        hooks = self.root.parent / "hooks"
+        hooks.mkdir()
+        (hooks / "hooks.py").write_text("print('hook')\n", encoding="utf-8")
+        self.assertIn("hooks/hooks.py: no instruction", run(self.root)[1])
+        (hooks / "settings-template.json").write_text('{"command": "python3 hooks.py guard"}', encoding="utf-8")
+        self.assertNotIn("names this script", run(self.root)[1])
 
 
 if __name__ == "__main__":

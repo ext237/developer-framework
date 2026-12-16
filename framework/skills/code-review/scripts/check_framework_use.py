@@ -47,7 +47,7 @@ HOOK_STATE = ".claude/hooks/state"
 
 # Files that can name a framework path: the framework files, and the tool settings that do not ship.
 REFERENCE_ALLOWED = (
-    ".agents/**", ".claude/**", ".codex/**", "AGENTS.md", "CLAUDE.md", "docs/WORKING-WITH-AGENTS.md",
+    ".agents/**", ".claude/**", ".codex/**", "AGENTS.md", "CLAUDE.md", "framework-docs/**",
     ".github/**", ".gitlab-ci.yml", ".circleci/**", ".pre-commit-config.yaml", ".gitignore", ".gitattributes", ".vscode/**",
 )
 SKIP_FOLDERS = {".git", "node_modules", "vendor", "__pycache__", ".venv", "venv"}

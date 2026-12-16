@@ -7,10 +7,10 @@ The preflight script is framework/skills/preflight/scripts/preflight.py. Project
 before work starts, to find the tools that are not installed.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_preflight.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_preflight.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "framework" / "skills" / "preflight" / "scripts" / "preflight.py"
+SCRIPT = Path(__file__).resolve().parents[3] / "framework" / "skills" / "preflight" / "scripts" / "preflight.py"
 
 
 # Build a skills folder with one ready tool, one missing tool, and one manual tool.

@@ -7,10 +7,10 @@ the reading of skill loads from Claude Code and Codex events, and the build of t
 The runner is maintenance/scripts/run_evals.py. Only the developer-framework repository runs the runner.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_run_evals.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/repo/test_run_evals.py
+    Run all the repo tests:  python3 -B -m unittest discover -s maintenance/tests/repo
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ import tempfile
 import time
 import unittest
 
-RUNNER_PATH = Path(__file__).resolve().parents[1] / "scripts" / "run_evals.py"
+RUNNER_PATH = Path(__file__).resolve().parents[2] / "scripts" / "run_evals.py"
 SPEC = importlib.util.spec_from_file_location("run_evals", RUNNER_PATH)
 RUNNER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(RUNNER)

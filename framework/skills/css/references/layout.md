@@ -20,7 +20,7 @@ Each token number is the size in quarter-rems: `--space-4` is 1rem, and `--space
 2. Text in normal flow uses the heading and paragraph margins from `base-template.css`. See [typography.md](typography.md).
 3. A grid or flex component that uses `gap` sets its text margins to zero with its own class.
 4. Do not add a child margin and a parent gap together, unless you want the sum.
-5. Use logical properties, such as `padding-inline` and `margin-block-start`.
+5. Use logical properties, such as `padding-inline` and `margin-block-start`. Do not set letter spacing on Arabic text.
 6. Keep the reading width of text (`--measure`) separate from the width of the page grid.
 
 Choose the space by the relationship between the two items:

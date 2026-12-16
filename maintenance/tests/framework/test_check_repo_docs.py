@@ -6,10 +6,10 @@ This test file checks that the docs-repository checker still finds each problem 
 The checker is framework/skills/docs-repository/scripts/check_repo_docs.py. Projects run the checker on their own documents.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_repo_docs.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_repo_docs.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import sys
 import tempfile
 import unittest
 
-CHECKER = Path(__file__).resolve().parents[2] / "framework" / "skills" / "docs-repository" / "scripts" / "check_repo_docs.py"
+CHECKER = Path(__file__).resolve().parents[3] / "framework" / "skills" / "docs-repository" / "scripts" / "check_repo_docs.py"
 
 # A README with each usual heading and text in each section. The checker reports no problem for this README.
 README = """# Demo

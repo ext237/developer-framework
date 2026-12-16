@@ -24,14 +24,15 @@ What the script installs:
   that the project made or changed, the script copies the skills into .claude/skills instead.
 - The role agent sources in <project>/.agents/agents/, with build_agents.py. The script then runs
   build_agents.py, which writes .claude/agents/ and .codex/agents/.
-- docs/WORKING-WITH-AGENTS.md, the guide for the people who work on the project.
+- framework-docs/, the documents for people: manual.md, working-with-agents.md, and inventory.md.
+  inventory.md lists each place where setup put framework files. The script writes it again at each install.
 - AGENTS.md from setup/templates/AGENTS-template.md, when the project has none. When the project has
   an AGENTS.md, the script writes .agents/AGENTS-framework.md. A person or an agent merges it by hand.
 - A block of lines in .gitignore, between "# developer-framework start" and "# developer-framework end".
   When the framework files stay out of Git, the block lists them.
 - A block of lines in .gitattributes, with the same markers, when the answers need one:
   export-ignore lines keep the framework files out of zip downloads, and "* text=auto" sets line endings.
-- With the answers, the docs-repository pre-commit hook and .editorconfig.
+- With the answers, the docs-repository pre-commit hook, the definition-of-done pre-push hook, and .editorconfig.
   A project file with the same name is kept, and the plan says KEEP.
 - For Claude Code, CLAUDE.md with the one line "@AGENTS.md". Claude Code reads AGENTS.md only when the
   project has no CLAUDE.md, so the import makes sure that it reads the framework rules. When the project
@@ -75,7 +76,8 @@ UI_DETECTOR = {"ask": "Ask before each merge", "always": "Run before each merge"
 UI_SKILLS = ("ui-design", "swiftui", "apple-apps", "windows-apps", "react")
 DEFAULT_BROWSER_SUPPORT = "Baseline Widely available"
 SECURITY_DOCS = "docs/features/*/*-SEC.md"
-GUIDE = "docs/WORKING-WITH-AGENTS.md"
+DOCS_FOLDER = "framework-docs/"
+GUIDE, MANUAL, INVENTORY = DOCS_FOLDER + "working-with-agents.md", DOCS_FOLDER + "manual.md", DOCS_FOLDER + "inventory.md"
 CLAUDE_FILE, CLAUDE_IMPORT = "CLAUDE.md", "@AGENTS.md"
 HOOK_FOLDER, HOOK_STATE, SETTINGS_MERGE = ".claude/hooks/", ".claude/hooks/state/", ".agents/claude-settings-framework.json"
 BLOCK_START, BLOCK_END = "# developer-framework start", "# developer-framework end"
@@ -177,6 +179,7 @@ def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path
             files.update({f"{folder}/{skill}/{relative}": source for relative, source in source_files(SKILLS / skill).items()})
     files.update({f".agents/agents/{relative}": source for relative, source in source_files(AGENTS).items()})
     files[GUIDE] = TEMPLATES / "WORKING-WITH-AGENTS.md"
+    files[MANUAL] = ROOT / "framework" / "manual.md"
     if "claude" in answers["runtimes"]:
         files[CLAUDE_FILE] = TEMPLATES / "CLAUDE-template.md"
     if uses_hooks(answers):
@@ -266,7 +269,7 @@ def framework_paths(answers: dict) -> list[str]:
         paths += [CLAUDE_SKILLS, ".claude/agents/"] + ([HOOK_FOLDER] if uses_hooks(answers) else [])
     if "codex" in answers["runtimes"]:
         paths.append(".codex/agents/")
-    return paths + ["AGENTS.md", GUIDE] + ([CLAUDE_FILE] if "claude" in answers["runtimes"] else [])
+    return paths + ["AGENTS.md", DOCS_FOLDER] + ([CLAUDE_FILE] if "claude" in answers["runtimes"] else [])
 
 
 # Return the .gitignore block for the answers.
@@ -317,6 +320,13 @@ def hook_text(answers: dict) -> str:
     return re.sub(r'^CHECKER=".*"$', f'CHECKER="{checker}"', source, flags=re.M)
 
 
+# Return the pre-push hook text, with the merge checks path for the first runtime.
+def push_hook_text() -> str:
+    source = (SKILLS / "definition-of-done" / "assets" / "pre-push-template.sh").read_text(encoding="utf-8")
+    checks = f"{SKILL_HOME}/definition-of-done/scripts/merge_checks.py"
+    return re.sub(r'^CHECKS=".*"$', f'CHECKS="{checks}"', source, flags=re.M)
+
+
 # Return the fingerprint of a text.
 def text_fingerprint(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -340,7 +350,7 @@ def plan_agents_file(project: Path, answers: dict, recorded: dict) -> tuple[str,
     return ("MERGE", ".agents/AGENTS-framework.md", text)
 
 
-# Return the planned changes to the root files: AGENTS.md, .gitignore, .gitattributes, and the pre-commit hook.
+# Return the planned changes to the root files: AGENTS.md, .gitignore, .gitattributes, and the Git hooks.
 def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) -> list[tuple[str, str, str]]:
     """Returns (action, project path, new text). recorded is the AGENTS.md part of the install record."""
     plan = [plan_agents_file(project, answers, recorded or {})]
@@ -363,6 +373,14 @@ def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) 
             plan.append(("SKIP", ".git/hooks/pre-commit", "the project has its own hook; merge by hand"))
         else:
             plan.append(("ADD", ".git/hooks/pre-commit", hook_text(answers)))
+    if answers.get("pre_push_hook"):
+        hook = project / ".git" / "hooks" / "pre-push"
+        if not (project / ".git").is_dir():
+            plan.append(("SKIP", ".git/hooks/pre-push", "the project is not a Git repository"))
+        elif hook.exists() and "definition-of-done hook" not in hook.read_text(encoding="utf-8", errors="replace"):
+            plan.append(("SKIP", ".git/hooks/pre-push", "the project has its own hook; merge by hand"))
+        else:
+            plan.append(("ADD", ".git/hooks/pre-push", push_hook_text()))
     return plan
 
 
@@ -463,12 +481,12 @@ def apply_link(target: Path, action: str, link_target: str) -> None:
         target.unlink()
 
 
-# Write one root file. Make the pre-commit hook executable.
+# Write one root file. Make the Git hooks executable.
 def write_root_file(project: Path, relative: str, text: str) -> None:
     target = project / relative
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
-    if relative == ".git/hooks/pre-commit":
+    if relative in (".git/hooks/pre-commit", ".git/hooks/pre-push"):
         target.chmod(0o755)
 
 
@@ -533,6 +551,49 @@ def record_install(project: Path, answers_path: Path, record: dict, install: tup
     answers_path.write_text(json.dumps(record, indent=4) + "\n", encoding="utf-8")
 
 
+# Write framework-docs/inventory.md: each place in the project where setup put framework files.
+def write_inventory(project: Path, answers: dict, skills: list[str]) -> None:
+    """The list comes from the files on disk after the install, so it is correct also after a merge by hand."""
+    places = [
+        (".agents/skills/", f"The skills: {', '.join(skills)}"),
+        (".agents/agents/", "The sources of the role agents"),
+        (".agents/setup.json", "Your setup answers, and the record of this install"),
+        (".agents/AGENTS-framework.md", "The framework rules, to merge by hand into AGENTS.md. Delete it after the merge"),
+        (".agents/claude-settings-framework.json", "The framework hook settings, to merge by hand into your Claude Code settings"),
+        (CLAUDE_SKILLS, "The skills for Claude Code: a link to .agents/skills/, or a copy"),
+        (".claude/agents/", "The role agents for Claude Code"),
+        (HOOK_FOLDER, "The Claude Code hooks and their rules"),
+        (settings_path(answers), "The Claude Code settings that start the hooks"),
+        (".codex/agents/", "The role agents for Codex"),
+        ("AGENTS.md", "The rules that each agent reads at the start of a session"),
+        (CLAUDE_FILE, "One line for Claude Code: read AGENTS.md"),
+        (DOCS_FOLDER, "The documents for people: this inventory, the manual, and the guide"),
+        (".git/hooks/pre-push", "The pre-push hook: the merge checks before each push"),
+        (".git/hooks/pre-commit", "The pre-commit hook: the document checks before each commit"),
+    ]
+    rows = []
+    for relative, purpose in places:
+        path = project / relative.rstrip("/")
+        if path.is_symlink():
+            rows.append(f"| `{relative}` | {purpose} | link |")
+        elif path.is_dir():
+            count = sum(1 for item in path.rglob('*') if item.is_file())
+            # On the first install, the inventory is not on disk yet. Count it too.
+            count += 1 if relative == DOCS_FOLDER and not (project / INVENTORY).exists() else 0
+            rows.append(f"| `{relative}` | {purpose} | {count} |")
+        elif path.is_file() or relative == INVENTORY:
+            rows.append(f"| `{relative}` | {purpose} | 1 |")
+    text = ("# Framework file inventory\n\n"
+            f"Setup wrote this file on {datetime.date.today().isoformat()}. It lists each place where setup put framework files in this project.\n"
+            "Setup writes this file again at each install. Do not edit it.\n\n"
+            "| Location | What it holds | Files |\n| --- | --- | --- |\n" + "\n".join(rows) + "\n\n"
+            "Setup also adds a block of lines to `.gitignore`, and sometimes to `.gitattributes`. The block starts with "
+            "`# developer-framework start`.\n")
+    target = project / INVENTORY
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+
 # Read the arguments, make the plan, print it, and apply it with --write.
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -567,6 +628,8 @@ def main() -> int:
     status = build_agents(project, answers, skills, catalog, args.write)
     if args.write:
         record_install(project, answers_path, record, (skills, mode, files, roots))
+        write_inventory(project, answers, skills)
+        print(f"WRITE  {INVENTORY}")
     result = "written" if args.write else "plan only; add --write to install"
     print(f"SETUP: {len(skills)} skills for {', '.join(answers['runtimes'])}; Claude Code skills: {mode}; {result}.")
     return 1 if status else 0

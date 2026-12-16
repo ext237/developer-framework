@@ -20,7 +20,7 @@ metadata:
 3. A test that failed and then passed on a retry is not a pass. Record both results, and find the cause.
 4. The author of a change does not approve or merge it. The project's `AGENTS.md` names who can merge.
 5. A merge is not a release. A release, and each change to production, needs a person's approval.
-6. Report each check that did not run, and why. Do not leave it out.
+6. Report each check that did not run, and why. Do not leave it out. When a tool is missing, stop all work and ask the owner, as the project's `AGENTS.md` says.
 
 ## Done means
 
@@ -41,6 +41,21 @@ metadata:
 | For a change to interface code: the generic UI detector ran, or the owner said no, as the **Generic UI detector** line in `AGENTS.md` says | `ui-design` |
 | For a change to interface code: each pattern entry that the change added or changed is in the report to the owner | `docs-project` |
 | The test run record exists, and the pull request has its summary | [references/test-records.md](references/test-records.md) |
+
+## Merge checks
+
+[scripts/merge_checks.py](scripts/merge_checks.py) runs the checks that apply to the change. They are the secret scan, the checker of each installed skill, and the lint checks of the Claude Code hooks. They also include each project test that has a test header. The script ends with one summary line: PASS, BLOCKED with each failed check, or STOPPED with each missing tool.
+
+1. Run `scripts/merge_checks.py` before each merge, and report the summary line.
+2. The script finds each tool before any check runs. When a tool is missing, no check runs, and the script stops. Then stop all work, and ask the owner, as the project's `AGENTS.md` says.
+3. Setup can install [assets/pre-push-template.sh](assets/pre-push-template.sh) as `.git/hooks/pre-push`. Then the checks run before each push, also when the owner pushes without an agent.
+4. When you add a test, give it a test header. In its first 10 lines, in comments, name its tools and its command:
+    ```js
+    // needs: node, @axe-core/playwright
+    // run: npx playwright test tests/wcag/contrast.spec.js
+    ```
+    A tool is a program, or a package in `node_modules/`, `.venv/`, or `vendor/`. Nothing else needs a change.
+5. `git push --no-verify` skips the hook. Say why in the pull request.
 
 ## Test records
 

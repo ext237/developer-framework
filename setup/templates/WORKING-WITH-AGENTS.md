@@ -47,6 +47,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 4. For each task, `developer` writes the code. Then `reviewer`, `security`, and sometimes `performance` review the code at the same time. The coordinator puts their findings in one list, and the developer fixes them in one pass. Then `qa` and `security` test the code.
 5. The coordinator checks the definition of done, and reports to you.
 6. You merge. An agent never merges its own change.
+    When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
 
 ## What you approve
 
@@ -81,7 +82,7 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 | Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds, and all the checks of one stop in 240 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
 | Usage log, at each stop | Records the agent, its tier, the task, and the tokens of each model in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
 
-A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the agent, but you see a message.
+A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the agent, but you see a MISSING DEPENDENCY message. The agent asks you to approve the install. A check that did not run stops the merge.
 
 ### Change the rules
 

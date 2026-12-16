@@ -27,8 +27,9 @@ after-read  Records each "read_first" file that the agent read, with the Read to
 stop-gate   Runs the fast checks (lint and the skill checkers) on the files that the agent
             changed. A failure blocks the stop one time, so that the agent fixes it. When the
             checks fail again, the agent can stop, and the result is "needs-review".
-            A check whose tool is missing is NOT RUN. NOT RUN does not block, and the owner
-            sees it.
+            When a program that a check needs is missing, no check runs, and the gate blocks the
+            stop one time: the agent must stop its work and ask the owner to install the program.
+            A missing project file, such as a config file, makes only that check NOT RUN.
 usage-log   Adds the token use of the session or the agent run to .claude/hooks/state/usage.jsonl,
             in the main working folder of the repository. Each line is a total up to that stop:
             the agent, its tier, the task ID from its first message, and the tokens of each model.
@@ -36,7 +37,7 @@ usage-log   Adds the token use of the session or the agent run to .claude/hooks/
             the file. This hook never blocks.
 
 The rules for each role, and the checks for each skill, are in checks.json next to this file.
-A project can set its own test folders in .agents/hooks.json. See docs/WORKING-WITH-AGENTS.md.
+A project can set its own test folders in .agents/hooks.json. See framework-docs/working-with-agents.md.
 
 The hooks find measurable problems only. They do not stop each file change that a Bash command
 can make, and they do not read the scripts that a command runs. Keep the review and the CI checks.
@@ -569,19 +570,36 @@ def changed_files(project: Path, event: dict) -> list[str]:
     return sorted(file for file in files if (project / file).is_file())
 
 
+# Return True when a need names only project files, such as a config file. Other needs name a program.
+def file_need(need: str) -> bool:
+    return all("/" in choice or "." in choice for choice in need.split("|"))
+
+
 # Run each check that applies to the changed files. Return one result for each check.
+# A missing program stops the gate before any check runs: those results have "missing". A missing project
+# file, such as a config file, makes only that check NOT RUN.
 def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
-    results, end = [], time.monotonic() + STOP_BUDGET
+    results, missing, applicable = [], [], []
     for check in rules.get("checks", []):
         if not has_skill(project, check["skill"]):
             continue
         selected = [file for file in files if matches(file, check["files"])]
         if not selected:
             continue
-        ok, reason = ready(project, check.get("needs", []))
+        needs = check.get("needs", [])
+        ok, reason = ready(project, [need for need in needs if file_need(need)])
         if not ok:
             results.append({"name": check["name"], "result": "NOT RUN", "detail": reason})
             continue
+        ok, reason = ready(project, [need for need in needs if not file_need(need)])
+        if not ok:
+            missing.append({"name": check["name"], "result": "NOT RUN", "detail": reason, "missing": True})
+            continue
+        applicable.append((check, selected))
+    if missing:
+        return results + missing
+    end = time.monotonic() + STOP_BUDGET
+    for check, selected in applicable:
         left = int(end - time.monotonic())
         if left < 1:
             results.append({"name": check["name"], "result": "NOT RUN", "detail": f"the stop checks used all {STOP_BUDGET} seconds"})
@@ -591,7 +609,7 @@ def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
             command += selected if part == "{files}" else [part]
         code, output = run(project, command, min(check.get("timeout", 60), left))
         if code == 127 or code == 124:
-            results.append({"name": check["name"], "result": "NOT RUN", "detail": output[:200]})
+            results.append({"name": check["name"], "result": "NOT RUN", "detail": output[:200], "missing": code == 127})
         else:
             results.append({"name": check["name"], "result": "PASS" if code == 0 else "FAIL", "detail": tail(output) if code else ""})
     return results
@@ -623,6 +641,19 @@ def stop_gate(event: dict) -> int:
     if last.get("fingerprint") == fingerprint and last.get("status") == "PASS":
         return 0
     results = run_checks(project, files, rules)
+    missing = [result for result in results if result.get("missing")]
+    if missing and not event.get("stop_hook_active"):
+        # A check cannot run. Stop the work one time, so that the agent asks the owner. Do not guess a result.
+        last_file.parent.mkdir(parents=True, exist_ok=True)
+        last_file.write_text(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "role": role, "status": "missing-dependency",
+                                         "fingerprint": fingerprint, "files": files, "results": results}, indent=2) + "\n",
+                             encoding="utf-8")
+        lines = ["Stop check: STOPPED. No check ran, because a tool is missing. Stop all work. Do not try another way to run"
+                 " the check. Tell the owner each tool and the check that needs it. Give the dependency report from the"
+                 " dependencies skill. Ask: \"Do you want to install it, or should I?\" When you cannot install it, give the"
+                 " install command."]
+        lines += [f"MISSING DEPENDENCY {result['detail']} (needed by: {result['name']})" for result in missing]
+        return block("\n".join(lines))
     failed = [result for result in results if result["result"] == "FAIL"]
     not_run = [result for result in results if result["result"] == "NOT RUN"]
     status = "PASS" if not failed else "needs-review" if event.get("stop_hook_active") else "FAIL"
@@ -642,6 +673,10 @@ def stop_gate(event: dict) -> int:
         notes.append("Stop check: the checks still fail after one more try. Result: needs-review. "
                      "Report each failed check to the owner. See .claude/hooks/state/last-check.json.")
     notes += [f"Stop check: NOT RUN {result['name']}: {result['detail']}" for result in not_run]
+    if any(result.get("missing") for result in not_run):
+        notes.append("MISSING DEPENDENCY: a check did not run because a tool is missing. Ask the owner to approve "
+                     "the install. Give the dependency report from the dependencies skill. Until then, report the "
+                     "check as NOT RUN. A check that did not run stops the merge.")
     if notes:
         print(json.dumps({"systemMessage": "\n".join(notes)}))
     return 0

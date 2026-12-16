@@ -27,6 +27,7 @@ At the start of each session, run `gh issue list --state open`. When issues are 
 6. Model calls cost the owner money. Before each run that uses model calls, run it with `--dry-run`. Show the owner each case, what it tests in one short sentence, and the cost limit. Start the run only after the owner approves it. Also ask before a second run of a failed case.
 7. Keep each run small: only the cases for the change, 1 run, Claude Code only. Use Codex and `--runs 3` only when the owner asks.
 8. Ask the owner before you install a package or a tool. Give the dependency report from the [dependencies skill](framework/skills/dependencies/SKILL.md).
+    Before you run a test or a check, find each tool that it needs. When a tool is missing, do not run the test, and do not run other tests. Stop all work. Tell the owner the tool and the test that needs it. Give the dependency report from that skill. Ask: "Do you want to install it, or should I?" When you cannot install it, give the install command. Never report a test that did not run as passed.
 9. Get the owner's written approval before you weaken or remove a control. Controls are security rules, permissions, approval rules, accessibility rules, and required checks.
 10. A separate agent or person reviews each change before the merge. Never review the work of your own session.
 11. Commit, push, and merge only when the owner tells you to.

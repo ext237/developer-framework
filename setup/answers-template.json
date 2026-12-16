@@ -35,6 +35,7 @@
         },
         "keep_test_runs": false,
         "pre_commit_hook": false,
+        "pre_push_hook": true,
         "claude_hooks": true,
         "editorconfig": false,
         "gitattributes": false
