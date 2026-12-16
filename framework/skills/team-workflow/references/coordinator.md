@@ -50,7 +50,7 @@ The line gives the agent, its tier, the task ID, and the tokens of each model. T
     python3 -I .agents/skills/team-workflow/scripts/usage_report.py --export agent-logs/activity.csv > /dev/null
     ```
 
-    `agent-logs/activity.csv` is the one record of the agent runs of the project. It has one row for each model of each run: the task, the agent, the tier, the model, the tokens, and the result of the hand-back. Git tracks it. Commit it with the feature.
+    `agent-logs/activity.csv` is the one record of the agent runs of the project. It has one row for each model of each run. Each row gives the task, the agent, the tier, the model, the tokens, and the hand-back result. Git tracks it. Commit it with the feature.
     Never open the activity file. Run the report, and read its short output.
     Save each hand-back as `.agents/runs/<task ID>/hand-back-<role>.md` before the export, such as `hand-back-developer.md`. The report reads the result from it.
 2. At the end of each feature, run `--by task`. Show the totals and each flag to the owner.

@@ -15,7 +15,7 @@ Do not use a chat website for the setup. A chat website cannot check the tools o
 
 1. Confirm that you can read and write the user's project folder, and run commands on the user's computer. When you cannot, for example in a chat website, do not install anything. Give the user the steps in "How to use this file", and stop.
 2. Follow the install procedure in [setup/README.md](setup/README.md). Get a copy of this repository first. The procedure uses `setup/install.py` from that copy.
-3. At the end, propose the first work, and tell the user to read `docs/WORKING-WITH-AGENTS.md` in the project. That guide tells the user how to work with the agents.
+3. At the end, propose the first work, and tell the user to read `framework-docs/working-with-agents.md` in the project. That guide tells the user how to work with the agents.
 
 ## Rules for the setup
 

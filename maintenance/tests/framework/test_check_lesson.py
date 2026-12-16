@@ -6,10 +6,10 @@ This test file checks that the lesson checker finds an incomplete lesson and eac
 The checker is framework/skills/team-workflow/scripts/check_lesson.py. Projects run the checker before an agent sends a lesson.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_lesson.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_lesson.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "framework" / "skills" / "team-workflow" / "scripts" / "check_lesson.py"
+SCRIPT = Path(__file__).resolve().parents[3] / "framework" / "skills" / "team-workflow" / "scripts" / "check_lesson.py"
 FRAMEWORK = "https://github.com/ext237/developer-framework"
 
 GOOD = """# Lesson: Build / Ignored rule / framework/skills/php/references/security.md / Input

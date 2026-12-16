@@ -5,12 +5,12 @@ THIS SCRIPT IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-frame
 
 This script finds the format errors that stop a skill from loading or working:
 a wrong name, a missing description, a broken link, or a bad tools.json file.
-Run this script after each change to a skill, and before each merge of the developer-framework repository.
-The tests for this script are in maintenance/tests/test_check_skills.py.
+Run this script after each change to a skill, when the owner asks, and before a release.
+The tests for this script are in maintenance/tests/repo/test_check_skills.py.
 
 Usage: check_skills.py [skills-folder] [--tests tests-folder]
     skills-folder: default framework/skills
-    tests-folder:  default maintenance/tests
+    tests-folder:  default maintenance/tests/framework
 
 For each skill folder, this script checks that:
 - SKILL.md exists, with front matter: a name that matches the folder, a description, the MIT license,
@@ -19,9 +19,12 @@ For each skill folder, this script checks that:
   Templates in assets/ are skipped, because the links in a template point into the target project.
 - tools.json, when present, parses and has the required fields. Each "check" is a
   command, not a sentence. A manual tool has no check command.
-- Each file in scripts/ has a test file in the tests folder. A test file covers a script
+- Each file in scripts/ has a test file in the framework tests folder. A test file covers a script
   when the test file contains the script's path, such as "docs-tasks/scripts/check_tasks.py".
   The scripts in the agents/ and hooks/ folders next to the skills folder are checked the same way.
+- Each file in scripts/, and each script in hooks/, is named in a file that tells a project to run it:
+  a Markdown or JSON file in the skills, agents, or hooks folder, or a setup template. A script that
+  nothing names is copied into projects, but no agent or hook runs it.
 
 Exit codes: 0 = no failures, 1 = failures, 2 = the skills folder does not exist.
 """
@@ -166,7 +169,7 @@ def check_tools(folder: Path, failures: list[str]) -> None:
         check_tool(f"{folder.name}/tools.json: {name}", tool if isinstance(tool, dict) else {}, failures)
 
 
-# Check that each shipped script has a test file in the maintenance tests folder.
+# Check that each shipped script has a test file in the framework tests folder.
 def check_script_tests(skills: Path, tests: Path, failures: list[str]) -> None:
     """Add a failure for each script whose path is not in any test file."""
     test_text = "\n".join(path.read_text(encoding="utf-8") for path in sorted(tests.glob("test_*.py")))
@@ -180,12 +183,27 @@ def check_script_tests(skills: Path, tests: Path, failures: list[str]) -> None:
             failures.append(f"{name}: no test file in the tests folder contains this script's path")
 
 
+# Check that each script that runs in a project is named where an agent or a hook finds it.
+def check_script_use(skills: Path, failures: list[str]) -> None:
+    """Add a failure for each shipped script that no instruction, tool list, or hook setting names."""
+    framework = skills.parent
+    sources = [path for path in sorted(framework.rglob("*")) if path.suffix in (".md", ".json") and path.is_file()]
+    sources += [path for path in sorted((framework.parent / "setup" / "templates").glob("*")) if path.is_file()]
+    text = "\n".join(path.read_text(encoding="utf-8") for path in sources)
+    scripts = [path for path in sorted(skills.glob("*/scripts/*")) if path.is_file()]
+    scripts += sorted((framework / "hooks").glob("*.py"))
+    for script in scripts:
+        if script.name not in text:
+            name = f"{script.parents[1].name}/{script.parent.name}/{script.name}"
+            failures.append(f"{name}: no instruction, tools.json, or hook setting names this script")
+
+
 # Check each skill folder, then print the summary.
 def main() -> int:
     """Run all checks and return the exit code."""
     parser = argparse.ArgumentParser(description="Check the format of each skill.")
     parser.add_argument("skills", nargs="?", default="framework/skills")
-    parser.add_argument("--tests", default=str(Path(__file__).resolve().parents[1] / "tests"))
+    parser.add_argument("--tests", default=str(Path(__file__).resolve().parents[1] / "tests" / "framework"))
     args = parser.parse_args()
     skills, tests = Path(args.skills), Path(args.tests)
     if not skills.is_dir():
@@ -198,6 +216,7 @@ def main() -> int:
         check_links(folder, skills, failures)
         check_tools(folder, failures)
     check_script_tests(skills, tests, failures)
+    check_script_use(skills, failures)
     for failure in failures:
         print(f"FAIL {failure}")
     print(f"SKILLS: {len(folders)} skills; {len(failures)} failures.")

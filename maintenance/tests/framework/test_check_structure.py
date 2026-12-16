@@ -8,10 +8,10 @@ framework/skills/php/scripts/check_php_structure.php. Projects run the checkers 
 The PHP tests are skipped when php is not installed.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_structure.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_structure.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -23,10 +23,17 @@ import sys
 import tempfile
 import unittest
 
-SKILLS = Path(__file__).resolve().parents[2] / "framework" / "skills"
+SKILLS = Path(__file__).resolve().parents[3] / "framework" / "skills"
 PY_SCRIPT = SKILLS / "python" / "scripts" / "check_py_structure.py"
 PHP_SCRIPT = SKILLS / "php" / "scripts" / "check_php_structure.php"
 PHP = shutil.which("php")
+
+
+# A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.
+def require(test: unittest.TestCase, ready: object, tool: str, install: str) -> None:
+    """Fail with MISSING DEPENDENCY when the tool is not ready."""
+    if not ready:
+        test.fail(f"MISSING DEPENDENCY: {tool}. The test did not run. Ask the owner to approve the install: {install}")
 
 # A function body of 70 lines is over the 60-line review limit.
 PY_SMALL = "def small(x):\n    return x + 1\n"
@@ -79,25 +86,25 @@ class StructureTest(unittest.TestCase):
                                 capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
 
-    @unittest.skipUnless(PHP, "php is not installed")
     def test_php_small_function_passes(self) -> None:
+        require(self, PHP, "php", "brew install php")
         code, output = self.php(PHP_SMALL)
         self.assertEqual(code, 0, output)
 
-    @unittest.skipUnless(PHP, "php is not installed")
     def test_php_long_function_needs_review(self) -> None:
+        require(self, PHP, "php", "brew install php")
         code, output = self.php(PHP_BIG)
         self.assertEqual(code, 1, output)
         self.assertIn("function big: 74 lines (over 60)", output)
 
-    @unittest.skipUnless(PHP, "php is not installed")
     def test_php_reviewed_function_passes(self) -> None:
+        require(self, PHP, "php", "brew install php")
         code, output = self.php(PHP_REVIEWED)
         self.assertEqual(code, 0, output)
         self.assertIn("1 reviewed", output)
 
-    @unittest.skipUnless(PHP, "php is not installed")
     def test_php_missing_path_is_exit_2(self) -> None:
+        require(self, PHP, "php", "brew install php")
         result = subprocess.run([PHP, str(PHP_SCRIPT), str(self.root / "none")],
                                 capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)

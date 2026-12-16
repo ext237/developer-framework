@@ -205,7 +205,7 @@ A flag is not a defect. It requires a review with one of two outcomes:
 
 1. **Split:** extract the separable jobs, using the signals above.
 2. **Document:** when the function must stay whole, explain the structure in its doc comment. Then mark the function as reviewed, with the reason:
-    - With a linter, turn off the flagged rule for that function only, with the linter's comment. JavaScript: `/* eslint-disable <rule> -- <reason> */` before the function and `/* eslint-enable <rule> */` after it. Swift: `// swiftlint:disable:next <rule>`, with the line `/// Reason: <reason>` at the end of the doc comment, just before it.
+    - With a linter, turn off the flagged rule for that function only, with the linter's comment. JavaScript: `/* eslint-disable <rule> -- <reason> */` before the function and `/* eslint-enable <rule> */` after it. Swift: `// swiftlint:disable:next <rule>`, with the line `/// Reason: <reason>` at the end of the doc comment, directly before it.
     - With a language skill's checker, add `structure-reviewed: <reason>` to the doc comment.
 
 Do not ignore a flag, and do not split code only to make the flag go away.

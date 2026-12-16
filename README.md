@@ -74,7 +74,7 @@ The full list for each skill is in its `tools.json` file. The agent shows you ea
 1. Open your project folder in your code editor or terminal, and start Claude Code or Codex.
 2. Tell the agent: "Set up this project with the instructions at https://github.com/ext237/developer-framework/blob/main/START_HERE.md"
 3. Answer the agent's questions, and approve the install plan.
-4. Read `docs/WORKING-WITH-AGENTS.md` in your project. It tells you how to work with the agents.
+4. Read `framework-docs/working-with-agents.md` in your project. It tells you how to work with the agents.
 
 For an existing project, setup does not change the application code. [START_HERE.md](START_HERE.md) has the details.
 
@@ -119,6 +119,7 @@ When the app cannot read the link, attach the file. For the same rules each time
 | Document | Contents |
 | --- | --- |
 | [START_HERE.md](START_HERE.md) | How to set up a project |
+| [framework/manual.md](framework/manual.md) | How the framework works, for people: when the checks run, missing tools, the writing check, and how to add your own test |
 | [setup/README.md](setup/README.md) | The install procedure that the agent follows, and how to update an install |
 | [CHANGELOG.md](CHANGELOG.md) | Release changes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change this framework |

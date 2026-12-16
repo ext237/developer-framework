@@ -29,6 +29,13 @@ For a brand or marketing page, the `brand` skill can give a reason from the bran
 | A cheerful error with no cause, such as "Oops! Something went wrong" | Name the failure and the next step for the user. The `ui-notifications` skill has the rules. |
 | A generic button label, such as "Submit", "OK", or "Continue" | Use a verb and its object: "Save draft", "Send invoice". |
 | A number in the code that looks like data, such as "10,000+ teams", "99.9% uptime", or "4.9 stars" | Show only numbers from real data, with their source. Remove the others. |
+| One word or phrase in a heading set apart with a color, italics, or a highlight | Give the full heading one style. Show emphasis with the words. |
+| Inter as the only font, from no design decision | Choose the fonts from the product's purpose and the platform. Record the reason in the tokens file. |
+| Generic feature icons, such as a lightning bolt, a rocket, or a shield, at the icon set's default stroke | Use an icon only when it shows the feature. Set the stroke and the size in the tokens. |
+| Each section fades or slides in when the page opens | Show the page content at once. Animate only new content, as in the `ui-motion` skill. |
+| Content hidden until a script adds a class | Show the content in the HTML and CSS. A script that fails or runs late must not leave an empty area. |
+| Placeholder content: a random-avatar service, a stock placeholder image, Lorem ipsum, "John Doe", "Acme" | Use real content, or an empty state that tells the user what to add. |
+| Metadata joined with middle dots, or an arrow attached to the end of each link or button label | Use the layout or a label to separate the metadata. Use an arrow only when the link goes to a new place. |
 | The "refined" look that many tools now make. An olive or clay accent on an off-white page. `//` marks in headings. Serif headings next to tiny code-font labels. | Choose the fonts and colors from the product's purpose, the platform, and the users. |
 
 ## Mobile screens
@@ -54,5 +61,5 @@ These patterns make a mobile app feel like a web page in a phone frame. Use the 
 5. No card is inside a card, unless the data has levels.
 6. No text uses promotional words, and no hint repeats its control's label.
 7. No screen opens with a greeting. Each error says what failed and what to do. Each button says what it does.
-8. Each number that looks like data comes from real data.
+8. Each number that looks like data comes from real data. No placeholder names, images, or text are left.
 9. On a mobile screen, do the "Mobile screens" checks. Use the largest system text size, and open the keyboard.

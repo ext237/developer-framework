@@ -30,3 +30,15 @@ node_modules/
 
 # Evaluation runs: raw session events of failed runs, for debugging.
 maintenance/evals/last-run/
+
+# The local test project of maintenance/scripts/project_pass.py. Do not delete it.
+maintenance/local-project/
+
+# The test times for issue #64. Temporary.
+test-times.csv
+
+# The state of the Claude Code hooks: the missing-tool stop of each session.
+.claude/hooks/state/
+
+# Personal Claude Code settings.
+.claude/settings.local.json

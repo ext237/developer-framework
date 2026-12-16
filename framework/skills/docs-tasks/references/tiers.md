@@ -47,7 +47,7 @@ Use the first row that applies.
 4. `t0` when each of these is true:
     - the task changes 1 or 2 files;
     - **Changes** gives the full signature of each function;
-    - the work is stubs, scaffolding, a rename, a move, a format change, or code that copies a named file in the project;
+    - the work is stubs, scaffolding, a rename, a move, a format change, or code that copies a named project file;
     - the task adds no package and changes no data.
 5. `t1` when each of these is true:
     - the task changes 4 files or fewer;

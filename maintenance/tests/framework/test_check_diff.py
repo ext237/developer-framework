@@ -6,10 +6,10 @@ This test file checks that the code-review diff checker finds each mechanical pr
 does not report correct code. The checker is framework/skills/code-review/scripts/check_diff.py.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_diff.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_diff.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -22,7 +22,14 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "framework" / "skills" / "code-review" / "scripts" / "check_diff.py"
+SCRIPT = Path(__file__).resolve().parents[3] / "framework" / "skills" / "code-review" / "scripts" / "check_diff.py"
+
+
+# A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.
+def require(test: unittest.TestCase, ready: object, tool: str, install: str) -> None:
+    """Fail with MISSING DEPENDENCY when the tool is not ready."""
+    if not ready:
+        test.fail(f"MISSING DEPENDENCY: {tool}. The test did not run. Ask the owner to approve the install: {install}")
 
 
 # Build the diff text for one file that the change adds lines to.
@@ -218,8 +225,7 @@ class CheckDiffTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
 
     def test_git_diff_from_the_base_branch(self) -> None:
-        if not shutil.which("git"):
-            self.skipTest("git is not installed")
+        require(self, shutil.which("git"), "git", "brew install git")
         root = Path(os.path.realpath(tempfile.mkdtemp()))
         self.addCleanup(shutil.rmtree, root, True)
         git = ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com"]
@@ -239,8 +245,7 @@ class CheckDiffTest(unittest.TestCase):
 
     # A ".gitattributes" line with "-diff" shows a file as binary in "git diff". The checker must still read it.
     def test_secret_in_a_file_marked_binary_is_found(self) -> None:
-        if not shutil.which("git"):
-            self.skipTest("git is not installed")
+        require(self, shutil.which("git"), "git", "brew install git")
         root = Path(os.path.realpath(tempfile.mkdtemp()))
         self.addCleanup(shutil.rmtree, root, True)
         git = ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com"]
@@ -255,8 +260,7 @@ class CheckDiffTest(unittest.TestCase):
         self.assertIn("FAIL CR16 leak.py:1", result.stdout)
 
     def test_binary_file_in_the_change_does_not_stop_the_script(self) -> None:
-        if not shutil.which("git"):
-            self.skipTest("git is not installed")
+        require(self, shutil.which("git"), "git", "brew install git")
         root = Path(os.path.realpath(tempfile.mkdtemp()))
         self.addCleanup(shutil.rmtree, root, True)
         git = ["git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.com"]

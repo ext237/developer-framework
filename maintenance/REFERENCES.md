@@ -218,7 +218,7 @@ These are opinion pieces, not standards. They gave the lists of generic defaults
 
 - [Ahmad Shadeed, "Web personality": brand character and the common signs of generated sites](https://ishadeed.com/article/web-personality/)
 - [birep, "LLM UI Smells": generic patterns in generated interfaces, with fixes](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
-- [Erkam Yaman, "unslop-anything": an agent skill and a static detector for generic patterns in web and mobile code. Its rule list showed the gaps that the mobile, copy, and icon rows in `smells.md` fill. `references/detector.md` uses its `detect` command as an optional tool. Version 3.2.0 was checked](https://github.com/erkamyaman/unslop-anything)
+- [Erkam Yaman, "unslop-anything": an agent skill and a static detector for generic patterns in web and mobile code. Its rule list showed the gaps that the mobile, copy, and icon rows in `smells.md` fill. `references/detector.md` uses its `detect` command as an optional tool. Version 3.5.0 was checked](https://github.com/erkamyaman/unslop-anything)
 
 ### Micro-interactions and the pattern register
 
@@ -299,7 +299,7 @@ Sources for the wording and structure of written framework instructions.
 
 **Supports:** [`asd-ste100`](../framework/skills/asd-ste100/SKILL.md), [`docs-features`](../framework/skills/docs-features/SKILL.md), [`docs-repository`](../framework/skills/docs-repository/SKILL.md).
 
-The framework is inspired by ASD-STE100. The references do not establish formal compliance. The official downloads site may deny automated requests; a 403 response from a checker is not proof that the official resource was removed.
+The framework is inspired by ASD-STE100. The references do not establish formal compliance. The official downloads site can deny automated requests; a 403 response from a checker is not proof that the official resource was removed.
 
 - [ASD-STE100 official downloads](https://www.asd-ste100.org/STE_downloads.html)
 - [CommonMark specification](https://spec.commonmark.org/)

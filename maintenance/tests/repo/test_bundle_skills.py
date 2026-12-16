@@ -6,10 +6,10 @@ This test file checks maintenance/scripts/bundle_skills.py: the files in dist/ a
 the skill folder, the single file has each file of the skill, and each link goes to a heading in the single file.
 
 How to run this test file:
-    Run this test file after each change to a skill in CHAT_SKILLS, and before each merge.
+    Run this test file after each change to a skill in CHAT_SKILLS or to its script, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_bundle_skills.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/repo/test_bundle_skills.py
+    Run all the repo tests:  python3 -B -m unittest discover -s maintenance/tests/repo
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import sys
 import unittest
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "maintenance" / "scripts" / "bundle_skills.py"
 SPEC = importlib.util.spec_from_file_location("bundle_skills", SCRIPT)
 BUNDLE = importlib.util.module_from_spec(SPEC)

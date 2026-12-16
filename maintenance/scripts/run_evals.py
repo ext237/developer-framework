@@ -71,7 +71,8 @@ Usage:
                                                The agent that writes a change never runs this.
     Options: --runtime claude|codex (repeat for both; default claude), --runs N (default 1),
              --max-cost USD (default 1.00), --fail-fast (stop at the first failed case),
-             --dry-run (list the selected cases and the expected cost; no model calls), --keep (keep the temporary folder)
+             --dry-run (list the selected cases and the expected cost; no model calls), --keep (keep the temporary folder),
+             --csv (add one row for each session to test-times.csv, with its cost and time; temporary, for issue #64)
 
 The script finds the programs with CLAUDE_BIN and CODEX_BIN, or on the PATH.
 
@@ -121,6 +122,8 @@ MAX_TOOL_CALLS = 8
 TIMEOUT_SECONDS = 900
 STALL_SECONDS = 180
 RESULT_TIMEOUT_SECONDS = 120
+# With --csv, run_cases adds one row for each session to test-times.csv. maintenance/scripts/timing.py has the columns.
+CSV_ROWS = False
 SKILL_CASE_COST = 0.35  # The highest usual cost of a Claude Code session that stops early.
 WORK_CASE_COST = 0.60  # The highest usual cost of a Claude Code session that does the full work.
 AGENT_SKILLS = re.compile(r"^skills:\n((?:  - .+\n)+)", re.M)
@@ -419,7 +422,12 @@ def run_cases(cases: list[dict], runtimes: dict[str, str], runs: int, folder: Pa
                 remove_case_files(case, folder)
                 log = LAST_RUN / f"{runtime}-{case['id']}-{number}.jsonl"
                 print(f"START {runtime:6} {case['id']:24} run {number}/{runs}  log: {shown(log)}", flush=True)
+                started = time.monotonic()
                 outcome = run_once(runtime, program, case, folder, log)
+                if CSV_ROWS:
+                    import timing
+                    timing.add_row("evals", f"{runtime} {case['id']} run {number}", "no" if outcome["setup_error"] else "yes",
+                                   "no" if outcome["problems"] else "yes", time.monotonic() - started, outcome["cost"])
                 outcomes.append(outcome)
                 cost += outcome["cost"]
                 print(f"END   {runtime:6} {case['id']:24} run {number}/{runs}  ${outcome['cost']:.2f}  {'; '.join(outcome['problems']) or 'ok'}", flush=True)
@@ -561,7 +569,12 @@ def main() -> int:
     parser.add_argument("--fail-fast", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--keep", action="store_true")
+    parser.add_argument("--csv", action="store_true")
     args = parser.parse_args()
+    if args.csv:
+        global CSV_ROWS
+        CSV_ROWS = True
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
 
     try:
         cases = select_cases(args, changed_files(args.base) if args.changed else [])

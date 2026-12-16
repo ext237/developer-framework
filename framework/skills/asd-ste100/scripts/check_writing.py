@@ -10,7 +10,9 @@ Profiles:
   general     Other prose. Long sentences are warnings.
 
 Exit codes: 0 = no failures, 1 = failures, 2 = no files found.
-Text in double quotes counts as an example and is not checked for vague words.
+Text in double quotes is an example or an exact text. The checker does not check it for vague words,
+and does not count its words in the sentence length.
+Indented text in a list item is prose. Text indented 4 columns past the list item text, or past the margin, is code.
 The checker cannot judge meaning, vocabulary, or grammar. A reviewer must check those.
 """
 
@@ -30,13 +32,13 @@ URL = re.compile(r"https?://\S+")
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_-]*")
 NUMBERED_STEP = re.compile(r"^\s*\d+\.\s+")
 BULLET = re.compile(r"^\s*[-*]\s+")
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9*`\"(])")
+SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][\"\u201d)]))\s+(?=[A-Z0-9*`\"\u201c(])")
 EXCLUDED_DIRS = frozenset({".git", ".venv", "node_modules", "dist", "build", "__pycache__", "vendor"})
 
 VAGUE = re.compile(
     r"\b(?:should|might|may|could|appropriate(?:ly)?|properly|as needed|if necessary|"
     r"simply|obviously|just|easy to|clearly|etc\.?|and so on|various|some sort of|"
-    r"fast|quick(?:ly)?|prompt(?:ly)?|soon|reasonable|periodically|user-friendly|intuitive|"
+    r"fast|quick(?:ly)?|promptly|soon|reasonable|periodically|user-friendly|intuitive|"
     r"robust|efficient(?:ly)?|minimal|if possible|where applicable|including but not limited to)\b",
     re.IGNORECASE,
 )
@@ -68,6 +70,12 @@ def prose(text: str) -> str:
     text = re.sub(r"\*\*|__|\*", "", text)
     text = NUMBERED_STEP.sub("", BULLET.sub("", text))
     return text.strip()
+
+
+# Remove quoted text before the word count, because an exact text cannot change.
+def unquoted(text: str) -> str:
+    """Returns the text without quoted parts. A quote that ends a sentence keeps its end mark."""
+    return QUOTED.sub(lambda match: match.group(0)[-2] if match.group(0)[-2:-1] in ".!?" else "", text)
 
 
 # Split a line into sentences.
@@ -125,7 +133,7 @@ class FileCheck:
             self.note(False, number, f"vague word \"{match.group(0)}\": state the exact action, value, or requirement")
         limit = PROCEDURE_LIMIT if NUMBERED_STEP.match(line) or BULLET.match(line) else DESCRIPTION_LIMIT
         for part in parts:
-            for sentence in SENTENCE_END.split(prose(part)):
+            for sentence in SENTENCE_END.split(unquoted(prose(part))):
                 words = len(WORD.findall(sentence))
                 if words > limit:
                     self.note(self.profile == "controlled", number,
@@ -137,6 +145,7 @@ class FileCheck:
         lines = self.path.read_text(encoding="utf-8").splitlines()
         in_front_matter = bool(lines) and lines[0].strip() == "---"
         fence = ""
+        text_column: int | None = None  # The column of the text of the current list item, or None outside a list.
         for number, raw in enumerate(lines, start=1):
             line = raw.strip()
             if in_front_matter:
@@ -145,7 +154,18 @@ class FileCheck:
             if line.startswith(("```", "~~~")):
                 fence = "" if fence and line.startswith(fence) else (fence or line[:3])
                 continue
-            if fence or not line or line.startswith(("<!--", ">")) or raw.startswith("    "):
+            # As in Markdown: text 4 or more columns to the right of the list item text, or of the margin, is code.
+            spaced = raw.expandtabs(4)
+            lead = len(spaced) - len(spaced.lstrip())
+            code_column = (text_column if text_column is not None else 0) + 4
+            item = NUMBERED_STEP.match(line) or BULLET.match(line)
+            if line and not fence and lead < code_column:
+                if item:
+                    text_column = lead + item.end()
+                elif lead == 0:
+                    text_column = None
+                code_column = (text_column if text_column is not None else 0) + 4
+            if fence or not line or line.startswith(("<!--", ">")) or lead >= code_column:
                 continue
             match = re.match(r"^(#{1,6})\s+", line)
             if match:

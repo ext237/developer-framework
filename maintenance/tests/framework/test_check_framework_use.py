@@ -7,10 +7,10 @@ framework path, and does not report the framework files or the tool settings. Th
 framework/skills/code-review/scripts/check_framework_use.py.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_framework_use.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_framework_use.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -24,7 +24,14 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "framework" / "skills" / "code-review" / "scripts" / "check_framework_use.py"
+SCRIPT = Path(__file__).resolve().parents[3] / "framework" / "skills" / "code-review" / "scripts" / "check_framework_use.py"
+
+
+# A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.
+def require(test: unittest.TestCase, ready: object, tool: str, install: str) -> None:
+    """Fail with MISSING DEPENDENCY when the tool is not ready."""
+    if not ready:
+        test.fail(f"MISSING DEPENDENCY: {tool}. The test did not run. Ask the owner to approve the install: {install}")
 INSTALLED = (
     ".agents/skills/ui-components/SKILL.md",
     ".agents/skills/ui-components/assets/notice/notice.css",
@@ -89,8 +96,7 @@ class FrameworkUseTest(unittest.TestCase):
         self.assertNotIn("developer-t2.toml", output)
 
     def test_package_folders_are_not_read(self) -> None:
-        if not shutil.which("git"):
-            self.skipTest("git is not installed")
+        require(self, shutil.which("git"), "git", "brew install git")
         subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)
         self.write("vendor/lib/readme.txt", "See .agents/skills/x.\n")
         code, output = self.check()
@@ -111,8 +117,7 @@ class FrameworkUseTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
 
     def test_git_ignored_files_are_not_read(self) -> None:
-        if not shutil.which("git"):
-            self.skipTest("git is not installed")
+        require(self, shutil.which("git"), "git", "brew install git")
         subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)
         self.write(".gitignore", "build/\n")
         self.write("build/out.js", "// from .agents/skills/x\n")

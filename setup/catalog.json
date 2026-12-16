@@ -1,5 +1,5 @@
 {
-    "about": "Which skills setup installs for each answer. setup/install.py reads this file. Each skill in framework/skills/ must be in this file: maintenance/tests/test_install.py checks it.",
+    "about": "Which skills setup installs for each answer. setup/install.py reads this file. Each skill in framework/skills/ must be in this file: maintenance/tests/framework/test_install.py checks it.",
     "core": [
         "asd-ste100",
         "code-design",

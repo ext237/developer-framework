@@ -141,7 +141,7 @@ FRAMEWORK_FOLDERS = (".agents/skills/**", ".agents/agents/**", ".claude/skills/*
                      ".codex/agents/**", ".claude/hooks/**")
 # Files that can name a framework path: the framework files, and the tool settings that do not ship.
 FRAMEWORK_REFERENCE_ALLOWED = (
-    ".agents/**", ".claude/**", ".codex/**", "AGENTS.md", "CLAUDE.md", "docs/WORKING-WITH-AGENTS.md",
+    ".agents/**", ".claude/**", ".codex/**", "AGENTS.md", "CLAUDE.md", "framework-docs/**",
     ".github/**", ".gitlab-ci.yml", ".circleci/**", ".pre-commit-config.yaml", ".gitignore", ".gitattributes", ".vscode/**",
 )
 

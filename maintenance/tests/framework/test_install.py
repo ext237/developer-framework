@@ -7,10 +7,10 @@ and keeps each file that a project changed. The install script is setup/install.
 that sets up a project runs the install script from a copy of the developer-framework repository.
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_install.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_install.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -26,12 +26,19 @@ import tempfile
 import unittest
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 INSTALL_PATH = ROOT / "setup" / "install.py"
 SPEC = importlib.util.spec_from_file_location("install", INSTALL_PATH)
 INSTALL = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INSTALL)
 CATALOG = json.loads((ROOT / "setup" / "catalog.json").read_text(encoding="utf-8"))
+
+
+# A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.
+def require(test: unittest.TestCase, ready: object, tool: str, install: str) -> None:
+    """Fail with MISSING DEPENDENCY when the tool is not ready."""
+    if not ready:
+        test.fail(f"MISSING DEPENDENCY: {tool}. The test did not run. Ask the owner to approve the install: {install}")
 
 
 # Return a full set of valid answers for a Python command-line project.
@@ -91,7 +98,7 @@ class AnswersTest(unittest.TestCase):
 
     def test_framework_outside_git_is_ignored(self) -> None:
         block = INSTALL.gitignore_block(good_answers(framework_in_git=False, runtimes=["codex"]))
-        for path in (".agents/", ".codex/agents/", "AGENTS.md", INSTALL.GUIDE):
+        for path in (".agents/", ".codex/agents/", "AGENTS.md", INSTALL.DOCS_FOLDER):
             self.assertIn(path, block)
         self.assertNotIn(".claude/", block)
         self.assertEqual(INSTALL.gitattributes_block(good_answers(framework_in_git=False)), "")
@@ -201,7 +208,11 @@ class InstallTest(unittest.TestCase):
 
     def test_guide_for_people_is_installed(self) -> None:
         self.install(good_answers())
-        self.assertTrue((self.project / "docs" / "WORKING-WITH-AGENTS.md").is_file())
+        self.assertTrue((self.project / "framework-docs" / "working-with-agents.md").is_file())
+        self.assertTrue((self.project / "framework-docs" / "manual.md").is_file())
+        inventory = (self.project / "framework-docs" / "inventory.md").read_text(encoding="utf-8")
+        self.assertIn("| `.agents/skills/` | The skills: ", inventory)
+        self.assertIn("| `AGENTS.md` |", inventory)
 
     def test_codex_only_project_gets_no_claude_folder(self) -> None:
         code, output = self.install(good_answers(runtimes=["codex"]))
@@ -278,6 +289,26 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertTrue((self.project / ".claude" / "settings.json").is_file())
         self.assertIn(".claude/hooks/state/", (self.project / ".gitignore").read_text(encoding="utf-8"))
+
+    def test_pre_push_hook_is_installed_in_a_git_project(self) -> None:
+        require(self, shutil.which("git"), "git", "brew install git")
+        subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)
+        code, output = self.install(good_answers(pre_push_hook=True))
+        self.assertEqual(code, 0, output)
+        hook = self.project / ".git" / "hooks" / "pre-push"
+        self.assertIn('CHECKS=".agents/skills/definition-of-done/scripts/merge_checks.py"', hook.read_text(encoding="utf-8"))
+        self.assertTrue(os.access(hook, os.X_OK))
+
+    def test_project_pre_push_hook_is_kept(self) -> None:
+        require(self, shutil.which("git"), "git", "brew install git")
+        subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)
+        hook = self.project / ".git" / "hooks" / "pre-push"
+        hook.parent.mkdir(parents=True, exist_ok=True)
+        hook.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        code, output = self.install(good_answers(pre_push_hook=True))
+        self.assertEqual(code, 0, output)
+        self.assertIn("the project has its own hook", output)
+        self.assertEqual(hook.read_text(encoding="utf-8"), "#!/bin/sh\nexit 0\n")
 
     def test_no_hooks_without_the_answer_or_without_claude(self) -> None:
         self.install(good_answers(claude_hooks=False))

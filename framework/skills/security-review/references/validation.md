@@ -21,7 +21,7 @@ Check the file with `python3 -I .agents/skills/security-review/scripts/check_fin
 2. Never file a finding of your own. Write a weakness that you notice under **For the security agent**, in one line.
 3. Never edit source code, tests, or SEC documents. Write only in the run folder.
 4. Set one status for each finding, with the table below.
-5. To reject a finding, give evidence. Evidence is a test that shows the attack is refused, or the exact line that stops the attack. "I could not reproduce it" is not evidence.
+5. To reject a finding, give evidence. Evidence is a test that shows the attack is refused. The exact line that stops the attack is also evidence. "I could not reproduce it" is not evidence.
 6. When you can prove nothing in either direction, set **Unconfirmed**. Never set **Rejected** without evidence.
 7. For a Blocking finding, or a finding with Critical or High impact, set **Rejection recommended**, not **Rejected**. Only the owner rejects these findings.
 
@@ -42,8 +42,8 @@ Check the file with `python3 -I .agents/skills/security-review/scripts/check_fin
 1. Start `security-validator` in the other runtime from the finder. Two different models have fewer of the same blind spots.
     - From Claude Code: run the `codex` command from `runners` in `.agents/agents/models.json`, in the validator's own working folder. Replace `{model}` with the Codex model of the validator's tier. When the tier sets `codex_effort`, add `-c model_reasoning_effort="<effort>"`.
     - Start the handoff with this line: "Follow the instructions in `.codex/agents/security-validator.toml`." For the `t4` copy, use `security-validator-t4.toml`. Then give the path of the findings file.
-    - From Codex: run the `claude` command from `runners`, with `{agent}` set to `security-validator` and `{model}` set to the Claude model of the tier.
-    - When the other runtime is missing, logged out, or out of usage, or the project has only one runtime: use the other tier copy, such as `security-validator-t4` after `security` at `t3`. Write "Same runtime" in **Validator note**. Tell the owner.
+    - From Codex: run the `claude` command from `runners`. Set `{agent}` to `security-validator`, and `{model}` to the Claude model of the tier.
+    - When the other runtime is missing, logged out, or out of usage, use the other tier copy. Do the same when the project has only one runtime. An example is `security-validator-t4` after `security` at `t3`. Write "Same runtime" in **Validator note**. Tell the owner.
 2. After the validator hands back, run `git status --porcelain` in its working folder. Only files in `.agents/runs/` can change. Discard each other change, and report it to the owner. The Claude Code hooks do not run for a Codex run, so this check is the only limit there.
 3. Give each Disputed finding, and each Rejection recommended, to the owner. Or give a Disputed finding to the validator at a higher tier. Never decide by a vote of the two agents.
 4. Keep each Rejected finding in the file, with its evidence. Never delete it.

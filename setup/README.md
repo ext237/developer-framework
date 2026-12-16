@@ -22,11 +22,11 @@ Setup never copies this folder into a project. The person or the agent that does
 | `.agents/agents/` | The role agent sources, `build_agents.py`, and `models.json`. `models.json` names the model of each tier. The project can build the agent files again |
 | `.claude/agents/`, `.codex/agents/` | The role agent files, from `build_agents.py` |
 | `AGENTS.md` | The agent rules, from `templates/AGENTS-template.md`. When the project has an `AGENTS.md`, the script writes `.agents/AGENTS-framework.md` for a merge by hand |
-| `docs/WORKING-WITH-AGENTS.md` | The guide for the people who work on the project, from `templates/WORKING-WITH-AGENTS.md` |
+| `framework-docs/` | The documents for people: `working-with-agents.md` from `templates/WORKING-WITH-AGENTS.md`, `manual.md` from `framework/manual.md`, and `inventory.md`. The inventory lists each place where setup put framework files. The script writes it again at each install |
 | `.gitignore` | One block of lines between `# developer-framework start` and `# developer-framework end`. When the framework files stay out of Git, the block lists them |
 | `.gitattributes` | A block with the same markers. The `export-ignore` lines keep the framework files out of zip downloads. The block can also set the line endings |
 | `.agents/setup.json` | The answers, and the install record: the source commit, the skills, and a fingerprint of each installed file |
-| `.editorconfig`, `.git/hooks/pre-commit` | Only when the answers select them |
+| `.editorconfig`, `.git/hooks/pre-commit`, `.git/hooks/pre-push` | Only when the answers select them |
 | `CLAUDE.md` | For Claude Code: the one line `@AGENTS.md`, from `templates/CLAUDE-template.md`. When the project has its own `CLAUDE.md`, the script keeps it. When no Claude Code instruction file imports `AGENTS.md`, the plan has a `NOTE`: add the line `@AGENTS.md` |
 | `.claude/hooks/` | For Claude Code, when the answers select `claude_hooks`: `hooks.py` and its rules in `checks.json`, from `framework/hooks/` |
 | `.claude/settings.json` or `.claude/settings.local.json` | For Claude Code, when the answers select `claude_hooks`: the permission rules and the hook commands, from `framework/hooks/settings-template.json`. Setup uses `settings.local.json` when the framework files are not in Git. When the project has its own settings file, the script keeps it and writes `.agents/claude-settings-framework.json` |
@@ -61,8 +61,8 @@ Do these steps in this order. Make no change to the project before step 7.
 10. For Codex, tell the owner to trust the project folder. Codex does not read `.codex/agents/` in a project that is not trusted. For `codex exec`, add `--trust`.
 11. Verify the install. Make the plan again: each file must be `SAME`, and the plan must have no `ADD`, `UPDATE`, or `REMOVE` line. Start a new agent session in the project, and ask the session to name the skills that it can use.
 12. Give the owner a report. Name the installed skills, each `KEEP` or `LEFT` file, and each skipped step. Name each check that did not run.
-13. Tell the owner to read `docs/WORKING-WITH-AGENTS.md`. The guide tells people how to start the work and what to approve.
-14. Propose the next work. Read the project's own files again: the root `README.md`, the code, and the documents. Do not read the framework files that setup installed: `.agents/`, `.claude/skills/`, `.claude/agents/`, `.codex/agents/`, and `docs/WORKING-WITH-AGENTS.md`. Tell the owner what the project has and what is missing. Then ask which work to start. Examples:
+13. Tell the owner to read `framework-docs/working-with-agents.md`. The guide tells people how to start the work and what to approve.
+14. Propose the next work. Read the project's own files again: the root `README.md`, the code, and the documents. Do not read the framework files that setup installed: `.agents/`, `.claude/skills/`, `.claude/agents/`, `.codex/agents/`, and `framework-docs/`. Tell the owner what the project has and what is missing. Then ask which work to start. Examples:
     - A project with no `docs/README.md`: make the project documents with the `docs-repository` and `docs-features` skills.
     - A project with code but no tests: plan the tests with the `qa` agent.
     - A project with an approved REQ: plan the tasks with the `docs-tasks` skill.
@@ -95,4 +95,4 @@ Use the same command with a newer copy of this repository. The plan uses these a
 | `MERGE` | The project has an `AGENTS.md`, or its own Claude Code settings file. The script writes `.agents/AGENTS-framework.md` or `.agents/claude-settings-framework.json` for a merge by hand |
 | `SKIP` | The script did not write the file. The line gives the reason |
 
-The script never overwrites `AGENTS.md`, a file that the project changed, or a pre-commit hook that the project wrote.
+The script never overwrites `AGENTS.md`, a file that the project changed, or a Git hook that the project wrote.

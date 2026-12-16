@@ -10,10 +10,10 @@ approves the install of the packages in maintenance/package.json:
     cd maintenance && npm ci --ignore-scripts && npx playwright install chromium
 
 How to run this test file:
-    Run this test file before each merge of the developer-framework repository.
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
 
-    Run this test file only:  python3 -I maintenance/tests/test_check_images.py
-    Run all maintenance tests:  python3 -B -m unittest discover -s maintenance/tests
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_images.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
 """
 
 from __future__ import annotations
@@ -28,11 +28,18 @@ import tempfile
 import threading
 import unittest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 CHECKER = ROOT / "framework" / "skills" / "web-testing" / "scripts" / "check_images.mjs"
 MAINTENANCE = ROOT / "maintenance"
 NODE = shutil.which("node")
 HAS_PLAYWRIGHT = (MAINTENANCE / "node_modules" / "@playwright" / "test").is_dir()
+
+
+# A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.
+def require(test: unittest.TestCase, ready: object, tool: str, install: str) -> None:
+    """Fail with MISSING DEPENDENCY when the tool is not ready."""
+    if not ready:
+        test.fail(f"MISSING DEPENDENCY: {tool}. The test did not run. Ask the owner to approve the install: {install}")
 
 # An SVG image. The checker does not flag the size or the format of an SVG image.
 LOGO = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100"/></svg>'
@@ -44,12 +51,12 @@ def page(image: str) -> str:
     return f"<!DOCTYPE html><html lang=\"en\"><head><title>Test</title></head><body>{image}</body></html>"
 
 
-@unittest.skipUnless(NODE, "node is not installed")
 class ImageCheckTest(unittest.TestCase):
     """Each test serves one temporary web page and runs the checker on that web page."""
 
     # Start a local web server for a temporary site folder. The tests never use a real site.
     def setUp(self) -> None:
+        require(self, NODE, "node", "brew install node")
         self.folder = tempfile.TemporaryDirectory()
         self.site = Path(self.folder.name)
         (self.site / "logo.svg").write_text(LOGO, encoding="utf-8")
@@ -86,26 +93,26 @@ class ImageCheckTest(unittest.TestCase):
         self.assertEqual(code, 2, output)
         self.assertIn("Playwright is not installed", output)
 
-    @unittest.skipUnless(HAS_PLAYWRIGHT, "Playwright is not installed in maintenance/")
     def test_good_image_passes(self) -> None:
+        require(self, HAS_PLAYWRIGHT, "Playwright in maintenance/", "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium")
         code, output = self.run_check(GOOD_IMAGE)
         self.assertEqual(code, 0, output)
         self.assertIn("0 images fail", output)
 
-    @unittest.skipUnless(HAS_PLAYWRIGHT, "Playwright is not installed in maintenance/")
     def test_broken_image_fails(self) -> None:
+        require(self, HAS_PLAYWRIGHT, "Playwright in maintenance/", "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium")
         code, output = self.run_check('<img src="missing.png" width="100" height="100" alt="Missing">')
         self.assertEqual(code, 1, output)
         self.assertIn("BROKEN", output)
 
-    @unittest.skipUnless(HAS_PLAYWRIGHT, "Playwright is not installed in maintenance/")
     def test_image_without_size_attributes_fails(self) -> None:
+        require(self, HAS_PLAYWRIGHT, "Playwright in maintenance/", "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium")
         code, output = self.run_check('<img src="logo.svg" alt="Logo">')
         self.assertEqual(code, 1, output)
         self.assertIn("NO_DIMENSIONS", output)
 
-    @unittest.skipUnless(HAS_PLAYWRIGHT, "Playwright is not installed in maintenance/")
     def test_lazy_image_at_top_of_page_fails(self) -> None:
+        require(self, HAS_PLAYWRIGHT, "Playwright in maintenance/", "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium")
         code, output = self.run_check('<img src="logo.svg" width="100" height="100" alt="Logo" loading="lazy">')
         self.assertEqual(code, 1, output)
         self.assertIn("LAZY_ABOVE_FOLD", output)
