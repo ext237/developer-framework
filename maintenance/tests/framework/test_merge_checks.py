@@ -156,6 +156,22 @@ class MergeChecksTest(unittest.TestCase):
         self.assertEqual(code, 1, output)
         self.assertIn("PRE-PUSH BLOCKED", output)
 
+    def test_push_of_a_branch_that_is_not_checked_out_blocks(self) -> None:
+        main = subprocess.run(["git", "rev-parse", "main"], cwd=self.project, capture_output=True, text=True).stdout.strip()
+        self.commit("docs/guide.md", "# Guide\n\nRun the check before each merge.\n")
+        self.git("switch", "-q", "main")
+        change = subprocess.run(["git", "rev-parse", "change"], cwd=self.project, capture_output=True, text=True).stdout.strip()
+        code, output = self.run_checks("--pre-push", stdin=f"refs/heads/change {change} refs/heads/change {main}\n")
+        self.assertEqual(code, 1, output)
+        self.assertIn("the push sends change, but that branch is not checked out", output)
+
+    def test_push_of_a_tag_on_an_older_commit_is_not_blocked(self) -> None:
+        base = subprocess.run(["git", "rev-parse", "main"], cwd=self.project, capture_output=True, text=True).stdout.strip()
+        self.commit("docs/guide.md", "# Guide\n\nRun the check before each merge.\n")
+        code, output = self.run_checks("--pre-push", stdin=f"refs/tags/v1 {base} refs/tags/v1 {'0' * 40}\n")
+        self.assertNotIn("not checked out", output)
+        self.assertEqual(code, 0, output)
+
     def test_push_that_only_deletes_a_branch_passes(self) -> None:
         zero = "0" * 40
         code, output = self.run_checks("--pre-push", stdin=f"(delete) {zero} refs/heads/old {'a' * 40}\n")

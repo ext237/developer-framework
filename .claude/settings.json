@@ -30,6 +30,18 @@
                 ]
             }
         ],
+        "PostToolUseFailure": [
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/framework/hooks/hooks.py\" missing-tool",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
         "UserPromptSubmit": [
             {
                 "hooks": [

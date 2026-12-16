@@ -97,6 +97,19 @@ def find_base(root: Path, pushed: list[str]) -> str | None:
     return "HEAD~1"
 
 
+# Find each pushed branch that is not the checked-out commit. The checks read the files on disk,
+# so they cannot check a different branch. A tag is not a branch: a push of a tag is not checked here.
+def other_branches(root: Path, pushed: list[str]) -> list[str]:
+    head = git(["rev-parse", "HEAD"], root)
+    others = []
+    for parts in (line.split() for line in pushed):
+        if len(parts) != 4 or parts[1] == ZERO or not parts[2].startswith("refs/heads/"):
+            continue
+        if git(["rev-parse", f"{parts[1]}^{{commit}}"], root) != head:
+            others.append(parts[2].removeprefix("refs/heads/"))
+    return others
+
+
 def changed_files(root: Path, base: str) -> list[str]:
     output = git(["diff", "--name-only", "--diff-filter=ACMR", f"{base}...HEAD"], root)
     return [line for line in output.splitlines() if line]
@@ -254,6 +267,12 @@ def main() -> int:
 
     # Find what the push or the merge sends.
     pushed = sys.stdin.read().splitlines() if args.pre_push else []
+    others = other_branches(root, pushed)
+    if others:
+        print(f"{label} BLOCKED: the push sends {', '.join(others)}, but that branch is not checked out.")
+        print("The checks read the files on disk, so they cannot check that branch.")
+        print("Check out the branch, and push again. To push without the checks: git push --no-verify.")
+        return 1
     base = args.base or find_base(root, pushed)
     if base is None:
         print(f"{label}: the push only deletes branches. Nothing to check.")

@@ -12,7 +12,7 @@ Profiles:
 Exit codes: 0 = no failures, 1 = failures, 2 = no files found.
 Text in double quotes is an example or an exact text. The checker does not check it for vague words,
 and does not count its words in the sentence length.
-Indented text in a list item is prose. Other indented text is a code block.
+Indented text in a list item is prose. Text indented 4 columns past the list item text, or past the margin, is code.
 The checker cannot judge meaning, vocabulary, or grammar. A reviewer must check those.
 """
 
@@ -145,7 +145,7 @@ class FileCheck:
         lines = self.path.read_text(encoding="utf-8").splitlines()
         in_front_matter = bool(lines) and lines[0].strip() == "---"
         fence = ""
-        in_list = False
+        text_column: int | None = None  # The column of the text of the current list item, or None outside a list.
         for number, raw in enumerate(lines, start=1):
             line = raw.strip()
             if in_front_matter:
@@ -154,10 +154,18 @@ class FileCheck:
             if line.startswith(("```", "~~~")):
                 fence = "" if fence and line.startswith(fence) else (fence or line[:3])
                 continue
-            indented = raw.startswith(("    ", "\t"))
-            if line and not indented and not fence:
-                in_list = bool(NUMBERED_STEP.match(line) or BULLET.match(line))
-            if fence or not line or line.startswith(("<!--", ">")) or (indented and not in_list):
+            # As in Markdown: text 4 or more columns to the right of the list item text, or of the margin, is code.
+            spaced = raw.expandtabs(4)
+            lead = len(spaced) - len(spaced.lstrip())
+            code_column = (text_column if text_column is not None else 0) + 4
+            item = NUMBERED_STEP.match(line) or BULLET.match(line)
+            if line and not fence and lead < code_column:
+                if item:
+                    text_column = lead + item.end()
+                elif lead == 0:
+                    text_column = None
+                code_column = (text_column if text_column is not None else 0) + 4
+            if fence or not line or line.startswith(("<!--", ">")) or lead >= code_column:
                 continue
             match = re.match(r"^(#{1,6})\s+", line)
             if match:

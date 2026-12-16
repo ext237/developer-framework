@@ -32,8 +32,9 @@ stop-gate   Runs the fast checks (lint and the skill checkers) on the files that
             stop one time: the agent must stop its work and ask the owner to install the program.
             A missing project file, such as a config file, makes only that check NOT RUN.
 missing-tool
-            Stops all work when a tool is missing. After a Bash command, it finds a MISSING DEPENDENCY
-            line in the output, and records the stop for the session. The stop gate records it too.
+            Stops all work when a tool is missing. After a Bash command, also a failed command, it finds
+            a MISSING DEPENDENCY line and a stop line of a check in the output, and records the stop for
+            the session. The stop gate records it too.
             Then it blocks each tool call, except AskUserQuestion, until the owner sends a message.
             So the agent tells the owner at once, and does no research and no other work before.
             It does not read the output of a command that shows a project file, such as "cat" of a
@@ -78,6 +79,9 @@ ASK_TOOLS = ("AskUserQuestion",)
 # A line that a check or a test writes when a tool is missing. A line from "grep" starts with a file name, so it does not match.
 MISSING_LINE = re.compile(r"^[ \t]*(?:AssertionError: |PRE-PUSH BLOCKED: |FAILED \S+ - AssertionError: )?MISSING DEPENDENCY\b.*$",
                           re.MULTILINE)
+# A stop line that a check or a test writes with each MISSING DEPENDENCY line. Without one, the line is only text,
+# such as a document in the output of "git log -p".
+STOP_LINE = re.compile(r"STOPPED: |PRE-PUSH BLOCKED: MISSING DEPENDENCY|The test did not run")
 MISSING_TOOL_STOP = ("STOPPED: a tool is missing. Stop all work now. Do not look up versions or advisories, do not install,"
                      " and do not try another way to run the test. In your next message, tell the owner each missing tool,"
                      " the test that needs it, and the install command. Ask: \"Do you want to install it, or should I?\""
@@ -521,7 +525,7 @@ def response_text(response: object) -> str:
 
 # The missing-tool hook: stop all work at a missing tool, until the owner answers.
 def missing_tool(event: dict) -> int:
-    """PostToolUse finds the stop, PreToolUse blocks, and UserPromptSubmit clears the stop."""
+    """PostToolUse and PostToolUseFailure find the stop, PreToolUse blocks, and UserPromptSubmit clears the stop."""
     project = project_root(event)
     record = missing_file(project, event)
     name = event.get("hook_event_name", "")
@@ -536,14 +540,16 @@ def missing_tool(event: dict) -> int:
         except (OSError, json.JSONDecodeError, AttributeError):
             lines = []
         return block("\n".join([MISSING_TOOL_STOP, *lines]))
-    if name != "PostToolUse" or event.get("tool_name") != "Bash":
+    if name not in ("PostToolUse", "PostToolUseFailure") or event.get("tool_name") != "Bash":
         return 0
     data = event.get("tool_input") or {}
     if files_read_by_command(project, str(data.get("command", "")), event.get("cwd", "")):
         # The command shows a project file, such as a document or a test that quotes the message.
         return 0
-    lines = [match.group(0).strip() for match in MISSING_LINE.finditer(response_text(event.get("tool_response")))]
-    if not lines:
+    # A failed command gives its output in "error". A command that passed gives it in "tool_response".
+    text = str(event.get("error") or "") if name == "PostToolUseFailure" else response_text(event.get("tool_response"))
+    lines = [match.group(0).strip() for match in MISSING_LINE.finditer(text)]
+    if not lines or not STOP_LINE.search(text):
         return 0
     record_missing(project, event, lines)
     return block("\n".join([MISSING_TOOL_STOP, *lines[:20]]))

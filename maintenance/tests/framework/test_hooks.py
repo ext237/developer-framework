@@ -418,6 +418,23 @@ class HookTest(unittest.TestCase):
         output = "AssertionError: MISSING DEPENDENCY: php. The test did not run.\n"
         self.assertEqual(self.bash_result("python3 -m unittest discover", output)[0], 2)
 
+    def test_missing_tool_finds_a_failed_command(self) -> None:
+        # A command that exits non-zero gives PostToolUseFailure, with the output in "error".
+        error = ("Exit code 3\nPRE-PUSH STOPPED: no check ran. 1 tool(s) are missing:\n"
+                 "  MISSING DEPENDENCY gitleaks (needed by: Secret scan (Gitleaks)): brew install gitleaks\n")
+        event = {"hook_event_name": "PostToolUseFailure", "tool_name": "Bash",
+                 "tool_input": {"command": "python3 -I merge_checks.py --base main"}, "error": error}
+        code, _, stderr = self.hook("missing-tool", event)
+        self.assertEqual(code, 2)
+        self.assertIn("MISSING DEPENDENCY gitleaks", stderr)
+        self.assertEqual(self.before_tool("Bash"), 2)
+
+    def test_missing_tool_line_without_a_stop_line_is_ignored(self) -> None:
+        # Such as "git log -p" of a document that quotes the line.
+        output = "+  MISSING DEPENDENCY gitleaks: brew install gitleaks\n  MISSING DEPENDENCY uv: brew install uv\n"
+        self.assertEqual(self.bash_result("git log -p", output)[0], 0)
+        self.assertEqual(self.before_tool("Bash"), 0)
+
     def test_missing_tool_ignores_a_search_or_a_project_file(self) -> None:
         (self.project / "manual.md").write_text("  MISSING DEPENDENCY gitleaks: brew install gitleaks\n", encoding="utf-8")
         self.assertEqual(self.bash_result("cat manual.md", "  MISSING DEPENDENCY gitleaks: brew install gitleaks\n")[0], 0)

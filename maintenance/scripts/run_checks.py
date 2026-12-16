@@ -63,6 +63,13 @@ TOOLS = {
 # The tools of the checks that are not unit tests. The unit tests name their tools in require() calls.
 GROUP_TOOLS = {"repo": ["git", "gitleaks"], "framework": [], "project": ["git", "gitleaks", "pytest", "uv", "ruff"]}
 TEST_FOLDERS = {"repo": "maintenance/tests/repo", "framework": "maintenance/tests/framework"}
+# A missing tool in the output of a check. Two formats: "MISSING DEPENDENCY: php." and "MISSING DEPENDENCY gitleaks (needed by ...)".
+MISSING_TOOL = re.compile(r"MISSING DEPENDENCY:? ([@A-Za-z][\w@/+.-]*?)(?=[.:](?:\s|$)|\s\()")
+
+
+# Find each missing tool in the output of a check.
+def missing_in_output(output: str) -> set[str]:
+    return set(MISSING_TOOL.findall(output))
 REQUIRE = re.compile(r'require\(self, [^,]+, "([^"]+)"')
 
 
@@ -191,7 +198,7 @@ def main() -> int:
         if result.returncode != 0:
             failed.append(name)
         # Find each missing tool in the output, also in the lines that are not shown.
-        missing.update(re.findall(r"MISSING DEPENDENCY:? ([A-Za-z][\w+-]*)[.:]", output))
+        missing.update(missing_in_output(output))
 
     # End with one summary that a person sees without reading the lines above.
     line = "=" * 72

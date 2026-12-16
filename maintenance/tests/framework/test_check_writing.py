@@ -38,6 +38,8 @@ LONG_BULLET = ("# Guide\n\n- Run the check on each file in the folder and record
                "for the owner and the team\n")
 LIST_TEXT = ("# Guide\n\n1. Run the check.\n\n    Run the check on each file in the folder and then record "
              "the result in the log and then send the log to the owner for a review today.\n")
+LIST_CODE = ("# Guide\n\n1. Run this command:\n\n       just run the check on each file in the folder and then record "
+             "the result in the log and then send the log to the owner\n")
 CODE_BLOCK = ("# Guide\n\nRun the check.\n\n    run the check on each file in the folder and then record "
               "the result in the log and then send the log to the owner\n")
 
@@ -110,6 +112,11 @@ class CheckWritingTest(unittest.TestCase):
         code, output = self.run_check(LIST_TEXT)
         self.assertEqual(code, 1, output)
         self.assertIn("doc.md:5:", output)
+
+    def test_code_block_in_a_list_item_is_not_checked(self) -> None:
+        code, output = self.run_check(LIST_CODE)
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 failures; 0 warnings", output)
 
     def test_indented_code_block_is_not_checked(self) -> None:
         code, output = self.run_check(CODE_BLOCK)
