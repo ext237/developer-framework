@@ -6,7 +6,7 @@ Read this file, then `AGENTS.md`. Then do the steps.
 
 ## When to do a token review
 
-Do a token review before you open a pull request that changes a file in `framework/` or `setup/templates/`.
+Do a token review only when the owner asks, and before a release. Do not do one for each pull request. Issue #64 records the reason.
 
 Review each file that the diff changes, and read the full file. Do not review files that the diff does not change. Each earlier review accepted those files.
 
