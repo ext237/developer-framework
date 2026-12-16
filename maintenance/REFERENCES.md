@@ -377,6 +377,7 @@ The email support facts change as email apps change. Check Can I Email before a 
 - [Codex hooks](https://developers.openai.com/codex/hooks). The usage report reads the Codex session files instead. The format was checked with Codex CLI 0.174.
 - [Ollama Anthropic compatibility, from version 0.14](https://docs.ollama.com/api/anthropic-compatibility)
 - [Ollama: Claude Code with a local model](https://docs.ollama.com/integrations/claude-code)
+- [Randal S. Olson, "Superpowers plugin for coding agents", 2026-12-12](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent). The study ran a plan-first plugin on 42 issues. It used three Codex models. The process lowered the solve rate of the two strong models and raised the rate of the weak model. It also increased the cost of each model. The study did not test each step separately. Issue #55 uses it for the tier rules. Task files give expectations. Only the low tiers get a guided process.
 
 ## AI review in CI
 
