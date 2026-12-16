@@ -163,6 +163,7 @@ class ReadFilesTest(unittest.TestCase):
 
 
 class CostControlTest(unittest.TestCase):
+    """The runner stops a session early when the rest of the session cannot change the result."""
 
     # The dry run shows the highest expected cost. Codex adds no cost.
     def test_expected_cost(self):
@@ -170,7 +171,6 @@ class CostControlTest(unittest.TestCase):
         self.assertAlmostEqual(RUNNER.expected_cost(cases, ["claude"], 2),
                                2 * (RUNNER.SKILL_CASE_COST + RUNNER.WORK_CASE_COST))
         self.assertEqual(RUNNER.expected_cost(cases, ["codex"], 3), 0.0)
-    """The runner stops a session early when the rest of the session cannot change the result."""
 
     def test_stops_when_expected_skill_loads(self) -> None:
         stop = RUNNER.stop_test({"expect": ["docs-tasks"]}, Path("."))

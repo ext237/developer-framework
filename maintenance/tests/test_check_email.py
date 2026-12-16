@@ -98,11 +98,24 @@ class EmailCheckTest(unittest.TestCase):
         self.assertIn("20% is only in alt text", output)
         self.assertNotIn("only in alt text", self.check(HEAD + image + "<p>20% off socks</p></body></html>")[1])
 
+    def test_offer_match_uses_the_full_number(self) -> None:
+        image = '<img src="https://x/b.png" alt="Save $10. Ends today" width="10">'
+        self.assertNotIn("only in alt text", self.check(HEAD + image + "<p>Save $10 today</p></body></html>")[1])
+        image = '<img src="https://x/b.png" alt="20% off" width="10">'
+        self.assertIn("20% is only in alt text", self.check(HEAD + image + "<p>120% happy</p></body></html>")[1])
+
     def test_vague_link_text_is_a_warning(self) -> None:
         code, output = self.check(HEAD + '<a href="https://x">Click here!</a> <a href="https://y">Book a table</a></body></html>')
         self.assertEqual(code, 0, output)
         self.assertIn('link text "click here"', output)
         self.assertNotIn("book a table", output)
+
+    def test_vague_link_text_split_by_tags_or_spaces(self) -> None:
+        links = ('<a href="https://x">Read\n  more</a> <a href="https://y">Click&nbsp;here</a> '
+                 '<a href="https://z"><span>Learn</span> <span>more</span></a>')
+        output = self.check(HEAD + links + "</body></html>")[1]
+        for label in ("read more", "click here", "learn more"):
+            self.assertIn(f'link text "{label}"', output)
 
     def test_json_ld_rules(self) -> None:
         good = '<script type="application/ld+json">{"@type": "DiscountOffer", "price": "10", "priceCurrency": "USD"}</script>'
@@ -124,6 +137,13 @@ class EmailCheckTest(unittest.TestCase):
         self.assertIn("[20% off]", output)
         self.assertIn("Shop socks (https://x/shop)", output)
         self.assertNotIn("T\n", output)
+
+    def test_text_option_separates_cells_and_skips_scripts(self) -> None:
+        html = HEAD + '<table role="presentation"><tr><td>Socks</td><td>Shoes</td></tr></table><script>var a=1;</script></body></html>'
+        output = self.check(html, "--text")[1]
+        self.assertIn("Socks", output)
+        self.assertNotIn("SocksShoes", output)
+        self.assertNotIn("var a=1;", output)
 
     def test_missing_file_is_exit_2(self) -> None:
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), "/no/such/file.html"], capture_output=True, text=True, check=False)

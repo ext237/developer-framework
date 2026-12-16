@@ -53,10 +53,11 @@ Cost controls:
 - The script stops a session with SIGINT, as Ctrl-C does, so Claude Code still reports the session's cost.
 - The whole run stops at --max-cost (default $1.00).
 - --dry-run lists the cases and the highest expected cost. Show this list to the owner before a run.
+  With --holdout, it lists only the case IDs, so that the session does not see the held-out prompts.
   The owner approves each run that uses model calls.
 - The sessions have no per-session spending limit. The model can see such a limit, and it changes
   its choices to save money. Example: it does the work itself instead of handing it to a role agent.
-- Each case runs 1 time by default. Use --runs 3 before a release.
+- Each case runs 1 time by default. Use --runs 3 only when the owner asks.
 
 The run stops at once on a setup error: a free setup check that fails before any model call, a
 session that does not start, ends with an error, or is stuck. With --fail-fast, the run also stops
@@ -120,7 +121,7 @@ MAX_TOOL_CALLS = 8
 TIMEOUT_SECONDS = 900
 STALL_SECONDS = 180
 RESULT_TIMEOUT_SECONDS = 120
-SKILL_CASE_COST = 0.20  # The highest usual cost of a Claude Code session that stops early.
+SKILL_CASE_COST = 0.35  # The highest usual cost of a Claude Code session that stops early.
 WORK_CASE_COST = 0.60  # The highest usual cost of a Claude Code session that does the full work.
 AGENT_SKILLS = re.compile(r"^skills:\n((?:  - .+\n)+)", re.M)
 
@@ -569,7 +570,7 @@ def main() -> int:
             return 0
         if args.dry_run:
             for case in cases:
-                print(f"SELECTED {case['id']}: {case['prompt']}")
+                print(f"SELECTED {case['id']}" if args.holdout else f"SELECTED {case['id']}: {case['prompt']}")
             print(f"COST up to ${expected_cost(cases, args.runtime or ['claude'], args.runs):.2f}, "
                   f"and the run stops at ${args.max_cost:.2f}. The owner approves the run first.")
             return 0

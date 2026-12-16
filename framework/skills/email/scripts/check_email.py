@@ -43,9 +43,10 @@ WARN_BYTES = 80_000
 MAX_WIDTH = 640
 REMOVED_TAGS = {"script", "form", "iframe", "video", "audio", "embed", "object", "frameset"}
 UNSUBSCRIBE = re.compile(r"unsubscribe|%unsubscribe_url%|%tag_unsubscribe_url%", re.I)
-OFFER = re.compile(r"[$€£¥]\s?\d[\d.,]*|\d[\d.,]*\s?%")  # A price or a percentage.
+OFFER = re.compile(r"[$€£¥]\s?\d(?:[\d.,]*\d)?|\d(?:[\d.,]*\d)?\s?%")  # A price or a percentage.
 VAGUE_LINKS = {"click here", "here", "read more", "learn more", "more", "this link", "click"}
 BLOCK_TAGS = {"p", "br", "tr", "li", "div", "h1", "h2", "h3", "h4", "h5", "h6", "table"}
+CELL_TAGS = {"td", "th"}  # The reader view puts a space between table cells.
 TEMPLATE_TAG = re.compile(r"^(\{\{.*\}\}|%[\w.]+%|\*\|.*\|\*|\[.*\])$")  # Template tags and [placeholders].
 
 # Each CSS pattern, the problem, and what to use. Each one is a warning, because some email apps support it.
@@ -80,7 +81,7 @@ class EmailParser(HTMLParser):
         self.lang = self.charset = self.title = False
         self.links: list[str] = []
         self.inline_count = 0
-        self.in_title = self.in_json = False
+        self.in_title = self.in_json = self.in_script = False
         self.text: list[str] = []                       # The reader's view: text, [alt text], and (link address)
         self.body_text: list[str] = []                  # Text only, without alt text
         self.alts: list[tuple[int, str]] = []
@@ -101,10 +102,14 @@ class EmailParser(HTMLParser):
                     "html": self.see_html, "meta": self.see_meta}
         if tag in BLOCK_TAGS:
             self.text.append("\n")
+        elif tag in CELL_TAGS:
+            self.text.append(" ")
+            self.body_text.append(" ")
         if tag == "script" and values.get("type", "").lower() == "application/ld+json":
             self.in_json = True
             self.json_blocks.append((self.getpos()[0], ""))
         elif tag in REMOVED_TAGS:
+            self.in_script = self.in_script or tag == "script"
             self.add(True, f"<{tag}>: email apps remove it. Link to a web page for this content.")
         elif tag in handlers:
             handlers[tag](values)
@@ -175,7 +180,7 @@ class EmailParser(HTMLParser):
         elif tag == "title":
             self.in_title = False
         elif tag == "script":
-            self.in_json = False
+            self.in_json = self.in_script = False
         elif tag == "a" and self.link:
             self.close_link()
         elif tag in BLOCK_TAGS:
@@ -184,7 +189,7 @@ class EmailParser(HTMLParser):
     # Check the text of the link that ends, and add its address to the reader's view.
     def close_link(self) -> None:
         line, href, words = self.link or (0, "", [])
-        label = re.sub(r"[^\w\s]", "", " ".join(words)).strip().lower()
+        label = re.sub(r"\s+", " ", re.sub(r"[^\w\s]", "", " ".join(words))).strip().lower()
         if label in VAGUE_LINKS:
             self.findings.append((False, line, f'link text "{label}": say where the link goes. AI readers and screen readers use the link text.'))
         if href:
@@ -199,7 +204,7 @@ class EmailParser(HTMLParser):
         elif self.in_json:
             line, block = self.json_blocks[-1]
             self.json_blocks[-1] = (line, block + data)
-        elif not self.in_title:
+        elif not self.in_title and not self.in_script:
             self.text.append(data)
             self.body_text.append(data)
             if self.link:
@@ -240,7 +245,8 @@ def check_ai_readers(parser: EmailParser) -> list[tuple[bool, int, str]]:
     findings = []
     body = " ".join(parser.body_text)
     for line, alt in parser.alts:
-        missing = [fact for fact in OFFER.findall(alt) if fact not in body]
+        missing = [fact for fact in OFFER.findall(alt)
+                   if not re.search(r"(?<![\d.,])" + re.escape(fact) + r"(?!\d)", body)]
         if missing:
             findings.append((False, line, f"{missing[0]} is only in alt text: put each offer fact in the text too. AI readers often skip alt text and images."))
     for line, block in parser.json_blocks:
