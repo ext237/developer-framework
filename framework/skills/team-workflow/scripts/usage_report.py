@@ -7,10 +7,19 @@
 
 Usage: usage_report.py [--log FILE] [--root DIR] [--codex-sessions DIR] [--claude-sessions DIR] [--since YYYY-MM-DD]
                        [--by agent|task|tier|model|runtime] [--top N] [--json] [--export FILE]
+       usage_report.py --probation [--activity FILE] [--root DIR]
 
---export adds each run to a CSV file that a spreadsheet can open, such as docs/token-usage.csv.
+--export adds each run to the activity file, agent-logs/activity.csv. A spreadsheet can open it.
 The file has one row for each model of each run. A run that is in the file already gets the new
-totals. A row stays in the file after its log or session file is gone.
+totals. A row stays in the file after its log or session file is gone. The result column comes
+from the hand-back of the run in .agents/runs/<task ID>/hand-back-<role>.md, such as Done or
+Escalated. A row keeps its first result. So export after each hand-back.
+
+--probation prints the probation status of the developer model of each tier, from the activity file.
+A tier is on probation until its model has 3 clean tasks in a row. A clean task has a Done result,
+no Blocking or Major finding in .agents/runs/<task ID>/findings.md, and no "Rejected" line in the
+Work log of the task. A failed task starts the count again. Agents run this option, and never open
+the activity file.
 
 The hooks.py usage-log hook writes one line at each stop: the agent, its tier, the task ID,
 and the tokens of each model. A run can stop more than one time, and each line is a total
@@ -57,7 +66,12 @@ CODEX_SESSIONS = Path.home() / ".codex" / "sessions"
 CLAUDE_SESSIONS = Path.home() / ".claude" / "projects"
 HIGH_TIERS = ("t3", "t4")
 CSV_FIELDS = ("time", "feature", "task", "runtime", "agent", "tier", "model", "input", "cache_write", "cache_read",
-              "output", "total", "flags", "session", "agent_id")
+              "output", "total", "result", "flags", "session", "agent_id")
+DEFAULT_ACTIVITY = "agent-logs/activity.csv"
+RUNS_FOLDER = ".agents/runs"
+CLEAN_TASKS = 3  # The clean tasks in a row that end the probation of a model.
+SERIOUS = re.compile(r"^\|[^|]*\|[^|]*\|\s*(Blocking|Major)\s*\|", re.M)  # A Blocking or Major row in findings.md.
+RESULT_LINE = re.compile(r"^\*\*Result:\*\*\s*(.+?)\s*$", re.M)
 
 
 # Read the log. Keep the last line of each run: one run is one session and one agent ID.
@@ -320,6 +334,21 @@ def print_table(title: str, rows: list[tuple[str, int, dict[str, int]]]) -> None
         print(f"| {key} | {count} | {total['input']:,} | {total['cache_write']:,} | {total['cache_read']:,} | {total['output']:,} |")
 
 
+# Return the role of an agent: developer-t1 is developer, and a t0 run in a worktree is developer.
+def agent_role(agent: str) -> str:
+    return "developer" if agent == "worktree" else TIER_SUFFIX.sub("", agent)
+
+
+# Return the result of the run's hand-back, or "" when there is no hand-back file.
+def handback_result(root: Path, record: dict) -> str:
+    task = str(record.get("task", ""))
+    path = root / RUNS_FOLDER / task / f"hand-back-{agent_role(str(record.get('agent', '')))}.md"
+    if not task or not path.is_file():
+        return ""
+    match = RESULT_LINE.search(path.read_text(encoding="utf-8", errors="replace"))
+    return match.group(1) if match else ""
+
+
 # Return the CSV rows of one run: one row for each model.
 def csv_rows(record: dict) -> list[dict]:
     task = str(record.get("task", ""))
@@ -328,7 +357,7 @@ def csv_rows(record: dict) -> list[dict]:
     for model, usage in (record.get("models") or {}).items():
         row = {"time": record.get("time", ""), "feature": feature, "task": task, "runtime": record.get("runtime", ""),
                "agent": record.get("agent", ""), "tier": record.get("tier", ""), "model": model,
-               "flags": "; ".join(record.get("flags", [])), "session": record.get("session", ""),
+               "result": record.get("result", ""), "flags": "; ".join(record.get("flags", [])), "session": record.get("session", ""),
                "agent_id": record.get("agent_id", "")}
         row.update({name: int(usage.get(name) or 0) for name in FIELDS})
         row["total"] = sum(row[name] for name in FIELDS)
@@ -348,6 +377,8 @@ def export_csv(runs: list[dict], path: Path) -> tuple[int, int]:
     before = len(rows)
     for record in runs:
         for row in csv_rows(record):
+            old = rows.get(key(row), {})
+            row["result"] = old.get("result") or row["result"]  # A row keeps the result of its own hand-back.
             rows[key(row)] = row
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as file:
@@ -355,6 +386,53 @@ def export_csv(runs: list[dict], path: Path) -> tuple[int, int]:
         writer.writeheader()
         writer.writerows(sorted(rows.values(), key=lambda row: str(row.get("time", ""))))
     return len(rows), len(rows) - before
+
+
+# Return True when the task failed the probation: a serious finding, or a rejected question or claim.
+def task_failed(root: Path, task: str) -> bool:
+    findings = root / RUNS_FOLDER / task / "findings.md"
+    if findings.is_file() and SERIOUS.search(findings.read_text(encoding="utf-8", errors="replace")):
+        return True
+    for path in (root / "docs" / "features").glob(f"*/tasks/{task}-*.md"):
+        log = path.read_text(encoding="utf-8", errors="replace").split("## Work log", 1)
+        if len(log) == 2 and "Rejected " in log[1]:
+            return True
+    return False
+
+
+# Return the probation lines: the developer model of each tier, and its clean tasks in a row.
+def probation(root: Path, activity: Path) -> list[str]:
+    """The model of a tier is the model of its last developer row. A changed model starts again at 0."""
+    with activity.open(newline="", encoding="utf-8") as file:
+        rows = [row for row in csv.DictReader(file)
+                if agent_role(row.get("agent", "")) == "developer" and row.get("tier") and row.get("task")
+                and row.get("model") not in ("", "unknown")]
+    lines = []
+    for tier in sorted({row["tier"] for row in rows}):
+        tier_rows = sorted((row for row in rows if row["tier"] == tier), key=lambda row: row["time"])
+        model = tier_rows[-1]["model"]
+
+        # The tasks of this model at this tier, in the order of their last run.
+        last: dict[str, str] = {}
+        done: set[str] = set()
+        for row in tier_rows:
+            if row["model"] == model:
+                last[row["task"]] = row["time"]
+                if row.get("result") == "Done":
+                    done.add(row["task"])
+        streak, trusted, failed = 0, False, ""
+        for task in sorted(last, key=last.get):
+            if task_failed(root, task):
+                streak, failed = 0, task
+            elif task in done:
+                streak += 1
+                trusted = trusted or streak >= CLEAN_TASKS
+        if trusted:
+            lines.append(f"{tier}  {model}  trusted")
+        else:
+            note = f". Last failed task: {failed}" if failed else ""
+            lines.append(f"{tier}  {model}  ON PROBATION: {streak}/{CLEAN_TASKS} clean tasks{note}")
+    return lines
 
 
 # Read the Claude Code runs from the usage log and the worktree session files, and the Codex runs from the session folder.
@@ -395,9 +473,21 @@ def main() -> int:
     parser.add_argument("--by", choices=("agent", "task", "tier", "model", "runtime"), default="agent")
     parser.add_argument("--top", type=int, default=10, help="the number of largest runs to list")
     parser.add_argument("--json", action="store_true", help="write the runs and flags as JSON")
-    parser.add_argument("--export", help="add the runs to this CSV file, such as docs/token-usage.csv")
+    parser.add_argument("--export", help=f"add the runs to this CSV file, such as {DEFAULT_ACTIVITY}")
+    parser.add_argument("--probation", action="store_true", help="print the probation status of each tier")
+    parser.add_argument("--activity", help=f"activity file for --probation; default <root>/{DEFAULT_ACTIVITY}")
     args = parser.parse_args()
     root = Path(args.root)
+
+    # The probation status reads only the activity file.
+    if args.probation:
+        activity = Path(args.activity) if args.activity else root / DEFAULT_ACTIVITY
+        if not activity.is_file():
+            print(f"PROBATION: no activity file at {activity}. Run --export first.", file=sys.stderr)
+            return 2
+        lines = probation(root, activity)
+        print("\n".join(lines) if lines else "PROBATION: no developer runs with a task.")
+        return 0
     log = Path(args.log) if args.log else root / DEFAULT_LOG
     codex = Path(args.codex_sessions)
     claude = Path(args.claude_sessions) if args.claude_sessions != "none" else None
@@ -410,6 +500,7 @@ def main() -> int:
     for record in runs:
         record["total"] = run_total(record)
         record["flags"] = run_flags(record, names, tasks)
+        record["result"] = handback_result(root, record)
     if args.export:
         total, new = export_csv(runs, Path(args.export))
         print(f"EXPORT: {args.export}: {total} rows, {new} new.", file=sys.stderr)

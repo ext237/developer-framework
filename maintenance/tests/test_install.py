@@ -138,6 +138,12 @@ class AnswersTest(unittest.TestCase):
         text = INSTALL.agents_text(good_answers(send_lessons=False))
         self.assertIn("**Framework lessons:** Kept in `docs/project/lessons.md`. Agents do not send them", text)
 
+    def test_notice_issues_fills_agents_file(self) -> None:
+        self.assertIn("**Owner notices:** In `agent-logs/notices.md`. The main session", INSTALL.agents_text(good_answers()))
+        self.assertIn("as GitHub issues with the label `agent-notice`", INSTALL.agents_text(good_answers(notice_issues=True)))
+        problems = "\n".join(INSTALL.check_answers(good_answers(notice_issues="yes"), CATALOG))
+        self.assertIn("notice_issues", problems)
+
     def test_send_lessons_must_be_true_or_false(self) -> None:
         problems = "\n".join(INSTALL.check_answers(good_answers(send_lessons="yes"), CATALOG))
         self.assertIn("send_lessons", problems)
