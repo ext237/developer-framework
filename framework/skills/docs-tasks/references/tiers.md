@@ -106,13 +106,7 @@ A free-text reason, such as "too complex", is not a claim.
     python3 -I .agents/skills/team-workflow/scripts/check_handback.py HAND_BACK_FILE --task TASK_FILE --session SESSION_FILE
     ```
 
-    The session file is the Claude Code or Codex session file of the run. The usage report finds it. The checker fails these hand-backs:
-    - a quote that is not in the task;
-    - a claim that is not in the table above;
-    - an escalation with fewer than 5 tool calls in the session;
-    - a `Test fails` claim with no test command in the session;
-    - a question after the task has 2 questions;
-    - a **Done** result of a `t0` or `t1` task with a stub or a `TODO` marker in an added line. Give `--base` with the base commit of the handoff.
+    The session file is the Claude Code or Codex session file of the run. The usage report finds it. For a **Done** result of a `t0` or `t1` task, give `--base` with the base commit of the handoff. `--help` lists each check.
 
 2. Read the claim or the question. When the task already gives the fact, reject it. Send the task back to the same tier one time, with a pointer to the fact. After a second rejected hand-back, raise the tier, so that the build does not stop.
 3. Record each rejected question or claim in the **Work log** of the task, with the tier of the agent: `Rejected <Question or Escalated> (t0): <reason>`. The usage report counts it for that tier only.
