@@ -104,6 +104,16 @@ class HandbackCheckTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("Raise the tier", output)
 
+    def test_question_cap_counts_only_the_questions_section(self) -> None:
+        text = handback("Question", gap='"Save the task with its title." is not clear.', question="Which table?")
+        task = TASK.format(questions="None.").replace("## Questions\n\nNone.\n", "") + ENTRY.format(n=1) + ENTRY.format(n=2)
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "h.md").write_text(text, encoding="utf-8")
+            (Path(folder) / "t.md").write_text(task, encoding="utf-8")
+            result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(Path(folder) / "h.md"), "--task", str(Path(folder) / "t.md")],
+                                    capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_free_text_claim_fails(self) -> None:
         text = handback("Escalated", gap='"Save the task with its title."', claim="Too complex for me")
         code, output = self.check(text, session=claude_session(["ls"] * 6))
@@ -148,12 +158,19 @@ class HandbackCheckTest(unittest.TestCase):
             subprocess.run(git + ["add", "."], check=True)
             subprocess.run(git + ["commit", "-q", "-m", "base"], check=True)
             base = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-            (root / "save.py").write_text("def save_task(title):\n    # TODO: check the title\n    todo_list = []\n    return 1\n", encoding="utf-8")
-            subprocess.run(git + ["commit", "-q", "-am", "work"], check=True)
+            (root / "save.py").write_text("def save_task(title):\n    # TODO: check the title\n    todo_list = []\n    return NotImplemented\n", encoding="utf-8")
+            (root / "notes.md").write_text("Remove each TODO marker.\n", encoding="utf-8")
+            subprocess.run(git + ["add", "."], check=True)
+            subprocess.run(git + ["commit", "-q", "-m", "work"], check=True)
             code, output = self.check(handback("Done"), "None.", None, "--base", base, "--root", str(root))
             self.assertEqual(code, 1)
             self.assertIn("TODO: check the title", output)
             self.assertNotIn("todo_list", output)
+            self.assertNotIn("return NotImplemented", output)
+            self.assertNotIn("notes.md", output)
+            (root / "later.py").write_text("x = 1\n", encoding="utf-8")
+            code, output = self.check(handback("Done"), "None.", None, "--base", base, "--root", str(root))
+            self.assertIn("not committed", output)
             code, output = self.check(handback("Done"))
             self.assertEqual(code, 1)
             self.assertIn("give --base", output)

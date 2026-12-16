@@ -115,7 +115,7 @@ A free-text reason, such as "too complex", is not a claim.
     - a **Done** result of a `t0` or `t1` task with a stub or a `TODO` marker in an added line. Give `--base` with the base commit of the handoff.
 
 2. Read the claim or the question. When the task already gives the fact, reject it. Send the task back to the same tier one time, with a pointer to the fact. After a second rejected hand-back, raise the tier, so that the build does not stop.
-3. Record each rejected question or claim in the **Work log** of the task: `Rejected <Question or Escalated>: <reason>`. The model and tier come from the usage report.
+3. Record each rejected question or claim in the **Work log** of the task, with the tier of the agent: `Rejected <Question or Escalated> (t0): <reason>`. The usage report counts it for that tier only.
 
 ### Answer a question
 

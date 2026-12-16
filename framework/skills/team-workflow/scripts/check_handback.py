@@ -49,7 +49,8 @@ TEST_COMMAND = re.compile(
     r"busted|Invoke-Pester)\b"
 )
 # Case matters: a "todo" app has the word "todo" in its code.
-STUB = re.compile(r"\b(TODO|FIXME|XXX)\b|NotImplemented|[Nn]ot implemented|unimplemented!|todo!\(")
+STUB = re.compile(r"\b(TODO|FIXME|XXX)\b|NotImplementedError|[Nn]ot implemented|unimplemented!|todo!\(")
+TEXT_FILES = (".md", ".txt", ".rst")  # Documents can name a TODO marker. The stub check reads only code.
 
 
 # Split the hand-back into its fields. A value continues until the next field line.
@@ -119,7 +120,7 @@ def added_lines(root: Path, base: str) -> list[tuple[str, str]]:
     for line in result.stdout.splitlines():
         if line.startswith("+++ "):
             name = line[6:] if line.startswith("+++ b/") else ""
-        elif line.startswith("+") and name:
+        elif line.startswith("+") and name and not name.endswith(TEXT_FILES):
             lines.append((name, line[1:]))
     return lines
 
@@ -129,7 +130,8 @@ def check_question(fields: dict[str, str], task_text: str) -> list[str]:
     problems = []
     if empty(fields.get("Question", "")):
         problems.append("Question: give one question")
-    count = len(QUESTION_ENTRY.findall(task_text.split("## Questions", 1)[-1].split("\n## ", 1)[0]))
+    section = task_text.split("## Questions", 1)
+    count = len(QUESTION_ENTRY.findall(section[1].split("\n## ", 1)[0])) if len(section) == 2 else 0
     if count >= MAX_QUESTIONS:
         problems.append(f"the task has {count} questions, the maximum. Raise the tier")
     return problems
@@ -164,6 +166,9 @@ def check_done(tier: str, root: Path, base: str | None) -> list[str]:
         return []
     if not base:
         return [f"give --base: a Done result of a {tier} task needs the stub check"]
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True, check=False)
+    if status.stdout.strip():
+        return ["the worktree has changes that are not committed. Commit the work, then hand back Done"]
     problems = []
     for name, line in added_lines(root, base):
         if STUB.search(line):
