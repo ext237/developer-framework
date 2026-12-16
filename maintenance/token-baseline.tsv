@@ -1,5 +1,5 @@
 order	file	bytes
-1-always	setup/templates/AGENTS-template.md	6534
+1-always	setup/templates/AGENTS-template.md	6678
 1-always	framework/agents/developer/AGENT.md	1749
 1-always	framework/agents/performance/AGENT.md	2032
 1-always	framework/agents/qa/AGENT.md	1783
@@ -168,11 +168,11 @@ order	file	bytes
 3-frontmatter	docs-tasks:frontmatter	512
 4-on-demand	framework/skills/docs-tasks/assets/TASKS-template.md	1146
 4-on-demand	framework/skills/docs-tasks/assets/task-template.md	1670
-4-on-demand	framework/skills/docs-tasks/references/example.md	7223
+4-on-demand	framework/skills/docs-tasks/references/example.md	7326
 4-on-demand	framework/skills/docs-tasks/references/plan.md	2908
-4-on-demand	framework/skills/docs-tasks/references/ready.md	2444
-4-on-demand	framework/skills/docs-tasks/references/tiers.md	9393
-4-on-demand	framework/skills/docs-tasks/references/write.md	3206
+4-on-demand	framework/skills/docs-tasks/references/ready.md	3817
+4-on-demand	framework/skills/docs-tasks/references/tiers.md	12859
+4-on-demand	framework/skills/docs-tasks/references/write.md	4052
 2-description	ecwid:description	379
 3-skill-body	framework/skills/ecwid/SKILL.md	3320
 3-frontmatter	ecwid:frontmatter	644
@@ -400,10 +400,11 @@ order	file	bytes
 3-skill-body	framework/skills/team-workflow/SKILL.md	6880
 3-frontmatter	team-workflow:frontmatter	539
 4-on-demand	framework/skills/team-workflow/assets/findings-template.md	1807
-4-on-demand	framework/skills/team-workflow/assets/handoff-template.md	1989
+4-on-demand	framework/skills/team-workflow/assets/handoff-template.md	2635
 4-on-demand	framework/skills/team-workflow/assets/lessons-template.md	1155
+4-on-demand	framework/skills/team-workflow/assets/notices-template.md	518
 4-on-demand	framework/skills/team-workflow/references/ci.md	3076
-4-on-demand	framework/skills/team-workflow/references/coordinator.md	4016
+4-on-demand	framework/skills/team-workflow/references/coordinator.md	7008
 4-on-demand	framework/skills/team-workflow/references/git.md	1563
 4-on-demand	framework/skills/team-workflow/references/lessons.md	8676
 2-description	thunderbird-addons:description	369
