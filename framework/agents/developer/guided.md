@@ -8,5 +8,4 @@ Do these steps in this order. Take the time that the steps need.
 4. Write the code for each item in **Changes**. Use the names, the types, and the signatures of the task. Write the full code of each function. Do not leave a stub or a `TODO`.
 5. Run the tests. Fix the code until each test passes. Never change a test or its expected value to make it pass.
 6. Run the checkers in "Hand back".
-7. When the task does not give a fact, stop and hand back **Question**. Never guess.
-8. When the work is above your tier, hand back **Escalated** with a claim. First try the work, and run the tests. A claim without work is rejected.
+7. Before you hand back **Escalated**, try the work and run the tests. A claim without work is rejected.
