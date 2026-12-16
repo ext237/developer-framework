@@ -39,3 +39,6 @@ test-times.csv
 
 # The state of the Claude Code hooks: the missing-tool stop of each session.
 .claude/hooks/state/
+
+# Personal Claude Code settings.
+.claude/settings.local.json
