@@ -1,5 +1,5 @@
 order	file	bytes
-1-always	setup/templates/AGENTS-template.md	6416
+1-always	setup/templates/AGENTS-template.md	6534
 1-always	framework/agents/developer/AGENT.md	1749
 1-always	framework/agents/performance/AGENT.md	2032
 1-always	framework/agents/qa/AGENT.md	1783
@@ -181,13 +181,13 @@ order	file	bytes
 4-on-demand	framework/skills/ecwid/references/storefront-css.md	2379
 4-on-demand	framework/skills/ecwid/references/wordpress.md	2763
 2-description	email:description	441
-3-skill-body	framework/skills/email/SKILL.md	3201
+3-skill-body	framework/skills/email/SKILL.md	3427
 3-frontmatter	email:frontmatter	706
 4-on-demand	framework/skills/email/references/build.md	2019
 4-on-demand	framework/skills/email/references/deliverability.md	2390
-4-on-demand	framework/skills/email/references/html-email.md	2797
-4-on-demand	framework/skills/email/references/mailgun.md	1954
-4-on-demand	framework/skills/email/references/testing.md	1687
+4-on-demand	framework/skills/email/references/html-email.md	3779
+4-on-demand	framework/skills/email/references/mailgun.md	2210
+4-on-demand	framework/skills/email/references/testing.md	1906
 4-on-demand	framework/skills/email/tools.json	1440
 2-description	html:description	310
 3-skill-body	framework/skills/html/SKILL.md	4004
@@ -327,7 +327,7 @@ order	file	bytes
 3-frontmatter	security-review:frontmatter	681
 4-on-demand	framework/skills/security-review/assets/security-findings-template.md	1380
 4-on-demand	framework/skills/security-review/references/checklist.md	3103
-4-on-demand	framework/skills/security-review/references/full-audit.md	4113
+4-on-demand	framework/skills/security-review/references/full-audit.md	4233
 4-on-demand	framework/skills/security-review/references/testing.md	3540
 4-on-demand	framework/skills/security-review/references/tools/zap.md	3036
 4-on-demand	framework/skills/security-review/references/validation.md	5461
