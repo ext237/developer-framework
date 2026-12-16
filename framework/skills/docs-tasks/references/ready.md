@@ -41,7 +41,7 @@ Use these checks when you review a task, and when you review a task map.
 6. **Errors** names each failure and its result.
 7. Each acceptance test has exact values, a test name, and a test file.
 8. **Not in this task** names the task that does that work.
-9. **Questions** is "None." for a Ready task.
+9. **Questions** is "None." for a Ready task, or has only answered questions from the build.
 10. No word in the table in [write.md](write.md) hides a missing fact.
 11. The task does not repeat rules from `AGENTS.md`.
 12. The map covers each requirement, and each task depends only on tasks before it.

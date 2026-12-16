@@ -50,6 +50,8 @@ DEFAULT_TIER = "t2"  # The tier that the coordinator uses for a task without a *
 SECURITY_TIERS = ("t3", "t4")  # The lowest tier for a [security] task is t3. The tier rules choose t4.
 STATUSES = ("Draft", "Ready", "In progress", "Done", "Retired")
 STRICT = ("Ready", "In progress", "Done")
+QUESTION_ENTRY = re.compile(r"^\*\*Q\d+\*\*")  # An answered question: see references/tiers.md.
+MAX_QUESTIONS = 2
 SECTIONS = ("Goal", "Requirements", "Current state", "Changes", "Data and examples",
             "Errors", "Acceptance tests", "Not in this task", "Questions")
 MAX_MINUTES = 60
@@ -174,9 +176,29 @@ def check_header(task: Task, report: Report) -> None:
         report.add(False, task.path, f"estimate is {minutes.group(1)} min; split the task by result")
     if task.strict and not DATE.search(task.fields.get("Ready check", "")):
         report.add(True, task.path, f"status is {task.status} but **Ready check:** has no reader and date")
-    questions = " ".join(text.strip() for _, text in task.sections.get("Questions", []))
-    if task.strict and questions != "None.":
-        report.add(True, task.path, f"status is {task.status} but **Questions** is not \"None.\"")
+    check_questions(task, report)
+
+
+# A Ready task has no open question. An answered question from the build stays as history. See references/tiers.md.
+def check_questions(task: Task, report: Report) -> None:
+    """**Questions** is "None.", or only **Q1** and **Q2** entries, each with an Answer line."""
+    lines = [text.strip() for _, text in task.sections.get("Questions", [])]
+    if lines == ["None."]:
+        return
+    entries: list[list[str]] = []
+    for line in lines:
+        if QUESTION_ENTRY.match(line):
+            entries.append([line])
+        elif entries:
+            entries[-1].append(line)
+        elif task.strict:
+            report.add(True, task.path, f"status is {task.status} but **Questions** has an open question: {line[:60]}")
+            return
+    if len(entries) > MAX_QUESTIONS:
+        report.add(True, task.path, f"**Questions** has {len(entries)} questions. The maximum is {MAX_QUESTIONS}: raise the tier")
+    for entry in entries:
+        if task.strict and not any(line.startswith("Answer") for line in entry):
+            report.add(True, task.path, f"status is {task.status} but {entry[0][:8]} has no Answer line")
 
 
 # Check that Covers, Automates, and Depends on point to real IDs, and that the requirement text is copied.

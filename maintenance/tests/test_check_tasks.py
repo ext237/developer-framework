@@ -125,6 +125,28 @@ class CheckTasksTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("WARN", output)
 
+    def test_open_question_in_ready_task_fails(self) -> None:
+        task = GOOD_TASK.replace("## Questions\n\nNone.", "## Questions\n\nWhich table stores the rows?")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("open question", output)
+
+    def test_answered_questions_pass_up_to_the_cap(self) -> None:
+        entry = '**Q{n}** (t0, 2026-12-15) Gap: "for the columns in" does not name the table.\nAnswer (coordinator): Use `field_changes`.\n\n'
+        two = GOOD_TASK.replace("## Questions\n\nNone.", "## Questions\n\n" + entry.format(n=1) + entry.format(n=2))
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": two})
+        self.assertEqual(code, 0, output)
+        three = two.replace("## Questions\n\n", "## Questions\n\n" + entry.format(n=3))
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": three})
+        self.assertEqual(code, 1)
+        self.assertIn("The maximum is 2", output)
+
+    def test_question_without_answer_fails(self) -> None:
+        task = GOOD_TASK.replace("## Questions\n\nNone.", '## Questions\n\n**Q1** (t0, 2026-12-15) Gap: "for the columns in" does not name the table.')
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("has no Answer line", output)
+
     def test_task_not_in_map_fails(self) -> None:
         task = GOOD_TASK.replace(f"# {FID}-T02:", f"# {FID}-T09:")
         code, output = self.check({f"{FID}-T09-extra.md": task})

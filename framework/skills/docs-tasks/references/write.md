@@ -17,7 +17,7 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 | **Errors** | Each failure, and what the code does: the status code, the message, or the log line | "Handle errors." |
 | **Acceptance tests** | 1 to 4 tests. Each has a name, a test file, and Given, When, Then with exact values. | "The events use stable field IDs." |
 | **Not in this task** | Work that a reader can expect here, and the task that does it | "No duplicate history." |
-| **Questions** | Each decision that blocks the task. "None." when there are none. | Open questions in other sections |
+| **Questions** | Each decision that blocks the task. "None." when there are none. During the build, the answered questions stay here. See [tiers.md](tiers.md). | Open questions in other sections |
 
 ## Rules
 
