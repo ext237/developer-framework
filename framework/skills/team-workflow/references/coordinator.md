@@ -44,16 +44,51 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 In Claude Code, the hooks write one line to `.claude/hooks/state/usage.jsonl` at each stop of the main session and of each agent.
 The line gives the agent, its tier, the task ID, and the tokens of each model. The line has no message text.
 
-1. At the end of each feature, run the report with `--export`. Show the totals and each flag to the owner.
+1. After each hand-back, add the runs to the activity file. The command prints one line.
 
     ```sh
-    python3 -I .agents/skills/team-workflow/scripts/usage_report.py --by task --export docs/token-usage.csv
+    python3 -I .agents/skills/team-workflow/scripts/usage_report.py --export agent-logs/activity.csv > /dev/null
     ```
 
-    `docs/token-usage.csv` is the one record of the token use of the project. It has one row for each model of each run, with the feature and the task. Commit it with the feature.
+    `agent-logs/activity.csv` is the one record of the agent runs of the project. It has one row for each model of each run: the task, the agent, the tier, the model, the tokens, and the result of the hand-back. Git tracks it. Commit it with the feature.
+    Never open the activity file. Run the report, and read its short output.
+    Save each hand-back as `.agents/runs/<task ID>/hand-back-<role>.md` before the export, such as `hand-back-developer.md`. The report reads the result from it.
+2. At the end of each feature, run `--by task`. Show the totals and each flag to the owner.
 
-2. Use `--by agent`, `--by tier`, or `--by model` for other totals. Use `--since 2026-12-01` for one period.
-3. For each flag, tell the owner the cause and one change. Example: "T03 ran on `t3`, but its tier is `t1`. The `t1` agent stopped two times, because the task had no types."
-4. Do not edit or delete the usage log or `docs/token-usage.csv` by hand. Only the report adds rows. Only the owner deletes rows.
-5. The report also reads the Codex session files in `~/.codex/sessions/` for this project. Use `--by runtime` to compare Claude Code and Codex.
-6. The report also reads the Claude Code session files of each worktree. Example: a `t0` run in a worktree without the hooks. These runs show as agent `worktree`, with the tier of their task.
+3. Use `--by agent`, `--by tier`, or `--by model` for other totals. Use `--since 2026-12-01` for one period.
+4. For each flag, tell the owner the cause and one change. Example: "T03 ran on `t3`, but its tier is `t1`. The `t1` agent stopped two times, because the task had no types."
+5. Do not edit or delete the usage log or `agent-logs/activity.csv` by hand. Only the report adds rows. Only the owner deletes rows.
+6. The report also reads the Codex session files in `~/.codex/sessions/` for this project. Use `--by runtime` to compare Claude Code and Codex.
+7. The report also reads the Claude Code session files of each worktree. Example: a `t0` run in a worktree without the hooks. These runs show as agent `worktree`, with the tier of their task.
+
+## Model probation
+
+**Goal:** a new model proves itself on real work, with no separate evaluation runs.
+
+A model is on probation at its tier until it has 3 clean tasks in a row. A clean task has a **Done** result, no Blocking or Major finding, and no rejected question or claim. A failed task starts the count again, also after the model was trusted. The report calculates the status from the activity file:
+
+```sh
+python3 -I .agents/skills/team-workflow/scripts/usage_report.py --probation
+```
+
+The report finds the real model of each run in the session files. Thus it also finds a change in the model of the main session, which a tier with an empty model name uses.
+
+1. Before you assign a task, and after each export, run `--probation`. Write a notice for each change in its output.
+2. While a tier is on probation:
+    - give it only small tasks: 1 or 2 files, with clear acceptance tests;
+    - the `reviewer` and the `security` agent review each task of the tier, at each risk level;
+    - check the diff against the task yourself, and check each question and claim of the tier.
+3. When a probation task fails, the owner keeps the model, or changes it back.
+4. Probation shows basic fitness only. After it, continue to record each rejected question and claim in the **Work log**.
+
+## Notices for the owner
+
+**Goal:** the owner sees each event that needs the owner, also when the chat has many messages.
+
+`agent-logs/notices.md` is the inbox of the owner. Git tracks it. Make it from [../assets/notices-template.md](../assets/notices-template.md) when you write the first notice.
+
+1. Write one line for each event, with the date. Events: a change in the `--probation` output, a question that you cannot answer, and a design choice for the owner.
+2. Each line points to its source, such as a task file or a findings file. Do not copy the source into the notice.
+3. Before you plan or assign work in a session, show each open notice to the owner. Load the skills for the request first.
+4. `AGENTS.md` can say that notices also go to GitHub. Then also make a GitHub issue for each notice, with the label `agent-notice`.
+5. Only the owner marks a notice as read.

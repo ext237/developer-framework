@@ -15,6 +15,7 @@ Each agent reads this file at the start of each task. Keep it short. Put details
 - **Who approves releases:** [name]
 - **Defect tracker:** [Files in `docs/defects/`, or GitHub issues]. Security defects never go into a public issue. The `defects` skill has the rules.
 - **Framework lessons:** [Sent, or Kept in `docs/project/lessons.md`]. The `team-workflow` skill's `references/lessons.md` has the rules.
+- **Owner notices:** [In `agent-logs/notices.md`, and as GitHub issues]. The `team-workflow` skill's `references/coordinator.md` has the rules.
 
 ## Trust and tool use
 

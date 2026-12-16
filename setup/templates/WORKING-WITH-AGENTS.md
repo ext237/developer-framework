@@ -65,7 +65,8 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Defect records | `docs/defects/` |
 | Lessons for the framework: problems in a framework file, with a proposed fix. When `AGENTS.md` says "Sent", agents send each repeated lesson to the framework repository with your GitHub account. Lessons that did not send wait in `.agents/lessons-outbox/`. | `docs/project/lessons.md` |
 | The list of features and documents | `docs/README.md` |
-| The token use of each agent run, for a spreadsheet | `docs/token-usage.csv` |
+| Each agent run: the task, the tier, the model, the tokens, and the result, for a spreadsheet | `agent-logs/activity.csv` |
+| Notices for you: a new model, the end of a probation, and questions that need you | `agent-logs/notices.md` |
 
 ## Claude Code hooks
 
@@ -114,11 +115,11 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 
 In Claude Code, the hooks record the token use of each session and each agent run in `.claude/hooks/state/usage.jsonl`. Each line gives the agent, its tier, the task, and the tokens of each model. The log has no message text.
 
-1. At the end of each feature, the coordinator adds the runs to `docs/token-usage.csv`. Open the file in a spreadsheet. Sort or filter by feature, task, runtime, tier, or model.
+1. After each hand-back, the coordinator adds the runs to `agent-logs/activity.csv`. Open the file in a spreadsheet. Sort or filter by feature, task, runtime, tier, or model.
 2. For a report at another time, ask the agent: "Report the token use for JAMES-004." Or run the report yourself:
 
     ```sh
-    python3 -I .agents/skills/team-workflow/scripts/usage_report.py --by task --export docs/token-usage.csv
+    python3 -I .agents/skills/team-workflow/scripts/usage_report.py --by task --export agent-logs/activity.csv
     ```
 
 3. The report flags 3 types of run:

@@ -105,6 +105,8 @@ def check_answers(answers: dict, catalog: dict) -> list[str]:
         problems.append(f"defect_tracker: give one of {', '.join(DEFECT_TRACKERS)}")
     if not isinstance(answers.get("send_lessons", True), bool):
         problems.append("send_lessons: give true or false")
+    if not isinstance(answers.get("notice_issues", False), bool):
+        problems.append("notice_issues: give true or false")
     known = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
     for key in ("extra_skills", "exclude_skills"):
         unknown = set(answers.get(key, [])) - known
@@ -241,11 +243,14 @@ def agents_text(answers: dict) -> str:
         tracker = f"GitHub issues. Agents create issues {asking}"
     lessons = ("Sent. Agents send each Repeated lesson to the framework repository without asking"
                if answers.get("send_lessons", True) else "Kept in `docs/project/lessons.md`. Agents do not send them")
+    notices = ("In `agent-logs/notices.md`, and as GitHub issues with the label `agent-notice`"
+               if answers.get("notice_issues") else "In `agent-logs/notices.md`")
     for field, value in (("[Project name]", answers.get("project_name") or answers["project_code"]),
                          ("[JAMES]", answers["project_code"]),
                          ("[Enforced by the platform, or Written rule only]", protection),
                          ("[Files in `docs/defects/`, or GitHub issues]", tracker),
                          ("[Sent, or Kept in `docs/project/lessons.md`]", lessons),
+                         ("[In `agent-logs/notices.md`, and as GitHub issues]", notices),
                          ("[name]. The author", f"{owners['merge']}. The author"),
                          ("[name]", owners.get("release") or owners["merge"])):
         text = text.replace(field, value, 1)

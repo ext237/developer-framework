@@ -155,7 +155,7 @@ class UsageReportTests(unittest.TestCase):
         self.assertEqual(run["models"]["qwen3-coder"]["cache_read"], 500)
 
     def test_export_merges_runs_into_one_csv(self) -> None:
-        sheet = self.root / "docs" / "token-usage.csv"
+        sheet = self.root / "agent-logs" / "activity.csv"
         result = self.run_report("--export", str(sheet))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("3 rows, 3 new", result.stderr)
@@ -167,6 +167,82 @@ class UsageReportTests(unittest.TestCase):
         self.write_codex("c1", self.root, "developer-t1", "gpt-6-luna", "Task: JAMES-004-T03.")
         result = self.run_report("--export", str(sheet))
         self.assertIn("4 rows, 1 new", result.stderr)
+
+    def test_export_takes_the_result_from_the_hand_back(self) -> None:
+        sheet = self.root / "agent-logs" / "activity.csv"
+        runs = self.root / ".agents" / "runs" / "JAMES-004-T02"
+        runs.mkdir(parents=True)
+        (runs / "hand-back-developer.md").write_text("**Agent:** developer\n**Result:** Escalated\n", encoding="utf-8")
+        self.run_report("--export", str(sheet))
+        (runs / "hand-back-developer.md").write_text("**Agent:** developer\n**Result:** Done\n", encoding="utf-8")
+        self.run_report("--export", str(sheet))
+        with sheet.open(newline="", encoding="utf-8") as file:
+            row = next(row for row in csv.DictReader(file) if row["agent_id"] == "a1")
+        self.assertEqual(row["result"], "Escalated")
+
+    # Write an activity file with one developer row for each (time, tier, model, task, result).
+    def write_activity(self, rows: list[tuple[str, str, str, str, str]]) -> Path:
+        path = self.root / "agent-logs" / "activity.csv"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=("time", "task", "agent", "tier", "model", "result"))
+            writer.writeheader()
+            for time, tier, model, task, result in rows:
+                writer.writerow({"time": time, "task": task, "agent": f"developer-{tier}", "tier": tier, "model": model, "result": result})
+        return path
+
+    def test_probation_ends_after_three_clean_tasks(self) -> None:
+        self.write_activity([
+            ("2026-12-01", "t1", "luna", "JAMES-004-T01", "Done"),
+            ("2026-12-02", "t1", "luna", "JAMES-004-T02", "Done"),
+            ("2026-12-03", "t0", "qwen", "JAMES-004-T03", "Escalated"),
+            ("2026-12-04", "t1", "luna", "JAMES-004-T04", "Done"),
+        ])
+        output = self.run_report("--probation").stdout
+        self.assertIn("t1  luna  trusted", output)
+        self.assertIn("t0  qwen  ON PROBATION: 0/3 clean tasks", output)
+
+    def test_failed_task_starts_the_count_again_and_new_model_starts_at_zero(self) -> None:
+        self.write_activity([
+            ("2026-12-01", "t1", "luna", "JAMES-004-T01", "Done"),
+            ("2026-12-02", "t1", "luna", "JAMES-004-T02", "Done"),
+            ("2026-12-03", "t1", "luna", "JAMES-004-T03", "Done"),
+        ])
+        findings = self.root / ".agents" / "runs" / "JAMES-004-T02"
+        findings.mkdir(parents=True)
+        (findings / "findings.md").write_text("| ID | Area | Severity |\n| F1 | Correctness | Major | x |\n", encoding="utf-8")
+        output = self.run_report("--probation").stdout
+        self.assertIn("ON PROBATION: 1/3 clean tasks. Last failed task: JAMES-004-T02", output)
+        self.write_activity([
+            ("2026-12-01", "t1", "luna", "JAMES-004-T01", "Done"),
+            ("2026-12-05", "t1", "luna-2", "JAMES-004-T05", "Done"),
+        ])
+        self.assertIn("t1  luna-2  ON PROBATION: 1/3", self.run_report("--probation").stdout)
+
+    def test_rejected_claim_in_the_work_log_fails_the_task(self) -> None:
+        self.write_activity([("2026-12-01", "t1", "luna", "JAMES-004-T02", "Done")])
+        task = self.root / "docs" / "features" / "JAMES-004-history" / "tasks" / "JAMES-004-T02-record.md"
+        task.write_text(task.read_text(encoding="utf-8") + "\n## Work log\n\nRejected Escalated (t0): the fact is in Errors.\n", encoding="utf-8")
+        self.assertNotIn("Last failed task", self.run_report("--probation").stdout)
+        task.write_text(task.read_text(encoding="utf-8") + "Rejected Question (t1): the task gives the table.\n", encoding="utf-8")
+        self.assertIn("Last failed task: JAMES-004-T02", self.run_report("--probation").stdout)
+
+    def test_failure_after_trust_starts_the_probation_again(self) -> None:
+        self.write_activity([
+            ("2026-12-01", "t1", "luna", "JAMES-004-T01", "Done"),
+            ("2026-12-02", "t1", "luna", "JAMES-004-T02", "Done"),
+            ("2026-12-03", "t1", "luna", "JAMES-004-T03", "Done"),
+            ("2026-12-04", "t1", "luna", "JAMES-004-T04", "Done"),
+        ])
+        findings = self.root / ".agents" / "runs" / "JAMES-004-T04"
+        findings.mkdir(parents=True)
+        (findings / "findings.md").write_text("| ID | Area | Severity |\n| F1 | Security | Blocking | x |\n", encoding="utf-8")
+        self.assertIn("t1  luna  ON PROBATION: 0/3 clean tasks. Last failed task: JAMES-004-T04", self.run_report("--probation").stdout)
+
+    def test_probation_without_activity_file_exits_2(self) -> None:
+        result = self.run_report("--probation")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("Run --export first", result.stderr)
 
     def test_missing_log_exits_2(self) -> None:
         result = self.run_report("--log", str(self.root / "none.jsonl"))
