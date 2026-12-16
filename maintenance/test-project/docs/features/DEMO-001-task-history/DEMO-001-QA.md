@@ -8,3 +8,6 @@
 
 **DEMO-001-Q02** Close a closed task. No history row is saved.
 **Covers:** DEMO-001-R02
+
+**DEMO-001-Q03** Close an open task. The time in the history row is in ISO 8601 format with "Z".
+**Covers:** DEMO-001-R01

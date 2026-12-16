@@ -54,7 +54,7 @@
                 "linux": "test -f \"$HOME/security-audit/.claude/skills/security-audit/SKILL.md\" && node --version",
                 "windows": "powershell -NoProfile -Command \"if ((Test-Path \\\"$HOME/security-audit/.claude/skills/security-audit/SKILL.md\\\") -and (Get-Command node -ErrorAction SilentlyContinue)) { exit 0 } else { exit 1 }\""
             },
-            "install": "git clone https://github.com/cloudflare/security-audit-skill, then git checkout b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6, then copy skills/security-audit (not a link) into ~/security-audit/.claude/skills/. See references/full-audit.md.",
+            "install": "git clone https://github.com/cloudflare/security-audit-skill, then git checkout 7b3fe06630fed9f0f613164e3482ff68eb3731a9, then copy skills/security-audit (not a link) into ~/security-audit/.claude/skills/. See references/full-audit.md.",
             "docs": "https://github.com/cloudflare/security-audit-skill"
         }
     ]

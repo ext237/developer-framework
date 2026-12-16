@@ -5,7 +5,7 @@
 
 """Check an HTML email for problems that break it in email apps, before a test send.
 
-Usage: check_email.py [--marketing] <file.html> [<file.html> ...]
+Usage: check_email.py [--marketing] [--text] <file.html> [<file.html> ...]
 
 An inliner moves the CSS into style attributes. It does not tell you whether the email works in
 Gmail, Outlook, or Apple Mail. This checker finds the known problems in the code:
@@ -17,7 +17,10 @@ Gmail, Outlook, or Apple Mail. This checker finds the known problems in the code
 - images: alt text, absolute HTTPS addresses, embedded data, and SVG.
 - links: script links and empty links.
 - accessibility: the language, the character set, the title, and role="presentation" on layout tables.
+- AI readers: a price or a percentage only in alt text, vague link text such as "click here",
+  JSON-LD that is not valid JSON, and a JSON-LD price without priceCurrency.
 - --marketing: an unsubscribe link, such as Mailgun's %unsubscribe_url%.
+- --text: print the text that an AI reader or a reader with images off gets, and do not check.
 
 The checker reads the code only. It does not replace a test send to real email apps.
 Template tags, such as {{name}} and %recipient.name%, and [placeholders] are allowed as addresses.
@@ -30,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import sys
@@ -39,6 +43,10 @@ WARN_BYTES = 80_000
 MAX_WIDTH = 640
 REMOVED_TAGS = {"script", "form", "iframe", "video", "audio", "embed", "object", "frameset"}
 UNSUBSCRIBE = re.compile(r"unsubscribe|%unsubscribe_url%|%tag_unsubscribe_url%", re.I)
+OFFER = re.compile(r"[$€£¥]\s?\d(?:[\d.,]*\d)?|\d(?:[\d.,]*\d)?\s?%")  # A price or a percentage.
+VAGUE_LINKS = {"click here", "here", "read more", "learn more", "more", "this link", "click"}
+BLOCK_TAGS = {"p", "br", "tr", "li", "div", "h1", "h2", "h3", "h4", "h5", "h6", "table"}
+CELL_TAGS = {"td", "th"}  # The reader view puts a space between table cells.
 TEMPLATE_TAG = re.compile(r"^(\{\{.*\}\}|%[\w.]+%|\*\|.*\|\*|\[.*\])$")  # Template tags and [placeholders].
 
 # Each CSS pattern, the problem, and what to use. Each one is a warning, because some email apps support it.
@@ -73,6 +81,12 @@ class EmailParser(HTMLParser):
         self.lang = self.charset = self.title = False
         self.links: list[str] = []
         self.inline_count = 0
+        self.in_title = self.in_json = self.in_script = False
+        self.text: list[str] = []                       # The reader's view: text, [alt text], and (link address)
+        self.body_text: list[str] = []                  # Text only, without alt text
+        self.alts: list[tuple[int, str]] = []
+        self.link: tuple[int, str, list[str]] | None = None  # (line, address, text) of the open link
+        self.json_blocks: list[tuple[int, str]] = []
 
     # Record one finding.
     def add(self, failed: bool, message: str) -> None:
@@ -86,13 +100,23 @@ class EmailParser(HTMLParser):
             self.inline_count += 1
         handlers = {"img": self.check_image, "a": self.check_link, "table": self.check_table, "link": self.check_stylesheet,
                     "html": self.see_html, "meta": self.see_meta}
-        if tag in REMOVED_TAGS:
+        if tag in BLOCK_TAGS:
+            self.text.append("\n")
+        elif tag in CELL_TAGS:
+            self.text.append(" ")
+            self.body_text.append(" ")
+        if tag == "script" and values.get("type", "").lower() == "application/ld+json":
+            self.in_json = True
+            self.json_blocks.append((self.getpos()[0], ""))
+        elif tag in REMOVED_TAGS:
+            self.in_script = self.in_script or tag == "script"
             self.add(True, f"<{tag}>: email apps remove it. Link to a web page for this content.")
         elif tag in handlers:
             handlers[tag](values)
         elif tag == "svg":
             self.add(False, "inline SVG: Gmail and Outlook do not show it. Use a PNG or a JPEG.")
         self.title = self.title or tag == "title"
+        self.in_title = self.in_title or tag == "title"
         self.in_style = self.in_style or tag == "style"
         if values.get("background") and not values.get("bgcolor"):
             self.add(False, "background image without a background color: add bgcolor for the apps that do not show it.")
@@ -113,6 +137,12 @@ class EmailParser(HTMLParser):
     # The checks for one image.
     def check_image(self, values: dict[str, str]) -> None:
         src = values.get("src", "").strip()
+        alt = values.get("alt", "").strip()
+        if alt:
+            self.alts.append((self.getpos()[0], alt))
+            self.text.append(f" [{alt}] ")
+            if self.link:
+                self.link[2].append(alt)
         if "alt" not in values:
             self.add(True, f"image without alt text: {src[:60]}. Use alt=\"\" for an image that is only decoration.")
         if src.startswith("data:"):
@@ -128,6 +158,7 @@ class EmailParser(HTMLParser):
     def check_link(self, values: dict[str, str]) -> None:
         href = values.get("href", "").strip()
         self.links.append(href)
+        self.link = (self.getpos()[0], href, [])
         if href.lower().startswith("javascript:"):
             self.add(True, "script link: email apps remove it.")
         elif href in ("", "#"):
@@ -146,12 +177,38 @@ class EmailParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "style":
             self.in_style = False
+        elif tag == "title":
+            self.in_title = False
+        elif tag == "script":
+            self.in_json = self.in_script = False
+        elif tag == "a" and self.link:
+            self.close_link()
+        elif tag in BLOCK_TAGS:
+            self.text.append("\n")
+
+    # Check the text of the link that ends, and add its address to the reader's view.
+    def close_link(self) -> None:
+        line, href, words = self.link or (0, "", [])
+        label = re.sub(r"\s+", " ", re.sub(r"[^\w\s]", "", " ".join(words))).strip().lower()
+        if label in VAGUE_LINKS:
+            self.findings.append((False, line, f'link text "{label}": say where the link goes. AI readers and screen readers use the link text.'))
+        if href:
+            self.text.append(f" ({href}) ")
+        self.link = None
 
     # Keep the text of each style block.
     def handle_data(self, data: str) -> None:
         if self.in_style:
             self.styles.append((self.getpos()[0], data))
             self.style_blocks.append((self.getpos()[0], data))
+        elif self.in_json:
+            line, block = self.json_blocks[-1]
+            self.json_blocks[-1] = (line, block + data)
+        elif not self.in_title and not self.in_script:
+            self.text.append(data)
+            self.body_text.append(data)
+            if self.link:
+                self.link[2].append(data)
 
 
 # Remove @media blocks, and return the CSS that stays.
@@ -172,13 +229,53 @@ def outside_media(css: str) -> str:
     return "".join(result)
 
 
+# Return True when a JSON-LD value sets a price without a currency, at any depth.
+def price_without_currency(value: object) -> bool:
+    if isinstance(value, dict):
+        if "price" in value and "priceCurrency" not in value:
+            return True
+        return any(price_without_currency(item) for item in value.values())
+    if isinstance(value, list):
+        return any(price_without_currency(item) for item in value)
+    return False
+
+
+# The checks for AI readers: offer facts only in alt text, and the JSON-LD blocks.
+def check_ai_readers(parser: EmailParser) -> list[tuple[bool, int, str]]:
+    findings = []
+    body = " ".join(parser.body_text)
+    for line, alt in parser.alts:
+        missing = [fact for fact in OFFER.findall(alt)
+                   if not re.search(r"(?<![\d.,])" + re.escape(fact) + r"(?!\d)", body)]
+        if missing:
+            findings.append((False, line, f"{missing[0]} is only in alt text: put each offer fact in the text too. AI readers often skip alt text and images."))
+    for line, block in parser.json_blocks:
+        try:
+            data = json.loads(block)
+        except ValueError:
+            findings.append((True, line, "JSON-LD is not valid JSON: Gmail ignores it."))
+            continue
+        if price_without_currency(data):
+            findings.append((False, line, "JSON-LD has price without priceCurrency: Gmail needs both."))
+    return findings
+
+
+# Return the text that an AI reader or a reader with images off gets.
+def reader_view(path: Path) -> str:
+    parser = EmailParser()
+    parser.feed(path.read_bytes().decode("utf-8", errors="replace"))
+    parser.close()
+    lines = (re.sub(r"\s+", " ", line).strip() for line in "".join(parser.text).split("\n"))
+    return "\n".join(line for line in lines if line)
+
+
 # Check one email file. Return the findings: (failed, line, message).
 def check_file(path: Path, marketing: bool) -> list[tuple[bool, int, str]]:
     raw = path.read_bytes()
     parser = EmailParser()
     parser.feed(raw.decode("utf-8", errors="replace"))
     parser.close()
-    findings = list(parser.findings)
+    findings = list(parser.findings) + check_ai_readers(parser)
     size = len(raw)
     if size > CLIP_BYTES:
         findings.append((True, 1, f"size {size // 1000} KB: Gmail cuts off a message over about 102 KB."))
@@ -208,11 +305,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--marketing", action="store_true", help="the email goes to a list; it needs an unsubscribe link")
+    parser.add_argument("--text", action="store_true", help="print the reader's text view, and do not check")
     args = parser.parse_args()
     missing = [path for path in args.files if not path.is_file()]
     if missing:
         print(f"EMAIL CHECK: no file {missing[0]}", file=sys.stderr)
         return 2
+    if args.text:
+        for path in args.files:
+            print(reader_view(path))
+        return 0
     failures = warnings = 0
     for path in args.files:
         for failed, line, message in check_file(path, args.marketing):

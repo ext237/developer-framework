@@ -53,11 +53,11 @@ A missing or skipped check is NOT RUN, not a pass.
 | A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `dist/` |
 | A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
-| A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed`. This uses model calls. |
+| A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed --dry-run`, then the run after the owner approves it. This uses model calls. |
 | Before a merge | `python3 -B -m unittest discover -s maintenance/tests`, one time. This run finds a change that breaks the test of a different script |
 | `maintenance/scripts/token_review.py` or `maintenance/token-review.md` | `python3 -I maintenance/tests/test_token_review.py` |
 | A file in `.github/workflows/` | `zizmor .github/workflows`, when zizmor is installed. Pin each action to a full commit SHA |
-| Before a release | `python3 -I maintenance/scripts/run_evals.py --all --runtime claude --runtime codex --runs 3 --max-cost 8` |
+| Before a release | `python3 -I maintenance/scripts/run_evals.py --all --dry-run`, then the run with `--max-cost` set to the dry-run cost, after the owner approves it. Add `--runtime codex` and `--runs 3` only when the owner asks. `--runs 3` makes the cost 3 times larger |
 | Before a release | The security benchmark sample. See "Security benchmark sample" below. This uses model calls. |
 | A file in `framework/skills/code-review/scripts/` or `framework/skills/security-review/scripts/` | That script's test file only, such as `python3 -I maintenance/tests/test_check_findings.py` |
 
@@ -78,8 +78,8 @@ A missing or skipped check is NOT RUN, not a pass.
 ## Evaluation runs
 
 1. `run_evals.py` needs Claude Code, and Codex for the Codex cases. Both must be logged in. Set `CLAUDE_BIN` or `CODEX_BIN` when a program is not on the PATH.
-2. Each case runs 1 time by default. Before a release, use `--runs 3`. A case passes when 80% or more of its runs pass. The model does not choose the same way each time.
-3. Cost: a Claude Code session costs about $0.07 to $0.17. The script stops each session when its result is known, and the run stops at `--max-cost` (default $2.00). Codex sessions use the ChatGPT plan, not a separate cost.
+2. Each case runs 1 time by default. Use `--runs 3` only when the owner asks. A case passes when 80% or more of its runs pass. The model does not choose the same way each time.
+3. Cost: a Claude Code session costs about $0.07 to $0.35. The script stops each session when its result is known, and the run stops at `--max-cost` (default $1.00). `--dry-run` shows the highest expected cost. A case with a `result_check` costs up to about $0.60. Codex sessions use the ChatGPT plan, not a separate cost.
 4. The run stops at once on a setup error. Use `--fail-fast` to also stop at the first failed case, while you develop the cases.
 5. Each run starts with a cleanup. It deletes the logs in `evals/last-run/` and each temporary project that a stopped run left. It keeps `evals/results.jsonl`.
    When you stop a run, the run stops its current session and deletes its temporary project.

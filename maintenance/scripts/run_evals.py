@@ -51,10 +51,13 @@ Cost controls:
 - A session stops after 8 tool calls. An agent chooses its skills before that. A case can set a
   higher limit with "max_tool_calls", when it tests the finished work.
 - The script stops a session with SIGINT, as Ctrl-C does, so Claude Code still reports the session's cost.
-- The whole run stops at --max-cost (default $2.00).
+- The whole run stops at --max-cost (default $1.00).
+- --dry-run lists the cases and the highest expected cost. Show this list to the owner before a run.
+  With --holdout, it lists only the case IDs, so that the session does not see the held-out prompts.
+  The owner approves each run that uses model calls.
 - The sessions have no per-session spending limit. The model can see such a limit, and it changes
   its choices to save money. Example: it does the work itself instead of handing it to a role agent.
-- Each case runs 1 time by default. Use --runs 3 before a release.
+- Each case runs 1 time by default. Use --runs 3 only when the owner asks.
 
 The run stops at once on a setup error: a free setup check that fails before any model call, a
 session that does not start, ends with an error, or is stuck. With --fail-fast, the run also stops
@@ -67,8 +70,8 @@ Usage:
     run_evals.py --holdout                     all held-out cases in maintenance/evals/holdout.json.
                                                The agent that writes a change never runs this.
     Options: --runtime claude|codex (repeat for both; default claude), --runs N (default 1),
-             --max-cost USD (default 2.00), --fail-fast (stop at the first failed case),
-             --dry-run (list the selected cases and make no model calls), --keep (keep the temporary folder)
+             --max-cost USD (default 1.00), --fail-fast (stop at the first failed case),
+             --dry-run (list the selected cases and the expected cost; no model calls), --keep (keep the temporary folder)
 
 The script finds the programs with CLAUDE_BIN and CODEX_BIN, or on the PATH.
 
@@ -86,6 +89,7 @@ import queue
 import signal
 from pathlib import Path
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -117,6 +121,8 @@ MAX_TOOL_CALLS = 8
 TIMEOUT_SECONDS = 900
 STALL_SECONDS = 180
 RESULT_TIMEOUT_SECONDS = 120
+SKILL_CASE_COST = 0.35  # The highest usual cost of a Claude Code session that stops early.
+WORK_CASE_COST = 0.60  # The highest usual cost of a Claude Code session that does the full work.
 AGENT_SKILLS = re.compile(r"^skills:\n((?:  - .+\n)+)", re.M)
 
 
@@ -331,7 +337,7 @@ def result_problems(case: dict, folder: Path) -> list[str]:
     command = case.get("result_check")
     if not command:
         return []
-    command = command.replace("{root}", str(ROOT))
+    command = command.replace("{root}", shlex.quote(str(ROOT)))  # The path can have spaces.
     try:
         result = subprocess.run(command, shell=True, cwd=folder, capture_output=True, text=True,
                                 check=False, timeout=RESULT_TIMEOUT_SECONDS)
@@ -530,6 +536,15 @@ def find_programs(names: list[str]) -> dict[str, str]:
     return programs
 
 
+# Return the highest expected cost of a run. Codex sessions use the ChatGPT plan, so they add no cost.
+def expected_cost(cases: list[dict], runtimes: list[str], runs: int) -> float:
+    """A case that only checks the skills stops early. A case with a "result_check" does the full work."""
+    if "claude" not in runtimes:
+        return 0.0
+    claude = [case for case in cases if "claude" in case.get("runtimes", ["claude", "codex"])]
+    return runs * sum(WORK_CASE_COST if case.get("result_check") else SKILL_CASE_COST for case in claude)
+
+
 # Read the arguments, select the cases, run them, and save the results.
 def main() -> int:
     """Returns the exit code."""
@@ -542,7 +557,7 @@ def main() -> int:
     parser.add_argument("--base", default="main")
     parser.add_argument("--runtime", action="append", choices=("claude", "codex"))
     parser.add_argument("--runs", type=int, default=1)
-    parser.add_argument("--max-cost", type=float, default=2.00)
+    parser.add_argument("--max-cost", type=float, default=1.00)
     parser.add_argument("--fail-fast", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--keep", action="store_true")
@@ -555,7 +570,9 @@ def main() -> int:
             return 0
         if args.dry_run:
             for case in cases:
-                print(f"SELECTED {case['id']}: {case['prompt']}")
+                print(f"SELECTED {case['id']}" if args.holdout else f"SELECTED {case['id']}: {case['prompt']}")
+            print(f"COST up to ${expected_cost(cases, args.runtime or ['claude'], args.runs):.2f}, "
+                  f"and the run stops at ${args.max_cost:.2f}. The owner approves the run first.")
             return 0
         runtimes = find_programs(args.runtime or ["claude"])
     except (RuntimeError, OSError, json.JSONDecodeError) as error:

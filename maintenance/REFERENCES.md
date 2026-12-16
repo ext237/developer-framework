@@ -318,6 +318,11 @@ The email support facts change as email apps change. Check Can I Email before a 
 - [Mailgun MCP server](https://documentation.mailgun.com/docs/mailgun/mcp)
 - [Mailgun: Gmail and Yahoo sender rules](https://mailgun.com/blog/deliverability/gmail-yahoo-webinar-key-takeaways)
 - [RFC 8058: one-click unsubscribe](https://www.rfc-editor.org/rfc/rfc8058.html)
+- [Practical Ecommerce: email marketing faces an AI gatekeeper (2026-12-10)](https://www.practicalecommerce.com/email-marketing-faces-an-ai-gatekeeper). Source of the AI reader rules.
+- [Cordial and Dynata survey on AI access to email, summary by The Agile Brand Guide](https://agilebrandguide.com/cordial-navigating-the-ai-augmented-inbox-key-insights-for-marketers/)
+- [Google: email annotations for the Promotions tab](https://developers.google.com/workspace/gmail/promotab/build-email-annotations)
+- [Google: schema.org markup in emails](https://developers.google.com/schemas/)
+- [Google Workspace Updates: Gmail AI Inbox for paid Workspace users (2026-10-15)](https://workspaceupdates.googleblog.com/2026/10/gmails-ai-inbox-is-rolling-out-to-paid-Workspace-users.html)
 
 ## Ecwid
 

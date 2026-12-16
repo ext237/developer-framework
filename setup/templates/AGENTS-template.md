@@ -55,7 +55,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 
 - Feature documents are in `docs/features/<ID>-<description>/`. Read the REQ file first. Do not build from a Draft REQ.
 - Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
-- When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. Use the entry for each feedback, notification, and repeated interaction. When no entry exists, follow that skill's `references/patterns.md`. Never set an entry to Accepted.
+- When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. Use the entry for each feedback, notification, and repeated interaction. When no entry exists, follow that skill's `references/patterns.md`. Never set an entry to Accepted. For a notification, also load the `ui-notifications` skill. The entry gives the component. The skill gives the rules.
 - Before each commit, update the repository documents for the change. Use the table in the `docs-repository` skill. Tell the owner which documents changed, or why none needed a change. This applies to each commit, also when the owner wrote the code.
 
 ## Finishing

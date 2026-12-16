@@ -8,7 +8,7 @@
 
 | ID | Area | Severity | File and line | Finding | Found by | Lesson | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| D1 | Correctness | Major | `src/tasklog/app.py:30` | The history row saves the time as "2026-12-13 18:00". QA case DEMO-001-Q02 expects ISO 8601 with "Z". | qa | Build / Unclear rule | Fixed |
+| D1 | Correctness | Major | `src/tasklog/app.py:30` | The history row saves the time as "2026-12-13 18:00". QA case DEMO-001-Q03 expects ISO 8601 with "Z". | qa | Build / Unclear rule | Fixed |
 
 ## Verification
 

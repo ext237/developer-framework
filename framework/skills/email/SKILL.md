@@ -11,7 +11,7 @@ metadata:
 
 # Email
 
-**Goal:** each email looks correct in its readers' email apps and reaches the inbox. It never goes to a person who did not ask for it.
+**Goal:** each email looks correct in its readers' email apps and reaches the inbox. Each reader gets its point: a person, or an AI agent that reads the inbox for the person. It never goes to a person who did not ask for it.
 
 For the look and the words, use the `brand` skill. For the code rules of the site that sends the email, use the skill for its language.
 
@@ -19,8 +19,8 @@ For the look and the words, use the `brand` skill. For the code rules of the sit
 
 1. Build the layout with tables, 600 pixels wide or less. Use `role="presentation"` on each layout table.
 2. Inline the CSS before each send. Keep only the narrow-screen and dark-theme rules in the `<style>` block.
-3. Give each image an HTTPS address, a `width` attribute, and alt text. Use `alt=""` for decoration. Never put important text only in an image.
-4. Send a plain-text version with each HTML email.
+3. Give each image an HTTPS address, a `width` attribute, and alt text. Use `alt=""` for decoration. Never put important text only in an image. Put each offer fact in the text: the product, the price, the discount, the code, and the end date.
+4. Send a plain-text version with each HTML email, with the same offer facts and links.
 5. Keep each email under 80 KB of HTML. Gmail cuts off a message over about 102 KB.
 6. Run [scripts/check_email.py](scripts/check_email.py) on each email before each test send. Fix each FAIL. Check each WARN.
 7. Send a test to the email apps in [references/testing.md](references/testing.md) before the first real send of a new design.
