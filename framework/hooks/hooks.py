@@ -39,7 +39,8 @@ The rules for each role, and the checks for each skill, are in checks.json next 
 A project can set its own test folders in .agents/hooks.json. See docs/WORKING-WITH-AGENTS.md.
 
 The hooks find measurable problems only. They do not stop each file change that a Bash command
-can make. Keep the review and the CI checks.
+can make, and they do not read the scripts that a command runs. Keep the review and the CI checks.
+The guard blocks the tool call when it cannot read the hook input or when it fails.
 
 Uses only the Python standard library. Run with Python 3.10 or later.
 Exit codes: 0 = allow, 2 = block. Other codes are errors that do not block.
@@ -80,8 +81,22 @@ OPTION_VALUES = {
     "rg": ("-e", "-f", "-m", "-A", "-B", "-C", "-g", "-t", "-T", "--regexp", "--file", "--glob", "--type"),
     "sed": ("-e", "-f", "-l", "--expression", "--file"),
     "awk": ("-f", "-v", "-F", "-i", "--file", "--include"),
+    "sudo": ("-u", "-g", "-C", "-h", "-p", "-U", "-r", "-t", "-D"),
+    "doas": ("-u", "-C"),
+    "env": ("-u", "-C", "--unset", "--chdir"),
+    "nice": ("-n",),
+    "timeout": ("-s", "-k", "--signal", "--kill-after"),
+    "xargs": ("-n", "-P", "-L", "-s", "-I", "-d", "-E", "-a"),
 }
 OUTPUT_LINES = 40
+# The words that start another command, such as "sudo git push". The guard looks past them.
+PREFIX_WORDS = ("env", "sudo", "doas", "command", "builtin", "exec", "time", "nice", "nohup", "xargs", "stdbuf",
+                "timeout", "then", "do", "else", "elif", "if", "while", "until", "{", "}", "!", "(", ")")
+SHELLS = ("sh", "bash", "zsh", "dash", "ksh", "fish")
+# The folders below ~/.claude that an agent can write: the memory of each project, and the plan files.
+CLAUDE_HOME_WRITES = (re.compile(r"projects/[^/]+/memory(?:/.*)?\Z"), re.compile(r"plans(?:/.*)?\Z"))
+# The time limit for all the checks of one stop. The hook time limit in the settings template is 300 seconds.
+STOP_BUDGET = 240
 
 # Stop check commands from installing or syncing packages as a side effect. The preflight script does the same.
 SAFE_ENV = {"npm_config_yes": "false", "UV_NO_SYNC": "1"}
@@ -115,7 +130,7 @@ def load_rules(project: Path) -> dict:
 
 
 # Change a glob pattern into a regular expression. "**" matches folders, "*" and "?" do not match "/".
-def glob_regex(pattern: str) -> re.Pattern:
+def glob_regex(pattern: str, ignore_case: bool = False) -> re.Pattern:
     parts, index = [], 0
     while index < len(pattern):
         if pattern.startswith("**/", index):
@@ -133,14 +148,15 @@ def glob_regex(pattern: str) -> re.Pattern:
         else:
             parts.append(re.escape(pattern[index]))
             index += 1
-    return re.compile("".join(parts) + r"\Z")
+    return re.compile("".join(parts) + r"\Z", re.IGNORECASE if ignore_case else 0)
 
 
 # Return True when the path matches one of the patterns. A pattern with no "/" matches the file name at each depth.
-def matches(relative: str, patterns: list[str]) -> bool:
+def matches(relative: str, patterns: list[str], ignore_case: bool = False) -> bool:
+    """Use ignore_case for a block rule. On macOS and Windows, ".ENV" and ".env" are the same file."""
     for pattern in patterns:
         target = relative if "/" in pattern else relative.rsplit("/", 1)[-1]
-        if glob_regex(pattern).match(target):
+        if glob_regex(pattern, ignore_case).match(target):
             return True
     return False
 
@@ -164,21 +180,28 @@ def project_path(project: Path, path: str, cwd: str) -> str | None:
 
 # Return True when an edit outside the project goes to a folder that Claude Code uses for its own work.
 def allowed_outside(path: str, event: dict) -> bool:
-    full = os.path.realpath(path)
-    folders = [os.path.expanduser("~/.claude")]
-    if event.get("scratchpad_dir"):
-        folders.append(event["scratchpad_dir"])
-    return any(full == os.path.realpath(folder) or full.startswith(os.path.realpath(folder) + os.sep) for folder in folders)
+    """Below ~/.claude, only the memory folders and the plan files. The settings, hooks, agents, and skills
+    there apply to each project, so an agent must not change them."""
+    full = Path(os.path.realpath(path))
+    scratchpad = event.get("scratchpad_dir")
+    if isinstance(scratchpad, str) and scratchpad and full.is_relative_to(os.path.realpath(scratchpad)):
+        return True
+    home = Path(os.path.realpath(os.path.expanduser("~/.claude")))
+    if not full.is_relative_to(home):
+        return False
+    return any(pattern.match(full.relative_to(home).as_posix()) for pattern in CLAUDE_HOME_WRITES)
 
 
 # Return the reason to block one file edit, or "" to allow it.
 def edit_problem(relative: str, role: str, rules: dict) -> str:
     """Each role can edit the paths in its "allow" list only, when the role has one. The paths in its "deny" list
-    are always blocked. The "all" entry applies to each role, the main session too."""
+    are always blocked, except the paths in its "deny_except" list. The "all" entry applies to each role,
+    the main session too."""
     groups, roles = rules["paths"], rules["roles"]
     for name in ("all", role):
         entry = roles.get(name, {})
-        if matches(relative, expand(entry.get("deny", []), groups)):
+        if matches(relative, expand(entry.get("deny", []), groups), ignore_case=name == "all") and \
+                not matches(relative, expand(entry.get("deny_except", []), groups)):
             return entry.get("deny_reason", "This file is not yours to edit.")
     entry = roles.get(role, {})
     if "allow" in entry and not matches(relative, expand(entry["allow"], groups)):
@@ -186,34 +209,96 @@ def edit_problem(relative: str, role: str, rules: dict) -> str:
     return ""
 
 
-# Return True when a Bash command has a "git push", also with options before "push", such as "git -C . push".
-def has_git_push(command: str) -> bool:
-    for segment in re.split(r"&&|\|\||[;|&\n()`]|\$\(", command):
-        try:
-            words = shlex.split(segment)
-        except ValueError:
-            words = segment.split()
-        while words and "=" in words[0] and not words[0].startswith("-"):
+# Return the words of the command in one segment, after the variable settings and the prefix words.
+def command_words(words: list[str]) -> list[str]:
+    """Examples: "A=1 git push", "sudo -u x git push", "timeout 10 git push", "if true; then git push; fi"."""
+    while words:
+        first = os.path.basename(words[0])
+        if "=" in words[0] and not words[0].startswith("-"):
             words = words[1:]
-        if not words or os.path.basename(words[0]) != "git":
+        elif first in PREFIX_WORDS:
+            words = words[1:]
+            while words and (words[0].startswith("-") or first == "timeout" and re.fullmatch(r"[\d.]+[smhd]?", words[0])):
+                words = words[2:] if words[0] in OPTION_VALUES.get(first, ()) else words[1:]
+        else:
+            break
+    return words
+
+
+# Return the commands that a Bash command runs inside other text: "bash -c", "eval", "$(...)", and backquotes.
+def inner_commands(words: list[str]) -> list[str]:
+    text = " ".join(words)
+    inner = re.findall(r"\$\((.*)\)", text, re.S) + re.findall(r"`([^`]*)`", text)
+    program = os.path.basename(words[0]) if words else ""
+    if program == "eval":
+        inner.append(" ".join(words[1:]))
+    if program in SHELLS:
+        for index, word in enumerate(words[1:-1], start=1):
+            if re.fullmatch(r"-[a-z]*c[a-z]*", word) or word == "<<<":
+                inner.append(words[index + 1])
+                break
+    if program == "find":
+        for index, word in enumerate(words):
+            if word in ("-exec", "-execdir", "-ok", "-okdir"):
+                rest = words[index + 1:]
+                inner.append(" ".join(rest[:next((n for n, w in enumerate(rest) if w in (";", "+")), len(rest))]))
+    return inner
+
+
+# Return True when a Bash command has a "git push", also with options before "push", such as "git -C . push".
+def has_git_push(command: str, depth: int = 0) -> bool:
+    """Also finds a push after a prefix word, such as "sudo" or "env", inside "bash -c", "eval", or "$(...)",
+    and through a git alias, such as "git -c alias.p=push p". A command that the guard cannot read, or that
+    sends text to a shell on standard input, is a push when it has the words "git" and "push"."""
+    segments = command_segments(command, groups=True)
+    loose = bool(re.search(r"\bgit\b.*\bpush\b", command, re.S))
+    if not segments and command.strip():
+        return loose
+    for words in segments:
+        if depth < 5 and any(has_git_push(inner, depth + 1) for inner in inner_commands(words)):
+            return True
+        words = command_words(words)
+        if not words:
             continue
-        index = 1
-        while index < len(words) and words[index].startswith("-"):
-            index += 2 if words[index] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") else 1
-        if index < len(words) and words[index] == "push":
+        reads_input = all(word.startswith("-") for word in words[1:])
+        if os.path.basename(words[0]) in SHELLS and reads_input and loose or is_git_push(words):
             return True
     return False
 
 
+# Return True when the words of one command are a git push, also with options before "push", or through an alias.
+def is_git_push(words: list[str]) -> bool:
+    if os.path.basename(words[0]) != "git":
+        return False
+    index = 1
+    while index < len(words) and words[index].startswith("-"):
+        value = words[index][2:] if words[index].startswith("-c") and len(words[index]) > 2 else \
+            words[index + 1] if words[index] == "-c" and index + 1 < len(words) else ""
+        if re.match(r"alias\..*\bpush\b", value):
+            return True
+        index += 2 if words[index] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") else 1
+    return index < len(words) and words[index] == "push"
+
+
 # Return True when a Bash command runs the unslop-anything installer. Only its "detect" command is allowed.
 def runs_detector_installer(command: str) -> bool:
-    """Without "detect", the package copies its own skill into the agent folders and deletes older copies there."""
-    for match in re.finditer(r"\bunslop-anything(?:@[\w.^~-]+)?", command):
-        rest = command[match.end():]
-        if re.match(r"[\w./-]", rest):
+    """Without "detect", the package copies its own skill into the agent folders and deletes older copies there.
+    A package install, such as "npm install unslop-anything", is allowed. The name in a message or in a
+    search, such as "rg unslop-anything", is not a run."""
+    segments = command_segments(command, groups=True)
+    if not segments and command.strip():
+        return bool(re.search(r"\bunslop-anything\b(?!\s+detect\b)", command))
+    for words in segments:
+        words = command_words(words)
+        names = [index for index, word in enumerate(words) if re.fullmatch(r"unslop-anything(?:@[\w.^~-]+)?", os.path.basename(word))]
+        if not names:
             continue
-        if not re.match(r"\s+detect\b", rest) and not re.search(r"(?:npm|pnpm|yarn)\s+(?:install|add|i)\b[^;&|]*$", command[:match.start()]):
-            return True
+        program, index = os.path.basename(words[0]), names[0]
+        if program in ("npm", "pnpm", "yarn", "bun") and any(word in ("install", "add", "i") for word in words[1:index]):
+            continue
+        if index == 0 or program in ("npx", "pnpx", "bunx", "npm", "pnpm", "yarn", "bun"):
+            if words[index + 1:index + 2] != ["detect"]:
+                return True
     return False
 
 
@@ -297,19 +382,20 @@ def record_reads(project: Path, event: dict, found: list[str]) -> None:
 
 
 # Return the words of each command in a Bash command line. Split only on operators outside quotes.
-def command_segments(command: str) -> list[list[str]]:
+def command_segments(command: str, groups: bool = False) -> list[list[str]]:
     """Splits on "&&", "||", ";", "|", "&", and a new line. A "|" inside quotes stays in its word.
-    A line with a quote that does not close gives no segments."""
+    With groups, also splits on "(" and ")" outside quotes. A line with a quote that does not close gives no segments."""
     # Remove each copy of one output to another, such as "2>&1". Make "&>" and ">&" a plain redirect, so that
     # the "&" does not split the command.
     command = re.sub(r"\d*>&(\d+|-)", " ", command)
     command = re.sub(r"&>|>&", ">", command)
-    lexer = shlex.shlex(command.replace("\n", " ; "), posix=True, punctuation_chars=";&|")
+    operators = ";&|()" if groups else ";&|"
+    lexer = shlex.shlex(command.replace("\n", " ; "), posix=True, punctuation_chars=operators)
     lexer.whitespace_split = True
     segments: list[list[str]] = [[]]
     try:
         for word in lexer:
-            if word and set(word) <= set(";&|"):
+            if word and set(word) <= set(operators):
                 segments.append([])
             else:
                 segments[-1].append(word)
@@ -417,12 +503,23 @@ def run(project: Path, command: list[str], timeout: int) -> tuple[int, str]:
         command[0] = shutil.which(command[0]) or command[0]
     env = {**os.environ, **SAFE_ENV}
     try:
-        result = subprocess.run(command, cwd=project, env=env, capture_output=True, text=True, timeout=timeout, check=False)
-    except subprocess.TimeoutExpired:
-        return 124, f"stopped after {timeout} seconds"
+        process = subprocess.Popen(command, cwd=project, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                   text=True, start_new_session=os.name == "posix")
     except OSError as error:
         return 127, str(error)
-    return result.returncode, (result.stdout + result.stderr).strip()
+    try:
+        stdout, stderr = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # Stop the child programs too, such as the node program that npx starts.
+        if os.name == "posix":
+            try:
+                os.killpg(process.pid, 9)
+            except OSError:
+                pass
+        process.kill()
+        process.communicate()
+        return 124, f"stopped after {timeout} seconds"
+    return process.returncode, (stdout + stderr).strip()
 
 
 # The PostToolUse hook: record the changed file, then format it.
@@ -474,7 +571,7 @@ def changed_files(project: Path, event: dict) -> list[str]:
 
 # Run each check that applies to the changed files. Return one result for each check.
 def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
-    results = []
+    results, end = [], time.monotonic() + STOP_BUDGET
     for check in rules.get("checks", []):
         if not has_skill(project, check["skill"]):
             continue
@@ -485,10 +582,14 @@ def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
         if not ok:
             results.append({"name": check["name"], "result": "NOT RUN", "detail": reason})
             continue
+        left = int(end - time.monotonic())
+        if left < 1:
+            results.append({"name": check["name"], "result": "NOT RUN", "detail": f"the stop checks used all {STOP_BUDGET} seconds"})
+            continue
         command = []
         for part in check["command"]:
             command += selected if part == "{files}" else [part]
-        code, output = run(project, command, check.get("timeout", 60))
+        code, output = run(project, command, min(check.get("timeout", 60), left))
         if code == 127 or code == 124:
             results.append({"name": check["name"], "result": "NOT RUN", "detail": output[:200]})
         else:
@@ -658,10 +759,16 @@ def main(arguments: list[str]) -> int:
         return 1
     try:
         event = json.load(sys.stdin)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         print("hooks.py: the hook input is not JSON", file=sys.stderr)
-        return 1
-    return hooks[arguments[0]](event if isinstance(event, dict) else {})
+        return 2 if arguments[0] == "guard" else 1
+    if arguments[0] != "guard":
+        return hooks[arguments[0]](event if isinstance(event, dict) else {})
+    # The guard is a control. An error blocks the tool call, because exit 1 would let the call go ahead.
+    try:
+        return guard(event if isinstance(event, dict) else {})
+    except Exception as error:  # noqa: BLE001 - Block on each error, and show the reason.
+        return block(f"hooks.py guard failed, so the tool call is blocked: {type(error).__name__}: {error}")
 
 
 if __name__ == "__main__":

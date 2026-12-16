@@ -96,6 +96,11 @@ class AnswersTest(unittest.TestCase):
         self.assertNotIn(".claude/", block)
         self.assertEqual(INSTALL.gitattributes_block(good_answers(framework_in_git=False)), "")
 
+    def test_own_claude_file_stays_in_git(self) -> None:
+        answers = good_answers(framework_in_git=False)
+        self.assertIn("CLAUDE.md", INSTALL.gitignore_block(answers).splitlines())
+        self.assertNotIn("CLAUDE.md", INSTALL.gitignore_block(answers, own_claude_file=True).splitlines())
+
     def test_framework_in_git_is_left_out_of_zip_downloads(self) -> None:
         block = INSTALL.gitattributes_block(good_answers(framework_in_git=True))
         self.assertIn(".claude/skills export-ignore", block)

@@ -74,11 +74,11 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 
 | Hook | What it does |
 | --- | --- |
-| Permission rules | Block `git push`, merges and releases with `gh`, `npm publish`, and some deploy commands. Block reading `.env` files, keys, and the `~/.ssh` and `~/.aws` folders. Block edits to the framework files |
-| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push`. When the project has `docs/project/patterns.md`, blocks an edit to an interface file until the agent reads that file |
+| Permission rules | Block `git push`, merges and releases with `gh`, `npm publish`, and some deploy commands. Block reading `.env` files, keys, and the `~/.ssh` and `~/.aws` folders with the Read tool. Block edits to the framework files |
+| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push`, after a prefix such as `sudo` or `env`, and inside `bash -c` or `eval`. Below `~/.claude`, allows only edits to the memory folders and the plan files. When the guard fails, it blocks the tool call. When the project has `docs/project/patterns.md`, blocks an edit to an interface file until the agent reads that file |
 | Read record, after each read | Records that the agent read `docs/project/patterns.md`, with the Read tool or a read program such as `cat`. An agent that writes the file also counts. Then the guard allows its interface edits. Each agent must read it one time in each session |
 | Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
-| Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
+| Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds, and all the checks of one stop in 240 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
 | Usage log, at each stop | Records the agent, its tier, the task, and the tokens of each model in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
 
 A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the agent, but you see a message.
@@ -96,8 +96,10 @@ The agents cannot edit the hook files. You edit them.
 ### What the hooks do not do
 
 1. A Bash command can change a file in ways that the guard does not see. The review and the CI checks are still necessary.
-2. The stop check runs lint and the skill checkers only. It does not run the full test suite. The `qa` agent and CI run the tests.
-3. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills.
+2. A Bash command, such as `cat .env`, can read a secrets file. The Read rules do not stop it. Keep secrets out of the project folder when you can.
+3. The guard stops the usual forms of `git push` only. It does not read the scripts that a command runs, and it does not expand shell variables. A script, `python3 -c`, or `$g push` can still push.
+4. The stop check runs lint and the skill checkers only. It does not run the full test suite. The `qa` agent and CI run the tests.
+5. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills.
 
 ## Models and cost
 

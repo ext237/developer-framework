@@ -270,12 +270,14 @@ def framework_paths(answers: dict) -> list[str]:
 
 
 # Return the .gitignore block for the answers.
-def gitignore_block(answers: dict) -> str:
+def gitignore_block(answers: dict, own_claude_file: bool = False) -> str:
     """Ignores the framework files when Git does not track them, the document groups that Git does not track,
-    the SEC documents when Git does not track them, and the test run records unless kept."""
+    the SEC documents when Git does not track them, and the test run records unless kept.
+    own_claude_file: the project has its own CLAUDE.md. Git must still track that file."""
     lines = [BLOCK_START]
     if not answers.get("framework_in_git", False):
-        lines += framework_paths(answers) + ([settings_path(answers)] if uses_hooks(answers) else [])
+        paths = [path for path in framework_paths(answers) if not (own_claude_file and path == CLAUDE_FILE)]
+        lines += paths + ([settings_path(answers)] if uses_hooks(answers) else [])
     else:
         lines += [] if answers.get("keep_test_runs") else [".agents/runs/"]
         lines += [HOOK_STATE] if uses_hooks(answers) else []
@@ -344,7 +346,9 @@ def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) 
     plan = [plan_agents_file(project, answers, recorded or {})]
     gitignore = project / ".gitignore"
     current = gitignore.read_text(encoding="utf-8") if gitignore.exists() else ""
-    new = gitignore_text(current, gitignore_block(answers))
+    claude_file = project / CLAUDE_FILE
+    own_claude_file = claude_file.is_file() and fingerprint(claude_file) != fingerprint(TEMPLATES / "CLAUDE-template.md")
+    new = gitignore_text(current, gitignore_block(answers, own_claude_file))
     plan.append(("SAME" if new == current else "UPDATE" if current else "ADD", ".gitignore", new))
     attributes = project / ".gitattributes"
     current = attributes.read_text(encoding="utf-8") if attributes.exists() else ""
@@ -371,8 +375,9 @@ def plan_settings_merge(files: list[tuple[str, str, Path | None]], answers: dict
         return []
     for action, relative, source in files:
         if relative == settings_path(answers) and action == "KEEP" and source:
+            # The record has the fingerprint of the file bytes. Compare bytes, so that CRLF line ends also match.
             text = source.read_text(encoding="utf-8")
-            return [("SAME" if text_fingerprint(text) == recorded else "MERGE", SETTINGS_MERGE, text)]
+            return [("SAME" if fingerprint(source) == recorded else "MERGE", SETTINGS_MERGE, text)]
     return []
 
 
