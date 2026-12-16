@@ -28,6 +28,18 @@ LONG = ("# Guide\n\nRun the check on each file in the folder and then record the
         "in the log and then send the log to the owner for a review today.\n")
 VAGUE = "# Guide\n\nYou may run the check.\n"
 QUOTED = '# Guide\n\nDo not write "just" in an instruction.\n'
+# The quote has 9 words. Without the quote, each sentence is short.
+QUOTE_ENDS = ('# Guide\n\nAsk: "Do you want to install it, or should I?" '
+              'After the owner answers, give the report.\n')
+LONG_QUOTE = ('# Guide\n\nWrite the label "Ready for the review by the security team and the owner today" '
+              'on the issue.\n')
+BRACKET_ENDS = "# Guide\n\nRun the check on each file (the script finds them.) Then send the result to the owner.\n"
+LONG_BULLET = ("# Guide\n\n- Run the check on each file in the folder and record each result in the log "
+               "for the owner and the team\n")
+LIST_TEXT = ("# Guide\n\n1. Run the check.\n\n    Run the check on each file in the folder and then record "
+             "the result in the log and then send the log to the owner for a review today.\n")
+CODE_BLOCK = ("# Guide\n\nRun the check.\n\n    run the check on each file in the folder and then record "
+              "the result in the log and then send the log to the owner\n")
 
 
 class CheckWritingTest(unittest.TestCase):
@@ -71,6 +83,37 @@ class CheckWritingTest(unittest.TestCase):
         code, output = self.run_check(QUOTED)
         self.assertEqual(code, 0, output)
         self.assertNotIn("vague word", output)
+
+    def test_prompt_is_not_vague_but_promptly_is(self) -> None:
+        _, output = self.run_check("# Guide\n\nNever prompt when input is not a terminal. Reply promptly.\n")
+        self.assertIn('vague word "promptly"', output)
+        self.assertNotIn('vague word "prompt"', output)
+
+    def test_quote_that_ends_a_sentence_ends_the_sentence(self) -> None:
+        code, output = self.run_check(QUOTE_ENDS)
+        self.assertEqual(code, 0, output)
+
+    def test_quoted_words_are_not_counted(self) -> None:
+        code, output = self.run_check(LONG_QUOTE)
+        self.assertEqual(code, 0, output)
+
+    def test_bracket_that_ends_a_sentence_ends_the_sentence(self) -> None:
+        code, output = self.run_check(BRACKET_ENDS)
+        self.assertEqual(code, 0, output)
+
+    def test_long_bullet_with_no_period_fails(self) -> None:
+        code, output = self.run_check(LONG_BULLET)
+        self.assertEqual(code, 1, output)
+        self.assertIn("22 words (limit 20)", output)
+
+    def test_indented_text_in_a_list_is_checked(self) -> None:
+        code, output = self.run_check(LIST_TEXT)
+        self.assertEqual(code, 1, output)
+        self.assertIn("doc.md:5:", output)
+
+    def test_indented_code_block_is_not_checked(self) -> None:
+        code, output = self.run_check(CODE_BLOCK)
+        self.assertEqual(code, 0, output)
 
     def test_no_files_is_exit_2(self) -> None:
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(self.root / "missing")],

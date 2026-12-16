@@ -11,6 +11,7 @@ Usage (Claude Code runs these commands from .claude/settings.json):
     hooks.py after-read   PostToolUse for Read and Bash
     hooks.py stop-gate    Stop and SubagentStop
     hooks.py usage-log    Stop and SubagentStop
+    hooks.py missing-tool PreToolUse for each tool, PostToolUse for Bash, and UserPromptSubmit
 
 Claude Code sends the hook input as JSON on standard input.
 
@@ -30,6 +31,13 @@ stop-gate   Runs the fast checks (lint and the skill checkers) on the files that
             When a program that a check needs is missing, no check runs, and the gate blocks the
             stop one time: the agent must stop its work and ask the owner to install the program.
             A missing project file, such as a config file, makes only that check NOT RUN.
+missing-tool
+            Stops all work when a tool is missing. After a Bash command, it finds a MISSING DEPENDENCY
+            line in the output, and records the stop for the session. The stop gate records it too.
+            Then it blocks each tool call, except AskUserQuestion, until the owner sends a message.
+            So the agent tells the owner at once, and does no research and no other work before.
+            It does not read the output of a command that shows a project file, such as "cat" of a
+            document that quotes the message.
 usage-log   Adds the token use of the session or the agent run to .claude/hooks/state/usage.jsonl,
             in the main working folder of the repository. Each line is a total up to that stop:
             the agent, its tier, the task ID from its first message, and the tokens of each model.
@@ -64,6 +72,17 @@ HERE = Path(__file__).resolve().parent
 CHECKS_FILE = HERE / "checks.json"
 STATE = ".claude/hooks/state"
 USAGE_LOG = "usage.jsonl"
+MISSING_FILE = "missing-tool.json"
+# The tools that the missing-tool stop allows. The agent can ask the owner with them.
+ASK_TOOLS = ("AskUserQuestion",)
+# A line that a check or a test writes when a tool is missing. A line from "grep" starts with a file name, so it does not match.
+MISSING_LINE = re.compile(r"^[ \t]*(?:AssertionError: |PRE-PUSH BLOCKED: |FAILED \S+ - AssertionError: )?MISSING DEPENDENCY\b.*$",
+                          re.MULTILINE)
+MISSING_TOOL_STOP = ("STOPPED: a tool is missing. Stop all work now. Do not look up versions or advisories, do not install,"
+                     " and do not try another way to run the test. In your next message, tell the owner each missing tool,"
+                     " the test that needs it, and the install command. Ask: \"Do you want to install it, or should I?\""
+                     " Each tool call is blocked until the owner answers. Give the dependency report from the dependencies"
+                     " skill only after the owner answers, before an install.")
 MODELS_FILE = ".agents/agents/models.json"
 TASK_ID = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}-T\d{2,}\b")
 TIER_SUFFIX = re.compile(r"-(t\d+)$")
@@ -478,6 +497,58 @@ def after_read(event: dict) -> int:
     return 0
 
 
+# Return the state file that records a missing tool. One file for each session, so that each agent of the session stops.
+def missing_file(project: Path, event: dict) -> Path:
+    return changes_file(project, event).parent / MISSING_FILE
+
+
+# Record the MISSING DEPENDENCY lines, so that the missing-tool stop blocks the next tool calls.
+def record_missing(project: Path, event: dict, lines: list[str]) -> None:
+    record = missing_file(project, event)
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "lines": lines[:20]}, indent=2) + "\n",
+                      encoding="utf-8")
+
+
+# Return the text output of a tool call. Claude Code gives a Bash result as an object with stdout and stderr.
+def response_text(response: object) -> str:
+    if isinstance(response, str):
+        return response
+    if isinstance(response, dict):
+        return "\n".join(str(response.get(key) or "") for key in ("stdout", "stderr", "output"))
+    return json.dumps(response) if response is not None else ""
+
+
+# The missing-tool hook: stop all work at a missing tool, until the owner answers.
+def missing_tool(event: dict) -> int:
+    """PostToolUse finds the stop, PreToolUse blocks, and UserPromptSubmit clears the stop."""
+    project = project_root(event)
+    record = missing_file(project, event)
+    name = event.get("hook_event_name", "")
+    if name == "UserPromptSubmit":
+        record.unlink(missing_ok=True)
+        return 0
+    if name == "PreToolUse":
+        if not record.is_file() or event.get("tool_name") in ASK_TOOLS:
+            return 0
+        try:
+            lines = json.loads(record.read_text(encoding="utf-8")).get("lines", [])
+        except (OSError, json.JSONDecodeError, AttributeError):
+            lines = []
+        return block("\n".join([MISSING_TOOL_STOP, *lines]))
+    if name != "PostToolUse" or event.get("tool_name") != "Bash":
+        return 0
+    data = event.get("tool_input") or {}
+    if files_read_by_command(project, str(data.get("command", "")), event.get("cwd", "")):
+        # The command shows a project file, such as a document or a test that quotes the message.
+        return 0
+    lines = [match.group(0).strip() for match in MISSING_LINE.finditer(response_text(event.get("tool_response")))]
+    if not lines:
+        return 0
+    record_missing(project, event, lines)
+    return block("\n".join([MISSING_TOOL_STOP, *lines[:20]]))
+
+
 # Return True when the project has each file and each program that the entry needs.
 def ready(project: Path, needs: list[str]) -> tuple[bool, str]:
     """A name with a "/" or a "." is a file in the project. Other names are programs.
@@ -648,11 +719,9 @@ def stop_gate(event: dict) -> int:
         last_file.write_text(json.dumps({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "role": role, "status": "missing-dependency",
                                          "fingerprint": fingerprint, "files": files, "results": results}, indent=2) + "\n",
                              encoding="utf-8")
-        lines = ["Stop check: STOPPED. No check ran, because a tool is missing. Stop all work. Do not try another way to run"
-                 " the check. Tell the owner each tool and the check that needs it. Give the dependency report from the"
-                 " dependencies skill. Ask: \"Do you want to install it, or should I?\" When you cannot install it, give the"
-                 " install command."]
-        lines += [f"MISSING DEPENDENCY {result['detail']} (needed by: {result['name']})" for result in missing]
+        found = [f"MISSING DEPENDENCY {result['detail']} (needed by: {result['name']})" for result in missing]
+        record_missing(project, event, found)
+        lines = ["Stop check: STOPPED. No check ran, because a tool is missing.", MISSING_TOOL_STOP, *found]
         return block("\n".join(lines))
     failed = [result for result in results if result["result"] == "FAIL"]
     not_run = [result for result in results if result["result"] == "NOT RUN"]
@@ -674,9 +743,10 @@ def stop_gate(event: dict) -> int:
                      "Report each failed check to the owner. See .claude/hooks/state/last-check.json.")
     notes += [f"Stop check: NOT RUN {result['name']}: {result['detail']}" for result in not_run]
     if any(result.get("missing") for result in not_run):
-        notes.append("MISSING DEPENDENCY: a check did not run because a tool is missing. Ask the owner to approve "
-                     "the install. Give the dependency report from the dependencies skill. Until then, report the "
-                     "check as NOT RUN. A check that did not run stops the merge.")
+        notes.append("MISSING DEPENDENCY: a check did not run because a tool is missing. Tell the owner the tool and its "
+                     "install command now, and ask: \"Do you want to install it, or should I?\" Give the dependency report "
+                     "from the dependencies skill before an install. Until then, report the check as NOT RUN. "
+                     "A check that did not run stops the merge.")
     if notes:
         print(json.dumps({"systemMessage": "\n".join(notes)}))
     return 0
@@ -788,7 +858,8 @@ def usage_log(event: dict) -> int:
 
 # Read the hook input, and run the hook that the first argument names.
 def main(arguments: list[str]) -> int:
-    hooks = {"guard": guard, "after-edit": after_edit, "after-read": after_read, "stop-gate": stop_gate, "usage-log": usage_log}
+    hooks = {"guard": guard, "after-edit": after_edit, "after-read": after_read, "stop-gate": stop_gate, "usage-log": usage_log,
+             "missing-tool": missing_tool}
     if len(arguments) != 1 or arguments[0] not in hooks:
         print(f"usage: hooks.py {{{'|'.join(hooks)}}}", file=sys.stderr)
         return 1

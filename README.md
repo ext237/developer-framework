@@ -119,7 +119,7 @@ When the app cannot read the link, attach the file. For the same rules each time
 | Document | Contents |
 | --- | --- |
 | [START_HERE.md](START_HERE.md) | How to set up a project |
-| [framework/manual.md](framework/manual.md) | How the framework works, for people: when the checks run, missing tools, and how to add your own test |
+| [framework/manual.md](framework/manual.md) | How the framework works, for people: when the checks run, missing tools, the writing check, and how to add your own test |
 | [setup/README.md](setup/README.md) | The install procedure that the agent follows, and how to update an install |
 | [CHANGELOG.md](CHANGELOG.md) | Release changes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change this framework |

@@ -20,9 +20,9 @@ A project that uses the skills runs its own checks, with the tools from the skil
 | `test-project/` | The small project that `run_evals.py` copies to a temporary folder for each run. Never install the framework into this folder. |
 | `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. Also the project files that the session must read, and the severity of a failure. |
 | `evals/results.jsonl` | The history of evaluation results: one line for each case in each run. Commit this file. |
-| `evals/holdout.json` | The held-out cases. The agent that writes a change never reads this file. [`lessons.md`](lessons.md) has the rules. |
+| `evals/holdout.json` | The held-out cases. The agent that writes a change never reads this file. [`lessons-manual.md`](lessons-manual.md) has the rules. |
 | `evals/checks/` | The result checks of the cases. They stay outside the test project, so that a session cannot read them. |
-| [`lessons.md`](lessons.md) | The procedure for the lessons that projects send: triage, the change, and security lessons. |
+| [`lessons-manual.md`](lessons-manual.md) | The procedure for the lessons that projects send: triage, the change, and security lessons. |
 | [`token-review.md`](token-review.md) | The procedure to find excess text in a change to the framework, and the open items of the current review. |
 | `scripts/token_review.py` | Measures the framework text that agents load, and compares it to `token-baseline.tsv`. |
 | [`REFERENCES.md`](REFERENCES.md) | The sources for the rules in the skills. Read it before you change a rule. |
@@ -75,7 +75,7 @@ A missing or skipped check is NOT RUN, not a pass.
     GitHub runs the other checks only when the owner starts them (Actions, Checks, Run workflow), and for each release tag `v*`. The workflow installs each tool that the checks need, then runs `run_checks.py`: the repo, framework, and project groups. The workflow is `.github/workflows/checks.yml`.
 2. Each script in `framework/` and `setup/` has a test file in `tests/framework/`. Put the test of a script in `maintenance/` in `tests/repo/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
 3. Tests and evaluation runs use temporary folders only. They never read or change a real project. The one exception is `local-project/`, the test project of `project_pass.py`. Git ignores it.
-4. A test that needs a tool that is not installed fails with `MISSING DEPENDENCY`, the tool, and its install command. Example: the PHP tests without `php`. Ask the owner to approve the install. Give the dependency report from the `dependencies` skill.
+4. A test that needs a tool that is not installed fails with `MISSING DEPENDENCY`, the tool, and its install command. Example: the PHP tests without `php`. Stop all work, and tell the owner the tool and its install command at once. Give the dependency report from the `dependencies` skill after the owner answers, before an install. The `missing-tool` hook in `.claude/settings.json` blocks each tool call until the owner answers.
 5. Record the commands that you ran and their results in the pull request.
 
 ## Versions and the changelog

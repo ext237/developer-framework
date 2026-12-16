@@ -36,3 +36,6 @@ maintenance/local-project/
 
 # The test times for issue #64. Temporary.
 test-times.csv
+
+# The state of the Claude Code hooks: the missing-tool stop of each session.
+.claude/hooks/state/

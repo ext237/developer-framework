@@ -25,8 +25,9 @@ Commands:
 The checks are the same as the "checks" job in .github/workflows/checks.yml.
 Before any check runs, the script finds each tool that the selected groups need. The tests name their tools
 in require() calls. When a tool is missing, no check runs. The script stops, names each missing tool and its
-install command, and exits 3. Then give the owner the dependency report, and ask:
-"Do you want to install it, or should I?"
+install command, and exits 3. Then stop all work. In the next message, tell the owner each missing tool and its
+install command, and ask: "Do you want to install it, or should I?" Give the dependency report after that answer,
+before an install.
 
 Exit codes: 0 = each check passed, 1 = a check failed, 3 = a tool is missing, so no check ran.
 """
@@ -160,8 +161,10 @@ def main() -> int:
         for name, used in missing.items():
             install = TOOLS[name][1] if name in TOOLS else "add the tool to TOOLS in maintenance/scripts/run_checks.py"
             print(f"  MISSING DEPENDENCY {name} (needed by the {', '.join(used)} checks): {install}")
-        print("Give the owner the dependency report for each tool (the dependencies skill), and ask:")
+        print("Agent: stop all work now. Do not look up versions, and do not try another way to run the checks.")
+        print("In your next message, tell the owner each missing tool and its install command, and ask:")
         print('"Do you want to install it, or should I?"')
+        print("Give the dependency report (the dependencies skill) after the owner answers, before an install.")
         print(line)
         return 3
 
@@ -198,7 +201,7 @@ def main() -> int:
     else:
         print(f"CHECKS BLOCKED: {len(failed)} check(s) failed: {', '.join(failed)}. Time: {total:.1f} seconds.")
         if missing:
-            print(f"  MISSING DEPENDENCY: {', '.join(sorted(missing))}. Ask the owner to approve each install.")
+            print(f"  MISSING DEPENDENCY: {', '.join(sorted(missing))}. Tell the owner now, and ask about each install.")
         print("Run the failed checks with --verbose to see each failure.")
     print(line)
     return 1 if failed else 0

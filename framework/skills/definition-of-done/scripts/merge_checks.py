@@ -272,7 +272,8 @@ def main() -> int:
             print(f"{line}\n{label} STOPPED: no check ran. {len(missing)} tool(s) are missing:")
             for tool, names in sorted(missing.items()):
                 print(f"  MISSING DEPENDENCY {tool} (needed by: {', '.join(names)}): {install_hint(tool)}")
-            print("Give the owner the dependency report for each tool (the dependencies skill), and ask:")
+            print("Agent: stop all work now. Do not look up versions, and do not try another way to run the checks.")
+            print("In your next message, tell the owner each missing tool and its install command, and ask:")
             print('"Do you want to install it, or should I?" Then push again.')
             print(f"To push without the checks: git push --no-verify. Say why in the pull request.\n{line}")
             return 3
@@ -290,8 +291,9 @@ def main() -> int:
                 print(f"STOP   {seconds:6.1f}s  {name}")
                 print(f"{line}\n{label} STOPPED: {name} needs {tool}, and {tool} is missing.")
                 print(f"  MISSING DEPENDENCY {tool} (needed by: {name}): {install_hint(tool)}")
-                print(f"Add {tool} to the needs: line of the test. Give the owner the dependency report (the dependencies skill),")
-                print('and ask: "Do you want to install it, or should I?" Then push again.')
+                print(f"Add {tool} to the needs: line of the test. Agent: stop all work now. In your next message,")
+                print('tell the owner the tool and its install command, and ask: "Do you want to install it, or should I?"')
+                print("Then push again.")
                 print(f"To push without the checks: git push --no-verify. Say why in the pull request.\n{line}")
                 return 3
             if code == 0:

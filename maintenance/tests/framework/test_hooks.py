@@ -4,7 +4,7 @@ THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-fr
 
 This test file checks framework/hooks/hooks.py: the guard blocks the edits and the commands that the rules
 do not allow, the guard blocks an interface edit until the agent reads the pattern register, the after-edit
-hook records each changed file, and the stop gate blocks one time on a failed check. Each test runs the hook as Claude Code runs it, in a temporary project folder.
+hook records each changed file, the stop gate blocks one time on a failed check, and the missing-tool hook stops each tool call at a missing tool until the owner answers. Each test runs the hook as Claude Code runs it, in a temporary project folder.
 
 How to run this test file:
     Run this test file when its script or this test file changes, when the owner asks, and before a release.
@@ -391,10 +391,59 @@ class HookTest(unittest.TestCase):
         self.assertEqual(code, 0, error)
         self.assertEqual((self.project / "app.py").read_text(encoding="utf-8"), "x = [1, 2]\n")
 
+    # Send one Bash result to the missing-tool hook. Return the exit code and standard error.
+    def bash_result(self, command: str, stdout: str) -> tuple[int, str]:
+        event = {"hook_event_name": "PostToolUse", "tool_name": "Bash", "tool_input": {"command": command},
+                 "tool_response": {"stdout": stdout, "stderr": ""}}
+        code, _, error = self.hook("missing-tool", event)
+        return code, error
+
+    # Return the exit code of the missing-tool hook before one tool call.
+    def before_tool(self, tool: str) -> int:
+        return self.hook("missing-tool", {"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": {}})[0]
+
+    def test_missing_tool_stops_each_tool_call_until_the_owner_answers(self) -> None:
+        output = "STOPPED: no check ran.\n  MISSING DEPENDENCY ruff (needed by the framework checks): brew install ruff\n"
+        code, error = self.bash_result("python3 -I maintenance/scripts/run_checks.py", output)
+        self.assertEqual(code, 2)
+        self.assertIn("Stop all work now", error)
+        self.assertIn("MISSING DEPENDENCY ruff", error)
+        for tool in ("Bash", "Read", "WebFetch", "Agent", "Write"):
+            self.assertEqual(self.before_tool(tool), 2, tool)
+        self.assertEqual(self.before_tool("AskUserQuestion"), 0)
+        self.assertEqual(self.hook("missing-tool", {"hook_event_name": "UserPromptSubmit", "prompt": "install them"})[0], 0)
+        self.assertEqual(self.before_tool("Bash"), 0)
+
+    def test_missing_tool_finds_a_failed_unit_test(self) -> None:
+        output = "AssertionError: MISSING DEPENDENCY: php. The test did not run.\n"
+        self.assertEqual(self.bash_result("python3 -m unittest discover", output)[0], 2)
+
+    def test_missing_tool_ignores_a_search_or_a_project_file(self) -> None:
+        (self.project / "manual.md").write_text("  MISSING DEPENDENCY gitleaks: brew install gitleaks\n", encoding="utf-8")
+        self.assertEqual(self.bash_result("cat manual.md", "  MISSING DEPENDENCY gitleaks: brew install gitleaks\n")[0], 0)
+        found = 'run_checks.py:162:  print(f"  MISSING DEPENDENCY {name}")\n'
+        self.assertEqual(self.bash_result("grep -rn DEPENDENCY .", found)[0], 0)
+        self.assertEqual(self.bash_result("ls", "README.md\n")[0], 0)
+        self.assertEqual(self.before_tool("Bash"), 0)
+
+    def test_stop_gate_records_the_missing_tool_stop(self) -> None:
+        self.add_skill_with_checker()
+        (self.project / "pyproject.toml").write_text('[project]\nname = "demo"\nversion = "0"\n', encoding="utf-8")
+        (self.project / "app.py").write_text("BAD = 1\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
+        env_path = os.environ["PATH"]
+        os.environ["PATH"] = os.path.dirname(sys.executable)
+        try:
+            self.assertEqual(self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})[0], 2)
+        finally:
+            os.environ["PATH"] = env_path
+        self.assertEqual(self.before_tool("Bash"), 2)
+
     def test_settings_template_starts_each_hook(self) -> None:
         settings = json.loads((HOOKS / "settings-template.json").read_text(encoding="utf-8"))
         commands = json.dumps(settings["hooks"])
-        for name in ("guard", "after-edit", "after-read", "stop-gate"):
+        self.assertIn("UserPromptSubmit", settings["hooks"])
+        for name in ("guard", "after-edit", "after-read", "stop-gate", "missing-tool"):
             self.assertIn(f'hooks.py\\" {name}', commands)
         self.assertIn("Bash(git push *)", settings["permissions"]["deny"])
 

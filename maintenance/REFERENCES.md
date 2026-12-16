@@ -299,7 +299,7 @@ Sources for the wording and structure of written framework instructions.
 
 **Supports:** [`asd-ste100`](../framework/skills/asd-ste100/SKILL.md), [`docs-features`](../framework/skills/docs-features/SKILL.md), [`docs-repository`](../framework/skills/docs-repository/SKILL.md).
 
-The framework is inspired by ASD-STE100. The references do not establish formal compliance. The official downloads site may deny automated requests; a 403 response from a checker is not proof that the official resource was removed.
+The framework is inspired by ASD-STE100. The references do not establish formal compliance. The official downloads site can deny automated requests; a 403 response from a checker is not proof that the official resource was removed.
 
 - [ASD-STE100 official downloads](https://www.asd-ste100.org/STE_downloads.html)
 - [CommonMark specification](https://spec.commonmark.org/)

@@ -10,7 +10,9 @@ Profiles:
   general     Other prose. Long sentences are warnings.
 
 Exit codes: 0 = no failures, 1 = failures, 2 = no files found.
-Text in double quotes counts as an example and is not checked for vague words.
+Text in double quotes is an example or an exact text. The checker does not check it for vague words,
+and does not count its words in the sentence length.
+Indented text in a list item is prose. Other indented text is a code block.
 The checker cannot judge meaning, vocabulary, or grammar. A reviewer must check those.
 """
 
@@ -30,13 +32,13 @@ URL = re.compile(r"https?://\S+")
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'_-]*")
 NUMBERED_STEP = re.compile(r"^\s*\d+\.\s+")
 BULLET = re.compile(r"^\s*[-*]\s+")
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9*`\"(])")
+SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][\"\u201d)]))\s+(?=[A-Z0-9*`\"\u201c(])")
 EXCLUDED_DIRS = frozenset({".git", ".venv", "node_modules", "dist", "build", "__pycache__", "vendor"})
 
 VAGUE = re.compile(
     r"\b(?:should|might|may|could|appropriate(?:ly)?|properly|as needed|if necessary|"
     r"simply|obviously|just|easy to|clearly|etc\.?|and so on|various|some sort of|"
-    r"fast|quick(?:ly)?|prompt(?:ly)?|soon|reasonable|periodically|user-friendly|intuitive|"
+    r"fast|quick(?:ly)?|promptly|soon|reasonable|periodically|user-friendly|intuitive|"
     r"robust|efficient(?:ly)?|minimal|if possible|where applicable|including but not limited to)\b",
     re.IGNORECASE,
 )
@@ -68,6 +70,12 @@ def prose(text: str) -> str:
     text = re.sub(r"\*\*|__|\*", "", text)
     text = NUMBERED_STEP.sub("", BULLET.sub("", text))
     return text.strip()
+
+
+# Remove quoted text before the word count, because an exact text cannot change.
+def unquoted(text: str) -> str:
+    """Returns the text without quoted parts. A quote that ends a sentence keeps its end mark."""
+    return QUOTED.sub(lambda match: match.group(0)[-2] if match.group(0)[-2:-1] in ".!?" else "", text)
 
 
 # Split a line into sentences.
@@ -125,7 +133,7 @@ class FileCheck:
             self.note(False, number, f"vague word \"{match.group(0)}\": state the exact action, value, or requirement")
         limit = PROCEDURE_LIMIT if NUMBERED_STEP.match(line) or BULLET.match(line) else DESCRIPTION_LIMIT
         for part in parts:
-            for sentence in SENTENCE_END.split(prose(part)):
+            for sentence in SENTENCE_END.split(unquoted(prose(part))):
                 words = len(WORD.findall(sentence))
                 if words > limit:
                     self.note(self.profile == "controlled", number,
@@ -137,6 +145,7 @@ class FileCheck:
         lines = self.path.read_text(encoding="utf-8").splitlines()
         in_front_matter = bool(lines) and lines[0].strip() == "---"
         fence = ""
+        in_list = False
         for number, raw in enumerate(lines, start=1):
             line = raw.strip()
             if in_front_matter:
@@ -145,7 +154,10 @@ class FileCheck:
             if line.startswith(("```", "~~~")):
                 fence = "" if fence and line.startswith(fence) else (fence or line[:3])
                 continue
-            if fence or not line or line.startswith(("<!--", ">")) or raw.startswith("    "):
+            indented = raw.startswith(("    ", "\t"))
+            if line and not indented and not fence:
+                in_list = bool(NUMBERED_STEP.match(line) or BULLET.match(line))
+            if fence or not line or line.startswith(("<!--", ">")) or (indented and not in_list):
                 continue
             match = re.match(r"^(#{1,6})\s+", line)
             if match:

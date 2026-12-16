@@ -207,8 +207,10 @@ def main() -> int:
         print(f"{line}\nSTOPPED: no action ran. {len(missing)} tool(s) are missing:")
         for name in missing:
             print(f"  MISSING DEPENDENCY {name}: {TOOLS[name]}")
-        print("Give the owner the dependency report for each tool (the dependencies skill), and ask:")
+        print("Agent: stop all work now. Do not look up versions, and do not try another way to run the checks.")
+        print("In your next message, tell the owner each missing tool and its install command, and ask:")
         print('"Do you want to install it, or should I?"')
+        print("Give the dependency report (the dependencies skill) after the owner answers, before an install.")
         print(line)
         return 3
 

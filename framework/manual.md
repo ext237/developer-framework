@@ -15,8 +15,6 @@ The framework is a set of rules and tools for AI coding agents. Setup installs i
 | Claude Code hooks | Small programs that Claude Code runs before and after each agent action | `framework/hooks/` |
 | Setup | The questions and the install script | `setup/` |
 
-The `maintenance/` folder is for work on this repository only. Setup never copies it into a project.
-
 ## What setup puts in your project
 
 | File or folder | What it is |
@@ -58,9 +56,11 @@ A check that cannot run is not a pass. The framework never guesses a result.
 
 1. Before a check runs, the script finds each tool that the check needs.
 2. When a tool is missing, no check runs. The script stops and names the tool.
-3. The agent tells you the tool and the check that needs it. It gives you a dependency report: the source of the tool, its security status, and its upkeep.
-4. The agent asks: "Do you want to install it, or should I?"
-5. When the agent cannot install the tool, it gives you the install command.
+3. The agent stops all work at once. In its next message, it tells you each missing tool, the check that needs it, and the install command.
+4. The agent asks: "Do you want to install it, or should I?" In Claude Code, the `missing-tool` hook blocks each tool call until you answer.
+5. Before an install, the agent gives you a dependency report. The report gives the source of the tool, its security status, and its upkeep.
+6. The agent recommends a release that is 7 days old or older. A new release can have a defect or malicious code that nobody found yet. A release that fixes a vulnerability in your project is an exception, and you decide.
+7. Some package managers install only the newest release. Then the agent uses a different install method that gives the recommended release, or tells you.
 
 Example:
 
@@ -68,6 +68,21 @@ Example:
 PRE-PUSH STOPPED: no check ran. 1 tool(s) are missing:
   MISSING DEPENDENCY gitleaks (needed by: Secret scan (Gitleaks)): brew install gitleaks
 ```
+
+## The writing check
+
+The writing check reads your Markdown files before each push. It uses the `asd-ste100` skill, a simple form of English that people and agents can read easily.
+
+| Text | What the check does |
+| --- | --- |
+| A sentence in a list item | Fails at more than 20 words |
+| Other sentences | Fail at more than 25 words |
+| Text in double quotes | Not counted. Quoted text is exact text, such as a message or a label, and you cannot change it |
+| Code, in backquotes or in a code block | Not read |
+| Indented text under a list item | Read as prose |
+| Vague words, such as "should" or "as needed" | A warning. A warning does not stop the push |
+
+To fix a long sentence, split it into two sentences. The check cannot judge meaning or grammar. A reviewer checks those.
 
 ## Add your own test
 
@@ -95,21 +110,3 @@ When you forget a tool, the run finds errors such as "command not found" or "No 
 | How does the agent check a new tool before an install? | The `dependencies` skill |
 | What do the Claude Code hooks block? | `framework-docs/working-with-agents.md` in your project |
 | Where did setup put the framework files? | `framework-docs/inventory.md` in your project |
-
-## Tests of this repository
-
-This section is for the maintainers of the framework. A project does not get these tests. A project gets the scripts, and the scripts check the project.
-
-`maintenance/scripts/run_checks.py` runs three groups. Each group is a separate option.
-
-| Group | What it tests | Option |
-| --- | --- | --- |
-| Repo | This repository: the skill format, the writing, the token review, the secret scan, and the tests of the maintenance scripts | `--repo` |
-| Framework | The scripts that setup copies into projects | `--framework` |
-| Project | The checks that a project runs before a merge, in a local test project | `--project` |
-
-The evaluation runs are separate. They use real agent sessions, and they cost money. Run them only after the owner approves the cost. `maintenance/README.md` has the steps.
-
-## Topics to add
-
-Issue #66 lists more topics for this manual.

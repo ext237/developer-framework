@@ -4,5 +4,42 @@
             "Read(./maintenance/evals/holdout.json)",
             "Edit(./maintenance/evals/holdout.json)"
         ]
+    },
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/framework/hooks/hooks.py\" missing-tool",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
+        "PostToolUse": [
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/framework/hooks/hooks.py\" missing-tool",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
+        "UserPromptSubmit": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/framework/hooks/hooks.py\" missing-tool",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
     }
 }
