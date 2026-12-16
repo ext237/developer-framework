@@ -25,12 +25,17 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 2. Copy the requirement text. A developer must not open three other files to know what to build.
 3. Read each path in **Current state** in the code. Mark each new file `(new)` in **Changes**.
 4. Make the design decisions: names, types, data shapes, and error results. That is the purpose of the task.
+    End each list item in **Changes** and **Errors** with its source tag: `[src: JAMES-004-R01, new]`.
+    A source is a REQ or QA ID, a task ID, a decision ID such as `JAMES-ADR-004`, a file in the repository, or `new`.
+    `new` means that you made the choice, with no source in the project. The design check in [ready.md](ready.md) reviews each `new` choice.
 5. Use the names from the tasks that this task depends on. Read their code when they are Done.
 6. Give each acceptance test exact values. "It works" and "is recorded" are not values.
 7. Link each acceptance test to the QA case that it automates, when there is one.
 8. Write each "do not" as a fact: "Do not call `Task::save()` events for history. `TaskService::update()` calls the recorder." Not: "Do not rely only on model events."
 9. Do not copy project rules into the task. Test data, evidence, commit, and review rules go in `AGENTS.md` once.
 10. Short sentences do not mean less information. Use more sentences, not fewer facts.
+11. Give the expected result, not the steps to write the code. A task gives the result, the inputs and outputs, the limits, the acceptance tests, and the controls. The developer agent of each tier has its own process.
+12. For a `t0` or `t1` task, also give the full signature of each function, and exact inputs with their outputs. In **Current state**, name one file in the project that the code can copy.
 
 ## Words that hide a missing fact
 

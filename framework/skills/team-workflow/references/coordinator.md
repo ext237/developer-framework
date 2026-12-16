@@ -6,7 +6,7 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 
 1. The coordinator gets an Approved REQ. The `docs-features` skill has the rules.
 2. `qa` and `security` write their cases and acceptance tests, before the code.
-3. The coordinator plans the tasks with the `docs-tasks` skill.
+3. The coordinator plans the tasks with the `docs-tasks` skill. Each task passes the ready check, and the feature passes the design check. See the `docs-tasks` skill's `references/ready.md`.
 4. For each Ready task: `developer` codes. Then the review stage starts. See "Review stage" in `SKILL.md`.
 5. After the review stage, `security` adds the cases for the code, then `qa` and `security` test.
 6. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).

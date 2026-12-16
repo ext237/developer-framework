@@ -5,7 +5,7 @@
 
 """Check task maps and task files for the facts that a developer needs to start coding.
 
-Usage: check_tasks.py <docs-folder> [--root <repository root>]
+Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices]
 
 For each feature folder in <docs-folder>/features:
 - A task file in tasks/ has a correct name, title, status, and each section.
@@ -18,6 +18,11 @@ For each feature folder in <docs-folder>/features:
 - The same text is not copied into 3 or more task files.
 - The **Tier:** is t0 to t4. A task that covers a [security] requirement is t3 or t4.
   Without a **Tier:**, the coordinator uses t2, so the checker warns.
+- Each list item in Changes and Errors ends with a source tag, such as [src: JAMES-004-R01, new].
+  A missing tag is a warning. A source that does not exist is a failure. See references/write.md.
+
+--new-choices lists each design choice that is tagged "new", for the design check in references/ready.md.
+When the list is empty, the design check needs no model call.
 
 A problem in a Draft task is a warning. In a Ready, In progress, or Done task it is a failure.
 
@@ -45,6 +50,9 @@ QUOTED = re.compile(r"\"[^\"]*\"")
 NUMBERED = re.compile(r"^\d+\.\s")
 MINUTES = re.compile(r"(\d+)\s*min")
 TIER = re.compile(r"^(t[0-4])\b")
+SOURCE = re.compile(r"\[src:\s*([^\]]+)\]")
+ADR_ID = re.compile(r"^[A-Z][A-Z0-9]*-ADR-\d{3}$")
+TAGGED_SECTIONS = ("Changes", "Errors")
 
 DEFAULT_TIER = "t2"  # The tier that the coordinator uses for a task without a **Tier:** line.
 SECURITY_TIERS = ("t3", "t4")  # The lowest tier for a [security] task is t3. The tier rules choose t4.
@@ -98,6 +106,7 @@ class Report:
     def __init__(self) -> None:
         self.failures: list[str] = []
         self.warnings: list[str] = []
+        self.new_choices: list[str] = []
 
     # Record one finding.
     def add(self, failed: bool, where: object, message: str) -> None:
@@ -279,6 +288,31 @@ def check_paths(task: Task, root: Path, report: Report) -> None:
                                f"path {span} does not exist; mark it \"(new)\" or \"added by <task ID>\"")
 
 
+# Check the source tag of each design choice: each list item in Changes and Errors.
+def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str], map_ids: set[str],
+                  root: Path, docs: Path, report: Report) -> None:
+    """A source is "new", a REQ or QA ID, a task ID, a decision ID, or a file in the repository."""
+    for name in TAGGED_SECTIONS:
+        for number, line in task.sections.get(name, []):
+            if not line.lstrip().startswith("- "):
+                continue
+            where = f"{task.path}:{number}"
+            tag = SOURCE.search(line)
+            if not tag:
+                report.add(False, where, "design choice without a source tag, such as [src: new]")
+                continue
+            for source in (item.strip() for item in tag.group(1).split(",")):
+                if source == "new":
+                    report.new_choices.append(f"{where}: {line.strip()[:160]}")
+                elif source in requirements or source in cases or source in map_ids:
+                    continue
+                elif ADR_ID.match(source):
+                    if not list((docs / "project" / "decisions").glob(f"{source}-*.md")):
+                        report.add(task.strict, where, f"source {source}: no decision record in docs/project/decisions/")
+                elif not (root / source).exists():
+                    report.add(task.strict, where, f"source {source} does not exist: give a REQ, QA, task, or decision ID, a file, or new")
+
+
 # Check for words that hide a missing fact. Code spans and quoted text are skipped.
 def check_vague(task: Task, report: Report) -> None:
     """Reports each vague word once per line."""
@@ -291,7 +325,7 @@ def check_vague(task: Task, report: Report) -> None:
 
 
 # Check one feature's task map and task files.
-def check_feature(folder: Path, fid: str, root: Path, report: Report) -> list[Task]:
+def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path) -> list[Task]:
     """Returns the tasks of the feature, for the repeated-text check."""
     tasks_dir = folder / "tasks"
     map_path = folder / f"{fid}-TASKS.md"
@@ -326,6 +360,7 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report) -> list[Ta
         check_tier(task, requirements, report)
         check_tests(task, report)
         check_paths(task, root, report)
+        check_sources(task, requirements, cases, map_ids, root, docs, report)
         check_vague(task, report)
 
     # Each requirement that is not retired is covered by the map.
@@ -355,6 +390,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("docs", nargs="?", default="docs")
     parser.add_argument("--root", default=".", help="repository root, for path checks")
+    parser.add_argument("--new-choices", action="store_true", help="list each design choice tagged new")
     args = parser.parse_args()
     features_dir = Path(args.docs) / "features"
     if not features_dir.is_dir():
@@ -366,13 +402,17 @@ def main() -> int:
     for folder in sorted(p for p in features_dir.iterdir() if p.is_dir()):
         match = FOLDER.match(folder.name)
         if match:
-            tasks += check_feature(folder, match.group(1), Path(args.root), report)
+            tasks += check_feature(folder, match.group(1), Path(args.root), report, Path(args.docs))
     check_repeats(tasks, report)
 
     for failure in report.failures:
         print(f"FAIL {failure}", file=sys.stderr)
     for warning in report.warnings:
         print(f"WARN {warning}", file=sys.stderr)
+    if args.new_choices:
+        for choice in report.new_choices:
+            print(f"NEW {choice}")
+        print(f"NEW CHOICES: {len(report.new_choices)}." + (" The design check needs no model call." if not report.new_choices else ""))
     print(f"TASKS: {len(tasks)} tasks; {len(report.failures)} failures; {len(report.warnings)} warnings.")
     return 1 if report.failures else 0
 

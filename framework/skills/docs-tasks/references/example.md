@@ -88,8 +88,8 @@ When a user changes the title, the due date, or the owner of a task, the system 
 
 ## Changes
 
-- `app/Audit/FieldChangeRecorder.php` (new): add `record(Model $model, array $before, User $user): int`. Compare `$before` with `$model->getAttributes()` for the columns in `config('audit.task')`. Insert one `field_changes` row for each changed column. Return the number of rows.
-- `app/Services/TaskService.php`: in `update()`, read `$before = $task->getOriginal()` before the save. After the save, call `FieldChangeRecorder::record($task, $before, $user)`. Use one database transaction for the save and the history.
+- `app/Audit/FieldChangeRecorder.php` (new): add `record(Model $model, array $before, User $user): int`. Compare `$before` with `$model->getAttributes()` for the columns in `config('audit.task')`. Insert one `field_changes` row for each changed column. Return the number of rows. [src: JAMES-004-R01, JAMES-004-R02, new]
+- `app/Services/TaskService.php`: in `update()`, read `$before = $task->getOriginal()` before the save. After the save, call `FieldChangeRecorder::record($task, $before, $user)`. Use one database transaction for the save and the history. [src: app/Services/TaskService.php, JAMES-004-R01]
 
 Do not use Eloquent model events for history. Imports save with `saveQuietly()`, and model events do not run for them. `TaskService::update()` is the one place that saves task changes.
 
@@ -108,7 +108,7 @@ User 12 changes task 7. The title changes from "Draft plan" to "Final plan". The
 
 ## Errors
 
-- When the history insert fails, the transaction rolls back. The task change is not saved. `TaskService::update()` throws the database exception, and the controller returns status `500`.
+- When the history insert fails, the transaction rolls back. The task change is not saved. `TaskService::update()` throws the database exception, and the controller returns status `500`. [src: new]
 
 ## Acceptance tests
 
