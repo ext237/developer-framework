@@ -4,6 +4,10 @@
 
 The next release is 0.2.0, the first public release. It lists all the content of the framework.
 
+### Fixed
+
+- Claude Code hooks (issue #24 review). The guard finds `git push` after a prefix such as `sudo` or `env`. It also finds it inside `bash -c`, `eval`, `$(...)`, and backquotes, and through a git alias. Below `~/.claude`, the guard allows only the memory folders and the plan files. Block rules ignore letter case, because macOS and Windows do. The guard blocks the tool call when it fails or when Python is missing. The secrets rules cover each `.env.*` file except the examples. The unslop-anything rule no longer blocks a commit message or a search that names the package. All the checks of one stop have a 240-second limit. A check that runs too long stops with its child programs. `install.py` keeps the project's own `CLAUDE.md` in Git. With CRLF line ends, an update no longer writes the settings merge file again.
+
 ### Added
 
 - Secrets: an absolute rule before each merge. New `code-design` "Secrets: hard rule": no API key, token, password, or private key in a file that Git tracks. Nobody can accept one as an exception. New check CR16 in `check_diff.py` finds common key formats in each added line. A project's ignore patterns cannot turn it off. The reviewer runs Gitleaks on the commits of each change. `definition-of-done`, `team-workflow` `references/ci.md`, and the `ci` skill make the secret scan a required check. This repository's CI has a Gitleaks job. It scans the new commits of each pull request and each push to `main`.

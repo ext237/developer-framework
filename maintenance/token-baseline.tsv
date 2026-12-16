@@ -514,6 +514,6 @@ order	file	bytes
 4-on-demand	framework/skills/wordpress/references/testing.md	5367
 4-on-demand	framework/skills/wordpress/references/theme.md	7216
 4-on-demand	framework/skills/wordpress/tools.json	4190
-5-hooks	framework/hooks/checks.json	8360
-5-hooks	framework/hooks/hooks.py	31902
-5-hooks	framework/hooks/settings-template.json	3227
+5-hooks	framework/hooks/checks.json	8558
+5-hooks	framework/hooks/hooks.py	38292
+5-hooks	framework/hooks/settings-template.json	3420

@@ -71,6 +71,36 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit(".env.example"), 0)
         self.assertEqual(self.edit("src/app.py"), 0)
 
+    def test_secrets_patterns_cover_each_env_file_except_the_examples(self) -> None:
+        for path in (".env.development", ".env.test", "keys/cert.p12", "id_ecdsa"):
+            self.assertEqual(self.edit(path), 2, path)
+        for path in (".env.sample", ".env.template", ".env.local.example"):
+            self.assertEqual(self.edit(path), 0, path)
+
+    def test_block_rules_ignore_letter_case(self) -> None:
+        for path in (".CLAUDE/hooks/hooks.py", ".ENV", "config/.Env.Production", ".Agents/skills/python/SKILL.md"):
+            self.assertEqual(self.edit(path), 2, path)
+
+    def test_only_memory_and_plans_are_allowed_below_the_claude_home_folder(self) -> None:
+        home = Path(tempfile.mkdtemp())
+        try:
+            (home / ".claude").mkdir()
+            env = {**os.environ, "CLAUDE_PROJECT_DIR": str(self.project), "HOME": str(home)}
+            for path, code in ((".claude/settings.json", 2), (".claude/hooks/x.py", 2), (".claude/skills/a/SKILL.md", 2),
+                               (".claude/CLAUDE.md", 2), (".claude/projects/p/memory/note.md", 0), (".claude/plans/plan.md", 0)):
+                event = {"cwd": str(self.project), "tool_name": "Write", "tool_input": {"file_path": str(home / path)}}
+                result = subprocess.run([sys.executable, "-I", str(self.project / ".claude" / "hooks" / "hooks.py"), "guard"],
+                                        input=json.dumps(event), capture_output=True, text=True, env=env, check=False)
+                self.assertEqual(result.returncode, code, path)
+        finally:
+            shutil.rmtree(home)
+
+    def test_guard_blocks_when_it_fails(self) -> None:
+        self.assertEqual(self.hook("guard", {"tool_name": "Write", "tool_input": {"file_path": ["a", "b"]}})[0], 2)
+        result = subprocess.run([sys.executable, "-I", str(self.project / ".claude" / "hooks" / "hooks.py"), "guard"],
+                                input="not json", capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 2)
+
     def test_edit_outside_the_project_is_blocked(self) -> None:
         outside = Path(tempfile.mkdtemp())
         try:
@@ -164,9 +194,14 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit("tests/e2e/home.spec.ts", "developer"), 0)
 
     def test_git_push_is_blocked_with_or_without_options(self) -> None:
-        for command in ("git push", "cd src && git -C .. push origin main", "GIT_TRACE=1 git push -f", "git -c a=b push"):
+        for command in ("git push", "cd src && git -C .. push origin main", "GIT_TRACE=1 git push -f", "git -c a=b push",
+                        'bash -c "git push"', "env git push", "sudo -u root git push", "command git push", "xargs git push",
+                        'eval "git push"', "if true; then git push; fi", "{ git push; }", "! git push", "timeout 10 git push",
+                        'git -C "/tmp/a (b)" push', "git -c alias.p=push p", "echo $(git push)", "echo `git push`",
+                        "echo 'git push' | sh", "echo git push | bash -s", "sh <<< 'git push'", "find . -exec git push \\;",
+                        "xargs -n 1 git push", "git -calias.p=push p"):
             self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 2, command)
-        for command in ("git commit -m 'push it'", "git status", "echo push"):
+        for command in ("git commit -m 'push it'", "git status", "echo push", 'git commit -m "x; git push docs"'):
             self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
 
     def test_detector_installer_is_blocked_and_detect_is_allowed(self) -> None:
@@ -176,7 +211,7 @@ class HookTest(unittest.TestCase):
         for command in ("npx --no-install unslop-anything detect src --fail-on noticeable",
                         "npx --yes unslop-anything@3.2.0 detect web --json",
                         "npm install --save-dev --save-exact --ignore-scripts unslop-anything@3.2.0",
-                        "cat .unslop-anything/config.json"):
+                        "cat .unslop-anything/config.json", 'git commit -m "add unslop-anything"', "rg unslop-anything docs"):
             self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
 
     def test_other_tools_are_allowed(self) -> None:

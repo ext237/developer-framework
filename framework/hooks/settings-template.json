@@ -13,8 +13,14 @@
             "Read(.env.*.local)",
             "Read(.env.production)",
             "Read(.env.staging)",
+            "Read(.env.development)",
+            "Read(.env.test)",
             "Read(*.pem)",
             "Read(*.key)",
+            "Read(*.p12)",
+            "Read(*.pfx)",
+            "Read(id_rsa)",
+            "Read(id_ed25519)",
             "Read(~/.ssh/**)",
             "Read(~/.aws/**)",
             "Edit(.claude/hooks/**)",
@@ -34,7 +40,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/hooks.py\" guard",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/hooks.py\" guard || exit 2",
                         "timeout": 10
                     }
                 ]
