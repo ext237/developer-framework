@@ -147,6 +147,52 @@ class CheckTasksTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("has no Answer line", output)
 
+    def test_missing_source_tag_is_a_warning(self) -> None:
+        task = GOOD_TASK.replace(" [src: new]\n", "\n")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 0, output)
+        self.assertIn("design choice without a source tag", output)
+        self.assertNotIn("without a source tag", self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})[1])
+        with tempfile.TemporaryDirectory() as folder:
+            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": task})
+            result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(Path(folder) / "docs"), "--root", folder, "--new-choices"],
+                                    capture_output=True, text=True, check=False)
+        self.assertIn("(no tag)", result.stdout)
+
+    def test_source_that_does_not_exist_fails(self) -> None:
+        for source, message in (("app/Missing.php", "does not exist"), (f"{FID}-R09", "does not exist"),
+                                ("../outside.php", "a path in the repository"), ("/etc/hosts", "a path in the repository"),
+                                ("JAMES-ADR-004", "no decision record")):
+            task = GOOD_TASK.replace("[src: new]", f"[src: {source}]")
+            code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+            self.assertEqual(code, 1, source)
+            self.assertIn(message, output)
+
+    def test_decision_record_is_a_source(self) -> None:
+        task = GOOD_TASK.replace("[src: new]", "[src: JAMES-ADR-004]")
+        with tempfile.TemporaryDirectory() as folder:
+            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": task})
+            decisions = Path(folder) / "docs" / "project" / "decisions"
+            decisions.mkdir(parents=True)
+            (decisions / "JAMES-ADR-004-use-transactions.md").write_text("# JAMES-ADR-004\n", encoding="utf-8")
+            code, output = run(Path(folder))
+        self.assertEqual(code, 0, output)
+
+    def test_new_choices_lists_only_new_sources(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": GOOD_TASK})
+            result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(Path(folder) / "docs"), "--root", folder, "--new-choices"],
+                                    capture_output=True, text=True, check=False)
+        self.assertIn("NEW CHOICES: 2.", result.stdout)
+        self.assertIn("FieldChangeRecorder.php", result.stdout)
+        self.assertNotIn("in `update()`", result.stdout)
+        task = GOOD_TASK.replace(", new]", "]").replace("[src: new]", f"[src: {FID}-R01]")
+        with tempfile.TemporaryDirectory() as folder:
+            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": task})
+            result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(Path(folder) / "docs"), "--root", folder, "--new-choices"],
+                                    capture_output=True, text=True, check=False)
+        self.assertIn("NEW CHOICES: 0. The design check needs no model call.", result.stdout)
+
     def test_task_not_in_map_fails(self) -> None:
         task = GOOD_TASK.replace(f"# {FID}-T02:", f"# {FID}-T09:")
         code, output = self.check({f"{FID}-T09-extra.md": task})

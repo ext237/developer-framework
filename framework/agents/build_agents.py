@@ -10,7 +10,9 @@ Usage: build_agents.py [--source DIR] [--skills DIR] [--root DIR]
                        [--project-skills python,react] [--allow-missing] [--write]
 
 Each role source is <source>/<role>/AGENT.md: front matter (name, description,
-access, project_skills, skills) and the role instructions.
+access, project_skills, skills) and the role instructions. An optional <source>/<role>/guided.md
+gives the guided steps for the weak tiers, t0 and t1. The script adds it to the t1 agent.
+The coordinator adds it to the handoff of a t0 task.
 
 <source>/models.json is the one place that names the models. It gives a model for
 each tier, t0 (weakest) to t4 (strongest), and a tier for each role. A role can also
@@ -57,6 +59,8 @@ MODELS_FILE = "models.json"
 TIERS = ("t0", "t1", "t2", "t3", "t4")
 RUNNERS = ("claude", "codex", "command")  # "command" is for t0 only: the local model command.
 AGENT_TIERS = TIERS[1:]  # t0 is a local model. It runs as a separate command, not as an agent file.
+GUIDED_TIERS = ("t0", "t1")  # Weak tiers get the guided steps. Strong tiers get only the expectations and the controls.
+GUIDED_FILE = "guided.md"
 SKILL_LIMIT = ("Use only the skills in this file. Do not read the files of other skills. "
                "When the work needs another skill, stop and hand the work back with the name of the skill.")
 
@@ -204,8 +208,9 @@ def codex_file(fields: dict, skills: list[str], body: str, source: Path, model: 
 def tier_note(tier: str) -> str:
     if not tier:
         return ""
-    return (f"Your model tier is {tier}. When the task file gives a higher **Tier:**, or the work is harder than "
-            f"the task says, stop and hand the work back. Write the reason in the task's **Work log**.\n")
+    return (f"Your model tier is {tier}. Never guess on a gap in the task: hand back **Question**. When the task file "
+            f"gives a higher **Tier:**, or the work breaks a tier rule, hand back **Escalated** with the claim "
+            f"`Tier rule, row <number>` of the docs-tasks skill's references/tiers.md.\n")
 
 
 # Remove each generated agent file that no role makes now.
@@ -224,15 +229,21 @@ def remove_stale(folder: Path, suffix: str, keep: set[str], write: bool) -> None
 def build_role(path: Path, fields: dict, skills: list[str], body: str, models: dict, root: Path,
                targets: list[str], write: bool, problems: list[str]) -> list[str]:
     names = []
+    guided = path.parent / GUIDED_FILE
     for name, tier in role_variants(fields["name"], models):
         agent = copy_fields(fields, name, tier)
         names.append(name)
+
+        # Add the guided steps for a weak tier.
+        text_body = body
+        if tier in GUIDED_TIERS and guided.is_file():
+            text_body = body.rstrip("\n") + "\n\n#" + guided.read_text(encoding="utf-8")  # The H1 of the file becomes an H2.
         if "claude" in targets:
-            text = claude_file(agent, skills, body, path, tier_model(models, tier, "claude"), tier,
+            text = claude_file(agent, skills, text_body, path, tier_model(models, tier, "claude"), tier,
                                tier_effort(models, tier, "claude"))
             write_file(root / ".claude" / "agents" / f"{name}.md", text, write, problems)
         if "codex" in targets:
-            text = codex_file(agent, skills, body, path, tier_model(models, tier, "codex"), tier,
+            text = codex_file(agent, skills, text_body, path, tier_model(models, tier, "codex"), tier,
                               tier_effort(models, tier, "codex"))
             write_file(root / ".codex" / "agents" / f"{name}.toml", text, write, problems)
     return names

@@ -90,6 +90,18 @@ class BuildAgentsTests(unittest.TestCase):
             expected = json.loads((SOURCE / "models.json").read_text(encoding="utf-8"))["tiers"]["t1"].get("codex", "")
             self.assertEqual(codex.get("model", ""), expected)
 
+    def test_only_weak_tiers_get_the_guided_steps(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            result = run(Path(folder), "--write")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            agents = Path(folder) / ".claude" / "agents"
+            self.assertIn("## Guided steps for `t0` and `t1`", (agents / "developer-t1.md").read_text(encoding="utf-8"))
+            for name in ("developer", "developer-t3", "developer-t4", "reviewer"):
+                self.assertNotIn("Guided steps", (agents / f"{name}.md").read_text(encoding="utf-8"), name)
+            codex = tomllib.loads((Path(folder) / ".codex" / "agents" / "developer-t1.toml").read_text(encoding="utf-8"))
+            self.assertIn("Write the acceptance tests first", codex["developer_instructions"])
+            self.assertIn("hand back **Question**", (agents / "developer.md").read_text(encoding="utf-8"))
+
     def test_empty_model_inherits_and_codex_model_is_written(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             source = copy_source(Path(folder))

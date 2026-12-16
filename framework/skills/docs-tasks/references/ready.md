@@ -22,6 +22,24 @@ A task can pass each writing rule and still give nothing to code. The ready chec
     When the reader of a `t0` or `t1` task has questions that the author cannot answer with facts, raise the tier.
 8. Write the reader and the date on the `**Ready check:**` line. Set the status to `Ready`.
 
+## Design check
+
+**Goal:** find a design choice that the task author made up, before weak models copy it into the code.
+
+The ready check proves that a reader can code from a task. It does not prove that the design is correct. Do the design check one time for each feature, after the ready check of each task, and before the first task goes to a developer.
+
+1. List the new design choices, and the choices without a source tag. The script uses no model calls.
+
+    ```sh
+    python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root . --new-choices
+    ```
+
+    When the list is empty, the design check is done. Do not start an agent.
+2. Give the list to a separate `reviewer` agent, not the author. Give it the task files of the feature too. It reads the full tasks only to find conflicts between tasks. Example: T05 does not expect the data shape from T02.
+3. The reviewer gives one line for each problem: the choice, the problem, and a source in the project.
+4. A choice that is hard to change goes to the owner. Examples: a database schema, a public API, and a new dependency. The author fixes each other problem, or writes the reason in the task.
+5. Write the reviewer and the date on the **Ready check:** line of each task, after the reader: `Review agent, 2026-12-03. Design check: reviewer, 2026-12-03.`
+
 ## Reader prompt
 
 > Read `<task path>`. Do not write code. Read the repository files that the task names.
