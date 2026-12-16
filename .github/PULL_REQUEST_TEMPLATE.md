@@ -8,7 +8,7 @@
 
 ## Checks
 
-Use the "Check a change" table in `maintenance/README.md`. Run only the checks for the changed files. Before the merge, run the full set one time.
+Run checks only when the owner asks, and before a release. When the owner did not ask, write "Not requested". The secret scan runs on GitHub for each pull request.
 
 | Check | Command | Result |
 | --- | --- | --- |

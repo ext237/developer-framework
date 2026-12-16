@@ -8,7 +8,8 @@ A project that uses the skills runs its own checks, with the tools from the skil
 
 | Path | Use |
 | --- | --- |
-| `scripts/check_skills.py` | Checks the format of each skill in `framework/skills/`. Run it before each merge. |
+| `scripts/run_checks.py` | Runs all the checks of the GitHub "Checks" workflow on this computer, one at a time. It shows the time of each check. |
+| `scripts/check_skills.py` | Checks the format of each skill in `framework/skills/`. |
 | `tests/` | Tests of the scripts that the framework ships: the checkers, `preflight.py`, and `build_agents.py`. |
 | `package.json` | The Node.js packages that the JavaScript script tests and the UI component tests need: Playwright and axe-core. Install only after the owner approves: `cd maintenance && npm ci --ignore-scripts && npx playwright install chromium`. Without the packages, those tests are skipped. |
 | `scripts/run_evals.py` | Runs the evaluation cases in real Claude Code and Codex sessions. It checks that the correct skills load, and that each role agent stays inside its limits. |
@@ -39,6 +40,9 @@ A project that uses the skills runs its own checks, with the tools from the skil
 
 ## Check a change
 
+**Run checks only when the owner asks, and before a release.** Do not run them for each change, each pull request, or each merge. Issue #64 records the reason. To run all the checks: `python3 -I maintenance/scripts/run_checks.py`.
+When the owner asks for a check, use the table below.
+
 Run a check only when the change modified the files that the check covers, or modified the check itself.
 Do not run a check again when no file that it covers changed after its last pass.
 A missing or skipped check is NOT RUN, not a pass.
@@ -54,14 +58,15 @@ A missing or skipped check is NOT RUN, not a pass.
 | A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed --dry-run`, then the run after the owner approves it. This uses model calls. |
-| Before a merge | `python3 -B -m unittest discover -s maintenance/tests`, one time. This run finds a change that breaks the test of a different script |
+| All the checks, when the owner asks, and before a release | `python3 -I maintenance/scripts/run_checks.py`. It includes `python3 -B -m unittest discover -s maintenance/tests`, which finds a change that breaks the test of a different script |
 | `maintenance/scripts/token_review.py` or `maintenance/token-review.md` | `python3 -I maintenance/tests/test_token_review.py` |
 | A file in `.github/workflows/` | `zizmor .github/workflows`, when zizmor is installed. Pin each action to a full commit SHA |
 | Before a release | `python3 -I maintenance/scripts/run_evals.py --all --dry-run`, then the run with `--max-cost` set to the dry-run cost, after the owner approves it. Add `--runtime codex` and `--runs 3` only when the owner asks. `--runs 3` makes the cost 3 times larger |
 | Before a release | The security benchmark sample. See "Security benchmark sample" below. This uses model calls. |
 | A file in `framework/skills/code-review/scripts/` or `framework/skills/security-review/scripts/` | That script's test file only, such as `python3 -I maintenance/tests/test_check_findings.py` |
 
-1. GitHub runs the checks on each pull request and each push to `main`. The checks are skills, `dist/`, writing, token review open items, all tests, and the secret scan of the new commits. A found secret fails the merge, with no exception. The workflow is `.github/workflows/checks.yml`. A pull request merges only when the checks pass.
+1. GitHub runs the secret scan of the new commits on each pull request and each push to `main`. A found secret fails the merge, with no exception. The workflow is `.github/workflows/secrets.yml`.
+    GitHub runs the other checks only when the owner starts them (Actions, Checks, Run workflow), and for each release tag `v*`. The checks are skills, `dist/`, writing, token review open items, and all tests. The workflow is `.github/workflows/checks.yml`.
 2. Each script in `framework/` and `setup/` has a test file in `tests/`. Name a new test file `test_<script name>.py`, and write the script's path in the test file's header. `check_skills.py` fails when no test file contains a script's path.
 3. Tests and evaluation runs use temporary folders only. They never read or change a real project.
 4. A test that needs a tool that is not installed is skipped, and it shows as skipped. Example: the PHP tests without `php`.
