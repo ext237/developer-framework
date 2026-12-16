@@ -24,9 +24,11 @@ At the start of each session, run `gh issue list --state open`. When issues are 
 3. Write all text with the [asd-ste100 skill](framework/skills/asd-ste100/SKILL.md).
 4. Run only the checks for the files that you changed. Use the "Check a change" table in [maintenance/README.md](maintenance/README.md). Run the full set one time, before a merge.
 5. Report each check: PASS, FAIL with the reason, or NOT RUN with the reason.
-6. Ask the owner before you install a package or a tool. Give the dependency report from the [dependencies skill](framework/skills/dependencies/SKILL.md).
-7. Get the owner's written approval before you weaken or remove a control. Controls are security rules, permissions, approval rules, accessibility rules, and required checks.
-8. A separate agent or person reviews each change before the merge. Never review the work of your own session.
-9. Commit, push, and merge only when the owner tells you to.
-10. Add each new skill, template, and check to the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
-11. Before you open a pull request that changes `framework/` or `setup/templates/`, do the token review in [maintenance/token-review.md](maintenance/token-review.md).
+6. Model calls cost the owner money. Before each run that uses model calls, run it with `--dry-run`. Show the owner each case, what it tests in one short sentence, and the cost limit. Start the run only after the owner approves it. Also ask before a second run of a failed case.
+7. Keep each run small: only the cases for the change, 1 run, Claude Code only. Use Codex and `--runs 3` only when the owner asks.
+8. Ask the owner before you install a package or a tool. Give the dependency report from the [dependencies skill](framework/skills/dependencies/SKILL.md).
+9. Get the owner's written approval before you weaken or remove a control. Controls are security rules, permissions, approval rules, accessibility rules, and required checks.
+10. A separate agent or person reviews each change before the merge. Never review the work of your own session.
+11. Commit, push, and merge only when the owner tells you to.
+12. Add each new skill, template, and check to the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
+13. Before you open a pull request that changes `framework/` or `setup/templates/`, do the token review in [maintenance/token-review.md](maintenance/token-review.md).

@@ -31,3 +31,4 @@ Mailgun publishes an MCP server. It lets an agent send email, manage templates, 
 2. Use a key with the smallest access that the work needs.
 3. With the server, an agent can send real email. Before each send, the agent shows the owner the recipients, the subject, and the template, and waits for approval.
 4. Use it to read logs, check stats, find bounces, and upload template versions. These actions do not need a send.
+5. An open or a click in the logs does not prove that a person read the email. Apple Mail Privacy Protection loads images, and AI agents open emails and follow links. Report opens and clicks as signals. Take the business result from the site or the store.

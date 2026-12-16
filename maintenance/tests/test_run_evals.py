@@ -163,6 +163,13 @@ class ReadFilesTest(unittest.TestCase):
 
 
 class CostControlTest(unittest.TestCase):
+
+    # The dry run shows the highest expected cost. Codex adds no cost.
+    def test_expected_cost(self):
+        cases = [{"id": "T"}, {"id": "L", "result_check": "x"}, {"id": "C", "runtimes": ["codex"]}]
+        self.assertAlmostEqual(RUNNER.expected_cost(cases, ["claude"], 2),
+                               2 * (RUNNER.SKILL_CASE_COST + RUNNER.WORK_CASE_COST))
+        self.assertEqual(RUNNER.expected_cost(cases, ["codex"], 3), 0.0)
     """The runner stops a session early when the rest of the session cannot change the result."""
 
     def test_stops_when_expected_skill_loads(self) -> None:
@@ -217,6 +224,15 @@ class ResultCheckTest(unittest.TestCase):
     def test_root_is_the_repository_path(self) -> None:
         case = {"result_check": "test -f {root}/maintenance/scripts/run_evals.py"}
         self.assertEqual(RUNNER.result_problems(case, self.folder), [])
+
+    def test_root_with_a_space_works(self) -> None:
+        root = self.folder / "a b"
+        (root / "x").mkdir(parents=True)
+        (root / "x" / "f.txt").write_text("x", encoding="utf-8")
+        original = RUNNER.ROOT
+        RUNNER.ROOT = root
+        self.addCleanup(setattr, RUNNER, "ROOT", original)
+        self.assertEqual(RUNNER.result_problems({"result_check": "test -f {root}/x/f.txt"}, self.folder), [])
 
     def test_remove_deletes_the_listed_files_and_folders(self) -> None:
         (self.folder / "tests" / "security").mkdir(parents=True)

@@ -91,6 +91,40 @@ class EmailCheckTest(unittest.TestCase):
         self.assertIn('role="presentation"', output)
         self.assertIn("table width 800", output)
 
+    def test_offer_only_in_alt_text_is_a_warning(self) -> None:
+        image = '<img src="https://x/b.png" alt="20% off socks" width="10">'
+        code, output = self.check(HEAD + image + "</body></html>")
+        self.assertEqual(code, 0, output)
+        self.assertIn("20% is only in alt text", output)
+        self.assertNotIn("only in alt text", self.check(HEAD + image + "<p>20% off socks</p></body></html>")[1])
+
+    def test_vague_link_text_is_a_warning(self) -> None:
+        code, output = self.check(HEAD + '<a href="https://x">Click here!</a> <a href="https://y">Book a table</a></body></html>')
+        self.assertEqual(code, 0, output)
+        self.assertIn('link text "click here"', output)
+        self.assertNotIn("book a table", output)
+
+    def test_json_ld_rules(self) -> None:
+        good = '<script type="application/ld+json">{"@type": "DiscountOffer", "price": "10", "priceCurrency": "USD"}</script>'
+        code, output = self.check(HEAD.replace("</head>", good + "</head>") + "</body></html>")
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("<script>", output)
+        no_currency = good.replace(', "priceCurrency": "USD"', "")
+        self.assertIn("without priceCurrency", self.check(HEAD.replace("</head>", no_currency + "</head>") + "</body></html>")[1])
+        broken = '<script type="application/ld+json">{"price": </script>'
+        code, output = self.check(HEAD.replace("</head>", broken + "</head>") + "</body></html>")
+        self.assertEqual(code, 1)
+        self.assertIn("not valid JSON", output)
+
+    def test_text_option_prints_the_reader_view(self) -> None:
+        html = HEAD + '<p>Sale</p><img src="https://x/b.png" alt="20% off" width="10"><a href="https://x/shop">Shop socks</a></body></html>'
+        code, output = self.check(html, "--text")
+        self.assertEqual(code, 0, output)
+        self.assertIn("Sale", output)
+        self.assertIn("[20% off]", output)
+        self.assertIn("Shop socks (https://x/shop)", output)
+        self.assertNotIn("T\n", output)
+
     def test_missing_file_is_exit_2(self) -> None:
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), "/no/such/file.html"], capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2)

@@ -25,6 +25,7 @@ To start from [../assets/email-template.html](../assets/email-template.html), re
 2. The button text says the action, such as "Book a table". The `brand` skill has the rules for words.
 3. Make each target 44 pixels high or more.
 4. Use full HTTPS addresses. Do not use a link with no address.
+5. The link text says where the link goes. Do not use "click here", "read more", or "learn more" alone. AI readers and screen readers choose links by their text.
 
 ## Images
 
@@ -33,6 +34,14 @@ To start from [../assets/email-template.html](../assets/email-template.html), re
 3. Use PNG, JPEG, or GIF. Gmail and Outlook do not show SVG.
 4. Many apps block images until the reader allows them. The email must make sense with the images off. Use alt text, and put text on a background color, not in an image.
 5. For a background image, also set a background color. Then the text stays readable when the image does not show.
+
+## AI readers
+
+Many readers let an AI agent read the inbox for them. The agent reads the text, the alt text, and the plain-text part. It can show only a one-line summary, or hide the email. It cannot read text in an image.
+
+1. Put the main point and the offer in the first lines of text. The preheader and the first heading say what the email is for.
+2. The alt text of an offer image says the offer, such as `alt="20% off all socks until 15 January"`. Never only "banner" or the file name.
+3. Optional, for a marketing email to Gmail readers: add Gmail Promotions annotations, such as a `DiscountOffer`. Put them in JSON-LD in the `<head>`. The values match the body text. When you set `price`, also set `priceCurrency`. Gmail shows them only in the Promotions tab, and only for senders that pass its quality filters.
 
 ## Dark theme
 

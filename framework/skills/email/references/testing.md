@@ -10,6 +10,14 @@ python3 -I .agents/skills/email/scripts/check_email.py [--marketing] <file.html>
 
 The checker finds code that email apps remove or ignore, a size over the Gmail limit, and missing alt text. It does not show the email in an email app.
 
+Then read the text that an AI reader or a reader with images off gets:
+
+```sh
+python3 -I .agents/skills/email/scripts/check_email.py --text <file.html>
+```
+
+The offer and the action must be clear from this text alone.
+
 ## 2. Send test emails
 
 Send the email to the owner's test addresses only. Use the same sending service and domain as the real send.

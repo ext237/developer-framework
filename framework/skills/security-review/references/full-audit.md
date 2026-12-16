@@ -9,7 +9,7 @@ A full audit uses Cloudflare's `security-audit` skill as its engine (MIT license
 1. The owner starts each audit, and names the codebase and the commit. An agent never starts an audit on a schedule.
 2. Schedule: one full audit for each codebase. After that, an incremental audit of the changed code before each release to a client. An incremental audit costs about one fifth of a full audit.
 3. The owner sets a time or cost limit at the start. Stop at the limit. A full audit of a medium codebase can take 1 to 2.5 hours. It can use the full 5-hour limit of a Claude plan.
-4. Audit only a local or disposable copy. Never a live site.
+4. Audit only a local or disposable copy. Never a live site. When you can, run the audit session in a disposable container or VM. The skill's `containers/` folder has a Docker kit.
 5. Keep the reports private. Never put them in a public issue or in the project's Git history. They list weaknesses that are not fixed.
 6. Do not use the skill's mode that runs the target code. It needs a sandbox that the operating system enforces. Use it only when the owner approves a sandbox.
 7. The skill's dependency check sends the names and versions of public packages to OSV and the package registries. Ask the owner before that step.
