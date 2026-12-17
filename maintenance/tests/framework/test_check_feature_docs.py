@@ -79,10 +79,6 @@ None.
 
 **{FID}-R01** The system must save the field key.
 
-## Slices
-
-1. **Walking skeleton:** save the key. {FID}-R01.
-
 ## Changes
 
 | Date | Change | Reason |
@@ -196,12 +192,6 @@ class FeatureDocsTest(unittest.TestCase):
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertNotIn("no **Why:** line", output)
-
-    def test_requirement_in_no_slice_fails(self) -> None:
-        self.files[f"{FID}-FEATURE.md"] = SPEC.replace(f"save the key. {FID}-R01.", "save the key.")
-        code, output = self.run_check()
-        self.assertEqual(code, 1, output)
-        self.assertIn("is in no slice", output)
 
     def test_unknown_sensitivity_fails(self) -> None:
         self.files[f"{FID}-FEATURE.md"] = SPEC.replace("| A known key | Internal |", "| A known key | Private |")

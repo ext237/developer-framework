@@ -85,6 +85,6 @@ python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds missing sections, tests without values, paths that do not exist, vague words, text copied into many tasks, and requirements with no task.
 It also finds a missing or wrong **Tier:**, and a `[security]` task below `t3`.
-It checks the **Type:** lines, the **Controls** lines, the **Run:** line, the test kinds, the **Patterns:** IDs, the **Done record:**, and the slices in the map.
+It checks the **Type:** lines, the **Controls** lines, the **Run:** line, the test kinds, the **Patterns:** IDs, and the **Done record:**.
 Add `--since <commit>` to fail each task that was Done at that commit and changed after it.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

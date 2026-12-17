@@ -13,7 +13,7 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 
 ## Split the feature
 
-1. Plan by slice, in the order of the feature spec's **Slices** list. Make the first task of each slice the thinnest path of that slice that works from end to end. For example: save one change, and read it back.
+1. Make the first task the thinnest path that works from end to end. For example: save one change, and read it back.
 2. Make each next task add one result to that path. For example: a second field type, an error case, or a screen.
 3. Each task gives one result that a test can show. Examples: a route answers, a row is saved, a screen shows a value.
 4. A task with no test of its own is not a task. Merge it into the task that uses it.
@@ -27,7 +27,7 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 
 ## Write the map
 
-1. Write one row for each task: ID, slice, title, result, covers, depends on, estimate, tier, and status.
+1. Write one row for each task: ID, title, result, covers, depends on, estimate, tier, and status.
     Choose the tier with [tiers.md](tiers.md). Write the plan on a `t3` model.
 2. Write the result as a test result: "`GET /tasks/7/history` returns the 2 changes." Not: "History endpoint."
 3. Under **Not in this feature**, list the work that a reader can expect, but that the feature does not include.

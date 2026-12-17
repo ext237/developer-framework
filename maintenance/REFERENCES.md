@@ -327,7 +327,6 @@ Ideas only, in the framework's own words. The decisions are in `spec-template-di
 - [EARS: Easy Approach to Requirements Syntax (Mavin et al., RE 2009)](https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax): five requirement forms. "If, then" is kept for unwanted behavior.
 - [INCOSE Guide to Writing Requirements v4](https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf): a rationale attribute for each requirement. The framework uses a **Why:** line only where the reason is not obvious.
 - [Matt Wynne, Example Mapping](https://cucumber.io/blog/example-mapping-introduction) and [Specification by Example (Gojko Adzic)](https://en.wikipedia.org/wiki/Specification_by_example): key examples under each rule, and size signals.
-- [Jeff Patton, User Story Mapping](https://www.oreilly.com/library/view/user-story-mapping/9781491904893/): the walking skeleton as slice 1.
 - [GitHub Spec Kit templates](https://www.mintlify.com/github/spec-kit/advanced/templates): key entities, independent tests for each story, and a clarify step before the plan.
 - [Malte Ubl, Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/): the DESIGN document sections, with alternatives considered.
 - [Scott Hurff, the UI stack](https://www.scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack/): the partial state.

@@ -30,7 +30,6 @@ For each feature folder in <docs-folder>/features:
   The test file exists for a Ready task. Each **Kind:** is example, property, browser, or visual.
   A task with an S ID or a filled Controls line has a property test.
 - A Done task has a **Done record:** line with a date and a commit.
-- The task map gives each task a slice of the feature spec, and each slice has a task.
 
 --since <commit> fails each task file that was Done at <commit> and changed after it. A Done task is a frozen record.
 
@@ -514,36 +513,6 @@ def read_patterns(docs: Path) -> dict[str, str]:
     return patterns
 
 
-# Check that each task in the map has a slice of the feature spec, and that each slice has a task.
-def check_slices(map_path: Path, map_text: str, feature: Path, approved: bool, report: Report) -> None:
-    """The map table has a Slice column with the number of a slice in the feature spec's "## Slices" list."""
-    if not feature.is_file():
-        return
-    text = feature.read_text(encoding="utf-8")
-    block = text.split("\n## Slices", 1)
-    if len(block) < 2:
-        return
-    slices = set(re.findall(r"^(\d+)\.\s", block[1].split("\n## ", 1)[0], re.M))
-    header: list[str] = []
-    used: set[str] = set()
-    for line in map_text.splitlines():
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if not line.startswith("|") or len(cells) < 2:
-            continue
-        if cells[0] == "Task":
-            header = cells
-        elif header and TASK_ID.fullmatch(cells[0]):
-            if "Slice" not in header:
-                report.add(approved, map_path, "the task table has no Slice column")
-                return
-            value = cells[header.index("Slice")] if header.index("Slice") < len(cells) else ""
-            if value not in slices:
-                report.add(approved, map_path, f"{cells[0]}: Slice \"{value}\" is not a slice in the feature spec")
-            used.add(value)
-    for number in sorted(slices - used):
-        report.add(approved, map_path, f"slice {number} of the feature spec has no task")
-
-
 # A Done task is a frozen record. Fail each task file that was Done at the commit and changed after it.
 def check_frozen(since: str, root: Path, report: Report) -> None:
     result = subprocess.run(["git", "diff", "--name-only", f"{since}..HEAD"], cwd=root,
@@ -602,8 +571,6 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path
         check_paths(task, root, report)
         check_sources(task, requirements, cases, map_ids, root, docs, report)
         check_vague(task, report)
-
-    check_slices(map_path, map_text, folder / f"{fid}-FEATURE.md", map_approved, report)
 
     # Each requirement that is not retired is covered by the map.
     for rid, text in requirements.items():

@@ -12,7 +12,7 @@ A missing QA or SEC case is a failure when the feature spec is Approved or Done.
 It is a warning while the feature spec is Draft.
 
 In a feature spec, it also checks the sections, the clarity check line, the five requirement forms,
-the slices, the sensitivity values in Data, and the links in Related. It warns about
+the sensitivity values in Data, and the links in Related. It warns about
 a requirement with a number and no **Why:** line, the size signals, a new or changed
 entity with no DESIGN document, and a UX document without each screen state.
 
@@ -46,11 +46,11 @@ UX_SCREEN = re.compile(rf"^\*\*({FEATURE_ID}-U\d{{2,}})\*\*")
 PROJECT_CODE = re.compile(r"^\*\*Project code:\*\*\s*([A-Z][A-Z0-9]*)", re.MULTILINE)
 STATUSES = ("Draft", "Approved", "Done", "Retired")
 LETTER_FOR = {"FEATURE": "RO", "QA": "Q", "SEC": "S", "UX": "U", "TASKS": "T", "DESIGN": "", "DEFECTS": "D"}
-SPEC_SECTIONS = ("Goal", "Digest and open items", "Scope", "Actors", "Data", "Requirements", "Slices", "Changes", "Related")
+SPEC_SECTIONS = ("Goal", "Digest and open items", "Scope", "Actors", "Data", "Requirements", "Changes", "Related")
 FORMS = ("The ", "When ", "While ", "If ", "Where ")
 SENSITIVITY = ("Public", "Internal", "Personal", "Secret")
 UX_STATES = ("First use", "Empty", "Loading", "Partial", "Normal", "Error", "No permission")
-LIMITS = {"active requirements": 20, "slices": 4, "open items": 5}  # Warn above these numbers.
+LIMITS = {"active requirements": 20, "open items": 5}  # Warn above these numbers.
 
 
 @dataclass
@@ -225,7 +225,7 @@ def table_with(lines: list[str], column: str) -> list[dict[str, str]]:
     return rows
 
 
-# Check the sections, the forms, the slices, the data, and the links of one feature spec.
+# Check the sections, the forms, the data, and the links of one feature spec.
 def check_req_structure(feature: Feature, report: Report) -> None:
     """Checks the feature spec rules in the docs-features skill's references/feature-spec.md that a script can check."""
     req = feature.docs.get("FEATURE")
@@ -243,12 +243,6 @@ def check_req_structure(feature: Feature, report: Report) -> None:
         report.add(True, req.path, f"status is {req.status} but **Clarity check:** is not \"<reader>, <date>.\"")
     requirements = active_requirements(req)
 
-    # Count the numbered slices that name each requirement. Each requirement is in one slice.
-    slice_count: dict[str, int] = {}
-    for line in req.sections.get("Slices", []):
-        if re.match(r"^\d+\. ", line):
-            for rid in set(REQUIREMENT_ID.findall(line)):
-                slice_count[rid] = slice_count.get(rid, 0) + 1
     for item_id, text in requirements.items():
         if not text.startswith(FORMS):
             report.add(strict, req.path, f"{item_id} does not start with one of the five forms: The, When, While, If, Where")
@@ -256,15 +250,10 @@ def check_req_structure(feature: Feature, report: Report) -> None:
             report.add(strict, req.path, f"{item_id} starts with \"If\" but has no \", then\"")
         if re.search(r"\d", text) and item_id not in req.why and "[src:" not in text:
             report.add(False, req.path, f"{item_id} has a number but no **Why:** line")
-        if "Slices" in req.sections and slice_count.get(item_id, 0) == 0:
-            report.add(strict, req.path, f"{item_id} is in no slice")
-        elif slice_count.get(item_id, 0) > 1:
-            report.add(strict, req.path, f"{item_id} is in {slice_count[item_id]} slices: put it in one slice")
     check_req_data(feature, req, strict, report)
     check_req_related(req, strict, report)
     open_items = [i for i, text in req.items.items() if "-O" in i and "[retired]" not in text and "[closed]" not in text]
-    counts = {"active requirements": len(requirements), "open items": len(open_items),
-              "slices": sum(1 for line in req.sections.get("Slices", []) if re.match(r"^\d+\. ", line))}
+    counts = {"active requirements": len(requirements), "open items": len(open_items)}
     for name, limit in LIMITS.items():
         if counts[name] > limit:
             report.add(False, req.path, f"{counts[name]} {name}, more than {limit}: split the feature, or write the reason in **Changes**")

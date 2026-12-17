@@ -281,6 +281,7 @@ B) User stories with priorities (P1, P2), as in Spec Kit.
 C) No change. The task map decides.
 **Recommendation:** A. The owner approves the order of value with the feature spec, before the tasks. A slice is a natural place to stop when time runs out. It is shorter than a set of user stories. Check marks: each requirement is in one slice (**script**), each task in the task map names its slice (**script**).
 **Decision:** A, decided 2026-12-17 by Claude (delegated). The owner approves the order of value with the feature spec.
+**Reversed 2026-12-17 by Joe:** no slices. A slice adds a layer between the feature and its tasks that gives little value. Removed from the template, the rules, the clarity check, the review, and `check_feature_docs.py`.
 
 **FS-D08** Do we add a **Why:** line to requirements?
 
@@ -464,5 +465,4 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | Checkers | `check_feature_docs.py`, `check_project_spec.py` (milestones), `check_tasks.py` (DESIGN source). Tests: `maintenance/tests/framework/test_check_feature_docs.py`, `test_install.py` |
 | Sources | `maintenance/REFERENCES.md`, "Feature spec" |
 
-**Moved later:** FS-D07, the **Slice** column in the task map: `docs-tasks/assets/TASKS-template.md`, checked by `check_tasks.py` (PR #73). Writing rule 5 (glossary terms): `docs-features/references/feature-spec.md` rule 13.
-
+**Moved later:** writing rule 5 (glossary terms): `docs-features/references/feature-spec.md` rule 13. FS-D07 (slices) was reversed on 2026-12-17 and removed.

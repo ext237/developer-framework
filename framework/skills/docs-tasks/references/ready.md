@@ -73,4 +73,3 @@ Use these checks when you review a task, and when you review a task map.
 15. The test file has a test for each acceptance test, and each test compares a result with an exact value. No test uses special values only to pass, such as a test that checks one input by name.
 16. A rule that must always be true has a `property` test. See "Acceptance tests" in [write.md](write.md).
 17. Each item in **Keep working** exists.
-18. The map gives each task a slice, and each slice of the feature spec has a task.

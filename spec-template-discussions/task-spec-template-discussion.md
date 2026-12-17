@@ -377,6 +377,7 @@ A) The task map groups the tasks under the slice IDs, in slice order. The first 
 B) A **Slice:** line in each task header.
 **Recommendation:** A. Check marks: each task is under one slice (**script**), each slice has at least one task (**script**).
 **Decision:** A, decided 2026-12-17 by Claude (delegated).
+**Reversed 2026-12-17 by Joe:** no slices (FS-D07 reversed). The task map has no Slice column. The first task is still the thinnest path that works from end to end.
 
 **TS-D17** Must each acceptance test compare a result with a value? **Delegated.** New in draft 2.
 
@@ -510,6 +511,7 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | 2026-12-17 | TS-D11: record the changed lines of each task. Flag a change above 400 lines of code. | Joe |
 | 2026-12-17 | TS-D13: property tests required for invariants, first for each task with a security impact. All task decisions done. | Joe |
 | 2026-12-17 | Build the decisions into the skills, agents, and checkers, then open a pull request. | Joe |
+| 2026-12-17 | Drop slices from the feature spec and the task map (reverses FS-D07 and TS-D16). | Joe |
 
 ## 11. Where each decision went (2026-12-17)
 
@@ -518,7 +520,7 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | Template (TS-D02 to TS-D06, TS-D12 to TS-D15) | `framework/skills/docs-tasks/assets/task-template.md`, example in `references/example.md` |
 | Writing rules, task types, controls, acceptance tests (TS-D01, TS-D03 to TS-D07, TS-D13 to TS-D15, TS-D17) | `docs-tasks/references/write.md`, `SKILL.md` rules 6, 9, 15 |
 | Ready check as the measure (TS-D07), review checks | `docs-tasks/references/ready.md` |
-| Slices (TS-D16), parallel tasks (TS-D08), change size (TS-D11) | `docs-tasks/assets/TASKS-template.md`, `references/plan.md`, `scripts/parallel_tasks.py` |
+| Parallel tasks (TS-D08), change size (TS-D11). TS-D16 (slices) reversed. | `docs-tasks/assets/TASKS-template.md`, `references/plan.md`, `scripts/parallel_tasks.py` |
 | Done record and frozen tasks (TS-D09) | `docs-tasks/SKILL.md` "Layout" item 4, coordinator step 7 |
 | Hand-back table and checks (TS-D01, TS-D10, TS-D11, TS-D17) | `team-workflow/assets/handoff-template.md`, `references/coordinator.md` rule 5, `scripts/check_handback.py`, `docs-tasks/references/tiers.md` |
 | Agents | `framework/agents/developer`, `reviewer`, and `security` `AGENT.md` |

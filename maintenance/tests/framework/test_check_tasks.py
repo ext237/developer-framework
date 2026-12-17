@@ -275,22 +275,6 @@ class CheckTasksTests(unittest.TestCase):
         task = task.replace("**Patterns:** None.", "**Patterns:** None.\n**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines.")
         self.assertEqual(self.check({f"{FID}-T02-record-task-changes.md": task})[0], 0)
 
-    def test_map_slices_match_the_feature_spec(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": GOOD_TASK})
-            feature = Path(folder) / "docs" / "features" / FOLDER
-            (feature / f"{FID}-FEATURE.md").write_text(SPEC + "\n## Slices\n\n1. **Walking skeleton:** R01.\n2. **Next:** R02.\n", encoding="utf-8")
-            code, output = run(Path(folder))
-            self.assertEqual(code, 1)
-            self.assertIn("no Slice column", output)
-            rows = MAP.replace("| Task | Title |", "| Task | Slice | Title |").replace("| --- | --- |", "| --- | --- | --- |", 1)
-            for number in ("01", "02", "03", "04", "05"):
-                rows = rows.replace(f"| {FID}-T{number} |", f"| {FID}-T{number} | 1 |")
-            (feature / f"{FID}-TASKS.md").write_text(rows, encoding="utf-8")
-            code, output = run(Path(folder))
-            self.assertEqual(code, 1)
-            self.assertIn("slice 2 of the feature spec has no task", output)
-
     def test_text_in_three_tasks_warns(self) -> None:
         line = "\nUse only disposable synthetic fixtures and approved local runners in each test.\n"
         tasks = {}
