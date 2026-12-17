@@ -4,7 +4,7 @@
 
 **Status:** Draft
 **Approved by:** Not approved.
-**Feature:** [PROJ-000-REQ.md](PROJ-000-REQ.md)
+**Feature:** [PROJ-000-FEATURE.md](PROJ-000-FEATURE.md)
 
 Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-DESIGN.md` in the feature folder. Delete this line.
 
@@ -18,7 +18,7 @@ The design in a few sentences: the parts, and how they work together.
 
 ## Data model
 
-Each table, column, type, index, and key. Start from the **Data** section of the REQ. Give each migration.
+Each table, column, type, index, and key. Start from the **Data** section of the feature spec. Give each migration.
 
 ## Contracts
 

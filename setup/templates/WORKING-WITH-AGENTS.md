@@ -30,7 +30,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | --- | --- |
 | Start the project documents | "Set up the project documents. Ask me what the project does." |
 | Add a feature | "Write the requirements for a feature that lets users export their tasks." |
-| Approve the requirements | "I approve JAMES-001-REQ. Plan the work." |
+| Approve the requirements | "I approve JAMES-001-FEATURE. Plan the work." |
 | Build the feature | "Build JAMES-001." |
 | Fix a defect | "Users get an error when they save an empty title. Record the defect and fix it." |
 | Get a review | "Review the change on this branch." |
@@ -41,7 +41,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 
 ## The order of work for a feature
 
-1. The coordinator writes the requirements (REQ). You read the REQ and approve the REQ. Agents do not build from a Draft REQ.
+1. The coordinator writes the requirements (feature spec). You read the feature spec and approve the feature spec. Agents do not build from a Draft feature spec.
 2. The `qa` and `security` agents write their test cases before the code.
 3. The coordinator splits the work into tasks.
 4. For each task, `developer` writes the code. Then `reviewer`, `security`, and sometimes `performance` review the code at the same time. The coordinator puts their findings in one list, and the developer fixes them in one pass. Then `qa` and `security` test the code.
@@ -51,7 +51,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 
 ## What you approve
 
-1. Each REQ, before the agents build.
+1. Each feature spec, before the agents build.
 2. Each package or tool install.
 3. Each merge and each release.
 4. Each change to a permission, and each deletion of data.
@@ -65,6 +65,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Architecture and decisions | `docs/project/` |
 | Defects found during development | The feature folder: `<feature ID>-DEFECTS.md` |
 | Bug reports after release | GitHub issues with the label `defect`, or `docs/defects/` |
+| Security defects, at any time | The place on the **Security defects:** line of `AGENTS.md`: a draft GitHub security advisory, or the Git-ignored `security-defects/` folder in the feature folder |
 | Lessons for the framework: problems in a framework file, with a proposed fix. When `AGENTS.md` says "Sent", agents send each repeated lesson to the framework repository with your GitHub account. Lessons that did not send wait in `.agents/lessons-outbox/`. | `docs/project/lessons.md` |
 | The list of features and documents | `docs/README.md` |
 | Each agent run: the start, the duration, the task, the tier, the model, the tokens, and the result, for a spreadsheet | `agent-logs/activity.csv` |
@@ -111,7 +112,7 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 2. A task for a `[security]` requirement is `t3` or higher. The task checker fails a Ready task that is lower.
 3. `t4` is the most expensive tier. It is only for the code that enforces security, such as a permission check. It is also for high-risk code, such as payments or data deletion. A `[security]` tag alone does not make a task `t4`.
 4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file. Then ask the agent: "Build the agent files again."
-5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a REQ or a task map. In Claude Code, type `/model`.
+5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a feature spec or a task map. In Claude Code, type `/model`.
 6. `runner` in `models.json` chooses the runtime that codes each tier: Claude Code or Codex. Claude Code and Codex have separate usage limits. When one runtime is near its limit, change the runner of a tier to the other runtime.
 7. `t0` can use a free local model, such as Qwen through Ollama. It is off until you set the `t0` command in `models.json`. You approve the install of Ollama and of each model. Until then, `t0` tasks go to the `t1` model.
 

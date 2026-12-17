@@ -1,6 +1,6 @@
 # Task spec template: discussion
 
-Working notes for the task-level spec template. This folder is temporary. When the decisions are final, we move each result to its permanent location (a skill, a template, a reference, or `REFERENCES.md`) and then delete this file.
+Working notes for the task-level spec template. This folder is temporary. When the decisions are final, we move each result to its permanent location and then delete this file. The location is a skill, a template, a reference, or `REFERENCES.md`.
 
 **Status:** Parked on 2026-12-17. The research and the open decisions stay here. We continue after `feature-spec-template-discussion.md`, because the feature documents feed the tasks.
 **Started:** 2026-12-17
@@ -8,22 +8,22 @@ Working notes for the task-level spec template. This folder is temporary. When t
 
 **Before we continue here:** check each TS decision against the final feature decisions. Known links:
 
-- TS-D03 (Controls) uses the actors, permissions, and data sensitivity that FS-D05 and FS-D06 put in the REQ.
+- TS-D03 (Controls) uses the actors, permissions, and data sensitivity that FS-D05 and FS-D06 put in the feature spec.
 - TS-D04 (task types) uses the answer to FS-D02 (where a bug fix and maintenance work live).
 - The source tags in **Changes** can point to a feature design document if FS-D09 adds one. That lowers the number of `new` choices in tasks.
 - TS-D12 (pattern IDs in tasks) can use the pattern IDs that the UX document already names.
 
 ## 1. Why this document exists
 
-**Scope of this discussion:** we design the task template and the process around it, not the tasks of one product. The test for each decision: does it make a task that a developer (a person or an agent of any tier) can build from, so that the code meets the spec and passes the code review, the QA run, and the security review on the first pass?
+**Scope of this discussion:** we design the task template and the process around it, not the tasks of one product. The test for each decision: can a developer build from the task, a person or an agent of any tier? Then the code must meet the spec. It must pass the code review, the QA run, and the security review on the first pass.
 
 A task is the lowest document in the tree:
 
 ```text
-PROJECT.md  ->  feature REQ, QA, SEC, UX  ->  TASKS map  ->  task file  ->  code and tests
+PROJECT.md  ->  feature spec, QA, SEC, UX  ->  TASKS map  ->  task file  ->  code and tests
 ```
 
-**This is a review and an upgrade, not a new template.** The `docs-tasks` skill already has a strong task template, a ready check with a cold reader, a design check with source tags, a work log, model tiers, and the question and escalation rules from issue #55. The research below agrees with most of it. Section 4 lists what stays. Section 5 lists the gaps. Section 7 gives the decisions to make.
+**This is a review and an upgrade, not a new template.** The `docs-tasks` skill already has a strong task template, a ready check with a cold reader, and a design check with source tags. It also has a work log, model tiers, and the question and escalation rules from issue #55. The research below agrees with most of it. Section 4 lists what stays. Section 5 lists the gaps. Section 7 gives the decisions to make.
 
 **Order note:** the plan in `project-spec-template-discussion.md` puts the feature discussion before this one. The owner chose to do the task level first. The feature discussion is still open. Some decisions here (TS-D03, TS-D12) touch the feature SEC and QA documents. We check them again in the feature discussion.
 
@@ -32,8 +32,8 @@ PROJECT.md  ->  feature REQ, QA, SEC, UX  ->  TASKS map  ->  task file  ->  code
 We read three types of sources:
 
 1. **Agent tool makers:** Anthropic (Claude Code), GitHub (Spec Kit, Copilot coding agent), and AWS (Kiro). They say what they see in many agent runs.
-2. **Measured studies (2024 to 2026):** studies that measured agent results against the quality of the task text, the rules, or the tests. These are the strongest evidence. Most are small, with one model or one benchmark. We use them for direction, not for exact numbers.
-3. **Expert practice from before agents:** agile task practice (INVEST and SMART, SPIDR splitting, Specification by Example, Definition of Ready and Done), code review practice (Google), and application security practice (OWASP, SAFECode, SEI).
+2. **Measured studies (2024 to 2026):** studies that measured agent results. They compared the results with the quality of the task text, the rules, or the tests. These are the strongest evidence. Most are small, with one model or one benchmark. We use them for direction, not for exact numbers.
+3. **Expert practice from before agents:** agile task practice, code review practice (Google), and application security practice (OWASP, SAFECode, SEI). The agile sources are INVEST, SMART, SPIDR splitting, Specification by Example, and Definition of Ready and Done.
 
 Section 9 has each source. We write our own text. We do not copy.
 
@@ -168,7 +168,7 @@ C) A separate agent (the `qa` agent) writes the acceptance tests before the deve
 
 **Context:** G2. A task can pass its own tests and break a caller. The 2026-12-13 rule already reviews the changed code and the code that calls it.
 **Options:**
-A) New section **Keep working**: the existing test files that must still pass with no change, and the public names (functions, routes, tables) that must keep their signature.
+A) New section **Keep working**: the existing test files that must still pass with no change. Also the public names (functions, routes, tables) that must keep their signature.
 B) No section. The full test suite in the definition of done catches it.
 C) One line in **Not in this task**.
 **Recommendation:** A. It turns "the code that calls it" into named test files, so the developer runs them before hand-back. It also gives T8 a home: each item is a "do not change" fact. "None." is valid for a new file with no callers. Check marks: each path exists (**script**), the files are unchanged in the diff (**script**).
@@ -181,7 +181,7 @@ C) One line in **Not in this task**.
 A) New section **Controls** with fixed field lines: **Access**, **Input**, **Output**, **Data**, **Limits**. Each line is a fact with a source tag, or "None." Each control except "None." has an acceptance test that shows the refusal. **Covers:** can list SEC case IDs (`S`) and project quality targets (`N`, PS-D07).
 B) Put the controls in **Changes** and **Errors**.
 C) Keep security at the feature level only (SEC document).
-**Recommendation:** A. A separate section lets a script check it, and lets the security reviewer read one place. **Script rule:** when **Changes** names a route, a form, a file upload, a database query, a login or permission check, a secret, or an outside call, each Controls line must be filled or say "None." with a reason. A task with a `[security]` requirement must list at least one `S` ID in **Covers**. Check marks: lines present and filled (**script**), trigger words (**script**), refusal test exists for each control (**script**, by the `S` ID in **Automates**), control is correct and complete (**reviewer**, the `security` agent).
+**Recommendation:** A. A separate section lets a script check it, and lets the security reviewer read one place. **Script rule:** the trigger words are a route, a form, a file upload, a database query, and a login or permission check. A secret and an outside call are trigger words too. When **Changes** names one, each Controls line must be filled, or say "None." with a reason. A task with a `[security]` requirement must list at least one `S` ID in **Covers**. Check marks: lines present and filled (**script**), and trigger words (**script**). A refusal test for each control (**script**, by the `S` ID in **Automates**). The control is correct and complete (**reviewer**, the `security` agent).
 **Decision:** Open.
 
 **TS-D04** Do we add task types?
@@ -217,7 +217,7 @@ B) No change. The handoff's **Done when:** line gives it.
 
 **Context:** G6, T7.
 **Options:**
-A) Yes. Writing rule: when an example in **Data and examples** shows a rule (an order, a format, a limit, a default), **Changes**, **Errors**, or **Controls** also states the rule in a sentence.
+A) Yes. Writing rule: an example in **Data and examples** can show a rule, such as an order, a format, a limit, or a default. Then **Changes**, **Errors**, or **Controls** also states the rule in a sentence.
 B) No. Examples are enough.
 **Recommendation:** A. It costs one sentence for each rule. Check mark: **reviewer** (the ready check reader lists each rule that only an example shows).
 **Decision:** Open.
@@ -237,7 +237,7 @@ C) No signal.
 **Context:** G8. Spec Kit writes a `[P]` marker by hand.
 **Options:**
 A) A `[P]` column in the task map.
-B) A script calculates it. Two tasks can run at the same time when neither depends on the other (**Depends on**), and their **Changes** and **Keep working** lists share no file.
+B) A script calculates it. Two tasks can run at the same time when neither depends on the other (**Depends on**). Their **Changes** and **Keep working** lists must also share no file.
 C) Nothing. Run tasks one at a time.
 **Recommendation:** B. A hand-written marker is a second home for facts that **Depends on** and **Changes** already hold (H9 from the project discussion). The coordinator runs the script before it starts parallel worktrees. Check mark: **script**.
 **Decision:** Open.
@@ -246,7 +246,7 @@ C) Nothing. Run tasks one at a time.
 
 **Context:** G9, T16.
 **Options:**
-A) **A frozen record.** At Done, the coordinator adds a **Done record** line: date, commit, and the hand-back link. Nobody changes the task after that. The code, the tests, and the REQ are the truth. A later change is a new task. Agents read a Done task only for names and for its work log.
+A) **A frozen record.** At Done, the coordinator adds a **Done record** line: date, commit, and the hand-back link. Nobody changes the task after that. The code, the tests, and the feature spec are the truth. A later change is a new task. Agents read a Done task only for names and for its work log.
 B) A living document. Update the task when the code changes later.
 **Recommendation:** A. A living task file is a second copy of the code that goes out of date. The work log and the questions stay as the history. Check marks: Done record present on Done tasks (**script**), no change to a Done task file in a later commit (**script**).
 **Decision:** Open.
@@ -283,7 +283,7 @@ B) No change. The read-first hook is enough.
 
 **Context:** G13, T15. Anthropic's Academy course recommends a visual check (screenshot against the mock) for interface work. A Claude Code team member's write-up on verification describes property-based tests for invariants, such as a balance that is never negative.
 **Options:**
-A) Each acceptance test can have a **Kind:** `example` (default), `property`, `browser`, or `visual`. For a `t3` or `t4` task with an invariant (money, counts, permissions, dates), the task gives at least one `property` test with the invariant in words.
+A) Each acceptance test can have a **Kind:** `example` (default), `property`, `browser`, or `visual`. A `t3` or `t4` task can have an invariant, such as money, counts, permissions, or dates. Then the task gives at least one `property` test with the invariant in words.
 B) Example tests only.
 **Recommendation:** A. A property test finds edge cases that the task author did not think of. Visual checks use the existing `web-testing` skill. Check marks: kind value (**script**), invariant present for `t3` and `t4` tasks with money or counts (**reviewer**).
 **Decision:** Open.

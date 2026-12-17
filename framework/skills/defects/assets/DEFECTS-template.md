@@ -2,10 +2,11 @@
 
 [One sentence: the defects found during the development of this feature, with the full history of each.]
 
-**Feature:** [PROJ-000-REQ.md](PROJ-000-REQ.md)
+**Feature:** [PROJ-000-FEATURE.md](PROJ-000-FEATURE.md)
 
 Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-DEFECTS.md` in the feature folder. Delete this line.
 Add each new defect at the end. Never change or delete an earlier entry. Add a note to correct it.
+Never write the details of a security defect in this file. They go to the place on the **Security defects:** line of `AGENTS.md`. Write only a one-line pointer here: the defect ID and where the details are. For example: "Security defect: see the draft advisory."
 
 ## Defects
 
@@ -15,7 +16,7 @@ Add each new defect at the end. Never change or delete an earlier entry. Add a n
 **Task:** PROJ-000-T02
 **Affects:** PROJ-000-R03
 **Found by:** reviewer, security, qa, or performance, at commit `abc1234`
-**Severity:** Blocking, Major, or Advisory
+**Severity:** Blocking or Major
 
 | Item | Value |
 | --- | --- |

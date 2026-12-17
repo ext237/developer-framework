@@ -1,6 +1,6 @@
 # Project spec template: discussion
 
-Working notes for the project-level spec template. This folder is temporary. When the decisions are final, we move each result to its permanent location (a skill, a template, a reference, or `REFERENCES.md`) and then delete this file.
+Working notes for the project-level spec template. This folder is temporary. When the decisions are final, we move each result to its permanent location and then delete this file. The location is a skill, a template, a reference, or `REFERENCES.md`.
 
 **Status:** All decisions made and moved to the framework (2026-12-16). See section 9. Keep this file as the record of the reasons until all the template discussions are done.
 **Started:** 2026-12-16
@@ -16,19 +16,19 @@ The framework already has templates below the project level:
 | --- | --- | --- |
 | Project: how it is built | `docs-project` | architecture, decision record (ADR), pattern register, design notes |
 | Project: index | `docs-features` | `docs/README.md` (project code and feature list) |
-| Feature | `docs-features` | REQ, QA, SEC, UX |
+| Feature | `docs-features` | feature spec, QA, SEC, UX |
 | Task | `docs-tasks` | TASKS map, task file |
 
-**The gap:** no document says *why* the project exists, *who* it is for, *what* "done and successful" means, *what is out*, *how much time or money* it may use, and *who decides*. Today, that information is in chat, in email, or in the owner's head. An agent that starts cold cannot find it.
+**The gap:** no document says *why* the project exists, *who* it is for, and *what* "done and successful" means. No document says *what is out*, *how much time or money* it may use, and *who decides*. Today, that information is in chat, in email, or in the owner's head. An agent that starts cold cannot find it.
 
-The project spec fills this gap. It is the root of the document tree. Each feature REQ traces up to it, the same way each QA case traces up to a requirement.
+The project spec fills this gap. It is the root of the document tree. Each feature spec traces up to it, the same way each QA case traces up to a requirement.
 
 ## 2. Plan for this folder
 
 We work top-down, one file for each discussion:
 
 1. `project-spec-template-discussion.md` (this file). New template.
-2. `feature-spec-template-discussion.md`. Review the REQ and UX templates against the project spec. Decide if we need a "feature set" level (release, milestone, or epic) between project and feature.
+2. `feature-spec-template-discussion.md`. Review the feature spec and UX templates against the project spec. Decide if we need a "feature set" level (release, milestone, or epic) between project and feature.
 3. `task-spec-template-discussion.md`. Review the task templates. Connect to issue #55 (task specs written for a weaker first-pass model).
 4. `qa-spec-template-discussion.md`. Review the QA template. Add project-level test strategy.
 5. `security-spec-template-discussion.md`. Review the SEC template. Add the project-level threat model and data classification.
@@ -52,7 +52,7 @@ The template must force these habits. If a section does not support one of these
 | H8 | Do a pre-mortem: "It is 6 months later and the project failed. Why?" | Imagined failure finds risks that a normal review does not. | Gary Klein |
 | H9 | Give each fact one home. Link to it. Do not copy it. | Copies get out of date and then disagree. | Framework rule (existing) |
 | H10 | Keep it short. Write for a cold reader. | A person or an agent with no history must understand it. Long documents are not read, and they cost tokens. | Framework rule (existing) |
-| H11 | Keep it alive, and record each change. A scope change is a decision, not a drift. | Stale specs are worse than no spec. | Spec Kit, existing REQ rules |
+| H11 | Keep it alive, and record each change. A scope change is a decision, not a drift. | Stale specs are worse than no spec. | Spec Kit, existing feature spec rules |
 
 ## 4. Proposed template structure (draft 1)
 
@@ -75,7 +75,7 @@ Sections marked **Core** are required for each project, also for a small client 
 | 11 | Assumptions | Core | Each assumption, how we will test it, and by when. Mark the riskiest one. | H6 |
 | 12 | Quality targets | Core | Project-wide targets with IDs (`JAMES-N01`): performance, accessibility, availability, data retention, supported devices. QA and SEC cases trace to these. | H2, H9 |
 | 13 | Risks | Core | Risks by type (value, usability, feasibility, viability, security), with owner and plan. Includes the pre-mortem result. | H7, H8 |
-| 14 | Open items | Core | Same format as the REQ open items. The spec stays Draft while a blocking item is open. | H11 |
+| 14 | Open items | Core | Same format as the feature spec open items. The spec stays Draft while a blocking item is open. | H11 |
 | 15 | Glossary | Core | Domain words and their one meaning in this project. | H10 |
 | 16 | Changes | Core | Date, change, reason, approved by. | H11 |
 | 17 | Future press release | Optional | A short launch announcement written as if the project is done, plus customer questions. | H1, H2 |
@@ -86,7 +86,7 @@ Sections marked **Core** are required for each project, also for a small client 
 
 - How the product is built: `architecture.md`.
 - Hard-to-change technical choices: decision records.
-- Detailed requirements: each feature REQ.
+- Detailed requirements: each feature spec.
 - Repeated interface behavior: `patterns.md`.
 - The feature list with status: `docs/README.md` (see PS-D03).
 
@@ -103,18 +103,18 @@ We decide these one at a time. Each item has options and a recommendation.
 1. **One project spec file.** It is the hub at the top of the document tree. It holds the why and the what (goals, non-goals, budget, constraints, quality targets) and links down to the other documents.
 2. **Decide each item at the level where it applies.** A rule for the whole project goes in a project-level document. A detail for one feature goes in that feature's documents. For example, a rule for all button labels is project-level. The layout of one object's form goes in that feature's UX document.
 3. **The project level is a small set of documents. Each owns one type of decision.** The project spec owns goals and scope. `architecture.md` owns how the product is built. `patterns.md` (and the project UI spec from issue #56) owns interface rules that repeat. `decisions/` owns hard-to-change technical choices. The project spec links to them and does not copy them.
-4. **The project spec is not split into developer, QA, and security files.** Those documents already exist for each feature (REQ, QA, SEC, UX, tasks). They go to the agents.
-5. **Downstream documents cite project items by ID.** A REQ, task, QA case, or SEC case lists the project IDs that it depends on (such as `JAMES-G01` or `JAMES-N02`). The agent reads only those items, not the whole project spec. This keeps one home for each fact and saves tokens on each task.
-6. **Overflow rule.** When one section is longer than about one page (usually Risks or Glossary), move it to its own file in `docs/project/` and link to it.
+4. **The project spec is not split into developer, QA, and security files.** Those documents already exist for each feature (feature spec, QA, SEC, UX, tasks). They go to the agents.
+5. **Downstream documents cite project items by ID.** A feature spec, task, QA case, or SEC case lists the project IDs that it depends on. Examples: `JAMES-G01` and `JAMES-N02`. The agent reads only those items, not the whole project spec. This keeps one home for each fact and saves tokens on each task.
+6. **Overflow rule.** Sometimes one section is longer than about one page, usually Risks or Glossary. Then move it to its own file in `docs/project/`, and link to it.
 7. **Rejected:** one layout for small projects and another for large ones. Two layouts mean two sets of checker rules, and projects grow.
 
 **PS-D02** What is the file name and location?
 
 **Options:** A) `docs/project/PROJECT.md`. B) `docs/PROJECT.md`. C) `docs/project/charter.md`.
 **Recommendation:** A. It sits next to `architecture.md` and the decisions. Upper case shows that it is the root document, the same as `README.md` and `AGENTS.md`.
-**Decision:** A, decided 2026-12-16 by Joe. The path is the same in each project, so `AGENTS.md` and the checker can find it without a search. Rejected: `docs/PROJECT.md` (splits the project documents into two folders), `charter.md` or `spec.md` (jargon or too vague), and a project-code prefix (only one project spec for each repository).
+**Decision:** A, decided 2026-12-16 by Joe. The path is the same in each project, so `AGENTS.md` and the checker can find it without a search. Rejected: `docs/PROJECT.md`, because it splits the project documents into two folders. Rejected: `charter.md` or `spec.md`, because they are jargon or too vague. Rejected: a project-code prefix, because each repository has only one project spec.
 
-**Note from this discussion (2026-12-16):** Joe asked if `docs/project/decisions/` holds open questions. It does not. It holds decision records (ADRs) for settled, hard-to-change technical choices. Open questions go in the **Open items** section of the spec or the REQ. Joe's principle: settled decisions belong in the spec files. See PS-D14.
+**Note from this discussion (2026-12-16):** Joe asked if `docs/project/decisions/` holds open questions. It does not. It holds decision records (ADRs) for settled, hard-to-change technical choices. Open questions go in the **Open items** section of the spec or the feature spec. Joe's principle: settled decisions belong in the spec files. See PS-D14.
 
 **PS-D03** Where does the feature list live: in the project spec, or in `docs/README.md`?
 
@@ -122,28 +122,28 @@ We decide these one at a time. Each item has options and a recommendation.
 **Recommendation:** A. Status changes often and is index data. Release order and goal links change rarely and are plan data. Each fact has one home.
 **Decision:** A, decided 2026-12-16 by Joe. `docs/README.md` has each feature and its status (Draft, Approved, In progress, Done). `PROJECT.md` has the feature map: priority rank, dependencies, and goal or constraint IDs, with no status. A status change does not change the Approved spec (PS-D04). The checker compares the two lists: each feature ID is in both, with the same name. The agent that adds a feature updates both files in the same change (PS-D15, rule 4).
 
-**PS-D04** Is the project spec authority, like an Approved REQ?
+**PS-D04** Is the project spec authority, like an Approved feature spec?
 
-**Options:** A) Yes. Same status values and rules as the REQ: a Draft spec is not authority, and only the owner approves. B) It is a guide only, never authority.
-**Recommendation:** A. A REQ that conflicts with an Approved project spec (for example, it builds a non-goal) must stop and become an open item. This gives the reviewer a test that they can apply.
+**Options:** A) Yes. Same status values and rules as the feature spec: a Draft spec is not authority, and only the owner approves. B) It is a guide only, never authority.
+**Recommendation:** A. A feature spec that conflicts with an Approved project spec (for example, it builds a non-goal) must stop and become an open item. This gives the reviewer a test that they can apply.
 **Decision:** A, decided 2026-12-16 by Joe. The rules:
 
-1. Same status values as the REQ. A Draft project spec is not authority.
-2. When a REQ conflicts with the project spec (it builds a non-goal, breaks a constraint, or misses a quality target), the agent stops and adds an open item. The owner settles it by a change to one of the two documents.
+1. Same status values as the feature spec. A Draft project spec is not authority.
+2. A feature spec can build a non-goal, break a constraint, or miss a quality target. Each of these is a conflict with the project spec. Then the agent stops and adds an open item. The owner settles it by a change to one of the two documents.
 3. Only the owner approves a change to goals, non-goals, budget, and constraints. An agent can propose a change. An agent can fix links and typing errors.
-4. No REQ becomes Approved before `PROJECT.md` is Approved.
-5. For an existing project that adopts the framework, an agent writes the first draft from the code and the current documents. The owner approves it.
+4. No feature spec becomes Approved before `PROJECT.md` is Approved.
+5. An existing project can adopt the framework. Then an agent writes the first draft from the code and the current documents. The owner approves it.
 
-**PS-D05** Does each feature REQ have to trace to a project goal?
+**PS-D05** Does each feature spec have to trace to a project goal?
 
-**Options:** A) Yes. Each REQ gets a `**Goals:**` line, such as `JAMES-G01, JAMES-G03`. The checker reports a REQ with no goal and a goal with no feature. B) No, the feature map is enough.
-**Recommendation:** A. This is the same traceability idea that we already use for QA to REQ. It shows work that no goal needs, and goals that no work serves.
+**Options:** A) Yes. Each feature spec gets a `**Goals:**` line, such as `JAMES-G01, JAMES-G03`. The checker reports a feature spec with no goal and a goal with no feature. B) No, the feature map is enough.
+**Recommendation:** A. This is the same traceability idea that we already use for QA to feature spec. It shows work that no goal needs, and goals that no work serves.
 **Decision:** A, with constraint IDs, decided 2026-12-16 by Joe. The rules:
 
 1. Constraints get IDs too: `JAMES-C01`.
-2. Each REQ has a `**Goals:**` line with one or more goal IDs or constraint IDs. Maintenance work (a PHP upgrade, a library with a known vulnerability, a move to a new host) traces to the constraint that it keeps true. An agent never invents a goal to pass the check.
-3. The checker reports a REQ with no goal or constraint ID, and a goal with no REQ. A constraint with no REQ is not a failure, because most constraints are true without extra work.
-4. Writing rule, goal or constraint: ask "Can we trade this away to save time or money?" Yes: it is a goal. No: it is a constraint. Example: "PHP 8.2 or later" on a client site is a constraint. On a maintenance project, the goal is one level up ("the site stays secure and supported", measured by "no end-of-life software in production"), and the PHP version is how we measure it.
+2. Each feature spec has a `**Goals:**` line with one or more goal IDs or constraint IDs. Maintenance work traces to the constraint that it keeps true. Examples: a PHP upgrade, a library with a known vulnerability, or a move to a new host. An agent never invents a goal to pass the check.
+3. The checker reports a feature spec with no goal or constraint ID, and a goal with no feature spec. A constraint with no feature spec is not a failure, because most constraints are true without extra work.
+4. Writing rule, goal or constraint: ask "Can we trade this away to save time or money?" Yes: it is a goal. No: it is a constraint. Example: "PHP 8.2 or later" on a client site is a constraint. On a maintenance project, the goal is one level up: "the site stays secure and supported". Its measure is "no end-of-life software in production", and the PHP version is how we measure it.
 
 **PS-D06** How do we write the budget: appetite or estimate?
 
@@ -161,20 +161,20 @@ We decide these one at a time. Each item has options and a recommendation.
 
 **PS-D07** Do project-level quality targets get IDs that QA and SEC cases can trace to?
 
-**Options:** A) Yes, `JAMES-N01` and so on. A QA or SEC case can list a target in its `**Covers:**` line. B) No. Each REQ repeats the targets that apply to it.
-**Recommendation:** A. Repeated targets in each REQ are copies that get out of date. One target, many cases that cover it. Check the letter: `N` (non-functional) does not conflict with R, Q, S, U, T, O, or G.
+**Options:** A) Yes, `JAMES-N01` and so on. A QA or SEC case can list a target in its `**Covers:**` line. B) No. Each feature spec repeats the targets that apply to it.
+**Recommendation:** A. Repeated targets in each feature spec are copies that get out of date. One target, many cases that cover it. Check the letter: `N` (non-functional) does not conflict with R, Q, S, U, T, O, or G.
 **Decision:** A, decided 2026-12-16 by Joe. Each quality target has one or more QA or SEC cases that cover it. The checker reports a target with no case. Some targets are for the whole product, not one feature (page speed for all pages, uptime, data retention). They need a project-level QA document. We design it in `qa-spec-template-discussion.md`. Until then, the checker reports those targets as not tested, which is correct.
 
 **PS-D08** Who writes the first draft, and how many questions does the agent ask?
 
 **Options:** A) The agent drafts from the sources (client email, notes, existing code), fills what it can, and puts each gap in Open items. It asks only the blocking questions. B) A full intake interview before the draft, like BMAD. C) The owner writes it by hand.
-**Recommendation:** A. This matches the "decide the first time we meet it" approach that we chose for the pattern register. The project spec is the one place where some questions up front are worth the cost, so the agent may ask up to 5 blocking questions at the start. The other gaps stay as open items.
+**Recommendation:** A. This matches the "decide the first time we meet it" approach that we chose for the pattern register. The project spec is the one place where some questions up front are worth the cost. So the agent may ask up to 5 blocking questions at the start. The other gaps stay as open items.
 **Decision:** Changed by Joe, decided 2026-12-16. An intake folder, and questions only about conflicts. The workflow:
 
 1. The owner puts the source documents (client emails, notes, briefs, files from the old site) in `docs/intake/`. Then the owner tells the agent: "Start the project spec."
 2. The agent reads all the files in `docs/intake/`.
 3. **The agent asks questions only about conflicts:** two sources that say different things. It asks all the conflict questions in one message. Each question names the files and what each file says.
-4. The agent writes the Draft `PROJECT.md`. Each gap becomes an open item with options and a recommendation, in the REQ format. Each open item has a `**Blocking:** yes | no` line.
+4. The agent writes the Draft `PROJECT.md`. Each gap becomes an open item with options and a recommendation, in the feature spec format. Each open item has a `**Blocking:** yes | no` line.
 5. The agent never writes a fact that no source gives. When it suggests a value to fill a gap, it adds `(proposed)` after the value. Only the owner's approval removes the marker.
 6. The agent tells the project manager: "The draft is ready. N open items block it. Feature specs cannot start until they are closed." Then it works through the open items with the project manager, one at a time, and records each decision.
 7. The project manager approves the spec. Feature specs can start (PS-D04, rule 4).
@@ -186,7 +186,7 @@ We decide these one at a time. Each item has options and a recommendation.
 **Rules for the intake folder:**
 
 1. Git ignores `docs/intake/` by default. Source documents can contain personal data or secrets. The no-secrets rule blocks a merge with a secret in it. The owner can choose to commit the folder when it is safe.
-2. The spec's **Sources** table lists each intake file: the file name, a one-line summary, and the date that the agent read it. The agent never copies personal data or secrets from a source into a spec.
+2. The spec's **Sources** table lists each intake file. It gives the file name, a one-line summary, and the date that the agent read it. The agent never copies personal data or secrets from a source into a spec.
 
 **Script checks (PS-D15):**
 
@@ -202,7 +202,7 @@ Rejected: up to 5 questions of any type at the start (the first recommendation).
 **Recommendation:** A. One document for the scope means the client, the owner, and the agents agree on the same text. Technical detail stays in the linked documents.
 **Decision:** A, decided 2026-12-16 by Joe, with one change: the framework never requires the owner to share the spec. The rules:
 
-1. Write these sections so that a person who does not write code can read them: Summary, Problem, Users and stakeholders, Goals, Success measures, Non-goals, and the feature map.
+1. Write these sections so that a person who does not write code can read them. The sections are Summary, Problem, Users and stakeholders, Goals, Success measures, Non-goals, and the feature map.
 2. The script flags code text (backticks), file paths, and function names in those sections. Item IDs, such as `JAMES-G01`, are allowed.
 3. Technical detail goes in the other sections and in the linked documents.
 4. The owner decides for each project if the spec goes to the client. The framework does not mention clients. It only says "readable by a person who does not write code".
@@ -231,7 +231,7 @@ Why: a client can confirm the scope in the same text that the agents build from.
 
 **Options:** A) No constitution file. Project-wide rules stay in `AGENTS.md` and the skills. The project spec holds goals and constraints, not coding rules. B) Add a constitution section to the project spec.
 **Recommendation:** A. The framework's `AGENTS.md` and skills already do the job of a constitution. A second home for rules breaks H9.
-**Decision:** A, decided 2026-12-16 by Joe. No constitution file. Each type of rule already has one home: agent work rules in the project's `AGENTS.md` and the skills, technical choices in ADRs and `architecture.md` (PS-D14), interface rules in `patterns.md` and the project UI spec (issue #56), and goals, non-goals, and constraints in `PROJECT.md`. New rule: `PROJECT.md` never contains a rule about how to write code or how agents work. When the agent finds such a rule in an intake document (for example, a client says "each feature must have unit tests"), it proposes a change to the correct document. The owner approves the change.
+**Decision:** A, decided 2026-12-16 by Joe. No constitution file. Each type of rule already has one home. Agent work rules are in the project's `AGENTS.md` and the skills. Technical choices are in ADRs and `architecture.md` (PS-D14). Interface rules are in `patterns.md` and the project UI spec (issue #56). Goals, non-goals, and constraints are in `PROJECT.md`. New rule: `PROJECT.md` never contains a rule about how to write code or how agents work. When the agent finds such a rule in an intake document (for example, a client says "each feature must have unit tests"), it proposes a change to the correct document. The owner approves the change.
 
 **PS-D13** When must the project spec be reviewed?
 
@@ -243,9 +243,9 @@ Why: a client can confirm the scope in the same text that the agents build from.
 2. The header has a `**Last review:** YYYY-MM-DD` line.
 3. The checker warns when a feature changed to Done after the last review date. It reads the statuses from `docs/README.md`.
 4. The checker gives a warning, not a failure, so a stale review date does not stop an urgent fix. The warning stays until someone does the review.
-5. A review: confirm that each goal, non-goal, and constraint is still correct, and that the rest of the feature map is still correct. Then change the date. A change approved under PS-D04 also changes the date.
+5. A review: confirm that each goal, non-goal, and constraint is still correct. Also confirm that the rest of the feature map is still correct. Then change the date. A change approved under PS-D04 also changes the date.
 
-**Note on logging hours, tokens, and models (2026-12-16):** Joe wants to log token and model use to know the spend. The framework already does this for tokens and models: the `usage-log` hook, `team-workflow/scripts/usage_report.py`, and `agent-logs/activity.csv` (one row for each model of each run, with the time, feature, task, agent, tier, model, tokens, and hand-back result). It does not record how long a run takes. Decide separately if that gap needs an issue.
+**Note on logging hours, tokens, and models (2026-12-16):** Joe wants to log token and model use to know the spend. The framework already does this for tokens and models, with the `usage-log` hook, `team-workflow/scripts/usage_report.py`, and `agent-logs/activity.csv`. The activity file has one row for each model of each run. Each row gives the time, feature, task, agent, tier, model, tokens, and hand-back result. It does not record how long a run takes. Decide separately if that gap needs an issue.
 
 **PS-D14** How do decision records (ADRs) relate to the spec files?
 
@@ -257,7 +257,7 @@ Why: a client can confirm the scope in the same text that the agents build from.
 1. An ADR is never the only place that states a result. The spec file states it.
 2. When an ADR becomes Accepted or Replaced, update the spec line in the same pull request.
 3. Links go in both directions. Each ADR has a `**Stated in:**` line with the spec file and section. That spec line links to the ADR.
-4. The checker reports an Accepted ADR that no spec file links to, a spec link to a Replaced ADR, and a `**Stated in:**` line that points to a section that does not exist.
+4. The checker reports an Accepted ADR that no spec file links to, and a spec link to a Replaced ADR. It also reports a `**Stated in:**` line that points to a section that does not exist.
 5. The reviewer checks that the spec text and the ADR mean the same thing. A script cannot check meaning.
 
 **PS-D15** How do we check the documents without an agent review?
@@ -268,7 +268,7 @@ Why: a client can confirm the scope in the same text that the agents build from.
 1. Each rule in a template has a mark: **script** or **reviewer**. Write each new rule so that a script can check it, when the format allows.
 2. Keep the list of reviewer rules short. Give the reviewer a fixed checklist with yes or no answers.
 3. Do the reviewer check only when a document changes to Approved. Check only the items that changed or that the script flagged. Use a low model tier.
-4. **The author owns the ripple.** When an agent makes a change that other files depend on (an ID, an ADR, a requirement, a status), the same agent updates each affected file in the same change. The agent runs the checker before it hands back the work. A broken link or a missing trace is a failure of that agent's work, not a reason for a sync review. Add this rule to each agent that writes or changes documents.
+4. **The author owns the ripple.** An agent can make a change that other files depend on. Examples are an ID, an ADR, a requirement, or a status. Then the same agent updates each affected file in the same change. The agent runs the checker before it hands back the work. A broken link or a missing trace is a failure of that agent's work. It is not a reason for a sync review. Add this rule to each agent that writes or changes documents.
 
 **Format rules that make script checks possible:**
 
@@ -299,13 +299,13 @@ Why: a client can confirm the scope in the same text that the agents build from.
 | Each assumption has a test and a date | script |
 | Each risk has a type, an owner, and a plan | script |
 | Each non-goal has a reason | script |
-| Traceability: goal to REQ, target to QA or SEC case, feature list to feature map | script |
+| Traceability: goal to feature spec, target to QA or SEC case, feature list to feature map | script |
 | ADR links in both directions | script |
 | Review date older than the last milestone | script |
 | Text copied between documents | script |
 | No solution words in the Problem section | script flags, reviewer decides |
 | A goal is an outcome, not a feature (lines that start with "Build", "Add", "Create") | script flags, reviewer decides |
-| A REQ does not build a non-goal | reviewer |
+| A feature spec does not build a non-goal | reviewer |
 | Spec text and ADR mean the same thing | reviewer |
 
 ## 6. Notes for the skills (to move later)
@@ -323,14 +323,14 @@ These notes become rules in the skill that writes and reviews the project spec. 
 5. Each assumption has a test and a date.
 6. Each risk has a type, an owner, and a plan.
 7. Each feature in the feature map lists one or more goal IDs.
-8. Do not copy text from the architecture, the decisions, or the REQs. Link to them.
+8. Do not copy text from the architecture, the decisions, or the feature specs. Link to them.
 
 **Review checks (first ideas, for the reviewer agent and possibly a script):**
 
 1. All Core sections are present. Empty sections say "None." and not nothing.
 2. Each goal has a measure. Each feature has a goal. Each goal has a feature.
 3. The status is Draft while a blocking open item exists.
-4. No REQ builds something on the non-goal list.
+4. No feature spec builds something on the non-goal list.
 5. The feature map has no dependency loop and no dependency on an ID that does not exist.
 
 **Common failures to test in evals (first ideas):**
@@ -361,7 +361,7 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | 2026-12-16 | PS-D01: one project spec file as the hub; decide each item at the level where it applies; downstream documents cite project items by ID. | Joe |
 | 2026-12-16 | PS-D02: `docs/project/PROJECT.md`. | Joe |
 | 2026-12-16 | PS-D04: an Approved project spec is authority; conflicts become open items; only the owner approves scope changes. | Joe |
-| 2026-12-16 | PS-D05: each REQ traces to a goal or a constraint; constraints get IDs; goal-or-constraint test added as a writing rule. | Joe |
+| 2026-12-16 | PS-D05: each feature spec traces to a goal or a constraint; constraints get IDs; goal-or-constraint test added as a writing rule. | Joe |
 | 2026-12-16 | PS-D07: quality targets get IDs; each target needs a covering QA or SEC case. | Joe |
 | 2026-12-16 | PS-D14: keep ADRs; the spec states the result; spec and ADRs stay in sync by links in both directions and the checker. | Joe |
 | 2026-12-16 | PS-D15: mechanical first; each rule is marked script or reviewer; the author of a change updates all affected files. | Joe |
@@ -382,7 +382,7 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | Template | `framework/skills/docs-features/assets/PROJECT-template.md` |
 | Writing rules, intake workflow, pre-mortem, approval, review | `framework/skills/docs-features/references/project.md` |
 | Checker | `framework/skills/docs-features/scripts/check_project_spec.py`, tests in `maintenance/tests/framework/test_check_project_spec.py`. It runs in the stop hook when `PROJECT.md` changes (`framework/hooks/checks.json`) and in `merge_checks.py` |
-| PS-D04, PS-D05, PS-D07 (authority, `**Goals:**` line, quality targets in `**Covers:**`) | `docs-features` `SKILL.md`, `references/req.md`, `references/qa.md`, `references/sec.md`, `assets/REQ-template.md` |
+| PS-D04, PS-D05, PS-D07 (authority, `**Goals:**` line, quality targets in `**Covers:**`) | `docs-features` `SKILL.md`, `references/feature-spec.md`, `references/qa.md`, `references/sec.md`, `assets/FEATURE-template.md` |
 | PS-D14 (decision records in step with the spec) | `docs-project` `SKILL.md` rule 12, `references/decisions.md` rules 12 to 15, `references/review.md`, `assets/decision-template.md` |
 | PS-D15 ripple rule | `docs-features`, `docs-project`, and `docs-tasks` `SKILL.md`, and `setup/templates/AGENTS-template.md` |
 | PS-D15 mechanical first | `framework/skill-format.md` |
@@ -396,6 +396,6 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 3. The optional sections (future press release, rabbit holes, rollout) are not in the template. PS-D10 has no size difference, and the pre-mortem covers rabbit holes.
 4. PS-D13: `docs/README.md` has no date for a status change. So the spec has a `**Done at last review:**` line. The checker warns about a Done feature that is not on that line.
 5. Non-goals, assumptions, and risks are tables. A script reads a table row as easily as field lines.
-6. PS-D07: a quality target with no QA or SEC case is a warning, not a failure, until the project-level QA document exists.
+6. PS-D07: a quality target with no QA or SEC case is a warning, not a failure. This stays until the project-level QA document exists.
 7. PS-D03: a feature that is only in the map or only in the index is a failure. A different name is a warning.
 

@@ -115,7 +115,7 @@ class Report:
         (self.failures if failed else self.warnings).append(f"{where}: {message}")
 
 
-# Read the bold item IDs of one REQ or QA document, with their text.
+# Read the bold item IDs of one feature spec or QA document, with their text.
 def read_items(path: Path) -> dict[str, str]:
     """Returns item ID -> text for each **ID** line."""
     if not path.is_file():
@@ -214,14 +214,14 @@ def check_questions(task: Task, report: Report) -> None:
 # Check that Covers, Automates, and Depends on point to real IDs, and that the requirement text is copied.
 def check_links(task: Task, requirements: dict[str, str], cases: dict[str, str],
                 task_ids: set[str], report: Report) -> None:
-    """Checks the task's links to the REQ, the QA document, and other tasks."""
+    """Checks the task's links to the feature spec, the QA document, and other tasks."""
     covers = re.findall(rf"{FEATURE_ID}-R\d{{2,}}", task.fields.get("Covers", ""))
     if not covers:
         report.add(True, task.path, "**Covers:** lists no requirement ID")
     copied = " ".join(text for _, text in task.sections.get("Requirements", []))
     for rid in covers:
         if rid not in requirements:
-            report.add(True, task.path, f"covers {rid}, which is not in the REQ")
+            report.add(True, task.path, f"covers {rid}, which is not in the feature spec")
         elif rid not in copied:
             report.add(task.strict, task.path, f"copy the text of {rid} into \"## Requirements\"")
     for qid in re.findall(rf"{FEATURE_ID}-Q\d{{2,}}", task.fields.get("Automates", "")):
@@ -292,7 +292,7 @@ def check_paths(task: Task, root: Path, report: Report) -> None:
 # Check the source tag of each design choice: each list item in Changes and Errors.
 def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str], map_ids: set[str],
                   root: Path, docs: Path, report: Report) -> None:
-    """A source is "new", a REQ or QA ID, a task ID, a decision ID, a design document ID, or a file in the repository."""
+    """A source is "new", a feature spec or QA ID, a task ID, a decision ID, a design document ID, or a file in the repository."""
     for name in TAGGED_SECTIONS:
         for number, line in task.sections.get(name, []):
             if not line.lstrip().startswith("- "):
@@ -309,15 +309,22 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
                 elif source in requirements or source in cases or source in map_ids:
                     continue
                 elif DESIGN_ID.match(source):
-                    if not list((docs / "features").glob(f"{DESIGN_ID.match(source).group(1)}-*/{source}.md")):
+                    found = list((docs / "features").glob(f"{DESIGN_ID.match(source).group(1)}-*/{source}.md"))
+                    if not found:
                         report.add(task.strict, where, f"source {source}: no design document in docs/features/")
+
+                    # A design that is not Approved or Done is not a resolved source. The design check reviews the choice.
+                    # Read only the first status line: the one in the header.
+                    elif not ((status := re.search(r"^\*\*Status:\*\*\s*(\w+)", found[0].read_text(encoding="utf-8"), re.MULTILINE))
+                              and status.group(1) in ("Approved", "Done")):
+                        report.new_choices.append(f"{where}: {line.strip()[:160]} (design {source} is not Approved)")
                 elif ADR_ID.match(source):
                     if not list((docs / "project" / "decisions").glob(f"{source}-*.md")):
                         report.add(task.strict, where, f"source {source}: no decision record in docs/project/decisions/")
                 elif source.startswith(("/", "\\")) or ".." in Path(source).parts:
                     report.add(task.strict, where, f"source {source}: give a path in the repository")
                 elif not (root / source).exists():
-                    report.add(task.strict, where, f"source {source} does not exist: give a REQ, QA, task, or decision ID, a file, or new")
+                    report.add(task.strict, where, f"source {source} does not exist: give a feature spec, QA, task, or decision ID, a file, or new")
 
 
 # Check for words that hide a missing fact. Code spans and quoted text are skipped.
@@ -342,11 +349,11 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path
         report.add(True, folder, f"tasks/ exists but there is no {fid}-TASKS.md map")
         return []
 
-    # Read the map, the REQ, and the QA document.
+    # Read the map, the feature spec, and the QA document.
     map_text = map_path.read_text(encoding="utf-8")
     map_approved = bool(re.search(r"^\*\*Status:\*\*\s*(Approved|Done)", map_text, re.M))
     map_ids = set(TASK_ID.findall(map_text))
-    requirements = read_items(folder / f"{fid}-REQ.md")
+    requirements = read_items(folder / f"{fid}-FEATURE.md")
     cases = read_items(folder / f"{fid}-QA.md")
 
     # Read and check each task file.

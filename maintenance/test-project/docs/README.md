@@ -4,4 +4,4 @@
 
 | Feature | Status |
 | --- | --- |
-| [DEMO-001-task-history](features/DEMO-001-task-history/DEMO-001-REQ.md) | Approved |
+| [DEMO-001-task-history](features/DEMO-001-task-history/DEMO-001-FEATURE.md) | Approved |

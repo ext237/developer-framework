@@ -76,7 +76,7 @@ When a task has a small `t4` part, make the `t4` part its own task. Then the res
 
 | Work | Tier |
 | --- | --- |
-| A REQ, and a task map | `t3`. Tell the owner when the main session uses a lower tier. |
+| A feature spec, and a task map | `t3`. Tell the owner when the main session uses a lower tier. |
 | QA cases | `t2`, with the `qa` agent |
 | SEC cases, and each security review | `t3`, with the `security` agent. For `t4` code, `security-t4`. |
 | A task file | `t3`, to the standard of the lowest tier that the task fits |
@@ -113,7 +113,7 @@ A free-text reason, such as "too complex", is not a claim.
 
 ### Answer a question
 
-1. The coordinator knows the full app and the REQ. Write the question and the answer in **Questions** in the task file:
+1. The coordinator knows the full app and the feature spec. Write the question and the answer in **Questions** in the task file:
 
     ```markdown
     **Q1** (t0, 2026-12-15) Gap: "Save the task with its title." The task gives no result for an empty title.
@@ -122,7 +122,7 @@ A free-text reason, such as "too complex", is not a claim.
 
 2. Also write the fact in the body of the task, such as in **Data and examples** or **Errors**. The body gives the current facts. **Questions** gives the history.
 3. The answer is a new fact. Send the task back to the same tier, in the same worktree, so that the work stays.
-4. Never write in the REQ. When an answer changes a requirement, stop and tell the owner.
+4. Never write in the feature spec. When an answer changes a requirement, stop and tell the owner.
 5. When you do not know the answer, ask the owner. Do not give the question to a higher tier.
 6. Each task has a maximum of 2 questions, for all tiers together. After 2 questions, raise the tier. Your answer is final. A question that argues with an answer is a rejected question.
 7. Each answered question shows a fact that the task file did not give. Record a Specification lesson. The `team-workflow` skill's `references/lessons.md` has the steps.

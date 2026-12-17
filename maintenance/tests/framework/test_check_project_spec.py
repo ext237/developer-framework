@@ -130,7 +130,7 @@ def index(rows: list[tuple[str, str, str]]) -> str:
 
 
 QA = "# JAMES-001-QA: Search\n\nTests.\n\n**Status:** Approved\n\n**JAMES-001-Q01** Keyboard only.\n**Covers:** JAMES-001-R01, JAMES-N01\n"
-REQ = "# JAMES-001-REQ: Search\n\nSearch.\n\n**Status:** {status}\n**Goals:** {goals}\n\n**JAMES-001-R01** The page must list each tenant.\n"
+SPEC = "# JAMES-001-FEATURE: Search\n\nSearch.\n\n**Status:** {status}\n**Goals:** {goals}\n\n**JAMES-001-R01** The page must list each tenant.\n"
 
 
 class ProjectSpecTest(unittest.TestCase):
@@ -141,7 +141,7 @@ class ProjectSpecTest(unittest.TestCase):
         self.docs = Path(self.folder.name) / "docs"
         self.write("project/PROJECT.md", spec())
         self.write("README.md", index([("JAMES-001", "Search", "Approved")]))
-        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G01"))
+        self.write("features/JAMES-001-search/JAMES-001-FEATURE.md", SPEC.format(status="Approved", goals="JAMES-G01"))
         self.write("features/JAMES-001-search/JAMES-001-QA.md", QA)
 
     def tearDown(self) -> None:
@@ -188,7 +188,7 @@ class ProjectSpecTest(unittest.TestCase):
         self.assertIn("FAIL", output)
         self.assertIn("1 value(s) are marked (proposed)", output)
         self.write("project/PROJECT.md", spec(goals=goals, status="Draft", approved="Not approved."))
-        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Draft", goals="JAMES-G01"))
+        self.write("features/JAMES-001-search/JAMES-001-FEATURE.md", SPEC.format(status="Draft", goals="JAMES-G01"))
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertIn("WARN", output)
@@ -230,13 +230,13 @@ class ProjectSpecTest(unittest.TestCase):
         self.assertIn("JAMES-001 is Done but not on **Done at last review:**", output)
 
     def test_req_rules(self) -> None:
-        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G07").replace("**Goals:** JAMES-G07\n", ""))
+        self.write("features/JAMES-001-search/JAMES-001-FEATURE.md", SPEC.format(status="Approved", goals="JAMES-G07").replace("**Goals:** JAMES-G07\n", ""))
         self.assertIn("no **Goals:** line", self.run_check()[1])
-        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G07"))
+        self.write("features/JAMES-001-search/JAMES-001-FEATURE.md", SPEC.format(status="Approved", goals="JAMES-G07"))
         self.assertIn("names JAMES-G07, which is not an active goal or constraint", self.run_check()[1])
         self.write("project/PROJECT.md", spec(status="Draft", approved="Not approved."))
-        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G01"))
-        self.assertIn("the REQ is Approved, but docs/project/PROJECT.md is not Approved", self.run_check()[1])
+        self.write("features/JAMES-001-search/JAMES-001-FEATURE.md", SPEC.format(status="Approved", goals="JAMES-G01"))
+        self.assertIn("the feature spec is Approved, but docs/project/PROJECT.md is not Approved", self.run_check()[1])
 
     def test_quality_target_needs_a_case(self) -> None:
         self.write("features/JAMES-001-search/JAMES-001-QA.md", QA.replace(", JAMES-N01", ", JAMES-N05"))

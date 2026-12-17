@@ -21,6 +21,8 @@ At the start of each session, run `gh issue list --state open`. When issues are 
 
 1. Apply the "Trust and tool use" rules in [the AGENTS template](setup/templates/AGENTS-template.md) to this repository too.
 2. Read the skill and the files near it before you change a rule. Change an existing skill before you add a new skill.
+    When the owner makes a decision, write the full rule in each skill, agent, template, and checker that it affects. Agents read only these files. A skill or an agent never refers to a decision ID or to a discussion file.
+    Before you ask the owner a question, read the skills and agents for the area. Then search the discussion files in [spec-template-discussions/](spec-template-discussions/). When a decision exists but a skill or an agent does not have it, add it there. Do not ask the owner again.
 3. Write all text with the [asd-ste100 skill](framework/skills/asd-ste100/SKILL.md).
 4. Do not run the checks for each change, each pull request, or each merge. Run checks only when the owner asks, and before a release. To run all the checks: `python3 -I maintenance/scripts/run_checks.py`. To run one check, use the "Check a change" table in [maintenance/README.md](maintenance/README.md). Issue #64 records the reason.
 5. When you run a check, report it: PASS, FAIL with the reason, or NOT RUN with the reason.
@@ -33,3 +35,4 @@ At the start of each session, run `gh issue list --state open`. When issues are 
 11. Commit, push, and merge only when the owner tells you to.
 12. Add each new skill, template, and check to the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
 13. Do the token review in [maintenance/token-review.md](maintenance/token-review.md) only when the owner asks, and before a release.
+14. Fake secrets: a document, an example, or a test can need a fake token, password, or API key. Use only `abc123def456`. The secret scan allows only this value. Never add a `.gitleaksignore` or `.gitleaks.toml` file. The GitHub secret scan fails when the repository has one.

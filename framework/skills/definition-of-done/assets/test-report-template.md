@@ -14,7 +14,7 @@ All paths are at the commit above.
 
 | Source | Path |
 | --- | --- |
-| Requirements | `docs/features/[folder]/[ID]-REQ.md` |
+| Requirements | `docs/features/[folder]/[ID]-FEATURE.md` |
 | QA instructions | `docs/features/[folder]/[ID]-QA.md` |
 | SEC instructions | `docs/features/[folder]/[ID]-SEC.md`, or "None" |
 | Test scripts | `tests/e2e/[file]`, one row for each script |

@@ -65,7 +65,7 @@ Do these steps in this order. Make no change to the project before step 7.
 14. Propose the next work. Read the project's own files again: the root `README.md`, the code, and the documents. Do not read the framework files that setup installed: `.agents/`, `.claude/skills/`, `.claude/agents/`, `.codex/agents/`, and `framework-docs/`. Tell the owner what the project has and what is missing. Then ask which work to start. Examples:
     - A project with no `docs/README.md`: make the project documents with the `docs-repository` and `docs-features` skills.
     - A project with code but no tests: plan the tests with the `qa` agent.
-    - A project with an approved REQ: plan the tasks with the `docs-tasks` skill.
+    - A project with an approved feature spec: plan the tasks with the `docs-tasks` skill.
 
     Do not start the work before the owner chooses.
 

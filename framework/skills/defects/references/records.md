@@ -30,14 +30,15 @@ When `gh` is not installed or has no login, write the draft in the hand-back. Te
 
 A public record tells attackers about a weakness before it is fixed.
 
-1. Never put a security defect in a public issue, a public pull request, a commit message, or a file that Git tracks.
+1. Never put a security defect in a public issue, a public pull request, or a commit message. Never put it in a file that Git tracks.
 2. The **Security defects:** line of the project's `AGENTS.md` gives the place. When the line says `Not checked yet`, do the check below first.
-3. **The check, one time, when the first feature folder is created.** Find out if the repository can have a private GitHub security advisory: the repository is on GitHub, and it is public. For example: `gh api repos/<owner>/<repo> --jq .visibility`.
-    - When it can: write `Security defects: draft GitHub security advisory. A one-line pointer in the DEFECTS file.` on the line.
+3. **The check, one time, when the first feature folder is created.** Find out if the repository can have a private GitHub security advisory. It can when the repository is on GitHub and is public. For example: `gh api repos/<owner>/<repo> --jq .visibility`.
+    - When it can: write `Security defects: draft GitHub security advisory.` on the line.
     - When it cannot: write `Security defects: <feature folder>/security-defects/ (Git-ignored)` on the line. Add `security-defects/` to `.gitignore`. Tell the owner.
 4. Do not edit an installed skill to record this choice. The skills read the `AGENTS.md` line.
-5. In a `security-defects/` folder, write one file for each defect, with the same fields as a DEFECTS entry. Name it with the defect ID: `JAMES-004-D03.md`. Its ID uses the same number list as the feature's DEFECTS file.
-6. When a repository becomes public, check again before it is made public. Move each open security defect out of each tracked file first.
+5. In both cases, write a one-line pointer in the feature's DEFECTS file: the defect ID and where the details are. Put no details in the pointer.
+6. In a `security-defects/` folder, write one file for each defect, with the same fields as a DEFECTS entry. Name it with the defect ID: `JAMES-004-D03.md`. Its ID uses the same number list as the feature's DEFECTS file.
+7. When a repository becomes public, check again before it is made public. Move each open security defect out of each tracked file first.
 
 ## Names
 

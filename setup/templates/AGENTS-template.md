@@ -14,7 +14,7 @@ Each agent reads this file at the start of each task. Keep it short. Put details
 - **Who can merge:** [name]. The author of a change never merges it.
 - **Who approves releases:** [name]
 - **Bug reports after release:** [Files in `docs/defects/`, or GitHub issues]. Security defects never go into a public issue. The `defects` skill has the rules.
-- **Defects during development:** In the feature's `<feature ID>-DEFECTS.md` file. The `defects` skill has the rules.
+- **Defects during development:** In the feature's `<feature ID>-DEFECTS.md` file. A security defect goes to the place on the next line, not to that file. The `defects` skill has the rules.
 - **Security defects:** [Not checked yet]. The first agent that creates a feature folder checks this one time. The `defects` skill has the rules.
 - **Framework lessons:** [Sent, or Kept in `docs/project/lessons.md`]. The `team-workflow` skill's `references/lessons.md` has the rules.
 - **Owner notices:** [In `agent-logs/notices.md`, and as GitHub issues]. The `team-workflow` skill's `references/coordinator.md` has the rules.
@@ -61,8 +61,8 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 
 ## Documents
 
-- The project spec is `docs/project/PROJECT.md`. A REQ cannot be Approved before it is Approved. Read the goals, constraints, and quality targets that a REQ names, not the whole spec. Source documents for the specs are in `docs/intake/`.
-- Feature documents are in `docs/features/<ID>-<description>/`. Read the REQ file first. Do not build from a Draft REQ.
+- The project spec is `docs/project/PROJECT.md`. A feature spec cannot be Approved before it is Approved. Read the goals, constraints, and quality targets that a feature spec names, not the whole spec. Source documents for the specs are in `docs/intake/`.
+- Feature documents are in `docs/features/<ID>-<description>/`. Read the feature spec file first. Do not build from a Draft feature spec.
 - Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
 - When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. Use the entry for each feedback, notification, and repeated interaction. When no entry exists, follow that skill's `references/patterns.md`. Never set an entry to Accepted. For a notification, also load the `ui-notifications` skill. The entry gives the component. The skill gives the rules.
 - Before each commit, update the repository documents for the change. Use the table in the `docs-repository` skill. Tell the owner which documents changed, or why none needed a change. This applies to each commit, also when the owner wrote the code.

@@ -12,7 +12,7 @@ The checks:
 - Sections, header lines, IDs, and the fields of goals, non-goals, assumptions, risks, and open items.
 - An Approved spec has no "(proposed)" marker, no blocking open item, and a pre-mortem date.
 - The feature map: ranks, goal and constraint IDs, dependencies, loops, and the same features as the index.
-- Each goal has a feature. Each REQ has a **Goals:** line. No REQ is Approved before the spec.
+- Each goal has a feature. Each feature spec has a **Goals:** line. No feature spec is Approved before the spec.
 - Each quality target has a QA or SEC case (warning).
 - The review: a Done feature in the index after the last review (warning).
 - Intake files that are not in Sources (warning).
@@ -356,16 +356,16 @@ def check_index(spec: Spec, features: dict, index: dict, report: Report) -> None
             report.add(False, spec.path, f"{fid} is Done but not on **Done at last review:**: review the spec")
 
 
-# Check the **Goals:** line and the status of each REQ.
+# Check the **Goals:** line and the status of each feature spec.
 def check_reqs(docs: Path, spec: Spec, features: dict, report: Report) -> None:
-    """A REQ cannot be Approved before the spec. A REQ with no goal is a failure when the REQ is Approved."""
+    """A feature spec cannot be Approved before the spec. A feature spec with no goal is a failure when the feature spec is Approved."""
     active = {item for item, text in spec.items.items() if not inactive(text)}
-    for path in sorted((docs / "features").glob("*/*-REQ.md")):
+    for path in sorted((docs / "features").glob("*/*-FEATURE.md")):
         text = path.read_text(encoding="utf-8")
         status = re.search(r"^\*\*Status:\*\*\s*(\w+)", text, re.MULTILINE)
         strict = bool(status) and status.group(1) in ("Approved", "Done")
         if strict and not approved(spec):
-            report.add(True, path, "the REQ is Approved, but docs/project/PROJECT.md is not Approved")
+            report.add(True, path, "the feature spec is Approved, but docs/project/PROJECT.md is not Approved")
         line = re.search(r"^\*\*Goals:\*\*\s*(.*)$", text, re.MULTILINE)
         goals = PROJECT_ID.findall(line.group(1)) if line else []
         if not goals:

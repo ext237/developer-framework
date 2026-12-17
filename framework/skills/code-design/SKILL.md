@@ -53,7 +53,7 @@ function applyTheme(theme) {
 
 ## Names
 
-1. Use one name for one idea. Use the names in the REQ and in the code that exists.
+1. Use one name for one idea. Use the names in the feature spec and in the code that exists.
 2. Name a Boolean for its true state: `isArchived`, `hasAccess`.
 3. Put the unit in the name when the value has one: `timeoutSeconds`, `maxUploadBytes`.
 4. Do not use temporary names, initials, or abbreviations that the project does not define.
@@ -111,7 +111,7 @@ A test value that looks like a secret also fails the scan. Build it when the tes
 
 Read these checks before you write code.
 
-1. The feature's REQ, QA, and SEC documents.
+1. The feature spec, QA, and SEC documents.
 2. The `references/review.md` file and the "Security review checks" of each technology skill that the change uses.
 3. The `code-review` skill's `references/general.md`.
 4. The `definition-of-done` skill's "Done means" list.

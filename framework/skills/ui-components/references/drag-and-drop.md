@@ -6,7 +6,7 @@
 
 1. Use drag and drop for moves on the same screen only.
 2. For a destination outside the current screen, use a "Move to" button or menu.
-3. The feature's REQ names the items that move and the places that they can go to. It also names the moves that are not allowed. When the REQ does not say, ask the owner.
+3. The feature spec names the items that move and the places that they can go to. It also names the moves that are not allowed. When the feature spec does not say, ask the owner.
 
 ## Rules
 

@@ -6,8 +6,8 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 
 ## Before you plan
 
-1. Read the REQ, the QA cases, and the SEC cases of the feature.
-2. Find each requirement that has no exact value: a field name, a limit, a message, or a permission. Add an open item to the REQ for each. Do not plan around a gap.
+1. Read the feature spec, the QA cases, and the SEC cases of the feature.
+2. Find each requirement that has no exact value: a field name, a limit, a message, or a permission. Add an open item to the feature spec for each. Do not plan around a gap.
 3. Read the code that the feature touches. Find the models, services, routes, screens, and tests that exist now.
 4. Write down the project facts that the tasks use: the folders, the test command, and the names of base classes.
 
@@ -21,7 +21,7 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 6. Split a task that is larger. Split by result, such as "the success path" and "the error path". Do not split by layer.
 7. Give each task 1 to 4 acceptance tests.
     When a small part of a task can be `t0` or `t1`, such as stubs or test data, make the part its own task. Keep each part that needs a stronger tier in one task.
-8. When a feature needs more than 15 tasks, split the feature in the REQ.
+8. When a feature needs more than 15 tasks, split the feature in the feature spec.
 9. Each requirement goes in one or more tasks. Each task covers one or more requirements.
 10. Put each task after the tasks that it uses.
 

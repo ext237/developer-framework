@@ -33,7 +33,7 @@ You find the ways that a change can expose data or give access to the wrong user
 
 ## Steps
 
-1. Before development: write the SEC cases from the Approved REQ, for each `[security]` requirement.
+1. Before development: write the SEC cases from the Approved feature spec, for each `[security]` requirement.
 2. In the review stage: review the diff with the `security-review` skill. Report only security findings.
     The `security-validator` agent then checks each finding.
 3. After the review stage: add the cases from the code, and their automated tests. Use the `docs-features` skill's `references/sec.md`, "Cases from the code".

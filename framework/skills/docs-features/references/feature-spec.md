@@ -1,8 +1,8 @@
-# Requirements document (REQ)
+# Requirements document (feature spec)
 
 **Goal:** a developer or an agent knows exactly what to build, and why, without a decision of their own.
 
-Copy [../assets/REQ-template.md](../assets/REQ-template.md) to start.
+Copy [../assets/FEATURE-template.md](../assets/FEATURE-template.md) to start.
 
 ## Rules
 
@@ -10,7 +10,7 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 
 1. Start with the goal: the outcome for the user, and why it matters. One to three sentences. **(reviewer)**
 2. Write the **Digest:** in 3 to 8 short lines, for people. It is a summary only. The requirements control when the two do not agree. When you change a requirement, update the digest in the same change. **(reviewer)**
-3. Put each open item under **Digest and open items**, with an ID (`JAMES-001-O01`), a **Source:** (`Author` or `Clarity check`), its options, a recommendation, and the decision. A REQ with open items stays Draft. **(script)**
+3. Put each open item under **Digest and open items**, with an ID, such as `JAMES-001-O01`. Give it a **Source:** (`Author` or `Clarity check`), its options, a recommendation, and the decision. A feature spec with open items stays Draft. **(script)**
 4. When a person decides an open item, record the decision and the name. Update the requirements. Add `[closed]` after the item ID.
 5. Write "None." under the open items when there are no questions.
 6. State the scope: what is included and what is not. Give each "not included" item a reason. **(reviewer)**
@@ -23,22 +23,22 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 13. Use the role names from **Actors** and the field names from **Data** in each requirement. Never use another name for the same thing. **(reviewer)**
 14. Write accessibility needs as requirements, such as "The system must let a user reach each control with the keyboard only."
 15. Put 0 to 3 key examples under a requirement. Start each line with "Example:". Give exact values. An example never adds a rule that the requirement text does not state. **(reviewer)**
-16. Add a **Why:** line under a requirement that has a number, a limit, or a rule from outside the code, such as a law, a client, or a contract. Give the reason and its source. **(script)** warns when a requirement has a number and no **Why:**.
-17. Write the **Slices**: the results in build order. Slice 1 is the walking skeleton: the thinnest result from start to end. Each slice names its requirement IDs, and a test can show it alone. Each requirement is in a slice. **(script)**
+16. Add a **Why:** line under a requirement that has a number, a limit, or a rule from outside the code. Examples of outside rules are a law, a client, and a contract. Give the reason and its source. **(script)** warns when a requirement has a number and no **Why:**.
+17. Write the **Slices**: the results in build order. Slice 1 is the walking skeleton: the thinnest result from start to end. Each slice names its requirement IDs in full, such as `JAMES-004-R03`, and a test can show it alone. Each requirement is in one slice. **(script)**
 18. Write the **Related** section last. One row for each related document: the path, the type (`Depends on`, `Related`, `Decision`, or `Design`), and one sentence. Keep the line "References only. These are not work for this feature." at the start. **(script)** for the paths.
 19. Do not describe the implementation unless it is a real constraint. Say what, not how.
 20. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
-21. Before the REQ becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
+21. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
 
 ## Size signals
 
-`check_feature_docs.py` warns when a REQ has more than 20 active requirements, more than 4 slices, or more than 5 open items. A warning does not block approval. Split the feature, or write the reason in **Changes**.
+`check_feature_docs.py` warns when a feature spec has more than 20 active requirements, more than 4 slices, or more than 5 open items. A warning does not block approval. Split the feature, or write the reason in **Changes**.
 
 ## Related is not work
 
 The **Related** section helps readers and the clarity check find answers. It does not add work. An agent that builds the feature reads a related document only to answer a question about this feature. Task files do not have this section.
 
-## Change an approved REQ
+## Change an approved feature spec
 
 1. Add a new requirement with the next unused number. Do not reuse a number.
 2. To remove a requirement, add `[retired]` after its ID. Keep its text.

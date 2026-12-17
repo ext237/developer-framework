@@ -37,7 +37,7 @@ each worktree in ~/.claude/projects/. It skips each session that the log has alr
 
 Flags: the report flags each run that can use too much of the usage limits.
 - A run on a higher tier than the **Tier:** of its task file.
-- A main session on a t3 or t4 model. Use t2 for the main session, except for a REQ or a task map.
+- A main session on a t3 or t4 model. Use t2 for the main session, except for a feature spec or a task map.
 - A t4 run with no task ID. t4 is only for a task.
 
 Time: start is the date and time when the run started, in UTC (ISO 8601, such as 2026-12-16T21:12:00Z).
@@ -330,7 +330,7 @@ def run_flags(record: dict, names: dict[str, str], tasks: dict[str, str]) -> lis
     if record.get("agent") == "main":
         high = sorted({tier_of(model, names) for model in record.get("models", {})} & set(HIGH_TIERS))
         if high:
-            flags.append(f"main session on a {high[-1]} model; use t2, except for a REQ or a task map")
+            flags.append(f"main session on a {high[-1]} model; use t2, except for a feature spec or a task map")
     if tier == "t4" and not task:
         flags.append("t4 run with no task ID")
     return flags

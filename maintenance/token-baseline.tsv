@@ -115,12 +115,12 @@ order	file	bytes
 3-skill-body	framework/skills/docs-features/SKILL.md	5302
 3-frontmatter	docs-features:frontmatter	571
 4-on-demand	framework/skills/docs-features/assets/QA-template.md	1159
-4-on-demand	framework/skills/docs-features/assets/REQ-template.md	1089
+4-on-demand	framework/skills/docs-features/assets/FEATURE-template.md	1089
 4-on-demand	framework/skills/docs-features/assets/SEC-template.md	1601
 4-on-demand	framework/skills/docs-features/assets/UX-template.md	1237
 4-on-demand	framework/skills/docs-features/assets/docs-README-template.md	442
 4-on-demand	framework/skills/docs-features/references/qa.md	3514
-4-on-demand	framework/skills/docs-features/references/req.md	1856
+4-on-demand	framework/skills/docs-features/references/feature-spec.md	1856
 4-on-demand	framework/skills/docs-features/references/review.md	2413
 4-on-demand	framework/skills/docs-features/references/sec.md	3464
 4-on-demand	framework/skills/docs-features/references/ux.md	1627

@@ -35,7 +35,7 @@ Examples:
 | **Testable** | A test can show pass or fail with a measured value. | "The page must load fast." | "The page must load in 2 seconds or less on a 10 Mbps connection." |
 | **Unambiguous** | Only one reading is possible. | "Admins and editors with approval can publish." | "Admins can publish. Editors can publish when an admin approved the post." |
 | **Complete** | It names the actor, the trigger or condition, the action, and the limits. | "Send a reminder." | "When an invoice is 7 days overdue, the system must email a reminder to the billing contact." |
-| **Consistent** | No other requirement contradicts it. | REQ-3 "keep data 30 days"; REQ-9 "delete data after 14 days". | One retention period, in one requirement. |
+| **Consistent** | No other requirement contradicts it. | feature spec-3 "keep data 30 days"; feature spec-9 "delete data after 14 days". | One retention period, in one requirement. |
 | **Mandatory word** | It uses "must" or "must not". Optional behavior uses "can". | "should", "may", "will try to" | "must" |
 | **Identified** | It has a unique, stable ID. | No ID, or an ID reused after deletion. | A new ID for each new requirement. |
 | **Bounded** | Each list is closed. | "such as PDF, CSV, etc." | "PDF and CSV only." |

@@ -8,10 +8,10 @@
 Usage: check_feature_docs.py <docs-folder>
 The docs folder contains README.md (the index) and features/.
 
-A missing QA or SEC case is a failure when the REQ is Approved or Done.
-It is a warning while the REQ is Draft.
+A missing QA or SEC case is a failure when the feature spec is Approved or Done.
+It is a warning while the feature spec is Draft.
 
-In a REQ, it also checks the sections, the clarity check line, the five requirement forms,
+In a feature spec, it also checks the sections, the clarity check line, the five requirement forms,
 the slices, the sensitivity values in Data, and the links in Related. It warns about
 a requirement with a number and no **Why:** line, the size signals, a new or changed
 entity with no DESIGN document, and a UX document without each screen state.
@@ -29,22 +29,24 @@ import sys
 
 FEATURE_ID = r"[A-Z][A-Z0-9]*-\d{3}"
 FOLDER = re.compile(rf"^({FEATURE_ID})-[a-z0-9]+(?:-[a-z0-9]+)*$")
-FILE = re.compile(rf"^({FEATURE_ID})-(REQ|QA|SEC|UX|TASKS|DESIGN|DEFECTS)\.md$")
+FILE = re.compile(rf"^({FEATURE_ID})-(FEATURE|QA|SEC|UX|TASKS|DESIGN|DEFECTS)\.md$")
 ITEM = re.compile(rf"^\*\*({FEATURE_ID})-([RQSUOD])(\d{{2,}})\*\*(.*)$")
 LINK_LINE = re.compile(r"^\*\*(Covers|Supports):\*\*\s*(.*)$")
-REQ_ID = re.compile(rf"{FEATURE_ID}-R\d{{2,}}")
+REQUIREMENT_ID = re.compile(rf"{FEATURE_ID}-R\d{{2,}}")
 STATUS = re.compile(r"^\*\*Status:\*\*\s*(\w+)")
 APPROVED_BY = re.compile(r"^\*\*Approved by:\*\*\s*(.*)$")
 CLARITY = re.compile(r"^\*\*Clarity check:\*\*\s*(.*)$")
 WHY = re.compile(r"^\*\*Why:\*\*\s*\S")
 HEADING = re.compile(r"^## (.+?)\s*$")
 TAGS = re.compile(r"^\s*(?:\[[a-z]+\]\s*)*")
-LINK = re.compile(r"\]\(([^)\s]+)\)")
+LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")  # A link with a title, such as (path "title"), is read too.
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+CLARITY_DONE = re.compile(r"^\S.*,\s*\d{4}-\d{2}-\d{2}\.?$")  # "<reader>, <date>." as clarity.md says.
+UX_SCREEN = re.compile(rf"^\*\*({FEATURE_ID}-U\d{{2,}})\*\*")
 PROJECT_CODE = re.compile(r"^\*\*Project code:\*\*\s*([A-Z][A-Z0-9]*)", re.MULTILINE)
 STATUSES = ("Draft", "Approved", "Done", "Retired")
-LETTER_FOR = {"REQ": "RO", "QA": "Q", "SEC": "S", "UX": "U", "TASKS": "T", "DESIGN": "", "DEFECTS": "D"}
-REQ_SECTIONS = ("Goal", "Digest and open items", "Scope", "Actors", "Data", "Requirements", "Slices", "Changes", "Related")
+LETTER_FOR = {"FEATURE": "RO", "QA": "Q", "SEC": "S", "UX": "U", "TASKS": "T", "DESIGN": "", "DEFECTS": "D"}
+SPEC_SECTIONS = ("Goal", "Digest and open items", "Scope", "Actors", "Data", "Requirements", "Slices", "Changes", "Related")
 FORMS = ("The ", "When ", "While ", "If ", "Where ")
 SENSITIVITY = ("Public", "Internal", "Personal", "Secret")
 UX_STATES = ("First use", "Empty", "Loading", "Partial", "Normal", "Error", "No permission")
@@ -128,7 +130,7 @@ def parse_doc(path: Path, kind: str, report: Report) -> Doc:
             doc.items[current] = item.group(4)
         link = LINK_LINE.match(line)
         if link and current:
-            doc.links[current] = REQ_ID.findall(link.group(2))
+            doc.links[current] = REQUIREMENT_ID.findall(link.group(2))
     return doc
 
 
@@ -138,14 +140,17 @@ def check_doc_header(feature: Feature, doc: Doc, report: Report) -> None:
     expected = f"{feature.fid}-{doc.kind}:"
     if not (doc.title or "").startswith(expected):
         report.add(True, doc.path, f"title must start with \"{expected}\"")
-    if doc.kind == "DEFECTS":
-        return  # A DEFECTS file has no status or approval. Each entry has a **State:** line.
-    if doc.status not in STATUSES:
-        report.add(True, doc.path, f"status must be one of {', '.join(STATUSES)}")
-    if not doc.purpose:
-        report.add(False, doc.path, "no purpose line: put one line after the title that says what the document is for")
-    if doc.status in ("Approved", "Done") and not DATE.search(doc.approved_by or ""):
-        report.add(True, doc.path, f"status is {doc.status} but **Approved by:** has no name and date")
+
+    # A DEFECTS file has no status or approval. Each entry has a **State:** line. Its item IDs are still checked.
+    if doc.kind != "DEFECTS":
+        if doc.status not in STATUSES:
+            report.add(True, doc.path, f"status must be one of {', '.join(STATUSES)}")
+        if not doc.purpose:
+            report.add(False, doc.path, "no purpose line: put one line after the title that says what the document is for")
+        if doc.status in ("Approved", "Done") and not DATE.search(doc.approved_by or ""):
+            report.add(True, doc.path, f"status is {doc.status} but **Approved by:** has no name and date")
+
+    # Each item belongs to this feature and uses the letter of this document.
     for item_id in doc.items:
         letter = item_id.split("-")[2][0]
         if not item_id.startswith(feature.fid + "-"):
@@ -166,8 +171,8 @@ def load_feature(folder: Path, report: Report) -> Feature | None:
         name = FILE.match(path.name)
         if not name or name.group(1) != feature.fid:
             standard = path.name.startswith(feature.fid + "-")
-            message = (f"file name must be {feature.fid}-REQ.md, -QA.md, -SEC.md, -UX.md, -DESIGN.md, -TASKS.md, or -DEFECTS.md" if standard
-                       else "not a standard feature document; link to it from the REQ so agents find it")
+            message = (f"file name must be {feature.fid}-FEATURE.md, -QA.md, -SEC.md, -UX.md, -DESIGN.md, -TASKS.md, or -DEFECTS.md" if standard
+                       else "not a standard feature document; link to it from the feature spec so agents find it")
             report.add(standard, path, message)
             continue
         feature.docs[name.group(2)] = parse_doc(path, name.group(2), report)
@@ -177,10 +182,10 @@ def load_feature(folder: Path, report: Report) -> Feature | None:
 
 # Check that each feature has its required documents.
 def check_required_docs(feature: Feature, report: Report) -> None:
-    """Checks that REQ exists, QA exists, SEC exists when needed, and statuses agree."""
-    req = feature.docs.get("REQ")
+    """Checks that feature spec exists, QA exists, SEC exists when needed, and statuses agree."""
+    req = feature.docs.get("FEATURE")
     if req is None:
-        report.add(True, feature.folder, "no REQ document")
+        report.add(True, feature.folder, "no feature spec document")
         return
     strict = req.status in ("Approved", "Done")
     needs_sec = any("[security]" in text for item_id, text in req.items.items() if "-R" in item_id)
@@ -192,11 +197,11 @@ def check_required_docs(feature: Feature, report: Report) -> None:
     if open_items and req.status != "Draft":
         report.add(True, req.path, f"status is {req.status} but open items remain: {', '.join(open_items)}")
     for doc in feature.docs.values():
-        if doc.kind != "REQ" and req.status == "Draft" and doc.status in ("Approved", "Done"):
-            report.add(True, doc.path, f"status is {doc.status} but the REQ is Draft")
+        if doc.kind != "FEATURE" and req.status == "Draft" and doc.status in ("Approved", "Done"):
+            report.add(True, doc.path, f"status is {doc.status} but the feature spec is Draft")
 
 
-# Return the active requirements of a REQ: ID -> text without the leading tags.
+# Return the active requirements of a feature spec: ID -> text without the leading tags.
 def active_requirements(req: Doc) -> dict[str, str]:
     """Returns each requirement that is not retired, with its tags removed."""
     return {item_id: TAGS.sub("", text).strip() for item_id, text in req.items.items()
@@ -220,24 +225,30 @@ def table_with(lines: list[str], column: str) -> list[dict[str, str]]:
     return rows
 
 
-# Check the sections, the forms, the slices, the data, and the links of one REQ.
+# Check the sections, the forms, the slices, the data, and the links of one feature spec.
 def check_req_structure(feature: Feature, report: Report) -> None:
-    """Checks the REQ rules in the docs-features skill's references/req.md that a script can check."""
-    req = feature.docs.get("REQ")
+    """Checks the feature spec rules in the docs-features skill's references/feature-spec.md that a script can check."""
+    req = feature.docs.get("FEATURE")
     if req is None:
         return
     strict = req.status in ("Approved", "Done")
-    for section in REQ_SECTIONS:
+    for section in SPEC_SECTIONS:
         if section not in req.sections:
             report.add(strict, req.path, f"no \"## {section}\" section")
     if "Dependencies" in req.sections:
         report.add(False, req.path, "\"## Dependencies\" is replaced by \"## Related\", with a Type column")
     if req.clarity is None:
         report.add(strict, req.path, "no **Clarity check:** line")
-    elif strict and not DATE.search(req.clarity):
-        report.add(True, req.path, f"status is {req.status} but **Clarity check:** has no reader and date")
+    elif strict and not CLARITY_DONE.match(req.clarity):
+        report.add(True, req.path, f"status is {req.status} but **Clarity check:** is not \"<reader>, <date>.\"")
     requirements = active_requirements(req)
-    slices = "\n".join(req.sections.get("Slices", []))
+
+    # Count the numbered slices that name each requirement. Each requirement is in one slice.
+    slice_count: dict[str, int] = {}
+    for line in req.sections.get("Slices", []):
+        if re.match(r"^\d+\. ", line):
+            for rid in set(REQUIREMENT_ID.findall(line)):
+                slice_count[rid] = slice_count.get(rid, 0) + 1
     for item_id, text in requirements.items():
         if not text.startswith(FORMS):
             report.add(strict, req.path, f"{item_id} does not start with one of the five forms: The, When, While, If, Where")
@@ -245,10 +256,12 @@ def check_req_structure(feature: Feature, report: Report) -> None:
             report.add(strict, req.path, f"{item_id} starts with \"If\" but has no \", then\"")
         if re.search(r"\d", text) and item_id not in req.why and "[src:" not in text:
             report.add(False, req.path, f"{item_id} has a number but no **Why:** line")
-        if "Slices" in req.sections and item_id not in slices:
+        if "Slices" in req.sections and slice_count.get(item_id, 0) == 0:
             report.add(strict, req.path, f"{item_id} is in no slice")
+        elif slice_count.get(item_id, 0) > 1:
+            report.add(strict, req.path, f"{item_id} is in {slice_count[item_id]} slices: put it in one slice")
     check_req_data(feature, req, strict, report)
-    check_req_related(req, report)
+    check_req_related(req, strict, report)
     open_items = [i for i, text in req.items.items() if "-O" in i and "[retired]" not in text and "[closed]" not in text]
     counts = {"active requirements": len(requirements), "open items": len(open_items),
               "slices": sum(1 for line in req.sections.get("Slices", []) if re.match(r"^\d+\. ", line))}
@@ -269,14 +282,14 @@ def check_req_data(feature: Feature, req: Doc, strict: bool, report: Report) -> 
 
 
 # Check that each link in the Related section points to a file that exists.
-def check_req_related(req: Doc, report: Report) -> None:
-    """Related links are relative paths. Web links are not checked."""
+def check_req_related(req: Doc, strict: bool, report: Report) -> None:
+    """Related links are relative paths. Web links are not checked. A broken link is a warning while the feature spec is Draft."""
     for line in req.sections.get("Related", []):
         for target in LINK.findall(line):
             if target.startswith(("http://", "https://", "#", "mailto:")):
                 continue
             if not (req.path.parent / target.split("#")[0]).exists():
-                report.add(True, req.path, f"Related link {target} does not exist")
+                report.add(strict, req.path, f"Related link {target} does not exist")
 
 
 # Check the UX states and the DESIGN alternatives.
@@ -284,10 +297,25 @@ def check_other_docs(feature: Feature, report: Report) -> None:
     """A UX document lists each screen state. A DESIGN document lists at least one alternative."""
     ux = feature.docs.get("UX")
     if ux is not None:
-        text = ux.path.read_text(encoding="utf-8")
-        for state in UX_STATES:
-            if not re.search(rf"^\|\s*{re.escape(state)}\s*\|", text, re.MULTILINE):
-                report.add(ux.status in ("Approved", "Done"), ux.path, f"no \"{state}\" row in a states table")
+
+        # Collect the state rows of each screen. A screen starts at its U item line.
+        states: dict[str, set[str]] = {}
+        screen: str | None = None
+        for line in ux.path.read_text(encoding="utf-8").splitlines():
+            start = UX_SCREEN.match(line)
+            if start:
+                screen = start.group(1)
+                states[screen] = set()
+            elif screen:
+                for state in UX_STATES:
+                    if re.match(rf"^\|\s*{re.escape(state)}\s*\|", line):
+                        states[screen].add(state)
+
+        # Each screen has a row for each state.
+        for screen, found in states.items():
+            for state in UX_STATES:
+                if state not in found:
+                    report.add(ux.status in ("Approved", "Done"), ux.path, f"{screen}: no \"{state}\" row in its states table")
     design = feature.docs.get("DESIGN")
     if design is not None and not table_with(design.sections.get("Alternatives considered", []), "Alternative"):
         report.add(design.status in ("Approved", "Done"), design.path, "no row under \"## Alternatives considered\"")
@@ -298,7 +326,7 @@ def check_traceability(features: list[Feature], report: Report) -> None:
     """Checks that each requirement is tested and that each case covers a real requirement."""
     requirements: dict[str, tuple[str, bool]] = {}  # ID -> (text, strict)
     for feature in features:
-        req = feature.docs.get("REQ")
+        req = feature.docs.get("FEATURE")
         for item_id, text in (req.items.items() if req else []):
             if "-R" in item_id:
                 requirements[item_id] = (text, req.status in ("Approved", "Done"))
@@ -318,7 +346,7 @@ def check_traceability(features: list[Feature], report: Report) -> None:
 # Check that each test points to a real requirement.
 def check_links(doc: Doc, requirements: dict, covered: dict, report: Report) -> None:
     """Checks one document's Covers or Supports lines and records what they cover."""
-    if doc.kind in ("REQ", "DESIGN", "DEFECTS"):
+    if doc.kind in ("FEATURE", "DESIGN", "DEFECTS"):
         return
     for item_id in doc.items:
         targets = doc.links.get(item_id)

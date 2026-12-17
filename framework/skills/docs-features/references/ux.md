@@ -2,7 +2,7 @@
 
 **Goal:** a designer or a developer knows each screen, each state, and each step of the flow, so no state is left to a guess.
 
-The UX document is optional. Add it when the feature has screens or flows that the REQ cannot describe in short requirements.
+The UX document is optional. Add it when the feature has screens or flows that the feature spec cannot describe in short requirements.
 Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
 
 ## Rules
@@ -10,7 +10,7 @@ Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
 1. Give each screen or flow an ID: `**JAMES-001-U01**`. Put the ID at the start of the line.
 2. Link each item to the requirements it supports, with a `**Supports:**` line.
 3. Describe the flow as numbered steps: what the user does and what the screen shows.
-4. Describe every state of each screen: first use, empty, loading, partial, normal, error, and no permission. Write "Not applicable." for a state that the screen cannot have.
+4. Give each screen its own **States:** table, with one row for each state. The states are first use, empty, loading, partial, normal, error, and no permission. Write "Not applicable." for a state that the screen cannot have. Do not share one table between screens. **(script)**
 5. Give the exact text for buttons, labels, and error messages when the wording matters.
 6. For each control that changes data or state, write its interaction in four parts:
     - **Trigger:** the user action, or the system event, that starts it.
@@ -19,5 +19,5 @@ Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
     - **Loops and modes:** how it changes after the first use, over time, or in a different state, such as offline.
 7. Put mockups and images in the feature folder. Link to them. Give each image a text description.
 8. Write accessibility notes for each screen: focus order, keyboard actions, and names for icon-only controls.
-9. Put each accessibility need that must be tested in the REQ as a requirement, so QA covers it.
-10. A UX item is a description. A requirement in the REQ controls when the two conflict.
+9. Put each accessibility need that must be tested in the feature spec as a requirement, so QA covers it.
+10. A UX item is a description. A requirement in the feature spec controls when the two conflict.

@@ -4,7 +4,7 @@
 
 **Status:** Draft
 **Approved by:** Not approved.
-**Feature:** [PROJ-000-REQ.md](PROJ-000-REQ.md)
+**Feature:** [PROJ-000-FEATURE.md](PROJ-000-FEATURE.md)
 
 Replace `PROJ-000` with the feature ID. Save the copy as `PROJ-000-TASKS.md` in the feature folder. Delete this line.
 

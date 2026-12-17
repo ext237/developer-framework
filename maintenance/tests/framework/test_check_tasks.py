@@ -29,7 +29,7 @@ FOLDER = f"{FID}-field-history"
 # The rewritten task is the ~~~~ block in references/example.md.
 GOOD_TASK = re.search(r"~~~~markdown\n(.*?)\n~~~~", (SKILL / "references" / "example.md").read_text(encoding="utf-8"), re.S).group(1)
 
-REQ = f"""# {FID}-REQ: Field history
+SPEC = f"""# {FID}-FEATURE: Field history
 
 **Status:** Approved
 
@@ -62,7 +62,7 @@ def make_repo(root: Path, tasks: dict[str, str]) -> None:
     """Write the docs and the source files that the good task names."""
     feature = root / "docs" / "features" / FOLDER
     (feature / "tasks").mkdir(parents=True)
-    (feature / f"{FID}-REQ.md").write_text(REQ, encoding="utf-8")
+    (feature / f"{FID}-FEATURE.md").write_text(SPEC, encoding="utf-8")
     (feature / f"{FID}-QA.md").write_text(QA, encoding="utf-8")
     (feature / f"{FID}-TASKS.md").write_text(MAP, encoding="utf-8")
     for name, text in tasks.items():

@@ -1,6 +1,6 @@
 # Feature spec template: discussion
 
-Working notes for the feature-level spec templates. This folder is temporary. When the decisions are final, we move each result to its permanent location (a skill, a template, a reference, or `REFERENCES.md`) and then delete this file.
+Working notes for the feature-level spec templates. This folder is temporary. When the decisions are final, we move each result to its permanent location and then delete this file. The location is a skill, a template, a reference, or `REFERENCES.md`.
 
 **Status:** All decisions made and moved to the framework (2026-12-17). See section 11. Keep this file as the record of the reasons until all the template discussions are done.
 **Started:** 2026-12-17
@@ -8,17 +8,17 @@ Working notes for the feature-level spec templates. This folder is temporary. Wh
 
 ## 1. Why this document exists
 
-**Scope of this discussion:** we design the feature templates and the process around them, not the features of one product. The test for each decision: does the feature document give developers, QA, and security a clear, testable, and complete "what", so that the tasks below it need few new decisions?
+**Scope of this discussion:** we design the feature templates and the process around them, not the features of one product. The test for each decision: does the feature document give developers, QA, and security a clear, testable, and complete "what"? Then the tasks below it need few new decisions.
 
 The feature level sits between the project and the tasks:
 
 ```text
-PROJECT.md  ->  feature folder (REQ, UX, QA, SEC)  ->  TASKS map  ->  task files  ->  code and tests
+PROJECT.md  ->  feature folder (feature spec, UX, QA, SEC)  ->  TASKS map  ->  task files  ->  code and tests
 ```
 
-**In this discussion:** the REQ, the UX document, a possible feature design document, and a possible "feature set" level. **Not in this discussion:** the details of the QA and SEC documents. They have their own discussions (`qa-spec-template-discussion.md` and `security-spec-template-discussion.md`). Here we only decide what the REQ must give them.
+**In this discussion:** the feature spec, the UX document, a possible feature design document, and a possible "feature set" level. **Not in this discussion:** the details of the QA and SEC documents. They will have their own discussions, not started yet (`qa-spec-template-discussion.md` and `security-spec-template-discussion.md`). Here we only decide what the feature spec must give them.
 
-**This is a review and an upgrade, not a new template.** The `docs-features` skill already has a REQ with goal, scope, IDs, `[security]` tags, open items, and change rules. It has a requirement form and a 10-point quality check (`asd-ste100/references/requirements.md`), an optional UX document with screen states and interactions, and traceability up to `PROJECT.md` and down to QA and SEC cases. The research agrees with most of it. Section 4 lists what stays. Section 5 lists the gaps.
+**This is a review and an upgrade, not a new template.** The `docs-features` skill already has a feature spec with goal, scope, IDs, `[security]` tags, open items, and change rules. It has a requirement form and a 10-point quality check (`asd-ste100/references/requirements.md`). It has an optional UX document with screen states and interactions. It has traceability up to `PROJECT.md` and down to QA and SEC cases. The research agrees with most of it. Section 4 lists what stays. Section 5 lists the gaps.
 
 **Related:** the task discussion is parked (`task-spec-template-discussion.md`). Some feature decisions here change task decisions there. Its status line lists the links.
 
@@ -26,9 +26,9 @@ PROJECT.md  ->  feature folder (REQ, UX, QA, SEC)  ->  TASKS map  ->  task files
 
 The same three types of sources as the task discussion:
 
-1. **Agent tool makers and their critics:** GitHub Spec Kit, AWS Kiro, and Birgitta Böckeler's review of both on martinfowler.com.
+1. **Agent tool makers and their critics:** GitHub Spec Kit and AWS Kiro. Also Birgitta Böckeler's review of both on martinfowler.com.
 2. **Measured studies:** requirement ambiguity and code generation, and issue quality for agents.
-3. **Expert practice:** requirements engineering (EARS, INCOSE), agile discovery (Example Mapping, Specification by Example, story mapping), design documents (Google), UI states (Scott Hurff), test design (ISTQB), and threat modeling (Shostack).
+3. **Expert practice:** requirements engineering (EARS, INCOSE), and agile discovery (Example Mapping, Specification by Example, story mapping). Also design documents (Google), UI states (Scott Hurff), test design (ISTQB), and threat modeling (Shostack).
 
 Section 9 has each source. We write our own text. We do not copy.
 
@@ -53,11 +53,11 @@ Section 9 has each source. We write our own text. We do not copy.
 
 | Current rule (in `docs-features`) | Habit it meets |
 | --- | --- |
-| The REQ starts with the goal: an outcome for the user, and why. | F12 |
+| The feature spec starts with the goal: an outcome for the user, and why. | F12 |
 | **Included** and **Not included** lists. | F9, F12 |
 | One "must" in each requirement. The 10-point quality check: singular, testable, unambiguous, complete, consistent, bounded, error behavior, permission. | F1, F3 |
 | The banned vague words ("fast", "etc.", "should"). | F1 |
-| **Open items** with options, a recommendation, and a decision. A REQ with open items stays Draft. | F2 |
+| **Open items** with options, a recommendation, and a decision. A feature spec with open items stays Draft. | F2 |
 | `[security]` tag, and a SEC case for each tagged requirement. | F11 |
 | A UX document with screen states and the four-part interaction (trigger, rules, feedback, loops and modes). | F10 |
 | A `**Goals:**` line up to `PROJECT.md`, and **Covers** lines down from QA and SEC. | F12 (no copies) |
@@ -73,10 +73,10 @@ Section 9 has each source. We write our own text. We do not copy.
 | G4 | Rule 12 keeps examples apart from the requirements. A reader cannot see which example belongs to which rule. | F4 | FS-D04 |
 | G5 | Actors and permissions are spread across requirements and the SEC threat summary. No single list of roles and what each can do. | F11, F12 | FS-D05 |
 | G6 | No section for the data: entities, fields, limits, sensitivity, and the life cycle of a record. | F5 | FS-D06 |
-| G7 | No slices. The order of the work is first decided in the task map, after the REQ is approved. | F6 | FS-D07 |
+| G7 | No slices. The order of the work is first decided in the task map, after the feature spec is approved. | F6 | FS-D07 |
 | G8 | No place for the reason behind a number or a rule. An agent can "fix" a limit that looks wrong. | F8 | FS-D08 |
-| G9 | No home for the feature's technical design (data model, API contract, alternatives) between the REQ and the tasks. Today the task author makes these choices one task at a time. The design check then finds conflicts between tasks. | F7 | FS-D09 |
-| G10 | No cold-reader check on the REQ before approval. Tasks have one, REQs do not. | F2 | FS-D10 |
+| G9 | No home for the feature's technical design (data model, API contract, alternatives) between the feature spec and the tasks. Today the task author makes these choices one task at a time. The design check then finds conflicts between tasks. | F7 | FS-D09 |
+| G10 | No cold-reader check on the feature spec before approval. Tasks have one, feature specs do not. | F2 | FS-D10 |
 | G11 | No signal for a feature that is too large or not ready. | F4, F9 | FS-D11 |
 | G12 | The UX states have no "partial" state and no first-use state. | F10 | FS-D12 |
 | G13 | No feature-level success measure. Spec Kit has one. Do we need it? | F9 | FS-D13 |
@@ -86,7 +86,7 @@ Section 9 has each source. We write our own text. We do not copy.
 | Decision | Already covered | Where |
 | --- | --- | --- |
 | FS-D03 EARS | Partly. One form ("When ... must"), and an "error behavior" check. | `asd-ste100/references/requirements.md` |
-| FS-D04 Examples under rules | No. Rule 12 keeps examples apart. | `req.md` rule 12 |
+| FS-D04 Examples under rules | No. Rule 12 keeps examples apart. | `feature-spec.md` rule 12 |
 | FS-D05 Actors | Partly. Actors are in the SEC threat summary. A "permission" check on each requirement. | SEC template, `requirements.md` |
 | FS-D06 Data | No. The architecture template has no data model. | |
 | FS-D07 Slices | Partly, at the task level only: the first task is the thinnest end-to-end path. | `docs-tasks/references/plan.md` |
@@ -97,9 +97,9 @@ Section 9 has each source. We write our own text. We do not copy.
 | FS-D12 UX states | Partly. Five states, without partial and first use. | UX template |
 | FS-D13 Success measure | Yes. Project goals and quality targets have the measures. | `PROJECT.md` |
 
-## 6. Proposed REQ structure (draft 1)
+## 6. Proposed feature spec structure (draft 1)
 
-**File:** no change. `docs/features/<ID>-<description>/<ID>-REQ.md`.
+**File:** no change. `docs/features/<ID>-<description>/<ID>-FEATURE.md`.
 
 | # | Section | Mark | Contents | Decision |
 | --- | --- | --- | --- | --- |
@@ -175,8 +175,8 @@ We decide these one at a time. Each item has options and a recommendation. Each 
 **Options:**
 A) No new level. The `PROJECT.md` feature map (rank, dependencies, goals) already orders the features. Add an optional **Milestone** column to the feature map when the project uses milestones. A large feature splits into features, as now (more than 15 tasks).
 B) A new folder level `docs/sets/<ID>/` with its own spec, between the project and the features.
-C) A tag only: a **Set:** line in each REQ.
-**Recommendation:** A. A set document has no facts that the feature map and the REQs do not already hold. It is one more file to read and keep in step (Böckeler's review burden). Check mark: milestone names in the map exist in the **Milestones** table (**script**).
+C) A tag only: a **Set:** line in each feature spec.
+**Recommendation:** A. A set document has no facts that the feature map and the feature specs do not already hold. It is one more file to read and keep in step (Böckeler's review burden). Check mark: milestone names in the map exist in the **Milestones** table (**script**).
 **Decision:** A, decided 2026-12-17 by Joe. No feature set level. Optional **Milestone** column in the `PROJECT.md` feature map. A large feature splits into features.
 
 **FS-D02** Where do a bug fix and maintenance work live?
@@ -190,37 +190,37 @@ C) A tag only: a **Set:** line in each REQ.
 | A problem in the live system | An incident record in `docs/incidents/`. It leads to 0 or more defects. | `docs-incidents` |
 | A defect (any source) | Reproduce with a failing test, fix the cause, record each attempt, stop after 2 failed attempts. Security defects never in a public issue. | `defects` |
 | Where defect records go | One tracker for each project, chosen in setup: `docs/defects/` files (default) or GitHub issues. | `setup/interview.md` (`defect_tracker`), project `AGENTS.md` |
-| Maintenance with no behavior change | A REQ that traces to the constraint that it keeps true. | `docs-features/references/req.md` rule 13 |
+| Maintenance with no behavior change | A feature spec that traces to the constraint that it keeps true. | `docs-features/references/feature-spec.md` rule 13 |
 
 **Gaps found in the review:**
 
 1. **Two rules disagree.** `defects/references/records.md` says a defect found and fixed in the same change needs no record. The `qa` agent says to write a record for each failure. A QA failure before the merge is normally fixed in the same change.
-2. **The loop has no limit.** The review stage sends findings back to the developer, but does not say what happens when the fix fails the check again. The `defects` skill stops after 2 failed attempts. The review stage has no such rule.
+2. **The loop has no limit.** The review stage sends findings back to the developer. It does not say what happens when the fix fails the check again. The `defects` skill stops after 2 failed attempts. The review stage has no such rule.
 3. **The QA loop is not written.** The coordinator's order of work says "`qa` and `security` test", then the definition of done. It does not say that a failed case goes back to the developer in the same way as review findings.
 4. **The default tracker.** The owner's view: a bug found after release is a GitHub issue. The setup default is `docs/defects/` files.
 
-**Owner's view (2026-12-17):** a bug found after release is a GitHub issue that is tracked and fixed. A defect found by code review, security review, or QA goes back in a loop to the agent that owns the fix, and then to the reviewer again.
+**Owner's view (2026-12-17):** a bug found after release is a GitHub issue that is tracked and fixed. A defect found by code review, security review, or QA goes back in a loop to the agent that owns the fix. Then it goes to the reviewer again.
 
 **Proposed changes (to decide one at a time):**
 
-- **FS-D02a** Before the merge, a failed QA or SEC case uses the same loop as review findings: the case goes into the task's findings file, the developer fixes it, and the same agent tests again. No defect record when the fix is in the same change. A record only when the change merges without the fix. This fixes gaps 1 and 3.
+- **FS-D02a** Before the merge, a failed QA or SEC case uses the same loop as review findings. The case goes into the task's findings file, the developer fixes it, and the same agent tests again. No defect record when the fix is in the same change. A record only when the change merges without the fix. This fixes gaps 1 and 3.
   **Decision (2026-12-17, Joe), replaces the proposal above:** each defect gets a record, from any source (review, security, QA, or after release). The agent that fixes it reads the record. Defect records live in one place for each project, easy for a person to find. Do not spread them across run folders and directories. Remove the "no record when fixed in the same change" rule. The findings file in `.agents/runs/` stays only as the raw output of a review, and links to the records.
   **Decision (2026-12-17, Joe), where the records live:**
   1. A bug reported after release is a GitHub issue.
   2. Defects found during development go in one file for each feature, in the feature folder: `<feature ID>-DEFECTS.md`, such as `JAMES-004-DEFECTS.md`. Each defect keeps its full history in that file: finding, rejection, repair, and each round. No GitHub issue for a development defect.
-  3. Security defects: a draft GitHub security advisory, with a one-line pointer in the DEFECTS file, when the repository can have one. Otherwise, the Git-ignored `security-defects/` folder (rule 4). This replaces the first idea (the DEFECTS file in a private repository), because a private repository cannot have an advisory and can become public later.
-  4. When the first feature folder is created, the documentation agent checks one time if a private GitHub security advisory can be created. When it cannot, the agent adds this line to the project's `AGENTS.md`: `Security defects: <feature folder>/security-defects/ (Git-ignored)`, and adds `security-defects/` to `.gitignore`. The skills read the `AGENTS.md` line. The agent does not edit the installed skills, because they are locked and an update replaces them. (Decided 2026-12-17, Joe.)
+  3. Security defects: a draft GitHub security advisory, when the repository can have one. The DEFECTS file gets a one-line pointer. Otherwise, the Git-ignored `security-defects/` folder (rule 4). This replaces the first idea: the DEFECTS file in a private repository. A private repository cannot have an advisory, and it can become public later.
+  4. The documentation agent does a check one time, when the first feature folder is created. It finds out if a private GitHub security advisory can be created. When it cannot, the agent adds this line to the project's `AGENTS.md`: `Security defects: <feature folder>/security-defects/ (Git-ignored)`, and adds `security-defects/` to `.gitignore`. The skills read the `AGENTS.md` line. The agent does not edit the installed skills, because they are locked and an update replaces them. (Decided 2026-12-17, Joe.)
 - **FS-D02b** Loop limit. **Closed 2026-12-17 (Joe): not a feature documentation question, and already covered.** With FS-D02a, each defect has a record, so the `defects` skill rule applies: after 2 failed attempts, stop and escalate. The coordinator already sends a task that fails its tests again to the next tier up (`team-workflow/references/coordinator.md` rule 5).
 - **FS-D02c** After release, a defect is always a GitHub issue with the label `defect`. A security defect is a draft GitHub security advisory, never a public issue. `docs/defects/` files stay only for projects with no GitHub. This fixes gap 4. It changes the setup default.
 
 **Original options (before the review):**
 A) **By type of change.**
-   - New or changed behavior: a feature (a new REQ, or new requirements in an existing REQ).
-   - A defect (the code does not do what an Approved requirement says): a defect record, and a `bugfix` task in the folder of the feature that owns the broken requirement. No REQ change.
-   - Maintenance with no behavior change (an upgrade, a refactor): a feature REQ that traces to the constraint it keeps true, as now. Its requirements are the facts that must stay true.
-B) Each change is a feature with a REQ, also a one-line fix.
+   - New or changed behavior: a feature (a new feature spec, or new requirements in an existing feature spec).
+   - A defect, when the code does not do what an Approved requirement says: a defect record. Also a `bugfix` task in the folder of the feature that owns the broken requirement. No feature spec change.
+   - Maintenance with no behavior change, such as an upgrade or a refactor: a feature spec, as now. It traces to the constraint it keeps true. Its requirements are the facts that must stay true.
+B) Each change is a feature with a feature spec, also a one-line fix.
 C) Defects and maintenance live outside `docs/features/`.
-**Recommendation:** A. A defect does not change the "what", so it needs no REQ change. It still needs a test and a link to the requirement that it breaks. Check marks: a `bugfix` task names a defect ID and a requirement ID (**script**).
+**Recommendation:** A. A defect does not change the "what", so it needs no feature spec change. It still needs a test and a link to the requirement that it breaks. Check marks: a `bugfix` task names a defect ID and a requirement ID (**script**).
 **Decision:** Decided 2026-12-17 by Joe. See FS-D02a, FS-D02b, and FS-D02c above. This also answers task decision TS-D04.
 
 **FS-D03** Do we use the five EARS patterns for requirements?
@@ -257,7 +257,7 @@ C) Require examples for each requirement.
 
 **Context:** G5, F11. Permissions are in single requirements. The SEC threat summary also lists actors. That is two homes.
 **Options:**
-A) An **Actors** table in the REQ: role, what it can do, and what it must not do. Role names come from the roles that the project already has. A new role is an open item for the owner. The SEC threat summary links to this table, and does not copy it.
+A) An **Actors** table in the feature spec: role, what it can do, and what it must not do. Role names come from the roles that the project already has. A new role is an open item for the owner. The SEC threat summary links to this table, and does not copy it.
 B) No change.
 **Recommendation:** A. The "must not" column gives security and QA their denied-user cases directly. Each permission requirement uses a role name from the table. Check marks: table present, or "None." for a feature with no users (**script**), each role in a `[security]` requirement is in the table (**script**).
 **Decision:** A, decided 2026-12-17 by Claude (delegated). One home for roles; gives QA and security their denied-user cases.
@@ -266,21 +266,21 @@ B) No change.
 
 **Context:** G6, F5. Data-layer errors were the top cause of logic errors in the backend study.
 **Options:**
-A) A **Data** section: for each entity that the feature creates or changes, a field table (field, type, required, limits, sensitivity), and a state table when the record has a life cycle (state, event, next state, who can do it). "None." when the feature stores nothing.
+A) A **Data** section. For each entity that the feature creates or changes, it has a field table: field, type, required, limits, and sensitivity. A record can have a life cycle. Then it also has a state table: state, event, next state, and who can do it. "None." when the feature stores nothing.
 B) Put the data model in the design document only (FS-D09).
 C) No change.
 **Recommendation:** A, at the "what" level: fields and rules, not table indexes or column types of one database. The design document (FS-D09) adds the "how" when it exists. The sensitivity column (Public, Internal, Personal, Secret) feeds the SEC document and the task **Controls** (TS-D03). The state table lets QA write state-transition cases. Check marks: sensitivity value from the closed list (**script**), each state in a requirement is in the state table (**script**), fields are complete (**reviewer**).
 **Decision:** A, decided 2026-12-17 by Claude (delegated). Data-layer errors are the top cause of logic errors in the measured study.
 
-**FS-D07** Do we add **Slices** to the REQ?
+**FS-D07** Do we add **Slices** to the feature spec?
 
 **Context:** G7, F6. Today the task map first decides the build order.
 **Options:**
 A) A **Slices** section: a numbered list of results in build order. Slice 1 is the walking skeleton. Each slice names its requirement IDs and can be tested alone. The task map then splits each slice into tasks.
 B) User stories with priorities (P1, P2), as in Spec Kit.
 C) No change. The task map decides.
-**Recommendation:** A. The owner approves the order of value with the REQ, before the tasks. A slice is a natural place to stop when time runs out. It is shorter than a set of user stories. Check marks: each requirement is in one slice (**script**), each task in the task map names its slice (**script**).
-**Decision:** A, decided 2026-12-17 by Claude (delegated). The owner approves the order of value with the REQ.
+**Recommendation:** A. The owner approves the order of value with the feature spec, before the tasks. A slice is a natural place to stop when time runs out. It is shorter than a set of user stories. Check marks: each requirement is in one slice (**script**), each task in the task map names its slice (**script**).
+**Decision:** A, decided 2026-12-17 by Claude (delegated). The owner approves the order of value with the feature spec.
 
 **FS-D08** Do we add a **Why:** line to requirements?
 
@@ -305,14 +305,14 @@ A) An optional `<ID>-DESIGN.md`. It is required when one of these is true:
    Contents: context, approach, data model, contracts (routes, payloads, errors), alternatives considered, cross-cutting concerns (security, privacy, performance, logging), and rollout or migration. A `t3` model writes it. The owner approves it when it has a choice that is hard to change. Such a choice also gets a decision record (ADR), as PS-D14 says.
 B) No design document. The design stays in the task files and the ADRs.
 C) A required design document for each feature.
-**Recommendation:** A. The tasks then tag their choices `[src: JAMES-004-DESIGN]` in place of `new`. The task design check finds fewer conflicts, because the contract is decided once. Required for each feature (C) is the overkill that Böckeler warns about. Check marks: the triggers (**script** can find schema files and routes in the task **Changes** lists, and warns when no DESIGN exists), alternatives section not empty (**script**), the design is sound (**reviewer**, `t3`).
+**Recommendation:** A. The tasks then tag their choices `[src: JAMES-004-DESIGN]` in place of `new`. The task design check finds fewer conflicts, because the contract is decided once. Required for each feature (C) is the overkill that Böckeler warns about. Check marks: the triggers (**script**), alternatives section not empty (**script**), and the design is sound (**reviewer**, `t3`). For the triggers, the script can find schema files and routes in the task **Changes** lists, and warns when no DESIGN exists.
 **Decision:** A, decided 2026-12-17 by Joe.
 
-**FS-D10** Do we add a clarity check before a REQ is Approved?
+**FS-D10** Do we add a clarity check before a feature spec is Approved?
 
-**Context:** G10, F1, F2. Tasks have a cold-reader ready check. REQs do not.
+**Context:** G10, F1, F2. Tasks have a cold-reader ready check. feature specs do not.
 **Options:**
-A) Before a REQ moves to Approved, a separate agent (not the author) reads the REQ, the UX document, and the `PROJECT.md` items that it names. It writes each question that it must ask before it can plan tasks. It uses a fixed list of areas: scope, actors, data and states, each requirement's error behavior, limits, screen text, integrations, terms, and examples that add rules. Each question becomes an open item. The owner answers.
+A) A separate agent, not the author, reads the feature spec before it moves to Approved. It also reads the UX document and the `PROJECT.md` items that the feature spec names. It writes each question that it must ask before it can plan tasks. It uses a fixed list of areas: scope, actors, data and states, and each requirement's error behavior. The other areas are limits, screen text, integrations, terms, and examples that add rules. Each question becomes an open item. The owner answers.
 B) The owner's review only.
 C) A full agent review of all the feature documents.
 **Recommendation:** A, one time for each approval, on a `t2` model. On a later change, the check reads only the changed requirements. This is the cheapest place to find a gap: before any task file or code exists. Check marks: the `**Clarity check:**` line has a reader and a date before Approved (**script**), the questions (**reviewer**).
@@ -332,7 +332,7 @@ C) No signals.
 
 **Context:** G12, F10.
 **Options:**
-A) Add **Partial** (some data, less than the screen is made for, such as 1 row in a chart) and **First use** (the user has never used the feature) to the states table. "Not applicable." is a valid answer for each state.
+A) Add **Partial** and **First use** to the states table. Partial means some data, less than the screen is made for, such as 1 row in a chart. First use means the user has never used the feature. "Not applicable." is a valid answer for each state.
 B) No change.
 **Recommendation:** A. It costs two table rows. A missing state is a common "awkward UI" defect. Check mark: each state row present (**script**).
 **Decision:** A, decided 2026-12-17 by Claude (delegated).
@@ -342,11 +342,11 @@ B) No change.
 **Context:** G13. Spec Kit has numbered, measurable success criteria for each feature.
 **Options:**
 A) No new section. A measurable outcome is a project goal measure (`G`), a project quality target (`N`), or a requirement with a number. The feature names them on its **Goals:** line and in its requirements.
-B) A **Success measures** section in each REQ.
+B) A **Success measures** section in each feature spec.
 **Recommendation:** A. Each measure has one home (H9). A feature measure that is not a requirement cannot be tested in the feature. If it can be tested, it is a requirement.
 **Decision:** A, decided 2026-12-17 by Claude (delegated). No feature success section.
 
-**FS-D14** A digest and the open items at the top of the REQ. **Owner proposal, 2026-12-17.**
+**FS-D14** A digest and the open items at the top of the feature spec. **Owner proposal, 2026-12-17.**
 
 1. Below the header and the goal, above the scope: **Digest and open items**.
 2. **Digest:** a very short summary of the requirements, for people. Plain words, 3 to 8 lines.
@@ -355,26 +355,26 @@ B) A **Success measures** section in each REQ.
 
 **Decision:** Approved 2026-12-17 by Joe, with rule 4 (Claude's addition, to stop the digest and the requirements from drifting apart).
 
-**FS-D15** A **Related** section at the end of the REQ. **Owner proposal, 2026-12-17.**
+**FS-D15** A **Related** section at the end of the feature spec. **Owner proposal, 2026-12-17.**
 
-1. The last section of the REQ. One row for each related document: the file path, and one sentence on how it is related.
+1. The last section of the feature spec. One row for each related document: the file path, and one sentence on how it is related.
 2. It replaces the **Dependencies** section, with a **Type** column: `Depends on`, `Related`, `Decision`, or `Design`. One list, not two.
 3. The clarity check reads it, so it does not ask a question that a related document answers.
 4. The section starts with this line: "References only. These are not work for this feature."
-5. Task files do not have this section. A task keeps only its link to the REQ and its **Depends on** line.
+5. Task files do not have this section. A task keeps only its link to the feature spec and its **Depends on** line.
 
 **Decision:** Approved 2026-12-17 by Joe, with rule 2 (Claude's addition: merge with **Dependencies**).
 
 ## 8. Notes for the skills (to move later)
 
-**Writing rules (first ideas, for `docs-features/references/req.md`):**
+**Writing rules (first ideas, for `docs-features/references/feature-spec.md`):**
 
 1. Use the five requirement patterns (FS-D03).
 2. Put key examples under their requirement. An example never adds a rule (FS-D04).
 3. Use the role names from the **Actors** table, and the field names from the **Data** table, in each requirement. Never use a synonym.
 4. Give each "Not included" item a reason.
-5. Use the terms from the `PROJECT.md` glossary. Add a new term to the glossary, not to the REQ.
-6. Write the "what" in the REQ. Write the "how" in the DESIGN document (FS-D09).
+5. Use the terms from the `PROJECT.md` glossary. Add a new term to the glossary, not to the feature spec.
+6. Write the "what" in the feature spec. Write the "how" in the DESIGN document (FS-D09).
 
 **Review checks to add (first ideas):**
 
@@ -447,20 +447,20 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | 2026-12-17 | FS-D03, FS-D04 to FS-D08, FS-D11 to FS-D13: decided by Claude, owner delegated the technical choices. | Joe |
 | 2026-12-17 | FS-D09: optional feature design document with fixed triggers. | Joe |
 | 2026-12-17 | FS-D10: clarity check before approval. FS-D14: digest and open items at the top. FS-D15: Related section at the end, replaces Dependencies. | Joe |
-| 2026-12-17 | FS-D02c: post-release bugs are GitHub issues; development defects go in `<feature ID>-DEFECTS.md` with the full history; security defects in a private advisory when the repository is public. | Joe |
+| 2026-12-17 | FS-D02c: post-release bugs are GitHub issues; development defects go in `<feature ID>-DEFECTS.md` with the full history. Security defects go in a private advisory when the repository is public. | Joe |
 
 ## 11. Where each decision went (2026-12-17)
 
 | Decision | Location |
 | --- | --- |
-| REQ template (FS-D03 to FS-D08, FS-D14, FS-D15) | `framework/skills/docs-features/assets/REQ-template.md` |
-| REQ rules | `framework/skills/docs-features/references/req.md` |
+| feature spec template (FS-D03 to FS-D08, FS-D14, FS-D15) | `framework/skills/docs-features/assets/FEATURE-template.md` |
+| feature spec rules | `framework/skills/docs-features/references/feature-spec.md` |
 | FS-D03 five forms | `framework/skills/asd-ste100/references/requirements.md` |
-| FS-D09 design document | `docs-features/references/design.md`, `assets/DESIGN-template.md`, `docs-project` `SKILL.md` rule 3, `team-workflow/references/coordinator.md` step 2, `docs-tasks` source tag `JAMES-004-DESIGN` |
+| FS-D09 design document | `docs-features/references/design.md`, `assets/DESIGN-template.md`, `docs-project` `SKILL.md` rule 3, `team-workflow/references/coordinator.md` step 2, `docs-tasks` source tag `JAMES-004-DESIGN`. `design.md` rule 7: who approves. Rule 8: only an Approved design is a source; `check_tasks.py` counts a choice from a Draft design as `new`. |
 | FS-D10 clarity check | `docs-features/references/clarity.md`, `**Clarity check:**` line, coordinator step 1 |
 | FS-D12 UX states | `docs-features/assets/UX-template.md`, `references/ux.md` rule 4 |
 | FS-D01 milestone column | `docs-features/assets/PROJECT-template.md`, `references/project.md` feature map rule 6 |
-| FS-D02 defects | `defects` `SKILL.md` "Records", `references/records.md`, `assets/DEFECTS-template.md`; `team-workflow` review stage steps 3, 6, 7; coordinator step 6; `qa` and `security` agents; `AGENTS-template.md` defect lines; `setup/interview.md`, `install.py`, `answers-template.json` (default `github` for bugs after release); `WORKING-WITH-AGENTS.md`; `definition-of-done` records table; hook path group `records` |
+| FS-D02 defects | `defects` `SKILL.md` "Records", `references/records.md`, and `assets/DEFECTS-template.md`. `team-workflow` review stage steps 3, 6, 7, and coordinator step 6. The `qa` and `security` agents, and the `AGENTS-template.md` defect lines. `setup/interview.md`, `install.py`, and `answers-template.json` (default `github` for bugs after release). `WORKING-WITH-AGENTS.md`, and the `definition-of-done` records table. Hook path group `records`: QA and security can both write security defect records. A security defect never goes in the DEFECTS file: `team-workflow` step 3, coordinator step 6, `qa` agent rule 4, `DEFECTS-template.md`, `AGENTS-template.md`, `WORKING-WITH-AGENTS.md`. |
 | Checkers | `check_feature_docs.py`, `check_project_spec.py` (milestones), `check_tasks.py` (DESIGN source). Tests: `maintenance/tests/framework/test_check_feature_docs.py`, `test_install.py` |
 | Sources | `maintenance/REFERENCES.md`, "Feature spec" |
 

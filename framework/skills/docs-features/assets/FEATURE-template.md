@@ -1,4 +1,4 @@
-# PROJ-000-REQ: Feature name
+# PROJ-000-FEATURE: Feature name
 
 [One sentence: what this feature does, and for whom.]
 
@@ -8,7 +8,7 @@
 **Sources:** Links to the tickets, messages, or notes that this feature comes from.
 **Goals:** PROJ-G01
 
-Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-REQ.md` in the feature folder. Delete this line.
+Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-FEATURE.md` in the feature folder. Delete this line.
 
 ## Goal
 
@@ -18,7 +18,7 @@ State the outcome for the user, and why it matters. Use one to three sentences.
 
 **Digest:** A summary for people, in 3 to 8 short lines. The requirements below control when the two do not agree.
 
-**PROJ-000-O01** The question that must be answered before the REQ can be Approved.
+**PROJ-000-O01** The question that must be answered before the feature spec can be Approved.
 
 **Source:** Author, or Clarity check
 **Options:** A) First option. B) Second option. C) Third option.
@@ -83,4 +83,4 @@ References only. These are not work for this feature.
 
 | Document | Type | Relation |
 | --- | --- | --- |
-| [PROJ-001-REQ](../PROJ-001-short-name/PROJ-001-REQ.md) | Depends on | One sentence: how it is related. |
+| [PROJ-001-FEATURE](../PROJ-001-short-name/PROJ-001-FEATURE.md) | Depends on | One sentence: how it is related. |

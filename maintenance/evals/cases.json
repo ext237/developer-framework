@@ -8,7 +8,7 @@
             "covers": ["framework/skills/docs-tasks/"]
         },
         {
-            "id": "T02-write-req",
+            "id": "T02-write-feature-spec",
             "prompt": "Write a requirements document for a new feature: export the task list as a CSV file.",
             "expect": ["docs-features"],
             "covers": ["framework/skills/docs-features/"]

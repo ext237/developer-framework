@@ -107,7 +107,7 @@ RESULTS = Path(os.environ.get("EVALS_RESULTS") or ROOT / "maintenance" / "evals"
 LAST_RUN = Path(os.environ.get("EVALS_LAST_RUN") or ROOT / "maintenance" / "evals" / "last-run")
 TEMP_PREFIX = "framework-evals-"
 # A read of a skill file counts as a load: SKILL.md, a reference, or an asset. Examples:
-#   cat .agents/skills/defects/SKILL.md      cat .agents/skills/docs-features/{references/req.md,assets/x.md}
+#   cat .agents/skills/defects/SKILL.md      cat .agents/skills/docs-features/{references/feature-spec.md,assets/x.md}
 SKILL_PATH = re.compile(r"skills/([a-z0-9-]+)/(?:SKILL\.md|references/|assets/|\{)")
 # A shell command can read several skills at once: cat .agents/skills/{docs-tasks,defects}/SKILL.md
 SKILL_GROUP = re.compile(r"skills/\{([a-z0-9,-]+)\}/SKILL\.md")

@@ -3,7 +3,7 @@
 [One sentence: the result of this task.]
 
 **Status:** Draft
-**Feature:** [PROJ-000-REQ.md](../PROJ-000-REQ.md)
+**Feature:** [PROJ-000-FEATURE.md](../PROJ-000-FEATURE.md)
 **Covers:** PROJ-000-R01
 **Automates:** PROJ-000-Q01
 **Depends on:** None
@@ -19,7 +19,7 @@ What works after this task that did not work before. One or two sentences.
 
 ## Requirements
 
-**PROJ-000-R01** The full requirement text, copied from the REQ.
+**PROJ-000-R01** The full requirement text, copied from the feature spec.
 
 ## Current state
 
