@@ -40,6 +40,11 @@ Flags: the report flags each run that can use too much of the usage limits.
 - A main session on a t3 or t4 model. Use t2 for the main session, except for a REQ or a task map.
 - A t4 run with no task ID. t4 is only for a task.
 
+Time: start is the date and time when the run started, in UTC (ISO 8601, such as 2026-12-16T21:12:00Z).
+duration_ms is the time from the first to the last line of the run, in milliseconds. It includes the time
+that the run waits for a person. A log line from before this field has no duration, and its start is the
+time of its stop. An activity file with the old "time" column gets the new "start" column at the next export.
+
 Tokens: input and cache_write are new input. cache_read is input from the prompt cache, at a
 lower cost. output is the text that the model wrote. The report does not give a cost in money.
 
@@ -51,6 +56,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 import csv
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -66,13 +72,33 @@ TIER_SUFFIX = re.compile(r"-(t\d+)$")
 CODEX_SESSIONS = Path.home() / ".codex" / "sessions"
 CLAUDE_SESSIONS = Path.home() / ".claude" / "projects"
 HIGH_TIERS = ("t3", "t4")
-CSV_FIELDS = ("time", "feature", "task", "runtime", "agent", "tier", "model", "input", "cache_write", "cache_read",
+CSV_FIELDS = ("start", "duration_ms", "feature", "task", "runtime", "agent", "tier", "model", "input", "cache_write", "cache_read",
               "output", "total", "result", "flags", "session", "agent_id")
 DEFAULT_ACTIVITY = "agent-logs/activity.csv"
 RUNS_FOLDER = ".agents/runs"
 CLEAN_TASKS = 3  # The clean tasks in a row that end the probation of a model.
 SERIOUS = re.compile(r"^\|[^|]*\|[^|]*\|\s*(Blocking|Major)\s*\|", re.M)  # A Blocking or Major row in findings.md.
 RESULT_LINE = re.compile(r"^\*\*Result:\*\*\s*(.+?)\s*$", re.M)
+
+
+# Return the start of a run. A log line from before the start field has only "time": the time of its stop.
+def run_start(record: dict) -> str:
+    return str(record.get("start") or record.get("time") or "")
+
+
+# Return the first timestamp in UTC and the milliseconds from the first to the last timestamp, or ("", None).
+def run_times(stamps: list[str]) -> tuple[str, int | None]:
+    moments = []
+    for stamp in stamps:
+        try:
+            moment = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        moments.append(moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc))
+    if not moments:
+        return "", None
+    first, last = min(moments), max(moments)
+    return first.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), round((last - first).total_seconds() * 1000)
 
 
 # Read the log. Keep the last line of each run: one run is one session and one agent ID.
@@ -84,23 +110,27 @@ def read_runs(log: Path, since: str) -> list[dict]:
             record = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if not isinstance(record, dict) or str(record.get("time", "")) < since:
+        if not isinstance(record, dict) or run_start(record) < since:
             continue
+        record["start"] = run_start(record)
         runs[(str(record.get("session", "")), str(record.get("agent_id", "")))] = record
     return list(runs.values())
 
 
 # Read one Codex session file: the first session_meta, the model, the last token total, and the task IDs.
-def parse_codex_file(path: Path) -> tuple[dict, str, dict, list[str]]:
-    """A subagent file also holds a copy of the parent history, so the first session_meta describes the file."""
+def parse_codex_file(path: Path) -> tuple[dict, str, dict, list[str], list[str]]:
+    """A subagent file also holds a copy of the parent history, so the first session_meta describes the file.
+    The last value is the timestamp of each line, for the start and the duration."""
     meta: dict = {}
-    model, total, tasks = "unknown", {}, []
+    model, total, tasks, stamps = "unknown", {}, [], []
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
             entry = json.loads(line)
         except json.JSONDecodeError:
             continue
         payload, kind = entry.get("payload") or {}, entry.get("type")
+        if entry.get("timestamp"):
+            stamps.append(str(entry["timestamp"]))
         if kind == "session_meta" and not meta:
             meta = payload
         elif kind == "turn_context" and payload.get("model"):
@@ -109,7 +139,7 @@ def parse_codex_file(path: Path) -> tuple[dict, str, dict, list[str]]:
             total = payload["info"].get("total_token_usage") or {}
         elif kind == "response_item" and payload.get("role") == "user":
             tasks += TASK_ID.findall(json.dumps(payload.get("content")))
-    return meta, model, total, tasks
+    return meta, model, total, tasks, stamps
 
 
 # Change a Codex token total to the fields of the usage log. Codex counts the cached tokens in its input.
@@ -156,13 +186,14 @@ def in_project(meta: dict, folders: list[Path], origin: str) -> bool:
 # Read one Codex session file. Return a run in the format of the usage log, or None for another project.
 def codex_run(path: Path, folders: list[Path], origin: str, roles: dict) -> dict | None:
     """The task ID is the last one in the user messages, because the handoff comes after the copied history."""
-    meta, model, total, tasks = parse_codex_file(path)
+    meta, model, total, tasks, stamps = parse_codex_file(path)
     if not total or not in_project(meta, folders, origin):
         return None
     agent = str(meta.get("agent_role") or "main")
     suffix = TIER_SUFFIX.search(agent)
     tier = suffix.group(1) if suffix else ("" if agent == "main" else str(roles.get(agent, {}).get("tier", "")))
-    return {"time": str(meta.get("timestamp", "")), "session": str(meta.get("id", path.stem)), "agent_id": "",
+    start, duration_ms = run_times([str(meta.get("timestamp", "")), *stamps] if meta.get("timestamp") else stamps)
+    return {"start": start, "duration_ms": duration_ms, "session": str(meta.get("id", path.stem)), "agent_id": "",
             "agent": agent, "runtime": "codex", "task": tasks[-1] if tasks else "", "tier": tier,
             "models": {model: codex_usage(total)}}
 
@@ -181,7 +212,7 @@ def read_codex_runs(folder: Path, root: Path, since: str) -> list[dict]:
         if since and day < since[:10]:
             continue
         run = codex_run(path, folders, origin, roles)
-        if run and run["time"] >= since:
+        if run and run["start"] >= since:
             runs.append(run)
     return runs
 
@@ -224,11 +255,11 @@ def worktree_run(path: Path, tasks: dict[str, str]) -> dict | None:
     models = claude_usage(entries)
     if not models:
         return None
-    time = next((str(entry["timestamp"]) for entry in entries if entry.get("timestamp")), "")
+    start, duration_ms = run_times([str(entry["timestamp"]) for entry in entries if entry.get("timestamp")])
     prompt = next((json.dumps((entry.get("message") or {}).get("content")) for entry in entries if entry.get("type") == "user"), "")
     task = TASK_ID.search(prompt)
     task_id = task.group(0) if task else ""
-    return {"time": time, "session": path.stem, "agent_id": "", "agent": "worktree", "runtime": "claude",
+    return {"start": start, "duration_ms": duration_ms, "session": path.stem, "agent_id": "", "agent": "worktree", "runtime": "claude",
             "task": task_id, "tier": tasks.get(task_id, ""), "models": models}
 
 
@@ -243,7 +274,7 @@ def read_worktree_runs(folder: Path, root: Path, since: str, logged: set[str]) -
     for name in sorted(names):
         for path in sorted((folder / name).glob("*.jsonl")):
             run = None if path.stem in logged else worktree_run(path, tasks)
-            if run and run["time"] >= since:
+            if run and run["start"] >= since:
                 runs.append(run)
     return runs
 
@@ -356,7 +387,8 @@ def csv_rows(record: dict) -> list[dict]:
     feature = re.sub(r"-T\d+$", "", task)
     rows = []
     for model, usage in (record.get("models") or {}).items():
-        row = {"time": record.get("time", ""), "feature": feature, "task": task, "runtime": record.get("runtime", ""),
+        duration = record.get("duration_ms")
+        row = {"start": run_start(record), "duration_ms": "" if duration is None else int(duration), "feature": feature, "task": task, "runtime": record.get("runtime", ""),
                "agent": record.get("agent", ""), "tier": record.get("tier", ""), "model": model,
                "result": record.get("result", ""), "flags": "; ".join(record.get("flags", [])), "session": record.get("session", ""),
                "agent_id": record.get("agent_id", "")}
@@ -375,6 +407,9 @@ def export_csv(runs: list[dict], path: Path) -> tuple[int, int]:
     if path.is_file():
         with path.open(newline="", encoding="utf-8") as file:
             rows = {key(row): row for row in csv.DictReader(file)}
+        for row in rows.values():  # A file from before the start column has "time". Keep its value as the start.
+            row.setdefault("start", row.pop("time", ""))
+            row.setdefault("duration_ms", "")
     before = len(rows)
     for record in runs:
         for row in csv_rows(record):
@@ -385,7 +420,7 @@ def export_csv(runs: list[dict], path: Path) -> tuple[int, int]:
     with path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=CSV_FIELDS, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(sorted(rows.values(), key=lambda row: str(row.get("time", ""))))
+        writer.writerows(sorted(rows.values(), key=lambda row: str(row.get("start", ""))))
     return len(rows), len(rows) - before
 
 
@@ -410,7 +445,7 @@ def probation(root: Path, activity: Path) -> list[str]:
                 and row.get("model") not in ("", "unknown")]
     lines = []
     for tier in sorted({row["tier"] for row in rows}):
-        tier_rows = sorted((row for row in rows if row["tier"] == tier), key=lambda row: row["time"])
+        tier_rows = sorted((row for row in rows if row["tier"] == tier), key=run_start)
         model = tier_rows[-1]["model"]
 
         # The tasks of this model at this tier, in the order of their last run.
@@ -418,7 +453,7 @@ def probation(root: Path, activity: Path) -> list[str]:
         done: set[str] = set()
         for row in tier_rows:
             if row["model"] == model:
-                last[row["task"]] = row["time"]
+                last[row["task"]] = run_start(row)
                 if row.get("result") == "Done":
                     done.add(row["task"])
         streak, trusted, failed = 0, False, ""
