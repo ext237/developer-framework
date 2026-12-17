@@ -2,7 +2,7 @@
 
 Working notes for the project-level spec template. This folder is temporary. When the decisions are final, we move each result to its permanent location (a skill, a template, a reference, or `REFERENCES.md`) and then delete this file.
 
-**Status:** Draft. Open for discussion.
+**Status:** All decisions made (2026-12-16). Waiting for the other template discussions, then the move to the permanent locations.
 **Started:** 2026-12-16
 **Owner:** Joe Lippeatt
 
@@ -213,19 +213,25 @@ Why: a client can confirm the scope in the same text that the agents build from.
 
 **Options:** A) The same template. The Core sections can be one line each. B) A separate "lite" template. C) No project spec for small work.
 **Recommendation:** A. One template is easier to teach and to check. A small project writes short sections. "None." is a valid answer for Non-goals, Risks, and Assumptions only when the author has thought about it.
-**Decision:** Open.
+**Decision:** A, decided 2026-12-16 by Joe. No difference between project sizes. The framework does not define "small" or "large", so no rule depends on size. Each project has goals that a test can check. One template and one set of checker rules apply to all projects. A small project writes short sections.
 
 **PS-D11** Is the pre-mortem required?
 
 **Options:** A) Required before the spec is Approved. B) Optional. C) Required only for projects over a budget limit.
 **Recommendation:** A. It takes 15 to 30 minutes. An agent can do a first pass, and the owner adds to it. For a small project the result can be 3 lines.
-**Decision:** Open.
+**Decision:** A, decided 2026-12-16 by Joe. Required for each project (PS-D10: no size rules). The rules:
+
+1. The agent does the first pass when it writes the draft. It imagines that the project failed one year from now, and it lists the reasons that the sources suggest.
+2. Each reason becomes a risk with the fields `**Type:**`, `**Owner:**`, and `**Plan:**` (PS-D15).
+3. The owner adds risks during the review of the open items. The owner knows facts that no document states.
+4. The Risks section has a `**Pre-mortem:** YYYY-MM-DD` line. The script blocks the Approved status without it. The script cannot check the quality of the pre-mortem. The line shows that it was done.
+5. "None." is a valid answer for Risks only when the `**Pre-mortem:**` line has a date. Then "None." means "we looked and found no risk".
 
 **PS-D12** Does this replace the Spec Kit "constitution" idea?
 
 **Options:** A) No constitution file. Project-wide rules stay in `AGENTS.md` and the skills. The project spec holds goals and constraints, not coding rules. B) Add a constitution section to the project spec.
 **Recommendation:** A. The framework's `AGENTS.md` and skills already do the job of a constitution. A second home for rules breaks H9.
-**Decision:** Open.
+**Decision:** A, decided 2026-12-16 by Joe. No constitution file. Each type of rule already has one home: agent work rules in the project's `AGENTS.md` and the skills, technical choices in ADRs and `architecture.md` (PS-D14), interface rules in `patterns.md` and the project UI spec (issue #56), and goals, non-goals, and constraints in `PROJECT.md`. New rule: `PROJECT.md` never contains a rule about how to write code or how agents work. When the agent finds such a rule in an intake document (for example, a client says "each feature must have unit tests"), it proposes a change to the correct document. The owner approves the change.
 
 **PS-D13** When must the project spec be reviewed?
 
@@ -364,4 +370,7 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | 2026-12-16 | PS-D13: review when a feature changes to Done or scope changes; `Last review` date; checker warning. | Joe |
 | 2026-12-16 | Logging: the usage log and `activity.csv` get `start` (ISO 8601 date and time, UTC) and `duration_ms`. Done on branch `usage-log-start-duration`, not in this discussion. | Joe |
 | 2026-12-16 | PS-D09: the non-technical sections are readable by a person who does not write code; the script flags code text there; sharing is the owner's choice. | Joe |
+| 2026-12-16 | PS-D10: no difference between project sizes; one template and one set of rules. | Joe |
+| 2026-12-16 | PS-D11: the pre-mortem is required; the agent does the first pass; a `Pre-mortem` date line blocks approval when missing. | Joe |
+| 2026-12-16 | PS-D12: no constitution file; coding and agent rules found in intake documents go to their own documents as proposed changes. | Joe |
 | 2026-12-16 | PS-D08: intake folder `docs/intake/`; questions only about conflicts; gaps become open items; `(proposed)` marker; the same workflow for existing code. | Joe |
