@@ -3,6 +3,14 @@
 This file gives the WordPress APIs for the security rules in the `php` skill's `references/security.md`. Apply both.
 Also treat as untrusted: REST parameters, shortcode attributes, block attributes, and stored options and meta at output (other plugins can change them).
 
+## Before development
+
+1. For each operation, list who can run it and which records and fields they can read or change.
+2. Define the required inputs, allowed values, limits, and expected error messages.
+3. For updates, define whether a missing, blank, or invalid field keeps the value, clears it, or rejects the request.
+4. For a failed or repeated request, state which records must stay the same. Include notifications, scheduled jobs, and external calls.
+5. Tag requirements for permissions, input, personal data, files, secrets, or external services with `[security]` in the feature spec.
+
 ## Authorization and request integrity
 
 1. Check `current_user_can()` before each privileged read, write, and admin screen.
@@ -10,7 +18,7 @@ Also treat as untrusted: REST parameters, shortcode attributes, block attributes
 3. Use meta capabilities, such as `edit_post` with the post ID, for object-level checks.
 4. Do not use `is_admin()` as a permission check. It only identifies an admin screen request.
 5. Verify a nonce for each state-changing form, admin-post, and AJAX request with `check_admin_referer()`, `check_ajax_referer()`, or `wp_verify_nonce()`.
-6. Do not use a nonce as authorization. Always check the capability too.
+6. Do not use a nonce as authorization. Always check the capability too. Enforce repeat submission rules on the server.
 7. Give each REST route a `permission_callback`. Use `'__return_true'` only for public read routes, with a comment that says why it is public.
 8. Send the `wp_rest` nonce in the `X-WP-Nonce` header for cookie-authenticated REST requests.
 9. Prefer REST routes to `admin-ajax.php` for new endpoints.
@@ -22,6 +30,7 @@ Also treat as untrusted: REST parameters, shortcode attributes, block attributes
 2. Sanitize each value for its type: `sanitize_text_field()`, `sanitize_textarea_field()`, `sanitize_email()`, `sanitize_key()`, `absint()`.
 3. Use `esc_url_raw()` for stored URLs and `wp_kses_post()` for stored HTML.
 4. Give `register_setting()`, `register_meta()`, and REST arguments a sanitize callback.
+5. Validate type, allowed values, format, and limits before using the input. Reject values that fail validation before any write or external call.
 
 ## Output
 
@@ -41,6 +50,14 @@ Also treat as untrusted: REST parameters, shortcode attributes, block attributes
 6. Use the WordPress HTTP API for remote requests, not cURL.
 7. Use `wp_safe_remote_get()` or `wp_safe_remote_post()` when a user supplies the URL.
 8. Use `wp_safe_redirect()` followed by `exit` for redirects.
+
+## Uploads
+
+1. Define the file types, maximum size, and who can upload and read each file.
+2. Enforce the file type and size on the server. Check the file with WordPress upload validation.
+3. Store uploads where the web server cannot execute them as code.
+4. Store private files outside public access. Check the user's permission each time a private file is served.
+5. If an upload fails, remove incomplete files and records. Keep unrelated records intact.
 
 ## Prohibited
 
@@ -66,3 +83,12 @@ Run the `php` skill's security review checks, plus:
 - Each superglobal input is unslashed before sanitizing.
 - Output uses `esc_*()` or `wp_kses*()`, not sanitizing functions.
 - Each SQL statement with a variable uses `$wpdb->prepare()`.
+- Each protected read or write checks access to the specific record when access depends on the record.
+- Each input meets its validation rules before the operation can change data or call an external service.
+- Each upload enforces its type, size, storage, and access rules.
+
+## Sources
+
+- [WordPress data validation](https://developer.wordpress.org/apis/security/data-validation/)
+- [WordPress nonces](https://developer.wordpress.org/apis/security/nonces/)
+- [WordPress REST API permissions](https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-custom-endpoints/#permissions-callback)

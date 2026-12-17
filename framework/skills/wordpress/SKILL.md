@@ -32,11 +32,18 @@ Features that must survive a theme switch belong in a plugin, not a theme: post 
 3. Authorize with `current_user_can()` and a capability, not a role name.
 4. Use a WordPress nonce as the CSRF token on every state-changing request, plus the capability check.
 5. Give every REST route a `permission_callback`.
-6. Apply `wp_unslash()` then a WordPress `sanitize_*()` function to input. Escape output with `esc_*()` or `wp_kses*()`.
+6. Remove WordPress-added slashes from superglobal input with `wp_unslash()`. Validate and sanitize input. Escape output with `esc_*()` or `wp_kses*()`.
 7. Use `$wpdb->prepare()` for every query that contains a variable.
 8. Make every user-facing string translatable with the slug as a literal text domain.
 9. Do not add a build step, `src/`, or `build/` unless the task asks for one.
 10. Read the minimum versions in the `Requires at least` and `Requires PHP` headers. Use only functions and hooks that are in those versions. The `@since` tag in the WordPress code reference gives the version.
+
+## Review, test, and release
+
+1. Before development, use [security.md](references/security.md#before-development) to define the WordPress security requirements. QA and Security use them to write test cases.
+2. Use [review.md](references/review.md#independent-code-review) for independent code review before final test deployment.
+3. Deploy the reviewed release package to a test site. Run the full QA and security tests in [testing.md](references/testing.md).
+4. Use [release.md](references/release.md#deployment-and-recovery) for the production release and rollback.
 
 ## What these rules replace
 
@@ -61,7 +68,7 @@ Features that must survive a theme switch belong in a plugin, not a theme: post 
 | User-facing strings, translation, dates and numbers | [references/i18n.md](references/i18n.md) |
 | Naming, formatting, DocBlocks, running PHPCS and linters | [references/coding-style.md](references/coding-style.md) |
 | Writing or running tests, Plugin Check, Theme Check, WordPress.org review readiness | [references/testing.md](references/testing.md) |
-| Dependencies, build, release packaging, WordPress.org | [references/release.md](references/release.md) |
+| Dependencies, build, test deployment, rollback, WordPress.org | [references/release.md](references/release.md) |
 | Reviewing a WordPress change | [references/review.md](references/review.md) and [references/security.md](references/security.md) |
 
 ## Tools
