@@ -18,9 +18,20 @@ The script fails these hand-backs:
 5. An escalation with fewer than 5 tool calls in the session file.
 6. A "Test fails" claim with no test command in the session file.
 7. A Done result of a t0 or t1 task with a stub or a TODO marker in a line that the change added.
+8. A Done result that changed a protected test file: a file on the task's **Test file:** line.
+   The task author wrote these tests with the task file. The developer does not change them.
+9. A Done result that added a skip marker, such as skip, xfail, or "expected failure", to a test file.
+10. A Done result whose **Acceptance:** table does not give PASS for each acceptance test of the task,
+    and a line for each ID in **Covers** and each filled **Controls** line.
+
+It also warns, and does not fail, for these:
+- An acceptance test with no assertion that compares a result with a value.
+- A change of more than 400 lines of code, tests not counted. Two flags on one feature start a Specification lesson.
+It prints the changed lines of code and of tests. The coordinator copies them into the task's **Done record:** line.
 
 The session file is the Claude Code or the Codex session file of the run. The usage report finds it.
 Uses only the Python standard library. Run with Python 3.10 or later.
+A Done result needs --base, the base commit of the handoff.
 Exit codes: 0 = PASS, 1 = one or more FAIL results, 2 = a file cannot be read.
 """
 
@@ -51,6 +62,16 @@ TEST_COMMAND = re.compile(
 # Case matters: a "todo" app has the word "todo" in its code.
 STUB = re.compile(r"\b(TODO|FIXME|XXX)\b|NotImplementedError|[Nn]ot implemented|unimplemented!|todo!\(")
 TEXT_FILES = (".md", ".txt", ".rst")  # Documents can name a TODO marker. The stub check reads only code.
+SKIP = re.compile(r"@pytest\.mark\.(skip|xfail)|\bunittest\.skip|\bmarkTestSkipped\b|\bmarkTestIncomplete\b|"
+                  r"@[Ss]kip\b|@Disabled\b|\b(it|test|describe)\.(skip|todo)\(|\bxit\(|\bxdescribe\(|\bt\.Skip\(|"
+                  r"expectedFailure|\bXCTSkip|\$this->skip\(")
+ASSERTION = re.compile(r"\bassert|\bexpect\(|\bshould\b|XCTAssert|\$this->assert|->assert|\bt\.(Error|Fatal)|"
+                       r"\bShould\b|\bverify\(", re.IGNORECASE)
+MAX_CODE_LINES = 400  # A change above this size gets a review flag. See the docs-tasks skill's references/plan.md.
+TEST_PATH = re.compile(r"(^|/)(tests?|spec|__tests__)/|(_test|\.test|\.spec|Test|Tests)\.\w+$")
+CONTROL_FIELD = re.compile(r"^\*\*(Access|Input|Output|Data|Limits|Accessibility):\*\*\s*(.*)$", re.M)
+COVERS = re.compile(r"^\*\*Covers:\*\*\s*(.*)$", re.M)
+ITEM_ID = re.compile(r"[A-Z][A-Z0-9]*-\d{3}-[RQSN]\d{2,}")
 
 
 # Split the hand-back into its fields. A value continues until the next field line.
@@ -176,6 +197,78 @@ def check_done(tier: str, root: Path, base: str | None) -> list[str]:
     return problems
 
 
+# Return the changed files since the base commit, with added and removed line counts.
+def changed_files(root: Path, base: str) -> list[tuple[str, int]]:
+    result = subprocess.run(["git", "diff", "--numstat", f"{base}..HEAD"], cwd=root, capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        raise OSError(result.stderr.strip() or f"git diff {base}..HEAD failed")
+    files = []
+    for line in result.stdout.splitlines():
+        added, removed, name = line.split("\t", 2)
+        files.append((name, int(added) + int(removed) if added.isdigit() and removed.isdigit() else 0))
+    return files
+
+
+# Return the acceptance test names and the test files of the task.
+def task_tests(task_text: str) -> tuple[list[str], list[str]]:
+    section = task_text.split("## Acceptance tests", 1)
+    body = section[1].split("\n## ", 1)[0] if len(section) == 2 else ""
+    names = [match.group(1) for match in re.finditer(r"^\d+\.\s+`([^`]+)`", body, re.M)]
+    return names, TEST_FILE.findall(body)
+
+
+# Check a Done result of each tier: protected tests, skip markers, and the Acceptance table. Warn for weak tests and size.
+def check_tests(fields: dict[str, str], task_text: str, root: Path, base: str) -> tuple[list[str], list[str]]:
+    problems, warnings = [], []
+    names, test_files = task_tests(task_text)
+    files = changed_files(root, base)
+    for name, _ in files:
+        if name in test_files:
+            problems.append(f"{name}: the change edits a protected test file. Ask the coordinator with a Question")
+    for name, line in added_lines(root, base):
+        if TEST_PATH.search(name) and SKIP.search(line):
+            problems.append(f"{name}: skip marker in an added line: {line.strip()[:80]}")
+
+    # The Acceptance table: each test with PASS, each covered ID, and each filled Controls line.
+    table = fields.get("Acceptance", "")
+    for name in names:
+        row = next((line for line in table.splitlines() if name in line), "")
+        if "PASS" not in row:
+            problems.append(f"Acceptance: give {name} with PASS")
+    covers = COVERS.search(task_text)
+    for item in ITEM_ID.findall(covers.group(1) if covers else ""):
+        if item not in table:
+            problems.append(f"Acceptance: give a line for {item}, with the test that shows it")
+    controls = task_text.split("## Controls", 1)
+    for name, value in CONTROL_FIELD.findall(controls[1].split("\n## ", 1)[0] if len(controls) == 2 else ""):
+        if not value.strip().startswith("None") and f"Controls: {name}" not in table:
+            problems.append(f"Acceptance: give a line \"Controls: {name}\", with the test that shows it")
+
+    # Warnings: a test with no assertion, and a large change.
+    for path in test_files:
+        source = root / path
+        if not source.is_file():
+            continue
+        lines = source.read_text(encoding="utf-8", errors="replace").splitlines()
+        for name in names:
+            start = next((index for index, line in enumerate(lines) if re.search(rf"\b{re.escape(name)}\b", line)), None)
+            if start is None:
+                continue
+            body = []
+            for line in lines[start + 1:start + 60]:
+                if any(other != name and re.search(rf"\b{re.escape(other)}\b", line) for other in names):
+                    break
+                body.append(line)
+            if not any(ASSERTION.search(line) for line in body):
+                warnings.append(f"{path}: {name} has no assertion that compares a result with a value")
+    code = sum(count for name, count in files if not TEST_PATH.search(name) and not name.endswith(TEXT_FILES))
+    tests = sum(count for name, count in files if TEST_PATH.search(name))
+    print(f"SIZE {code} code lines, {tests} test lines")
+    if code > MAX_CODE_LINES:
+        warnings.append(f"SIZE FLAG: {code} changed lines of code. More than {MAX_CODE_LINES} lines means the task was too large")
+    return problems, warnings
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("handback")
@@ -200,7 +293,8 @@ def main() -> int:
     result = fields.get("Result", "")
     tier_match = TIER_LINE.search(task_text)
     tier = tier_match.group(1) if tier_match else ""
-    problems = []
+    problems: list[str] = []
+    warnings: list[str] = []
     if result not in RESULTS:
         problems.append(f"Result: give one of {', '.join(RESULTS)}")
     if result in ("Question", "Escalated") and not task_quotes(fields.get("Gap", ""), task_text):
@@ -212,11 +306,18 @@ def main() -> int:
             problems += check_claim(fields, session)
         elif result == "Done":
             problems += check_done(tier, Path(args.root), args.base)
+            if args.base:
+                found, warnings = check_tests(fields, task_text, Path(args.root), args.base)
+                problems += found
+            elif tier not in WEAK_TIERS:
+                problems.append("give --base: a Done result needs the protected test check")
     except OSError as error:
         print(f"ERROR {error}", file=sys.stderr)
         return 2
 
     # Report.
+    for warning in warnings:
+        print(f"WARN {warning}")
     for problem in problems:
         print(f"FAIL {problem}")
     print("HAND-BACK CHECK: PASS" if not problems else f"HAND-BACK CHECK: {len(problems)} failures. Reject the hand-back.")

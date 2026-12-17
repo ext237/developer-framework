@@ -20,19 +20,18 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 10. Write each requirement in one of the five forms in the `asd-ste100` skill's `references/requirements.md`. **(script)**
 11. Give each requirement an ID: `**JAMES-001-R01**`. Put the ID at the start of the line. **(script)**
 12. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
-13. Use the role names from **Actors** and the field names from **Data** in each requirement. Never use another name for the same thing. **(reviewer)**
+13. Use the role names from **Actors** and the field names from **Data** in each requirement. Never use another name for the same thing. Use each term with its meaning in the **Glossary** of `docs/project/PROJECT.md`. Add a new term to that glossary, not to the feature spec. **(reviewer)**
 14. Write accessibility needs as requirements, such as "The system must let a user reach each control with the keyboard only."
 15. Put 0 to 3 key examples under a requirement. Start each line with "Example:". Give exact values. An example never adds a rule that the requirement text does not state. **(reviewer)**
 16. Add a **Why:** line under a requirement that has a number, a limit, or a rule from outside the code. Examples of outside rules are a law, a client, and a contract. Give the reason and its source. **(script)** warns when a requirement has a number and no **Why:**.
-17. Write the **Slices**: the results in build order. Slice 1 is the walking skeleton: the thinnest result from start to end. Each slice names its requirement IDs in full, such as `JAMES-004-R03`, and a test can show it alone. Each requirement is in one slice. **(script)**
-18. Write the **Related** section last. One row for each related document: the path, the type (`Depends on`, `Related`, `Decision`, or `Design`), and one sentence. Keep the line "References only. These are not work for this feature." at the start. **(script)** for the paths.
-19. Do not describe the implementation unless it is a real constraint. Say what, not how.
-20. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
-21. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
+17. Write the **Related** section last. One row for each related document: the path, the type (`Depends on`, `Related`, `Decision`, or `Design`), and one sentence. Keep the line "References only. These are not work for this feature." at the start. **(script)** for the paths.
+18. Do not describe the implementation unless it is a real constraint. Say what, not how.
+19. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
+20. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
 
 ## Size signals
 
-`check_feature_docs.py` warns when a feature spec has more than 20 active requirements, more than 4 slices, or more than 5 open items. A warning does not block approval. Split the feature, or write the reason in **Changes**.
+`check_feature_docs.py` warns when a feature spec has more than 20 active requirements or more than 5 open items. A warning does not block approval. Split the feature, or write the reason in **Changes**.
 
 ## Related is not work
 
@@ -44,5 +43,5 @@ The **Related** section helps readers and the clarity check find answers. It doe
 2. To remove a requirement, add `[retired]` after its ID. Keep its text.
 3. To change a requirement, retire the old one and add a new one, unless the change only fixes wording.
 4. Record each change in the **Changes** table, with the date and the reason.
-5. Update the digest, the slices, and the QA and SEC cases that cover the changed requirements.
+5. Update the digest, and the QA and SEC cases that cover the changed requirements.
 6. Do the clarity check again, on the changed requirements only.

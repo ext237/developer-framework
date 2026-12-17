@@ -57,12 +57,6 @@ Each task has an owner: the user name that `add` receives.
 
 **DEMO-001-R03** [security] The system must show the history rows of a task only to the owner of that task.
 
-## Slices
-
-1. **Walking skeleton:** save a history row for a status change. DEMO-001-R01.
-2. **No duplicate rows:** close a closed task. DEMO-001-R02.
-3. **Owner only:** read the history. DEMO-001-R03.
-
 ## Changes
 
 | Date | Change | Reason |

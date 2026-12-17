@@ -31,7 +31,6 @@
 | Integrations | Is each outside service named, with what it sends and receives? |
 | Terms | Does each term have one meaning, from the `PROJECT.md` glossary? |
 | Examples | Does an example show a rule that the requirement text does not state? |
-| Slices | Can each slice be tested alone? |
 
 ## Reader prompt
 

@@ -4,14 +4,17 @@
 
 **Status:** Draft
 **Feature:** [PROJ-000-FEATURE.md](../PROJ-000-FEATURE.md)
+**Type:** feature
 **Covers:** PROJ-000-R01
 **Automates:** PROJ-000-Q01
 **Depends on:** None
 **Estimate:** 45 min
 **Tier:** t2. [One reason, from the rules in the `docs-tasks` skill's `references/tiers.md`.]
+**Patterns:** None.
 **Ready check:** Not done.
 
 Replace `PROJ-000-T01` and the title. Save the copy as `tasks/PROJ-000-T01-short-description.md`. Delete this line.
+**Type:** is `feature`, `bugfix`, `refactor`, `spike`, or `migration`. The `docs-tasks` skill's `references/write.md` gives the lines that each type adds. Delete this line.
 
 ## Goal
 
@@ -19,7 +22,8 @@ What works after this task that did not work before. One or two sentences.
 
 ## Requirements
 
-**PROJ-000-R01** The full requirement text, copied from the feature spec.
+**PROJ-000-R01** The full requirement text, copied from the feature spec, with its key examples.
+**Why:** The reason line, copied from the feature spec.
 
 ## Current state
 
@@ -27,8 +31,8 @@ What works after this task that did not work before. One or two sentences.
 
 ## Changes
 
-- `path/to/file`: change `ClassName::method()` to do this.
-- `path/to/new/file` (new): add `function name(Type $input): ReturnType`. What it does.
+- `path/to/file`: change `ClassName::method()` to do this. [src: PROJ-000-R01]
+- `path/to/new/file` (new): add `function name(Type $input): ReturnType`. What it does. [src: new]
 
 ## Data and examples
 
@@ -46,16 +50,31 @@ Output:
 
 ## Errors
 
-- When this fails: the exact result, such as status `422` and the message "The name is required."
+- When this fails: the exact result, such as status `422` and the message "The name is required." [src: PROJ-000-R01]
+
+## Controls
+
+**Access:** Who can do the action, with the role names from the feature's **Actors** section. Or "None." and the reason.
+**Input:** Each input that the code accepts, with its exact limits. What the code refuses, and the result.
+**Output:** How the code encodes or limits what it sends back.
+**Data:** How the code stores, logs, or hides each Personal or Secret field.
+**Limits:** Rate, size, time, or query limits, with numbers.
 
 ## Acceptance tests
 
 **Test file:** `tests/path/ExampleTest.php`
+**Run:** `php artisan test --filter=ExampleTest`
 
 1. `test_name_of_first_test`
+    - Kind: example
     - Given: the exact starting data.
     - When: the exact action.
     - Then: the exact result, with values.
+
+## Keep working
+
+- `tests/path/ExistingTest.php`: all tests pass, with no change to the file.
+- `ClassName::method()` keeps its signature.
 
 ## Not in this task
 

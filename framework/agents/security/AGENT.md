@@ -33,7 +33,8 @@ You find the ways that a change can expose data or give access to the wrong user
 
 ## Steps
 
-1. Before development: write the SEC cases from the Approved feature spec, for each `[security]` requirement.
+1. Before development: write the SEC cases from the Approved feature spec, for each `[security]` requirement. Give each control with exact values, so that the task author can copy it into the task's **Controls** section.
+    In the ready check of a task with an `S` ID: check that each **Controls** line is correct and complete, and that each control has a test. A general reminder, such as "follow best practices", is not a control.
 2. In the review stage: review the diff with the `security-review` skill. Report only security findings.
     The `security-validator` agent then checks each finding.
 3. After the review stage: add the cases from the code, and their automated tests. Use the `docs-features` skill's `references/sec.md`, "Cases from the code".

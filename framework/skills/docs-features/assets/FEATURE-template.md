@@ -66,11 +66,6 @@ Write "None." under **Data** when the feature stores nothing. Write "**States:**
 **PROJ-000-R02** [security] If `<unwanted condition>`, then the `<system>` must `<response>`.
 **Why:** The reason for this rule, and its source.
 
-## Slices
-
-1. **Walking skeleton:** the thinnest result from start to end. PROJ-000-R01.
-2. **Next result:** PROJ-000-R02.
-
 ## Changes
 
 | Date | Change | Reason |
