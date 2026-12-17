@@ -1,0 +1,287 @@
+"""Tests for the project spec checker.
+
+THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
+
+This test file checks that the project spec checker still finds each problem correctly.
+The checker is framework/skills/docs-features/scripts/check_project_spec.py. Projects run the checker on
+docs/project/PROJECT.md and the documents that link to it.
+
+How to run this test file:
+    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+
+    Run this test file only:  python3 -I maintenance/tests/framework/test_check_project_spec.py
+    Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).resolve().parents[3] / "framework" / "skills" / "docs-features" / "scripts" / "check_project_spec.py"
+
+
+# Return the text of an Approved project spec that passes each check.
+def spec(**parts: str) -> str:
+    """Each keyword replaces one part, such as status="Draft" or goals="...". """
+    values = {
+        "status": "Approved",
+        "approved": "Owner, 2026-12-10.",
+        "done": "None.",
+        "summary": "A directory page for the tenants of one building.",
+        "goals": ("**JAMES-G01** Visitors find a business without help.\n**Measure:** Median time to find a listing\n"
+                  "**Target:** Under 60 seconds\n**Method:** Test with 5 people\n**By:** 2027-03-01\n"),
+        "map": "| 1 | [JAMES-001](../features/JAMES-001-search/) | Search | JAMES-G01 | None |\n",
+        "premortem": "2026-12-09",
+        "risks": "| The client sends no tenant list. | feasibility | Joe | Ask for the list in week 1. |\n",
+        "open": "**JAMES-O01** [closed] Which fields to show?\n**Blocking:** yes\n**Decision:** Name and unit.\n",
+        "targets": "**JAMES-N01** Each page meets WCAG 2.2 AA.\n",
+        "extra": "",
+    }
+    values.update(parts)
+    return f"""# Project: Building directory
+
+Why the project exists.
+
+**Status:** {values['status']}
+**Approved by:** {values['approved']}
+**Owner:** Joe
+**Last review:** 2026-12-10
+**Done at last review:** {values['done']}
+
+## Summary
+
+{values['summary']}
+
+## Problem
+
+Visitors ask the front desk where each business is.
+
+## Users and stakeholders
+
+| Person or group | Role | What they need |
+| --- | --- | --- |
+| Visitors | Users | Find a business |
+
+## Goals
+
+{values['goals']}
+## Non-goals
+
+| Non-goal | Reason |
+| --- | --- |
+| Online booking. | The tenants use their own systems. |
+
+## Constraints
+
+**JAMES-C01** Runs on SiteGround with PHP 8.2 or later.
+
+## Quality targets
+
+{values['targets']}
+## Feature map
+
+| Rank | Feature | Name | Serves | Depends on |
+| --- | --- | --- | --- | --- |
+{values['map']}
+## Milestones
+
+None.
+
+## Assumptions
+
+None.
+
+## Risks
+
+**Pre-mortem:** {values['premortem']}
+
+| Risk | Type | Owner | Plan |
+| --- | --- | --- | --- |
+{values['risks']}
+## Open items
+
+{values['open']}
+## Glossary
+
+None.
+
+## Sources
+
+| File | Summary | Read on |
+| --- | --- | --- |
+| docs/intake/client-email.md | The client asks for a directory. | 2026-12-08 |
+
+## Changes
+
+| Date | Change | Reason | Approved by |
+| --- | --- | --- | --- |
+| 2026-12-10 | First version. | New project. | Joe |
+{values['extra']}"""
+
+
+# Return the text of the index with one row for each (feature, name, status).
+def index(rows: list[tuple[str, str, str]]) -> str:
+    lines = "".join(f"| [{fid}](features/{fid}-x/) | {name} | {status} |\n" for fid, name, status in rows)
+    return f"# Docs\n\n**Project code:** JAMES\n\n| Feature | Name | Status |\n| --- | --- | --- |\n{lines}"
+
+
+QA = "# JAMES-001-QA: Search\n\nTests.\n\n**Status:** Approved\n\n**JAMES-001-Q01** Keyboard only.\n**Covers:** JAMES-001-R01, JAMES-N01\n"
+REQ = "# JAMES-001-REQ: Search\n\nSearch.\n\n**Status:** {status}\n**Goals:** {goals}\n\n**JAMES-001-R01** The page must list each tenant.\n"
+
+
+class ProjectSpecTest(unittest.TestCase):
+    """Each test writes a small project, runs the checker, and reads its output."""
+
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        self.docs = Path(self.folder.name) / "docs"
+        self.write("project/PROJECT.md", spec())
+        self.write("README.md", index([("JAMES-001", "Search", "Approved")]))
+        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G01"))
+        self.write("features/JAMES-001-search/JAMES-001-QA.md", QA)
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    # Write one file below the docs folder.
+    def write(self, name: str, text: str) -> None:
+        path = self.docs / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    # Run the checker. Return the exit code and the output.
+    def run_check(self) -> tuple[int, str]:
+        result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(self.docs)], capture_output=True, text=True, check=False)
+        return result.returncode, result.stderr + result.stdout
+
+    def test_good_spec_passes(self) -> None:
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 failures; 0 warnings", output)
+
+    def test_no_spec_is_exit_2(self) -> None:
+        (self.docs / "project" / "PROJECT.md").unlink()
+        self.assertEqual(self.run_check()[0], 2)
+
+    def test_goals_cannot_be_none_and_sections_cannot_be_empty(self) -> None:
+        self.write("project/PROJECT.md", spec(goals="None.\n", map="").replace("## Glossary\n\nNone.\n", "## Glossary\n\n"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("section \"Goals\" cannot be \"None.\"", output)
+        self.assertIn("section \"Glossary\" is empty", output)
+
+    def test_goal_needs_fields_and_a_number(self) -> None:
+        goal = "**JAMES-G01** Build a search page.\n**Measure:** Time\n**Target:** Short\n**Method:** Test\n"
+        output = self.run_check_with(goals=goal)
+        self.assertIn("JAMES-G01 has no **By:** line", output)
+        self.assertIn("JAMES-G01 **Target:** has no number", output)
+        self.assertIn("WARN", output)
+        self.assertIn("reads like a feature", output)
+
+    def test_proposed_value_blocks_approval_and_warns_in_a_draft(self) -> None:
+        goals = spec().split("## Goals\n\n")[1].split("## Non-goals")[0].replace("Under 60 seconds", "Under 60 seconds (proposed)")
+        output = self.run_check_with(goals=goals)
+        self.assertIn("FAIL", output)
+        self.assertIn("1 value(s) are marked (proposed)", output)
+        self.write("project/PROJECT.md", spec(goals=goals, status="Draft", approved="Not approved."))
+        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Draft", goals="JAMES-G01"))
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("WARN", output)
+
+    def test_blocking_open_item_and_missing_premortem_block_approval(self) -> None:
+        output = self.run_check_with(open="**JAMES-O01** Which fields?\n**Blocking:** yes\n", premortem="Not done.")
+        self.assertIn("blocking open item JAMES-O01 is not closed", output)
+        self.assertIn("**Pre-mortem:** has no date", output)
+        output = self.run_check_with(open="**JAMES-O01** Which fields?\n")
+        self.assertIn("JAMES-O01 needs **Blocking:** yes or no", output)
+
+    def test_risk_needs_a_known_type_and_an_owner(self) -> None:
+        output = self.run_check_with(risks="| Slow host. | money |  | Move. |\n")
+        self.assertIn("type must be one of", output)
+        self.assertIn("needs an owner and a plan", output)
+
+    def test_feature_map_dependencies_loops_and_ranks(self) -> None:
+        rows = ("| 1 | JAMES-001 | Search | JAMES-G01 | JAMES-002 |\n| 2 | JAMES-002 | Import | JAMES-C01 | JAMES-001 |\n"
+                "| 3 | JAMES-003 | Map | JAMES-G09 | JAMES-007 |\n")
+        self.write("README.md", index([("JAMES-001", "Search", "Approved"), ("JAMES-002", "Import", "Draft"), ("JAMES-003", "Map", "Draft")]))
+        code, output = self.run_check_with_code(map=rows)
+        self.assertEqual(code, 1)
+        self.assertIn("JAMES-001 is in a dependency loop", output)
+        self.assertIn("JAMES-003 depends on JAMES-007, which is not in the feature map", output)
+        self.assertIn("JAMES-003 serves JAMES-G09, which is not an active goal or constraint", output)
+        self.assertIn("JAMES-001 (rank 1) depends on JAMES-002 (rank 2)", output)
+
+    def test_each_goal_needs_a_feature(self) -> None:
+        output = self.run_check_with(map="| 1 | JAMES-001 | Search | JAMES-C01 | None |\n")
+        self.assertIn("FAIL", output)
+        self.assertIn("no feature serves JAMES-G01", output)
+
+    def test_map_and_index_list_the_same_features(self) -> None:
+        self.write("README.md", index([("JAMES-001", "Find", "Done"), ("JAMES-002", "Import", "Draft")]))
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("JAMES-002 is in docs/README.md but not in the feature map", output)
+        self.assertIn("JAMES-001 name is \"Search\" in the map and \"Find\" in the index", output)
+        self.assertIn("JAMES-001 is Done but not on **Done at last review:**", output)
+
+    def test_req_rules(self) -> None:
+        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G07").replace("**Goals:** JAMES-G07\n", ""))
+        self.assertIn("no **Goals:** line", self.run_check()[1])
+        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G07"))
+        self.assertIn("names JAMES-G07, which is not an active goal or constraint", self.run_check()[1])
+        self.write("project/PROJECT.md", spec(status="Draft", approved="Not approved."))
+        self.write("features/JAMES-001-search/JAMES-001-REQ.md", REQ.format(status="Approved", goals="JAMES-G01"))
+        self.assertIn("the REQ is Approved, but docs/project/PROJECT.md is not Approved", self.run_check()[1])
+
+    def test_quality_target_needs_a_case(self) -> None:
+        self.write("features/JAMES-001-search/JAMES-001-QA.md", QA.replace(", JAMES-N01", ", JAMES-N05"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("names JAMES-N05, which is not an active quality target", output)
+        self.assertIn("WARN", output)
+        self.assertIn("no QA or SEC case covers JAMES-N01", output)
+
+    def test_new_intake_file_is_reported(self) -> None:
+        self.write("intake/client-email.md", "Listed.")
+        self.write("intake/second-email.md", "Not listed.")
+        output = self.run_check()[1]
+        self.assertIn("second-email.md: new source, not read", output)
+        self.assertNotIn("client-email.md: new source", output)
+
+    def test_readable_sections_have_no_code_text(self) -> None:
+        code, output = self.run_check_with_code(summary="The `directory.php` page is fast.")
+        self.assertEqual(code, 0, output)
+        self.assertIn("\"Summary\" has code text or a file path", output)
+        self.assertIn("vague word \"fast\"", output)
+
+    def test_decision_records_and_spec_stay_in_sync(self) -> None:
+        record = ("# JAMES-ADR-001: Use MySQL\n\nThe database.\n\n**Status:** Accepted\n"
+                  "**Stated in:** [architecture.md](../architecture.md), \"Services and storage\"\n")
+        self.write("project/decisions/JAMES-ADR-001-use-mysql.md", record)
+        self.assertIn("does not link to a file that exists", self.run_check()[1])
+        self.write("project/architecture.md", "# Architecture\n\n## Services\n\nMySQL.\n")
+        output = self.run_check()[1]
+        self.assertIn("names the section \"Services and storage\"", output)
+        self.assertIn("does not link to JAMES-ADR-001-use-mysql.md", output)
+        self.write("project/architecture.md", "# Architecture\n\n## Services and storage\n\nMySQL ([JAMES-ADR-001](decisions/JAMES-ADR-001-use-mysql.md)).\n")
+        self.assertEqual(self.run_check()[0], 0)
+        self.write("project/decisions/JAMES-ADR-001-use-mysql.md", record.replace("Accepted", "Replaced"))
+        self.assertIn("which is Replaced", self.run_check()[1])
+
+    # Write the spec with the given parts. Return the output of the checker.
+    def run_check_with(self, **parts: str) -> str:
+        return self.run_check_with_code(**parts)[1]
+
+    # Write the spec with the given parts. Return the exit code and the output of the checker.
+    def run_check_with_code(self, **parts: str) -> tuple[int, str]:
+        self.write("project/PROJECT.md", spec(**parts))
+        return self.run_check()
+
+
+if __name__ == "__main__":
+    unittest.main()

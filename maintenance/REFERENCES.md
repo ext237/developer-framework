@@ -304,6 +304,20 @@ The framework is inspired by ASD-STE100. The references do not establish formal 
 - [ASD-STE100 official downloads](https://www.asd-ste100.org/STE_downloads.html)
 - [CommonMark specification](https://spec.commonmark.org/)
 
+### Project spec
+
+**Supports:** [`docs-features` project spec](../framework/skills/docs-features/references/project.md).
+
+Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/project-spec-template-discussion.md` while the template discussions continue.
+
+- [Shape Up, chapter 6: problem, appetite, rabbit holes, and no-gos in a pitch](https://basecamp.com/shapeup/1.5-chapter-06): non-goals with reasons, and a ranked scope. The framework does not track budget.
+- [Shape Up, chapter 5: risks and rabbit holes](https://basecamp.com/shapeup/1.4-chapter-05)
+- [SVPG, product risk taxonomies](https://svpg.com/product-risk-taxonomies): the risk types value, usability, feasibility, and viability.
+- [Premortem (Gary Klein, prospective hindsight)](https://en.wikipedia.org/wiki/Premortem): the required pre-mortem.
+- [Working Backwards PR/FAQ templates, Colin Bryar](https://coda.io/@colin-bryar/working-backwards-how-write-an-amazon-pr-faq): start from the outcome for the customer.
+- [Project charter contents](https://thedigitalprojectmanager.com/projects/scope-management/project-charter/): success criteria, assumptions, constraints, and a named decision maker.
+- [GitHub Spec Kit](https://github.github.com/spec-kit/): a document before the plan. The framework has no separate constitution file.
+
 ## Email
 
 **Supports:** [`email`](../framework/skills/email/SKILL.md).

@@ -48,6 +48,7 @@ docs/features/JAMES-004-field-history/
 13. Before a session ends with a task not done, add a row to its **Work log**. Write the date, what you tried, the result, and the next step. Also add a row for each approach that failed.
 14. Read the **Work log** before you start work on a task. Do not try a failed approach again without a new reason.
 15. Give each task a model tier, `t0` to `t4`. A task that covers a `[security]` requirement is `t3` or `t4`. See [references/tiers.md](references/tiers.md).
+16. You own the ripple. Your change can affect other files: a task ID, a requirement, the task map, or a status. Update each affected file in the same change. Run the checkers before you hand back the work.
 
 ## Read more only when needed
 

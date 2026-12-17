@@ -7,6 +7,7 @@ Report each finding with the file, the heading, and the fix.
 - Each new dependency between components is on the allowed list, or has an accepted decision record.
 - Each hard-to-change choice in the pull request has a decision record.
 - No code depends on a Proposed decision.
+- The `**Stated in:**` section of each Accepted record states its result. The section and the record mean the same thing.
 - No Accepted record was changed. A changed decision has a new record, and the old record is Replaced.
 - Each decision record has at least two options, its effects, and the way to go back.
 - Each Agreed result in design notes links to a decision record or a requirement change.

@@ -8,7 +8,7 @@ QA cases test that allowed actions work. SEC cases test that misuse fails.
 ## Rules
 
 1. Give each case an ID: `**JAMES-001-S01**`. Put the ID at the start of the line.
-2. Give each case a `**Covers:**` line with the requirement IDs it tests. Cover each `[security]` requirement.
+2. Give each case a `**Covers:**` line with the requirement IDs it tests. Cover each `[security]` requirement. Add the quality target IDs from `PROJECT.md`, such as `JAMES-N02`, when the case tests one.
 3. Start the document with the threat summary: the protected data, the actors, and the trust boundaries.
 4. Write each case as a misuse attempt and the expected refusal.
 5. State the expected protection exactly: the status code, the message, and what must not change.

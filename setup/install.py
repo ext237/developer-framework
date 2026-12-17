@@ -70,7 +70,9 @@ TEMPLATES = Path(__file__).resolve().parent / "templates"
 SKILL_HOME, CLAUDE_SKILLS, LINK_TARGET = ".agents/skills", ".claude/skills", "../.agents/skills"
 DEFECT_TRACKERS = ("files", "github")
 RUNTIMES = ("claude", "codex")
-DOC_GROUPS = {"features": "docs/features/", "project": "docs/project/", "defects": "docs/defects/", "incidents": "docs/incidents/"}
+DOC_GROUPS = {"features": "docs/features/", "project": "docs/project/", "defects": "docs/defects/", "incidents": "docs/incidents/",
+              "intake": "docs/intake/"}
+UNTRACKED_DOC_GROUPS = ("incidents", "intake")  # Git ignores these groups unless the answers say otherwise.
 CHART_LEVELS = ("svg", "chartjs", "d3")
 UI_DETECTOR = {"ask": "Ask before each merge", "always": "Run before each merge", "never": "Not used"}
 UI_SKILLS = ("ui-design", "swiftui", "apple-apps", "windows-apps", "react")
@@ -285,7 +287,7 @@ def gitignore_block(answers: dict, own_claude_file: bool = False) -> str:
         lines += [] if answers.get("keep_test_runs") else [".agents/runs/"]
         lines += [HOOK_STATE] if uses_hooks(answers) else []
     tracks = answers.get("git_tracks", {})
-    lines += [path for group, path in DOC_GROUPS.items() if not tracks.get(group, group != "incidents")]
+    lines += [path for group, path in DOC_GROUPS.items() if not tracks.get(group, group not in UNTRACKED_DOC_GROUPS)]
     if tracks.get("features", True) and not tracks.get("security_docs", True):
         lines.append(SECURITY_DOCS)
     return "\n".join(lines + [BLOCK_END]) + "\n"

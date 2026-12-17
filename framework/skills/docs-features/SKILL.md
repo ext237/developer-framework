@@ -1,6 +1,6 @@
 ---
 name: docs-features
-description: Folder layout, file names, IDs, templates, and traceability for feature documents (requirements, QA tests, security tests, UX). Use when creating, finding, updating, or reviewing the documents that define and test a project feature, or when handing a feature to an agent for development or testing.
+description: The project spec (PROJECT.md - goals, non-goals, constraints, quality targets, and the feature map), and the folder layout, file names, IDs, templates, and traceability for feature documents (requirements, QA tests, security tests, UX). Use when starting a project spec from source documents, when creating, finding, updating, or reviewing the documents that define and test a project feature, or when handing a feature to an agent for development or testing.
 license: MIT
 metadata:
   author: "Joe Lippeatt"
@@ -12,13 +12,16 @@ metadata:
 # Feature documents
 
 **Goal:** a person or an agent finds all documents for one feature in one place.
-Each name says what the document is. Each requirement can be traced to its tests.
+Each name says what the document is. Each requirement can be traced to its tests, and up to a project goal or constraint.
 
 ## Layout
 
 ```text
 docs/
     README.md                 Index: project code, one line per feature, status.
+    intake/                   Source documents for the specs. Git ignores this folder by default.
+    project/
+        PROJECT.md            Project spec: goals, non-goals, constraints, quality targets, feature map.
     features/
         JAMES-001-tenant-export/
             JAMES-001-REQ.md  Goal, scope, numbered requirements.
@@ -59,6 +62,16 @@ Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`
 5. When a document becomes Approved, write the approver's name and the date on its `**Approved by:**` line.
 
 Each REQ also has a `**Sources:**` line. It links to the tickets, messages, or notes that the feature comes from.
+Each REQ also has a `**Goals:**` line. It lists the project goal or constraint IDs that the feature serves, such as `JAMES-G01, JAMES-C02`.
+
+## Project spec
+
+`docs/project/PROJECT.md` is the top of the document tree. It says why the project exists, what success is, and what the project does not do.
+
+1. A Draft project spec is not authority. A REQ cannot be Approved before `PROJECT.md` is Approved.
+2. Its IDs use the project code and a letter: goals `JAMES-G01`, constraints `JAMES-C01`, quality targets `JAMES-N01`, open items `JAMES-O01`.
+3. When a REQ conflicts with an Approved project spec, stop. Add an open item to the REQ. Only the owner changes goals, non-goals, and constraints.
+4. To start a project spec, read [references/project.md](references/project.md). The owner puts the source documents in `docs/intake/`. Ask questions only about conflicts between sources. Make each gap an open item.
 
 ## Traceability
 
@@ -67,11 +80,18 @@ Each REQ also has a `**Sources:**` line. It links to the tickets, messages, or n
 3. Each requirement with the `[security]` tag has one or more SEC cases.
 4. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
 5. A case must not cover a requirement that does not exist.
+6. Each REQ has a `**Goals:**` line with one or more goal or constraint IDs from `PROJECT.md`.
+7. A QA or SEC case can also list quality target IDs, such as `JAMES-N01`, in its `**Covers:**` line.
+
+## When you change a document
+
+You own the ripple. Your change can affect other files: an ID, a requirement, a goal, a feature, or a status. Update each affected file in the same change. Run the checkers before you hand back the work. A broken link or a missing trace is a failure of your work.
 
 ## Write each document
 
 | Task | Read | Template |
 | --- | --- | --- |
+| The project spec, or new source documents in `docs/intake/` | [references/project.md](references/project.md) | [assets/PROJECT-template.md](assets/PROJECT-template.md) |
 | Requirements | [references/req.md](references/req.md) | [assets/REQ-template.md](assets/REQ-template.md) |
 | QA test cases | [references/qa.md](references/qa.md) | [assets/QA-template.md](assets/QA-template.md) |
 | Security test cases | [references/sec.md](references/sec.md) | [assets/SEC-template.md](assets/SEC-template.md) |
@@ -92,6 +112,8 @@ For a feature that needs more than one hour of coding, split it into tasks with 
 Add this line to the project's `AGENTS.md`:
 
 > Feature documents are in `docs/features/<ID>-<description>/`. Read the REQ file first. Do not build from a Draft REQ.
+>
+> The project spec is `docs/project/PROJECT.md`. Read the goals, constraints, and quality targets that the REQ names. Do not read the whole spec for each task.
 
 ## Check the documents
 
@@ -102,3 +124,13 @@ python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.
+
+```sh
+python3 -I .agents/skills/docs-features/scripts/check_project_spec.py docs
+```
+
+Run this checker when you change `PROJECT.md`, a REQ `**Goals:**` line, a `**Covers:**` line, the index, a decision record, or a file in `docs/intake/`.
+It finds missing sections and fields, and `(proposed)` markers and blocking open items in an Approved spec.
+It finds goals with no feature, REQs with no goal, and dependency loops.
+It finds a feature map, an index, or a decision record that is out of step with the spec, and new intake files.
+Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `docs/project/PROJECT.md`.

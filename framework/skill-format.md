@@ -37,6 +37,9 @@ Each check in a `review.md` file, a QA or SEC template, or a checker script must
 Put the rule in `SKILL.md` or in a reference that `SKILL.md` links for the writing task.
 When you add a review check, add or update its author rule in the same change.
 
+Mechanical first: write each rule for a document so that a script can check it, when the format allows. Use exact headings, IDs at the start of a line, fixed field lines, closed lists of values, ISO dates, and "None." for an empty section.
+In a document reference, mark each rule **(script)** or **(reviewer)**. Keep the reviewer rules few, with yes or no answers. Reviewers check them only when a document changes to Approved, and only the changed or flagged items.
+
 ## tools.json
 
 List each tool that the skill needs. The `preflight` skill's script reads this file at setup and before work.

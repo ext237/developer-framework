@@ -31,7 +31,8 @@
             "security_docs": true,
             "project": true,
             "defects": true,
-            "incidents": false
+            "incidents": false,
+            "intake": false
         },
         "keep_test_runs": false,
         "pre_commit_hook": false,

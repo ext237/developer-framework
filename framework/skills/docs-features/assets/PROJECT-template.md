@@ -1,0 +1,100 @@
+# Project: Project name
+
+Why the project exists, who it is for, what success is, and what it does not do.
+
+**Status:** Draft
+**Approved by:** Not approved.
+**Owner:** [The person who decides. One name.]
+**Last review:** YYYY-MM-DD
+**Done at last review:** None.
+
+Replace `PROJ` with the project code from `docs/README.md`, and each part in [square brackets]. Save the copy as `docs/project/PROJECT.md`. Delete this line.
+
+## Summary
+
+[Three to five sentences: what the product is, who it is for, and why now. A person who does not write code must understand it.]
+
+## Problem
+
+[Who has the problem, what it costs them now, and how we know. No solution words.]
+
+## Users and stakeholders
+
+| Person or group | Role | What they need |
+| --- | --- | --- |
+| [Tenants] | Users | [Find a business in the building] |
+| [Building manager] | Client. Approves the scope. | [Fewer calls from lost visitors] |
+
+## Goals
+
+**PROJ-G01** [An outcome for a person. Not a feature.]
+**Measure:** [What we measure.]
+**Target:** [A number, such as "Under 60 seconds".]
+**Method:** [How we measure it, such as "Test with 5 people".]
+**By:** YYYY-MM-DD
+
+## Non-goals
+
+| Non-goal | Reason |
+| --- | --- |
+| [What the project does not do.] | [Why.] |
+
+## Constraints
+
+**PROJ-C01** [A fixed fact that the solution must stay inside, such as "Runs on SiteGround shared hosting with PHP 8.2 or later."]
+
+## Quality targets
+
+**PROJ-N01** [A target for the whole product, such as "Each page meets WCAG 2.2 AA."]
+
+## Feature map
+
+| Rank | Feature | Name | Serves | Depends on |
+| --- | --- | --- | --- | --- |
+| 1 | [PROJ-001](../features/PROJ-001-short-name/) | Feature name | PROJ-G01 | None |
+
+## Milestones
+
+| Milestone | Date |
+| --- | --- |
+| [First release] | YYYY-MM-DD |
+
+## Assumptions
+
+| Assumption | Test | By |
+| --- | --- | --- |
+| [Something we think is true, but did not prove.] | [How we will prove it.] | YYYY-MM-DD |
+
+## Risks
+
+**Pre-mortem:** Not done.
+
+| Risk | Type | Owner | Plan |
+| --- | --- | --- | --- |
+| [What can go wrong.] | value | [Name] | [What we do to prevent it, or what we do when it occurs.] |
+
+## Open items
+
+**PROJ-O01** [The question that must be answered.]
+**Blocking:** yes
+**Options:** A) First option. B) Second option.
+**Recommendation:** A, because of the reason.
+**Decision:** Open.
+
+## Glossary
+
+| Term | Meaning in this project |
+| --- | --- |
+| [Unit] | [One rentable space. Not a tenant.] |
+
+## Sources
+
+| File | Summary | Read on |
+| --- | --- | --- |
+| [docs/intake/2026-12-01-client-email.md] | [The client asks for a searchable directory.] | YYYY-MM-DD |
+
+## Changes
+
+| Date | Change | Reason | Approved by |
+| --- | --- | --- | --- |
+| YYYY-MM-DD | First version. | New project. | Not approved. |

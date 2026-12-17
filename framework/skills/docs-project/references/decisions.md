@@ -29,6 +29,10 @@ Do not write a record for a choice that a single pull request can change back.
 9. Never change an Accepted record, except to fix a link or a typing error.
 10. To change a decision, write a new record. Set the old record's status to Replaced, and link to the new record.
 11. Keep Rejected records. They show which options were already checked.
+12. A record is never the only place that states a result. State the result in `architecture.md` or `docs/project/PROJECT.md`, and link to the record from that section.
+13. Write the `**Stated in:**` line: a link to the file, then a comma, then the section heading in quotes. The decision template shows the format.
+14. When a record becomes Accepted or Replaced, update the section that states the result, in the same change. Remove the links to a Replaced record from that section, and link to the new record.
+15. `check_project_spec.py` in the `docs-features` skill checks the links in both directions. The reviewer checks that the section and the record mean the same thing.
 
 ## Sections
 

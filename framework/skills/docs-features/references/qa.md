@@ -7,7 +7,7 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 ## Rules
 
 1. Give each case an ID: `**JAMES-001-Q01**`. Put the ID at the start of the line.
-2. Give each case a `**Covers:**` line with the requirement IDs it tests.
+2. Give each case a `**Covers:**` line with the requirement IDs it tests. Add the quality target IDs from `PROJECT.md`, such as `JAMES-N01`, when the case tests one.
 3. State the preconditions: the user role, the test data, and the starting screen or state.
 4. Write one action per step. Use the names that the user interface shows.
 5. State the expected result with exact values, such as `Total: 42.00` or 2 rows. "Works" and "is recorded" are not results.
