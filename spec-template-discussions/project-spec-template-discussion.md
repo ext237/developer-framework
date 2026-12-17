@@ -2,7 +2,7 @@
 
 Working notes for the project-level spec template. This folder is temporary. When the decisions are final, we move each result to its permanent location (a skill, a template, a reference, or `REFERENCES.md`) and then delete this file.
 
-**Status:** All decisions made (2026-12-16). Waiting for the other template discussions, then the move to the permanent locations.
+**Status:** All decisions made and moved to the framework (2026-12-16). See section 9. Keep this file as the record of the reasons until all the template discussions are done.
 **Started:** 2026-12-16
 **Owner:** Joe Lippeatt
 
@@ -374,3 +374,28 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | 2026-12-16 | PS-D11: the pre-mortem is required; the agent does the first pass; a `Pre-mortem` date line blocks approval when missing. | Joe |
 | 2026-12-16 | PS-D12: no constitution file; coding and agent rules found in intake documents go to their own documents as proposed changes. | Joe |
 | 2026-12-16 | PS-D08: intake folder `docs/intake/`; questions only about conflicts; gaps become open items; `(proposed)` marker; the same workflow for existing code. | Joe |
+
+## 9. Where each decision went (2026-12-16)
+
+| Decision | Location |
+| --- | --- |
+| Template | `framework/skills/docs-features/assets/PROJECT-template.md` |
+| Writing rules, intake workflow, pre-mortem, approval, review | `framework/skills/docs-features/references/project.md` |
+| Checker | `framework/skills/docs-features/scripts/check_project_spec.py`, tests in `maintenance/tests/framework/test_check_project_spec.py` |
+| PS-D04, PS-D05, PS-D07 (authority, `**Goals:**` line, quality targets in `**Covers:**`) | `docs-features` `SKILL.md`, `references/req.md`, `references/qa.md`, `references/sec.md`, `assets/REQ-template.md` |
+| PS-D14 (decision records in step with the spec) | `docs-project` `SKILL.md` rule 12, `references/decisions.md` rules 12 to 15, `references/review.md`, `assets/decision-template.md` |
+| PS-D15 ripple rule | `docs-features`, `docs-project`, and `docs-tasks` `SKILL.md`, and `setup/templates/AGENTS-template.md` |
+| PS-D15 mechanical first | `framework/skill-format.md` |
+| PS-D08 intake folder in Git | `setup/install.py`, `setup/interview.md`, `setup/answers-template.json` (`git_tracks.intake`, default `false`) |
+| Sources | `maintenance/REFERENCES.md`, "Project spec" |
+
+**Changes made during the move (for the owner to confirm):**
+
+1. The template and the checker are in the `docs-features` skill, not `docs-project`. Setup always installs `docs-features`, but `docs-project` is optional. PS-D04 needs the project spec in each project. The file in a project is still `docs/project/PROJECT.md` (PS-D02).
+2. **Goals** and **Success measures** are one section. Each goal has its measure fields below it (PS-D15 example).
+3. The optional sections (future press release, rabbit holes, rollout) are not in the template. PS-D10 has no size difference, and the pre-mortem covers rabbit holes.
+4. PS-D13: `docs/README.md` has no date for a status change. So the spec has a `**Done at last review:**` line. The checker warns about a Done feature that is not on that line.
+5. Non-goals, assumptions, and risks are tables. A script reads a table row as easily as field lines.
+6. PS-D07: a quality target with no QA or SEC case is a warning, not a failure, until the project-level QA document exists.
+7. PS-D03: a feature that is only in the map or only in the index is a failure. A different name is a warning.
+
