@@ -308,7 +308,7 @@ The framework is inspired by ASD-STE100. The references do not establish formal 
 
 **Supports:** [`docs-features` project spec](../framework/skills/docs-features/references/project.md).
 
-Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/project-spec-template-discussion.md` while the template discussions continue.
+Ideas only, in the framework's own words.
 
 - [Shape Up, chapter 6: problem, appetite, rabbit holes, and no-gos in a pitch](https://basecamp.com/shapeup/1.5-chapter-06): non-goals with reasons. A ranked scope. The framework does not track budget.
 - [Shape Up, chapter 5: risks and rabbit holes](https://basecamp.com/shapeup/1.4-chapter-05)
@@ -322,7 +322,7 @@ Ideas only, in the framework's own words. The decisions are in `spec-template-di
 
 **Supports:** [`docs-features` requirements](../framework/skills/docs-features/references/feature-spec.md), [clarity check](../framework/skills/docs-features/references/clarity.md), [design document](../framework/skills/docs-features/references/design.md), and the [`defects`](../framework/skills/defects/SKILL.md) DEFECTS file.
 
-Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/feature-spec-template-discussion.md`.
+Ideas only, in the framework's own words.
 
 - [EARS: Easy Approach to Requirements Syntax (Mavin et al., RE 2009)](https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax): five requirement forms. "If, then" is kept for unwanted behavior.
 - [INCOSE Guide to Writing Requirements v4](https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf): a rationale attribute for each requirement. The framework uses a **Why:** line only where the reason is not obvious.
@@ -339,7 +339,7 @@ Ideas only, in the framework's own words. The decisions are in `spec-template-di
 
 **Supports:** [`docs-tasks` writing rules](../framework/skills/docs-tasks/references/write.md), [ready check](../framework/skills/docs-tasks/references/ready.md), [planning](../framework/skills/docs-tasks/references/plan.md), and the [hand-back checker](../framework/skills/team-workflow/scripts/check_handback.py).
 
-Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/task-spec-template-discussion.md`.
+Ideas only, in the framework's own words.
 
 - [What Makes a GitHub Issue Ready for Copilot? (arXiv 2512.21426)](https://arxiv.org/html/2512.21426): self-contained, narrow tasks with expected and edge behavior merge more often.
 - [ORACLE-SWE (arXiv 2604.07789)](https://arxiv.org/html/2604.07789v1): a failing test with its run command is the most useful fact for an agent. The task author writes the tests, and the task has a **Run:** line.
