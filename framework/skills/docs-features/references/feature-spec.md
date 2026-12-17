@@ -20,7 +20,7 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 10. Write each requirement in one of the five forms in the `asd-ste100` skill's `references/requirements.md`. **(script)**
 11. Give each requirement an ID: `**JAMES-001-R01**`. Put the ID at the start of the line. **(script)**
 12. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
-13. Use the role names from **Actors** and the field names from **Data** in each requirement. Never use another name for the same thing. **(reviewer)**
+13. Use the role names from **Actors** and the field names from **Data** in each requirement. Never use another name for the same thing. Use each term with its meaning in the **Glossary** of `docs/project/PROJECT.md`. Add a new term to that glossary, not to the feature spec. **(reviewer)**
 14. Write accessibility needs as requirements, such as "The system must let a user reach each control with the keyboard only."
 15. Put 0 to 3 key examples under a requirement. Start each line with "Example:". Give exact values. An example never adds a rule that the requirement text does not state. **(reviewer)**
 16. Add a **Why:** line under a requirement that has a number, a limit, or a rule from outside the code. Examples of outside rules are a law, a client, and a contract. Give the reason and its source. **(script)** warns when a requirement has a number and no **Why:**.

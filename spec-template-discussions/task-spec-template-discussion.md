@@ -510,3 +510,17 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | 2026-12-17 | TS-D11: record the changed lines of each task. Flag a change above 400 lines of code. | Joe |
 | 2026-12-17 | TS-D13: property tests required for invariants, first for each task with a security impact. All task decisions done. | Joe |
 | 2026-12-17 | Build the decisions into the skills, agents, and checkers, then open a pull request. | Joe |
+
+## 11. Where each decision went (2026-12-17)
+
+| Decision | Location |
+| --- | --- |
+| Template (TS-D02 to TS-D06, TS-D12 to TS-D15) | `framework/skills/docs-tasks/assets/task-template.md`, example in `references/example.md` |
+| Writing rules, task types, controls, acceptance tests (TS-D01, TS-D03 to TS-D07, TS-D13 to TS-D15, TS-D17) | `docs-tasks/references/write.md`, `SKILL.md` rules 6, 9, 15 |
+| Ready check as the measure (TS-D07), review checks | `docs-tasks/references/ready.md` |
+| Slices (TS-D16), parallel tasks (TS-D08), change size (TS-D11) | `docs-tasks/assets/TASKS-template.md`, `references/plan.md`, `scripts/parallel_tasks.py` |
+| Done record and frozen tasks (TS-D09) | `docs-tasks/SKILL.md` "Layout" item 4, coordinator step 7 |
+| Hand-back table and checks (TS-D01, TS-D10, TS-D11, TS-D17) | `team-workflow/assets/handoff-template.md`, `references/coordinator.md` rule 5, `scripts/check_handback.py`, `docs-tasks/references/tiers.md` |
+| Agents | `framework/agents/developer`, `reviewer`, and `security` `AGENT.md` |
+| Checkers | `check_tasks.py`, `check_handback.py`, `parallel_tasks.py`. Tests: `maintenance/tests/framework/test_check_tasks.py`, `test_check_handback.py` |
+| Sources | `maintenance/REFERENCES.md`, "Task spec" |

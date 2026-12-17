@@ -464,5 +464,5 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | Checkers | `check_feature_docs.py`, `check_project_spec.py` (milestones), `check_tasks.py` (DESIGN source). Tests: `maintenance/tests/framework/test_check_feature_docs.py`, `test_install.py` |
 | Sources | `maintenance/REFERENCES.md`, "Feature spec" |
 
-**Not moved yet (for the task discussion):** FS-D07 says that each task in the task map names its slice. The task map has no **Slice** column yet. Add it when the task discussion continues.
+**Moved later:** FS-D07, the **Slice** column in the task map: `docs-tasks/assets/TASKS-template.md`, checked by `check_tasks.py` (PR #73). Writing rule 5 (glossary terms): `docs-features/references/feature-spec.md` rule 13.
 
