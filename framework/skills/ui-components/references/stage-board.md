@@ -10,7 +10,7 @@
 4. Put the cards in a list. Each card has a heading and the same fields as the others.
 5. Show "No items" in an empty stage.
 6. Move a record with a button or a menu on the card, such as "Move to Review". Show only the allowed moves.
-7. When the REQ lets the user move records between stages on the board, add drag and drop. Keep the button. See [drag-and-drop.md](drag-and-drop.md).
+7. When the feature spec lets the user move records between stages on the board, add drag and drop. Keep the button. See [drag-and-drop.md](drag-and-drop.md).
 8. After a move, keep focus on the moved card or on its old stage. Keep the scroll position.
 9. When the server refuses a move, put the card back, and show the reason in text.
 10. The counts match the board's filter.

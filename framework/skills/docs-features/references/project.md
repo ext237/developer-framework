@@ -3,7 +3,7 @@
 **Goal:** each person and each agent knows why the project exists, who it is for, what success is, and what it does not do.
 
 Copy [../assets/PROJECT-template.md](../assets/PROJECT-template.md) to `docs/project/PROJECT.md` to start.
-The project spec is the top of the document tree. Each REQ traces to a goal or a constraint in it. Each QA or SEC case can trace to a quality target in it.
+The project spec is the top of the document tree. Each feature spec traces to a goal or a constraint in it. Each QA or SEC case can trace to a quality target in it.
 
 Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(reviewer)**: a person or the reviewer checks it.
 
@@ -37,7 +37,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 8. Write "None." in an empty section. A missing section is a failure. **(script)** "None." is not valid in Summary, Problem, Users and stakeholders, Goals, and Constraints. Each project has a reason, users, and a place where it runs. **(script)**
 9. Write **Summary**, **Problem**, **Users and stakeholders**, **Goals**, **Non-goals**, and **Feature map** for a person who does not write code. No code text, file paths, or function names. Item IDs and links are allowed. **(script)** warns about backticks and file paths there. The owner decides if the spec goes to the client.
 10. The spec never contains a rule about how to write code or how agents work. A source can have such a rule, such as "each feature must have unit tests". Then propose a change to the correct document: `AGENTS.md`, a decision record, or `patterns.md`. **(reviewer)**
-11. Do not copy text from `architecture.md`, a decision record, or a REQ. Link to it. Each fact has one home. **(reviewer)**
+11. Do not copy text from `architecture.md`, a decision record, or a feature spec. Link to it. Each fact has one home. **(reviewer)**
 12. Give each fact the level where it applies. A rule for the whole project goes in a project document. A detail of one feature goes in that feature's documents. **(reviewer)**
 
 ## IDs
@@ -59,12 +59,13 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 3. Build order: dependencies first, then rank. A feature starts only when the features that it depends on are Done. From the features that can start, start the one with the lowest rank number.
 4. Each goal is served by one or more features, before the spec is Approved. **(script)**
 5. **(script)** fails on a dependency loop and on a dependency that is not in the map. It warns when a feature depends on a feature with a higher rank number. That feature must then be built first.
+6. When the project has milestones, the map can have a **Milestone** column. Each name in it is in the **Milestones** table. **(script)** There is no level between the project and the features. A large feature splits into more features.
 
 ## Traceability to features
 
-1. Each REQ has a `**Goals:**` line with one or more goal or constraint IDs. Maintenance work, such as a PHP upgrade, traces to the constraint that it keeps true. Never invent a goal to pass the check. **(script)**
+1. Each feature spec has a `**Goals:**` line with one or more goal or constraint IDs. Maintenance work, such as a PHP upgrade, traces to the constraint that it keeps true. Never invent a goal to pass the check. **(script)**
 2. A QA or SEC case can list quality target IDs in its `**Covers:**` line. **(script)** warns about a quality target with no case. Some targets apply to the whole product, such as the page speed of all pages. Test them in a project test plan, or with one case that names all the pages.
-3. A REQ cannot be Approved before `PROJECT.md` is Approved. **(script)**
+3. A feature spec cannot be Approved before `PROJECT.md` is Approved. **(script)**
 
 ## Pre-mortem
 
@@ -82,7 +83,7 @@ Do it for each project, before the spec is Approved.
 2. The spec cannot be Approved with a blocking open item, a `(proposed)` marker, or no pre-mortem date. **(script)** Open items that do not block can stay open.
 3. When the owner approves, write the name and the date on `**Approved by:**`. **(script)**
 4. Only the owner approves a change to goals, non-goals, and constraints. An agent proposes the change. An agent can fix a link or a typing error.
-5. When a REQ conflicts with the spec (it builds a non-goal, breaks a constraint, or misses a quality target), stop. Add an open item to the REQ. The owner changes one of the two documents. **(reviewer)**
+5. A feature spec can conflict with the spec: it builds a non-goal, breaks a constraint, or misses a quality target. Then stop. Add an open item to the feature spec. The owner changes one of the two documents. **(reviewer)**
 6. Record each approved change in **Changes**, with the date, the reason, and the approver.
 
 ## Review the spec

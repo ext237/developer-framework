@@ -24,12 +24,15 @@ docs/
         PROJECT.md            Project spec: goals, non-goals, constraints, quality targets, feature map.
     features/
         JAMES-001-tenant-export/
-            JAMES-001-REQ.md  Goal, scope, numbered requirements.
+            JAMES-001-FEATURE.md  Goal, scope, numbered requirements.
             JAMES-001-QA.md   Test cases for people or automated tests.
             JAMES-001-SEC.md  Security test cases.
             JAMES-001-UX.md   Optional: flows, screen states, accessibility notes.
+            JAMES-001-DESIGN.md  Optional: data model, contracts, alternatives. See references/design.md.
             JAMES-001-TASKS.md  Task map. The `docs-tasks` skill.
+            JAMES-001-DEFECTS.md  Defects found during development, with their history. The `defects` skill.
             tasks/            One file for each coding task.
+            security-defects/ Only when the project's AGENTS.md names it. Git ignores it. The `defects` skill.
             (other files)     Optional: mockups, sample data, evidence.
 ```
 
@@ -38,39 +41,42 @@ docs/
 1. **Project code:** uppercase letters and digits, such as `JAMES`. Record it in `docs/README.md`. Use one code per repository.
 2. **Feature ID:** project code and a 3-digit number: `JAMES-001`. Never reuse a number, even for a deleted feature.
 3. **Folder:** feature ID and a short lowercase description with hyphens: `JAMES-001-tenant-export`.
-4. **File:** feature ID and the document type: `JAMES-001-REQ.md`.
+4. **File:** feature ID and the document type: `JAMES-001-FEATURE.md`.
 5. **Item IDs** inside a document: feature ID, a type letter, and a 2-digit number.
 
 | Document | Item letter | Example | Required |
 | --- | --- | --- | --- |
-| REQ | R | `JAMES-001-R03` | Yes |
-| QA | Q | `JAMES-001-Q07` | Yes, before the REQ status is Approved |
+| feature spec | R | `JAMES-001-R03` | Yes |
+| QA | Q | `JAMES-001-Q07` | Yes, before the feature spec status is Approved |
 | SEC | S | `JAMES-001-S02` | Yes, when a requirement has the `[security]` tag |
 | UX | U | `JAMES-001-U01` | No |
 | TASKS | T | `JAMES-001-T02` | Yes, before development starts. The `docs-tasks` skill has the rules. |
+| DESIGN | None | | Only when a trigger in [references/design.md](references/design.md) applies |
+| DEFECTS | D | `JAMES-001-D01` | When a defect is found during development. The `defects` skill has the rules. |
 
 6. Never renumber or reuse an item ID. Mark a removed item `[retired]` and keep it in the document.
 
 ## Status
 
-Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`, or `Retired`.
+Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`, or `Retired`. The DEFECTS file has no status line. Each defect entry has a **State:** line.
 
-1. **Draft** documents are not authority. Do not build or accept work from a Draft REQ.
+1. **Draft** documents are not authority. Do not build or accept work from a Draft feature spec.
 2. **Approved** means a person accepted the document for development or testing.
 3. **Done** means the feature shipped, its tests pass, and its repository documents are updated. The `docs-repository` skill names those documents.
 4. Change the status only with the author's or owner's approval.
 5. When a document becomes Approved, write the approver's name and the date on its `**Approved by:**` line.
 
-Each REQ also has a `**Sources:**` line. It links to the tickets, messages, or notes that the feature comes from.
-Each REQ also has a `**Goals:**` line. It lists the project goal or constraint IDs that the feature serves, such as `JAMES-G01, JAMES-C02`.
+Each feature spec also has a `**Sources:**` line. It links to the tickets, messages, or notes that the feature comes from.
+Each feature spec also has a `**Clarity check:**` line. A feature spec cannot be Approved before the clarity check in [references/clarity.md](references/clarity.md) is done.
+Each feature spec also has a `**Goals:**` line. It lists the project goal or constraint IDs that the feature serves, such as `JAMES-G01, JAMES-C02`.
 
 ## Project spec
 
 `docs/project/PROJECT.md` is the top of the document tree. It says why the project exists, what success is, and what the project does not do.
 
-1. A Draft project spec is not authority. A REQ cannot be Approved before `PROJECT.md` is Approved.
+1. A Draft project spec is not authority. A feature spec cannot be Approved before `PROJECT.md` is Approved.
 2. Its IDs use the project code and a letter: goals `JAMES-G01`, constraints `JAMES-C01`, quality targets `JAMES-N01`, open items `JAMES-O01`.
-3. When a REQ conflicts with an Approved project spec, stop. Add an open item to the REQ. Only the owner changes goals, non-goals, and constraints.
+3. When a feature spec conflicts with an Approved project spec, stop. Add an open item to the feature spec. Only the owner changes goals, non-goals, and constraints.
 4. To start a project spec, read [references/project.md](references/project.md). The owner puts the source documents in `docs/intake/`. Ask questions only about conflicts between sources. Make each gap an open item.
 
 ## Traceability
@@ -80,7 +86,7 @@ Each REQ also has a `**Goals:**` line. It lists the project goal or constraint I
 3. Each requirement with the `[security]` tag has one or more SEC cases.
 4. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
 5. A case must not cover a requirement that does not exist.
-6. Each REQ has a `**Goals:**` line with one or more goal or constraint IDs from `PROJECT.md`.
+6. Each feature spec has a `**Goals:**` line with one or more goal or constraint IDs from `PROJECT.md`.
 7. A QA or SEC case can also list quality target IDs, such as `JAMES-N01`, in its `**Covers:**` line.
 
 ## When you change a document
@@ -92,7 +98,9 @@ You own the ripple. Your change can affect other files: an ID, a requirement, a 
 | Task | Read | Template |
 | --- | --- | --- |
 | The project spec, or new source documents in `docs/intake/` | [references/project.md](references/project.md) | [assets/PROJECT-template.md](assets/PROJECT-template.md) |
-| Requirements | [references/req.md](references/req.md) | [assets/REQ-template.md](assets/REQ-template.md) |
+| Requirements | [references/feature-spec.md](references/feature-spec.md) | [assets/FEATURE-template.md](assets/FEATURE-template.md) |
+| The clarity check before a feature spec is Approved | [references/clarity.md](references/clarity.md) | |
+| The design of a large or risky feature | [references/design.md](references/design.md) | [assets/DESIGN-template.md](assets/DESIGN-template.md) |
 | QA test cases | [references/qa.md](references/qa.md) | [assets/QA-template.md](assets/QA-template.md) |
 | Security test cases | [references/sec.md](references/sec.md) | [assets/SEC-template.md](assets/SEC-template.md) |
 | UX and accessibility notes | [references/ux.md](references/ux.md) | [assets/UX-template.md](assets/UX-template.md) |
@@ -105,15 +113,17 @@ Write all feature documents with the `asd-ste100` skill.
 
 Give the agent the feature folder path and its goal. For example:
 
-> Read `docs/features/JAMES-001-tenant-export/`. Start with `JAMES-001-REQ.md`. Build the requirements. Make the QA and SEC cases pass.
+> Read `docs/features/JAMES-001-tenant-export/`. Start with `JAMES-001-FEATURE.md`. Build the requirements. Make the QA and SEC cases pass.
+
+The **Related** section of a feature spec lists references, not work. Do not build or change a related feature unless the owner asks.
 
 For a feature that needs more than one hour of coding, split it into tasks with the `docs-tasks` skill. Then hand over one task at a time.
 
 Add this line to the project's `AGENTS.md`:
 
-> Feature documents are in `docs/features/<ID>-<description>/`. Read the REQ file first. Do not build from a Draft REQ.
+> Feature documents are in `docs/features/<ID>-<description>/`. Read the feature spec file first. Do not build from a Draft feature spec.
 >
-> The project spec is `docs/project/PROJECT.md`. Read the goals, constraints, and quality targets that the REQ names. Do not read the whole spec for each task.
+> The project spec is `docs/project/PROJECT.md`. Read the goals, constraints, and quality targets that the feature spec names. Do not read the whole spec for each task.
 
 ## Check the documents
 
@@ -123,14 +133,16 @@ python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
+In a feature spec, it also finds missing sections, wrong sensitivity values, and broken **Related** links. It finds requirements that do not use one of the five forms, and requirements outside a slice. It finds a missing clarity check on an Approved feature spec.
+It warns about a requirement with a number and no **Why:**, and about the size signals in [references/feature-spec.md](references/feature-spec.md). It also warns about a new or changed entity with no design document, and a UX document without each screen state.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.
 
 ```sh
 python3 -I .agents/skills/docs-features/scripts/check_project_spec.py docs
 ```
 
-Run this checker when you change `PROJECT.md`, a REQ `**Goals:**` line, a `**Covers:**` line, the index, a decision record, or a file in `docs/intake/`.
+Run this checker when you change `PROJECT.md`, a feature spec `**Goals:**` line, a `**Covers:**` line, the index, a decision record, or a file in `docs/intake/`.
 It finds missing sections and fields, and `(proposed)` markers and blocking open items in an Approved spec.
-It finds goals with no feature, REQs with no goal, and dependency loops.
+It finds goals with no feature, feature specs with no goal, and dependency loops.
 It finds a feature map, an index, or a decision record that is out of step with the spec, and new intake files.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `docs/project/PROJECT.md`.

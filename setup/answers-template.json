@@ -20,7 +20,7 @@
             "release": ""
         },
         "branch_protection": "written-rule-only",
-        "defect_tracker": "files",
+        "defect_tracker": "github",
         "issues_without_asking": false,
         "send_lessons": true,
         "notice_issues": false,

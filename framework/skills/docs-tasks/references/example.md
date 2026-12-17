@@ -44,7 +44,7 @@ The cause was in the process, not in the writing:
 
 1. The agent wrote dozens of tasks before any code existed. It did not know the names, so it wrote placeholders.
 2. The agent did not read the code. "Confirm the paths" moved that work to the developer.
-3. The REQ had gaps, such as "ordinary fields". The agent copied each gap into the task.
+3. The feature spec had gaps, such as "ordinary fields". The agent copied each gap into the task.
 4. The rules asked for IDs, links, and status lines. No rule asked for a field name, a value, or an example.
 
 ## The same task, rewritten
@@ -57,7 +57,7 @@ The project names and values here are examples.
 Saves each change to a task's fields in the task history.
 
 **Status:** Ready
-**Feature:** [JAMES-004-REQ.md](../JAMES-004-REQ.md)
+**Feature:** [JAMES-004-FEATURE.md](../JAMES-004-FEATURE.md)
 **Covers:** JAMES-004-R01, JAMES-004-R02
 **Automates:** JAMES-004-Q01, JAMES-004-Q02
 **Depends on:** JAMES-004-T01

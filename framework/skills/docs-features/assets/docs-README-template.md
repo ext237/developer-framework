@@ -8,7 +8,7 @@ Copy this file to `docs/README.md`. Replace `PROJ` with the project code. Delete
 
 The project spec is [project/PROJECT.md](project/PROJECT.md): goals, non-goals, constraints, and the feature map.
 
-Feature documents are in `features/<ID>-<description>/`. Read the REQ file first.
+Feature documents are in `features/<ID>-<description>/`. Read the feature spec file first.
 
 ## Features
 

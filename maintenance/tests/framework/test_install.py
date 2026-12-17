@@ -134,9 +134,9 @@ class AnswersTest(unittest.TestCase):
         self.assertIn("dependencies", skills)
 
     def test_defect_tracker_fills_agents_file(self) -> None:
-        self.assertIn("**Defect tracker:** Files in `docs/defects/`", INSTALL.agents_text(good_answers()))
-        text = INSTALL.agents_text(good_answers(defect_tracker="github"))
-        self.assertIn("**Defect tracker:** GitHub issues. Agents create issues after the owner approves each draft", text)
+        self.assertIn("**Bug reports after release:** Files in `docs/defects/`", INSTALL.agents_text(good_answers(defect_tracker="files")))
+        text = INSTALL.agents_text(good_answers())
+        self.assertIn("**Bug reports after release:** GitHub issues. Agents create issues after the owner approves each draft", text)
         self.assertIn("without asking", INSTALL.agents_text(good_answers(defect_tracker="github", issues_without_asking=True)))
         self.assertNotIn("[Files", text)
 

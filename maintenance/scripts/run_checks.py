@@ -39,6 +39,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -46,6 +47,16 @@ ROOT = Path(__file__).resolve().parents[2]
 TAIL_LINES = 20
 MODULES = ROOT / "maintenance" / "node_modules"
 NPM = "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium"
+
+# The one fake token for examples and tests. The secret scan allows only this exact value.
+# The same value is in .github/workflows/secrets.yml and in the "Fake secrets" rule of AGENTS.md.
+FAKE_TOKEN = "abc123def456"
+GITLEAKS_CONFIG = (
+    "[extend]\nuseDefault = true\n\n"
+    "[[allowlists]]\n"
+    "description = \"The one fake token for examples and tests\"\n"
+    f"regexes = [\"^{FAKE_TOKEN}[^A-Za-z0-9]*$\"]\n"
+)
 
 # Each tool that a check or a test needs: how to find it, and its install command.
 TOOLS = {
@@ -105,7 +116,14 @@ def repo_checks() -> list[tuple[str, list[str] | None]]:
         ("Repo tests", [py, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests/repo"]),
     ]
     # missing_tools() stops the run before this check when Gitleaks is missing.
-    items.append(("Secret scan (Gitleaks)", ["gitleaks", "git", "--redact", "--no-banner", "--ignore-gitleaks-allow", "."]))
+    # As in .github/workflows/secrets.yml: the config and the ignore folder are outside the checkout, so the
+    # scanned files cannot turn off the scan. The config allows only the one fake token, FAKE_TOKEN.
+    scan = Path(tempfile.mkdtemp(prefix="gitleaks-"))
+    (scan / "gitleaks.toml").write_text(GITLEAKS_CONFIG, encoding="utf-8")
+    (scan / "ignore").mkdir()
+    items.append(("Secret scan (Gitleaks)", ["gitleaks", "git", "--redact", "--no-banner", "--ignore-gitleaks-allow",
+                                             "--config", str(scan / "gitleaks.toml"),
+                                             "--gitleaks-ignore-path", str(scan / "ignore"), "."]))
     return items
 
 

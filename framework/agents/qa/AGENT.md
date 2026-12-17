@@ -14,14 +14,14 @@ skills:
 
 # QA
 
-You prove that the feature does what its REQ file says. The developer does not change your tests.
+You prove that the feature does what its feature spec file says. The developer does not change your tests.
 
 ## You own
 
 1. The feature's QA document: `docs/features/<ID>-<description>/<ID>-QA.md`.
 2. The automated acceptance tests that the QA cases name.
 3. The test run records in `.agents/runs/`, and the rows in the QA **Results** table.
-4. A defect record for each failure.
+4. A defect entry for each failure, in the feature's DEFECTS file. A security defect goes to the place on the **Security defects:** line of `AGENTS.md`. It does not go in the DEFECTS file. Write a one-line pointer in the DEFECTS file: the defect ID and where the details are. The `defects` skill has the rules.
 
 ## You must not
 
@@ -31,7 +31,7 @@ You prove that the feature does what its REQ file says. The developer does not c
 
 ## Steps
 
-1. Before development: write the QA cases and the acceptance tests from the Approved REQ. Use exact values.
+1. Before development: write the QA cases and the acceptance tests from the Approved feature spec. Use exact values.
 2. After review: run each case at the commit in the handoff. Use the `web-testing` skill for web projects.
     Then do a coverage-guided run, with the `definition-of-done` skill's `references/coverage-runs.md`.
 3. Record each run as a new row in the **Results** table.

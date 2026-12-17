@@ -21,11 +21,15 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 
 | State | The screen shows |
 | --- | --- |
+| First use | The user has never used the feature. Text and the first action. |
 | Empty | Text and the next action. |
 | Loading | A loading indicator. |
+| Partial | Less data than the screen is made for, such as 1 row in a chart. |
 | Normal | The data. |
 | Error | The error text and the recovery action. |
 | No permission | The refusal text. |
+
+Write "Not applicable." for a state that the screen cannot have.
 
 **Interactions:**
 

@@ -20,7 +20,7 @@ Give the first stage where the problem started. A defect that the review found i
 
 | Stage | Use when |
 | --- | --- |
-| **Specification** | The code agrees with the REQ, QA, SEC, UX, or task file. But that file is wrong, not complete, unclear, in conflict with itself, or cannot be tested. |
+| **Specification** | The code agrees with the feature spec, QA, SEC, UX, or task file. But that file is wrong, not complete, unclear, in conflict with itself, or cannot be tested. |
 | **Build** | The specification is correct and clear, but the result of the developer is wrong. |
 | **Review** | A reviewer missed a real defect that a later stage found, or reported a finding that is false. |
 

@@ -13,8 +13,8 @@ Report the results of these tools. Do not look for the same problems by hand.
 ## Requirements and scope
 
 - The change does each requirement that it claims. Each requirement ID in the commit or the pull request is real.
-- The change adds no feature, setting, or behavior that the REQ does not ask for.
-- A change in behavior that the REQ does not describe is a Decision finding, not a Fix.
+- The change adds no feature, setting, or behavior that the feature spec does not ask for.
+- A change in behavior that the feature spec does not describe is a Decision finding, not a Fix.
 
 ## Design
 

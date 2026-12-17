@@ -2,7 +2,7 @@
 
 **Goal:** each QA run and each security run reaches the code that the last run did not reach. A run tells the next run what it did not test.
 
-The cases from the REQ stay the acceptance tests. Coverage-guided tests are extra tests. They do not replace a QA case or a SEC case.
+The cases from the feature spec stay the acceptance tests. Coverage-guided tests are extra tests. They do not replace a QA case or a SEC case.
 Work in manual-verification mode (the `docs-features` skill's `references/qa.md`) has no coverage tool. Use this file only for the parts that have automated tests.
 
 ## Before the run

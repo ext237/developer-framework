@@ -18,9 +18,9 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 9. Mark each case **Automated** (give the test file and test name) or **Manual**.
 10. Use synthetic test data only. Never use real customer data.
 
-## Write the tests from the REQ
+## Write the tests from the feature spec
 
-1. Write the automated acceptance tests from the Approved REQ, before the code or at the same time.
+1. Write the automated acceptance tests from the Approved feature spec, before the code or at the same time.
 2. Write them from the requirements, not from the developer's code.
 3. See each new test fail once, for the right reason: the behavior is missing or wrong. A test that never failed proves nothing.
 4. To see the failure, use one of these:

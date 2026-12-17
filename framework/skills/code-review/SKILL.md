@@ -27,7 +27,7 @@ metadata:
 
 1. Get the diff: `git diff <base>...HEAD`, or the pull request. List the changed files.
     Then find the review scope: the changed functions, the code that calls them, and the code that they call. Search for each changed name, such as `grep -rn "save_task(" src/`. Review the changed files and this code. Read other code only when a finding needs it. For a change in the risky list of the `definition-of-done` skill's `references/test-scope.md`, follow the callers to the trust boundary. Record the scope in the report.
-2. Find the feature documents. Read the REQ, if the change has one. Note the requirement IDs.
+2. Find the feature documents. Read the feature spec, if the change has one. Note the requirement IDs.
 3. Find the technology skills for the changed files. Use the most specific skill first, such as `wordpress` before `php`.
 4. Read each skill's `references/review.md` and the "Security review checks" section of its `references/security.md`. When the change touches data, requests, jobs, errors, or logs, also read the `performance` and `logging` skills' `references/review.md`.
 5. Read [references/general.md](references/general.md). Apply the checks that fit the change.
@@ -36,7 +36,7 @@ metadata:
 8. Run `scripts/check_diff.py --base <base>`. Record the command and the exit code. Report each FAIL as a finding, and confirm each CHECK. [references/diff-checks.md](references/diff-checks.md) gives the rule for each check ID.
     Then run the secret scan with the command in the `team-workflow` skill's `references/ci.md`. A found secret, or CR16, is Blocking, with no exception. When Gitleaks is missing, the result is Not reviewed.
 9. Read each changed file. Apply the checks that need a person: the logic, the design, and the structure. Record each finding with its file and line.
-10. Compare the change with the REQ. Report missing requirements, extra work, and changed behavior.
+10. Compare the change with the feature spec. Report missing requirements, extra work, and changed behavior.
 11. Check the repository documents with the `docs-repository` skill's `references/review.md`. Run its checker with `--since` and the base branch.
 12. Report the findings with [references/findings.md](references/findings.md).
 13. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`. Security-sensitive functions include authentication, permissions, payments, and data deletion.

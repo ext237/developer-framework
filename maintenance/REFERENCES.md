@@ -254,7 +254,7 @@ Sources for protecting user data, enforcing permissions, reviewing application s
 
 **Supports:** [`security-review`](../framework/skills/security-review/SKILL.md) `references/validation.md` and `references/full-audit.md`, [`security-validator`](../framework/agents/security-validator/AGENT.md), and the coverage grid in [`definition-of-done`](../framework/skills/definition-of-done/SKILL.md) `references/coverage-runs.md`. Issues #46, #48, and #49.
 
-- [Cloudflare, "Build your own vulnerability harness" (2026-06-18)](https://blog.cloudflare.com/build-your-own-vulnerability-harness). Source of these ideas: a finding names the attacker and the broken boundary, a finding has a proof-of-concept test and a proposed fix, a separate validator tries to disprove each finding and files no findings, a different model validates, a hunt with no result is shallow and runs again, and a grid of code areas and attack types finds thin coverage. The framework adds the safeguards against a wrong rejection (Unconfirmed, owner-only rejection of high findings, kept rejections) and the planted weaknesses that measure misses. Cloudflare does not measure misses.
+- [Cloudflare, "Build your own vulnerability harness" (2026-06-18)](https://blog.cloudflare.com/build-your-own-vulnerability-harness). It is the source of these ideas. A finding names the attacker and the broken boundary. A finding has a proof-of-concept test and a proposed fix. A separate validator tries to disprove each finding and files no findings. A different model validates. A hunt with no result is shallow and runs again. A grid of code areas and attack types finds thin coverage. The framework adds the safeguards against a wrong rejection: Unconfirmed, owner-only rejection of high findings, and kept rejections. It also adds the planted weaknesses that measure misses. Cloudflare does not measure misses.
 - [Cloudflare, "Open-sourcing the new security-audit skill" (2026-12-09)](https://blog.cloudflare.com/new-security-audit-skill/) and the [security-audit-skill repository](https://github.com/cloudflare/security-audit-skill) (MIT). Source of the full audit engine, its incremental mode, and its cost. Also the benchmark of 451 cases from 90 public advisories. `maintenance/evals/security-bench-sample.json` names 20 of the cases.
 
 ### Secrets
@@ -310,13 +310,31 @@ The framework is inspired by ASD-STE100. The references do not establish formal 
 
 Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/project-spec-template-discussion.md` while the template discussions continue.
 
-- [Shape Up, chapter 6: problem, appetite, rabbit holes, and no-gos in a pitch](https://basecamp.com/shapeup/1.5-chapter-06): non-goals with reasons, and a ranked scope. The framework does not track budget.
+- [Shape Up, chapter 6: problem, appetite, rabbit holes, and no-gos in a pitch](https://basecamp.com/shapeup/1.5-chapter-06): non-goals with reasons. A ranked scope. The framework does not track budget.
 - [Shape Up, chapter 5: risks and rabbit holes](https://basecamp.com/shapeup/1.4-chapter-05)
 - [SVPG, product risk taxonomies](https://svpg.com/product-risk-taxonomies): the risk types value, usability, feasibility, and viability.
 - [Premortem (Gary Klein, prospective hindsight)](https://en.wikipedia.org/wiki/Premortem): the required pre-mortem.
 - [Working Backwards PR/FAQ templates, Colin Bryar](https://coda.io/@colin-bryar/working-backwards-how-write-an-amazon-pr-faq): start from the outcome for the customer.
 - [Project charter contents](https://thedigitalprojectmanager.com/projects/scope-management/project-charter/): success criteria, assumptions, constraints, and a named decision maker.
 - [GitHub Spec Kit](https://github.github.com/spec-kit/): a document before the plan. The framework has no separate constitution file.
+
+### Feature spec
+
+**Supports:** [`docs-features` requirements](../framework/skills/docs-features/references/feature-spec.md), [clarity check](../framework/skills/docs-features/references/clarity.md), [design document](../framework/skills/docs-features/references/design.md), and the [`defects`](../framework/skills/defects/SKILL.md) DEFECTS file.
+
+Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/feature-spec-template-discussion.md`.
+
+- [EARS: Easy Approach to Requirements Syntax (Mavin et al., RE 2009)](https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax): five requirement forms. "If, then" is kept for unwanted behavior.
+- [INCOSE Guide to Writing Requirements v4](https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf): a rationale attribute for each requirement. The framework uses a **Why:** line only where the reason is not obvious.
+- [Matt Wynne, Example Mapping](https://cucumber.io/blog/example-mapping-introduction) and [Specification by Example (Gojko Adzic)](https://en.wikipedia.org/wiki/Specification_by_example): key examples under each rule, and size signals.
+- [Jeff Patton, User Story Mapping](https://www.oreilly.com/library/view/user-story-mapping/9781491904893/): the walking skeleton as slice 1.
+- [GitHub Spec Kit templates](https://www.mintlify.com/github/spec-kit/advanced/templates): key entities, independent tests for each story, and a clarify step before the plan.
+- [Malte Ubl, Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/): the DESIGN document sections, with alternatives considered.
+- [Scott Hurff, the UI stack](https://www.scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack/): the partial state.
+- [Birgitta Böckeler, Understanding Spec-Driven-Development](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html): one process for each size of work is too heavy. So the DESIGN document is optional, with fixed triggers.
+- [Ambig-SWE (arXiv 2502.13069)](https://arxiv.org/html/2502.13069v1) and [Orchid (arXiv 2604.21505)](https://www.alphaxiv.org/abs/2604.21505): models find their own gaps badly, and ambiguity lowers code quality. The clarity check uses a separate reader.
+- [Constraint decay (arXiv 2605.06445)](https://arxiv.org/html/2605.06445): data-layer errors are the main cause of logic errors. The feature spec has a **Data** section.
+- [GitHub Docs, repository security advisories](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories): only public repositories have them. The one-time security defects check uses this.
 
 ## Email
 

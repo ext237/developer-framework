@@ -10,7 +10,7 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 | --- | --- | --- |
 | Header | Status, feature link, covers, depends on, estimate | |
 | **Goal** | What works after the task that did not work before. One or two sentences. | "Record field changes." |
-| **Requirements** | The requirement text, copied from the REQ, with each ID | "Core Services §11" |
+| **Requirements** | The requirement text, copied from the feature spec, with each ID | "Core Services §11" |
 | **Current state** | The files that exist now, with their paths, and what each does for this task | "Confirm the paths before coding." |
 | **Changes** | Each file to create or change. For each: the class, function, route, table, or screen, with names and types. | "Implement the result in Purpose." |
 | **Data and examples** | One example input and the exact output: rows, JSON, or screen text | No example |
@@ -26,7 +26,7 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 3. Read each path in **Current state** in the code. Mark each new file `(new)` in **Changes**.
 4. Make the design decisions: names, types, data shapes, and error results. That is the purpose of the task.
     End each list item in **Changes** and **Errors** with its source tag: `[src: JAMES-004-R01, new]`.
-    A source is a REQ or QA ID, a task ID, a decision ID such as `JAMES-ADR-004`, a file in the repository, or `new`.
+    A source is a feature spec or QA ID, or a task ID. It can be a decision ID such as `JAMES-ADR-004`, or a design document ID such as `JAMES-004-DESIGN`. It can also be a file in the repository, or `new`.
     `new` means that you made the choice, with no source in the project. The design check in [ready.md](ready.md) reviews each `new` choice.
 5. Use the names from the tasks that this task depends on. Read their code when they are Done.
 6. Give each acceptance test exact values. "It works" and "is recorded" are not values.

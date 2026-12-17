@@ -8,7 +8,7 @@ Copy the part that you need into the message to the agent. Replace each part in 
 **Tier:** [t0, t1, t2, t3, or t4, from the task file]
 **Task:** [task ID, such as JAMES-004-T02, or the defect ID. The usage log reads the ID from the handoff.]
 **Work:** [one sentence: the result that the agent must give]
-**Read first:** [task file, REQ, QA, SEC, or defect record path]
+**Read first:** [task file, feature spec, QA, SEC, or defect record path]
 **Branch or worktree:** [name and path]
 **Base commit:** [commit]
 **Final commit:** [commit, for a review or a test run. "None" for new code.]

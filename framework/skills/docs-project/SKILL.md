@@ -29,7 +29,7 @@ docs/project/
 
 1. The project code is the one in `docs/README.md`. The `docs-features` skill defines it.
 2. Never reuse a decision number. Use the next free number.
-3. Design notes for one feature go in that feature's folder, in its UX document. Put notes in `design/` only when they apply to more than one feature.
+3. Design notes for one feature go in that feature's folder. Interface notes go in its UX document, and technical design goes in its DESIGN document. The `docs-features` skill has the rules. Put notes in `design/` only when they apply to more than one feature.
 
 ## Always apply
 

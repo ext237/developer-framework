@@ -66,7 +66,9 @@ Agents and people find each test record in one of these places:
 | Each test run: the QA report, the runner output, screenshots | `.agents/runs/<date>-<feature ID>-<role>/` | No |
 | A row for each run of each QA and SEC case: result, duration, and defect | The Results table in the feature's QA and SEC documents | Yes |
 | The test report for each release | `docs/releases/<version>-test-report.md` | Yes |
-| Each defect that a test found | `docs/defects/` | Yes |
+| Each defect found during development | The feature's `<feature ID>-DEFECTS.md` | Yes |
+| Each security defect | The place on the **Security defects:** line of `AGENTS.md` | No |
+| Each bug report after release | GitHub issues, or `docs/defects/` | Issues: not in Git |
 
 Read [references/test-records.md](references/test-records.md) before you write a test run record, a release test report, or a hand-off to another agent.
 

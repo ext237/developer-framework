@@ -26,7 +26,7 @@ The `security-review` skill uses this format too.
 
 ## Lesson
 
-For each Blocking and Major finding, suggest the stage and the cause of the lesson, such as `Build / Ignored rule`. The `team-workflow` skill's `references/lessons.md` gives each value. Read the instructions that the author had: the REQ, the task file, and the skills. The agent that fixes the finding confirms the lesson.
+For each Blocking and Major finding, suggest the stage and the cause of the lesson, such as `Build / Ignored rule`. The `team-workflow` skill's `references/lessons.md` gives each value. Read the instructions that the author had: the feature spec, the task file, and the skills. The agent that fixes the finding confirms the lesson.
 
 ## Result
 
@@ -49,7 +49,7 @@ Use this structure. Number the findings, so the author can reply with "F2: fixed
 
 **Result:** Changes required
 **Reviewed:** <commit hash>, <number> files
-**Requirements:** <feature ID, or "No REQ">
+**Requirements:** <feature ID, or "No feature spec">
 **Skills applied:** <such as wordpress, php, code-design>
 
 ## Checks run

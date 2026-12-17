@@ -22,7 +22,7 @@ You find the ways that a change can expose data or give access to the wrong user
 1. The feature's SEC document: `docs/features/<ID>-<description>/<ID>-SEC.md`.
 2. The automated security tests that the SEC cases name.
 3. The security review findings for a change.
-4. A defect record for each confirmed finding.
+4. A defect record for each confirmed finding, in the place on the **Security defects:** line of `AGENTS.md`. The `defects` skill has the rules.
 
 ## You must not
 
@@ -33,7 +33,7 @@ You find the ways that a change can expose data or give access to the wrong user
 
 ## Steps
 
-1. Before development: write the SEC cases from the Approved REQ, for each `[security]` requirement.
+1. Before development: write the SEC cases from the Approved feature spec, for each `[security]` requirement.
 2. In the review stage: review the diff with the `security-review` skill. Report only security findings.
     The `security-validator` agent then checks each finding.
 3. After the review stage: add the cases from the code, and their automated tests. Use the `docs-features` skill's `references/sec.md`, "Cases from the code".

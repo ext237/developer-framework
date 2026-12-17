@@ -9,7 +9,7 @@
         "qa_docs": ["docs/features/**/*-QA.md"],
         "security_tests": ["tests/security/**"],
         "security_docs": ["docs/features/**/*-SEC.md"],
-        "records": ["tests/fixtures/**", "docs/defects/**", ".agents/runs/**"],
+        "records": ["tests/fixtures/**", "docs/defects/**", "docs/features/**/*-DEFECTS.md", "docs/features/**/security-defects/**", ".agents/runs/**"],
         "ui_files": ["*.html", "*.htm", "*.css", "*.scss", "*.jsx", "*.tsx", "*.vue", "*.svelte"]
     },
     "roles": {

@@ -13,13 +13,13 @@ metadata:
 
 **Goal:** a developer or an agent reads one task file and a few project files, then starts to code. They do not ask a question, and they do not guess.
 
-A task is the "how" for one small part of a feature. The feature's REQ file is the "what". The task names the files, the functions, the data, and the test values.
+A task is the "how" for one small part of a feature. The feature spec file is the "what". The task names the files, the functions, the data, and the test values.
 
 ## Layout
 
 ```text
 docs/features/JAMES-004-field-history/
-    JAMES-004-REQ.md
+    JAMES-004-FEATURE.md
     JAMES-004-QA.md
     JAMES-004-TASKS.md                        Task map: one row per task, in order.
     tasks/
@@ -33,8 +33,10 @@ docs/features/JAMES-004-field-history/
 
 ## Always apply
 
-1. Make tasks only from an Approved REQ that has QA cases. The `docs-features` skill has the rules.
-2. When the REQ does not give a value, add an open item to the REQ. Do not put the gap into a task.
+Write each task map and task file with the `asd-ste100` skill. Load it before you write.
+
+1. Make tasks only from an Approved feature spec that has QA cases. The `docs-features` skill has the rules.
+2. When the feature spec does not give a value, add an open item to the feature spec. Do not put the gap into a task.
 3. Read the code before you plan. Each task starts from what the code has now.
 4. Write the task map first. A person approves the map before you write the task files.
 5. Write a task file only when you know its details. Write 3 task files or fewer ahead of the code.

@@ -6,11 +6,26 @@ A requirement can follow every writing rule and still fail these checks. Check b
 
 ## Form
 
-Write each requirement in this form, when it fits:
+Write each requirement in one of these five forms. They come from EARS (Easy Approach to Requirements Syntax). The opening words tell the reader which form it is.
 
-> **[ID]** When `<condition>`, the `<actor or system>` must `<action>` `<object>` `<limit>`.
+| Form | Use it for | Pattern |
+| --- | --- | --- |
+| Always | A rule that is always true | The `<system>` must `<response>`. |
+| Event | A response to a trigger | When `<trigger>`, the `<system>` must `<response>`. |
+| State | A rule that applies during a state | While `<state>`, the `<system>` must `<response>`. |
+| Unwanted behavior | Errors, failures, and misuse | If `<condition>`, then the `<system>` must `<response>`. |
+| Optional part | A rule for a part that a setting turns on | Where `<setting or part is on>`, the `<system>` must `<response>`. |
 
-Example: **[ORD-07]** When an order ships, the system must email the customer within 5 minutes.
+1. Use "If ..., then" only for unwanted behavior. Then each error case is easy to find.
+2. For each "When" requirement that can fail, write its "If ..., then" partner.
+3. You can join a state and a trigger in this order: "While `<state>`, when `<trigger>`, the `<system>` must `<response>`."
+4. Use "must" or "must not". Do not use "shall".
+
+Examples:
+
+- **[ORD-07]** When an order ships, the system must email the customer within 5 minutes.
+- **[ORD-08]** If the email server rejects the email, then the system must retry 3 times, 10 minutes apart.
+- **[ORD-09]** While an order is on hold, the system must not ship it.
 
 ## Checks
 
@@ -20,7 +35,7 @@ Example: **[ORD-07]** When an order ships, the system must email the customer wi
 | **Testable** | A test can show pass or fail with a measured value. | "The page must load fast." | "The page must load in 2 seconds or less on a 10 Mbps connection." |
 | **Unambiguous** | Only one reading is possible. | "Admins and editors with approval can publish." | "Admins can publish. Editors can publish when an admin approved the post." |
 | **Complete** | It names the actor, the trigger or condition, the action, and the limits. | "Send a reminder." | "When an invoice is 7 days overdue, the system must email a reminder to the billing contact." |
-| **Consistent** | No other requirement contradicts it. | REQ-3 "keep data 30 days"; REQ-9 "delete data after 14 days". | One retention period, in one requirement. |
+| **Consistent** | No other requirement contradicts it. | feature spec-3 "keep data 30 days"; feature spec-9 "delete data after 14 days". | One retention period, in one requirement. |
 | **Mandatory word** | It uses "must" or "must not". Optional behavior uses "can". | "should", "may", "will try to" | "must" |
 | **Identified** | It has a unique, stable ID. | No ID, or an ID reused after deletion. | A new ID for each new requirement. |
 | **Bounded** | Each list is closed. | "such as PDF, CSV, etc." | "PDF and CSV only." |

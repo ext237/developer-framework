@@ -1,6 +1,6 @@
 ---
 name: defects
-description: Fixing defects at their root cause, not patching the symptom - reproduce, trace a wrong value back to where it first goes wrong, fix it there, and prove the fix with a test. Also defect records in docs/defects/, repeated failed fixes, and independent checks. Use when fixing a bug, a failing test, an error, or a crash, when reviewing a fix, or when a fix did not work.
+description: Fixing defects at their root cause, not patching the symptom - reproduce, trace a wrong value back to where it first goes wrong, fix it there, and prove the fix with a test. Also defect records (the feature's DEFECTS file during development, GitHub issues or docs/defects/ after release), repeated failed fixes, and independent checks. Use when fixing a bug, a failing test, an error, or a crash, when reviewing a fix, or when a fix did not work.
 license: MIT
 metadata:
   author: "Joe Lippeatt"
@@ -29,6 +29,8 @@ Trace it back. Possible causes: the import drops empty cells, a form skips a fie
 
 ## Always apply
 
+Write each defect record with the `asd-ste100` skill. Load it before you write.
+
 1. Reproduce the defect first. Write a test that fails because of the defect, before you change the code.
 2. Trace the wrong value or state back to the first place where it differs from the expected value. That place is the cause. See [references/diagnosis.md](references/diagnosis.md).
 3. Fix the code at the cause. Do not fix it where the symptom appears, unless the two are the same place.
@@ -43,14 +45,18 @@ Trace it back. Possible causes: the import drops empty cells, a form skips a fie
 
 ## Records
 
-A defect that you find and fix in the same change needs no record. Write the cause and the fix in the pull request.
-Record each other defect. This includes each review, QA, security, and image finding that is not fixed in the same change.
+Record each defect, from each source. The agent that fixes a defect reads its record. Records are in one place, so a person can find them too.
 
-1. Use the defect tracker in the project's `AGENTS.md`: files in `docs/defects/`, or GitHub issues.
-2. Use the same content in both trackers: [assets/defect-template.md](assets/defect-template.md).
-3. Before you write a record, search for an open record of the same defect. Update that record in place of a new one.
-4. For GitHub issues: show the owner each draft, and create the issue after approval. Do not ask when `AGENTS.md` says that agents create issues without asking.
-5. Never put a security defect in a public issue. Rules: [references/records.md](references/records.md).
+| When the defect is found | Record |
+| --- | --- |
+| During development: by the reviewer, security, QA, performance, or the image report | One entry in the feature's `<feature ID>-DEFECTS.md` file. Use [assets/DEFECTS-template.md](assets/DEFECTS-template.md). |
+| After release | A GitHub issue with the label `defect`, or a file in `docs/defects/`, as the project's `AGENTS.md` says. Use [assets/defect-template.md](assets/defect-template.md). |
+| A security defect, at any time | The place on the **Security defects:** line of the project's `AGENTS.md`. Never a public issue. |
+
+1. Keep the full history of a defect in its one entry: the finding, each attempt, each rejection, and each repair.
+2. Before you write a record, search for an open record of the same defect. Update that record in place of a new one.
+3. For GitHub issues: show the owner each draft, and create the issue after approval. Do not ask when `AGENTS.md` says that agents create issues without asking.
+4. Rules for security defects, attempts, and closing: [references/records.md](references/records.md).
 
 ## Read more only when needed
 

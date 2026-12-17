@@ -102,11 +102,11 @@ class LoadedSkillsTest(unittest.TestCase):
 
     def test_read_of_a_skill_reference_counts(self) -> None:
         event = json.dumps({"type": "item.completed", "item": {"type": "command_execution",
-                            "command": "cat .agents/skills/docs-features/{references/req.md,assets/REQ-template.md}"}})
+                            "command": "cat .agents/skills/docs-features/{references/feature-spec.md,assets/FEATURE-template.md}"}})
         self.assertEqual(RUNNER.loaded_skills(event), {"docs-features"})
 
     def test_project_path_outside_the_skills_folder_does_not_count(self) -> None:
-        event = claude_event("Bash", {"command": "cat docs/features/DEMO-001-task-history/DEMO-001-REQ.md src/tasklog/app.py"})
+        event = claude_event("Bash", {"command": "cat docs/features/DEMO-001-task-history/DEMO-001-FEATURE.md src/tasklog/app.py"})
         self.assertEqual(RUNNER.loaded_skills(event), set())
 
     def test_listing_in_a_tool_result_does_not_count(self) -> None:
@@ -320,7 +320,7 @@ class BuildProjectTest(unittest.TestCase):
             self.assertTrue((folder / ".agents" / "skills" / "docs-tasks" / "SKILL.md").is_file())
             self.assertTrue((folder / ".claude" / "agents" / "reviewer.md").is_file())
             self.assertTrue((folder / ".codex" / "agents" / "reviewer.toml").is_file())
-            self.assertTrue((folder / "docs" / "features" / "DEMO-001-task-history" / "DEMO-001-REQ.md").is_file())
+            self.assertTrue((folder / "docs" / "features" / "DEMO-001-task-history" / "DEMO-001-FEATURE.md").is_file())
         finally:
             shutil.rmtree(folder)
 

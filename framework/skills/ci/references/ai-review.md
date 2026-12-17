@@ -31,7 +31,7 @@ For each choice, confirm the features and the price in the official documents. T
 The default review of most tools reports style, names, and typos. The formatter and the linter find those already. Tell the reviewer to skip them.
 Give the reviewer these priorities, in this order:
 
-1. **Business logic.** The code does what the REQ says, for each input and each state.
+1. **Business logic.** The code does what the feature spec says, for each input and each state.
 2. **Injection.** Values from outside go to SQL, shell commands, and HTML only through parameters or escaping.
 3. **Edge cases.** Missing, empty, wrong-type, out-of-range, repeated, and concurrent input. Errors that the code catches and ignores.
 4. **Queries and calls in a loop.** N+1 queries, and remote calls that one batch call can do.
