@@ -80,6 +80,7 @@ When a task has a small `t4` part, make the `t4` part its own task. Then the res
 | QA cases | `t2`, with the `qa` agent |
 | SEC cases, and each security review | `t3`, with the `security` agent. For `t4` code, `security-t4`. |
 | A task file | `t3`, to the standard of the lowest tier that the task fits |
+| The acceptance test code of a task | `t3`, the task author, in the same pass as the task file |
 | The reader of the ready check | The tier of the task. See [ready.md](ready.md). |
 | Code comments | `t2`. The reviewer compares each comment with the code. |
 | The review of a change | `t2` with `reviewer`. For a `t3` or `t4` task, `reviewer-t3`. |
@@ -106,7 +107,7 @@ A free-text reason, such as "too complex", is not a claim.
     python3 -I .agents/skills/team-workflow/scripts/check_handback.py HAND_BACK_FILE --task TASK_FILE --session SESSION_FILE
     ```
 
-    The session file is the Claude Code or Codex session file of the run. The usage report finds it. For a **Done** result of a `t0` or `t1` task, give `--base` with the base commit of the handoff. `--help` lists each check.
+    The session file is the Claude Code or Codex session file of the run. The usage report finds it. For each **Done** result, give `--base` with the base commit of the handoff. The checker then fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line. It prints the changed lines for the **Done record:** line. `--help` lists each check.
 
 2. Read the claim or the question. When the task already gives the fact, reject it. Send the task back to the same tier one time, with a pointer to the fact. After a second rejected hand-back, raise the tier, so that the build does not stop.
 3. Record each rejected question or claim in the **Work log** of the task, with the tier of the agent: `Rejected <Question or Escalated> (t0): <reason>`. The usage report counts it for that tier only.

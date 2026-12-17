@@ -41,6 +41,7 @@ SPEC = f"""# {FID}-FEATURE: Field history
 """
 
 QA = f"# {FID}-QA: Field history\n\n**{FID}-Q01** Saves rows.\n\n**{FID}-Q02** Saves no row.\n"
+SEC = f"# {FID}-SEC: Field history\n\n**{FID}-S01** A viewer reads the history of a task in another company.\n"
 
 MAP = f"""# {FID}-TASKS: Field history
 
@@ -64,10 +65,12 @@ def make_repo(root: Path, tasks: dict[str, str]) -> None:
     (feature / "tasks").mkdir(parents=True)
     (feature / f"{FID}-FEATURE.md").write_text(SPEC, encoding="utf-8")
     (feature / f"{FID}-QA.md").write_text(QA, encoding="utf-8")
+    (feature / f"{FID}-SEC.md").write_text(SEC, encoding="utf-8")
     (feature / f"{FID}-TASKS.md").write_text(MAP, encoding="utf-8")
     for name, text in tasks.items():
         (feature / "tasks" / name).write_text(text, encoding="utf-8")
-    for path in ("app/Models/Task.php", "app/Services/TaskService.php"):
+    for path in ("app/Models/Task.php", "app/Services/TaskService.php",
+                 "tests/Feature/Audit/FieldChangeRecorderTest.php", "tests/Feature/TaskUpdateTest.php"):
         (root / path).parent.mkdir(parents=True, exist_ok=True)
         (root / path).write_text("<?php\n", encoding="utf-8")
 
@@ -219,9 +222,74 @@ class CheckTasksTests(unittest.TestCase):
         code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
         self.assertEqual(code, 1)
         self.assertIn("[security] requirement", output)
+        self.assertIn("lists no S ID", output)
+        task = task.replace(f"{FID}-R02, {FID}-R03", f"{FID}-R02, {FID}-R03, {FID}-S01")
         for tier in ("t3", "t4"):
             code, output = self.check({f"{FID}-T02-record-task-changes.md": task.replace("**Tier:** t2.", f"**Tier:** {tier}.")})
             self.assertEqual(code, 0, output)
+
+    def test_missing_or_unknown_type_fails(self) -> None:
+        for task in (GOOD_TASK.replace("**Type:** feature\n", ""), GOOD_TASK.replace("**Type:** feature", "**Type:** chore")):
+            code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+            self.assertEqual(code, 1)
+            self.assertIn("**Type:** must be one of", output)
+
+    def test_type_needs_its_lines(self) -> None:
+        task = GOOD_TASK.replace("**Type:** feature", "**Type:** bugfix")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("needs a **Defect:** line", output)
+        task = task.replace("**Type:** bugfix", f"**Type:** bugfix\n**Defect:** {FID}-D03")
+        self.assertEqual(self.check({f"{FID}-T02-record-task-changes.md": task})[0], 0)
+
+    def test_general_security_phrase_fails(self) -> None:
+        task = GOOD_TASK.replace("**Output:** None. This task shows no value.", "**Output:** Follow security best practices.")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("general reminder", output)
+
+    def test_none_control_needs_a_reason_when_changes_has_a_trigger(self) -> None:
+        task = GOOD_TASK.replace("Use one database transaction", "Add the route `PATCH /tasks/{id}`. Use one database transaction")
+        task = task.replace("**Input:** None. The values come from", "**Input:** None.\n**Note:** The values come from")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("**Input:** None. needs a reason", output)
+
+    def test_controls_fact_needs_a_property_test(self) -> None:
+        task = GOOD_TASK.replace("    - Kind: property\n", "    - Kind: example\n")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("needs a property test", output)
+
+    def test_run_line_must_name_the_task_tests(self) -> None:
+        task = GOOD_TASK.replace("**Run:** `php artisan test --filter=FieldChangeRecorderTest`", "**Run:** `php artisan test`")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("**Run:** must name", output)
+
+    def test_done_task_needs_a_done_record(self) -> None:
+        task = GOOD_TASK.replace("**Status:** Ready", "**Status:** Done")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 1)
+        self.assertIn("**Done record:**", output)
+        task = task.replace("**Patterns:** None.", "**Patterns:** None.\n**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines.")
+        self.assertEqual(self.check({f"{FID}-T02-record-task-changes.md": task})[0], 0)
+
+    def test_map_slices_match_the_feature_spec(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": GOOD_TASK})
+            feature = Path(folder) / "docs" / "features" / FOLDER
+            (feature / f"{FID}-FEATURE.md").write_text(SPEC + "\n## Slices\n\n1. **Walking skeleton:** R01.\n2. **Next:** R02.\n", encoding="utf-8")
+            code, output = run(Path(folder))
+            self.assertEqual(code, 1)
+            self.assertIn("no Slice column", output)
+            rows = MAP.replace("| Task | Title |", "| Task | Slice | Title |").replace("| --- | --- |", "| --- | --- | --- |", 1)
+            for number in ("01", "02", "03", "04", "05"):
+                rows = rows.replace(f"| {FID}-T{number} |", f"| {FID}-T{number} | 1 |")
+            (feature / f"{FID}-TASKS.md").write_text(rows, encoding="utf-8")
+            code, output = run(Path(folder))
+            self.assertEqual(code, 1)
+            self.assertIn("slice 2 of the feature spec has no task", output)
 
     def test_text_in_three_tasks_warns(self) -> None:
         line = "\nUse only disposable synthetic fixtures and approved local runners in each test.\n"

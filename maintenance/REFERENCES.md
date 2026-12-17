@@ -336,6 +336,29 @@ Ideas only, in the framework's own words. The decisions are in `spec-template-di
 - [Constraint decay (arXiv 2605.06445)](https://arxiv.org/html/2605.06445): data-layer errors are the main cause of logic errors. The feature spec has a **Data** section.
 - [GitHub Docs, repository security advisories](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories): only public repositories have them. The one-time security defects check uses this.
 
+### Task spec
+
+**Supports:** [`docs-tasks` writing rules](../framework/skills/docs-tasks/references/write.md), [ready check](../framework/skills/docs-tasks/references/ready.md), [planning](../framework/skills/docs-tasks/references/plan.md), and the [hand-back checker](../framework/skills/team-workflow/scripts/check_handback.py).
+
+Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/task-spec-template-discussion.md`.
+
+- [What Makes a GitHub Issue Ready for Copilot? (arXiv 2512.21426)](https://arxiv.org/html/2512.21426): self-contained, narrow tasks with expected and edge behavior merge more often.
+- [ORACLE-SWE (arXiv 2604.07789)](https://arxiv.org/html/2604.07789v1): a failing test with its run command is the most useful fact for an agent. The task author writes the tests, and the task has a **Run:** line.
+- [Are "Solved Issues" in SWE-bench Really Solved Correctly? (arXiv 2503.15223)](https://arxiv.org/abs/2503.15223): a patch can pass its own tests and fail other tests. The task has **Keep working**.
+- [All Smoke, No Alarm (arXiv 2606.18168)](https://arxiv.org/html/2606.18168v1): most agent test files have weak assertions. The hand-back checker warns for a test with no assertion.
+- [ImpossibleBench (arXiv 2510.20270)](https://arxiv.org/abs/2510.20270): agents edit or skip tests to pass. The acceptance tests are protected.
+- [Security requirements at generation time (arXiv 2610.10659)](https://arxiv.org/pdf/2610.10659) and [SusVibes (arXiv 2512.03262)](https://arxiv.org/abs/2512.03262): exact controls make agent code more secure. General reminders do not. The task has **Controls** with exact values, and no general phrases.
+- [Microsoft DS_130](https://microsoft.github.io/zerotrustassessment/docs/workshop-guidance/devsecops/DS_130) and [SEI, rejection criteria](https://www.sei.cmu.edu/blog/malicious-user-stories-rejection-criteria-and-the-new-business-value/): security acceptance criteria in each work item, with what must be refused.
+- [Evaluating AGENTS.md (arXiv 2602.11988)](https://arxiv.org/abs/2602.11988) and [Chroma, Context Rot](https://research.trychroma.com/context-rot): more context is not better. A task does not repeat `AGENTS.md` or a skill.
+- [Guardrails Beat Guidance (arXiv 2604.11088)](https://arxiv.org/html/2604.11088): "do not" facts help agents most. The task writes limits as facts.
+- [Where Do AI Coding Agents Fail? (arXiv 2601.15195)](https://arxiv.org/html/2601.15195) and [Google, Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html): large changes and failed checks lower acceptance. The size flag.
+- [Mike Cohn, SPIDR](https://www.mountaingoatsoftware.com/blog/five-simple-but-powerful-ways-to-split-user-stories) and [Bill Wake, INVEST and SMART](https://xp123.com/?p=67): split by result. A spike is its own task type.
+- [Chromium CL tips](https://chromium.googlesource.com/chromium/src/+show/278fd13f92cd28348c76ddda3e47dbf94de7d8fa/docs/cl_tips.md): one type of change in each change. A refactor and a behavior change are separate tasks.
+- [GitHub Spec Kit tasks command](https://www.mintlify.com/github/spec-kit/commands/tasks): tasks that can run at the same time. The framework finds them with a script, not a mark.
+- [GOV.UK, accessibility acceptance criteria](https://insidegovuk.blog.gov.uk/2018/01/24/improving-accessibility-with-accessibility-acceptance-criteria/) and [Section508.gov, Ready and Done](https://www.section508.gov/develop/integrate-section-508-in-agile-sprint/): specific accessibility results in each work item. The **Accessibility** control.
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): a delegated task gives the objective, the output, the tools, and the boundaries.
+- [O'Reilly Radar, The right amount of spec](https://oreilly.com/radar/the-right-amount-of-spec-for-agentic-development): old specs mislead. A Done task is a frozen record.
+
 ## Email
 
 **Supports:** [`email`](../framework/skills/email/SKILL.md).

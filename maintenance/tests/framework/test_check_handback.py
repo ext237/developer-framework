@@ -175,6 +175,49 @@ class HandbackCheckTest(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("give --base", output)
 
+    def test_done_checks_protected_tests_and_the_acceptance_table(self) -> None:
+        task = TASK.format(questions="None.").replace("**Tier:** t0.", "**Covers:** DEMO-001-R01\n**Tier:** t2.").replace(
+            "## Questions", "## Controls\n\n**Input:** `title` is 1 to 200 characters.\n\n"
+            "## Acceptance tests\n\n**Test file:** `tests/test_save.py`\n\n1. `test_saves_title`\n\n## Questions")
+        table = ("**Acceptance:**\n\n| Item | Test | Result |\n| --- | --- | --- |\n| test_saves_title | test_saves_title | PASS |\n"
+                 "| DEMO-001-R01 | test_saves_title | PASS |\n| Controls: Input | test_saves_title | PASS |\n")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-C", str(root)]
+            subprocess.run(git[:-2] + ["init", "-q", str(root)], check=True)
+            (root / "tests").mkdir()
+            (root / "tests" / "test_save.py").write_text("def test_saves_title():\n    assert save_task('A') == 1\n", encoding="utf-8")
+            subprocess.run(git + ["add", "."], check=True)
+            subprocess.run(git + ["commit", "-q", "-m", "task and tests"], check=True)
+            base = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+            (root / "task.md").write_text(task, encoding="utf-8")
+            (root / "save.py").write_text("def save_task(title):\n    return 1\n", encoding="utf-8")
+            subprocess.run(git + ["add", "save.py"], check=True)
+            subprocess.run(git + ["commit", "-q", "-m", "code"], check=True)
+            command = [sys.executable, "-I", str(SCRIPT), str(root / "h.md"), "--task", str(root / "task.md"), "--base", base, "--root", str(root)]
+
+            # A complete table passes, and the checker prints the size.
+            (root / "h.md").write_text(handback("Done") + table, encoding="utf-8")
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("SIZE 2 code lines", result.stdout)
+
+            # A missing line in the table fails.
+            (root / "h.md").write_text(handback("Done") + table.replace("| Controls: Input | test_saves_title | PASS |\n", ""), encoding="utf-8")
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("Controls: Input", result.stdout)
+
+            # A change to the protected test file, with a skip marker, fails.
+            (root / "h.md").write_text(handback("Done") + table, encoding="utf-8")
+            (root / "tests" / "test_save.py").write_text("import pytest\n@pytest.mark.skip\ndef test_saves_title():\n    pass\n", encoding="utf-8")
+            subprocess.run(git + ["commit", "-q", "-am", "skip"], check=True)
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("protected test file", result.stdout)
+            self.assertIn("skip marker", result.stdout)
+            self.assertIn("has no assertion", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

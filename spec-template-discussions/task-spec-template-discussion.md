@@ -2,16 +2,24 @@
 
 Working notes for the task-level spec template. This folder is temporary. When the decisions are final, we move each result to its permanent location and then delete this file. The location is a skill, a template, a reference, or `REFERENCES.md`.
 
-**Status:** Parked on 2026-12-17. The research and the open decisions stay here. We continue after `feature-spec-template-discussion.md`, because the feature documents feed the tasks.
+**Status:** All decisions made on 2026-12-17. The results are in the `docs-tasks` skill, the `team-workflow` skill, the developer, reviewer, and security agents, and the checkers (branch `task-spec-discussion`). The sources are in `maintenance/REFERENCES.md`, "Task spec".
 **Started:** 2026-12-17
 **Owner:** Joe Lippeatt
 
-**Before we continue here:** check each TS decision against the final feature decisions. Known links:
+**Who decides:** the owner delegated technical and language choices to Claude (decide by industry practice and by how agents read the text in a coding session). The owner decides each item that changes his workflow, adds a tool to a project, or adds token cost. Section 7 marks each decision **Delegated** or **Owner**.
 
-- TS-D03 (Controls) uses the actors, permissions, and data sensitivity that FS-D05 and FS-D06 put in the feature spec.
-- TS-D04 (task types) uses the answer to FS-D02 (where a bug fix and maintenance work live).
-- The source tags in **Changes** can point to a feature design document if FS-D09 adds one. That lowers the number of `new` choices in tasks.
-- TS-D12 (pattern IDs in tasks) can use the pattern IDs that the UX document already names.
+**Links to the feature decisions (checked 2026-12-17):**
+
+| Feature decision | Effect on this discussion |
+| --- | --- |
+| FS-D02 (defects) | Answers TS-D04. A `bugfix` task points to its defect record in `<feature ID>-DEFECTS.md`, a GitHub issue, or a security pointer. |
+| FS-D04 (key examples under each requirement), FS-D03 (EARS) | The copied requirement already states its rule in words. TS-D06 applies only to the examples that the task adds. |
+| FS-D05 (Actors), FS-D06 (Data with sensitivity) | TS-D03 takes its **Access** roles from **Actors**, and its **Data** line from the sensitivity column. |
+| FS-D07 (Slices) | New TS-D16: the task map groups tasks by slice. |
+| FS-D08 (**Why:** line) | The task copies the **Why:** line with the requirement. A reason stops an agent from "fixing" a limit. |
+| FS-D09 (design document) | No change. `write.md` already lets a source tag point to `<feature ID>-DESIGN`. |
+| FS-D12 (UX states), PR #38 (pattern register) | TS-D12 names the register IDs that the UX document uses. |
+| FS-D14 (digest), FS-D15 (Related) | Not in tasks. A task is short, and the owner decided that tasks do not get **Related**. |
 
 ## 1. Why this document exists
 
@@ -25,7 +33,7 @@ PROJECT.md  ->  feature spec, QA, SEC, UX  ->  TASKS map  ->  task file  ->  cod
 
 **This is a review and an upgrade, not a new template.** The `docs-tasks` skill already has a strong task template, a ready check with a cold reader, and a design check with source tags. It also has a work log, model tiers, and the question and escalation rules from issue #55. The research below agrees with most of it. Section 4 lists what stays. Section 5 lists the gaps. Section 7 gives the decisions to make.
 
-**Order note:** the plan in `project-spec-template-discussion.md` puts the feature discussion before this one. The owner chose to do the task level first. The feature discussion is still open. Some decisions here (TS-D03, TS-D12) touch the feature SEC and QA documents. We check them again in the feature discussion.
+**Order note:** the feature discussion is done (PR #71). The QA and security spec discussions come after this one. TS-D14 sends one open item (ASVS IDs) to the security discussion.
 
 ## 2. Research method
 
@@ -36,6 +44,8 @@ We read three types of sources:
 3. **Expert practice from before agents:** agile task practice, code review practice (Google), and application security practice (OWASP, SAFECode, SEI). The agile sources are INVEST, SMART, SPIDR splitting, Specification by Example, and Definition of Ready and Done.
 
 Section 9 has each source. We write our own text. We do not copy.
+
+**Second pass (2026-12-17, afternoon).** The first pass did not cover five areas. The second pass looked for measured results on each: what extra facts help a coding agent most, how often a passing patch is still wrong, how good agent-written tests are, how agents handle security text, and what makes reviewers reject agent pull requests. It also checked expert practice for accessibility criteria in work items. Rows T17 to T23 below come from this pass.
 
 ## 3. What the research says (the principles)
 
@@ -59,6 +69,13 @@ The template and the skill must force these habits. A section that does not supp
 | T14 | **One type of change per task.** Do not mix a refactor with a behavior change. | Chromium change guidance says a change should do one type of work. | Chromium CL tips |
 | T15 | **Data-layer facts need the most care.** | In backend generation, data-layer errors (wrong queries, ORM errors) were the top root cause of logic errors, approximately 48%. Explicit constraint violations were rare. | arXiv 2605.06445 |
 | T16 | **Old specs mislead.** A Done task is history, not a current rule. | Old plans and design notes that disagree with the code make the model average sources of truth. Keep reasons and limits. Remove text that only restates the code. | O'Reilly, "The right amount of spec" |
+| T17 | **A failing test with its run command is the strongest fact a task can give.** | ORACLE-SWE added one type of fact at a time to issues on four benchmarks. The failing tests with their command raised the resolve rate by 19 to 28%. Code context and API facts added 8 to 14%. The edit location added 6 to 12%. A list of tests that must keep passing added only 2 to 4%. Facts that a stronger model wrote raised the results of a weaker model. This also supports issue #55. | arXiv 2604.07789 |
+| T18 | **A pass on the task's tests does not prove correct code.** | On SWE-bench Verified, 7.8% of the patches that passed their tests failed the full developer test suite. 29.6% behaved differently from the reference fix, and a manual check found part of those certainly wrong. | arXiv 2503.15223 (ICSE 2026) |
+| T19 | **Agent tests often check nothing.** Each test must compare a result with an exact value. | Of 86,156 test-file changes in agent pull requests, 80.2% had weak assertions or none. Feature pull requests had the fewest strong assertions (18.2%). Model-written assertions often copy what the code does, not what it must do. | arXiv 2606.18168 |
+| T20 | **Give the exact security control and its values. Do not give a general reminder.** | Security requirements for the task, given at generation time, raised the share of correct code with no successful exploit from 65% to 86% on BaxBench. That is near the benchmark's "oracle" reminder that names the tested weakness. General security hints did not make agent code secure, and lowered correct results by about 7 points (SusVibes: 57% correct, 11.8% secure). Stricter code also failed tests on values that the task did not give. | arXiv 2610.10659, arXiv 2512.03262 (ICML 2026) |
+| T21 | **More context is not better context.** | Repository context files (AGENTS.md) gave no gain or a small loss in task success, and raised cost by more than 20%. The agents followed the files, and searched more. Chroma found that 18 models get less reliable as the input gets longer, also on simple tasks. | arXiv 2602.11988, Chroma "Context Rot" |
+| T22 | **Each failed check and each extra changed line lowers acceptance.** | In 33,596 agent pull requests, each failed CI check cut the odds of a merge by about 15%. Each changed line cut them by about 1%. Fix and performance work merged least. | arXiv 2601.15195 |
+| T23 | **Accessibility criteria go in each work item. They are specific and testable.** | GOV.UK, the US Section 508 program, and the UK DWP write accessibility acceptance criteria for each story, and put accessibility in Ready and Done. GOV.UK: such criteria are more specific than WCAG, and give the result, not the solution. | GOV.UK, Section508.gov, DWP Accessibility Manual |
 
 **A counterpoint we keep in mind:** Mike Cohn warns that a Definition of Ready can turn into a stage gate. Our ready check is a gate. We keep it because T11 shows that an agent guesses where a person asks. The cost of a gap is a wrong build, not a short talk. The "3 task files ahead" rule keeps the gate small.
 
@@ -77,6 +94,8 @@ The template and the skill must force these habits. A section that does not supp
 | First task is the thinnest end-to-end path. Split by result, not by layer. | T13 |
 | Write 3 task files or fewer ahead of the code. | T4, T16 |
 | **Work log** of failed approaches. | Not in the research. Keep: it stops repeated failures. |
+| Goal, hand-back, **Not in this task**, and the tier escalation rules. | Anthropic's four fields for a delegated task: objective, output, tools, and boundaries. No change. |
+| **Current state** and **Changes** with real paths. | T17: the edit location adds 6 to 12%. Keep. |
 
 ## 5. Gaps found
 
@@ -95,6 +114,10 @@ The template and the skill must force these habits. A section that does not supp
 | G11 | The size target is time only. Review quality depends on the size of the change. | T2 | TS-D11 |
 | G12 | Interface tasks do not name the pattern register entries that they must use. | T1 | TS-D12 |
 | G13 | Acceptance tests are example tests only. Invariants (a balance is never negative) need property tests. | T5, T15 | TS-D13 |
+| G14 | Nothing says that a control gives exact values. Nothing stops general security text such as "make it secure". | T20 | TS-D14 |
+| G15 | An interface task has no specific accessibility results. Only the definition of done has the automated check. | T23 | TS-D15 |
+| G16 | The task map does not use the feature's slices (FS-D07). | T13 | TS-D16 |
+| G17 | Nothing checks that an acceptance test compares a result with a value. | T19 | TS-D17 |
 
 ## 6. Proposed template structure (draft 1)
 
@@ -104,15 +127,15 @@ The template and the skill must force these habits. A section that does not supp
 
 | # | Section or line | Mark | Contents | Decision |
 | --- | --- | --- | --- | --- |
-| 1 | Header lines | Changed | Status, Feature, **Type**, Covers (R, Q, S, and N IDs), Automates, Depends on, Estimate, Tier, **Patterns**, Ready check | TS-D03, TS-D04, TS-D12 |
+| 1 | Header lines | Changed | Status, Feature, **Type**, **Defect** (`bugfix` only), Covers (R, Q, S, and N IDs), Automates, Depends on, Estimate, Tier, **Patterns**, Ready check | TS-D03, TS-D04, TS-D12 |
 | 2 | Goal | Same | What works after the task that did not work before. | |
-| 3 | Requirements | Same | The copied requirement text, with each ID. | |
+| 3 | Requirements | Same, one new rule | The copied requirement text, with each ID, its key examples, and its **Why:** line (FS-D04, FS-D08). | |
 | 4 | Current state | Same | Real paths and what each does now. | |
 | 5 | Changes | Same, one new rule | Each file, with names and types, and a source tag. A rule shown in an example is also written here (TS-D06). | TS-D06 |
 | 6 | Data and examples | Changed | Exact input and output. For data work: the rows before and after. | T15 |
 | 7 | Errors | Same | Each failure and its exact result. | |
-| 8 | Controls | New | Access, input, output, data, and limits. Each control with its refusal test. | TS-D03 |
-| 9 | Acceptance tests | Changed | **Run:** line with the exact command. Protected test files. Optional property tests. | TS-D01, TS-D05, TS-D13 |
+| 8 | Controls | New | Access, input, output, data, limits, and (for a screen) accessibility. Exact values. Each control with its test. | TS-D03, TS-D14, TS-D15 |
+| 9 | Acceptance tests | Changed | **Run:** line with the exact command. Protected test files. Each test compares with an exact value. Optional property tests. | TS-D01, TS-D05, TS-D13, TS-D17 |
 | 10 | Keep working | New | Existing tests and behavior that must not change. | TS-D02 |
 | 11 | Not in this task | Same | Work a reader can expect, and the task that does it. | |
 | 12 | Questions | Same | Answered questions from the build, with the 2-question cap. | |
@@ -133,6 +156,7 @@ The template and the skill must force these habits. A section that does not supp
 **Output:** Encode `title` as text in the history list. Never as HTML. [src: new]
 **Data:** Do not write `title` values to the log. Log the task ID and the field name only. [src: AGENTS.md]
 **Limits:** The history query uses one indexed query for each page of 50 rows. [src: JAMES-N03]
+**Accessibility:** After a save, focus stays on the Save button, and a screen reader announces "Saved" (WCAG 2.2 SC 4.1.3). [src: JAMES-004-UX]
 
 ## Acceptance tests
 
@@ -154,7 +178,15 @@ The template and the skill must force these habits. A section that does not supp
 
 We decide these one at a time. Each item has options and a recommendation. Each new rule has a check mark: **script** or **reviewer** (PS-D15).
 
-**TS-D01** How do we protect the acceptance tests?
+**Summary (draft 2):**
+
+| Who | Decisions |
+| --- | --- |
+| **Owner** (workflow, tools, or token cost): decided | TS-D01, TS-D07, TS-D08, TS-D11, TS-D13 |
+| **Delegated** to Claude: decided 2026-12-17. The owner can change each one. | TS-D02, TS-D03, TS-D05, TS-D06, TS-D09, TS-D10, TS-D12, TS-D14, TS-D15, TS-D16, TS-D17 |
+| Answered by a feature decision | TS-D04 (FS-D02) |
+
+**TS-D01** How do we protect the acceptance tests? **Owner.**
 
 **Context:** G1, T10. Today the developer writes the tests from the task's Given, When, Then, and can later change them.
 **Options:**
@@ -162,9 +194,16 @@ A) No change. The reviewer reads the test changes.
 B) **Test commit first, then the tests are locked.** The developer's first commit has only the acceptance tests. A script checks that they fail on that commit. After that commit, the developer does not change those test files. A needed test change is a **Question** to the coordinator. A script finds each later change to a protected file, and each new skip, `xfail`, or "expected failure" marker.
 C) A separate agent (the `qa` agent) writes the acceptance tests before the developer starts. The developer cannot change them.
 **Recommendation:** B for each task. Add C only for `t4` tasks, where an independent author of the tests is worth one more agent run. Special-casing test inputs cannot be found by a script, so it stays a reviewer check. Check marks: protected file changed (**script**), skip markers (**script**), tests fail on the test commit (**script**), special-cased inputs (**reviewer**).
-**Decision:** Open.
+**Second pass:** T17 makes B stronger. A failing test with its command was the most useful fact in each benchmark. With B, the developer writes that test first, from the task, before the code exists.
+**Why the owner decides:** B adds one commit step to each task. C adds one agent run (tokens) to each `t4` task.
+**Decision:** Decided 2026-12-17 by Joe. A new option (C with no added step):
+1. The `t3` agent that writes the task file also writes the acceptance test code, in the same pass. It writes the tests against the names, paths, and types in **Changes**, and the exact values in **Given, When, Then**. The tests fail until the code exists.
+2. The tests are committed with the task file. The ready check reads them with the task.
+3. After that commit, the tests are protected. The developer does not change, skip, or weaken them. A needed change (such as a name that must change) is a **Question** to the coordinator.
+4. Script checks: a later change to a protected test file, and each new skip, `xfail`, or "expected failure" marker. Reviewer check: special-cased test inputs.
+Reason: the developer never writes the tests that judge its own work, and there is no extra agent run. The cost is the test code on the `t3` model.
 
-**TS-D02** Do we add a "Keep working" section?
+**TS-D02** Do we add a "Keep working" section? **Delegated.**
 
 **Context:** G2. A task can pass its own tests and break a caller. The 2026-12-13 rule already reviews the changed code and the code that calls it.
 **Options:**
@@ -172,9 +211,9 @@ A) New section **Keep working**: the existing test files that must still pass wi
 B) No section. The full test suite in the definition of done catches it.
 C) One line in **Not in this task**.
 **Recommendation:** A. It turns "the code that calls it" into named test files, so the developer runs them before hand-back. It also gives T8 a home: each item is a "do not change" fact. "None." is valid for a new file with no callers. Check marks: each path exists (**script**), the files are unchanged in the diff (**script**).
-**Decision:** Open.
+**Decision:** A in a short form, decided 2026-12-17 by Claude (delegated). Only a list: the test files and the public names. No prose. Reason: a list of tests that must keep passing helped least of the facts in T17 (2 to 4%), so it must stay cheap to write. But T18 shows that a patch can pass its own tests and fail other tests, so the list stays.
 
-**TS-D03** Do we add a "Controls" section for security and limits?
+**TS-D03** Do we add a "Controls" section for security and limits? **Delegated.**
 
 **Context:** G3, T12. Issue #55 D5 already says a task gives the limits and the controls. The feature SEC document has the misuse cases. The task has no place for the control that the code must enforce.
 **Options:**
@@ -182,9 +221,13 @@ A) New section **Controls** with fixed field lines: **Access**, **Input**, **Out
 B) Put the controls in **Changes** and **Errors**.
 C) Keep security at the feature level only (SEC document).
 **Recommendation:** A. A separate section lets a script check it, and lets the security reviewer read one place. **Script rule:** the trigger words are a route, a form, a file upload, a database query, and a login or permission check. A secret and an outside call are trigger words too. When **Changes** names one, each Controls line must be filled, or say "None." with a reason. A task with a `[security]` requirement must list at least one `S` ID in **Covers**. Check marks: lines present and filled (**script**), and trigger words (**script**). A refusal test for each control (**script**, by the `S` ID in **Automates**). The control is correct and complete (**reviewer**, the `security` agent).
-**Decision:** Open.
+**Decision:** A, decided 2026-12-17 by Claude (delegated), with these links to the feature spec:
+1. **Access** uses only the roles in the feature's **Actors** section (FS-D05).
+2. When **Changes** touches a field marked Personal or Secret in the feature's **Data** section (FS-D06), the **Data** line is required. The script finds the field names. Check mark: **script**.
+3. Each line gives exact values: limits, status codes, and messages (TS-D14).
+Reason: T12 and T20. Specific controls at generation time made agent code more secure. General reminders did not.
 
-**TS-D04** Do we add task types?
+**TS-D04** Do we add task types? **Answered by FS-D02.**
 
 **Context:** G4, T13, T14.
 **Options:**
@@ -202,27 +245,30 @@ C) No types.
 | `migration` | **Data before and after:** example rows. **Rollback:** how to undo it, or "Cannot undo" with the owner's approval. **Backup:** where the backup is. | `t4` when it moves or deletes data (tier rule 1). |
 
 Check marks: type value from the list (**script**), required lines for the type (**script**), cause is the real cause (**reviewer**).
-**Decision:** Open.
+**Decision:** A. FS-D02 (decided 2026-12-17 by Joe) says that it also answers TS-D04. With FS-D02, the `bugfix` row changes:
+- **Defect:** the record ID in `<feature ID>-DEFECTS.md` for a defect found during development. The GitHub issue number for a bug found after release. Check mark: the record or the issue exists (**script**).
+- A security defect: the task gives only the pointer (the advisory, or the `security-defects/` line in `AGENTS.md`), the control, and the test. The attack details stay in the advisory or the Git-ignored folder, because the task file is committed. Check mark: **reviewer** (`security`).
+- A `bugfix` task also names the requirement ID that the defect breaks (FS-D02 check mark).
 
-**TS-D05** Does each task give its own test command?
+**TS-D05** Does each task give its own test command? **Delegated.**
 
 **Context:** G5, T5. The task map has the project test command. A `t0` or `t1` agent must also find the filter for this task.
 **Options:**
 A) Add a **Run:** line under **Acceptance tests**: the exact command for this task's tests.
 B) No change. The handoff's **Done when:** line gives it.
 **Recommendation:** A. The handoff copies the line. One home: the task. Check marks: line present (**script**), the command names the test file or the test names (**script**).
-**Decision:** Open.
+**Decision:** A, decided 2026-12-17 by Claude (delegated). T17: the most useful fact included the command to run the failing tests.
 
-**TS-D06** Must each rule shown in an example also be written in words?
+**TS-D06** Must each rule shown in an example also be written in words? **Delegated.**
 
 **Context:** G6, T7.
 **Options:**
 A) Yes. Writing rule: an example in **Data and examples** can show a rule, such as an order, a format, a limit, or a default. Then **Changes**, **Errors**, or **Controls** also states the rule in a sentence.
 B) No. Examples are enough.
 **Recommendation:** A. It costs one sentence for each rule. Check mark: **reviewer** (the ready check reader lists each rule that only an example shows).
-**Decision:** Open.
+**Decision:** A, decided 2026-12-17 by Claude (delegated). The copied requirement already states its rule in EARS words (FS-D03, FS-D04). So this rule applies to the examples that the task adds in **Data and examples**.
 
-**TS-D07** Do we set a length signal for a task file?
+**TS-D07** Do we set a length signal for a task file? **Owner.**
 
 **Context:** G7. Long issue text is merged less (T2). But the facts must stay (T3), and minimal is not always short (T4).
 **Options:**
@@ -230,9 +276,14 @@ A) A hard limit on words.
 B) A warning only. The checker counts the words outside code blocks and warns above a number. The author then checks two things: Is there text that the code already says (T4)? Is the task two results (T2)?
 C) No signal.
 **Recommendation:** B. Start the warning at 800 words, and tune it from the lessons in issue #51. Never cut a fact to pass the warning. Split the task instead. Check mark: **script** (warning, not failure).
-**Decision:** Open. Owner to confirm the start value.
+**Second pass:** T21 supports B. More context cost more tokens and did not give better results. The words to remove first are text that repeats `AGENTS.md` or a skill. The agent loads those files already.
+**Decision:** Decided 2026-12-17 by Joe. No word count rule and no word warning. A word count is arbitrary: a long task can be too short, and a short task can be too long. The measure is the developer tier's ability to build well-made code from the task:
+1. The `docs-tasks` writing rules tell the `t3` author to write each task for the capability of its **Tier:** model. The developer must be able to build code that meets the spec, is fast, is secure, and is well organized into logical classes and hierarchy.
+2. The ready check is the test. A cold reader on the task's own tier reads the task and lists each item that it must guess. A guess is a gap to fix, or a sign to split the task.
+3. The real results show if it worked: escalations, questions, and review findings go to the lessons in issue #51.
+4. T21 still applies as a writing rule: do not repeat `AGENTS.md` or a skill in the task.
 
-**TS-D08** How do we mark tasks that can run at the same time?
+**TS-D08** How do we mark tasks that can run at the same time? **Owner.**
 
 **Context:** G8. Spec Kit writes a `[P]` marker by hand.
 **Options:**
@@ -240,27 +291,28 @@ A) A `[P]` column in the task map.
 B) A script calculates it. Two tasks can run at the same time when neither depends on the other (**Depends on**). Their **Changes** and **Keep working** lists must also share no file.
 C) Nothing. Run tasks one at a time.
 **Recommendation:** B. A hand-written marker is a second home for facts that **Depends on** and **Changes** already hold (H9 from the project discussion). The coordinator runs the script before it starts parallel worktrees. Check mark: **script**.
-**Decision:** Open.
+**Why the owner decides:** parallel runs use more tokens at the same time, and hit the 5-hour limit sooner. Option B only says which tasks can run at the same time. The owner still chooses to run them that way.
+**Decision:** B, decided 2026-12-17 by Joe. A script finds the tasks that can run at the same time: neither depends on the other, and their **Changes** and **Keep working** lists share no file. The coordinator shows the result to the owner. The owner chooses to run them at the same time or one at a time.
 
-**TS-D09** What is a Done task?
+**TS-D09** What is a Done task? **Delegated.**
 
 **Context:** G9, T16.
 **Options:**
 A) **A frozen record.** At Done, the coordinator adds a **Done record** line: date, commit, and the hand-back link. Nobody changes the task after that. The code, the tests, and the feature spec are the truth. A later change is a new task. Agents read a Done task only for names and for its work log.
 B) A living document. Update the task when the code changes later.
 **Recommendation:** A. A living task file is a second copy of the code that goes out of date. The work log and the questions stay as the history. Check marks: Done record present on Done tasks (**script**), no change to a Done task file in a later commit (**script**).
-**Decision:** Open.
+**Decision:** A, decided 2026-12-17 by Claude (delegated). T16.
 
-**TS-D10** Does the hand-back report each acceptance test and each requirement?
+**TS-D10** Does the hand-back report each acceptance test and each requirement? **Delegated.**
 
 **Context:** G10, T5, T9. Addy Osmani: have the agent compare its work with each requirement. AdhereBench: a passing patch does not show that the work followed the rules, so we check by script.
 **Options:**
 A) Add a table to the hand-back: each acceptance test name and its result, and each **Covers** ID with the test that shows it. `check_handback.py` compares the table with the task file.
 B) No change. The checks table is enough.
 **Recommendation:** A. It is a mechanical check, with no model call. It finds a test that the agent did not write, and a requirement with no test. Check mark: **script**.
-**Decision:** Open.
+**Decision:** A, decided 2026-12-17 by Claude (delegated). The table also lists each **Controls** line with the test that shows it.
 
-**TS-D11** Do we add a change-size target?
+**TS-D11** Do we add a change-size target? **Owner.**
 
 **Context:** G11. Google's guidance prefers small changes and lets a reviewer reject a change only for its size. Smaller changes are reviewed faster and are easier to roll back.
 **Options:**
@@ -268,25 +320,73 @@ A) Add an estimate of changed lines to each task.
 B) Keep the 60-minute plan target. `usage_report.py` records the real changed lines (code and tests apart) in `activity.csv`. The reviewer flags a change above 400 changed lines of code (tests not counted). Two flags on the same feature start a Specification lesson (issue #51): the plan made tasks too large.
 C) No change.
 **Recommendation:** B. A line estimate before the code is a guess. A measure after the code is a fact. Check marks: record (**script**), flag (**script**).
-**Decision:** Open. Owner to confirm 400 lines.
+**Second pass:** T22 supports a size flag. In agent pull requests, each changed line and each failed check lowered the odds of a merge.
+**Decision:** B, decided 2026-12-17 by Joe, at 400 changed lines of code (tests not counted). The flag measures the result after the code. It is not a rule for the task author. Tune the value from the lessons in issue #51.
+**Build note (Claude, delegated):** `check_handback.py` counts the lines at each Done hand-back, and the coordinator writes them on the task's **Done record:** line. This keeps `agent-logs/activity.csv` without a new column.
 
-**TS-D12** Do interface tasks name their pattern entries?
+**TS-D12** Do interface tasks name their pattern entries? **Delegated.**
 
 **Context:** G12. The pattern register (`docs/project/patterns.md`, PR #38) and the read-first hook exist. The task does not name the entries.
 **Options:**
 A) A **Patterns:** header line with the register IDs that the task uses, or "None.". The script checks that each ID exists and is not `Replaced`.
 B) No change. The read-first hook is enough.
 **Recommendation:** A. It moves the choice from the build to the plan, where a `t3` model writes it. The hook stays as the second control. Check mark: **script**.
-**Decision:** Open. Check against the issue #56 UI spec work.
+**Decision:** A, decided 2026-12-17 by Claude (delegated). The IDs come from the feature's UX document when it names them. The issue #56 UI spec work can change the register. Then this rule follows the register.
 
-**TS-D13** Do we allow other kinds of acceptance tests?
+**TS-D13** Do we allow other kinds of acceptance tests? **Owner.**
 
 **Context:** G13, T15. Anthropic's Academy course recommends a visual check (screenshot against the mock) for interface work. A Claude Code team member's write-up on verification describes property-based tests for invariants, such as a balance that is never negative.
 **Options:**
 A) Each acceptance test can have a **Kind:** `example` (default), `property`, `browser`, or `visual`. A `t3` or `t4` task can have an invariant, such as money, counts, permissions, or dates. Then the task gives at least one `property` test with the invariant in words.
 B) Example tests only.
 **Recommendation:** A. A property test finds edge cases that the task author did not think of. Visual checks use the existing `web-testing` skill. Check marks: kind value (**script**), invariant present for `t3` and `t4` tasks with money or counts (**reviewer**).
-**Decision:** Open.
+**Why the owner decides:** no skill has a property test library now. Option A adds one to each project that uses it (Hypothesis for Python, fast-check for JavaScript, or a PHP library). Each one needs a dependency report.
+**Decision:** A, decided 2026-12-17 by Joe, with security first:
+1. Each acceptance test has a **Kind:** `example` (default), `property`, `browser`, or `visual`.
+2. A `property` test is required for each always-true rule (an invariant) in these tasks:
+   - each task that touches security or has a security impact: a `[security]` requirement, an `S` ID in **Covers**, or a **Controls** line that is not "None.". Examples: a user without the permission never gets the record; each value outside the allowed range is refused.
+   - each `t3` or `t4` task with a rule about money, counts, permissions, or dates.
+3. The task states the invariant in words, and the property test checks it.
+4. The first project that needs a property test library gets a dependency report and owner approval first (AGENTS.md rule 8).
+Check marks: kind value (**script**), a `property` test present when the task has an `S` ID or a filled **Controls** line (**script**), the invariant is right and complete (**reviewer**, the `security` agent for security tasks).
+
+**TS-D14** Do **Controls** lines give the exact control, and never a general reminder? **Delegated.** New in draft 2.
+
+**Context:** G14, T20.
+**Options:**
+A) Each **Controls** line copies the control text from the feature SEC case, with its `S` ID and its exact values. The task never has a general line such as "follow security best practices" or "make sure it is secure".
+B) Each line also gives an OWASP ASVS 5.0 ID, in the versioned form that ASVS asks for (`v5.0.0-<chapter>.<section>.<requirement>`).
+C) No rule.
+**Recommendation:** A now. Send B to the security spec discussion: the ASVS ID belongs on the SEC case (one home), and the task copies the `S` ID. Check marks: banned general phrases (**script**, a word list), values present (**reviewer**, ready check).
+**Decision:** A, decided 2026-12-17 by Claude (delegated). B is an open item for `security-spec-template-discussion.md`.
+
+**TS-D15** Do interface tasks give specific accessibility results? **Delegated.** New in draft 2.
+
+**Context:** G15, T23. The framework goal is WCAG 2.2 AA (issue #56). The definition of done already runs an automated accessibility check. An automated check finds only part of the WCAG failures. A keyboard path, the focus after an action, and the words a screen reader announces need a specific statement.
+**Options:**
+A) An **Accessibility:** line in **Controls** for each task that changes a screen. It gives the result for the user, with the WCAG success criterion number. Examples: the keyboard order, where focus goes after an action, the accessible name of a control, and the message that a screen reader announces. "None." with a reason for a task with no screen change.
+B) No change. The definition of done covers it.
+**Recommendation:** A. It costs one line, and the line comes from the UX document. Each result is a fact that a test can check. The test kind follows TS-D13. Check marks: line present when **Changes** names a view, template, or component file (**script**), the results are correct (**reviewer**).
+**Decision:** A, decided 2026-12-17 by Claude (delegated). No new tool. Adding a control does not need owner approval (AGENTS.md rule 9 covers only weakening a control).
+
+**TS-D16** How does the task map use the feature slices? **Delegated.** New in draft 2.
+
+**Context:** G16, FS-D07. The feature spec now has **Slices** in order of value. The task map lists tasks with no slice.
+**Options:**
+A) The task map groups the tasks under the slice IDs, in slice order. The first task of each slice is the thinnest end-to-end path of that slice. No slice line in the task header (one home: the map).
+B) A **Slice:** line in each task header.
+**Recommendation:** A. Check marks: each task is under one slice (**script**), each slice has at least one task (**script**).
+**Decision:** A, decided 2026-12-17 by Claude (delegated).
+
+**TS-D17** Must each acceptance test compare a result with a value? **Delegated.** New in draft 2.
+
+**Context:** G17, T19. Most agent-written tests had weak assertions or none. The task already gives each **Then** with exact values. Nothing checks the test code.
+**Options:**
+A) At hand-back, a script reads each acceptance test in the task's test file. It warns when a test has no assertion that compares a result with a value. A test that only runs code, or only checks "no error", gets a warning.
+B) Also run mutation testing on the changed code for `t4` tasks.
+C) No check.
+**Recommendation:** A now, as a warning, with one pattern list for each language skill. B needs a mutation tool in each project, so it is a later owner decision, not part of this template. Check mark: **script** (warning).
+**Decision:** A, decided 2026-12-17 by Claude (delegated). B is not proposed now.
 
 ## 8. Notes for the skills (to move later)
 
@@ -298,6 +398,10 @@ B) Example tests only.
 4. For data work, give the rows before and after, and the exact query result (T15).
 5. Never mix a refactor and a behavior change in one task (TS-D04).
 6. Each control has a test that shows the refusal (TS-D03).
+7. Write the exact control and its values. Never write a general reminder such as "make it secure" (TS-D14, T20).
+8. Do not repeat rules from `AGENTS.md` or a skill. The agent loads those files already (T21).
+9. A security `bugfix` task gives the pointer, the control, and the test. The attack details stay in the advisory or in `security-defects/` (TS-D04).
+10. An accessibility line gives the result for the user, not the code steps (TS-D15, T23).
 
 **Review checks to add (first ideas):**
 
@@ -309,10 +413,15 @@ B) Example tests only.
 | **Run:** line names this task's tests | script |
 | **Keep working** paths exist | script |
 | **Patterns** IDs exist and are not `Replaced` | script |
-| Word count above the warning value | script (warning) |
 | Protected test files unchanged after the test commit, no new skip markers | script (at hand-back) |
 | Hand-back table agrees with the task | script (at hand-back) |
 | No change to a Done task file | script |
+| `bugfix` task has a **Defect** line that points to a record or an issue that exists | script |
+| **Data** line filled when **Changes** touches a Personal or Secret field | script |
+| **Accessibility** line filled when **Changes** names a view, template, or component file | script |
+| No general security phrases in **Controls** | script (word list) |
+| Each acceptance test compares a result with a value | script (warning, at hand-back) |
+| Each task in the map is under one slice | script |
 | A rule only shown by an example | reviewer (ready check reader) |
 | Controls are correct and complete | reviewer (`security`) |
 | Special-cased test inputs | reviewer |
@@ -324,6 +433,9 @@ B) Example tests only.
 3. The task author writes "None." in **Controls** for a task that adds a route (TS-D03).
 4. The task author puts a rule only in an example, and the `t1` developer misses it (TS-D06).
 5. A `refactor` task changes behavior (TS-D04).
+6. The task author writes "follow security best practices" in place of a control with values (TS-D14).
+7. The developer writes an acceptance test that runs the code and asserts nothing (TS-D17).
+8. A security `bugfix` task copies the attack details into the committed task file (TS-D04).
 
 ## 9. Sources
 
@@ -353,6 +465,19 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 - [Coding Agents (Don't) Adhere to Process Requirements (arXiv 2612.12229)](https://alphaxiv.org/abs/2612.12229)
 - [Constraint decay in backend code generation (arXiv 2605.06445)](https://arxiv.org/html/2605.06445)
 
+**Measured studies (second pass):**
+
+- [ORACLE-SWE: which facts help software agents most (arXiv 2604.07789)](https://arxiv.org/html/2604.07789v1)
+- [Are "Solved Issues" in SWE-bench Really Solved Correctly? (arXiv 2503.15223, ICSE 2026)](https://arxiv.org/abs/2503.15223)
+- [All Smoke, No Alarm: oracle signals in agent-authored test code (arXiv 2606.18168)](https://arxiv.org/html/2606.18168v1)
+- [Security requirements delivered at generation time (arXiv 2610.10659)](https://arxiv.org/pdf/2610.10659)
+- [SusVibes: Is Vibe Coding Safe? (arXiv 2512.03262, ICML 2026)](https://arxiv.org/abs/2512.03262)
+- [BaxBench: Can LLMs Generate Correct and Secure Backends? (arXiv 2502.11844)](https://arxiv.org/abs/2502.11844)
+- [Evaluating AGENTS.md: are repository context files helpful? (arXiv 2602.11988)](https://arxiv.org/abs/2602.11988)
+- [Chroma, Context Rot: how more input tokens change LLM performance](https://research.trychroma.com/context-rot)
+- [Where Do AI Coding Agents Fail? Failed agentic pull requests (arXiv 2601.15195)](https://arxiv.org/html/2601.15195)
+- [Anthropic, How we built our multi-agent research system (four fields for a delegated task)](https://www.anthropic.com/engineering/multi-agent-research-system)
+
 **Expert practice:**
 
 - [Bill Wake, INVEST in Good Stories, and SMART Tasks](https://xp123.com/?p=67)
@@ -365,6 +490,10 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 - [SEI, Malicious user stories and rejection criteria](https://www.sei.cmu.edu/blog/malicious-user-stories-rejection-criteria-and-the-new-business-value/)
 - [OWASP Abuse Case Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Abuse_Case_Cheat_Sheet.html)
 - [SAFECode, Practical security stories and tasks for agile development](https://safecode.org/publication/SAFECode_Agile_Dev_Security0712.pdf)
+- [OWASP ASVS 5.0 (versioned requirement IDs)](https://github.com/OWASP/ASVS)
+- [GOV.UK, Improving accessibility with accessibility acceptance criteria](https://insidegovuk.blog.gov.uk/2018/01/24/improving-accessibility-with-accessibility-acceptance-criteria/)
+- [Section508.gov, Section 508 in Definition of Ready and Done](https://www.section508.gov/develop/integrate-section-508-in-agile-sprint/)
+- [DWP Accessibility Manual, Definition of ready and done](https://accessibility-manual.dwp.gov.uk/guidance-for-your-job-role/delivery-manager)
 
 ## 10. Decision log
 
@@ -372,3 +501,12 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | --- | --- | --- |
 | 2026-12-17 | Do the task discussion before the feature discussion. Treat it as a review and an upgrade of `docs-tasks`, not a new template. | Joe |
 | 2026-12-17 | Park this discussion. Keep the research and the open decisions. Do the feature discussion first, then come back. | Joe |
+| 2026-12-17 | Resume after PR #71. Second research pass (T17 to T23). Link each decision to the feature decisions. | Joe |
+| 2026-12-17 | TS-D04 answered by FS-D02, with the **Defect** line and the security pointer rule. | Joe (FS-D02) |
+| 2026-12-17 | Delegated decisions: TS-D02 (short form), TS-D03, TS-D05, TS-D06, TS-D09, TS-D10, TS-D12, new TS-D14 to TS-D17. | Claude (delegated) |
+| 2026-12-17 | TS-D01: the task author (`t3`) writes the acceptance tests with the task file. The tests are then protected. | Joe |
+| 2026-12-17 | TS-D07: no word count rule. The measure is the ready check on the task's own tier. | Joe |
+| 2026-12-17 | TS-D08: a script finds the tasks that can run at the same time. The owner chooses. | Joe |
+| 2026-12-17 | TS-D11: record the changed lines of each task. Flag a change above 400 lines of code. | Joe |
+| 2026-12-17 | TS-D13: property tests required for invariants, first for each task with a security impact. All task decisions done. | Joe |
+| 2026-12-17 | Build the decisions into the skills, agents, and checkers, then open a pull request. | Joe |

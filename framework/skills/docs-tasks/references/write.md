@@ -2,20 +2,24 @@
 
 **Goal:** a developer or an agent who knows the language, but not this feature, starts to code after they read the task.
 
+Write each task for the model of its **Tier:**. That model must build code from the task that meets the spec, is fast, is secure, and is well organized into logical classes and modules. There is no word limit. A task has each fact that the tier needs, and no text that the code or `AGENTS.md` already gives. The ready check on the task's own tier is the test. See [ready.md](ready.md).
+
 Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID>-<description>.md`.
 
 ## Sections
 
 | Section | Contents | Not enough |
 | --- | --- | --- |
-| Header | Status, feature link, covers, depends on, estimate | |
+| Header | Status, feature link, **Type**, covers (R, Q, S, and N IDs), automates, depends on, estimate, tier, **Patterns** | |
 | **Goal** | What works after the task that did not work before. One or two sentences. | "Record field changes." |
-| **Requirements** | The requirement text, copied from the feature spec, with each ID | "Core Services §11" |
+| **Requirements** | The requirement text, copied from the feature spec, with each ID, its key examples, and its **Why:** line | "Core Services §11" |
 | **Current state** | The files that exist now, with their paths, and what each does for this task | "Confirm the paths before coding." |
 | **Changes** | Each file to create or change. For each: the class, function, route, table, or screen, with names and types. | "Implement the result in Purpose." |
 | **Data and examples** | One example input and the exact output: rows, JSON, or screen text | No example |
 | **Errors** | Each failure, and what the code does: the status code, the message, or the log line | "Handle errors." |
-| **Acceptance tests** | 1 to 4 tests. Each has a name, a test file, and Given, When, Then with exact values. | "The events use stable field IDs." |
+| **Controls** | **Access**, **Input**, **Output**, **Data**, and **Limits**. Also **Accessibility** for a task that changes a screen. Each line is an exact control with values, or "None." and the reason. | "Follow security best practices." |
+| **Acceptance tests** | The test file, a **Run:** line with the command for only these tests, and 1 to 4 tests. Each test has a name, a **Kind:**, and Given, When, Then with exact values. | "The events use stable field IDs." |
+| **Keep working** | The existing test files that must pass with no change, and the public names that keep their signature. "None." for new code with no callers. | "Do not break anything." |
 | **Not in this task** | Work that a reader can expect here, and the task that does it | "No duplicate history." |
 | **Questions** | Each decision that blocks the task. "None." when there are none. During the build, the answered questions stay here. See [tiers.md](tiers.md). | Open questions in other sections |
 
@@ -36,6 +40,52 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 10. Short sentences do not mean less information. Use more sentences, not fewer facts.
 11. Give the expected result, not the steps to write the code. A task gives the result, the inputs and outputs, the limits, the acceptance tests, and the controls. The developer agent of each tier has its own process.
 12. For a `t0` or `t1` task, also give the full signature of each function, and exact inputs with their outputs. In **Current state**, name one file in the project that the code can copy.
+13. When an example in **Data and examples** shows a rule, such as an order, a format, a limit, or a default, also write the rule in a sentence in **Changes**, **Errors**, or **Controls**. A model can miss a rule that only an example shows.
+14. Do not repeat rules from `AGENTS.md` or from a skill. The agent loads those files already. More text costs tokens and does not give better code.
+15. A task that changes a screen names the pattern register entries that it uses on its **Patterns:** line, from `docs/project/patterns.md`. Use the IDs that the feature's UX document names. Never use a `Replaced` entry.
+
+## Task types
+
+Write the **Type:** line. Each type adds the lines in this table. Put a refactor and a behavior change in separate tasks.
+
+| Type | Also write | Rules |
+| --- | --- | --- |
+| `feature` | Nothing more. | |
+| `bugfix` | **Defect:** the defect ID in `<feature ID>-DEFECTS.md`, such as `JAMES-004-D03`. For a bug found after release, the GitHub issue, such as `#42`. Also cover the requirement that the defect breaks. | Give the root cause in **Current state**, with the file and the line. The first acceptance test shows the defect and fails before the fix. For a security defect, give only the defect ID, the control, and the test. The attack details stay in the security advisory or in the `security-defects/` folder, because Git tracks the task file. |
+| `refactor` | **Behavior change:** None. | The existing tests are the acceptance tests. List them in **Keep working**. |
+| `spike` | **Question to answer:** one question. **Time box:** in minutes. **Output:** a decision note or a decision record draft, with its path. | No production code from a spike merges. Write the next tasks from its answer. A spike has no acceptance tests and no controls: write "None." in each with the reason. |
+| `migration` | **Rollback:** how to undo the change. Or "Cannot undo." with the owner's approval and the date. **Backup:** where the backup is. | Give the rows before and after in **Data and examples**. A migration that moves or deletes data is `t4`. |
+
+## Controls
+
+**Goal:** the developer gets the exact control and its values. A general reminder, such as "make it secure", does not make code secure, and it makes the code fail more tests.
+
+1. Write each line: **Access**, **Input**, **Output**, **Data**, and **Limits**. Add **Accessibility** when **Changes** names a screen file: a view, a template, a component, or a page.
+2. Each line is a fact with values, and a source tag. Copy the control from the feature's SEC case, and add its `S` ID to **Covers**.
+3. **Access** uses only the role names in the feature's **Actors** section.
+4. Give the **Data** control for each field that the feature's **Data** section marks Personal or Secret: how the code stores it, logs it, and shows it.
+5. Write "None." and the reason when a line does not apply. When **Changes** names a route, a form, a query, a login, a permission, a secret, a token, or an outside call, "None." alone fails the checker.
+6. Never write a general phrase, such as "best practices", "secure coding", or "industry standards". The checker fails it.
+7. **Accessibility** gives the result for the user, with the WCAG 2.2 success criterion number. Examples: the keyboard order, where the focus goes after an action, the name of a control, and the message that a screen reader announces. Do not give code steps.
+8. A task with a `[security]` requirement lists at least one `S` ID in **Covers**.
+9. Each control that is not "None." has an acceptance test that shows it. A test that shows a refusal gives the exact refusal result.
+
+## Acceptance tests
+
+**Goal:** the developer never writes the tests that judge its own work.
+
+1. The task author writes the acceptance test code, in the same pass as the task file. Write each test against the names, paths, and types in **Changes**, and the exact values in **Given**, **When**, and **Then**. The tests fail until the code exists.
+2. Commit the test file with the task file. The ready check reads both.
+3. After that commit, the test file is protected. The developer does not change, skip, or weaken a test in it. When a test must change, for example because a name must change, the developer hands back a **Question**. The hand-back checker fails a change to a protected test file, and each new skip marker.
+4. Give the **Run:** line: the command that runs only this task's tests, with the test file or the test names.
+5. Give each test a **Kind:**: `example`, `property`, `browser`, or `visual`.
+6. Each test compares a result with an exact value. A test that only runs the code, or only checks for "no error", is not a test.
+7. Write a `property` test for each rule that must always be true, in these tasks:
+    - each task that touches security: a `[security]` requirement, an `S` ID in **Covers**, or a **Controls** line that is not "None.". Examples: a user without the permission never gets the record; each value outside the allowed range is refused.
+    - each `t3` or `t4` task with a rule about money, counts, permissions, or dates.
+
+    Write the rule in words in the test's **Then:** line. A property test needs a test library, such as Hypothesis for Python or fast-check for JavaScript. Before the first property test of a project, give the dependency report from the `dependencies` skill, and get the owner's approval.
+8. A `browser` or `visual` test uses the `web-testing` skill.
 
 ## Words that hide a missing fact
 
