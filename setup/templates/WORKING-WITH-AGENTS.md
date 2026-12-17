@@ -66,7 +66,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Defect records | `docs/defects/` |
 | Lessons for the framework: problems in a framework file, with a proposed fix. When `AGENTS.md` says "Sent", agents send each repeated lesson to the framework repository with your GitHub account. Lessons that did not send wait in `.agents/lessons-outbox/`. | `docs/project/lessons.md` |
 | The list of features and documents | `docs/README.md` |
-| Each agent run: the task, the tier, the model, the tokens, and the result, for a spreadsheet | `agent-logs/activity.csv` |
+| Each agent run: the start, the duration, the task, the tier, the model, the tokens, and the result, for a spreadsheet | `agent-logs/activity.csv` |
 | Notices for you: a new model, the end of a probation, and questions that need you | `agent-logs/notices.md` |
 
 ## Claude Code hooks
@@ -80,7 +80,7 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 | Read record, after each read | Records that the agent read `docs/project/patterns.md`, with the Read tool or a read program such as `cat`. An agent that writes the file also counts. Then the guard allows its interface edits. Each agent must read it one time in each session |
 | Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
 | Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds, and all the checks of one stop in 240 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
-| Usage log, at each stop | Records the agent, its tier, the task, and the tokens of each model in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
+| Usage log, at each stop | Records the agent, its tier, the task, the tokens of each model, the start, and the duration in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
 
 A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the agent, but you see a MISSING DEPENDENCY message. The agent asks you to approve the install. A check that did not run stops the merge.
 
@@ -116,9 +116,9 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 
 ### Audit the token use
 
-In Claude Code, the hooks record the token use of each session and each agent run in `.claude/hooks/state/usage.jsonl`. Each line gives the agent, its tier, the task, and the tokens of each model. The log has no message text.
+In Claude Code, the hooks record the token use of each session and each agent run in `.claude/hooks/state/usage.jsonl`. Each line gives the agent, its tier, the task, the tokens of each model, the start, and the duration. The log has no message text.
 
-1. After each hand-back, the coordinator adds the runs to `agent-logs/activity.csv`. Open the file in a spreadsheet. Sort or filter by feature, task, runtime, tier, or model.
+1. After each hand-back, the coordinator adds the runs to `agent-logs/activity.csv`. Open the file in a spreadsheet. Sort or filter by feature, task, runtime, tier, or model. The `start` column is the date and time when each run started, in UTC. The `duration_ms` column is the time of each run, in milliseconds. Divide by 60000 for minutes.
 2. For a report at another time, ask the agent: "Report the token use for JAMES-004." Or run the report yourself:
 
     ```sh

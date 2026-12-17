@@ -164,10 +164,10 @@ class HookTest(unittest.TestCase):
     def write_transcript(self, path: Path, prompt: str) -> Path:
         usage = {"input_tokens": 10, "cache_creation_input_tokens": 100, "cache_read_input_tokens": 1000, "output_tokens": 5}
         lines = [
-            {"type": "user", "message": {"role": "user", "content": prompt}},
+            {"type": "user", "timestamp": "2026-12-16T10:00:00.000Z", "message": {"role": "user", "content": prompt}},
             {"type": "assistant", "message": {"id": "m1", "model": "claude-haiku-5-5", "usage": usage}},
             {"type": "assistant", "message": {"id": "m1", "model": "claude-haiku-5-5", "usage": usage}},
-            {"type": "assistant", "message": {"id": "m2", "model": "claude-haiku-5-5", "usage": usage}},
+            {"type": "assistant", "timestamp": "2026-12-16T10:00:01.500Z", "message": {"id": "m2", "model": "claude-haiku-5-5", "usage": usage}},
         ]
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\n".join(json.dumps(line) for line in lines) + "\nnot json\n", encoding="utf-8")
@@ -182,6 +182,7 @@ class HookTest(unittest.TestCase):
         record = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
         self.assertEqual((record["agent"], record["tier"], record["task"], record["agent_id"]), ("developer-t1", "t1", "JAMES-004-T02", "a1"))
         self.assertEqual(record["models"]["claude-haiku-5-5"], {"requests": 2, "input": 20, "cache_write": 200, "cache_read": 2000, "output": 10})
+        self.assertEqual((record["start"], record["duration_ms"]), ("2026-12-16T10:00:00Z", 1500))
         self.assertNotIn("Read docs", log.read_text(encoding="utf-8"))
 
     def test_usage_log_never_blocks(self) -> None:

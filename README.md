@@ -31,7 +31,7 @@ The agent asks you a few questions, shows you the install plan, and installs onl
 - **Separate duties.** The agent that writes the code never reviews it. A separate reviewer, QA tester, and security tester check each change. An optional performance agent proves faster code with a benchmark.
 - **Show the checks.** Agents run the checks for the files they changed. They report each check as PASS, FAIL, or NOT RUN, with the reason.
 - **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules.
-- **Spend tokens where the risk is.** Each task has a model tier, from `t0` (a local model) to `t4` (security code only). One file, `models.json`, names the models and the runtime of each tier. Every run's model, tokens, and result go to `agent-logs/activity.csv`, for a spreadsheet. A new model is on probation until it finishes 3 clean tasks.
+- **Spend tokens where the risk is.** Each task has a model tier, from `t0` (a local model) to `t4` (security code only). One file, `models.json`, names the models and the runtime of each tier. Every run's start time, duration, model, tokens, and result go to `agent-logs/activity.csv`, for a spreadsheet. A new model is on probation until it finishes 3 clean tasks.
 - **You stay in charge.** Agents ask you before they install a tool, change a permission, or merge a change.
 - **Rules that hold in Claude Code.** Optional hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers. At each stop, they record the token use in `.claude/hooks/state/usage.jsonl`.
 

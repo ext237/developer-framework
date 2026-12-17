@@ -41,8 +41,9 @@ missing-tool
             document that quotes the message.
 usage-log   Adds the token use of the session or the agent run to .claude/hooks/state/usage.jsonl,
             in the main working folder of the repository. Each line is a total up to that stop:
-            the agent, its tier, the task ID from its first message, and the tokens of each model.
-            The line has no prompt text. The team-workflow skill's scripts/usage_report.py reads
+            the agent, its tier, the task ID from its first message, the tokens of each model,
+            "start" (the date and time of the first transcript line, in UTC), and "duration_ms"
+            (the milliseconds from the first to the last transcript line). The line has no prompt text. The team-workflow skill's scripts/usage_report.py reads
             the file. This hook never blocks.
 
 The rules for each role, and the checks for each skill, are in checks.json next to this file.
@@ -68,6 +69,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 
 HERE = Path(__file__).resolve().parent
 CHECKS_FILE = HERE / "checks.json"
@@ -800,6 +802,24 @@ def transcript_usage(entries: list[dict]) -> dict[str, dict[str, int]]:
     return models
 
 
+# Return the start of a run and its duration in milliseconds, from the timestamps of the transcript lines.
+def run_times(entries: list[dict]) -> tuple[str, int | None]:
+    """The start is the first timestamp, in UTC. The duration is from the first to the last timestamp.
+    The duration includes the time that the run waits for a person. Without timestamps, the start is now
+    and the duration is None."""
+    moments = []
+    for entry in entries:
+        try:
+            moment = datetime.fromisoformat(str(entry.get("timestamp", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        moments.append(moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc))
+    if not moments:
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), None
+    first, last = min(moments), max(moments)
+    return first.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), round((last - first).total_seconds() * 1000)
+
+
 # Return the name of the agent: from the event, or from the .meta.json file next to the agent transcript.
 def agent_name(event: dict, transcript: Path) -> str:
     if event.get("hook_event_name") != "SubagentStop":
@@ -844,8 +864,10 @@ def usage_log(event: dict) -> int:
             return 0
         name = agent_name(event, transcript)
         task = TASK_ID.search(first_message(entries))
+        start, duration_ms = run_times(entries)
         record = {
-            "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "start": start,
+            "duration_ms": duration_ms,
             "session": str(event.get("session_id", "")),
             "agent_id": str(event.get("agent_id", "")) if name != "main" else "",
             "agent": name,

@@ -91,6 +91,7 @@ class UsageReportTests(unittest.TestCase):
         self.assertEqual(len(runs), 1)
         run = runs[0]
         self.assertEqual((run["runtime"], run["agent"], run["tier"], run["task"]), ("codex", "developer-t1", "t1", "JAMES-004-T02"))
+        self.assertEqual(run["start"], "2026-12-04T10:00:00Z")
         self.assertEqual(run["models"]["gpt-6-luna"]["input"], 400)
         self.assertEqual(run["models"]["gpt-6-luna"]["cache_read"], 600)
         self.assertEqual(run["flags"], [])
@@ -133,7 +134,7 @@ class UsageReportTests(unittest.TestCase):
         lines = [
             {"type": "user", "timestamp": "2026-12-05T10:00:00Z", "message": {"role": "user", "content": prompt}},
             {"type": "assistant", "message": {"id": "m1", "model": "qwen3-coder", "usage": usage}},
-            {"type": "assistant", "message": {"id": "m1", "model": "qwen3-coder", "usage": usage}},
+            {"type": "assistant", "timestamp": "2026-12-05T10:02:00Z", "message": {"id": "m1", "model": "qwen3-coder", "usage": usage}},
         ]
         (folder / f"{session}.jsonl").write_text("\n".join(json.dumps(line) for line in lines) + "\n", encoding="utf-8")
 
@@ -153,6 +154,7 @@ class UsageReportTests(unittest.TestCase):
         self.assertEqual((run["runtime"], run["agent"], run["tier"], run["task"]), ("claude", "worktree", "t1", "JAMES-004-T02"))
         self.assertEqual(run["models"]["qwen3-coder"]["requests"], 1)
         self.assertEqual(run["models"]["qwen3-coder"]["cache_read"], 500)
+        self.assertEqual((run["start"], run["duration_ms"]), ("2026-12-05T10:00:00Z", 120000))
 
     def test_export_merges_runs_into_one_csv(self) -> None:
         sheet = self.root / "agent-logs" / "activity.csv"
@@ -164,9 +166,26 @@ class UsageReportTests(unittest.TestCase):
         first = next(row for row in rows if row["agent_id"] == "a1")
         self.assertEqual((first["feature"], first["task"], first["output"], first["total"]), ("JAMES-004", "JAMES-004-T02", "70", "1180"))
         self.assertIn("above the task tier", first["flags"])
+        self.assertEqual((first["start"], first["duration_ms"]), ("2026-12-01T10:05:00Z", ""))  # An old log line has no duration.
         self.write_codex("c1", self.root, "developer-t1", "gpt-6-luna", "Task: JAMES-004-T03.")
         result = self.run_report("--export", str(sheet))
         self.assertIn("4 rows, 1 new", result.stderr)
+
+    def test_export_changes_an_old_time_column_to_start(self) -> None:
+        sheet = self.root / "agent-logs" / "activity.csv"
+        sheet.parent.mkdir(parents=True)
+        with sheet.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=("time", "runtime", "session", "agent_id", "model", "result"))
+            writer.writeheader()
+            writer.writerow({"time": "2026-11-30T08:00:00Z", "runtime": "codex", "session": "old", "agent_id": "", "model": "m", "result": "Done"})
+        self.assertEqual(self.run_report("--export", str(sheet)).returncode, 0)
+        with sheet.open(newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            rows = list(reader)
+        self.assertEqual(reader.fieldnames[:2], ["start", "duration_ms"])
+        self.assertNotIn("time", reader.fieldnames)
+        old = next(row for row in rows if row["session"] == "old")
+        self.assertEqual((old["start"], old["duration_ms"], old["result"]), ("2026-11-30T08:00:00Z", "", "Done"))
 
     def test_export_takes_the_result_from_the_hand_back(self) -> None:
         sheet = self.root / "agent-logs" / "activity.csv"
