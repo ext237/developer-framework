@@ -6,7 +6,7 @@ This test file checks maintenance/scripts/bundle_skills.py: the files in dist/ a
 the skill folder, the single file has each file of the skill, and each link goes to a heading in the single file.
 
 How to run this test file:
-    Run this test file after each change to a skill in CHAT_SKILLS or to its script, when the owner asks, and before a release.
+    Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
 
     Run this test file only:  python3 -I maintenance/tests/repo/test_bundle_skills.py
     Run all the repo tests:  python3 -B -m unittest discover -s maintenance/tests/repo

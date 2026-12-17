@@ -6,7 +6,7 @@ This test file checks framework/skills/email/scripts/check_email.py: the starter
 known problem is found as a failure or a warning.
 
 How to run this test file:
-    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+    Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
 
     Run this test file only:  python3 -I maintenance/tests/framework/test_check_email.py
     Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework

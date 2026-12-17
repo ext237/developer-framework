@@ -6,7 +6,7 @@ This test file checks that the docs-features checker still finds each problem co
 The checker is framework/skills/docs-features/scripts/check_feature_docs.py. Projects run the checker on their feature documents.
 
 How to run this test file:
-    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+    Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
 
     Run this test file only:  python3 -I maintenance/tests/framework/test_check_feature_docs.py
     Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework

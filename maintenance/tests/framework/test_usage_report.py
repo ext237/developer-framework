@@ -7,7 +7,7 @@ The usage report is framework/skills/team-workflow/scripts/usage_report.py. The 
 writes the log. The coordinator and the owner run the report to audit the token use of each agent run.
 
 How to run this test file:
-    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+    Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
 
     Run this test file only:  python3 -I maintenance/tests/framework/test_usage_report.py
     Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework
