@@ -5,7 +5,7 @@ THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-fr
 The script is maintenance/scripts/token_review.py. The procedure is maintenance/token-review.md.
 
 How to run this test file:
-    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+    Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
 
     Run this test file only:  python3 -I maintenance/tests/repo/test_token_review.py
     Run all the repo tests:  python3 -B -m unittest discover -s maintenance/tests/repo

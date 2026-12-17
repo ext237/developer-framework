@@ -7,7 +7,7 @@ do not allow, the guard blocks an interface edit until the agent reads the patte
 hook records each changed file, the stop gate blocks one time on a failed check, and the missing-tool hook stops each tool call at a missing tool until the owner answers. Each test runs the hook as Claude Code runs it, in a temporary project folder.
 
 How to run this test file:
-    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+    Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
 
     Run this test file only:  python3 -I maintenance/tests/framework/test_hooks.py
     Run all the framework tests:  python3 -B -m unittest discover -s maintenance/tests/framework

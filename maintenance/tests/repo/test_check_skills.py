@@ -7,7 +7,7 @@ The skill format checker is maintenance/scripts/check_skills.py. Only the develo
 runs the skill format checker, on the skills in framework/skills/.
 
 How to run this test file:
-    Run this test file when its script or this test file changes, when the owner asks, and before a release.
+    Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
 
     Run this test file only:  python3 -I maintenance/tests/repo/test_check_skills.py
     Run all the repo tests:  python3 -B -m unittest discover -s maintenance/tests/repo
