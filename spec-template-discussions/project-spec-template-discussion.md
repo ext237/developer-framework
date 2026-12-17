@@ -381,7 +381,7 @@ Ideas only. We write our own text. Move these to `maintenance/REFERENCES.md` whe
 | --- | --- |
 | Template | `framework/skills/docs-features/assets/PROJECT-template.md` |
 | Writing rules, intake workflow, pre-mortem, approval, review | `framework/skills/docs-features/references/project.md` |
-| Checker | `framework/skills/docs-features/scripts/check_project_spec.py`, tests in `maintenance/tests/framework/test_check_project_spec.py` |
+| Checker | `framework/skills/docs-features/scripts/check_project_spec.py`, tests in `maintenance/tests/framework/test_check_project_spec.py`. It runs in the stop hook when `PROJECT.md` changes (`framework/hooks/checks.json`) and in `merge_checks.py` |
 | PS-D04, PS-D05, PS-D07 (authority, `**Goals:**` line, quality targets in `**Covers:**`) | `docs-features` `SKILL.md`, `references/req.md`, `references/qa.md`, `references/sec.md`, `assets/REQ-template.md` |
 | PS-D14 (decision records in step with the spec) | `docs-project` `SKILL.md` rule 12, `references/decisions.md` rules 12 to 15, `references/review.md`, `assets/decision-template.md` |
 | PS-D15 ripple rule | `docs-features`, `docs-project`, and `docs-tasks` `SKILL.md`, and `setup/templates/AGENTS-template.md` |
