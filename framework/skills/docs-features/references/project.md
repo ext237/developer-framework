@@ -59,6 +59,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 3. Build order: dependencies first, then rank. A feature starts only when the features that it depends on are Done. From the features that can start, start the one with the lowest rank number.
 4. Each goal is served by one or more features, before the spec is Approved. **(script)**
 5. **(script)** fails on a dependency loop and on a dependency that is not in the map. It warns when a feature depends on a feature with a higher rank number. That feature must then be built first.
+6. When the project has milestones, the map can have a **Milestone** column. Each name in it is in the **Milestones** table. **(script)** There is no level between the project and the features. A large feature splits into more features.
 
 ## Traceability to features
 

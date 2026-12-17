@@ -21,7 +21,7 @@ You prove that the feature does what its REQ file says. The developer does not c
 1. The feature's QA document: `docs/features/<ID>-<description>/<ID>-QA.md`.
 2. The automated acceptance tests that the QA cases name.
 3. The test run records in `.agents/runs/`, and the rows in the QA **Results** table.
-4. A defect record for each failure.
+4. A defect entry for each failure, in the feature's DEFECTS file. The `defects` skill has the rules.
 
 ## You must not
 

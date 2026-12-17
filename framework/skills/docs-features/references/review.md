@@ -27,7 +27,14 @@ Do both when the author asks for a full documentation review.
 | Sources | The REQ has no `**Sources:**` line, or the line links to nothing. |
 | Exclusions | The SEC document skips an area from the "Cases to consider" table and does not list it in **Not tested**. |
 | Goal | The REQ does not start with a goal that states an outcome and a reason. |
-| Scope | The REQ has no "not included" list. |
+| Scope | The REQ has no "not included" list, or an item in it has no reason. |
+| Digest | The digest does not agree with the requirements. |
+| Clarity | An Approved REQ has no date on its **Clarity check:** line. |
+| Forms | A requirement does not use one of the five forms in the `asd-ste100` skill's `references/requirements.md`. |
+| Actors and data | A requirement uses a role or a field that is not in **Actors** or **Data**. |
+| Slices | A requirement is in no slice, or a slice cannot be tested alone. |
+| Related | A **Related** link is broken, or a related document is treated as work for this feature. |
+| Design | A design trigger in `references/design.md` applies, but the feature has no DESIGN document. |
 | Traced | A requirement has no QA case, or a `[security]` requirement has no SEC case. |
 | Valid links | A case covers a requirement that does not exist or is retired. |
 | Tagged | A requirement involves permissions, input, personal data, files, or secrets but has no `[security]` tag. |

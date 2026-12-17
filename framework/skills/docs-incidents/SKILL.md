@@ -17,6 +17,8 @@ An incident is a problem in a live system. A defect is an error in the code. One
 
 ## Always apply
 
+Write each incident record and client notice with the `asd-ste100` skill. Load it before you write.
+
 1. Do not change production data, configuration, or code during an incident. An operational owner must approve each production action.
 2. Do not ask for a password, a live token, real personal data, or a copy of the production database.
 3. Do not run tests or attacks against production to reproduce a problem. Reproduce it in an isolated environment with sample data.

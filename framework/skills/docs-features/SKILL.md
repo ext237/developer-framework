@@ -28,8 +28,11 @@ docs/
             JAMES-001-QA.md   Test cases for people or automated tests.
             JAMES-001-SEC.md  Security test cases.
             JAMES-001-UX.md   Optional: flows, screen states, accessibility notes.
+            JAMES-001-DESIGN.md  Optional: data model, contracts, alternatives. See references/design.md.
             JAMES-001-TASKS.md  Task map. The `docs-tasks` skill.
+            JAMES-001-DEFECTS.md  Defects found during development, with their history. The `defects` skill.
             tasks/            One file for each coding task.
+            security-defects/ Only when the project's AGENTS.md names it. Git ignores it. The `defects` skill.
             (other files)     Optional: mockups, sample data, evidence.
 ```
 
@@ -48,12 +51,14 @@ docs/
 | SEC | S | `JAMES-001-S02` | Yes, when a requirement has the `[security]` tag |
 | UX | U | `JAMES-001-U01` | No |
 | TASKS | T | `JAMES-001-T02` | Yes, before development starts. The `docs-tasks` skill has the rules. |
+| DESIGN | None | | Only when a trigger in [references/design.md](references/design.md) applies |
+| DEFECTS | D | `JAMES-001-D01` | When a defect is found during development. The `defects` skill has the rules. |
 
 6. Never renumber or reuse an item ID. Mark a removed item `[retired]` and keep it in the document.
 
 ## Status
 
-Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`, or `Retired`.
+Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`, or `Retired`. The DEFECTS file has no status line. Each defect entry has a **State:** line.
 
 1. **Draft** documents are not authority. Do not build or accept work from a Draft REQ.
 2. **Approved** means a person accepted the document for development or testing.
@@ -62,6 +67,7 @@ Each document starts with a status line: `**Status:** Draft`, `Approved`, `Done`
 5. When a document becomes Approved, write the approver's name and the date on its `**Approved by:**` line.
 
 Each REQ also has a `**Sources:**` line. It links to the tickets, messages, or notes that the feature comes from.
+Each REQ also has a `**Clarity check:**` line. A REQ cannot be Approved before the clarity check in [references/clarity.md](references/clarity.md) is done.
 Each REQ also has a `**Goals:**` line. It lists the project goal or constraint IDs that the feature serves, such as `JAMES-G01, JAMES-C02`.
 
 ## Project spec
@@ -93,6 +99,8 @@ You own the ripple. Your change can affect other files: an ID, a requirement, a 
 | --- | --- | --- |
 | The project spec, or new source documents in `docs/intake/` | [references/project.md](references/project.md) | [assets/PROJECT-template.md](assets/PROJECT-template.md) |
 | Requirements | [references/req.md](references/req.md) | [assets/REQ-template.md](assets/REQ-template.md) |
+| The clarity check before a REQ is Approved | [references/clarity.md](references/clarity.md) | |
+| The design of a large or risky feature | [references/design.md](references/design.md) | [assets/DESIGN-template.md](assets/DESIGN-template.md) |
 | QA test cases | [references/qa.md](references/qa.md) | [assets/QA-template.md](assets/QA-template.md) |
 | Security test cases | [references/sec.md](references/sec.md) | [assets/SEC-template.md](assets/SEC-template.md) |
 | UX and accessibility notes | [references/ux.md](references/ux.md) | [assets/UX-template.md](assets/UX-template.md) |
@@ -106,6 +114,8 @@ Write all feature documents with the `asd-ste100` skill.
 Give the agent the feature folder path and its goal. For example:
 
 > Read `docs/features/JAMES-001-tenant-export/`. Start with `JAMES-001-REQ.md`. Build the requirements. Make the QA and SEC cases pass.
+
+The **Related** section of a REQ lists references, not work. Do not build or change a related feature unless the owner asks.
 
 For a feature that needs more than one hour of coding, split it into tasks with the `docs-tasks` skill. Then hand over one task at a time.
 
@@ -123,6 +133,8 @@ python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
+In a REQ, it also finds missing sections, requirements that do not use one of the five forms, requirements outside a slice, wrong sensitivity values, broken **Related** links, and a missing clarity check on an Approved REQ.
+It warns about a requirement with a number and no **Why:**, the size signals in [references/req.md](references/req.md), a new or changed entity with no design document, and a UX document without each screen state.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.
 
 ```sh

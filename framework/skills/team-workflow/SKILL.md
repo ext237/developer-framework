@@ -42,6 +42,8 @@ Use the folders that the project's test tools require. When the project has no f
 
 ## Always apply
 
+Write each handoff, hand-back, findings file, notice, and lesson with the `asd-ste100` skill. Load it before you write.
+
 1. Give each agent one handoff with all the facts it needs. An agent starts with no memory of this session.
 2. A separate `reviewer` agent does each review, also when nobody in this session wrote the code. Never review in the author's session.
 3. Give each agent that edits files its own branch or worktree. Two agents never edit one working folder at a time.
@@ -64,11 +66,12 @@ Use the folders that the project's test tools require. When the project has no f
     - `performance`: when the developer wrote "Measure" for the performance impact, or when the owner asks. Do not start it for other changes.
 2. Each reviewer reports only the findings in its own area. See the table below.
     For a problem in a different area, the reviewer writes one line under "For other reviewers". It does not write a finding.
-3. Copy each finding into one findings file: `.agents/runs/<task ID>/findings.md`. Use [assets/findings-template.md](assets/findings-template.md).
+3. Copy each finding into one findings file: `.agents/runs/<task ID>/findings.md`. Use [assets/findings-template.md](assets/findings-template.md). This file is the raw output of the review.
+    Write each Blocking and Major finding as a defect entry in the feature's DEFECTS file, with the `defects` skill. Write its defect ID in the findings file.
 4. When two findings have the same file, the same line, and the same cause, keep one. Keep the higher severity, and record both reviewers.
 5. Give each "For other reviewers" line to the owner of that area. When that reviewer has handed back, start it again for the line only.
-6. Give the full list to the developer in one handoff. The developer fixes each Blocking and Major finding in one change.
-7. Each reviewer verifies only its own findings, on the fix commit. The `reviewer` also reviews the full fix diff.
+6. Give the defect IDs to the developer in one handoff. The developer reads each entry in the DEFECTS file, fixes each one in one change, and adds an attempt to each entry.
+7. Each reviewer verifies only its own findings, on the fix commit. The coordinator writes the result on the **Check:** line of the attempt: Accepted, or Rejected with the reason. A rejected attempt goes back to the developer. The `defects` skill limits the attempts. The `reviewer` also reviews the full fix diff.
 8. An Advisory finding does not stop the merge. At the end of the task, show each Advisory finding to the owner. The owner makes a task for it, or closes it.
 9. At the end of the task, record the lessons from the Blocking and Major findings. Use [references/lessons.md](references/lessons.md).
 

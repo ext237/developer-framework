@@ -4,6 +4,7 @@
 
 **Status:** Draft
 **Approved by:** Not approved.
+**Clarity check:** Not done.
 **Sources:** Links to the tickets, messages, or notes that this feature comes from.
 **Goals:** PROJ-G01
 
@@ -13,6 +14,17 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 
 State the outcome for the user, and why it matters. Use one to three sentences.
 
+## Digest and open items
+
+**Digest:** A summary for people, in 3 to 8 short lines. The requirements below control when the two do not agree.
+
+**PROJ-000-O01** The question that must be answered before the REQ can be Approved.
+
+**Source:** Author, or Clarity check
+**Options:** A) First option. B) Second option. C) Third option.
+**Recommendation:** A, because of the reason.
+**Decision:** Open.
+
 ## Scope
 
 **Included:**
@@ -21,28 +33,54 @@ State the outcome for the user, and why it matters. Use one to three sentences.
 
 **Not included:**
 
-- Item.
+- Item. Reason: why it is not in this feature.
+
+## Actors
+
+| Role | Can | Must not |
+| --- | --- | --- |
+| Role name from the project | The actions of this role in this feature. | The actions that this role must not do. |
+
+## Data
+
+**Entity:** `entity_name` (new, changed, or existing)
+
+| Field | Type | Required | Limits | Sensitivity |
+| --- | --- | --- | --- | --- |
+| `field_name` | text | Yes | 1 to 200 characters | Internal |
+
+**States:**
+
+| State | Event | Next state | Who |
+| --- | --- | --- | --- |
+| Draft | The user selects Publish. | Published | Editor |
+
+Write "None." under **Data** when the feature stores nothing. Write "**States:** None." when a record has no life cycle.
 
 ## Requirements
 
-**PROJ-000-R01** When `<condition>`, the `<actor or system>` must `<action>` `<object>` `<limit>`.
+**PROJ-000-R01** When `<trigger>`, the `<system>` must `<response>`.
 
-**PROJ-000-R02** [security] Only users with `<permission>` can `<action>`.
+- Example: the exact input, and the exact result.
 
-## Dependencies
+**PROJ-000-R02** [security] If `<unwanted condition>`, then the `<system>` must `<response>`.
+**Why:** The reason for this rule, and its source.
 
-- None.
+## Slices
 
-## Open items
-
-**PROJ-000-O01** The question that must be answered before the REQ can be Approved.
-
-**Options:** A) First option. B) Second option. C) Third option.
-**Recommendation:** A, because of the reason.
-**Decision:** Open.
+1. **Walking skeleton:** the thinnest result from start to end. PROJ-000-R01.
+2. **Next result:** PROJ-000-R02.
 
 ## Changes
 
 | Date | Change | Reason |
 | --- | --- | --- |
 | YYYY-MM-DD | First version. | New feature. |
+
+## Related
+
+References only. These are not work for this feature.
+
+| Document | Type | Relation |
+| --- | --- | --- |
+| [PROJ-001-REQ](../PROJ-001-short-name/PROJ-001-REQ.md) | Depends on | One sentence: how it is related. |

@@ -22,7 +22,7 @@ You find the ways that a change can expose data or give access to the wrong user
 1. The feature's SEC document: `docs/features/<ID>-<description>/<ID>-SEC.md`.
 2. The automated security tests that the SEC cases name.
 3. The security review findings for a change.
-4. A defect record for each confirmed finding.
+4. A defect record for each confirmed finding, in the place on the **Security defects:** line of `AGENTS.md`. The `defects` skill has the rules.
 
 ## You must not
 

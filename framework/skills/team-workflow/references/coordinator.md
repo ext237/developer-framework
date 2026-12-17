@@ -4,12 +4,13 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 
 ## Order of work for a feature
 
-1. The coordinator gets an Approved REQ. The `docs-features` skill has the rules.
-2. `qa` and `security` write their cases and acceptance tests, before the code.
-3. The coordinator plans the tasks with the `docs-tasks` skill. Each task passes the ready check, and the feature passes the design check. See the `docs-tasks` skill's `references/ready.md`.
-4. For each Ready task: `developer` codes. Then the review stage starts. See "Review stage" in `SKILL.md`.
-5. After the review stage, `security` adds the cases for the code, then `qa` and `security` test.
-6. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
+1. The coordinator gets an Approved REQ. Before approval, the REQ passed the clarity check. The `docs-features` skill has the rules.
+2. When a trigger in the `docs-features` skill's `references/design.md` applies, write the DESIGN document on `t3`. The owner approves it when it has a choice that is hard to change.
+3. `qa` and `security` write their cases and acceptance tests, before the code.
+4. The coordinator plans the tasks with the `docs-tasks` skill. Each task passes the ready check, and the feature passes the design check. See the `docs-tasks` skill's `references/ready.md`.
+5. For each Ready task: `developer` codes. Then the review stage starts. See "Review stage" in `SKILL.md`.
+6. After the review stage, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect in the feature's DEFECTS file. It goes back to the developer in the same way as a review finding.
+7. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
 
 ## Model tiers
 

@@ -49,11 +49,11 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Does Git track the feature documents? | `git_tracks.features` | `true` |
 | Does Git track the security test documents? Ask this question for a public repository. | `git_tracks.security_docs` | `true` for a private repository |
 | Does Git track the project documents? | `git_tracks.project` | `true` |
-| Where do you track defects: files in `docs/defects/`, or GitHub issues? Security defects never go into a public issue. | `defect_tracker` | `files`. Values: `files`, `github` |
+| Where do bug reports after release go: GitHub issues, or files in `docs/defects/`? Defects found during development always go in the feature's DEFECTS file. Security defects never go into a public issue. | `defect_tracker` | `github`. Values: `github`, `files` |
 | Ask only for GitHub issues: can agents create an issue without asking you first? | `issues_without_asking` | `false`: the agent shows each draft and asks |
 | Can agents send lessons to the framework repository? A lesson tells the framework maintainer about a problem in a framework file, with a proposed fix. Agents send it with your GitHub account, without asking. It has no project details. | `send_lessons` | `true`. The `team-workflow` skill's `references/lessons.md` has the rules |
 | Can the coordinator also send each notice for you as a GitHub issue? GitHub then sends you an email or a phone notification. The notices are always in `agent-logs/notices.md`. | `notice_issues` | `false` |
-| Does Git track the defect records? | `git_tracks.defects` | `true` |
+| Does Git track the defect records in `docs/defects/`? Ask only when `defect_tracker` is `files`. | `git_tracks.defects` | `true` |
 | Does Git track the incident records? Incident records hold client data. | `git_tracks.incidents` | `false` |
 | Does Git track the source documents in `docs/intake/`? Client emails and notes can hold personal data or secrets. | `git_tracks.intake` | `false` |
 | Keep the test run records for each release? | `keep_test_runs` | `false`. The release test reports in `docs/releases/` are always in Git |

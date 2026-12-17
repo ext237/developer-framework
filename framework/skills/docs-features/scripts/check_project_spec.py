@@ -296,6 +296,16 @@ def check_map(spec: Spec, features: dict, report: Report) -> None:
             report.add(approved(spec), spec.path, f"no feature serves {item}")
 
 
+# Check that each milestone in the optional Milestone column of the feature map is in the Milestones table.
+def check_milestones(spec: Spec, report: Report) -> None:
+    """An empty cell is allowed. A name that is not in the Milestones table is a failure."""
+    names = {row.get("Milestone", "") for row in table_rows(spec, "Milestones")}
+    for row in table_rows(spec, "Feature map"):
+        milestone = row.get("Milestone", "").strip()
+        if milestone and milestone not in names:
+            report.add(True, spec.path, f"feature map milestone \"{milestone}\" is not in the Milestones table")
+
+
 # Return True when a feature can reach itself through its dependencies.
 def depends_on_itself(start: str, features: dict) -> bool:
     seen: set[str] = set()
@@ -455,6 +465,7 @@ def main() -> int:
     check_readable(spec, report)
     features = read_map(spec, report)
     check_map(spec, features, report)
+    check_milestones(spec, report)
     check_index(spec, features, index, report)
     check_reqs(docs, spec, features, report)
     check_targets(docs, spec, report)

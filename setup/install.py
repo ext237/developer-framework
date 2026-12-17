@@ -105,7 +105,7 @@ def check_answers(answers: dict, catalog: dict) -> list[str]:
         problems.append(f"chart_level: give one of {', '.join(CHART_LEVELS)}, because the features include charts")
     if answers.get("ui_detector", "ask") not in UI_DETECTOR:
         problems.append(f"ui_detector: give one of {', '.join(UI_DETECTOR)}")
-    if answers.get("defect_tracker", "files") not in DEFECT_TRACKERS:
+    if answers.get("defect_tracker", "github") not in DEFECT_TRACKERS:
         problems.append(f"defect_tracker: give one of {', '.join(DEFECT_TRACKERS)}")
     if not isinstance(answers.get("send_lessons", True), bool):
         problems.append("send_lessons: give true or false")
@@ -243,7 +243,7 @@ def agents_text(answers: dict) -> str:
     owners = answers.get("owners", {})
     protection = "Enforced by the platform" if answers.get("branch_protection") == "enforced" else "Written rule only"
     tracker = "Files in `docs/defects/`"
-    if answers.get("defect_tracker") == "github":
+    if answers.get("defect_tracker", "github") == "github":
         asking = "without asking" if answers.get("issues_without_asking") else "after the owner approves each draft"
         tracker = f"GitHub issues. Agents create issues {asking}"
     lessons = ("Sent. Agents send each Repeated lesson to the framework repository without asking"

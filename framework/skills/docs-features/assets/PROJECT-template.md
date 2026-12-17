@@ -49,9 +49,11 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 
 ## Feature map
 
-| Rank | Feature | Name | Serves | Depends on |
-| --- | --- | --- | --- | --- |
-| 1 | [PROJ-001](../features/PROJ-001-short-name/) | Feature name | PROJ-G01 | None |
+| Rank | Feature | Name | Serves | Depends on | Milestone |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [PROJ-001](../features/PROJ-001-short-name/) | Feature name | PROJ-G01 | None | [First release] |
+
+The **Milestone** column is optional. Delete it when the project has no milestones.
 
 ## Milestones
 

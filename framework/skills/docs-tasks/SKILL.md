@@ -33,6 +33,8 @@ docs/features/JAMES-004-field-history/
 
 ## Always apply
 
+Write each task map and task file with the `asd-ste100` skill. Load it before you write.
+
 1. Make tasks only from an Approved REQ that has QA cases. The `docs-features` skill has the rules.
 2. When the REQ does not give a value, add an open item to the REQ. Do not put the gap into a task.
 3. Read the code before you plan. Each task starts from what the code has now.

@@ -318,6 +318,24 @@ Ideas only, in the framework's own words. The decisions are in `spec-template-di
 - [Project charter contents](https://thedigitalprojectmanager.com/projects/scope-management/project-charter/): success criteria, assumptions, constraints, and a named decision maker.
 - [GitHub Spec Kit](https://github.github.com/spec-kit/): a document before the plan. The framework has no separate constitution file.
 
+### Feature spec
+
+**Supports:** [`docs-features` requirements](../framework/skills/docs-features/references/req.md), [clarity check](../framework/skills/docs-features/references/clarity.md), [design document](../framework/skills/docs-features/references/design.md), and the [`defects`](../framework/skills/defects/SKILL.md) DEFECTS file.
+
+Ideas only, in the framework's own words. The decisions are in `spec-template-discussions/feature-spec-template-discussion.md`.
+
+- [EARS: Easy Approach to Requirements Syntax (Mavin et al., RE 2009)](https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax): the five requirement forms, with "If, then" kept for unwanted behavior.
+- [INCOSE Guide to Writing Requirements v4](https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf): a rationale attribute for each requirement. The framework uses a **Why:** line only where the reason is not obvious.
+- [Matt Wynne, Example Mapping](https://cucumber.io/blog/example-mapping-introduction) and [Specification by Example (Gojko Adzic)](https://en.wikipedia.org/wiki/Specification_by_example): key examples under each rule, and size signals.
+- [Jeff Patton, User Story Mapping](https://www.oreilly.com/library/view/user-story-mapping/9781491904893/): the walking skeleton as slice 1.
+- [GitHub Spec Kit templates](https://www.mintlify.com/github/spec-kit/advanced/templates): key entities, independent tests for each story, and a clarify step before the plan.
+- [Malte Ubl, Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/): the DESIGN document sections, with alternatives considered.
+- [Scott Hurff, the UI stack](https://www.scotthurff.com/posts/why-your-user-interface-is-awkward-youre-ignoring-the-ui-stack/): the partial state.
+- [Birgitta Böckeler, Understanding Spec-Driven-Development](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html): one process for each size of work is too heavy, so the DESIGN document is optional, with fixed triggers.
+- [Ambig-SWE (arXiv 2502.13069)](https://arxiv.org/html/2502.13069v1) and [Orchid (arXiv 2604.21505)](https://www.alphaxiv.org/abs/2604.21505): models find their own gaps badly, and ambiguity lowers code quality. The clarity check uses a separate reader.
+- [Constraint decay (arXiv 2605.06445)](https://arxiv.org/html/2605.06445): data-layer errors are the main cause of logic errors. The REQ has a **Data** section.
+- [GitHub Docs, repository security advisories](https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/repository-security-advisories): only public repositories have them. The one-time security defects check uses this.
+
 ## Email
 
 **Supports:** [`email`](../framework/skills/email/SKILL.md).

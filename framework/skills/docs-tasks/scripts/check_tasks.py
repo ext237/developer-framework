@@ -52,6 +52,7 @@ MINUTES = re.compile(r"(\d+)\s*min")
 TIER = re.compile(r"^(t[0-4])\b")
 SOURCE = re.compile(r"\[src:\s*([^\]]+)\]")
 ADR_ID = re.compile(r"^[A-Z][A-Z0-9]*-ADR-\d{3}$")
+DESIGN_ID = re.compile(r"^([A-Z][A-Z0-9]*-\d{3})-DESIGN$")
 TAGGED_SECTIONS = ("Changes", "Errors")
 
 DEFAULT_TIER = "t2"  # The tier that the coordinator uses for a task without a **Tier:** line.
@@ -291,7 +292,7 @@ def check_paths(task: Task, root: Path, report: Report) -> None:
 # Check the source tag of each design choice: each list item in Changes and Errors.
 def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str], map_ids: set[str],
                   root: Path, docs: Path, report: Report) -> None:
-    """A source is "new", a REQ or QA ID, a task ID, a decision ID, or a file in the repository."""
+    """A source is "new", a REQ or QA ID, a task ID, a decision ID, a design document ID, or a file in the repository."""
     for name in TAGGED_SECTIONS:
         for number, line in task.sections.get(name, []):
             if not line.lstrip().startswith("- "):
@@ -307,6 +308,9 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
                     report.new_choices.append(f"{where}: {line.strip()[:160]}")
                 elif source in requirements or source in cases or source in map_ids:
                     continue
+                elif DESIGN_ID.match(source):
+                    if not list((docs / "features").glob(f"{DESIGN_ID.match(source).group(1)}-*/{source}.md")):
+                        report.add(task.strict, where, f"source {source}: no design document in docs/features/")
                 elif ADR_ID.match(source):
                     if not list((docs / "project" / "decisions").glob(f"{source}-*.md")):
                         report.add(task.strict, where, f"source {source}: no decision record in docs/project/decisions/")

@@ -10,7 +10,7 @@ Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
 1. Give each screen or flow an ID: `**JAMES-001-U01**`. Put the ID at the start of the line.
 2. Link each item to the requirements it supports, with a `**Supports:**` line.
 3. Describe the flow as numbered steps: what the user does and what the screen shows.
-4. Describe every state of each screen: empty, loading, normal, error, and no permission.
+4. Describe every state of each screen: first use, empty, loading, partial, normal, error, and no permission. Write "Not applicable." for a state that the screen cannot have.
 5. Give the exact text for buttons, labels, and error messages when the wording matters.
 6. For each control that changes data or state, write its interaction in four parts:
     - **Trigger:** the user action, or the system event, that starts it.
