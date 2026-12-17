@@ -18,6 +18,7 @@ Copy [../assets/REQ-template.md](../assets/REQ-template.md) to start.
 10. Write "None." under **Open items** when there are no questions.
 11. Do not describe the implementation unless it is a real constraint. Say what, not how.
 12. Keep examples separate from requirements, and label them as examples.
+13. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
 
 ## Change an approved REQ
 

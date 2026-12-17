@@ -55,6 +55,7 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Can the coordinator also send each notice for you as a GitHub issue? GitHub then sends you an email or a phone notification. The notices are always in `agent-logs/notices.md`. | `notice_issues` | `false` |
 | Does Git track the defect records? | `git_tracks.defects` | `true` |
 | Does Git track the incident records? Incident records hold client data. | `git_tracks.incidents` | `false` |
+| Does Git track the source documents in `docs/intake/`? Client emails and notes can hold personal data or secrets. | `git_tracks.intake` | `false` |
 | Keep the test run records for each release? | `keep_test_runs` | `false`. The release test reports in `docs/releases/` are always in Git |
 | Install the `docs-repository` pre-commit hook? | `pre_commit_hook` | `false`. Only for a Git project |
 | Install the `definition-of-done` pre-push hook? Before each push, it runs the merge checks. A failed check or a missing tool stops the push. | `pre_push_hook` | `true`. Only for a Git project |

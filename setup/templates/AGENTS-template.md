@@ -55,6 +55,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 
 ## Documents
 
+- The project spec is `docs/project/PROJECT.md`. A REQ cannot be Approved before it is Approved. Read the goals, constraints, and quality targets that a REQ names, not the whole spec. Source documents for the specs are in `docs/intake/`.
 - Feature documents are in `docs/features/<ID>-<description>/`. Read the REQ file first. Do not build from a Draft REQ.
 - Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
 - When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. Use the entry for each feedback, notification, and repeated interaction. When no entry exists, follow that skill's `references/patterns.md`. Never set an entry to Accepted. For a notification, also load the `ui-notifications` skill. The entry gives the component. The skill gives the rules.
@@ -63,6 +64,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 ## Finishing
 
 - Before you hand back or report work, run your checks. Run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Report each check to the owner or the coordinator: PASS, FAIL with the reason, or NOT RUN with the reason.
+- You own the ripple. Your change can affect other files: an ID, a requirement, a goal, a status, or a decision record. Update each affected file in the same change. A broken link or a missing trace that your change caused is a failure of your work.
 - When a checker finds a problem in a file that you did not change, do not change that file. Report the problem to the owner, and ask what to do.
 - List each pattern entry that you added or changed in `docs/project/patterns.md`, with its ID and its status.
 - Use the `definition-of-done` skill before you say a task is done.

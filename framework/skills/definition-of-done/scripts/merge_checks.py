@@ -233,6 +233,8 @@ def plan(root: Path, base: str, files: list[str], scan: Path) -> list[tuple[str,
         items.append(("Writing", [py, "-I", script("asd-ste100", "check_writing.py"), *md]))
     if has_skill("docs-features") and (root / "docs" / "features").is_dir():
         items.append(("Feature documents", [py, "-I", script("docs-features", "check_feature_docs.py"), "docs"]))
+    if has_skill("docs-features") and (root / "docs" / "project" / "PROJECT.md").is_file():
+        items.append(("Project spec", [py, "-I", script("docs-features", "check_project_spec.py"), "docs"]))
     if has_skill("docs-tasks") and (root / "docs" / "features").is_dir():
         items.append(("Task documents", [py, "-I", script("docs-tasks", "check_tasks.py"), "docs", "--root", "."]))
     if has_skill("python") and pyfiles:

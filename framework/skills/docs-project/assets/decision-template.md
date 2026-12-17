@@ -6,6 +6,7 @@
 **Accepted by:** Not accepted.
 **Replaces:** None.
 **Replaced by:** None.
+**Stated in:** [architecture.md](../architecture.md), "Section heading"
 
 Replace `PROJ-ADR-000` with the next decision ID. Save the copy as `docs/project/decisions/PROJ-ADR-000-short-description.md`. Delete this line.
 

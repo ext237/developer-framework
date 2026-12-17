@@ -6,6 +6,8 @@ The index of the project documents: each feature, its status, and where each doc
 
 Copy this file to `docs/README.md`. Replace `PROJ` with the project code. Delete this line.
 
+The project spec is [project/PROJECT.md](project/PROJECT.md): goals, non-goals, constraints, and the feature map.
+
 Feature documents are in `features/<ID>-<description>/`. Read the REQ file first.
 
 ## Features

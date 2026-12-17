@@ -5,6 +5,7 @@
 **Status:** Draft
 **Approved by:** Not approved.
 **Sources:** Links to the tickets, messages, or notes that this feature comes from.
+**Goals:** PROJ-G01
 
 Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's name. Save the copy as `PROJ-000-REQ.md` in the feature folder. Delete this line.
 

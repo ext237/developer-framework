@@ -93,6 +93,11 @@ class AnswersTest(unittest.TestCase):
         self.assertIn("docs/incidents/", block)
         self.assertNotIn(INSTALL.SECURITY_DOCS, INSTALL.gitignore_block(good_answers()))
 
+    def test_intake_documents_are_ignored_by_default(self) -> None:
+        self.assertIn("docs/intake/", INSTALL.gitignore_block(good_answers()))
+        tracks = {"features": True, "project": True, "defects": True, "incidents": False, "intake": True}
+        self.assertNotIn("docs/intake/", INSTALL.gitignore_block(good_answers(git_tracks=tracks)))
+
     def test_framework_is_outside_git_by_default(self) -> None:
         self.assertIn("AGENTS.md", INSTALL.gitignore_block(good_answers()))
 
