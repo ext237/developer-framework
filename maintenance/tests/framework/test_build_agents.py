@@ -90,6 +90,16 @@ class BuildAgentsTests(unittest.TestCase):
             expected = json.loads((SOURCE / "models.json").read_text(encoding="utf-8"))["tiers"]["t1"].get("codex", "")
             self.assertEqual(codex.get("model", ""), expected)
 
+    def test_code_agents_can_read_the_interface_skills(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            result = run(Path(folder), "--write")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            agents = Path(folder) / ".claude" / "agents"
+            for name in ("developer", "developer-t1", "reviewer"):
+                text = (agents / f"{name}.md").read_text(encoding="utf-8")
+                self.assertIn("**Skills:** line of the handoff", text, name)
+                self.assertIn("`ui-notifications` skill", text, name)
+
     def test_only_weak_tiers_get_the_guided_steps(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             result = run(Path(folder), "--write")

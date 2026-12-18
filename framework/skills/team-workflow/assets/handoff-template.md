@@ -9,6 +9,7 @@ Copy the part that you need into the message to the agent. Replace each part in 
 **Task:** [task ID, such as JAMES-004-T02, or the defect ID. The usage log reads the ID from the handoff.]
 **Work:** [one sentence: the result that the agent must give]
 **Read first:** [task file, feature spec, QA, SEC, or defect record path]
+**Skills:** [each skill that the work needs and the agent's file does not have, or "None". For interface code: `ui-design`, `html`, and `css`. When the interface tells the user something: also `ui-notifications`.]
 **Branch or worktree:** [name and path]
 **Base commit:** [commit]
 **Final commit:** [commit, for a review or a test run. "None" for new code.]
