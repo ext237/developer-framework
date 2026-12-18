@@ -122,7 +122,7 @@ When a check is not clear, ask before you write the code, not after the review.
 
 ## Tests
 
-1. Write the tests for the feature's QA cases with the code, or before it. Start each test name with the case ID.
+1. Do not write the tests that judge your own code. The task author writes the acceptance tests of the task. `qa` and `security` write the tests for their cases. Write other unit tests only in the test files that the task's **Changes** section names.
 2. A test checks a result, not only that the code runs without an error.
 3. Do not delete, skip, or weaken a test, or change an expected result, without approval from someone other than you. Never commit a focused test, such as `test.only()`.
 4. A test that passes on a retry after a failure is a flaky test. Keep the failure in the results, and find the cause with the `defects` skill.

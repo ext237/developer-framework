@@ -16,7 +16,7 @@ For a brand or marketing page, the `brand` skill can give a reason from the bran
 | A small uppercase label, often in a monospace font, above each heading | Remove it. Keep a label only when it gives data, such as a step number or a category. |
 | Implementation details in the interface text: library or service names, internal state names, record IDs, "loaded from the API", debug text | Write each string for the user's task. Put technical details on a diagnostics or about page only. |
 | A pulsing dot or a "live" sign on data that does not change, or on a state that is always true | Animate a status only while it changes, such as "Syncing". Show a badge only for a state that needs attention. |
-| An indigo or purple primary button, a diagonal gradient, or a blurred color background, from no design decision | Use the accent from the project's tokens. Use flat fills. |
+| An indigo or purple primary button, a diagonal gradient, or a blurred color background, from no design decision | Use the accent from the project's tokens. Use a gradient only when **Design choices** in `docs/project/patterns.md` has one. |
 | The color that came with the starter template or the UI kit, still the main color | Pick the accent for this product, and record the reason in the tokens file. |
 | A shadow in the accent color around a card or a button | Use the neutral shadows from the elevation tokens. |
 | A sparkle or a magic-wand icon on a button, often for an AI feature | Name the action in the label. Use an icon only when it shows the action. |

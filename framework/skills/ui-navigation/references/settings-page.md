@@ -33,11 +33,15 @@ For a desktop or mobile app, follow the platform's settings pattern first. The `
 
 ## Controls
 
-| Value | Control |
-| --- | --- |
-| On or off | A labeled switch or checkbox |
-| One choice from a small set | Radio buttons, or a select for more than 5 choices |
-| Text or a number | A labeled input, with the units and the allowed range |
+Each control comes from **Design choices** in `docs/project/patterns.md`. Use the same control for the same type of value on each page of the app.
+
+| Value | Row in Design choices | Default |
+| --- | --- | --- |
+| On or off | Control for on or off | A labeled switch |
+| One choice of 5 or fewer | Control for one choice of 5 or fewer | Radio buttons |
+| One choice of more than 5 | Control for one choice of more than 5 | A select |
+| A date | Control for a date | A date field |
+| Text or a number | None | A labeled input, with the units and the allowed range |
 
 1. Give each control a visible label, and a description when the effect is not clear from the label.
 2. Show the inherited value when a higher scope sets it, and who can change it.
@@ -45,7 +49,7 @@ For a desktop or mobile app, follow the platform's settings pattern first. The `
 
 ## Saving
 
-1. Choose one save model for each group of settings, and keep it.
+1. Use the project's **Saving on a settings page**. Use one save model for each group of settings, and keep it.
 2. Save at once only for a safe setting whose result the user can see, such as the theme.
 3. Use a Save button for settings that must be checked together.
 4. Show the saving, saved, and failed states. Announce them to screen readers.
@@ -60,3 +64,4 @@ For a desktop or mobile app, follow the platform's settings pattern first. The `
 2. Use only a keyboard. Reach each control, change it, and save.
 3. Check the saved, failed, and unsaved-changes states with a screen reader.
 4. Check the page at 320 CSS pixels and at 200% zoom.
+5. Compare each control with **Design choices**. No setting uses a different control for the same type of value.

@@ -11,7 +11,7 @@
 | Highlight bar | Full-width rows in a menu or a list |
 | Sliding indicator | A group of rows where one shape follows the pointer. See [indicators.md](indicators.md). |
 
-Use one hover effect for each control. Do not combine the highlight bar and the sliding indicator.
+Use the project's **Hover on an icon button** and **Hover on a row** in `docs/project/patterns.md`. Use one hover effect for each control. Do not combine the highlight bar and the sliding indicator.
 
 ## Shared rules
 

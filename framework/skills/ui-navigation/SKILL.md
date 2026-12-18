@@ -15,7 +15,6 @@ metadata:
 
 The `html`, `css`, and `javascript` skills apply. For motion, use the `ui-motion` skill.
 Class and attribute names in this skill are examples. Use the project's recorded convention.
-Before you build a behavior that repeats, read the project's pattern register, `docs/project/patterns.md`. The `docs-project` skill has the rules.
 
 ## Choose the pattern
 
@@ -28,7 +27,9 @@ Before you build a behavior that repeats, read the project's pattern register, `
 
 Related patterns: tabs and tooltips are in the `ui-components` skill. Moving hover and selection shapes are in the `ui-motion` skill.
 
-## Rules
+## Always
+
+Nothing overrides these rules.
 
 1. Use `<nav>` with an `aria-label` for each navigation region. Use lists of links for destinations.
 2. Use `<a href>` for a destination and `<button>` for an action, such as opening a group. Do not make one control do both.
@@ -38,9 +39,16 @@ Related patterns: tabs and tooltips are in the `ui-components` skill. Moving hov
 6. Keep each control's accessible name when its visible label is hidden.
 7. Remove hidden controls from the focus order with `hidden`, `inert`, or `display: none`. Before you hide a control that has focus, move focus to the button that hid it.
 8. Keep the link order the same in each state and at each width.
-9. Make each target 2.75rem high or more.
+9. Make each target 24 by 24 CSS pixels or more. The `ui-design` skill has the exceptions.
 10. Hover never changes the current page or opens a group.
-11. On narrow screens, collapse the navigation behind one button. Do not make the page scroll sideways.
+11. Do not make the page scroll sideways. Each destination stays reachable on a narrow screen.
+
+## Method
+
+Use the choices in `docs/project/patterns.md`. A value in this skill is a default. Never change a project to agree with a default.
+
+1. Make each target the project's **Target size**. The default is 2.75rem (44px).
+2. On a narrow screen, use the project's **Navigation on a narrow screen**. The default is one menu button. A tab bar is an option for three to five main sections.
 
 ## Tests
 

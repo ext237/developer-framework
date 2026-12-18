@@ -44,6 +44,8 @@ Name each color for its job, not its value. The `css` skill's `assets/tokens-tem
 
 ## Dark theme
 
+The default is a light and a dark theme. When the project's **Dark theme** choice is "No", set `color-scheme: light`, use one value for each color token, and do not add the theme switch.
+
 1. Do not use pure black for the background. Use a dark gray, such as `#121418`. Pure black with white text causes glare.
 2. Do not use pure white for body text. Use a light gray, such as `#e8eaed`.
 3. Lower the saturation of the accent and status colors. Saturated colors vibrate on a dark background.

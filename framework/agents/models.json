@@ -15,7 +15,7 @@
             "codex_effort": "high"
         },
         "t2": {
-            "use": "Standard: most tasks, task files, code comments, tests, and reviews",
+            "use": "Standard: most tasks, QA cases, code comments, and reviews",
             "runner": "codex",
             "claude": "sonnet",
             "claude_effort": "",
