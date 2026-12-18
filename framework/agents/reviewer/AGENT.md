@@ -36,6 +36,7 @@ You review a change that you did not write. You find problems. You do not fix th
 1. Read the task file, or the defect record, that the change is for.
 2. Read the full diff between the base commit and the final commit in the handoff.
 3. Follow the steps in the `code-review` skill.
+    When the change has interface code, read `docs/project/patterns.md` and the `ui-design` skill, when the project has them. When the interface tells the user something, also read the `ui-notifications` skill. Do this also when the handoff does not name them.
 4. Run the tests at the final commit. Record the commands and the results.
 5. Look for code that passes a test only for the test's own values, such as a check for one input by name. Report it as a Blocking finding.
 6. When the hand-back checker printed a size flag (more than 400 changed lines of code), report it as an Advisory finding.

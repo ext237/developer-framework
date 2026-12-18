@@ -22,7 +22,8 @@ A tier can also set the reasoning effort for each target. An empty effort writes
 Without models.json, each agent uses the model of the main session.
 
 - Claude Code: <root>/.claude/agents/<role>.md. The Skill tool is not in the tool
-  list, so the agent gets only the skills that its file preloads.
+  list, so the agent gets only the skills that its file preloads. It reads the SKILL.md
+  file of each other skill that the handoff or the role instructions name.
 - Codex: <root>/.codex/agents/<role>.toml. The skill names go in the instructions.
   The model goes in the file only when models.json gives a Codex name.
   Codex agents inherit the main session's sandbox, so a Codex file cannot make an
@@ -61,7 +62,8 @@ RUNNERS = ("claude", "codex", "command")  # "command" is for t0 only: the local 
 AGENT_TIERS = TIERS[1:]  # t0 is a local model. It runs as a separate command, not as an agent file.
 GUIDED_TIERS = ("t0", "t1")  # Weak tiers get the guided steps. Strong tiers get only the expectations and the controls.
 GUIDED_FILE = "guided.md"
-SKILL_LIMIT = ("Use only the skills in this file. Do not read the files of other skills. "
+SKILL_LIMIT = ("Use only the skills in this file, and each skill that the **Skills:** line of the handoff or the role instructions name. "
+               "Read the SKILL.md file of each named skill before you start. Do not read the files of other skills. "
                "When the work needs another skill, stop and hand the work back with the name of the skill.")
 
 
