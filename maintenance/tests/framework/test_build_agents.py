@@ -68,8 +68,8 @@ class BuildAgentsTests(unittest.TestCase):
             codex = tomllib.loads((Path(folder) / ".codex" / "agents" / "reviewer.toml").read_text(encoding="utf-8"))
             self.assertNotIn("sandbox_mode", codex)
             self.assertIn("Do not create, edit, or delete files.", codex["developer_instructions"])
-            self.assertIn("Do not read the files of other skills.", codex["developer_instructions"])
-            self.assertIn("Do not read the files of other skills.", reviewer)
+            self.assertIn("Use each skill that the work needs.", codex["developer_instructions"])
+            self.assertIn("Use each skill that the work needs.", reviewer)
 
     def test_models_file_sets_the_model_and_the_tier_copies(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -97,7 +97,7 @@ class BuildAgentsTests(unittest.TestCase):
             agents = Path(folder) / ".claude" / "agents"
             for name in ("developer", "developer-t1", "reviewer"):
                 text = (agents / f"{name}.md").read_text(encoding="utf-8")
-                self.assertIn("**Skills:** line of the handoff", text, name)
+                self.assertIn("Use each skill that the work needs.", text, name)
                 self.assertIn("`ui-notifications` skill", text, name)
 
     def test_only_weak_tiers_get_the_guided_steps(self) -> None:
