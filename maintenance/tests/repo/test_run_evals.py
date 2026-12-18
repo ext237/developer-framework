@@ -201,6 +201,12 @@ class CostControlTest(unittest.TestCase):
         self.assertFalse(stop("\n".join([skill] * RUNNER.MAX_TOOL_CALLS)))
         self.assertTrue(stop("\n".join([skill] * 30)))
 
+    def test_stop_on_pass_stops_when_the_check_passes(self) -> None:
+        events = claude_event("Read", {"file_path": "src/app.py"}) + "\n" + json.dumps({"type": "user"})
+        case = {"expect": [], "stop_on_pass": True, "max_tool_calls": 30}
+        self.assertTrue(RUNNER.stop_test({**case, "result_check": "true"}, Path("."))(events))
+        self.assertFalse(RUNNER.stop_test({**case, "result_check": "false"}, Path("."))(events))
+
     def test_cost_comes_from_the_result_event(self) -> None:
         self.assertEqual(RUNNER.session_cost(json.dumps({"type": "result", "total_cost_usd": 0.12})), 0.12)
 
@@ -241,6 +247,14 @@ class ResultCheckTest(unittest.TestCase):
         RUNNER.remove_case_files({"remove": ["tests/security", "missing.txt"]}, self.folder)
         self.assertFalse((self.folder / "tests" / "security").exists())
         self.assertTrue((self.folder / "keep.txt").exists())
+
+    def test_add_copies_the_files_of_the_sample_job(self) -> None:
+        RUNNER.add_case_files({"add": "developer-tasks"}, self.folder)
+        self.assertTrue((self.folder / "src" / "tasklog" / "summary.py").is_file())
+
+    def test_case_without_add_copies_nothing(self) -> None:
+        RUNNER.add_case_files({"id": "X"}, self.folder)
+        self.assertEqual(list(self.folder.iterdir()), [])
 
     def test_codex_can_write_only_for_a_result_case(self) -> None:
         self.assertIn("read-only", RUNNER.session_command("codex", "codex", {"prompt": "x"}))

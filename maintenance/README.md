@@ -21,6 +21,7 @@ A project that uses the skills runs its own checks, with the tools from the skil
 | `evals/cases.json` | The evaluation cases: the request text, the skills that must load or must not load, and the files that select the case. Also the project files that the session must read, and the severity of a failure. |
 | `evals/results.jsonl` | The history of evaluation results: one line for each case in each run. Commit this file. |
 | `evals/holdout.json` | The held-out cases. The agent that writes a change never reads this file. [`lessons-manual.md`](lessons-manual.md) has the rules. |
+| `evals/fixtures/` | The files of one sample job for a case with `add`. The runner copies them into the project for that case only. |
 | `evals/checks/` | The result checks of the cases. They stay outside the test project, so that a session cannot read them. |
 | [`lessons-manual.md`](lessons-manual.md) | The procedure for the lessons that projects send: triage, the change, and security lessons. |
 | [`token-review.md`](token-review.md) | The procedure to find excess text in a change to the framework, and the open items of the current review. |

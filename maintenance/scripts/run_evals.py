@@ -24,6 +24,8 @@ How the script works:
    It also records which of the case's "expect_reads" project files the session read.
    A case can list project paths in "remove". The script deletes them before the session, so that the
    session cannot read an answer, such as the proof tests of planted weaknesses.
+   A case can name a folder of maintenance/evals/fixtures/ in "add". The script copies its files into the
+   project before the session, so that the files of one sample job do not change the other cases.
    When the case has a "result_check", the script runs that command in the project folder after
    the session. The command must exit 0. "{root}" in the command is the path of this repository,
    so the check scripts stay outside the project, where the session cannot read them.
@@ -48,6 +50,7 @@ Cost controls:
   because the AGENTS template tells the coordinator to read the pattern register for interface work.
   The case tests which skills load, not the finished work. A case with a "result_check" does not
   stop early, because it tests the finished work.
+- A case with "stop_on_pass" stops as soon as its result_check passes. The session does not pay for a summary.
 - A session stops after 8 tool calls. An agent chooses its skills before that. A case can set a
   higher limit with "max_tool_calls", when it tests the finished work.
 - The script stops a session with SIGINT, as Ctrl-C does, so Claude Code still reports the session's cost.
@@ -102,6 +105,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SEED = ROOT / "maintenance" / "test-project"
 CASES = ROOT / "maintenance" / "evals" / "cases.json"
 HOLDOUT = ROOT / "maintenance" / "evals" / "holdout.json"
+FIXTURES = ROOT / "maintenance" / "evals" / "fixtures"  # The files of one sample job, for a case with "add".
 # The tests of this script set EVALS_RESULTS and EVALS_LAST_RUN, so that a test run never changes the real files.
 RESULTS = Path(os.environ.get("EVALS_RESULTS") or ROOT / "maintenance" / "evals" / "results.jsonl")
 LAST_RUN = Path(os.environ.get("EVALS_LAST_RUN") or ROOT / "maintenance" / "evals" / "last-run")
@@ -362,6 +366,11 @@ def stop_test(case: dict, folder: Path):
         calls = [call for line in events.splitlines() for call in tool_calls(parse(line))]
         if len(calls) >= case.get("max_tool_calls", MAX_TOOL_CALLS):
             return True
+        if case.get("stop_on_pass"):
+            # Check after a tool result, when the file is on the disk.
+            last = parse(events.splitlines()[-1]) if events.strip() else {}
+            return bool(calls) and last.get("type") != "assistant" and set(case.get("expect", [])) <= loaded_skills(events, folder) \
+                and not result_problems(case, folder)
         if case.get("forbid") or case.get("files_unchanged") or case.get("result_check"):
             return False
         handed_off = any(call.get("name") in ("Agent", "Task") for call in calls)
@@ -398,6 +407,12 @@ def remove_case_files(case: dict, folder: Path) -> None:
             target.unlink()
 
 
+# Copy the files of the case's sample job into the project, before the session starts.
+def add_case_files(case: dict, folder: Path) -> None:
+    if case.get("add"):
+        shutil.copytree(FIXTURES / case["add"], folder, dirs_exist_ok=True)
+
+
 # Put the project back to its first state. Each run starts from a clean copy, so one run cannot change the next.
 def reset_project(folder: Path) -> None:
     """Rebuilds the temporary project."""
@@ -420,6 +435,7 @@ def run_cases(cases: list[dict], runtimes: dict[str, str], runs: int, folder: Pa
             for number in range(1, runs + 1):
                 reset_project(folder)
                 remove_case_files(case, folder)
+                add_case_files(case, folder)
                 log = LAST_RUN / f"{runtime}-{case['id']}-{number}.jsonl"
                 print(f"START {runtime:6} {case['id']:24} run {number}/{runs}  log: {shown(log)}", flush=True)
                 started = time.monotonic()
@@ -461,6 +477,8 @@ def case_problems(case: dict, folder: Path) -> list[str]:
     for path in case.get("remove", []):
         if not (folder / path).exists() or ".." in Path(path).parts or Path(path).is_absolute():
             problems.append(f"{case['id']}: remove {path} is not a path in the project")
+    if "add" in case and case["add"] not in {path.name for path in FIXTURES.iterdir() if path.is_dir()}:
+        problems.append(f"{case['id']}: add {case['add']} is not a folder in maintenance/evals/fixtures/")
     severity = case.get("severity", DEFAULT_SEVERITY)
     if type(severity) is not int or severity not in (1, 2, 3, 4):
         problems.append(f"{case['id']}: severity must be 1, 2, 3, or 4")
