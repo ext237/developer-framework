@@ -29,6 +29,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Added
 
+- `framework/manual.md`: a table of each script, with what it does, when it runs, and why. Also the check IDs in plain words, and the test folders of this repository (issue #66).
 - Evaluation cases P01 to P05 (issue #74) find the mistakes in project specs, feature specs, and task work that no free script finds. Each case is one sample job in `maintenance/evals/fixtures/`, and `maintenance/evals/checks/specs.py` checks the result.
 - `docs-tasks`: `scripts/parallel_tasks.py` lists the tasks that can run at the same time. `check_tasks.py` checks the task types, the controls, the run line, the test kinds and files, the pattern IDs, and the Done record. `--since <commit>` fails a change to a Done task.
 - `docs-features`: the DESIGN template and `references/design.md`, for a large or risky feature, and `references/clarity.md`, the clarity check.

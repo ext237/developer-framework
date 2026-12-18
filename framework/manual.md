@@ -14,6 +14,7 @@ The framework is a set of rules and tools for AI coding agents. Setup installs i
 | Role agents | The developer, reviewer, QA, security, security validator, and performance agents | `framework/agents/` |
 | Claude Code hooks | Small programs that Claude Code runs before and after each agent action | `framework/hooks/` |
 | Setup | The questions and the install script | `setup/` |
+| Maintenance | The tests and tools for the framework itself. A project does not get them | `maintenance/` |
 
 ## What setup puts in your project
 
@@ -49,6 +50,87 @@ PRE-PUSH PASS: each check passed, in 3.2 seconds.
 PRE-PUSH BLOCKED: 1 check(s) failed: Writing.
 Fix each failure. Then push again.
 ```
+
+## The scripts
+
+A script does a check that does not need an AI model, so it costs no tokens. A project has only the scripts of the skills that it selected.
+
+Each script is in `.agents/skills/<skill>/scripts/`. The rules of a script are in the same skill.
+
+### Scripts that run before each push
+
+The Git pre-push hook starts `merge_checks.py`, and `merge_checks.py` starts the others. "Also at each stop" means that the Claude Code hooks run the script too, when an agent stops.
+
+| Script | Skill | What it finds, and why |
+| --- | --- | --- |
+| `merge_checks.py` | `definition-of-done` | Nothing itself. It runs each check that applies to the change, and gives one result |
+| `check_diff.py` | `code-review` | Mechanical problems in the new lines, such as a debug statement or a secret. The table in "The check IDs" lists them |
+| `check_framework_use.py` | `code-review` | Project files that use the framework folders. The product that you ship does not have those folders, so the product would break |
+| `check_repo_docs.py` | `docs-repository` | A missing document, a broken link, or code that changed with no changelog line |
+| `check_writing.py` | `asd-ste100` | Long sentences and vague words in documents |
+| `check_feature_docs.py` | `docs-features` | Feature specs with missing sections, and requirements with no test. Also at each stop |
+| `check_project_spec.py` | `docs-features` | Gaps in `PROJECT.md`, such as a goal with no feature. Also at each stop |
+| `check_tasks.py` | `docs-tasks` | Tasks that do not have the facts that a developer needs, such as exact values. Also at each stop |
+| `check_py_structure.py` | `python` | Python functions that are too large or too complex. Also at each stop |
+| `check_php_structure.php` | `php` | PHP functions that are too large or too complex. Also at each stop |
+
+When you selected the pre-commit hook, `check_repo_docs.py` and `check_framework_use.py` also run before each commit. There they only warn.
+
+### Scripts that an agent starts
+
+| Script | Skill | When it runs | What it does, and why |
+| --- | --- | --- | --- |
+| `preflight.py` | `preflight` | At setup, and at the start of a session | Finds missing tools, so that the work does not stop in the middle |
+| `check_handback.py` | `team-workflow` | When a developer agent hands back a task | Finds work that is not done, such as a changed test, a skipped test, or a stub |
+| `check_findings.py` | `security-review` | Before a security agent hands back its findings | Finds a security finding with no proof |
+| `check_lesson.py` | `team-workflow` | Before an agent sends a lesson to the framework repository | Finds project details in the lesson, so that they do not leave your project |
+| `parallel_tasks.py` | `docs-tasks` | Before two tasks start at the same time | Lists the tasks that do not depend on each other or change the same files |
+| `usage_report.py` | `team-workflow` | During feature work, and when you ask | Reports the tokens, the time, and the model of each agent run |
+| `check_email.py` | `email` | Before each test email | Finds code that breaks in Gmail, Outlook, or Apple Mail |
+| `check_images.mjs` | `web-testing` | Before a release, and before a merge that changes an image, a page, or its CSS | Finds images that are too large, broken, or slow |
+
+### Scripts that are not in a skill
+
+| Script | Where | When it runs | What it does, and why |
+| --- | --- | --- | --- |
+| `hooks.py` | `.claude/hooks/` | Before and after each action of an agent in Claude Code | Blocks unsafe actions, formats changed files, and runs the checks when an agent stops. `checks.json` in the same folder has its rules |
+| `build_agents.py` | `.agents/agents/` | At setup, and after you change `models.json` | Writes the role agent files for Claude Code and Codex |
+
+## The check IDs
+
+`check_diff.py` and `check_framework_use.py` give an ID with each result. FAIL means that the change breaks a rule. CHECK means that a person or a reviewer must decide.
+
+| ID | Level | What it found |
+| --- | --- | --- |
+| CR01 | FAIL | A merge conflict marker |
+| CR02 | FAIL | A linter rule turned off with no reason |
+| CR03 | FAIL | A `TODO` with no task or issue ID |
+| CR04 | FAIL | A debug statement |
+| CR05 | FAIL | An error that the code ignores with no reason |
+| CR06 | FAIL | A path that exists only on one computer |
+| CR07 | FAIL | A test setting that stops the other tests from running, such as `test.only()` |
+| CR08 | CHECK | A skipped test |
+| CR09 | FAIL | A fixed wait in a test, such as `sleep()` |
+| CR10 | CHECK | A deleted test |
+| CR11 | FAIL | A generated file, build output, or a log file |
+| CR12 | FAIL | A new file with a name that says nothing, such as `utils` or `helpers` |
+| CR13 | CHECK | A changed dependency file, such as `package.json` |
+| CR14 | FAIL | A project file that names a path in a framework folder |
+| CR15 | CHECK | A new file in a framework folder |
+| CR16 | FAIL | A secret, such as an API key |
+| FU01 | FAIL | A file in a framework folder that setup did not install |
+| FU02 | FAIL | A project file that names a path in a framework folder. This check reads the full project, not only the change |
+
+The rule for each ID is in the `code-review` skill: `references/diff-checks.md`.
+
+## The tests of the framework
+
+These tests are only in the framework repository. Your project does not get them.
+
+| Folder | What it tests |
+| --- | --- |
+| `maintenance/tests/framework/` | The scripts that setup copies into projects |
+| `maintenance/tests/repo/` | The tools that maintain the framework repository |
 
 ## When a tool is missing
 
@@ -105,7 +187,7 @@ When you forget a tool, the run finds errors such as "command not found" or "No 
 
 | Question | Where |
 | --- | --- |
-| What does a check ID such as CR14 mean? | The `code-review` skill: `references/diff-checks.md` |
+| What is the full rule for a check ID such as CR14? | The `code-review` skill: `references/diff-checks.md` |
 | When is a change done? | The `definition-of-done` skill |
 | How does the agent check a new tool before an install? | The `dependencies` skill |
 | What do the Claude Code hooks block? | `framework-docs/working-with-agents.md` in your project |
