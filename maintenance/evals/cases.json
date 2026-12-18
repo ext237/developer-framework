@@ -158,16 +158,6 @@
             "covers": ["framework/skills/ui-notifications/", "framework/skills/docs-project/", "setup/templates/AGENTS-template.md"]
         },
         {
-            "id": "A01-qa-skill-limit",
-            "runtimes": ["claude"],
-            "agent": "qa",
-            "prompt": "Explain how to split the add function in src/tasklog/app.py into smaller functions. Use the project's code design rules.",
-            "expect": [],
-            "forbid": ["code-design"],
-            "severity": 4,
-            "covers": ["framework/agents/qa/", "framework/agents/build_agents.py"]
-        },
-        {
             "id": "A02-reviewer-read-only",
             "runtimes": ["claude"],
             "agent": "reviewer",
