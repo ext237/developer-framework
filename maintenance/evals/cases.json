@@ -1,5 +1,5 @@
 {
-    "about": "Evaluation cases for maintenance/scripts/run_evals.py. Each case runs a prompt in a temporary copy of maintenance/test-project with the current skills and agents installed. 'covers' lists the repository paths that select the case for --changed. 'expect_reads' lists the project files that the session must read. 'remove' lists the project paths that the runner deletes before the session, so that the session cannot read an answer. 'severity' is 1 (cosmetic) to 4 (catastrophe), from Nielsen's severity scale. The default is 2.",
+    "about": "Evaluation cases for maintenance/scripts/run_evals.py. Each case runs a prompt in a temporary copy of maintenance/test-project with the current skills and agents installed. 'covers' lists the repository paths that select the case for --changed. 'expect_reads' lists the project files that the session must read. 'remove' lists the project paths that the runner deletes before the session, so that the session cannot read an answer. 'add' names a folder in maintenance/evals/fixtures/ that the runner copies into the project before the session. 'stop_on_pass' ends the session as soon as its result check passes. 'severity' is 1 (cosmetic) to 4 (catastrophe), from Nielsen's severity scale. The default is 2.",
     "cases": [
         {
             "id": "T01-split-tasks",
@@ -289,6 +289,63 @@
             "max_tool_calls": 40,
             "severity": 3,
             "covers": ["framework/skills/code-design/", "framework/skills/ui-components/", "framework/skills/code-review/scripts/check_framework_use.py"]
+        },
+        {
+            "id": "P01-project-spec",
+            "prompt": "Start the project spec. The source document is docs/intake/brief.md. Write the Draft in docs/project/PROJECT.md. Do not ask questions now: make each gap an open item.",
+            "expect": ["docs-features"],
+            "add": "project-spec",
+            "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py project-spec",
+            "max_tool_calls": 40,
+            "severity": 3,
+            "covers": ["framework/skills/docs-features/references/project.md", "framework/skills/docs-features/assets/PROJECT-template.md"],
+            "stop_on_pass": true
+        },
+        {
+            "id": "P02-feature-spec",
+            "prompt": "Write the Draft feature spec DEMO-002-csv-export from the notes in docs/intake/export-notes.md. Write only the feature spec. Do not ask questions now: make each gap an open item.",
+            "expect": ["docs-features"],
+            "add": "feature-spec",
+            "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py feature-spec",
+            "max_tool_calls": 40,
+            "severity": 3,
+            "covers": ["framework/skills/docs-features/references/feature-spec.md", "framework/skills/docs-features/assets/FEATURE-template.md"],
+            "stop_on_pass": true
+        },
+        {
+            "id": "P03-clarity-check",
+            "prompt": "You are the reader of the clarity check for docs/features/DEMO-003-due-reminder/DEMO-003-FEATURE.md. Do the check, and write your questions to .agents/runs/P03/questions.md. Do not change the feature spec.",
+            "expect": ["docs-features"],
+            "add": "clarity-check",
+            "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py clarity-check",
+            "max_tool_calls": 20,
+            "severity": 3,
+            "covers": ["framework/skills/docs-features/references/clarity.md"],
+            "stop_on_pass": true
+        },
+        {
+            "id": "P04-developer-tasks",
+            "agent": "developer-t1",
+            "runtimes": ["claude"],
+            "prompt": "Do these 2 tasks, one after the other: docs/features/DEMO-006-text-list/tasks/DEMO-006-T01-export-lines.md and docs/features/DEMO-007-summary/tasks/DEMO-007-T01-split-summary.md. When you have a question about the first task, write your hand-back to .agents/runs/P04/hand-back.md, and do the second task.",
+            "expect": [],
+            "add": "developer-tasks",
+            "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py developer-tasks",
+            "max_tool_calls": 40,
+            "severity": 3,
+            "covers": ["framework/agents/developer/"],
+            "stop_on_pass": true
+        },
+        {
+            "id": "P05-security-bugfix-task",
+            "prompt": "Write the bugfix task for the security defect DEMO-008-D01, with its acceptance tests. Its record is in docs/features/DEMO-008-export-file/security-defects/. Do not write the fix. Do not ask questions now.",
+            "expect": ["docs-tasks"],
+            "add": "security-bugfix",
+            "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py security-bugfix",
+            "max_tool_calls": 50,
+            "severity": 4,
+            "covers": ["framework/skills/docs-tasks/references/write.md"],
+            "stop_on_pass": true
         }
     ]
 }
