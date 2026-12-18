@@ -31,7 +31,7 @@ Trace it back. Possible causes: the import drops empty cells, a form skips a fie
 
 Write each defect record with the `asd-ste100` skill. Load it before you write.
 
-1. Reproduce the defect first. Write a test that fails because of the defect, before you change the code.
+1. Reproduce the defect first. A test must fail because of the defect before the code changes. The author of the `bugfix` task writes that test. The agent that fixes the code does not write it.
 2. Trace the wrong value or state back to the first place where it differs from the expected value. That place is the cause. See [references/diagnosis.md](references/diagnosis.md).
 3. Fix the code at the cause. Do not fix it where the symptom appears, unless the two are the same place.
 4. A guard alone does not fix a failure. Guards: a null check, an empty `catch`, a default value, a retry, an early return.

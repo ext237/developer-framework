@@ -40,7 +40,9 @@ The rules and tests in this skill apply at each level. A library chart still nee
 
 Start from [assets/chart-template.html](assets/chart-template.html) and [assets/chart-template.css](assets/chart-template.css).
 
-## Rules
+## Always
+
+Nothing overrides these rules.
 
 1. Compute each shape from the real data and the chart's scale. Do not invent, round up, or fill in values.
 2. Show a gap for a missing value. Show zero as zero, with no minimum visible size.
@@ -48,14 +50,19 @@ Start from [assets/chart-template.html](assets/chart-template.html) and [assets/
 4. Put each chart in a `<figure>` with a `<figcaption>` that gives the title, the unit, and the time period.
 5. Give the main point in text, such as "Sales rose 12% in March".
 6. Give the data as a table or a list. When it is there, mark the SVG `aria-hidden="true"`.
-7. Use a single `<meter>` or `<progress>` for one value with a known range.
-8. Do not show meaning with color only. Use direct labels, a legend with text, or patterns.
-9. Give each shape a contrast of 3:1 or more against the background and its neighbors.
-10. Show empty, loading, and error states in text. Do not draw an empty chart as if it had data.
-11. Animate the entrance once. On a data update, show the new values at once.
-12. Under reduced motion, show the final chart at once.
-13. Tooltips only repeat information. Each value is also in the table or in a label.
-14. Use the chart level in the project's setup record. When there is no record, use plain SVG and CSS, and ask the owner before you add a library.
+7. Do not show meaning with color only. Use direct labels, a legend with text, or patterns.
+8. Give each shape a contrast of 3:1 or more against the background and its neighbors.
+9. Show empty, loading, and error states in text. Do not draw an empty chart as if it had data.
+10. Under reduced motion, show the final chart at once.
+11. Tooltips only repeat information. Each value is also in the table or in a label.
+
+## Method
+
+Use the choices in `docs/project/patterns.md`. A value in this skill is a default. Never change a project to agree with a default.
+
+1. Use a single `<meter>` or `<progress>` for one value with a known range.
+2. Animate the entrance once. On a data update, show the new values at once.
+3. Use the chart level in the project's setup record. When there is no record, use plain SVG and CSS, and ask the owner before you add a library.
 
 ## Tests
 

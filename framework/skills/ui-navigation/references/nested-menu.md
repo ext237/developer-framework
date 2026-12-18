@@ -20,7 +20,7 @@ Files: [../assets/sidebar/](../assets/sidebar/). The groups and lines work outsi
 1. Use a `<button>` to open a group. When the group also has its own page, add a separate link beside the button.
 2. Keep the group's `id` unique on the page.
 3. Open the groups that hold the current page when the page loads.
-4. Choose one behavior for the project: groups open independently, or one group at a time. Closing a group never changes the current page.
+4. Use the project's **Groups in a menu**: groups open independently, or one group at a time. Closing a group never changes the current page.
 5. Set `inert` on a closed group, and remove it when the group opens. A closed group's links cannot get focus.
 6. Before you close a group that has focus, move focus to its button.
 7. Use `<details>` and `<summary>` instead when the design needs no animation and no separate state.

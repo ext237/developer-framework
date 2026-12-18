@@ -28,6 +28,8 @@ What the script installs:
   inventory.md lists each place where setup put framework files. The script writes it again at each install.
 - AGENTS.md from setup/templates/AGENTS-template.md, when the project has none. When the project has
   an AGENTS.md, the script writes .agents/AGENTS-framework.md. A person or an agent merges it by hand.
+- For a web project with no docs/project/patterns.md: that file, with the framework's default design choices.
+  After the install, it belongs to the project. An update never changes it.
 - A block of lines in .gitignore, between "# developer-framework start" and "# developer-framework end".
   When the framework files stay out of Git, the block lists them.
 - A block of lines in .gitattributes, with the same markers, when the answers need one:
@@ -81,6 +83,7 @@ SECURITY_DOCS = "docs/features/*/*-SEC.md"
 DOCS_FOLDER = "framework-docs/"
 GUIDE, MANUAL, INVENTORY = DOCS_FOLDER + "working-with-agents.md", DOCS_FOLDER + "manual.md", DOCS_FOLDER + "inventory.md"
 CLAUDE_FILE, CLAUDE_IMPORT = "CLAUDE.md", "@AGENTS.md"
+PATTERNS_FILE = "docs/project/patterns.md"
 HOOK_FOLDER, HOOK_STATE, SETTINGS_MERGE = ".claude/hooks/", ".claude/hooks/state/", ".agents/claude-settings-framework.json"
 BLOCK_START, BLOCK_END = "# developer-framework start", "# developer-framework end"
 IGNORED = ("__pycache__", ".DS_Store")
@@ -352,6 +355,17 @@ def plan_agents_file(project: Path, answers: dict, recorded: dict) -> tuple[str,
     return ("MERGE", ".agents/AGENTS-framework.md", text)
 
 
+# Return the planned change to the pattern register, the design choices of a web project.
+def plan_patterns_file(project: Path, answers: dict) -> list[tuple[str, str, str]]:
+    """ADD only when a web project has no register. After that, the file belongs to the project: an update never changes it."""
+    if "web" not in answers.get("interfaces", []):
+        return []
+    template = SKILLS / "docs-project" / "assets" / "patterns-template.md"
+    blocks = template.read_text(encoding="utf-8").split("\n\n")
+    text = "\n\n".join(block for block in blocks if not block.startswith("Save the copy as"))
+    return [("SAME" if (project / PATTERNS_FILE).exists() else "ADD", PATTERNS_FILE, text)]
+
+
 # Return the planned changes to the root files: AGENTS.md, .gitignore, .gitattributes, and the Git hooks.
 def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) -> list[tuple[str, str, str]]:
     """Returns (action, project path, new text). recorded is the AGENTS.md part of the install record."""
@@ -383,7 +397,7 @@ def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) 
             plan.append(("SKIP", ".git/hooks/pre-push", "the project has its own hook; merge by hand"))
         else:
             plan.append(("ADD", ".git/hooks/pre-push", push_hook_text()))
-    return plan
+    return plan + plan_patterns_file(project, answers)
 
 
 # Return the planned merge file for the Claude Code settings, when the project keeps its own settings file.

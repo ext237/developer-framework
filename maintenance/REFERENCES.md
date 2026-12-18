@@ -229,6 +229,7 @@ The first two sources gave three rules. The UX template describes each interacti
 - [Interaction Design Foundation, "Micro-interactions in UX"](https://ixdf.org/literature/article/micro-interactions-ux)
 - Dan Saffer, *Microinteractions: Designing with Details*, O'Reilly, 2013. The four parts: trigger, rules, feedback, and loops and modes.
 - [Kiro steering files: files that each session reads. Kiro can make them from the code](https://kiro.dev/docs/steering/)
+- [Soumyo Chaki, "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences", Smashing Magazine, 2026-12-11](https://www.smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/). It led to the general gesture rule and the no-shadow test in `ui-design`.
 - [BMad Method: a UX specification and an architecture before development starts](https://github.com/bmad-code-org/BMAD-METHOD)
 - [GitHub Spec Kit: a project constitution, then a specification for each feature](https://github.github.com/spec-kit/)
 

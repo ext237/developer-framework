@@ -30,7 +30,7 @@ Do not change the application code in production. A fix goes through the normal 
 3. Link each defect to the feature ID that it affects.
 4. Fix and review the defect with the `code-review` skill.
 5. When the incident had a security or data impact, test the fix with the `security-review` skill.
-6. Add a test that fails without the fix. Use the testing reference of the technology skill.
+6. Make sure that a test fails without the fix. The author of the `bugfix` task writes it. The agent that fixes the code does not write it. Use the testing reference of the technology skill.
 
 ## Close the incident
 

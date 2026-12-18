@@ -6,11 +6,11 @@ The field styles are in the `css` skill's `references/layout.md`. The markup rul
 
 ## Structure
 
-1. Use one column. Users skip and misread fields in two-column forms.
+1. Use the project's **Form layout**. The default is one column, with each label above its field. Users skip and misread fields in two-column forms.
 2. Put two or three short, related fields on one line only when users expect it. An example is city, state, and postal code.
-3. Put each label above its field. A label beside its field fails on narrow screens and with long translations.
+3. Keep each label near its field. A label beside its field fails on narrow screens and with long translations.
 4. Do not use the placeholder as the label. It disappears when the user types.
-5. Do not use floating labels, unless the design system requires them and they pass the tests below.
+5. Do not use floating labels, unless the project's **Form layout** says so and they pass the tests below.
 6. Ask only for data that the task needs. Each extra field lowers the completion rate.
 7. Put the fields in the order that users think of them: name, then address, then payment.
 
@@ -44,9 +44,9 @@ The field styles are in the `css` skill's `references/layout.md`. The markup rul
 
 ## Buttons
 
-1. Put the submit button below the last field, aligned with the start edge of the fields.
+1. Put the submit button below the last field.
 2. Name the button for the action: "Create account", not "Submit".
-3. Put the primary action first in the reading order, and the secondary action after it, in the project's recorded order.
+3. Use the project's **Order of buttons in a form**. The default is the primary action first, at the start edge of the fields.
 4. Do not add a Reset button.
 5. Keep the button enabled. On submit, show the errors. A disabled button does not tell the user what is wrong.
 

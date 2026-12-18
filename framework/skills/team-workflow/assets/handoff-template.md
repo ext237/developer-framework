@@ -45,5 +45,5 @@ Copy the part that you need into the message to the agent. Replace each part in 
 **Findings or defects:** [ID, area, severity, file and line, and one sentence each, or "None"]
 **For other reviewers:** [area, file and line, and one sentence each, or "None"]
 **Lessons:** [For each Blocking or Major finding that you fixed or confirmed: the stage, the cause, and the lesson fields. The `team-workflow` skill's `references/lessons.md` has the fields. Or "None".]
-**Pattern entries:** [Each entry in `docs/project/patterns.md` that you added or changed, with its ID and status, or "None"]
+**Pattern entries:** [Each design choice and each entry in `docs/project/patterns.md` that you added or changed, with its ID and status, or "None"]
 **Questions for the owner:** [each question, with your recommendation, or "None"]

@@ -12,13 +12,13 @@ Do not use a toast for an error that stops the user's work, for information that
 ## Rules
 
 1. Write the result in 10 words or fewer. Add one action only, such as "Undo" or "View".
-2. A toast without an action closes after 6 seconds or more. A longer message stays longer. The script adds time for each character.
+2. A toast without an action closes after the project's **Time and number of toasts**. The default is 6 seconds or more. A longer message stays longer. The script adds time for each character.
 3. A toast with an action stays until the user selects the action or closes the toast.
 4. The timer stops while the pointer is over the toast, or while focus is in it.
 5. Each toast has a close button with a name, such as "Dismiss message".
 6. An action in a toast must also be available in the page, such as Undo in the item's menu. Some keyboard users do not reach the toast in time.
-7. Show 3 toasts or fewer at a time. When a fourth arrives, close the oldest toast without an action.
-8. Put the toasts at the bottom of the window, at the inline end. On narrow screens, put them at the bottom, across the width.
+7. Show no more toasts at a time than that choice. The default is 3. When one more arrives, close the oldest toast without an action.
+8. Put the toasts at the project's **Position of a toast**. The default, and the position in the asset, is the bottom of the window, at the inline end. On narrow screens, it is the bottom, across the width.
 9. Toasts do not cover the main action of the page, or a sticky footer. Move the stack up when the page has a footer bar.
 10. Do not move focus to a toast. The script announces the text in a polite live region.
 
@@ -48,6 +48,6 @@ There is no error type. An error that stops the work is a notice box or an inlin
 1. Show a toast. A screen reader announces it once, and focus does not move.
 2. Hover the toast, and move focus into it. It does not close while the pointer or the focus is in it.
 3. Show a toast with an action. It does not close by itself.
-4. Show 5 toasts. Only 3 show, and the toast with an action stays.
+4. Show more toasts than the project's number. Only that number shows, and the toast with an action stays.
 5. Check at 320 CSS pixels and at 200% zoom. The toast does not cover the main action.
 6. Turn on reduced motion. The toast shows with no slide.
