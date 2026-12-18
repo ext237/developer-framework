@@ -24,6 +24,7 @@ Class, token, and attribute names in this skill are examples. Use the project's 
 | New items that appear in order: labels, cards, list items, table rows | [references/entrances.md](references/entrances.md) |
 | Pointer feedback on one control or row | [references/hover.md](references/hover.md) |
 | One shape that moves to the hovered, selected, or current item | [references/indicators.md](references/indicators.md) |
+| A small movement past the final position, then back to it | [references/overshoot.md](references/overshoot.md) |
 | A number that counts up to its value | [references/count-up.md](references/count-up.md) |
 
 Copy [assets/motion-tokens-template.css](assets/motion-tokens-template.css) into the project's tokens, and change the values for the project.
@@ -50,6 +51,7 @@ Use the choices in `docs/project/patterns.md`. A value in this skill is a defaul
 5. Animate an entrance once, for new content only. Do not replay it on a sort, a filter, a data refresh, or a rerender.
 6. Cap each stagger: `min(calc(var(--index) * var(--stagger-step)), var(--stagger-cap))`.
 7. Use one effect for each element. Do not put two entrances on the same element.
+8. Consider an overshoot when a small movement makes a change of state easier to see. Use the standard curve for other movement. Read [references/overshoot.md](references/overshoot.md) before you use an overshoot.
 
 ## Tests
 

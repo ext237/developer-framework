@@ -38,9 +38,10 @@ Class names, token names, and file names in this skill are examples, not require
 10. Never remove the focus outline without a visible replacement. Use `:focus-visible`.
 11. Meet contrast in each theme: 4.5:1 for normal text, 3:1 for large text and for controls.
 12. Make each click target at least 24 by 24 CSS pixels. Use 44 for primary controls and touch screens.
-13. Stop or shorten animations when the user sets `prefers-reduced-motion: reduce`.
-14. Set the font size of mobile form fields to 16 pixels or more. Smaller text makes iPhones zoom.
-15. Do not use CSS to hide data or controls as a permission check.
+13. Stop or shorten animations when the user sets `prefers-reduced-motion: reduce`. Stop overshoot effects at once under reduced motion.
+14. Use `linear()` with outputs outside 0 to 1 only for small, intentional effects. Read the `ui-motion` skill's `references/overshoot.md` when it is installed. Use a standard timing curve for opacity. Check the peak movement. Use `@supports` to select the curve, with a standard curve as the default.
+15. Set the font size of mobile form fields to 16 pixels or more. Smaller text makes iPhones zoom.
+16. Do not use CSS to hide data or controls as a permission check.
 
 ## Read more only when needed
 

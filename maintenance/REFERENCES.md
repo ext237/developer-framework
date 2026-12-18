@@ -220,6 +220,14 @@ These are opinion pieces, not standards. They gave the lists of generic defaults
 - [birep, "LLM UI Smells": generic patterns in generated interfaces, with fixes](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
 - [Erkam Yaman, "unslop-anything": an agent skill and a static detector for generic patterns in web and mobile code. Its rule list showed the gaps that the mobile, copy, and icon rows in `smells.md` fill. `references/detector.md` uses its `detect` command as an optional tool. Version 3.5.0 was checked](https://github.com/erkamyaman/unslop-anything)
 
+### CSS timing and motion
+
+**Supports:** [`css`](../framework/skills/css/SKILL.md), [`ui-motion`](../framework/skills/ui-motion/SKILL.md).
+
+- [W3C CSS Easing Functions Level 2](https://www.w3.org/TR/css-easing-2/)
+- [MDN, linear() CSS function](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/linear)
+- [Chris Coyier, Overshooting 1.0 in linear() for Fun and Profit](https://blog.master.dev/overshooting-linear/): examples of small overshoots for feedback on state changes.
+
 ### Micro-interactions and the pattern register
 
 **Supports:** [`ui-design`](../framework/skills/ui-design/SKILL.md), [`ui-notifications`](../framework/skills/ui-notifications/SKILL.md), the UX template in [`docs-features`](../framework/skills/docs-features/SKILL.md), and the pattern register in [`docs-project`](../framework/skills/docs-project/SKILL.md).

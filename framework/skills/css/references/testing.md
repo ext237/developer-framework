@@ -8,7 +8,7 @@ Run the browser checks with the `web-testing` skill. Record the results in the Q
 2. Test at 200% zoom and with larger text in the browser settings.
 3. Test with long and translated text, such as German.
 4. Test keyboard focus on each control. The focus must be visible.
-5. Test with "Reduce motion" on.
+5. Test with "Reduce motion" on. For overshoot effects, test both directions and rapid state changes. Check for clipping and sideways scroll. Test the standard curve without `linear()`.
 6. Test with forced colors: turn on "Increase contrast" in macOS, or a high-contrast theme in Windows.
 7. Check contrast with axe or the browser developer tools.
 8. Check that similar forms have the same spacing and control sizes.
