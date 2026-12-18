@@ -14,6 +14,8 @@
     --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* moves between two states */
     --ease-out: cubic-bezier(0, 0, 0.2, 1); /* enters */
     --ease-in: cubic-bezier(0.4, 0, 1, 1); /* exits */
+    --ease-overshoot: var(--ease-out); /* fallback for a small overshoot */
+    --ease-flick: var(--ease-standard); /* fallback for a small directional shift */
 
     /* Stagger: the delay for each item, and the longest delay */
     --stagger-step: 30ms;
@@ -24,7 +26,15 @@
     --hover-scale: 1.06;
 }
 
-/* Reduced motion: shorten each duration to almost zero. */
+/* Use these curves only when the effect needs an overshoot. */
+@supports (transition-timing-function: linear(0, 1)) {
+    :root {
+        --ease-overshoot: linear(0, 1.08 58%, 0.99 82%, 1);
+        --ease-flick: linear(0, 3 55%, 1);
+    }
+}
+
+/* Reduced motion: stop movement. */
 @media (prefers-reduced-motion: reduce) {
     :root {
         --motion-fast: 0ms;

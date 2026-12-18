@@ -13,6 +13,7 @@ If a framework skill is in use, also run its review checks, and accept its docum
 - Focus is visible on each control. No `outline: none` without a replacement.
 - Text and control contrast meet the minimum.
 - Animations respect `prefers-reduced-motion`.
+- Overshoot effects have a standard timing fallback and stop under reduced motion. Peak movement does not clip or move the hit area.
 - Animations use `transform` and `opacity`. No `will-change` without a measured reason.
 - Mobile form fields use 16-pixel text or larger.
 - No external font or stylesheet without approval.
