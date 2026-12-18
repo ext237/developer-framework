@@ -13,6 +13,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Changed
 
+- WordPress release checks. Review the code, deploy the reviewed package to a test site, and run the full test set. The WordPress skill adds cases for permissions, uploads, failed and repeated requests, and data recovery.
 - One source of truth for the design of each project (issue #56). `docs/project/patterns.md` has a new **Design choices** table: one choice for each need, such as a switch or a checkbox, the toast position, and the dark theme. Setup writes it for a web project, with the framework defaults and no questions. When the code of a project already has a choice, that choice is recorded and kept. Each UI skill now has **Always**, the fixed rules, and **Method**, with the defaults.
 - **Check the project:** each target is 24 by 24 CSS pixels or more, with the exceptions of WCAG 2.2 success criterion 2.5.8. 44px stays the default, and a project can change it.
 - **Check the project:** each swipe, tilt, shake, pinch, or multi-finger action has a normal control that does the same thing.

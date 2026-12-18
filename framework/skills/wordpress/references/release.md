@@ -19,6 +19,20 @@ The `php` skill's Composer rules apply. WordPress adds:
 2. Add a changelog entry to `readme.txt` for each release.
 3. Document each public hook, shortcode attribute, and REST route for site developers.
 
+## Deployment and recovery
+
+Apply the `definition-of-done` skill's release rules. If the project uses the `site-operations` skill, use its backup and restore procedures.
+
+1. Release the [reviewed and tested package](testing.md#deploy-to-a-test-site) only after all required checks pass. Record the package checksum and the tested commit.
+2. Before a live deployment, back up the site files and database. Test the restore in a separate environment.
+3. Keep the previous package. Document how to disable the change or reinstall the previous version.
+4. If the deployment changes stored data, record how to recover it. Test recovery on staging before release.
+5. If recovery uses a database restore, record which writes after the backup it would replace.
+6. After the approved deployment, check the live workflows with the owner's approved checks.
+7. Name the person responsible for maintenance. Rerun the cases that apply when the custom code, WordPress, PHP, or a dependency changes.
+
+See the [WordPress backup handbook](https://developer.wordpress.org/advanced-administration/security/backup/).
+
 ## WordPress.org plugin distribution
 
 Apply only when the plugin is distributed through WordPress.org.

@@ -2,6 +2,17 @@
 
 Run these alongside the `php` skill's review checks and the security checks in [security.md](security.md).
 
+## Independent code review
+
+1. Use a reviewer who did not write the code. The reviewer uses `code-review`. The Security agent uses `security-review`.
+2. Before the first release, review all custom code in the package. Do the same when there is no record of a previous full review. Include code that runs during activation, updates, and uninstall.
+3. For later releases, review the full diff. Follow each changed path into the unchanged code that it calls.
+4. Follow each affected input from its entry point to its permission check, saved data, output, or external call.
+5. Review new and changed bundled dependencies with the `dependencies` skill. Check which files and assets the package ships.
+6. Record the reviewed commit and the review results. Resolve findings that block release before final test deployment.
+
+Use Plugin Check or Theme Check during [testing](testing.md). Review findings from the tools with the code and the feature spec.
+
 ## All projects
 
 - Each global name uses the plugin or theme prefix.
@@ -20,7 +31,7 @@ Run these alongside the `php` skill's review checks and the security checks in [
 
 - Deactivation and uninstall keep all data unless the delete setting is on.
 - Plugin styles are prefixed and do not override theme styles globally.
-- Plugin Check passes.
+- Plugin Check passes on the release package before release. See [testing.md](testing.md#plugin-check).
 
 ## Themes
 
@@ -31,4 +42,4 @@ Run these alongside the `php` skill's review checks and the security checks in [
 - Theme assets use `get_theme_file_uri()` so child themes can override them.
 - Landmarks, skip link, keyboard access, visible focus, and `aria-expanded` on menu toggles work.
 - Classic themes call `wp_head()`, `wp_body_open()`, and `wp_footer()`.
-- Theme Check passes.
+- Theme Check passes on the release package before release. See [testing.md](testing.md#theme-check).
