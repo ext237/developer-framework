@@ -5,7 +5,7 @@
 
 """Check task maps and task files for the facts that a developer needs to start coding.
 
-Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices]
+Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices] [--since <commit>]
 
 For each feature folder in <docs-folder>/features:
 - A task file in tasks/ has a correct name, title, status, and each section.
@@ -20,6 +20,18 @@ For each feature folder in <docs-folder>/features:
   Without a **Tier:**, the coordinator uses t2, so the checker warns.
 - Each list item in Changes and Errors ends with a source tag, such as [src: JAMES-004-R01, new].
   A missing tag is a warning. A source that does not exist is a failure. See references/write.md.
+- **Type:** is feature, bugfix, refactor, spike, or migration, with the lines that the type needs.
+- **Controls** has each line. A line is a fact, or "None." with a reason when Changes names a route,
+  a form, a query, a login, a secret, or an outside call. No general security phrases.
+  The **Data** line is filled when Changes names a Personal or Secret field of the feature spec.
+  The **Accessibility** line and the **Patterns:** line are present when Changes names an interface file.
+- A task that covers a [security] requirement lists an S ID of the SEC document in **Covers**.
+- **Keep working** paths exist. **Acceptance tests** has a **Run:** line that names this task's tests.
+  The test file exists for a Ready task. Each **Kind:** is example, property, browser, or visual.
+  A task with an S ID or a filled Controls line has a property test.
+- A Done task has a **Done record:** line with a date and a commit.
+
+--since <commit> fails each task file that was Done at <commit> and changed after it. A Done task is a frozen record.
 
 --new-choices lists each design choice that is tagged "new" or has no tag, for the design check in references/ready.md.
 When the list is empty, the design check needs no model call.
@@ -36,13 +48,14 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 FEATURE_ID = r"[A-Z][A-Z0-9]*-\d{3}"
 FOLDER = re.compile(rf"^({FEATURE_ID})-[a-z0-9]+(?:-[a-z0-9]+)*$")
 TASK_FILE = re.compile(rf"^({FEATURE_ID}-T\d{{2,}})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 TASK_ID = re.compile(rf"{FEATURE_ID}-T\d{{2,}}")
-ITEM = re.compile(rf"^\*\*({FEATURE_ID}-[RQ]\d{{2,}})\*\*(.*)$")
+ITEM = re.compile(rf"^\*\*({FEATURE_ID}-[RQS]\d{{2,}})\*\*(.*)$")
 FIELD = re.compile(r"^\*\*([A-Za-z ]+):\*\*\s*(.*)$")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 CODE_SPAN = re.compile(r"`([^`]+)`")
@@ -62,7 +75,35 @@ STRICT = ("Ready", "In progress", "Done")
 QUESTION_ENTRY = re.compile(r"^\*\*Q\d+\*\*")  # An answered question: see references/tiers.md.
 MAX_QUESTIONS = 2
 SECTIONS = ("Goal", "Requirements", "Current state", "Changes", "Data and examples",
-            "Errors", "Acceptance tests", "Not in this task", "Questions")
+            "Errors", "Controls", "Acceptance tests", "Keep working", "Not in this task", "Questions")
+
+# Task types and the header lines that each type needs. See references/write.md.
+TYPES = ("feature", "bugfix", "refactor", "spike", "migration")
+TYPE_FIELDS = {
+    "bugfix": ("Defect",),
+    "refactor": ("Behavior change",),
+    "spike": ("Question to answer", "Time box", "Output"),
+    "migration": ("Rollback", "Backup"),
+}
+DEFECT_REF = re.compile(rf"{FEATURE_ID}-D\d{{2,}}|#\d+")
+COMMIT = re.compile(r"\b[0-9a-f]{7,40}\b")
+
+# Controls. See references/write.md, "Controls".
+CONTROL_LINES = ("Access", "Input", "Output", "Data", "Limits")
+CONTROL_FIELD = re.compile(r"^\*\*(Access|Input|Output|Data|Limits|Accessibility):\*\*\s*(.*)$")
+TRIGGER = re.compile(
+    r"\b(route|routes|controller|endpoint|form|upload|query|queries|login|logout|permission|session|"
+    r"secret|token|password|api key|http|webhook|request)\b", re.IGNORECASE)
+GENERIC_SECURITY = re.compile(
+    r"best practices?|secure coding|make (?:it|sure (?:it|the code) is) secure|be secure|"
+    r"follow (?:security|owasp)|security standards|industry standards?", re.IGNORECASE)
+INTERFACE_FILE = re.compile(
+    r"(\.(?:blade\.php|vue|jsx|tsx|svelte|html|twig|erb|xib|storyboard)$)|"
+    r"(/(?:views|components|templates|pages|screens)/)", re.IGNORECASE)
+SENSITIVE = ("Personal", "Secret")
+PATTERN_ID = re.compile(r"[A-Z][A-Z0-9]*-P\d{2,}")
+KINDS = ("example", "property", "browser", "visual")
+KIND_LINE = re.compile(r"Kind:\**\s*`?(\w+)`?")
 MAX_MINUTES = 60
 MAX_TESTS = 4
 REPEAT_FILES = 3
@@ -186,7 +227,34 @@ def check_header(task: Task, report: Report) -> None:
         report.add(False, task.path, f"estimate is {minutes.group(1)} min; split the task by result")
     if task.strict and not DATE.search(task.fields.get("Ready check", "")):
         report.add(True, task.path, f"status is {task.status} but **Ready check:** has no reader and date")
+    record = task.fields.get("Done record", "")
+    if task.status == "Done" and not (DATE.search(record) and COMMIT.search(record)):
+        report.add(True, task.path, "status is Done but **Done record:** has no date and commit")
+    check_type(task, report)
     check_questions(task, report)
+
+
+# Check the **Type:** line and the header lines that the type needs. See references/write.md.
+def check_type(task: Task, report: Report) -> None:
+    """A missing type is a failure for a Ready task. Each type adds its own lines."""
+    kind = task.fields.get("Type", "").strip().rstrip(".")
+    if kind not in TYPES:
+        report.add(task.strict, task.path, f"**Type:** must be one of {', '.join(TYPES)}")
+        return
+    for name in TYPE_FIELDS.get(kind, ()):
+        if not task.fields.get(name, "").strip():
+            report.add(task.strict, task.path, f"a {kind} task needs a **{name}:** line")
+    if kind == "bugfix" and task.fields.get("Defect") and not DEFECT_REF.search(task.fields["Defect"]):
+        report.add(task.strict, task.path, "**Defect:** must give a defect ID, such as JAMES-004-D01, or a GitHub issue, such as #42")
+    if kind == "refactor" and task.fields.get("Behavior change", "").strip() not in ("", "None."):
+        report.add(task.strict, task.path, "a refactor task has **Behavior change:** None. Put a behavior change in its own task")
+    rollback = task.fields.get("Rollback", "")
+    if kind == "migration" and rollback.lower().startswith("cannot undo") and not DATE.search(rollback):
+        report.add(task.strict, task.path, "**Rollback:** Cannot undo needs the owner's approval with a date")
+    if kind == "migration":
+        examples = " ".join(text for _, text in task.sections.get("Data and examples", [])).lower()
+        if "before" not in examples or "after" not in examples:
+            report.add(task.strict, task.path, "a migration task gives the rows before and after in \"## Data and examples\"")
 
 
 # A Ready task has no open question. An answered question from the build stays as history. See references/tiers.md.
@@ -227,6 +295,12 @@ def check_links(task: Task, requirements: dict[str, str], cases: dict[str, str],
     for qid in re.findall(rf"{FEATURE_ID}-Q\d{{2,}}", task.fields.get("Automates", "")):
         if qid not in cases:
             report.add(True, task.path, f"automates {qid}, which is not in the QA document")
+    sids = re.findall(rf"{FEATURE_ID}-S\d{{2,}}", task.fields.get("Covers", ""))
+    for sid in sids:
+        if sid not in cases:
+            report.add(True, task.path, f"covers {sid}, which is not in the SEC document")
+    if any("[security]" in requirements.get(rid, "") for rid in covers) and not sids:
+        report.add(task.strict, task.path, "covers a [security] requirement but **Covers:** lists no S ID of the SEC document")
     for dep in TASK_ID.findall(task.fields.get("Depends on", "")):
         if dep not in task_ids:
             report.add(True, task.path, f"depends on {dep}, which is not in the task map")
@@ -251,9 +325,33 @@ def check_tier(task: Task, requirements: dict[str, str], report: Report) -> None
                    f"or t4 for the code that enforces the control")
 
 
-# Check that each acceptance test has a Then line with an exact value.
-def check_tests(task: Task, report: Report) -> None:
-    """A value is a code span, a number, or a quoted string."""
+# Check the acceptance tests: the Then values, the Run line, the kinds, and the test file.
+def check_tests(task: Task, root: Path, controls: dict[str, str], report: Report) -> None:
+    """A value is a code span, a number, or a quoted string. A spike has no acceptance tests."""
+    if task.fields.get("Type", "").strip().rstrip(".") == "spike":
+        return
+    lines = task.sections.get("Acceptance tests", [])
+    test_files = [span for _, text in lines if "Test file:" in text for span in CODE_SPAN.findall(text)]
+    run = next((text for _, text in lines if text.startswith("**Run:**")), "")
+    if not run:
+        report.add(task.strict, task.path, "\"## Acceptance tests\" has no **Run:** line with the command for this task's tests")
+    else:
+        test_names = [span for _, text in lines if NUMBERED.match(text) for span in CODE_SPAN.findall(text)[:1]]
+        names = [Path(name).stem for name in test_files] + test_names
+        if names and not any(name in run for name in names):
+            report.add(task.strict, task.path, "**Run:** must name this task's test file or test names, not the whole test suite")
+    for name in test_files:
+        if task.strict and not (root / name).exists():
+            report.add(True, task.path, f"test file {name} does not exist. The task author writes the tests with the task file")
+    kinds = [match.group(1) for _, text in lines for match in [KIND_LINE.search(text)] if match]
+    for kind in kinds:
+        if kind not in KINDS:
+            report.add(task.strict, task.path, f"test kind {kind} must be one of {', '.join(KINDS)}")
+    secure = re.search(rf"{FEATURE_ID}-S\d{{2,}}", task.fields.get("Covers", "")) or any(
+        not value.startswith("None") for value in controls.values())
+    if secure and "property" not in kinds:
+        report.add(task.strict, task.path, "the task has an S ID or a Controls fact, so it needs a property test "
+                   "(Kind: property) for its rule that must always be true")
     tests: list[list[tuple[int, str]]] = []
     for number, line in task.sections.get("Acceptance tests", []):
         if NUMBERED.match(line):
@@ -267,6 +365,8 @@ def check_tests(task: Task, report: Report) -> None:
         report.add(False, task.path, f"{len(tests)} acceptance tests; more than {MAX_TESTS} means the task does too much")
     for test in tests:
         number = test[0][0]
+        if any((KIND_LINE.search(text) or [None, ""])[1] == "property" for _, text in test):
+            continue  # A property test states its rule in words, with no single value.
         then = [text for _, text in test if "Then:" in text]
         if not then:
             report.add(task.strict, f"{task.path}:{number}", "test has no \"Then:\" line")
@@ -277,7 +377,7 @@ def check_tests(task: Task, report: Report) -> None:
 # Check that each repository path in Current state and Changes exists.
 def check_paths(task: Task, root: Path, report: Report) -> None:
     """A path is a code span with a slash and no space. Routes start with a slash and are skipped."""
-    for name in ("Current state", "Changes"):
+    for name in ("Current state", "Changes", "Keep working"):
         for number, line in task.sections.get(name, []):
             if "(new)" in line or re.search(r"added by " + TASK_ID.pattern, line):
                 continue
@@ -338,6 +438,97 @@ def check_vague(task: Task, report: Report) -> None:
                        f"\"{match.group(0)}\" hides a fact; write the list, the path, or the condition")
 
 
+# Read the Controls lines of a task: name -> value.
+def read_controls(task: Task) -> dict[str, str]:
+    controls = {}
+    for _, line in task.sections.get("Controls", []):
+        match = CONTROL_FIELD.match(line.strip())
+        if match:
+            controls[match.group(1)] = match.group(2).strip()
+    return controls
+
+
+# Check the Controls section, the Patterns line, and the sensitive fields. See references/write.md, "Controls".
+def check_controls(task: Task, controls: dict[str, str], sensitive: set[str], patterns: dict[str, str],
+                   report: Report) -> None:
+    """Each line is a fact, or "None." with a reason. Exact controls only: no general security phrases."""
+    if task.fields.get("Type", "").strip().rstrip(".") == "spike":
+        return
+    changes = " ".join(text for _, text in task.sections.get("Changes", []))
+    triggered = TRIGGER.search(QUOTED.sub("", changes))
+    interface = any(INTERFACE_FILE.search(span) for span in CODE_SPAN.findall(changes))
+    names = CONTROL_LINES + (("Accessibility",) if interface else ())
+    for name in names:
+        value = controls.get(name)
+        if value is None:
+            report.add(task.strict, task.path, f"\"## Controls\" has no **{name}:** line")
+        elif value in ("None", "None.") and triggered:
+            report.add(task.strict, task.path, f"**{name}:** None. needs a reason: Changes names "
+                       f"\"{triggered.group(0)}\". Give the control, or write why there is none")
+    for name, value in controls.items():
+        generic = GENERIC_SECURITY.search(value)
+        if generic:
+            report.add(task.strict, task.path, f"**{name}:** \"{generic.group(0)}\" is a general reminder. "
+                       "Give the exact control and its values")
+    touched = sorted(field for field in sensitive if re.search(rf"\b{re.escape(field)}\b", changes))
+    if touched and controls.get("Data", "None").startswith("None"):
+        report.add(task.strict, task.path, f"Changes names {touched[0]}, a Personal or Secret field. "
+                   "Give the **Data:** control for it")
+    pattern_line = task.fields.get("Patterns", "")
+    if interface and not pattern_line:
+        report.add(task.strict, task.path, "Changes names an interface file: add a **Patterns:** line with the "
+                   "register IDs, or None.")
+    for pid in PATTERN_ID.findall(pattern_line):
+        if pid not in patterns:
+            report.add(True, task.path, f"pattern {pid} is not in docs/project/patterns.md")
+        elif patterns[pid] == "Replaced":
+            report.add(True, task.path, f"pattern {pid} is Replaced. Use the entry that replaces it")
+
+
+# Read the Personal and Secret field names from the Data table of the feature spec.
+def read_sensitive(path: Path) -> set[str]:
+    if not path.is_file():
+        return set()
+    fields, section = set(), ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            section = line[3:].strip()
+        elif section == "Data" and line.startswith("|"):
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if cells and cells[-1] in SENSITIVE:
+                fields.update(CODE_SPAN.findall(cells[0]))
+    return fields
+
+
+# Read the pattern register index: ID -> status.
+def read_patterns(docs: Path) -> dict[str, str]:
+    path = docs / "project" / "patterns.md"
+    if not path.is_file():
+        return {}
+    patterns = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) >= 3 and PATTERN_ID.fullmatch(cells[0]):
+            patterns[cells[0]] = cells[2]
+    return patterns
+
+
+# A Done task is a frozen record. Fail each task file that was Done at the commit and changed after it.
+def check_frozen(since: str, root: Path, report: Report) -> None:
+    result = subprocess.run(["git", "diff", "--name-only", f"{since}..HEAD"], cwd=root,
+                            capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        report.add(True, "--since", result.stderr.strip() or f"git diff {since}..HEAD failed")
+        return
+    for name in result.stdout.splitlines():
+        if "/tasks/" not in name or not name.endswith(".md"):
+            continue
+        old = subprocess.run(["git", "show", f"{since}:{name}"], cwd=root, capture_output=True, text=True, check=False)
+        if re.search(r"^\*\*Status:\*\*\s*Done", old.stdout, re.M):
+            report.add(True, name, "the task was Done and changed later. A Done task is a frozen record: "
+                       "write a new task for the change")
+
+
 # Check one feature's task map and task files.
 def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path) -> list[Task]:
     """Returns the tasks of the feature, for the repeated-text check."""
@@ -354,7 +545,9 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path
     map_approved = bool(re.search(r"^\*\*Status:\*\*\s*(Approved|Done)", map_text, re.M))
     map_ids = set(TASK_ID.findall(map_text))
     requirements = read_items(folder / f"{fid}-FEATURE.md")
-    cases = read_items(folder / f"{fid}-QA.md")
+    cases = {**read_items(folder / f"{fid}-QA.md"), **read_items(folder / f"{fid}-SEC.md")}
+    sensitive = read_sensitive(folder / f"{fid}-FEATURE.md")
+    patterns = read_patterns(docs)
 
     # Read and check each task file.
     tasks: list[Task] = []
@@ -372,7 +565,9 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path
         check_header(task, report)
         check_links(task, requirements, cases, map_ids, report)
         check_tier(task, requirements, report)
-        check_tests(task, report)
+        controls = read_controls(task)
+        check_controls(task, controls, sensitive, patterns, report)
+        check_tests(task, root, controls, report)
         check_paths(task, root, report)
         check_sources(task, requirements, cases, map_ids, root, docs, report)
         check_vague(task, report)
@@ -405,6 +600,7 @@ def main() -> int:
     parser.add_argument("docs", nargs="?", default="docs")
     parser.add_argument("--root", default=".", help="repository root, for path checks")
     parser.add_argument("--new-choices", action="store_true", help="list each design choice tagged new")
+    parser.add_argument("--since", help="fail each task file that was Done at this commit and changed after it")
     args = parser.parse_args()
     features_dir = Path(args.docs) / "features"
     if not features_dir.is_dir():
@@ -418,6 +614,8 @@ def main() -> int:
         if match:
             tasks += check_feature(folder, match.group(1), Path(args.root), report, Path(args.docs))
     check_repeats(tasks, report)
+    if args.since:
+        check_frozen(args.since, Path(args.root), report)
 
     for failure in report.failures:
         print(f"FAIL {failure}", file=sys.stderr)

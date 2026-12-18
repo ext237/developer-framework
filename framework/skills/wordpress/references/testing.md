@@ -29,7 +29,7 @@ Verify the `@wordpress/env` commands for the installed version. Record them in t
 4. Compare the response and saved records with the expected result. Include notifications, scheduled jobs, and external calls when the operation uses them. Confirm that rejected or repeated requests cause only the changes that the feature spec permits.
 5. Check related site workflows with the package active. For changes to public screens, check the browsers and screen sizes in the project spec.
 6. Record each result in the QA and SEC records. Record the reason when a required case did not run.
-7. Send failures to the developer. If the package changes, review the change, deploy the new package, and run the full test set again.
+7. Send failures to the developer. If the package changes, review the change, deploy the new package, and run again the checks that the change affects. The `definition-of-done` skill's `references/test-scope.md` gives the scope.
 
 ## Plugins
 

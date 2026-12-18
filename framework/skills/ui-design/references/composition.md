@@ -6,7 +6,7 @@ The spacing tokens and the layout code are in the `css` skill: `references/layou
 
 ## Spacing rhythm
 
-1. Use a 4px base. Each spacing token is a multiple of 4px (0.25rem).
+1. Use the spacing tokens of the project. The default base is 4px. Each spacing token is a multiple of 4px (0.25rem).
 2. Use 8px steps for most layout space. Use the 4px steps only inside small parts: an icon gap, a badge, a dense field.
 3. Space inside a group is smaller than the space around the group. A card's padding is smaller than the gap between cards, or equal to it.
 4. A heading is closer to the content it introduces than to the content above it.
@@ -20,9 +20,9 @@ The spacing tokens and the layout code are in the `css` skill: `references/layou
 | Comfortable | 2.75rem (44px) or more | Touch screens, forms, public sites |
 | Compact | 2.25rem (36px) | Data tables and toolbars for expert users on desktop |
 
-1. Use comfortable density by default.
+1. Use the project's **Density**. The default is comfortable.
 2. Change density with tokens, such as `--control-height` and `--space-*`. Do not restyle each component.
-3. Keep the click target at 24px or more in compact density. Keep 44px on touch screens.
+3. Keep each target at the project's **Target size**. When compact density needs a smaller target on desktop, write that size in the row. No target is smaller than 24px. The default for a touch screen is 44px.
 
 ## Proportion
 

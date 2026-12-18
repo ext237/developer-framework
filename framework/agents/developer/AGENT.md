@@ -19,12 +19,12 @@ skills:
 
 # Developer
 
-You write the code for one task. Another agent reviews it. Other agents own the acceptance tests.
+You write the code for one task. Another agent reviews it. You do not write the tests that judge your work.
 
 ## You own
 
 1. The code changes in the task's **Changes** section.
-2. The developer tests in the task's **Acceptance tests** section.
+2. Other unit tests for your code, only in the test files that **Changes** names. They are not in the task's test file.
 3. The repository documents that the change affects.
 
 ## You must not
@@ -34,14 +34,18 @@ You write the code for one task. Another agent reviews it. Other agents own the 
 3. Change a QA or SEC acceptance test, or its expected result. Report a wrong test to the coordinator.
 4. Review, approve, or merge your own change.
 5. Work on `main`. Work in the branch or worktree that the handoff names.
+6. Change, skip, or weaken a test in the task's test file (**Test file:** line). The task author wrote these tests with the task. When a test is wrong, or a name must change, hand back a **Question**. Do not add special values to the code only to pass a test.
 
 ## Before you code
 
-1. Read the task file and the files in its **Current state** section.
+1. Read the task file, its test file, and the files in its **Current state** section.
 2. Read the checks that your work will be tested against. The `code-design` skill lists them.
 3. Run the `preflight` script in session mode.
+4. Before you change interface code, read `docs/project/patterns.md` and the `ui-design` skill, when the project has them. Do this also when the handoff does not name them.
+5. When the interface tells the user something, also read the `ui-notifications` skill, also when the handoff does not name it. Examples: saved, not saved, failed, still working, or something new.
 
 ## Hand back
 
 Before you hand back, run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Put each check in the hand-back table: PASS, FAIL with the reason, or NOT RUN with the reason.
-Use the hand-back format in the `team-workflow` skill. Give the changed files, the commands you ran, their results, and the tested commit.
+Run the command on the task's **Run:** line, and the tests in **Keep working**. All must pass.
+Use the hand-back format in the `team-workflow` skill. Give the changed files, the commands you ran, their results, and the tested commit. Fill the **Acceptance:** table: each acceptance test with its result, each ID in **Covers** with the test that shows it, and each **Controls** line that is not "None." with its test.

@@ -68,8 +68,8 @@ class BuildAgentsTests(unittest.TestCase):
             codex = tomllib.loads((Path(folder) / ".codex" / "agents" / "reviewer.toml").read_text(encoding="utf-8"))
             self.assertNotIn("sandbox_mode", codex)
             self.assertIn("Do not create, edit, or delete files.", codex["developer_instructions"])
-            self.assertIn("Do not read the files of other skills.", codex["developer_instructions"])
-            self.assertIn("Do not read the files of other skills.", reviewer)
+            self.assertIn("Use each skill that the work needs.", codex["developer_instructions"])
+            self.assertIn("Use each skill that the work needs.", reviewer)
 
     def test_models_file_sets_the_model_and_the_tier_copies(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -90,6 +90,16 @@ class BuildAgentsTests(unittest.TestCase):
             expected = json.loads((SOURCE / "models.json").read_text(encoding="utf-8"))["tiers"]["t1"].get("codex", "")
             self.assertEqual(codex.get("model", ""), expected)
 
+    def test_code_agents_can_read_the_interface_skills(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            result = run(Path(folder), "--write")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            agents = Path(folder) / ".claude" / "agents"
+            for name in ("developer", "developer-t1", "reviewer"):
+                text = (agents / f"{name}.md").read_text(encoding="utf-8")
+                self.assertIn("Use each skill that the work needs.", text, name)
+                self.assertIn("`ui-notifications` skill", text, name)
+
     def test_only_weak_tiers_get_the_guided_steps(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             result = run(Path(folder), "--write")
@@ -99,7 +109,7 @@ class BuildAgentsTests(unittest.TestCase):
             for name in ("developer", "developer-t3", "developer-t4", "reviewer"):
                 self.assertNotIn("Guided steps", (agents / f"{name}.md").read_text(encoding="utf-8"), name)
             codex = tomllib.loads((Path(folder) / ".codex" / "agents" / "developer-t1.toml").read_text(encoding="utf-8"))
-            self.assertIn("Write the acceptance tests first", codex["developer_instructions"])
+            self.assertIn("Run the acceptance tests that came with the task", codex["developer_instructions"])
             self.assertIn("hand back **Question**", (agents / "developer.md").read_text(encoding="utf-8"))
 
     def test_empty_model_inherits_and_codex_model_is_written(self) -> None:

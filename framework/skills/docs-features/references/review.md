@@ -32,7 +32,6 @@ Do both when the author asks for a full documentation review.
 | Clarity | The **Clarity check:** line of an Approved feature spec is not `<reader>, <date>.` |
 | Forms | A requirement does not use one of the five forms in the `asd-ste100` skill's `references/requirements.md`. |
 | Actors and data | A requirement uses a role or a field that is not in **Actors** or **Data**. |
-| Slices | A requirement is in no slice or in more than one slice, or a slice cannot be tested alone. |
 | Related | A **Related** link is broken, or a related document is treated as work for this feature. |
 | Design | A design trigger in `references/design.md` applies, but the feature has no DESIGN document. |
 | Traced | A requirement has no QA case, or a `[security]` requirement has no SEC case. |

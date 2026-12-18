@@ -42,3 +42,18 @@ A task file must give exact names and paths. Those names come from the code of t
 2. When a task is Done, read its code. Then write the next task file.
 3. When the code differs from the map, update the map and the later task files. Record the reason in **Changes**.
 4. Do not write all the task files at the start. Files written too early hold guesses, and a developer cannot code from guesses.
+5. Write the acceptance test code with each task file, and commit them together. See "Acceptance tests" in [write.md](write.md).
+
+## Tasks that can run at the same time
+
+The script finds the Ready and In progress tasks that can run at the same time. Two tasks can when neither depends on the other, and their **Changes** and **Keep working** sections share no file. It uses no model calls.
+
+```sh
+python3 -I .agents/skills/docs-tasks/scripts/parallel_tasks.py docs/features/<feature folder>
+```
+
+Do not write a "parallel" mark in the map. The script reads the facts from **Depends on**, **Changes**, and **Keep working**. Parallel runs use more tokens at the same time, so the owner chooses to run them at the same time or one at a time.
+
+## Size of the change
+
+The hand-back checker prints the changed lines of code and of tests for each Done task. The coordinator copies them into the task's **Done record:** line. A change of more than 400 lines of code, tests not counted, gets a size flag. A reviewer reads a large change less well. Two size flags on one feature mean that the plan made the tasks too large. Then record a Specification lesson with the `team-workflow` skill's `references/lessons.md`.

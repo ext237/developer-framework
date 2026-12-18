@@ -20,7 +20,7 @@ docs/project/
     PROJECT.md                         The project spec: goals, non-goals, constraints. The docs-features skill controls it.
     architecture.md                    The components, how they connect, and the allowed dependencies.
     settings.md                        The settings register. The settings skill controls it.
-    patterns.md                        The pattern register: one implementation for each interface behavior that repeats.
+    patterns.md                        The pattern register: the design choices, and one implementation for each interface behavior that repeats.
     decisions/
         JAMES-ADR-001-use-postgres.md  One decision for each file. ADR: architecture decision record.
     design/
@@ -41,8 +41,8 @@ docs/project/
 6. A decision does not change a requirement. Change the requirement with the `docs-features` skill.
 7. A design discussion is not authority. Record its result as a decision or a requirement change.
 8. Write all project documents with the `asd-ste100` skill.
-9. Read `patterns.md` before you write interface code. Use the entry for each behavior that repeats. When no entry exists, follow [references/patterns.md](references/patterns.md).
-10. An agent never sets a pattern entry to Accepted. Only the owner accepts an entry.
+9. Read `patterns.md` before you write interface code. Use its design choices, and the entry for each behavior that repeats. When no entry exists, follow [references/patterns.md](references/patterns.md).
+10. An agent never sets a pattern entry or a design choice to Accepted. Only the owner does.
 11. You own the ripple. Your change can affect other files: a component, a decision, or a pattern entry. Update each affected file in the same change. Run the checkers before you hand back the work.
 12. A decision record is never the only place that states a result. `architecture.md` or `PROJECT.md` states the result, such as "The product uses PostgreSQL". The record gives the reasons and the rejected options. Links go in both directions. The record's `**Stated in:**` line names the file and the section. That section links to the record. When a record becomes Accepted or Replaced, update that section in the same change.
 
@@ -58,6 +58,6 @@ Add these lines to the project's `AGENTS.md`:
 | --- | --- | --- |
 | The architecture document, components, allowed dependencies | [references/architecture.md](references/architecture.md) | [assets/architecture-template.md](assets/architecture-template.md) |
 | Decision records | [references/decisions.md](references/decisions.md) | [assets/decision-template.md](assets/decision-template.md) |
-| The pattern register: feedback, notifications, and other interface behavior that repeats | [references/patterns.md](references/patterns.md) | [assets/patterns-template.md](assets/patterns-template.md) |
+| The pattern register: design choices, such as a switch or a checkbox, and feedback, notifications, and other behavior that repeats | [references/patterns.md](references/patterns.md) | [assets/patterns-template.md](assets/patterns-template.md) |
 | Design discussion notes | [references/design.md](references/design.md) | [assets/design-notes-template.md](assets/design-notes-template.md) |
 | Reviewing project documents | [references/review.md](references/review.md) | |

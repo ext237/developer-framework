@@ -23,6 +23,7 @@ Setup never copies this folder into a project. The person or the agent that does
 | `.claude/agents/`, `.codex/agents/` | The role agent files, from `build_agents.py` |
 | `AGENTS.md` | The agent rules, from `templates/AGENTS-template.md`. When the project has an `AGENTS.md`, the script writes `.agents/AGENTS-framework.md` for a merge by hand |
 | `framework-docs/` | The documents for people: `working-with-agents.md` from `templates/WORKING-WITH-AGENTS.md`, `manual.md` from `framework/manual.md`, and `inventory.md`. The inventory lists each place where setup put framework files. The script writes it again at each install |
+| `docs/project/patterns.md` | For a web project with no such file: the design choices, filled with the framework defaults. After the install, the file belongs to the project. An update never changes it |
 | `.gitignore` | One block of lines between `# developer-framework start` and `# developer-framework end`. When the framework files stay out of Git, the block lists them |
 | `.gitattributes` | A block with the same markers. The `export-ignore` lines keep the framework files out of zip downloads. The block can also set the line endings |
 | `.agents/setup.json` | The answers, and the install record: the source commit, the skills, and a fingerprint of each installed file |
@@ -94,5 +95,12 @@ Use the same command with a newer copy of this repository. The plan uses these a
 | `LEFT` | The answers no longer select the file, but the project changed the file. The script does not delete the file |
 | `MERGE` | The project has an `AGENTS.md`, or its own Claude Code settings file. The script writes `.agents/AGENTS-framework.md` or `.agents/claude-settings-framework.json` for a merge by hand |
 | `SKIP` | The script did not write the file. The line gives the reason |
+
+After the update, check the project against the changed rules:
+
+1. Find the source commit of the last install in `.agents/setup.json`, before the update. Read the `CHANGELOG.md` lines that are new after that commit.
+2. For each line that starts with **Check the project:**, check `docs/project/patterns.md` and the code against the rule.
+3. When a design choice breaks a fixed rule, the fixed rule wins. Tell the owner, and give the list of places to change.
+4. Do not change a design choice only because a framework default changed.
 
 The script never overwrites `AGENTS.md`, a file that the project changed, or a Git hook that the project wrote.

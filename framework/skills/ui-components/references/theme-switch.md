@@ -5,6 +5,8 @@
 Files: [theme-head.html](../assets/theme-switch/theme-head.html), [theme-switch.html](../assets/theme-switch/theme-switch.html), [theme-switch.css](../assets/theme-switch/theme-switch.css), and [theme-switch.js](../assets/theme-switch/theme-switch.js).
 The theme colors come from the `css` skill's tokens template. The color rules are in the `ui-design` skill's `references/color-themes.md`.
 
+Use this component only when the project's **Dark theme** choice is "Yes".
+
 ## How it works
 
 | Choice | Root element class | Saved value | `color-scheme` |

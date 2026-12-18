@@ -30,6 +30,8 @@ docs/features/JAMES-004-field-history/
 1. **Task ID:** the feature ID, `T`, and a 2-digit number: `JAMES-004-T02`. Never reuse a number.
 2. **File:** the task ID and a short lowercase description: `JAMES-004-T02-record-task-changes.md`.
 3. **Status:** `Draft`, `Ready`, `In progress`, `Done`, or `Retired`.
+4. **Done record:** at Done, the coordinator adds a header line with the date, the commit, the changed lines of code and of tests, and the hand-back: `**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines, .agents/runs/JAMES-004-T02/`.
+    A Done task is a frozen record. Nobody changes it. The code, the tests, and the feature spec are the current facts. A later change is a new task. Read a Done task only for its names and its **Work log**.
 
 ## Always apply
 
@@ -41,15 +43,18 @@ Write each task map and task file with the `asd-ste100` skill. Load it before yo
 4. Write the task map first. A person approves the map before you write the task files.
 5. Write a task file only when you know its details. Write 3 task files or fewer ahead of the code.
 6. Each task gives one result that a test can show. Write 1 to 4 acceptance tests, with exact values.
+    Write the test code with the task file, in the same pass, and commit them together. Then the tests are protected: the developer does not change them. See "Acceptance tests" in [references/write.md](references/write.md).
 7. Aim for 60 minutes of human coding or less. Split by result, not by the clock.
 8. Copy the requirement text into the task. A section number alone is not enough.
-9. Make the design decisions in the task: names, paths, data, and errors. Put each decision you cannot make under **Questions**.
+9. Make the design decisions in the task: names, paths, data, errors, and controls. Put each decision you cannot make under **Questions**.
+    Write each control with exact values. Never write a general reminder, such as "follow security best practices".
 10. Do not repeat project rules in each task. Rules for test data, evidence, and commits go in `AGENTS.md`.
 11. A task is Ready only after the ready check passes. The developer does not start a Draft task.
 12. When the code differs from a task, update the next tasks before you write more.
 13. Before a session ends with a task not done, add a row to its **Work log**. Write the date, what you tried, the result, and the next step. Also add a row for each approach that failed.
 14. Read the **Work log** before you start work on a task. Do not try a failed approach again without a new reason.
 15. Give each task a model tier, `t0` to `t4`. A task that covers a `[security]` requirement is `t3` or `t4`. See [references/tiers.md](references/tiers.md).
+    Write the task for the model of its tier. There is no word limit. The ready check on the task's own tier is the measure.
 16. You own the ripple. Your change can affect other files: a task ID, a requirement, the task map, or a status. Update each affected file in the same change. Run the checkers before you hand back the work.
 
 ## Read more only when needed
@@ -60,11 +65,12 @@ Write each task map and task file with the `asd-ste100` skill. Load it before yo
 | Write one task file | [references/write.md](references/write.md) | [assets/task-template.md](assets/task-template.md) |
 | Choose the model tier of a task, or run a `t0` task | [references/tiers.md](references/tiers.md) | |
 | Run the ready check, or review a task | [references/ready.md](references/ready.md) | |
+| Find the tasks that can run at the same time | [references/plan.md](references/plan.md) | |
 | See a failed task and the same task rewritten | [references/example.md](references/example.md) | |
 
 ## Hand a task to a developer
 
-Give the developer the task file path. Tell the developer to make its acceptance tests pass and change only the files in **Changes**.
+Give the developer the task file path. Tell the developer to make its acceptance tests pass and change only the files in **Changes**. The developer does not change the acceptance test file. The developer runs the tests in **Keep working** too.
 
 Add this line to the project's `AGENTS.md`:
 
@@ -79,4 +85,6 @@ python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds missing sections, tests without values, paths that do not exist, vague words, text copied into many tasks, and requirements with no task.
 It also finds a missing or wrong **Tier:**, and a `[security]` task below `t3`.
+It checks the **Type:** lines, the **Controls** lines, the **Run:** line, the test kinds, the **Patterns:** IDs, and the **Done record:**.
+Add `--since <commit>` to fail each task that was Done at that commit and changed after it.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

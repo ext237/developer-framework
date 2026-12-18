@@ -11,7 +11,7 @@ Check the platform's current documentation before you use a new API. Names chang
 | --- | --- | --- | --- | --- |
 | Layout unit | `rem` | Points | Effective pixels (epx) | `dp` |
 | Text that follows the user's size | `rem` | Dynamic Type text styles, such as `.font(.body)` | Text scale factor; built-in type ramp styles | `sp` |
-| Minimum touch target | 44 CSS px | 44 by 44 points | 40 by 40 epx | 48 by 48 `dp` |
+| Default touch target | 44 CSS px | 44 by 44 points | 40 by 40 epx | 48 by 48 `dp` |
 | Spacing base | 4px | 4 points | 4 epx | 4 `dp` |
 
 1. Use the platform's text styles. Do not set a fixed text size. The user's text setting must change it.

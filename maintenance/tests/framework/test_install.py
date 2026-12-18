@@ -356,6 +356,22 @@ class InstallTest(unittest.TestCase):
         self.assertIn("MERGE  .agents/AGENTS-framework.md", output)
         self.assertTrue((self.project / ".agents" / "AGENTS-framework.md").is_file())
 
+    def test_web_project_gets_the_design_choices_one_time(self) -> None:
+        code, output = self.install(good_answers(interfaces=["web"]))
+        self.assertEqual(code, 0, output)
+        register = self.project / "docs" / "project" / "patterns.md"
+        text = register.read_text(encoding="utf-8")
+        self.assertIn("| Control for on or off |", text)
+        self.assertNotIn("Save the copy as", text)
+        # The project owns the file. A second install keeps the project's choice.
+        register.write_text("# Our choices\n", encoding="utf-8")
+        self.install(good_answers(interfaces=["web"]))
+        self.assertEqual(register.read_text(encoding="utf-8"), "# Our choices\n")
+
+    def test_project_with_no_web_interface_gets_no_design_choices(self) -> None:
+        self.install(good_answers())
+        self.assertFalse((self.project / "docs" / "project" / "patterns.md").exists())
+
     def test_second_plan_has_no_change(self) -> None:
         self.install(good_answers())
         code, output = self.install(good_answers(), write=False)

@@ -48,17 +48,24 @@ For a menu of links in groups, use the `ui-navigation` skill.
 5. Show "Has children", "Loading", "No children", and "Could not load" as different states.
 6. When a parent opens, keep the selected ID and the focus on the control that opened it.
 
-## Interface rules
+## Always
+
+Nothing overrides these rules.
 
 1. Give each pattern an accessible equivalent, such as a tree table, a nested list, or an outline. It has the same records and actions.
 2. When the equivalent is on the page, set `aria-hidden="true"` on the diagram. Each action in the diagram must also be in the equivalent.
-3. For a `treegrid`, start from the tested asset. Do not use the `tree` role unless you build its full keyboard model.
-4. Make selection, focus, and hover three different visible states. Do not show selection with color only.
-5. Keep the diagram at a readable size, and let it scroll. Do not shrink a large tree to fit the screen by default.
-6. Give zoom and pan controls as buttons. Do not make drag the only way to move.
+3. Make selection, focus, and hover three different visible states. Do not show selection with color only.
+4. Give zoom and pan controls as buttons. Do not make drag the only way to move.
     To move a node to another parent on the same screen, use the rules in the `ui-components` skill's `references/drag-and-drop.md`.
-7. For a large tree, load children when a node opens, or let the user search. Do not draw all nodes at once.
-8. Show new nodes at once. An optional fade uses the `ui-motion` tokens.
+5. For a `treegrid`, start from the tested asset. Do not use the `tree` role unless you build its full keyboard model.
+
+## Method
+
+Use the choices in `docs/project/patterns.md`. A value in this skill is a default. Never change a project to agree with a default.
+
+1. Keep the diagram at a readable size, and let it scroll. Do not shrink a large tree to fit the screen by default.
+2. For a large tree, load children when a node opens, or let the user search. Do not draw all nodes at once.
+3. Show new nodes at once. An optional fade uses the `ui-motion` tokens.
 
 ## Tests
 

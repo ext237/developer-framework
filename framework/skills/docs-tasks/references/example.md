@@ -58,11 +58,13 @@ Saves each change to a task's fields in the task history.
 
 **Status:** Ready
 **Feature:** [JAMES-004-FEATURE.md](../JAMES-004-FEATURE.md)
+**Type:** feature
 **Covers:** JAMES-004-R01, JAMES-004-R02
 **Automates:** JAMES-004-Q01, JAMES-004-Q02
 **Depends on:** JAMES-004-T01
 **Estimate:** 50 min
 **Tier:** t2. The task changes a service that other features call.
+**Patterns:** None.
 **Ready check:** Review agent, 2026-12-03.
 
 ## Goal
@@ -110,22 +112,44 @@ User 12 changes task 7. The title changes from "Draft plan" to "Final plan". The
 
 - When the history insert fails, the transaction rolls back. The task change is not saved. `TaskService::update()` throws the database exception, and the controller returns status `500`. [src: new]
 
+## Controls
+
+**Access:** None. This task adds no route. `TaskController::update()` checks `tasks.edit` before it calls `TaskService::update()`. [src: app/Http/Controllers/TaskController.php]
+**Input:** None. The values come from `TaskService::update()`, which checks them before the save. [src: app/Services/TaskService.php]
+**Output:** None. This task shows no value. JAMES-004-T04 shows the history.
+**Data:** Do not write `old_value` or `new_value` to the log. When the insert fails, log the task ID and the field key only. [src: JAMES-004-R01]
+**Limits:** One insert for each changed audited field. No other query. [src: new]
+
 ## Acceptance tests
 
 **Test file:** `tests/Feature/Audit/FieldChangeRecorderTest.php`
+**Run:** `php artisan test --filter=FieldChangeRecorderTest`
 
 1. `test_saves_one_row_for_each_changed_audited_field` (JAMES-004-Q01)
+    - Kind: example
     - Given: task 7 with title "Draft plan", due date `2026-12-10`, status `open`. User 12.
     - When: `TaskService::update()` with title "Final plan", due date `2026-12-15`, status `active`, by user 12.
     - Then: `field_changes` has 2 rows for task 7, with the values in the table above. No row has the key `task.status`.
 2. `test_saves_no_row_when_the_value_is_the_same` (JAMES-004-Q02)
+    - Kind: example
     - Given: task 7 with title "Draft plan".
     - When: `TaskService::update()` with title "Draft plan".
     - Then: `field_changes` has 0 rows for task 7.
 3. `test_rolls_back_the_task_change_when_history_fails`
+    - Kind: example
     - Given: task 7 with title "Draft plan". The `field_changes` table is dropped in the test.
     - When: `TaskService::update()` with title "Final plan".
     - Then: an exception is thrown, and task 7 still has the title "Draft plan".
+4. `test_row_count_equals_changed_audited_fields`
+    - Kind: property
+    - Given: task 7, and any new values for `title`, `due_date`, `owner_id`, and `status`.
+    - When: `TaskService::update()` with those values.
+    - Then: always true: the number of new `field_changes` rows equals the number of audited columns whose value changed. The log has no `old_value` or `new_value` text.
+
+## Keep working
+
+- `tests/Feature/TaskUpdateTest.php`: all tests pass, with no change to the file.
+- `TaskService::update(Task $task, array $input, User $user): Task` keeps its signature. Controllers, imports, and jobs call it.
 
 ## Not in this task
 
@@ -147,3 +171,5 @@ None.
 5. The example and the tests use the same values. QA uses them to write the QA case.
 6. The project rules are not in the task. They are in `AGENTS.md`.
 7. The task is longer, but each line is a fact that a developer uses.
+8. Each control is a fact with a reason, or "None." with the reason. The **Data** control has a property test, because it must always be true.
+9. The author wrote the test file with the task. The **Run:** line runs only these tests. The developer does not change them.

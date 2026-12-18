@@ -62,15 +62,15 @@ Set the size apart from the color, so a primary and a secondary button in one ro
 | `.button` (medium) | 1rem / 1.4 | 2.75rem | 0.5rem / 1rem | 0.5rem |
 | `.button--large` | 1.125rem / 1.4 | 3.25rem | 0.75rem / 1.5rem | 0.5rem |
 
-1. Use medium for normal actions, small for dense toolbars, and large for the main call to action.
+1. Use medium for normal actions, small for dense toolbars when the project's **Density** is compact, and large for the main call to action.
 2. Use `box-sizing: border-box` and `min-block-size`, not a fixed height. Let labels wrap and buttons grow with zoom.
-3. Give icon-only controls and touch controls a target of at least 2.75rem. A 1 to 1.25rem icon can sit inside it.
+3. Give each control a target of `--target-min` or more. Its default is 2.75rem (44px). The project's **Target size** in `docs/project/patterns.md` can change it, but never below 1.5rem (24px). A 1 to 1.25rem icon can sit inside it.
 4. Give each variant a visible focus indicator.
 
 ## Form fields
 
 1. Give labels, fields, and selects one shared style. Add named variants for different jobs.
-2. Make fields at least `2.75rem` high. Use one border radius.
+2. Make fields at least `--control-height` high. Its default is 2.75rem. Use one border radius.
 3. Set the outer margin of controls to zero. Use the parent's `gap`.
 4. Let long labels and translated text wrap. Do not cut them off.
 5. Style each state: hover, focus, active, disabled, error, and loading.

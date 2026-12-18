@@ -54,6 +54,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 1. Give coding to the `developer` agent, reviews to `reviewer`, tests to `qa`, and security work to `security`. Give measurements to `performance` only when the performance impact is "Measure", or when the owner asks.
 2. Give each agent one handoff with all the facts. Use the template in the `team-workflow` skill.
    For interface work, read `docs/project/patterns.md` first, when it exists. Name the entries that the work uses in the handoff.
+   Some requests do not use the word "notification". When the user must know that something occurred, the work is a notification. Examples: "people can't tell if it saved", or "show something when it fails". Load the `ui-notifications` skill before you plan or hand off the work, and name it on the **Skills:** line of the handoff.
 3. Give each task to the agent for its **Tier:**, `t0` to `t4`. Use "Model tiers" in the `team-workflow` skill's `references/coordinator.md`. Only `.agents/agents/models.json` names the models.
 4. Give each review to the `reviewer` agent, also when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
 5. Start the reviewers at the same time, and combine their findings in one list. Use the "Review stage" in the `team-workflow` skill.
@@ -64,7 +65,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 - The project spec is `docs/project/PROJECT.md`. A feature spec cannot be Approved before it is Approved. Read the goals, constraints, and quality targets that a feature spec names, not the whole spec. Source documents for the specs are in `docs/intake/`.
 - Feature documents are in `docs/features/<ID>-<description>/`. Read the feature spec file first. Do not build from a Draft feature spec.
 - Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
-- When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. Use the entry for each feedback, notification, and repeated interaction. When no entry exists, follow that skill's `references/patterns.md`. Never set an entry to Accepted. For a notification, also load the `ui-notifications` skill. The entry gives the component. The skill gives the rules.
+- When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. It is the one source of truth for the design. Use its design choices, and the entry for each feedback, notification, and repeated interaction. When no row or entry exists, follow that skill's `references/patterns.md`. Never change the design to agree with a default in a skill. Never set an entry to Accepted. For a notification, also load the `ui-notifications` skill. The entry gives the component. The skill gives the rules.
 - Before each commit, update the repository documents for the change. Use the table in the `docs-repository` skill. Tell the owner which documents changed, or why none needed a change. This applies to each commit, also when the owner wrote the code.
 
 ## Finishing
@@ -72,7 +73,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 - Before you hand back or report work, run your checks. Run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Report each check to the owner or the coordinator: PASS, FAIL with the reason, or NOT RUN with the reason.
 - You own the ripple. Your change can affect other files: an ID, a requirement, a goal, a status, or a decision record. Update each affected file in the same change. A broken link or a missing trace that your change caused is a failure of your work.
 - When a checker finds a problem in a file that you did not change, do not change that file. Report the problem to the owner, and ask what to do.
-- List each pattern entry that you added or changed in `docs/project/patterns.md`, with its ID and its status.
+- List each design choice and each pattern entry that you added or changed in `docs/project/patterns.md`, with its status.
 - Use the `definition-of-done` skill before you say a task is done.
 - Write test run records in `.agents/runs/`.
 - In Claude Code, hooks can block an edit or a stop. Read the reason. Do not try a different command to get past a block. When a stop check fails, fix the failures in the files that you changed, or report each one as FAIL.

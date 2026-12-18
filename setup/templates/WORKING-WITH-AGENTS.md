@@ -63,6 +63,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | --- | --- |
 | Feature requirements, QA cases, and security cases | `docs/features/` |
 | Architecture and decisions | `docs/project/` |
+| The design of the app: each design choice, such as a switch or a checkbox, and each behavior that repeats. Change a choice here, then ask the agent to change each place that uses it. Do not edit the skills. | `docs/project/patterns.md` |
 | Defects found during development | The feature folder: `<feature ID>-DEFECTS.md` |
 | Bug reports after release | GitHub issues with the label `defect`, or `docs/defects/` |
 | Security defects, at any time | The place on the **Security defects:** line of `AGENTS.md`: a draft GitHub security advisory, or the Git-ignored `security-defects/` folder in the feature folder |
@@ -146,3 +147,4 @@ Claude Code writes its own notes about each project, such as build commands and 
 ## Update the framework
 
 Give an agent the `START_HERE.md` link of the developer-framework repository again, and ask for an update. Setup reads `.agents/setup.json`. Setup keeps each file that you changed, and tells you which files those are.
+An update never changes your design choices in `docs/project/patterns.md`. When a fixed rule changed, the agent checks the project against the new rule, and tells you what does not agree.

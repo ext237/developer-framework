@@ -17,7 +17,7 @@ Each component has a reference file with the rules, and an `assets/<component>/`
 The components use the `html`, `css`, and `javascript` skills. Those rules apply to each component.
 For visual design, motion, navigation, charts, and hierarchies, use the `ui-design`, `ui-motion`, `ui-navigation`, `ui-charts`, and `ui-hierarchy` skills.
 For toasts, page banners, and the notification bell, use the `ui-notifications` skill.
-Before you copy a component, read the project's pattern register, `docs/project/patterns.md`. When the project already has an entry for the behavior, use that entry. The `docs-project` skill has the rules.
+Before you copy a component, read the project's pattern register, `docs/project/patterns.md`. Use its design choices. When the project already has an entry for the behavior, use that entry. The `docs-project` skill has the rules.
 
 ## Components
 
@@ -34,14 +34,24 @@ Before you copy a component, read the project's pattern register, `docs/project/
 | Drag and drop | Moving an item to another place on the same screen, or sorting a list | [references/drag-and-drop.md](references/drag-and-drop.md) | None |
 | Theme switch | The user's choice of System, Light, or Dark theme | [references/theme-switch.md](references/theme-switch.md) | [assets/theme-switch/](assets/theme-switch/) |
 
-## Rules
+## Always
+
+Nothing overrides these rules.
+
+1. Keep the accessibility parts: headings, names, roles, and focus behavior.
+2. Make each target 24 by 24 CSS pixels or more. The `ui-design` skill has the exceptions.
+3. Test each component with the checks in its reference file and with the component test template in the `web-testing` skill.
+
+## Method
+
+Use the choices in `docs/project/patterns.md`. A value in this skill is a default. Never change a project to agree with a default.
 
 1. Use a component only when the design calls for it. Do not add components the task did not ask for.
-2. Copy the files into the project. Change the values through the component's custom properties, not by editing each rule.
-3. The components use the tokens from the `css` skill's tokens template, with no fallback values. Copy the tokens first. Add each token that a component uses and the project does not have. Check the contrast of each new color pair in both themes.
-4. The class names are examples. Rename them to the project's convention when it differs. Change the CSS, HTML, scripts, and tests together.
-5. Keep the accessibility parts: headings, names, roles, focus behavior, and the 2.75rem targets.
-6. Test each component with the checks in its reference file and with the component test template in the `web-testing` skill.
+2. When the **Component library** choice names a library of the project, use its components. Do not copy files from this skill. Use the reference file only for the accessibility rules and the tests.
+3. Copy the files into the project. Change the values through the component's custom properties, not by editing each rule.
+4. The components use the tokens from the `css` skill's tokens template, with no fallback values. Copy the tokens first. Add each token that a component uses and the project does not have. Check the contrast of each new color pair in each theme of the project.
+5. The class names are examples. Rename them to the project's convention when it differs. Change the CSS, HTML, scripts, and tests together.
+6. Make each target the project's **Target size**. The default is 2.75rem (44px).
 
 ## Add a component
 

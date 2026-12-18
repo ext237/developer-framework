@@ -7,10 +7,13 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 1. The coordinator gets an Approved feature spec. Before approval, the feature spec passed the clarity check. The `docs-features` skill has the rules.
 2. When a trigger in the `docs-features` skill's `references/design.md` applies, write the DESIGN document on `t3`. The owner approves it when it has a choice that is hard to change.
 3. `qa` and `security` write their cases and acceptance tests, before the code.
-4. The coordinator plans the tasks with the `docs-tasks` skill. Each task passes the ready check, and the feature passes the design check. See the `docs-tasks` skill's `references/ready.md`.
+4. The coordinator plans the tasks with the `docs-tasks` skill. The task author writes the acceptance test code with each task file, and commits them together. Each task passes the ready check, and the feature passes the design check. See the `docs-tasks` skill's `references/ready.md`.
 5. For each Ready task: `developer` codes. Then the review stage starts. See "Review stage" in `SKILL.md`.
+    Before you start two tasks at the same time, run `parallel_tasks.py` from the `docs-tasks` skill. Show the pairs to the owner. The owner chooses to run them at the same time or one at a time.
 6. After the review stage, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect. Write it with the `defects` skill, in the feature's DEFECTS file. Write a security defect in the place on the **Security defects:** line of `AGENTS.md`. Then write a one-line pointer in the DEFECTS file: the defect ID and where the details are. It goes back to the developer in the same way as a review finding.
-7. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
+7. At Done, add the **Done record:** line to the task: the date, the commit, the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
+    When a feature has two size flags (more than 400 changed lines of code in a task), record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
+8. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
 
 ## Model tiers
 
@@ -32,7 +35,7 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 2. When a task file has no **Tier:**, use `t2`.
 3. Write each feature spec, each task map, and each task file on a `t3` model. Write each task to the lowest tier that it can fit. When the main session uses a lower model, tell the owner before you start.
 4. Use a `t2` model for the main session for other work.
-5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs, and on each **Done** hand-back of a `t0` or `t1` task.
+5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs, and on each **Done** hand-back, with `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
     Answer each question in the task file. Give an escalated task to the next tier up. Do the same when its change fails the acceptance tests.
     The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims".
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.

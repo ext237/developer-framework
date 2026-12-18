@@ -48,7 +48,7 @@
             "files": ["@ui_files"],
             "except": ["@records", "@developer_tests", "@qa_tests", "@security_tests"],
             "read": "docs/project/patterns.md",
-            "reason": "Read docs/project/patterns.md before you change interface code. Use the entry for each feedback, notification, and repeated interaction. The docs-project skill's references/patterns.md has the rules."
+            "reason": "Read docs/project/patterns.md before you change interface code. Use its design choices, and the entry for each feedback, notification, and repeated interaction. The docs-project skill's references/patterns.md has the rules."
         }
     ],
     "stop_gate_skip": ["reviewer"],
