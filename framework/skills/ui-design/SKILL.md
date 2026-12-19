@@ -64,6 +64,12 @@ Use the choices in `docs/project/patterns.md`. A value in this skill is a defaul
 9. Give each effect a job: it tells the user what is happening, where they are, or what they can do. Remove an effect with no job. The patterns to avoid are in [references/smells.md](references/smells.md).
 10. Write the interface text for the user. Do not show library names, internal state names, or IDs without a user reason.
 
+## Permission states
+
+1. Follow the approved UX for each protected control. Hide or disable the control as the feature requirement specifies.
+2. When the user needs the reason or the next step, show accessible text near the control. Do not rely on gray styling or a hover tooltip.
+3. Enforce access at the protected operation. The UI state does not enforce permission.
+
 ## Tests
 
 1. Squint test: blur the screen, or step back. The primary action and the main content still stand out.
@@ -76,4 +82,5 @@ Use the choices in `docs/project/patterns.md`. A value in this skill is a defaul
 8. Run the checks in [references/smells.md](references/smells.md).
 9. Select each control that changes data or state. A visible change shows at once, and a screen reader announces the result.
 10. Compare the screen with `docs/project/patterns.md`. Each control, position, and size agrees with the design choices. Each feedback and notification uses the function or component that its entry names.
-11. No-shadow test: turn off all shadows. Each control still looks like a control, from its shape, edge, label, or position.
+11. With allowed and denied accounts, check the control state and any explanation that the UX specifies.
+12. No-shadow test: turn off all shadows. Each control still looks like a control, from its shape, edge, label, or position.

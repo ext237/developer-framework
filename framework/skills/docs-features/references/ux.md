@@ -21,3 +21,4 @@ Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
 8. Write accessibility notes for each screen: focus order, keyboard actions, and names for icon-only controls.
 9. Put each accessibility need that must be tested in the feature spec as a requirement, so QA covers it.
 10. A UX item is a description. A requirement in the feature spec controls when the two conflict.
+11. For the **No permission** state, tell the reader which controls are absent or disabled. Specify any explanation and request-access action. Give required guidance in text that users can reach without hover. Link the interface requirement to the [permission rule](feature-spec.md#permission-requirements).

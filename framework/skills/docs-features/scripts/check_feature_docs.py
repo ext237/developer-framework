@@ -13,8 +13,8 @@ It is a warning while the feature spec is Draft.
 
 In a feature spec, it also checks the sections, the clarity check line, the five requirement forms,
 the sensitivity values in Data, and the links in Related. It warns about
-a requirement with a number and no **Why:** line, more than 5 open items, a new or changed
-entity with no DESIGN document, and a UX document without each screen state.
+a requirement with a number and no **Why:** line, more than 5 open items, or a missing design decision.
+It also checks source coverage rows, shared contract references, and UX screen states.
 
 Exit codes: 0 = no failures, 1 = failures, 2 = no features folder.
 """
@@ -32,7 +32,13 @@ FOLDER = re.compile(rf"^({FEATURE_ID})-[a-z0-9]+(?:-[a-z0-9]+)*$")
 FILE = re.compile(rf"^({FEATURE_ID})-(FEATURE|QA|SEC|UX|TASKS|DESIGN|DEFECTS)\.md$")
 ITEM = re.compile(rf"^\*\*({FEATURE_ID})-([RQSUOD])(\d{{2,}})\*\*(.*)$")
 LINK_LINE = re.compile(r"^\*\*(Covers|Supports):\*\*\s*(.*)$")
+PERMISSION_RULE = re.compile(r"^\*\*Permission rule:\*\*\s*(.*)$")
 REQUIREMENT_ID = re.compile(rf"{FEATURE_ID}-R\d{{2,}}")
+CONTRACT_ID = re.compile(r"\b[A-Z][A-Z0-9]*-K\d{2,}\b")
+NUMBER = re.compile(r"(?<![\w-])[-+]?\d+(?:\.\d+)?(?!\w)")
+INLINE_CODE = re.compile(r"`([^`]*)`")
+DESIGN_NOT_NEEDED = re.compile(r"^\*\*Design:\*\*\s*Not needed\.\s+Reason:\s*(\S.*)$")
+CHANGED_ENTITY = re.compile(r"^\s*\*\*Entity:\*\*.*\((?:new|changed)\)\s*$")
 STATUS = re.compile(r"^\*\*Status:\*\*\s*(\w+)")
 APPROVED_BY = re.compile(r"^\*\*Approved by:\*\*\s*(.*)$")
 CLARITY = re.compile(r"^\*\*Clarity check:\*\*\s*(.*)$")
@@ -64,10 +70,12 @@ class Doc:
     purpose: str | None = None  # The first line after the title, when it is not a field or a heading.
     approved_by: str | None = None
     clarity: str | None = None  # The text of the **Clarity check:** line.
+    design_not_needed: bool = False
     items: dict[str, str] = field(default_factory=dict)   # Item ID -> text after the ID.
     why: set[str] = field(default_factory=set)  # Item IDs with a **Why:** line.
     sections: dict[str, list[str]] = field(default_factory=dict)  # "## " heading -> the lines below it.
     links: dict[str, list[str]] = field(default_factory=dict)  # Case ID -> requirement IDs.
+    permission_rules: dict[str, str] = field(default_factory=dict)  # Interface ID -> security requirement ID.
 
 
 @dataclass
@@ -98,6 +106,7 @@ class Report:
 def parse_doc(path: Path, kind: str, report: Report) -> Doc:
     """Reads one document: title, status, item definitions, and Covers or Supports lines."""
     doc = Doc(path, kind)
+    section = ""
     current: str | None = None
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         if doc.title is None and line.startswith("# "):
@@ -114,6 +123,9 @@ def parse_doc(path: Path, kind: str, report: Report) -> Doc:
         clarity = CLARITY.match(line)
         if clarity and doc.clarity is None:
             doc.clarity = clarity.group(1).strip()
+        design = DESIGN_NOT_NEEDED.match(line)
+        if design and design.group(1).strip("[] <>."):
+            doc.design_not_needed = True
         heading = HEADING.match(line)
         if heading:
             section = heading.group(1)
@@ -131,6 +143,10 @@ def parse_doc(path: Path, kind: str, report: Report) -> Doc:
         link = LINK_LINE.match(line)
         if link and current:
             doc.links[current] = REQUIREMENT_ID.findall(link.group(2))
+        if kind == "FEATURE" and current and section == "Requirements" and REQUIREMENT_ID.fullmatch(current):
+            permission = PERMISSION_RULE.match(line)
+            if permission:
+                doc.permission_rules[current] = permission.group(1).strip("` ")
     return doc
 
 
@@ -248,8 +264,14 @@ def check_req_structure(feature: Feature, report: Report) -> None:
             report.add(strict, req.path, f"{item_id} does not start with one of the five forms: The, When, While, If, Where")
         elif text.startswith("If ") and ", then " not in text:
             report.add(strict, req.path, f"{item_id} starts with \"If\" but has no \", then\"")
-        if re.search(r"\d", text) and item_id not in req.why and "[src:" not in text:
-            report.add(False, req.path, f"{item_id} has a number but no **Why:** line")
+        if item_id not in req.why and "[src:" not in text:
+            prose = INLINE_CODE.sub(lambda span: span[1] if NUMBER.fullmatch(span[1].strip().rstrip("%")) else " ", text)
+            if NUMBER.search(prose):
+                report.add(False, req.path, f"{item_id} has a number but no **Why:** line")
+    for row in table_with(req.sections.get("Source coverage", []), "Source rule"):
+        source, coverage = row.get("Source rule", ""), row.get("Coverage", "")
+        if not source or not coverage or coverage.lower() == "not included:":
+            report.add(False, req.path, "Source coverage row needs a source rule and requirement IDs or a scope reason")
     check_req_data(feature, req, strict, report)
     check_req_related(req, strict, report)
     open_items = [i for i, text in req.items.items() if "-O" in i and "[retired]" not in text and "[closed]" not in text]
@@ -260,13 +282,14 @@ def check_req_structure(feature: Feature, report: Report) -> None:
 
 # Check the sensitivity values and the design trigger in the Data section.
 def check_req_data(feature: Feature, req: Doc, strict: bool, report: Report) -> None:
-    """Sensitivity is a closed list. A new or changed entity needs a DESIGN document."""
+    """Check sensitivity and whether the spec accounts for a new or changed entity."""
     data = req.sections.get("Data", [])
     for row in table_with(data, "Sensitivity"):
         if row.get("Sensitivity") not in SENSITIVITY:
             report.add(strict, req.path, f"field {row.get('Field', '')[:30]}: sensitivity must be one of {', '.join(SENSITIVITY)}")
-    if any(re.search(r"\((new|changed)", line) for line in data) and "DESIGN" not in feature.docs:
-        report.add(False, req.path, "Data has a new or changed entity, but the feature has no DESIGN document. See references/design.md")
+    if any(CHANGED_ENTITY.match(line) for line in data) and "DESIGN" not in feature.docs and not req.design_not_needed:
+        report.add(False, req.path, "Data has a new or changed entity, but the feature has no DESIGN document or reason. "
+                   "See references/design.md")
 
 
 # Check that each link in the Related section points to a file that exists.
@@ -278,6 +301,37 @@ def check_req_related(req: Doc, strict: bool, report: Report) -> None:
                 continue
             if not (req.path.parent / target.split("#")[0]).exists():
                 report.add(strict, req.path, f"Related link {target} does not exist")
+
+
+# Check the rows of the shared contract register and the IDs used in feature specs.
+def check_contracts(docs: Path, features: list[Feature], report: Report) -> None:
+    """Check declared contract IDs. The clarity reader checks the meaning of the handoff."""
+    register = docs / "project" / "contracts.md"
+    known: set[str] = set()
+    if register.is_file():
+        lines = register.read_text(encoding="utf-8").splitlines()
+        for row in table_with(lines, "Contract ID"):
+            contract = row.get("Contract ID", "").strip("` ")
+            if not CONTRACT_ID.fullmatch(contract):
+                report.add(False, register, f"invalid shared contract ID: {contract or '(empty)'}")
+                continue
+            if contract in known:
+                report.add(False, register, f"duplicate shared contract ID {contract}")
+            known.add(contract)
+            kind = row.get("Kind", "").lower()
+            if kind not in {"entity", "outcome", "state"}:
+                report.add(False, register, f"{contract} needs kind Entity, Outcome, or State")
+            if not all(row.get(field) for field in ("Name", "Definition")) or not re.search(FEATURE_ID, row.get("Owner", "")):
+                report.add(False, register, f"{contract} needs a name, owner feature, and definition")
+            if kind == "outcome" and not all(re.search(FEATURE_ID, row.get(field, "")) for field in ("Producer", "Consumer")):
+                report.add(False, register, f"{contract} needs a producing feature and a receiving feature")
+    for feature in features:
+        req = feature.docs.get("FEATURE")
+        if req is None:
+            continue
+        used = {contract for lines in req.sections.values() for line in lines for contract in CONTRACT_ID.findall(line)}
+        for contract in sorted(used - known):
+            report.add(False, req.path, f"shared contract {contract} is missing from docs/project/contracts.md")
 
 
 # Check the UX states and the DESIGN alternatives.
@@ -322,13 +376,39 @@ def check_traceability(features: list[Feature], report: Report) -> None:
     for feature in features:
         for doc in feature.docs.values():
             check_links(doc, requirements, covered, report)
+    permission_qa = check_permission_links(features, requirements, covered["QA"], report)
     for item_id, (text, strict) in requirements.items():
         if "[retired]" in text:
             continue
-        if item_id not in covered["QA"]:
+        if item_id not in covered["QA"] and item_id not in permission_qa:
             report.add(strict, item_id, "no QA case covers this requirement")
         if "[security]" in text and item_id not in covered["SEC"]:
             report.add(strict, item_id, "[security] requirement has no SEC case")
+
+
+# Link the QA case for an interface requirement to the separate security requirement.
+def check_permission_links(
+    features: list[Feature], requirements: dict[str, tuple[str, bool]], qa_covered: set[str], report: Report,
+) -> set[str]:
+    """Return security requirement IDs with QA coverage through their linked interface requirements."""
+    paired: set[str] = set()
+    for feature in features:
+        spec = feature.docs.get("FEATURE")
+        if spec is None:
+            continue
+        for interface_id, permission_id in spec.permission_rules.items():
+            interface, strict = requirements[interface_id]
+            if "[retired]" in interface:
+                continue
+            if "[security]" in interface:
+                report.add(strict, interface_id, "**Permission rule:** belongs on the interface requirement")
+                continue
+            permission, _ = requirements.get(permission_id, ("", False))
+            if "[security]" not in permission or "[retired]" in permission:
+                report.add(strict, interface_id, "**Permission rule:** must name an active [security] requirement")
+            elif interface_id in qa_covered:
+                paired.add(permission_id)
+    return paired
 
 
 # Check that each test points to a real requirement.
@@ -390,6 +470,7 @@ def main() -> int:
         check_required_docs(feature, report)
         check_req_structure(feature, report)
         check_other_docs(feature, report)
+    check_contracts(docs_dir, features, report)
     check_traceability(features, report)
     check_index(docs_dir, features, report)
     for failure in report.failures:

@@ -25,7 +25,7 @@ Use this skill with the `swift` skill. Swift rules apply to all view code. For a
 ## Always apply
 
 1. Keep views for display and user actions. Keep authorization, validation, and saves in services.
-2. A hidden or disabled control is not an access check. Check permission in the service.
+2. Check permission in the service. Show or disable each control as the UX specifies. Keep a required access explanation available without hover and with VoiceOver.
 3. Do not put protected values in previews, debug descriptions, screenshots, or logs.
 4. Use `@Observable` models for shared state. Use `@State` for state that the view owns. Give each value one source of truth.
 5. Give list items and navigation values stable identities.

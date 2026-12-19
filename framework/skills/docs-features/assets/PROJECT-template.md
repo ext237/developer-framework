@@ -83,6 +83,12 @@ The **Milestone** column is optional. Delete it when the project has no mileston
 **Recommendation:** A, because of the reason.
 **Decision:** Open.
 
+When the owner gives the answer directly, use this form instead:
+
+**PROJ-O02** [closed] [Question the owner answered.]
+**Decision:** [The outcome.]
+**Decided by:** [Owner name]
+
 ## Glossary
 
 | Term | Meaning in this project |

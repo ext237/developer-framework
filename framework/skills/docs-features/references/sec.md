@@ -3,14 +3,14 @@
 **Goal:** a tester proves that the feature refuses what it must refuse and protects what it must protect.
 
 Copy [../assets/SEC-template.md](../assets/SEC-template.md) to start.
-QA cases test that allowed actions work. SEC cases test that misuse fails.
+QA tests what each user sees and can do in the interface. SEC tests authorization at the protected operation. A missing or disabled control is not evidence that the app enforces permission.
 
 ## Rules
 
 1. Give each case an ID: `**JAMES-001-S01**`. Put the ID at the start of the line.
 2. Give each case a `**Covers:**` line with the requirement IDs it tests. Cover each `[security]` requirement. Add the quality target IDs from `PROJECT.md`, such as `JAMES-N02`, when the case tests one.
 3. Start the document with the threat summary: the protected data, the actors, and the trust boundaries.
-4. Write each case as a misuse attempt and the expected refusal.
+4. Write each case as a misuse attempt and the expected refusal. For a permission case, call the protected operation with a denied test account. Check the refusal and that no protected output or change occurs. Use the security requirement ID in **Covers**.
 5. State the expected protection exactly: the status code, the message, and what must not change.
 6. Test only systems and accounts you have permission to test. State the permitted scope in the document.
 7. Use synthetic data and test accounts. Never use real credentials or customer data.
@@ -21,6 +21,10 @@ QA cases test that allowed actions work. SEC cases test that misuse fails.
 10. Put the reproduction steps in the defect record, not in the SEC document. Do not put exploit details in public places.
 11. List each area from the table below that you did not test in **Not tested**, with the reason.
 12. Give each case a `**Source:**` line. Write `feature spec` for a case that you wrote before the code.
+
+## Results
+
+Keep the **Results** table empty until the first run. Record each run of each case as a new row.
 
 ## Cases from the code
 

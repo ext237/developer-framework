@@ -16,17 +16,16 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 
 ## Cases
 
-**PROJ-000-S01** Short name of the misuse attempt.
+**PROJ-000-S01** A denied account cannot export records.
 
 **Covers:** PROJ-000-R02
-**Source:** feature spec, or Code at commit `abc1234`
-**Type:** Manual, or Automated (`tests/path/file`, `test name`)
-**Preconditions:** The attacker's role, the data, and the start state.
+**Source:** feature spec
+**Type:** Automated (`tests/path/file`, `test_export_denied`)
+**Preconditions:** Use a test account without export permission and a synthetic record.
 
-1. Do the first action.
-2. Do the next action.
+1. Call the protected export operation as the denied account.
 
-**Expected:** The exact refusal, and what must not change.
+**Expected:** The operation returns `permission_denied`. It returns no export file or record data.
 
 ## Not tested
 
@@ -42,8 +41,7 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 
 ## Results
 
-One row for each run of each case. Add new rows at the end. The `definition-of-done` skill explains the cleanup and the reviews.
+Leave the table empty until the first run. Add one row for each run of each case. The `definition-of-done` skill explains the cleanup and the reviews.
 
 | Case | Date | Commit | Result | Duration | Run | Defect |
 | --- | --- | --- | --- | --- | --- | --- |
-| PROJ-000-S01 | YYYY-MM-DD | `abc1234` | NOT RUN | 0.0 s | `.agents/runs/[folder]` | None |

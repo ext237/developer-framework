@@ -13,7 +13,8 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 5. State the expected result with exact values, such as `Total: 42.00` or 2 rows. "Works" and "is recorded" are not results.
    Give the exact test data in the preconditions.
 6. Test the normal path, the limits, and each failure path in the requirement. Bad input includes a missing value, the wrong type, and a value out of range. Failure paths include a repeated request, two users who change one record, and a lost connection.
-7. Test each permission with an allowed user and a denied user.
+7. Test the user-visible permission behavior with an allowed user and a denied user. Use the interface requirement ID in **Covers**. Confirm the enabled, absent, or disabled state that the requirement specifies. Check any required explanation with the keyboard and screen reader.
+   Example: the allowed user sees an enabled Export button. The denied user does not see the Export button. The separate SEC case proves that the app refuses the protected action.
 8. Include accessibility cases for each accessibility requirement: keyboard only, screen reader names, zoom to 200%.
 9. Mark each case **Automated** (give the test file and test name) or **Manual**.
 10. Use synthetic test data only. Never use real customer data.
@@ -32,7 +33,7 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 
 ## Results
 
-1. Record each run of each case as a new row in the **Results** table. The template lists the columns.
+1. Record each run of each case as a new row in the **Results** table. Leave the table empty until the first run.
 2. Put the run's files in a run folder in `.agents/runs/`. The `definition-of-done` skill's `references/test-records.md` gives the layout.
 3. Use PASS, FAIL, BLOCKED, or NOT RUN.
 4. When a case fails, keep the expected result unchanged. Record the defect link.

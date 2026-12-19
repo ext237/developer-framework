@@ -20,6 +20,7 @@ docs/project/
     PROJECT.md                         The project spec: goals, non-goals, constraints. The docs-features skill controls it.
     architecture.md                    The components, how they connect, and the allowed dependencies.
     settings.md                        The settings register. The settings skill controls it.
+    contracts.md                       Shared entities, outcomes, and state used by multiple features.
     patterns.md                        The pattern register: the design choices, and one implementation for each interface behavior that repeats.
     decisions/
         JAMES-ADR-001-use-postgres.md  One decision for each file. ADR: architecture decision record.
@@ -57,6 +58,7 @@ Add these lines to the project's `AGENTS.md`:
 | When the task involves | Read | Template |
 | --- | --- | --- |
 | The architecture document, components, allowed dependencies | [references/architecture.md](references/architecture.md) | [assets/architecture-template.md](assets/architecture-template.md) |
+| Shared entities, outcomes, and state | [Shared contracts](../docs-features/references/contracts.md) | [Contract register](../docs-features/assets/contracts-template.md) |
 | Decision records | [references/decisions.md](references/decisions.md) | [assets/decision-template.md](assets/decision-template.md) |
 | The pattern register: design choices, such as a switch or a checkbox, and feedback, notifications, and other behavior that repeats | [references/patterns.md](references/patterns.md) | [assets/patterns-template.md](assets/patterns-template.md) |
 | Design discussion notes | [references/design.md](references/design.md) | [assets/design-notes-template.md](assets/design-notes-template.md) |

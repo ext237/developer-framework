@@ -13,8 +13,10 @@ Write a design document when one or more of these is true:
 3. The feature changes code in 2 or more modules.
 4. There are 2 or more workable ways to build the feature.
 
-Otherwise, do not write one. The task files hold the design of a small feature.
-`check_feature_docs.py` warns when the **Data** section of the feature spec has a `(new)` or `(changed)` entity and the feature has no design document.
+Otherwise, use the task files for the design. A new or changed entity in **Data** can signal a schema change.
+When no trigger applies, write `**Design:** Not needed. Reason: <reason>` in the feature spec. Explain why the new or changed entity does not trigger a design document.
+`check_feature_docs.py` warns when **Data** marks an entity `(new)` or `(changed)` and there is no design document or reason.
+The author and the reviewer check the triggers above. A reason does not remove a trigger.
 
 ## Rules
 

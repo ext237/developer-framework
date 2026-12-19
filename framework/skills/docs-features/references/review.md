@@ -33,8 +33,9 @@ Do both when the author asks for a full documentation review.
 | Forms | A requirement does not use one of the five forms in the `asd-ste100` skill's `references/requirements.md`. |
 | Actors and data | A requirement uses a role or a field that is not in **Actors** or **Data**. |
 | Related | A **Related** link is broken, or a related document is treated as work for this feature. |
-| Design | A design trigger in `references/design.md` applies, but the feature has no DESIGN document. |
-| Traced | A requirement has no QA case, or a `[security]` requirement has no SEC case. |
+| Design | A design trigger in `references/design.md` applies, but the feature has no DESIGN document. Check any **Design:** reason against the triggers. |
+| Traced | A requirement has no QA case, or a `[security]` requirement has no SEC case. For a linked permission, confirm that the interface and security requirements refer to the same role and action. |
+| Source coverage | A source rule is missing or weaker in the requirements, with no documented scope reason. |
 | Valid links | A case covers a requirement that does not exist or is retired. |
 | Tagged | A requirement involves permissions, input, personal data, files, or secrets but has no `[security]` tag. |
 | Testable | A QA or SEC case has no measurable expected result. |

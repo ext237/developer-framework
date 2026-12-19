@@ -17,6 +17,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 6. Do the pre-mortem (see below).
 7. Tell the owner: "The draft is ready. N open items block it. Feature specs cannot start until they are closed." Then work through the open items with the owner, one at a time. Record each decision in the open item, and update the spec.
 8. The owner approves the spec. Then feature specs can start.
+9. Before you write related feature specs, start the [shared contracts register](contracts.md) when the feature map shows a shared contract.
 
 ## Intake folder
 
@@ -85,6 +86,7 @@ Do it for each project, before the spec is Approved.
 4. Only the owner approves a change to goals, non-goals, and constraints. An agent proposes the change. An agent can fix a link or a typing error.
 5. A feature spec can conflict with the spec: it builds a non-goal, breaks a constraint, or misses a quality target. Then stop. Add an open item to the feature spec. The owner changes one of the two documents. **(reviewer)**
 6. Record each approved change in **Changes**, with the date, the reason, and the approver.
+7. When the owner settles a question directly, record its ID, the question, **Decision:**, and **Decided by:**. Add `[closed]` after the ID. Omit options and a recommendation when you did not present them.
 
 ## Review the spec
 
