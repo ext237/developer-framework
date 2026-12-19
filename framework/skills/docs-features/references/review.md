@@ -12,7 +12,7 @@ Do both when the author asks for a full documentation review.
 2. Read `docs/README.md`. Confirm that it states the project code and lists each feature with its status.
 3. Confirm that the project's `AGENTS.md` tells agents where the feature documents are.
 4. For each feature, read the feature spec, then the QA, SEC, and UX documents.
-5. Check the items in the table below.
+5. Check the items in the table below. For feature scope, use the [feature boundary guidance](feature-spec.md#feature-boundary).
 6. Report the findings with the `asd-ste100` review format: wording findings with one fix, and meaning findings with options.
 7. Do not change a document status during the review.
 
