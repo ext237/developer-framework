@@ -19,7 +19,7 @@ A requirement for an export did not give the result for an empty list. The devel
 
 ### Occurrences
 
-- 2026-12-13: CSV export of a list.
+- 2026-12-13: An empty list produced no CSV file. Local evidence: finding F2.
 
 ### Framework version
 
@@ -35,14 +35,10 @@ A requirement for an export did not give the result for an empty list. The devel
 +[the new rule]
 ```
 
-### Size
-
-[Why the file can carry the new text, or "Smaller", or "Same".]
-
 ### Reason
 
 [Why the patch prevents the problem.]
 
 ### Evaluation case
 
-[The request, the project state, and the expected result.]
+[The smallest setup and request, the observed result, and the expected result after the fix.]

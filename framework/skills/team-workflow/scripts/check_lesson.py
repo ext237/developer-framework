@@ -30,7 +30,7 @@ import re
 import subprocess
 import sys
 
-FIELDS = ("What occurred", "Occurrences", "Framework version", "Patch", "Size", "Reason", "Evaluation case")
+FIELDS = ("What occurred", "Occurrences", "Framework version", "Patch", "Reason", "Evaluation case")
 STAGES = ("Specification", "Build", "Review")
 CAUSES = ("Missing rule", "Not loaded", "Ignored rule", "Unclear rule", "Wrong rule", "Missing input", "Needs a check")
 # The patch can change only these folders of the framework repository.
@@ -49,6 +49,12 @@ EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 URL = re.compile(r"https?://[^\s)>\]`\"']+")
 PATH = re.compile(r"(?<![\w/.-])([\w.-]+/[\w./-]*[\w-])")
 DIFF_FILE = re.compile(r"^(?:---|\+\+\+) (?:a/|b/)?(\S+)", re.M)
+DIFF_WITH_CHANGE = re.compile(
+    r"^--- \S+[^\n]*\n\+\+\+ \S+[^\n]*\n"
+    r"@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@[^\n]*\n"
+    r"(?: [^\n]*\n)*[+-]",
+    re.M,
+)
 
 
 # Split the lesson into its title and its fields. A field is a heading of level 2 or 3.
@@ -79,7 +85,10 @@ def check_form(title: str, fields: dict[str, str]) -> list[str]:
         value = fields.get(name, "")
         if not value or re.fullmatch(r"\[.*\]", value, re.S):
             problems.append(f"{name}: the field is missing or empty")
-    for path in DIFF_FILE.findall(fields.get("Patch", "")):
+    patch = fields.get("Patch", "")
+    if not DIFF_WITH_CHANGE.search(patch):
+        problems.append("Patch: give a unified diff with file headers, a hunk, and a change")
+    for path in DIFF_FILE.findall(patch):
         if path != "/dev/null" and not path.startswith(FRAMEWORK_ROOTS):
             problems.append(f"Patch: {path} is not a framework repository path")
     return problems

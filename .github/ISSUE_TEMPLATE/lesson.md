@@ -20,8 +20,6 @@ The rules for each field are in `framework/skills/team-workflow/references/lesso
 ```diff
 ```
 
-## Size
-
 ## Reason
 
 ## Evaluation case
