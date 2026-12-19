@@ -3,15 +3,15 @@
 # SPDX-License-Identifier: MIT
 # Source: https://github.com/ext237/developer-framework
 
-"""List the tasks of one feature that can run at the same time.
+"""List tasks that can run at the same time.
 
-Usage: parallel_tasks.py <feature folder>
+Usage: parallel_tasks.py <feature folder or docs/features>
 
 Two tasks can run at the same time when both are true:
 1. Neither task depends on the other, also through other tasks (**Depends on:**).
 2. Their **Changes** and **Keep working** sections share no file path.
 
-The script reads only the tasks that are Ready or In progress. It uses no model calls.
+Only Ready or In progress tasks are candidates. The script reads the task maps and task files for dependency links.
 The coordinator shows the result to the owner. The owner chooses to run the tasks at the same time or one at a time.
 Exit codes: 0 = done, 2 = no tasks folder.
 """
@@ -24,9 +24,15 @@ from pathlib import Path
 import re
 import sys
 
+# The installed scripts run with -I, so add their directory for the shared map reader.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_tasks import read_map
+
 TASK_ID = re.compile(r"[A-Z][A-Z0-9]*-\d{3}-T\d{2,}")
 CODE_SPAN = re.compile(r"`([^`]+)`")
 OPEN = ("Ready", "In progress")
+ROOT_BUILD_FILES = {"Package.swift", "Cargo.toml", "go.mod", "go.sum", "pyproject.toml",
+                    "package.json", "composer.json", "Makefile", "CMakeLists.txt"}
 
 
 # Read the status, the dependencies, and the file paths of one task file.
@@ -40,8 +46,12 @@ def read_task(path: Path) -> tuple[str, str, set[str], set[str]]:
         elif line.startswith("**Depends on:**"):
             depends = set(TASK_ID.findall(line))
         elif section in ("Changes", "Keep working"):
-            files.update(span.split("::")[0] for span in CODE_SPAN.findall(line)
-                         if "/" in span and " " not in span and not span.startswith("/"))
+            for span in CODE_SPAN.findall(line):
+                candidate = span.split("::", 1)[0].replace("\\", "/")
+                if " " not in candidate and not candidate.startswith("/") and "://" not in candidate:
+                    relative = Path(candidate).as_posix()
+                    if "/" in relative or relative in ROOT_BUILD_FILES:
+                        files.add(relative)
     tid = TASK_ID.match(path.name)
     return (tid.group(0) if tid else path.stem), status, depends, files
 
@@ -62,24 +72,39 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("feature")
     args = parser.parse_args()
-    tasks_dir = Path(args.feature) / "tasks"
-    if not tasks_dir.is_dir():
-        print(f"PARALLEL: no folder {tasks_dir}", file=sys.stderr)
+    folder = Path(args.feature)
+    all_features = folder.name == "features"
+    tasks_dir = folder / "tasks"
+    if not (folder if all_features else tasks_dir).is_dir():
+        print(f"PARALLEL: no folder {folder if all_features else tasks_dir}", file=sys.stderr)
         return 2
 
-    # Read the tasks.
-    depends: dict[str, set[str]] = {}
-    files: dict[str, set[str]] = {}
-    statuses: dict[str, str] = {}
-    for path in sorted(tasks_dir.glob("*.md")):
-        tid, status, task_depends, task_files = read_task(path)
-        depends[tid], files[tid], statuses[tid] = task_depends, task_files, status
+    features_root = folder if all_features else folder.parent
+    project_layout = all_features or features_root.name == "features"
+    if project_layout:
+        task_paths = features_root.glob("*/tasks/*.md")
+        map_paths = features_root.glob("*/*-TASKS.md")
+    else:
+        task_paths = tasks_dir.glob("*.md")
+        map_paths = folder.glob("*-TASKS.md")
 
-    # Compare each pair of open tasks.
-    open_tasks = [tid for tid, status in statuses.items() if status in OPEN]
+    depends: dict[str, set[str]] = {}
+    for path in sorted(map_paths):
+        for task_id, prerequisites in read_map(path).items():
+            depends.setdefault(task_id, set()).update(prerequisites)
+    files: dict[str, set[str]] = {}
+    open_tasks = []
+    for path in sorted(task_paths):
+        tid, status, task_depends, task_files = read_task(path)
+        depends.setdefault(tid, set()).update(task_depends)
+        files[tid] = task_files
+        if status in OPEN and (all_features or path.parent == tasks_dir):
+            open_tasks.append(tid)
+
+    chains = {tid: all_depends(tid, depends) for tid in open_tasks}
     pairs = []
     for first, second in combinations(open_tasks, 2):
-        if second in all_depends(first, depends) or first in all_depends(second, depends):
+        if second in chains[first] or first in chains[second]:
             continue
         shared = files[first] & files[second]
         if shared:

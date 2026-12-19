@@ -161,6 +161,41 @@ class FeatureDocsTest(unittest.TestCase):
         self.assertIn("points to JAMES-004-R09, which does not exist", output)
         self.assertIn("no QA case covers this requirement", output)
 
+    def test_qa_and_sec_cover_separate_permission_requirements(self) -> None:
+        self.files[f"{FID}-FEATURE.md"] = SPEC.replace(
+            f"**{FID}-R01** The system must save the field key.",
+            f"**{FID}-R01** [security] If the user lacks export permission, then the app must refuse the export.\n\n"
+            f"**{FID}-R02** The app must show Export only to a user with export permission.\n"
+            f"**Permission rule:** {FID}-R01",
+        )
+        self.files[f"{FID}-QA.md"] = QA.replace(f"{FID}-R01", f"{FID}-R02")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 failures; 0 warnings", output)
+
+        # Direct QA coverage of the security requirement does not cover the separate UI behavior.
+        self.files[f"{FID}-QA.md"] = QA
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn(f"{FID}-R02: no QA case covers this requirement", output)
+
+        # A successful QA case does not remove the need for SEC coverage.
+        self.files[f"{FID}-QA.md"] = QA.replace(f"{FID}-R01", f"{FID}-R02")
+        del self.files[f"{FID}-SEC.md"]
+        (self.docs / "features" / FOLDER / f"{FID}-SEC.md").unlink()
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("[security] requirement has no SEC case", output)
+
+    def test_permission_link_requires_an_active_security_requirement(self) -> None:
+        self.files[f"{FID}-FEATURE.md"] = SPEC.replace(
+            "The system must save the field key.",
+            f"The system must save the field key.\n**Permission rule:** {FID}-R09",
+        )
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("**Permission rule:** must name an active [security] requirement", output)
+
     def test_case_without_covers_line_fails(self) -> None:
         self.files[f"{FID}-SEC.md"] = document("SEC", APPROVED, f"**{FID}-S01** Only owners see rows.\n")
         code, output = self.run_check()
@@ -209,6 +244,20 @@ class FeatureDocsTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("has a number but no **Why:** line", output)
 
+    def test_identifiers_and_inline_code_do_not_trigger_number_warning(self) -> None:
+        self.files[f"{FID}-FEATURE.md"] = SPEC.replace(
+            "save the field key.",
+            "save the field key for JAMES-009-R17, R12 to R14, SHA-256, and `--profile=2`.")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("has a number but no **Why:** line", output)
+
+    def test_numeric_literal_in_backticks_still_warns(self) -> None:
+        self.files[f"{FID}-FEATURE.md"] = SPEC.replace("save the field key.", "save at most `5` changes.")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("has a number but no **Why:** line", output)
+
     def test_why_line_stops_the_number_warning(self) -> None:
         self.files[f"{FID}-FEATURE.md"] = SPEC.replace("must save the field key.",
                                                   "must save the field key within 5 seconds.\n**Why:** The client contract.")
@@ -239,6 +288,44 @@ class FeatureDocsTest(unittest.TestCase):
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertIn("no DESIGN document", output)
+
+    def test_entity_without_design_trigger_can_record_reason(self) -> None:
+        spec = SPEC.replace("(existing)", "(changed)")
+        self.files[f"{FID}-FEATURE.md"] = spec.replace(
+            "## Data", "**Design:** Not needed. Reason: The existing schema already stores the field.\n\n## Data")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("no DESIGN document", output)
+
+    def test_empty_source_coverage_row_warns(self) -> None:
+        self.files[f"{FID}-FEATURE.md"] += (
+            "\n## Source coverage\n\n| Source rule | Coverage |\n| --- | --- |\n| Brief section 4.1 | |\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("Source coverage row needs", output)
+
+    def test_unknown_contract_warns(self) -> None:
+        self.files[f"{FID}-FEATURE.md"] = SPEC.replace(
+            "save the field key.", "save the field key according to `JAMES-K02`.")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("shared contract JAMES-K02 is missing", output)
+
+    def test_shared_outcome_needs_producer_and_consumer(self) -> None:
+        register = self.docs / "project" / "contracts.md"
+        register.parent.mkdir(parents=True)
+        register.write_text(
+            "# Shared contracts\n\n"
+            "| Contract ID | Kind | Name | Owner | Producer | Consumer | Definition |\n"
+            "| --- | --- | --- | --- | --- | --- | --- |\n"
+            f"| JAMES-K01 | Outcome | field_saved | {FID} | {FID} | | The field was saved. |\n",
+            encoding="utf-8")
+        self.files[f"{FID}-FEATURE.md"] = SPEC.replace(
+            "save the field key.", "save the field key and report `JAMES-K01`.")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("JAMES-K01 needs a producing feature and a receiving feature", output)
+        self.assertNotIn("shared contract JAMES-K01 is missing", output)
 
     def test_ux_without_partial_state_fails(self) -> None:
         self.files[f"{FID}-UX.md"] = document("UX", APPROVED, f"**{FID}-U01** List.\n**Supports:** {FID}-R01\n\n"

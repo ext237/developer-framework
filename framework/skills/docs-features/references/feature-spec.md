@@ -10,8 +10,8 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 
 1. Start with the goal: the outcome for the user, and why it matters. One to three sentences. **(reviewer)**
 2. Write the **Digest:** in 3 to 8 short lines, for people. It is a summary only. The requirements control when the two do not agree. When you change a requirement, update the digest in the same change. **(reviewer)**
-3. Put each open item under **Digest and open items**, with an ID, such as `JAMES-001-O01`. Give it a **Source:** (`Author` or `Clarity check`), its options, a recommendation, and the decision. A feature spec with open items stays Draft. **(script)**
-4. When a person decides an open item, record the decision and the name. Update the requirements. Add `[closed]` after the item ID.
+3. Put each unresolved product decision under **Digest and open items**. Give it an ID, such as `JAMES-001-O01`. Give it a **Source:** (`Author` or `Clarity check`), options, a recommendation, and the decision status. Send implementation questions to design or task planning. Record hard-to-change implementation choices in a decision record. A feature spec with open items stays Draft. **(script)**
+4. When the owner decides an open item, record the decision and the name. Update the requirements. Add `[closed]` after the item ID. When the owner gave the answer directly, record the question, **Decision:**, and **Decided by:**. Omit options and the recommendation when you did not present them.
 5. Write "None." under the open items when there are no questions.
 6. State the scope: what is included and what is not. Give each "not included" item a reason. **(reviewer)**
 7. Write the **Actors** table: each role, what it can do, and what it must not do. Use the roles that the project already has. A new role is an open item for the owner. Write "None." for a feature with no users. **(script)**
@@ -22,12 +22,46 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 12. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
 13. Use the role names from **Actors** and the field names from **Data** in each requirement. Never use another name for the same thing. Use each term with its meaning in the **Glossary** of `docs/project/PROJECT.md`. Add a new term to that glossary, not to the feature spec. **(reviewer)**
 14. Write accessibility needs as requirements, such as "The system must let a user reach each control with the keyboard only."
-15. Put 0 to 3 key examples under a requirement. Start each line with "Example:". Give exact values. An example never adds a rule that the requirement text does not state. **(reviewer)**
-16. Add a **Why:** line under a requirement that has a number, a limit, or a rule from outside the code. Examples of outside rules are a law, a client, and a contract. Give the reason and its source. **(script)** warns when a requirement has a number and no **Why:**.
+15. Keep the requirement sentence short. Use bullets for values or lists that belong to the same response. Give a separate requirement ID to each independent response. Put up to 3 key examples under a requirement. Start each example with "Example:". Give exact values. An example never adds a rule that the requirement does not state. **(reviewer)**
+16. Add a **Why:** line under a requirement that has a number, a limit, or a rule from outside the code. Examples of outside rules are a law, a client, and a contract. Give the reason and its source. **(script)** warns when a requirement has a number and no **Why:**. Numbers inside IDs and names do not trigger this warning.
 17. Write the **Related** section last. One row for each related document: the path, the type (`Depends on`, `Related`, `Decision`, or `Design`), and one sentence. Keep the line "References only. These are not work for this feature." at the start. **(script)** for the paths.
 18. Do not describe the implementation unless it is a real constraint. Say what, not how.
 19. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
 20. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
+
+## Source coverage
+
+1. Before the clarity check, compare each product rule in the cited source sections with the requirements.
+2. Preserve each condition, limit, and failure result. Check that the feature spec does not weaken the source rule.
+3. Use the optional **Source coverage** table when numbered sources contain several rules or span features.
+4. Give each source rule its own row. List the requirement IDs or write "Not included:" and give the reason. **(script)** warns when a row lacks a source rule or a result.
+5. When the rule belongs to another feature, name that feature. Resolve uncaptured work before you ask for approval.
+
+## Shared terms
+
+1. When two or more features use a domain term, give it one definition in the `PROJECT.md` glossary.
+2. Use the same meaning in each interface and in background work. Get the owner's approval when a definition changes product meaning.
+
+## Shared contracts
+
+1. Use [the shared contracts register](contracts.md) for entities, outcomes, or state that more than one feature uses.
+2. Cite the contract ID where the requirement or routing table uses the contract. Link the register from **Related**.
+3. Keep the contract definition in the register. Describe only the behavior that this feature owns.
+4. Check the producing and receiving requirements for each handoff. Add missing behavior to the feature that owns it.
+
+## Permission requirements
+
+1. Write a `[security]` requirement that states who can use the protected action and what the system refuses.
+2. When the permission changes the interface, write a separate requirement for the control and its states. Use the same role and action.
+3. Under the interface requirement, write `**Permission rule:** PROJ-000-R02` with the ID of the security requirement. **(script)**
+4. Give the SEC case the security requirement ID. Give the QA case the interface requirement ID. The checker uses the link to trace both cases to the permission.
+5. State if the control is absent or disabled. When users need an explanation or a way to request access, make it available without hover.
+
+## Screen text
+
+1. Put exact screen text in the UX document when one exists. Link it from the feature spec.
+2. When there is no UX document, use the optional **Screen text** table for text that QA must check.
+3. Give the trigger, exact text, and requirement ID. Keep each message in one document.
 
 ## Feature boundary
 
@@ -48,7 +82,7 @@ The **Related** section helps readers and the clarity check find answers. It doe
 
 ## Change an approved feature spec
 
-1. Add a new requirement with the next unused number. Do not reuse a number.
+1. Give each new requirement the next unused number. Place the requirement with its topic. IDs can appear out of order. Never renumber or reuse an ID.
 2. To remove a requirement, add `[retired]` after its ID. Keep its text.
 3. To change a requirement, retire the old one and add a new one, unless the change only fixes wording.
 4. Record each change in the **Changes** table, with the date and the reason.

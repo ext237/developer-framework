@@ -5,7 +5,7 @@
 
 """Check task maps and task files for the facts that a developer needs to start coding.
 
-Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices] [--since <commit>]
+Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices [--task <ID>]] [--since <commit>]
 
 For each feature folder in <docs-folder>/features:
 - A task file in tasks/ has a correct name, title, status, and each section.
@@ -33,7 +33,7 @@ For each feature folder in <docs-folder>/features:
 
 --since <commit> fails each task file that was Done at <commit> and changed after it. A Done task is a frozen record.
 
---new-choices lists each design choice that is tagged "new" or has no tag, for the design check in references/ready.md.
+--new-choices lists choices tagged "new" or without a tag. Repeat --task to select the tasks in a batch.
 When the list is empty, the design check needs no model call.
 
 A problem in a Draft task is a warning. In a Ready, In progress, or Done task it is a failure.
@@ -61,7 +61,7 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 CODE_SPAN = re.compile(r"`([^`]+)`")
 QUOTED = re.compile(r"\"[^\"]*\"")
 NUMBERED = re.compile(r"^\d+\.\s")
-MINUTES = re.compile(r"(\d+)\s*min")
+MINUTES = re.compile(r"(\d+)\s*min(?:ute(?:s)?)?")
 TIER = re.compile(r"^(t[0-4])\b")
 SOURCE = re.compile(r"\[src:\s*([^\]]+)\]")
 ADR_ID = re.compile(r"^[A-Z][A-Z0-9]*-ADR-\d{3}$")
@@ -99,12 +99,11 @@ GENERIC_SECURITY = re.compile(
     r"follow (?:security|owasp)|security standards|industry standards?", re.IGNORECASE)
 INTERFACE_FILE = re.compile(
     r"(\.(?:blade\.php|vue|jsx|tsx|svelte|html|twig|erb|xib|storyboard)$)|"
-    r"(/(?:views|components|templates|pages|screens)/)", re.IGNORECASE)
+    r"(/(?:views|components|templates|pages|screens)/)|((?:View|Screen|Window)\.swift$)", re.IGNORECASE)
 SENSITIVE = ("Personal", "Secret")
 PATTERN_ID = re.compile(r"[A-Z][A-Z0-9]*-P\d{2,}")
 KINDS = ("example", "property", "browser", "visual")
 KIND_LINE = re.compile(r"Kind:\**\s*`?(\w+)`?")
-MAX_MINUTES = 60
 MAX_TESTS = 4
 REPEAT_FILES = 3
 REPEAT_MIN_LENGTH = 40
@@ -148,7 +147,7 @@ class Report:
     def __init__(self) -> None:
         self.failures: list[str] = []
         self.warnings: list[str] = []
-        self.new_choices: list[str] = []
+        self.new_choices: list[tuple[str, str]] = []
 
     # Record one finding.
     def add(self, failed: bool, where: object, message: str) -> None:
@@ -220,11 +219,12 @@ def check_header(task: Task, report: Report) -> None:
             report.add(True, task.path, f"no \"## {name}\" section")
         elif not task.sections[name]:
             report.add(task.strict, task.path, f"\"## {name}\" is empty")
-    minutes = MINUTES.search(task.fields.get("Estimate", ""))
-    if minutes is None:
-        report.add(task.strict, task.path, "no **Estimate:** in minutes")
-    elif int(minutes.group(1)) > MAX_MINUTES:
-        report.add(False, task.path, f"estimate is {minutes.group(1)} min; split the task by result")
+    estimate = task.fields.get("Estimate", "").strip().rstrip(".")
+    if estimate != "Unknown" and not MINUTES.fullmatch(estimate):
+        report.add(task.strict, task.path, "**Estimate:** must give minutes or Unknown.")
+    current_state = [line.strip() for _, line in task.sections.get("Current state", [])]
+    if current_state == ["None. New project."] and TASK_ID.search(task.fields.get("Depends on", "")):
+        report.add(task.strict, task.path, "the first scaffold cannot have a task dependency")
     if task.strict and not DATE.search(task.fields.get("Ready check", "")):
         report.add(True, task.path, f"status is {task.status} but **Ready check:** has no reader and date")
     record = task.fields.get("Done record", "")
@@ -303,7 +303,7 @@ def check_links(task: Task, requirements: dict[str, str], cases: dict[str, str],
         report.add(task.strict, task.path, "covers a [security] requirement but **Covers:** lists no S ID of the SEC document")
     for dep in TASK_ID.findall(task.fields.get("Depends on", "")):
         if dep not in task_ids:
-            report.add(True, task.path, f"depends on {dep}, which is not in the task map")
+            report.add(True, task.path, f"depends on {dep}, which is not in any task map")
 
 
 # Check the model tier. A task that covers a [security] requirement must be t3. See references/tiers.md.
@@ -401,11 +401,11 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
             tag = SOURCE.search(line)
             if not tag:
                 report.add(False, where, "design choice without a source tag, such as [src: new]")
-                report.new_choices.append(f"{where}: (no tag) {line.strip()[:150]}")
+                report.new_choices.append((task.tid, f"{where}: (no tag) {line.strip()[:150]}"))
                 continue
             for source in (item.strip() for item in tag.group(1).split(",")):
                 if source == "new":
-                    report.new_choices.append(f"{where}: {line.strip()[:160]}")
+                    report.new_choices.append((task.tid, f"{where}: {line.strip()[:160]}"))
                 elif source in requirements or source in cases or source in map_ids:
                     continue
                 elif DESIGN_ID.match(source):
@@ -417,7 +417,7 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
                     # Read only the first status line: the one in the header.
                     elif not ((status := re.search(r"^\*\*Status:\*\*\s*(\w+)", found[0].read_text(encoding="utf-8"), re.MULTILINE))
                               and status.group(1) in ("Approved", "Done")):
-                        report.new_choices.append(f"{where}: {line.strip()[:160]} (design {source} is not Approved)")
+                        report.new_choices.append((task.tid, f"{where}: {line.strip()[:160]} (design {source} is not Approved)"))
                 elif ADR_ID.match(source):
                     if not list((docs / "project" / "decisions").glob(f"{source}-*.md")):
                         report.add(task.strict, where, f"source {source}: no decision record in docs/project/decisions/")
@@ -530,7 +530,44 @@ def check_frozen(since: str, root: Path, report: Report) -> None:
 
 
 # Check one feature's task map and task files.
-def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path) -> list[Task]:
+def read_map(path: Path) -> dict[str, set[str]]:
+    """Return each task row and its dependency IDs."""
+    if not path.is_file():
+        return {}
+    dependencies: dict[str, set[str]] = {}
+    dependency_column: int | None = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.lstrip().startswith("|"):
+            dependency_column = None
+            continue
+        cells = [cell.strip().strip("`") for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if cells[0] == "Task" and "Depends on" in cells:
+            dependency_column = cells.index("Depends on")
+        elif dependency_column is not None and TASK_ID.fullmatch(cells[0]):
+            links = cells[dependency_column] if dependency_column < len(cells) else ""
+            dependencies[cells[0]] = set(TASK_ID.findall(links))
+    return dependencies
+
+
+def check_dependency_cycles(dependencies: dict[str, set[str]], owners: dict[str, Path], report: Report) -> None:
+    """Check dependencies across task maps, including maps with no task files yet."""
+    for task_id, direct in sorted(dependencies.items()):
+        for target in sorted(direct - dependencies.keys()):
+            report.add(True, owners[task_id], f"{task_id} depends on {target}, which is not in any task map")
+        remaining = list(direct)
+        seen: set[str] = set()
+        while remaining:
+            target = remaining.pop()
+            if target == task_id:
+                report.add(True, owners[task_id], f"{task_id} is in a task dependency cycle")
+                break
+            if target not in seen:
+                seen.add(target)
+                remaining.extend(dependencies.get(target, ()))
+
+
+def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path,
+                  map_ids: set[str], project_ids: set[str]) -> list[Task]:
     """Returns the tasks of the feature, for the repeated-text check."""
     tasks_dir = folder / "tasks"
     map_path = folder / f"{fid}-TASKS.md"
@@ -543,7 +580,6 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path
     # Read the map, the feature spec, and the QA document.
     map_text = map_path.read_text(encoding="utf-8")
     map_approved = bool(re.search(r"^\*\*Status:\*\*\s*(Approved|Done)", map_text, re.M))
-    map_ids = set(TASK_ID.findall(map_text))
     requirements = read_items(folder / f"{fid}-FEATURE.md")
     cases = {**read_items(folder / f"{fid}-QA.md"), **read_items(folder / f"{fid}-SEC.md")}
     sensitive = read_sensitive(folder / f"{fid}-FEATURE.md")
@@ -563,13 +599,13 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path
         if task.strict and not map_approved:
             report.add(True, path, f"status is {task.status} but the task map is not Approved")
         check_header(task, report)
-        check_links(task, requirements, cases, map_ids, report)
+        check_links(task, requirements, cases, project_ids, report)
         check_tier(task, requirements, report)
         controls = read_controls(task)
         check_controls(task, controls, sensitive, patterns, report)
         check_tests(task, root, controls, report)
         check_paths(task, root, report)
-        check_sources(task, requirements, cases, map_ids, root, docs, report)
+        check_sources(task, requirements, cases, project_ids, root, docs, report)
         check_vague(task, report)
 
     # Each requirement that is not retired is covered by the map.
@@ -584,10 +620,13 @@ def check_repeats(tasks: list[Task], report: Report) -> None:
     """Reports each repeated line once."""
     files: dict[str, set[Path]] = defaultdict(set)
     for task in tasks:
-        for _, line in task.prose:
-            text = line.strip()
-            if len(text) >= REPEAT_MIN_LENGTH and not text.startswith(("|", "**")):
-                files[text].add(task.path)
+        for section, lines in task.sections.items():
+            if section == "Requirements":
+                continue
+            for _, line in lines:
+                text = line.strip()
+                if len(text) >= REPEAT_MIN_LENGTH and not text.startswith(("|", "**")):
+                    files[text].add(task.path)
     for text, paths in files.items():
         if len(paths) >= REPEAT_FILES:
             report.add(False, f"{len(paths)} task files", f"same text; move it to AGENTS.md: {text[:60]}")
@@ -600,6 +639,7 @@ def main() -> int:
     parser.add_argument("docs", nargs="?", default="docs")
     parser.add_argument("--root", default=".", help="repository root, for path checks")
     parser.add_argument("--new-choices", action="store_true", help="list each design choice tagged new")
+    parser.add_argument("--task", action="append", default=[], help="limit new choices to this task ID")
     parser.add_argument("--since", help="fail each task file that was Done at this commit and changed after it")
     args = parser.parse_args()
     features_dir = Path(args.docs) / "features"
@@ -609,10 +649,29 @@ def main() -> int:
 
     report = Report()
     tasks: list[Task] = []
+    maps: dict[Path, tuple[str, set[str]]] = {}
+    dependencies: dict[str, set[str]] = {}
+    owners: dict[str, Path] = {}
     for folder in sorted(p for p in features_dir.iterdir() if p.is_dir()):
         match = FOLDER.match(folder.name)
         if match:
-            tasks += check_feature(folder, match.group(1), Path(args.root), report, Path(args.docs))
+            fid = match.group(1)
+            map_path = folder / f"{fid}-TASKS.md"
+            rows = read_map(map_path)
+            maps[folder] = (fid, set(rows))
+            for task_id, targets in rows.items():
+                if not task_id.startswith(fid + "-"):
+                    report.add(True, map_path, f"{task_id} is not a task of {fid}")
+                    continue
+                owners[task_id] = map_path
+                dependencies[task_id] = targets
+    project_ids = set(dependencies)
+    for folder, (fid, ids) in maps.items():
+        tasks += check_feature(folder, fid, Path(args.root), report, Path(args.docs), ids, project_ids)
+    for task in tasks:
+        if task.tid in dependencies:
+            dependencies[task.tid].update(TASK_ID.findall(task.fields.get("Depends on", "")))
+    check_dependency_cycles(dependencies, owners, report)
     check_repeats(tasks, report)
     if args.since:
         check_frozen(args.since, Path(args.root), report)
@@ -622,9 +681,17 @@ def main() -> int:
     for warning in report.warnings:
         print(f"WARN {warning}", file=sys.stderr)
     if args.new_choices:
-        for choice in report.new_choices:
+        missing = set(args.task) - {task.tid for task in tasks}
+        if missing:
+            print(f"FAIL unknown task IDs for --new-choices: {', '.join(sorted(missing))}", file=sys.stderr)
+            return 1
+        choices = [choice for task_id, choice in report.new_choices if not args.task or task_id in args.task]
+        for choice in choices:
             print(f"NEW {choice}")
-        print(f"NEW CHOICES: {len(report.new_choices)}." + (" The design check needs no model call." if not report.new_choices else ""))
+        if choices:
+            print(f"NEW CHOICES: {len(choices)}.")
+        else:
+            print("NEW CHOICES: 0. The design check needs no model call.")
     print(f"TASKS: {len(tasks)} tasks; {len(report.failures)} failures; {len(report.warnings)} warnings.")
     return 1 if report.failures else 0
 

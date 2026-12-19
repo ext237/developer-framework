@@ -42,6 +42,7 @@ VAGUE = re.compile(
     r"robust|efficient(?:ly)?|minimal|if possible|where applicable|including but not limited to)\b",
     re.IGNORECASE,
 )
+MAY_DATE = re.compile(r"\b(?:(?:in|during|by|since|through) May|May (?:\d{4}|\d{1,2}(?:, \d{4})?)|\d{1,2} May)\b")
 QUOTED = re.compile(r'"[^"]*"|\u201c[^\u201d]*\u201d')
 PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|TBC|FIXME|lorem ipsum)\b", re.IGNORECASE)
 
@@ -129,7 +130,8 @@ class FileCheck:
             self.note(True, number, "em dash")
         if PLACEHOLDER.search(plain):
             self.note(False, number, "unresolved placeholder")
-        for match in VAGUE.finditer(QUOTED.sub("", plain)):  # Quoted text is an example.
+        wording = MAY_DATE.sub("DATE", QUOTED.sub("", plain))
+        for match in VAGUE.finditer(wording):
             self.note(False, number, f"vague word \"{match.group(0)}\": state the exact action, value, or requirement")
         limit = PROCEDURE_LIMIT if NUMBERED_STEP.match(line) or BULLET.match(line) else DESCRIPTION_LIMIT
         for part in parts:

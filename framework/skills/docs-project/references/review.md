@@ -3,6 +3,7 @@
 Report each finding with the file, the heading, and the fix.
 
 - The architecture document matches the code: the components, the paths, the services, and the storage.
+- Shared contract definitions have one home. Each shared outcome has a producing requirement and a receiving requirement.
 - Each structure change in the pull request is in the architecture document.
 - Each new dependency between components is on the allowed list, or has an accepted decision record.
 - Each hard-to-change choice in the pull request has a decision record.

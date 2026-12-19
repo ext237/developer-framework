@@ -48,7 +48,8 @@ The field styles are in the `css` skill's `references/layout.md`. The markup rul
 2. Name the button for the action: "Create account", not "Submit".
 3. Use the project's **Order of buttons in a form**. The default is the primary action first, at the start edge of the fields.
 4. Do not add a Reset button.
-5. Keep the button enabled. On submit, show the errors. A disabled button does not tell the user what is wrong.
+5. Keep the button enabled for a user with permission when form input is invalid. On submit, show the errors.
+6. When the user lacks permission, use the [permission state rules](../SKILL.md#permission-states).
 
 ## Tests
 

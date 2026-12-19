@@ -83,11 +83,11 @@ Each feature spec also has a `**Goals:**` line. It lists the project goal or con
 
 1. Each QA and SEC case has a `**Covers:**` line that lists the requirement IDs it tests.
 2. Each requirement has one or more QA cases.
-3. Each requirement with the `[security]` tag has one or more SEC cases.
+3. Each requirement with the `[security]` tag also has one or more SEC cases. For a permission shown in the interface, the QA case can cover a separate interface requirement linked to the security requirement. See [permission requirements](references/feature-spec.md#permission-requirements).
 4. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
 5. A case must not cover a requirement that does not exist.
 6. Each feature spec has a `**Goals:**` line with one or more goal or constraint IDs from `PROJECT.md`.
-7. A QA or SEC case can also list quality target IDs, such as `JAMES-N01`, in its `**Covers:**` line.
+7. A QA or SEC case can also list project quality target, goal, or assumption IDs in **Covers** when the case verifies them.
 
 ## When you change a document
 
@@ -100,6 +100,7 @@ You own the ripple. Your change can affect other files: an ID, a requirement, a 
 | The project spec, or new source documents in `docs/intake/` | [references/project.md](references/project.md) | [assets/PROJECT-template.md](assets/PROJECT-template.md) |
 | Requirements | [references/feature-spec.md](references/feature-spec.md) | [assets/FEATURE-template.md](assets/FEATURE-template.md) |
 | The clarity check before a feature spec is Approved | [references/clarity.md](references/clarity.md) | |
+| Shared entities, outcomes, and state | [Shared contracts](references/contracts.md) | [Contract register](assets/contracts-template.md) |
 | The design of a large or risky feature | [references/design.md](references/design.md) | [assets/DESIGN-template.md](assets/DESIGN-template.md) |
 | QA test cases | [references/qa.md](references/qa.md) | [assets/QA-template.md](assets/QA-template.md) |
 | Security test cases | [references/sec.md](references/sec.md) | [assets/SEC-template.md](assets/SEC-template.md) |
@@ -134,7 +135,7 @@ python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
 In a feature spec, it also finds missing sections, wrong sensitivity values, and broken **Related** links. It finds requirements that do not use one of the five forms. It finds a missing clarity check on an Approved feature spec.
-It warns about a requirement with a number and no **Why:**, and about more than 5 open items. It also warns about a new or changed entity with no design document, and a UX document without each screen state.
+The checker warns about a number with no **Why:** and more than 5 open items. It warns about missing design decisions, incomplete source coverage rows, and missing UX states. It also checks shared contract references.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.
 
 ```sh
@@ -143,6 +144,6 @@ python3 -I .agents/skills/docs-features/scripts/check_project_spec.py docs
 
 Run this checker when you change `PROJECT.md`, a feature spec `**Goals:**` line, a `**Covers:**` line, the index, a decision record, or a file in `docs/intake/`.
 It finds missing sections and fields, and `(proposed)` markers and blocking open items in an Approved spec.
-It finds goals with no feature, feature specs with no goal, and dependency loops.
+It finds goals with no feature, feature specs with no goal, and dependency loops. It compares documented dependencies and goals with the project map.
 It finds a feature map, an index, or a decision record that is out of step with the spec, and new intake files.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `docs/project/PROJECT.md`.

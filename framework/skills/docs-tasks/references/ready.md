@@ -15,7 +15,7 @@ A task can pass each writing rule and still give nothing to code. The ready chec
     ```
 
 2. Give the task to a reader who did not write it. Use a separate agent with no memory of the plan.
-    Use a reader of the task's tier. When a reader of that tier cannot code from the task, the coder of that tier cannot either.
+    Use a reader of the task's tier. For `t0`, use a `t1` reader. When a reader of that tier cannot code from the task, the coder of that tier cannot either.
 3. The reader gets the task file, its test file, and the repository only. The reader does not code.
 4. The reader writes each question that they must ask before they can code. Each guess that the reader must make is a question.
 5. The reader also writes the first 3 things they will do, with file paths.
@@ -30,19 +30,19 @@ A task can pass each writing rule and still give nothing to code. The ready chec
 
 **Goal:** find a design choice that the task author made up, before weak models copy it into the code.
 
-The ready check proves that a reader can code from a task. It does not prove that the design is correct. Do the design check one time for each feature, after the ready check of each task, and before the first task goes to a developer.
+The ready check proves that a reader can code from a task. It does not prove that the design is correct. Do the design check for each new batch of task files. Do it after the Ready checks and before you hand off the batch.
 
 1. List the new design choices, and the choices without a source tag. The script uses no model calls.
 
     ```sh
-    python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root . --new-choices
+    python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root . --new-choices --task JAMES-004-T02
     ```
 
     When the list is empty, the design check is done. Do not start an agent.
-2. Give the list to a separate `reviewer` agent, not the author. Give it the task files of the feature too. It reads the full tasks only to find conflicts between tasks. Example: T05 does not expect the data shape from T02.
+2. Repeat `--task` for each task in the batch. Give the list to a separate `reviewer` agent. Give it the batch and earlier tasks that define contracts the batch uses.
 3. The reviewer gives one line for each problem: the choice, the problem, and a source in the project.
 4. A choice that is hard to change goes to the owner. Examples: a database schema, a public API, and a new dependency. The author fixes each other problem, or writes the reason in the task.
-5. Write the reviewer and the date on the **Ready check:** line of each task, after the reader: `Review agent, 2026-12-03. Design check: reviewer, 2026-12-03.`
+5. After the reader, record the design reviewer and date on each **Ready check:** line: `Review agent, 2026-12-03. Design check: reviewer, 2026-12-03.`
 
 ## Reader prompt
 
@@ -58,7 +58,7 @@ Use these checks when you review a task, and when you review a task map.
 
 1. The goal gives a result that a test can show.
 2. The task copies the text of each requirement that it covers.
-3. Each path in **Current state** exists in the code.
+3. Each path in **Current state** exists or names the task that adds it. The first scaffold task can have no current paths.
 4. **Changes** names each function, route, table, or screen, with its types.
 5. **Data and examples** gives one exact input and its exact output.
 6. **Errors** names each failure and its result.
@@ -67,7 +67,7 @@ Use these checks when you review a task, and when you review a task map.
 9. **Questions** is "None." for a Ready task, or has only answered questions from the build.
 10. No word in the table in [write.md](write.md) hides a missing fact.
 11. The task does not repeat rules from `AGENTS.md`.
-12. The map covers each requirement, and each task depends only on tasks before it.
+12. The map covers each requirement. Each dependency names an earlier task in this or another feature map.
 13. The **Tier:** agrees with the rules in [tiers.md](tiers.md), and with the map.
 14. Each **Controls** line is an exact control with values, or "None." with a reason. The `security` agent checks that the controls are correct and complete for a task with an `S` ID.
 15. The test file has a test for each acceptance test, and each test compares a result with an exact value. No test uses special values only to pass, such as a test that checks one input by name.

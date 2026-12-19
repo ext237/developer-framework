@@ -38,13 +38,13 @@ docs/features/JAMES-004-field-history/
 Write each task map and task file with the `asd-ste100` skill. Load it before you write.
 
 1. Make tasks only from an Approved feature spec that has QA cases. The `docs-features` skill has the rules.
-2. When the feature spec does not give a value, add an open item to the feature spec. Do not put the gap into a task.
-3. Read the code before you plan. Each task starts from what the code has now.
+2. When a requirement needs an owner decision, follow [the scope-gap procedure](references/plan.md#scope-gaps). Keep the affected task Draft.
+3. Read the code before you plan. When no code exists, use [the first task map procedure](references/plan.md#first-task-map).
 4. Write the task map first. A person approves the map before you write the task files.
 5. Write a task file only when you know its details. Write 3 task files or fewer ahead of the code.
 6. Each task gives one result that a test can show. Write 1 to 4 acceptance tests, with exact values.
     Write the test code with the task file, in the same pass, and commit them together. Then the tests are protected: the developer does not change them. See "Acceptance tests" in [references/write.md](references/write.md).
-7. Aim for 60 minutes of human coding or less. Split by result, not by the clock.
+7. Split by testable result. When comparable work supports an estimate, aim for 60 minutes or less.
 8. Copy the requirement text into the task. A section number alone is not enough.
 9. Make the design decisions in the task: names, paths, data, errors, and controls. Put each decision you cannot make under **Questions**.
     Write each control with exact values. Never write a general reminder, such as "follow security best practices".
@@ -63,6 +63,7 @@ Write each task map and task file with the `asd-ste100` skill. Load it before yo
 | --- | --- | --- |
 | Split a feature into tasks, and write the task map | [references/plan.md](references/plan.md) | [assets/TASKS-template.md](assets/TASKS-template.md) |
 | Write one task file | [references/write.md](references/write.md) | [assets/task-template.md](assets/task-template.md) |
+| Write a native app task | [Native app example](references/native-task.md) | [assets/task-template.md](assets/task-template.md) |
 | Choose the model tier of a task, or run a `t0` task | [references/tiers.md](references/tiers.md) | |
 | Run the ready check, or review a task | [references/ready.md](references/ready.md) | |
 | Find the tasks that can run at the same time | [references/plan.md](references/plan.md) | |

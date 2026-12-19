@@ -39,7 +39,9 @@ Use the first row that applies.
     - encrypts data, signs data, or stores a secret or a password;
     - takes a payment, or changes money values;
     - deletes data, or moves data in a database schema change;
-    - runs in more than one thread or process at the same time, on shared data.
+    - implements or changes synchronization that protects shared data across threads or processes.
+    A cross-process run lock or a shared-state file update that coordinates writers is `t4`.
+    An `async` OCR call follows the other tier rules when it changes no synchronization or shared-state control.
 2. `t3` when the task covers a requirement with the `[security]` tag, and does not match row 1.
     Example: a screen that shows the "Access denied" message. The permission check itself is a separate `t4` task.
 3. `t3` when the task needs design decisions in 2 or more modules.
@@ -123,7 +125,7 @@ A free-text reason, such as "too complex", is not a claim.
 
 2. Also write the fact in the body of the task, such as in **Data and examples** or **Errors**. The body gives the current facts. **Questions** gives the history.
 3. The answer is a new fact. Send the task back to the same tier, in the same worktree, so that the work stays.
-4. Never write in the feature spec. When an answer changes a requirement, stop and tell the owner.
+4. When an answer changes a requirement, use the [scope-gap procedure](plan.md#scope-gaps). Keep the approved spec intact during the build.
 5. When you do not know the answer, ask the owner. Do not give the question to a higher tier.
 6. Each task has a maximum of 2 questions, for all tiers together. After 2 questions, raise the tier. Your answer is final. A question that argues with an answer is a rejected question.
 7. Each answered question shows a fact that the task file did not give. Record a Specification lesson. The `team-workflow` skill's `references/lessons.md` has the steps.

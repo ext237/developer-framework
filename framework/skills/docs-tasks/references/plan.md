@@ -4,26 +4,41 @@
 
 Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>-TASKS.md` in the feature folder.
 
+## First task map
+
+1. Check the test toolchain with the `preflight` skill before you write the first task map. Follow the missing-tool and installation rules.
+2. When no code exists, plan the targets, allowed dependencies, test entry points, and ownership of shared state on `t3`.
+3. Record planned structure in a decision record. The owner approves choices that are hard to change. Record the actual structure in `docs/project/architecture.md` when the scaffold exists.
+4. When no runnable target exists, plan a first task that creates the targets and a test target. Give the task a smoke test for a working entry point.
+5. Use "None. New project." in **Current state** only for the first scaffold task with no earlier task dependency. Name the scaffold files in later tasks.
+
 ## Before you plan
 
 1. Read the feature spec, the QA cases, and the SEC cases of the feature.
-2. Find each requirement that has no exact value: a field name, a limit, a message, or a permission. Add an open item to the feature spec for each. Do not plan around a gap.
-3. Read the code that the feature touches. Find the models, services, routes, screens, and tests that exist now.
+2. Check for missing behavior, limits, messages, and permissions. Use the scope-gap procedure for product requirements the sources do not settle.
+3. When code exists, read the files the feature touches. Find the models, services, routes, screens, and tests that exist now.
 4. Write down the project facts that the tasks use: the folders, the test command, and the names of base classes.
+
+## Scope gaps
+
+1. Resolve implementation details in design or in the task. Ask the owner only about unresolved product behavior or a hard-to-change choice.
+2. In a Draft feature spec, add an open item for the decision. Keep an Approved spec intact. Record the question and proposed amendment in the affected Draft task or task map.
+3. Keep affected tasks Draft. Continue independent tasks that can follow the approved spec.
+4. After the owner decides, update the feature spec and affected tests. Complete the feature-spec approval steps before you make the affected tasks Ready.
 
 ## Split the feature
 
-1. Make the first task the thinnest path that works from end to end. For example: save one change, and read it back.
+1. Plan the smallest working path through the product. When it spans features, use the feature map in `PROJECT.md` for their order. Record the first working result and its prerequisites in the task maps.
 2. Make each next task add one result to that path. For example: a second field type, an error case, or a screen.
 3. Each task gives one result that a test can show. Examples: a route answers, a row is saved, a screen shows a value.
 4. A task with no test of its own is not a task. Merge it into the task that uses it.
-5. Aim for 60 minutes of human coding. A developer who knows the project does the estimate.
-6. Split a task that is larger. Split by result, such as "the success path" and "the error path". Do not split by layer.
+5. Use the result, independent tests, and known files to judge size. Estimate time only when comparable work gives a basis. Otherwise write "Unknown." in the estimate.
+6. Split a task that has more than one independent result. Split by result, such as "the success path" and "the error path". Do not split by layer.
 7. Give each task 1 to 4 acceptance tests.
     When a small part of a task can be `t0` or `t1`, such as stubs or test data, make the part its own task. Keep each part that needs a stronger tier in one task.
-8. When a feature needs more than 15 tasks, split the feature in the feature spec.
+8. At about 15 tasks, review the feature boundary privately. Split only when separate workflows or deliverables can have their own specs and tests.
 9. Each requirement goes in one or more tasks. Each task covers one or more requirements.
-10. Put each task after the tasks that it uses.
+10. Put each task after the tasks that it uses. A dependency can name a task in another feature map. Use the full task ID.
 
 ## Write the map
 
@@ -49,10 +64,10 @@ A task file must give exact names and paths. Those names come from the code of t
 The script finds the Ready and In progress tasks that can run at the same time. Two tasks can when neither depends on the other, and their **Changes** and **Keep working** sections share no file. It uses no model calls.
 
 ```sh
-python3 -I .agents/skills/docs-tasks/scripts/parallel_tasks.py docs/features/<feature folder>
+python3 -I .agents/skills/docs-tasks/scripts/parallel_tasks.py docs/features
 ```
 
-Do not write a "parallel" mark in the map. The script reads the facts from **Depends on**, **Changes**, and **Keep working**. Parallel runs use more tokens at the same time, so the owner chooses to run them at the same time or one at a time.
+Use one feature folder to limit the candidates to that feature. The script still reads dependencies from other feature folders. Do not write a "parallel" mark in the map. The script reads the facts from **Depends on**, **Changes**, and **Keep working**. Parallel runs use more tokens at the same time, so the owner chooses to run them at the same time or one at a time.
 
 ## Size of the change
 

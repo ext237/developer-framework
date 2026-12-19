@@ -174,6 +174,76 @@ class ProjectSpecTest(unittest.TestCase):
         self.assertIn("section \"Goals\" cannot be \"None.\"", output)
         self.assertIn("section \"Glossary\" is empty", output)
 
+    def test_related_feature_dependencies_match_the_map(self) -> None:
+        self.write("README.md", index([("JAMES-001", "Search", "Approved"), ("JAMES-002", "Import", "Approved")]))
+        rows = ("| 2 | JAMES-001 | Search | JAMES-G01 | None |\n"
+                "| 1 | JAMES-002 | Import | JAMES-C01 | None |\n")
+        self.write("project/PROJECT.md", spec(map=rows))
+        self.write("features/JAMES-002-import/JAMES-002-FEATURE.md",
+                   SPEC.format(status="Approved", goals="JAMES-C01").replace("JAMES-001", "JAMES-002"))
+        feature = SPEC.format(status="Approved", goals="JAMES-G01") + (
+            "\n## Related\n\n| Document | Type | Relation |\n| --- | --- | --- |\n"
+            "| [Import](../JAMES-002-import/JAMES-002-FEATURE.md) | Depends on | Supplies the directory. |\n"
+            "| [Notes](../JAMES-001-search/notes.md) | Related | Reference only. |\n")
+        self.write("features/JAMES-001-search/JAMES-001-FEATURE.md", feature)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("only in Related: JAMES-002", output)
+        self.write("project/PROJECT.md", spec(map=rows.replace("Search | JAMES-G01 | None", "Search | JAMES-G01 | JAMES-002")))
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("feature dependencies differ", output)
+
+    def test_feature_spec_warns_when_it_omits_a_mapped_constraint(self) -> None:
+        rows = "| 1 | JAMES-001 | Search | JAMES-G01, JAMES-C01 | None |\n"
+        self.write("project/PROJECT.md", spec(map=rows))
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("JAMES-C01 is in the Serves column", output)
+
+    def test_goals_and_numbered_assumptions_can_link_to_cases(self) -> None:
+        text = spec().replace("**Method:** Test with 5 people", "**Method:** Test with 5 people\n**Verification:** Pending.")
+        text = text.replace("## Assumptions\n\nNone.", "## Assumptions\n\n"
+                            "| ID | Assumption | Test | By | Verification |\n"
+                            "| --- | --- | --- | --- | --- |\n"
+                            "| JAMES-A01 | The source has unit numbers. | Check a sample. | 2027-02-01 | Pending. |")
+        self.write("project/PROJECT.md", text)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("JAMES-G01 has no verification reference", output)
+        self.assertIn("JAMES-A01 has no verification reference", output)
+
+        qa = QA.replace("JAMES-N01", "JAMES-N01, JAMES-G01, JAMES-A01")
+        self.write("features/JAMES-001-search/JAMES-001-QA.md", qa)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 failures; 0 warnings", output)
+
+        self.write("features/JAMES-001-search/JAMES-001-QA.md", qa.replace("JAMES-A01", "JAMES-A02"))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("JAMES-A02, which is not an active assumption", output)
+
+    def test_retired_assumption_needs_no_verification(self) -> None:
+        text = spec().replace(
+            "## Assumptions\n\nNone.",
+            "## Assumptions\n\n| ID | Assumption | Test | By | Verification |\n"
+            "| --- | --- | --- | --- | --- |\n"
+            "| JAMES-A01 [retired] | An old source supplies unit numbers. | | | |",
+        )
+        self.write("project/PROJECT.md", text)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 failures; 0 warnings", output)
+
+    def test_project_threat_summary_is_optional_and_recognized(self) -> None:
+        text = spec().replace("## Changes", "## Data and threat summary\n\n"
+                              "The directory includes business names. Tests use synthetic records.\n\n## Changes")
+        self.write("project/PROJECT.md", text)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 failures; 0 warnings", output)
+
     def test_goal_needs_fields_and_a_number(self) -> None:
         goal = "**JAMES-G01** Build a search page.\n**Measure:** Time\n**Target:** Short\n**Method:** Test\n"
         output = self.run_check_with(goals=goal)

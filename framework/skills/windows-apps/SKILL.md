@@ -22,7 +22,8 @@ Use this skill with the `csharp` skill for C# code. Use the `powershell` and `cl
 5. Show the loading, empty, error, denied, and retry states.
 6. Use native controls with UI Automation names. Support keyboard-only use, screen readers, high contrast (contrast themes), and display scaling.
 7. Treat files, registry values, arguments, named pipe and other IPC messages, and protocol activations as untrusted.
-8. The Windows login is not server authorization. The server checks each protected request.
+8. The server checks each protected request. The Windows login does not replace that check.
+9. For a denied user, show the control state that the UX specifies. Make any required explanation available to keyboard and screen-reader users.
 9. Do not ask for administrator rights unless a reviewed feature needs them.
 10. Protect local secrets with DPAPI or Credential Manager. Never in plain files or the registry.
 11. Sign each release file with Authenticode, with a protected key.

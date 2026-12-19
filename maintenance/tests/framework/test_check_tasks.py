@@ -23,6 +23,7 @@ import unittest
 
 SKILL = Path(__file__).resolve().parents[3] / "framework" / "skills" / "docs-tasks"
 SCRIPT = SKILL / "scripts" / "check_tasks.py"
+PARALLEL = SKILL / "scripts" / "parallel_tasks.py"
 FID = "JAMES-004"
 FOLDER = f"{FID}-field-history"
 
@@ -274,6 +275,100 @@ class CheckTasksTests(unittest.TestCase):
         self.assertIn("**Done record:**", output)
         task = task.replace("**Patterns:** None.", "**Patterns:** None.\n**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines.")
         self.assertEqual(self.check({f"{FID}-T02-record-task-changes.md": task})[0], 0)
+
+    def test_cross_feature_dependency_in_map_and_task(self) -> None:
+        local_name = f"{FID}-T02-record-task-changes.md"
+        task = GOOD_TASK.replace(f"**Depends on:** {FID}-T01", "**Depends on:** JAMES-005-T01")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            make_repo(root, {local_name: task})
+            features = root / "docs" / "features"
+            local_map = features / FOLDER / f"{FID}-TASKS.md"
+            local_map.write_text(MAP.replace(f"| {FID}-T01 | 50 min |", "| JAMES-005-T01 | 50 min |"),
+                                 encoding="utf-8")
+            missing, output = run(root)
+            self.assertEqual(missing, 1, output)
+            self.assertIn("JAMES-005-T01, which is not in any task map", output)
+            other = features / "JAMES-005-engine"
+            other.mkdir()
+            other_map = other / "JAMES-005-TASKS.md"
+            other_map.write_text(
+                "| Task | Depends on |\n| --- | --- |\n| JAMES-005-T01 | None |\n",
+                encoding="utf-8")
+            code, output = run(root)
+            self.assertEqual(code, 0, output)
+            other_map.write_text(
+                f"| Task | Depends on |\n| --- | --- |\n| JAMES-005-T01 | {FID}-T02 |\n",
+                encoding="utf-8")
+            code, output = run(root)
+            self.assertEqual(code, 1, output)
+            self.assertIn("task dependency cycle", output)
+
+    def test_parallel_tasks_checks_across_features(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            features = Path(folder) / "docs" / "features"
+            tasks = [
+                ("JAMES-004", "JAMES-004-T01", "None", "Package.swift"),
+                ("JAMES-005", "JAMES-005-T01", "None", "Package.swift"),
+                ("JAMES-006", "JAMES-006-T01", "JAMES-004-T01", "Sources/Engine.swift"),
+                ("JAMES-007", "JAMES-007-T01", "None", "Sources/Screen.swift"),
+            ]
+            for feature, task_id, depends, path in tasks:
+                task_dir = features / f"{feature}-test" / "tasks"
+                task_dir.mkdir(parents=True)
+                (task_dir / f"{task_id}-test.md").write_text(
+                    f"**Status:** Ready\n**Depends on:** {depends}\n\n## Changes\n- `{path}`\n",
+                    encoding="utf-8")
+            (features / "JAMES-007-test" / "JAMES-007-TASKS.md").write_text(
+                "| Task | Depends on |\n| --- | --- |\n| JAMES-007-T01 | JAMES-008-T01 |\n", encoding="utf-8")
+            bridge = features / "JAMES-008-test"
+            bridge.mkdir()
+            (bridge / "JAMES-008-TASKS.md").write_text(
+                "| Task | Depends on |\n| --- | --- |\n| JAMES-008-T01 | JAMES-006-T01 |\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, "-I", str(PARALLEL), str(features)],
+                                    capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("SAME FILE JAMES-004-T01 JAMES-005-T01: Package.swift", result.stdout)
+            self.assertIn("PARALLEL JAMES-005-T01 JAMES-007-T01", result.stdout)
+            self.assertNotIn("PARALLEL JAMES-004-T01 JAMES-007-T01", result.stdout)
+
+    def test_copied_requirement_examples_do_not_warn(self) -> None:
+        example = "- Example: The history lists North office with the status Active."
+        tasks = {}
+        for number in ("03", "04", "05"):
+            task = GOOD_TASK.replace("**Status:** Ready", "**Status:** Draft").replace(
+                f"{FID}-T02:", f"{FID}-T{number}:")
+            tasks[f"{FID}-T{number}-part.md"] = task.replace("## Current state", f"{example}\n\n## Current state")
+        _, output = self.check(tasks)
+        self.assertNotIn("same text; move it to AGENTS.md: - Example: The history", output)
+
+    def test_design_choice_output_is_limited_to_requested_tasks(self) -> None:
+        clean_task = GOOD_TASK.replace(f"{FID}-T02:", f"{FID}-T03:").replace(
+            f"**Depends on:** {FID}-T01", f"**Depends on:** {FID}-T02").replace(
+            ", new]", "]").replace("[src: new]", f"[src: {FID}-R01]")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            make_repo(root, {f"{FID}-T02-record-task-changes.md": GOOD_TASK,
+                             f"{FID}-T03-archive.md": clean_task})
+            result = subprocess.run(
+                [sys.executable, "-I", str(SCRIPT), str(root / "docs"), "--root", folder,
+                 "--new-choices", "--task", f"{FID}-T03"],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("NEW CHOICES: 0.", result.stdout)
+            self.assertNotIn(f"NEW {root}", result.stdout)
+
+    def test_unknown_task_cannot_skip_the_design_check(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            make_repo(root, {f"{FID}-T02-record-task-changes.md": GOOD_TASK})
+            result = subprocess.run(
+                [sys.executable, "-I", str(SCRIPT), str(root / "docs"), "--root", folder,
+                 "--new-choices", "--task", f"{FID}-T99"],
+                capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn(f"unknown task IDs for --new-choices: {FID}-T99", result.stderr)
+            self.assertNotIn("needs no model call", result.stdout)
 
     def test_text_in_three_tasks_warns(self) -> None:
         line = "\nUse only disposable synthetic fixtures and approved local runners in each test.\n"

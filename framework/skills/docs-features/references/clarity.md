@@ -10,13 +10,15 @@
 ## Steps
 
 1. Start a separate agent, not the author of the feature spec, on a `t2` model.
-2. Give it the feature spec, the UX document if one exists, and the `PROJECT.md` items that the **Goals:** line names.
+2. Give it the feature spec, the UX document if one exists, and the `PROJECT.md` items that **Goals** names. Include the cited source sections. Include any shared contracts that the feature uses.
 3. The reader reads the **Related** section first. It does not ask a question that a related document answers.
-4. The reader writes each question that it must ask before it can plan the tasks. It uses the areas in the table below.
-5. The reader also compares the **Digest:** with the requirements, and reports each difference.
-6. The author adds each question as an open item, with **Source:** `Clarity check`, options, and a recommendation.
-7. When the reader has no questions, write the reader and the date on the `**Clarity check:**` line: `Review agent, 2026-12-17.`
-8. The owner answers the open items. The feature spec stays Draft until each one is closed.
+4. The reader reports incorrect or missing behavior and unresolved product decisions. Use the areas in the table below.
+5. Compare the **Digest:** and the cited source rules with the requirements. Report differences and missing rules.
+6. The author fixes findings that the current sources or framework rules answer. Fix wording and traceability gaps without asking the owner.
+7. Add an open item only when an unresolved product decision needs the owner. Give it **Source:** `Clarity check`, options, and a recommendation.
+8. Send implementation questions to the feature design or task author. Use a spike task when the implementation needs research.
+9. After you fix the findings and close the open items, write the reader and date on the `**Clarity check:**` line.
+10. The feature spec stays Draft until each open item is closed.
 
 ## Areas
 
@@ -27,16 +29,17 @@
 | Data and states | Does each field have a type, limits, and sensitivity? Is each state in the state table? |
 | Errors | Does each "When" requirement that can fail have its "If ..., then" partner? |
 | Limits | Does each number have a unit and a **Why:**? |
-| Screen text | Is the exact text given where the wording matters? |
-| Integrations | Is each outside service named, with what it sends and receives? |
-| Terms | Does each term have one meaning, from the `PROJECT.md` glossary? |
+| Screen text | Is the exact text in the UX document or the feature spec where the wording matters? |
+| Integrations | Does each outside service name what it sends and receives? Does each shared contract name both sides of the handoff? |
+| Terms | Do shared domain terms agree with the glossary? Check named terms in bold or code spans. Skip paths and code identifiers. |
 | Examples | Does an example show a rule that the requirement text does not state? |
 
 ## Reader prompt
 
-> Read `<feature spec path>`. Read its **Related** section first. Do not write code.
-> List each question that you must ask before you can plan the tasks. Use the areas in `clarity.md`.
-> Do not ask a question that the feature spec or a related document answers.
-> Do not answer a question with a guess. Report it.
-> Compare the **Digest:** with the requirements, and report each difference.
-> When you have no questions, write "No questions."
+> Read `<feature spec path>`. Read its **Related** section first. Read the cited sources and shared contracts. Do not write code.
+> List gaps or differences in what the feature must do. Use the areas in `clarity.md`.
+> Cite the current source when it answers a finding. Do not ask the owner to repeat a decision.
+> List each unresolved product decision separately. Do not ask how to build the feature.
+> Compare the **Digest:** and cited source rules with the requirements. Report differences and omissions.
+> Check shared terms against the glossary. Check that the feature contributes to each goal it names.
+> When you have no findings, write "No findings."

@@ -13,6 +13,14 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Changed
 
+- Project specs record source authority, verification links, and shared threat facts. The project checker compares direct feature dependencies and goals with the project map.
+
+- Permission checks trace to separate interface and security requirements. QA checks the control and its access text. SEC checks the refusal at the protected operation.
+
+- Feature documentation checks cited source rules before clarity review. The author fixes findings that existing sources answer. Only unresolved product decisions go to the owner.
+- Project documentation can register contracts shared by multiple features. The feature checker warns about unknown contract IDs and incomplete entries.
+- The writing checker accepts May in dates without suppressing warnings about the verb. Feature documents can record why a data change does not need a design document.
+
 - CSS and UI motion skills: optional overshoot and small directional movement with CSS `linear()`. The motion tokens provide curves and a fallback. The skills add reduced-motion, reversal, and clipping checks.
 
 - WordPress release checks. Review the code, deploy the reviewed package to a test site, and run the full test set. The WordPress skill adds cases for permissions, uploads, failed and repeated requests, and data recovery.

@@ -34,6 +34,7 @@ A framework skill can add helpers, such as the WordPress Playwright utilities in
 2. Test a local or disposable site. Run tests that change data on production only with the owner's written approval.
    After a release, read-only smoke tests on production are normal. They check that the site loads and that a user can log in.
 3. Use test accounts for each role, and synthetic data. Never use real customer data.
+   For an interface permission case, test the action with an allowed account and check the specified control state with a denied account.
 4. Put the QA case ID at the start of each automated test name: `JAMES-001-Q03: export shows only own records`.
 5. Mark each QA case that a test covers as Automated, with the test file and the test name.
 6. A test must check a result. A test that only opens a page proves nothing.

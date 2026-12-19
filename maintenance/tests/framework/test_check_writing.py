@@ -81,6 +81,14 @@ class CheckWritingTest(unittest.TestCase):
         _, output = self.run_check(VAGUE)
         self.assertIn('vague word "may"', output)
 
+    def test_may_in_a_date_is_not_a_vague_word(self) -> None:
+        _, output = self.run_check("# Guide\n\nThe review is on May 28, 2026. Keep the results in May.\n")
+        self.assertNotIn('vague word "May"', output)
+
+    def test_may_as_a_verb_still_warns_at_the_start_of_a_sentence(self) -> None:
+        _, output = self.run_check("# Guide\n\nMay the owner run the check?\n")
+        self.assertIn('vague word "May"', output)
+
     def test_quoted_example_is_not_reported(self) -> None:
         code, output = self.run_check(QUOTED)
         self.assertEqual(code, 0, output)

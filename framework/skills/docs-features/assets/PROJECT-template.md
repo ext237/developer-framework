@@ -16,7 +16,7 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 
 ## Problem
 
-[Who has the problem, what it costs them now, and how we know. No solution words.]
+[Who has the problem and what it costs now. Cite one source fact. If the baseline is unknown, write Not measured.]
 
 ## Users and stakeholders
 
@@ -32,6 +32,7 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 **Target:** [A number, such as "Under 60 seconds".]
 **Method:** [How we measure it, such as "Test with 5 people".]
 **By:** YYYY-MM-DD
+**Verification:** [Optional. Link the case, test plan, or task when this method needs work.]
 
 ## Non-goals
 
@@ -63,9 +64,9 @@ The **Milestone** column is optional. Delete it when the project has no mileston
 
 ## Assumptions
 
-| Assumption | Test | By |
-| --- | --- | --- |
-| [Something we think is true, but did not prove.] | [How we will prove it.] | YYYY-MM-DD |
+| ID | Assumption | Test | By | Verification |
+| --- | --- | --- | --- | --- |
+| PROJ-A01 | [Something we think is true, but did not prove.] | [How we will prove it.] | YYYY-MM-DD | [Case, task, test plan, or evidence.] |
 
 ## Risks
 
@@ -83,6 +84,12 @@ The **Milestone** column is optional. Delete it when the project has no mileston
 **Recommendation:** A, because of the reason.
 **Decision:** Open.
 
+When the owner gives the answer directly, use this form instead:
+
+**PROJ-O02** [closed] [Question the owner answered.]
+**Decision:** [The outcome.]
+**Decided by:** [Owner name]
+
 ## Glossary
 
 | Term | Meaning in this project |
@@ -91,9 +98,13 @@ The **Milestone** column is optional. Delete it when the project has no mileston
 
 ## Sources
 
-| File | Summary | Read on |
-| --- | --- | --- |
-| [docs/intake/2026-12-01-client-email.md] | [The client asks for a searchable directory.] | YYYY-MM-DD |
+| File | Summary | Read on | Authority |
+| --- | --- | --- | --- |
+| [docs/intake/2026-12-01-client-email.md] | [The client asks for a searchable directory.] | YYYY-MM-DD | [Name any superseded section and link its approved replacement.] |
+
+## Data and threat summary
+
+Optional. State shared data categories, actors, and trust boundaries. Record the approved test scope and exclusions. Keep private data out of the spec.
 
 ## Changes
 
