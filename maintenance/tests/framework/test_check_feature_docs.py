@@ -131,6 +131,29 @@ class FeatureDocsTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("0 failures; 0 warnings", output)
 
+    def test_requirement_count_alone_does_not_warn(self) -> None:
+        for count in (20, 21, 25, 26):
+            with self.subTest(count=count):
+                requirements = "\n".join(
+                    f"**{FID}-R{number:02d}** The system must record the changed field."
+                    for number in range(2, count + 1)
+                )
+                self.files[f"{FID}-FEATURE.md"] = SPEC.replace("\n## Changes", f"\n{requirements}\n\n## Changes")
+                coverage = ", ".join(f"{FID}-R{number:02d}" for number in range(1, count + 1))
+                self.files[f"{FID}-QA.md"] = QA.replace(f"**Covers:** {FID}-R01", f"**Covers:** {coverage}")
+                code, output = self.run_check()
+                self.assertEqual(code, 0, output)
+                self.assertIn("0 failures; 0 warnings", output)
+
+    def test_open_item_count_still_warns_in_draft(self) -> None:
+        items = "\n".join(f"**{FID}-O{number:02d}** Which fields are audited?" for number in range(1, 7))
+        self.files[f"{FID}-FEATURE.md"] = SPEC.replace("None.\n\n## Scope", f"{items}\n\n## Scope")
+        for name, text in self.files.items():
+            self.files[name] = text.replace("**Status:** Approved", "**Status:** Draft")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn("6 open items, more than 5", output)
+
     def test_requirement_without_qa_case_fails(self) -> None:
         self.files[f"{FID}-QA.md"] = document("QA", APPROVED, f"**{FID}-Q01** Saves rows.\n**Covers:** {FID}-R09\n")
         code, output = self.run_check()

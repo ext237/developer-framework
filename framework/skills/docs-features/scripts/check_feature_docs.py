@@ -13,7 +13,7 @@ It is a warning while the feature spec is Draft.
 
 In a feature spec, it also checks the sections, the clarity check line, the five requirement forms,
 the sensitivity values in Data, and the links in Related. It warns about
-a requirement with a number and no **Why:** line, the size signals, a new or changed
+a requirement with a number and no **Why:** line, more than 5 open items, a new or changed
 entity with no DESIGN document, and a UX document without each screen state.
 
 Exit codes: 0 = no failures, 1 = failures, 2 = no features folder.
@@ -50,7 +50,7 @@ SPEC_SECTIONS = ("Goal", "Digest and open items", "Scope", "Actors", "Data", "Re
 FORMS = ("The ", "When ", "While ", "If ", "Where ")
 SENSITIVITY = ("Public", "Internal", "Personal", "Secret")
 UX_STATES = ("First use", "Empty", "Loading", "Partial", "Normal", "Error", "No permission")
-LIMITS = {"active requirements": 20, "open items": 5}  # Warn above these numbers.
+OPEN_ITEM_WARNING_LIMIT = 5
 
 
 @dataclass
@@ -253,10 +253,9 @@ def check_req_structure(feature: Feature, report: Report) -> None:
     check_req_data(feature, req, strict, report)
     check_req_related(req, strict, report)
     open_items = [i for i, text in req.items.items() if "-O" in i and "[retired]" not in text and "[closed]" not in text]
-    counts = {"active requirements": len(requirements), "open items": len(open_items)}
-    for name, limit in LIMITS.items():
-        if counts[name] > limit:
-            report.add(False, req.path, f"{counts[name]} {name}, more than {limit}: split the feature, or write the reason in **Changes**")
+    if len(open_items) > OPEN_ITEM_WARNING_LIMIT:
+        report.add(False, req.path, f"{len(open_items)} open items, more than {OPEN_ITEM_WARNING_LIMIT}: "
+                   "split the feature, or write the reason in **Changes**")
 
 
 # Check the sensitivity values and the design trigger in the Data section.

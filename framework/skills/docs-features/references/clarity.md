@@ -22,7 +22,7 @@
 
 | Area | The reader asks |
 | --- | --- |
-| Scope | Is it clear what is in and what is out? |
+| Scope | Is it clear what is in and what is out? Use the [feature boundary guidance](feature-spec.md#feature-boundary). |
 | Actors | Is each role in the table? Does each permission requirement use a role from the table? |
 | Data and states | Does each field have a type, limits, and sensitivity? Is each state in the state table? |
 | Errors | Does each "When" requirement that can fail have its "If ..., then" partner? |

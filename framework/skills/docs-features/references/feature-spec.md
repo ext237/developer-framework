@@ -29,9 +29,18 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 19. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
 20. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
 
-## Size signals
+## Feature boundary
 
-`check_feature_docs.py` warns when a feature spec has more than 20 active requirements or more than 5 open items. A warning does not block approval. Split the feature, or write the reason in **Changes**.
+1. Aim for about 20 active requirements so the feature spec is easy to read.
+2. At about 25 active requirements, review the feature boundary without asking the owner to review the count.
+3. Split the feature when separate workflows or deliverables can each have their own spec and tests. Keep a coherent feature together.
+4. When you split the feature, keep every requirement and its links to goals and tests. Do not remove requirements or combine unrelated requirements to reduce the count.
+5. Ask the owner only when the feature boundary depends on an unresolved product scope decision. Explain the work and the consequences of each option.
+6. Never use the requirement count alone to report a finding or alert the owner. Do not ask for approval or add a **Changes** entry because of the count.
+
+## Open item warning
+
+`check_feature_docs.py` warns when a feature spec has more than 5 open items. A warning does not block approval. Split the feature, or write the reason in **Changes**.
 
 ## Related is not work
 

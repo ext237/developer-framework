@@ -134,7 +134,7 @@ python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
 In a feature spec, it also finds missing sections, wrong sensitivity values, and broken **Related** links. It finds requirements that do not use one of the five forms. It finds a missing clarity check on an Approved feature spec.
-It warns about a requirement with a number and no **Why:**, and about the size signals in [references/feature-spec.md](references/feature-spec.md). It also warns about a new or changed entity with no design document, and a UX document without each screen state.
+It warns about a requirement with a number and no **Why:**, and about more than 5 open items. It also warns about a new or changed entity with no design document, and a UX document without each screen state.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.
 
 ```sh
