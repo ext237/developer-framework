@@ -14,6 +14,7 @@
 **Ready check:** Not done.
 
 Replace `PROJ-000-T01` and the title. Save the copy as `tasks/PROJ-000-T01-short-description.md`. Delete this line.
+Use a full task ID for each dependency. Use "Unknown." when there is no basis for an estimate.
 **Type:** is `feature`, `bugfix`, `refactor`, `spike`, or `migration`. The `docs-tasks` skill's `references/write.md` gives the lines that each type adds. Delete this line.
 
 ## Goal

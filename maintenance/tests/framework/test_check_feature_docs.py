@@ -182,6 +182,7 @@ class FeatureDocsTest(unittest.TestCase):
         # A successful QA case does not remove the need for SEC coverage.
         self.files[f"{FID}-QA.md"] = QA.replace(f"{FID}-R01", f"{FID}-R02")
         del self.files[f"{FID}-SEC.md"]
+        (self.docs / "features" / FOLDER / f"{FID}-SEC.md").unlink()
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("[security] requirement has no SEC case", output)

@@ -13,6 +13,8 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Changed
 
+- Project specs record source authority, verification links, and shared threat facts. The project checker compares direct feature dependencies and goals with the project map.
+
 - Permission checks trace to separate interface and security requirements. QA checks the control and its access text. SEC checks the refusal at the protected operation.
 
 - Feature documentation checks cited source rules before clarity review. The author fixes findings that existing sources answer. Only unresolved product decisions go to the owner.

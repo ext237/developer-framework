@@ -87,7 +87,7 @@ Each feature spec also has a `**Goals:**` line. It lists the project goal or con
 4. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
 5. A case must not cover a requirement that does not exist.
 6. Each feature spec has a `**Goals:**` line with one or more goal or constraint IDs from `PROJECT.md`.
-7. A QA or SEC case can also list quality target IDs, such as `JAMES-N01`, in its `**Covers:**` line.
+7. A QA or SEC case can also list project quality target, goal, or assumption IDs in **Covers** when the case verifies them.
 
 ## When you change a document
 
@@ -144,6 +144,6 @@ python3 -I .agents/skills/docs-features/scripts/check_project_spec.py docs
 
 Run this checker when you change `PROJECT.md`, a feature spec `**Goals:**` line, a `**Covers:**` line, the index, a decision record, or a file in `docs/intake/`.
 It finds missing sections and fields, and `(proposed)` markers and blocking open items in an Approved spec.
-It finds goals with no feature, feature specs with no goal, and dependency loops.
+It finds goals with no feature, feature specs with no goal, and dependency loops. It compares documented dependencies and goals with the project map.
 It finds a feature map, an index, or a decision record that is out of step with the spec, and new intake files.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `docs/project/PROJECT.md`.

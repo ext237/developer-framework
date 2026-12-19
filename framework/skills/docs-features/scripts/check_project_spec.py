@@ -13,7 +13,8 @@ The checks:
 - An Approved spec has no "(proposed)" marker, no blocking open item, and a pre-mortem date.
 - The feature map: ranks, goal and constraint IDs, dependencies, loops, and the same features as the index.
 - Each goal has a feature. Each feature spec has a **Goals:** line. No feature spec is Approved before the spec.
-- Each quality target has a QA or SEC case (warning).
+- A feature spec agrees with the feature map about goals and direct prerequisites (warnings).
+- Each quality target has a QA or SEC case (warning). QA and SEC references to goals and assumptions must exist.
 - The review: a Done feature in the index after the last review (warning).
 - Intake files that are not in Sources (warning).
 - Decision records: an Accepted record has a **Stated in:** link, and that section links back.
@@ -32,6 +33,7 @@ import sys
 
 SECTIONS = ("Summary", "Problem", "Users and stakeholders", "Goals", "Non-goals", "Constraints", "Quality targets",
             "Feature map", "Milestones", "Assumptions", "Risks", "Open items", "Glossary", "Sources", "Changes")
+OPTIONAL_SECTIONS = {"Data and threat summary"}
 NEVER_NONE = ("Summary", "Problem", "Users and stakeholders", "Goals", "Constraints")
 READABLE = ("Summary", "Problem", "Users and stakeholders", "Goals", "Non-goals", "Feature map")
 STATUSES = ("Draft", "Approved", "Done", "Retired")
@@ -42,6 +44,10 @@ SOLUTION_WORDS = ("build", "add", "create", "make", "implement")
 
 PROJECT_ITEM = re.compile(r"^\*\*([A-Z][A-Z0-9]*)-([GCNO])(\d{2,})\*\*(.*)$")
 PROJECT_ID = re.compile(r"\b[A-Z][A-Z0-9]*-[GCNO]\d{2,}\b")
+VERIFICATION_ID = re.compile(r"\b[A-Z][A-Z0-9]*-[AGN]\d{2,}\b")
+ASSUMPTION_ID = re.compile(r"[A-Z][A-Z0-9]*-A\d{2,}")
+RELATED_LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+RELATED_SECTION = re.compile(r"^## Related[ \t]*\n(.*?)(?=^## |\Z)", re.M | re.S)
 FEATURE_ID = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}\b")
 FIELD = re.compile(r"^\*\*([A-Za-z][A-Za-z -]*):\*\*\s*(.*)$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -161,7 +167,7 @@ def check_sections(spec: Spec, report: Report) -> None:
         elif lines == ["None."] and name in NEVER_NONE:
             report.add(True, spec.path, f"section \"{name}\" cannot be \"None.\"")
     for name in spec.sections:
-        if name not in SECTIONS:
+        if name not in SECTIONS and name not in OPTIONAL_SECTIONS:
             report.add(False, spec.path, f"section \"{name}\" is not in the template")
 
 
@@ -208,6 +214,8 @@ def check_tables(spec: Spec, report: Report) -> None:
         if not row.get("Reason"):
             report.add(True, spec.path, f"non-goal \"{row.get('Non-goal', '')[:40]}\" has no reason")
     for row in table_rows(spec, "Assumptions"):
+        if inactive(row.get("ID", "")) or inactive(row.get("Assumption", "")):
+            continue
         if not row.get("Test") or not DATE.match(row.get("By", "").replace("(proposed)", "").strip()):
             report.add(True, spec.path, f"assumption \"{row.get('Assumption', '')[:40]}\" needs a test and a date")
     for row in table_rows(spec, "Risks"):
@@ -356,7 +364,36 @@ def check_index(spec: Spec, features: dict, index: dict, report: Report) -> None
             report.add(False, spec.path, f"{fid} is Done but not on **Done at last review:**: review the spec")
 
 
-# Check the **Goals:** line and the status of each feature spec.
+# Read the direct feature prerequisites from the Related table.
+def related_dependencies(docs: Path, path: Path, text: str) -> set[str] | None:
+    """Return None when the spec does not yet have a Related section."""
+    section = RELATED_SECTION.search(text)
+    if section is None:
+        return None
+    features_root = (docs / "features").resolve()
+    dependencies: set[str] = set()
+    for line in section[1].splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if len(cells) < 2 or cells[1].strip("`") != "Depends on":
+            continue
+        for target in RELATED_LINK.findall(cells[0]):
+            if target.startswith(("#", "http://", "https://", "mailto:", "/")):
+                continue
+            link = (path.parent / target.split("#", 1)[0]).resolve()
+            if not link.is_relative_to(features_root):
+                continue
+            parts = link.relative_to(features_root).parts
+            if not parts:
+                continue
+            feature = re.match(rf"{FEATURE_ID}(?=-|$)", parts[0])
+            if feature and (len(parts) == 1 or parts[1:] == (f"{feature[0]}-FEATURE.md",)):
+                dependencies.add(feature[0])
+    return dependencies
+
+
+# Check the Goals and Related sections of each feature spec against the map.
 def check_reqs(docs: Path, spec: Spec, features: dict, report: Report) -> None:
     """A feature spec cannot be Approved before the spec. A feature spec with no goal is a failure when the feature spec is Approved."""
     active = {item for item, text in spec.items.items() if not inactive(text)}
@@ -376,28 +413,63 @@ def check_reqs(docs: Path, spec: Spec, features: dict, report: Report) -> None:
                 report.add(True, path, f"**Goals:** names {goal}, which is not an active goal or constraint")
             elif fid and fid.group(0) in features and goal not in features[fid.group(0)][1]:
                 report.add(False, path, f"{goal} is not in the Serves column of {fid.group(0)} in the feature map")
+        if fid is None or fid[0] not in features:
+            continue
+        _, serves, depends = features[fid[0]]
+        for goal in sorted(set(serves) - set(goals)):
+            report.add(False, path, f"{goal} is in the Serves column for {fid[0]} but not in **Goals:**")
+        related = related_dependencies(docs, path, text)
+        if related is not None and related != set(depends):
+            in_map = ", ".join(sorted(set(depends) - related)) or "none"
+            in_related = ", ".join(sorted(related - set(depends))) or "none"
+            report.add(False, path, f"feature dependencies differ: only in the map: {in_map}; "
+                       f"only in Related: {in_related}")
 
 
-# Check that each quality target has a QA or SEC case, and that each target in a case exists.
-def check_targets(docs: Path, spec: Spec, report: Report) -> None:
-    """A target for the whole product can have one case that names all the pages."""
-    targets = {item for item, text in spec.items.items() if "-N" in item and not inactive(text)}
-    covered = covered_targets(docs)
-    for target, paths in sorted(covered.items()):
-        if target not in targets:
-            for path in paths:
-                report.add(True, path, f"**Covers:** names {target}, which is not an active quality target")
-    for target in sorted(targets - set(covered)):
+def check_verification(docs: Path, spec: Spec, code: str | None, report: Report) -> None:
+    """Check verification links and preserve the existing QA or SEC requirement for quality targets."""
+    active = {item for item, text in spec.items.items() if not inactive(text)}
+    goals = {item for item in active if spec.section_of[item] == "Goals"}
+    targets = {item for item in active if spec.section_of[item] == "Quality targets"}
+    assumptions: dict[str, str] = {}
+    seen_assumptions: set[str] = set()
+    for row in table_rows(spec, "Assumptions"):
+        if "ID" not in row:
+            continue  # Older assumption tables do not have IDs.
+        label = row["ID"]
+        item = label.removesuffix("[retired]").strip("` ")
+        if not ASSUMPTION_ID.fullmatch(item) or (code and not item.startswith(code + "-")):
+            report.add(False, spec.path, f"assumption needs an ID with the project code: {item or '(empty)'}")
+            continue
+        if item in seen_assumptions:
+            report.add(True, spec.path, f"duplicate assumption ID {item}")
+        seen_assumptions.add(item)
+        if not (inactive(label) or inactive(row.get("Assumption", ""))):
+            assumptions[item] = row.get("Verification", "")
+
+    covered = covered_project_items(docs)
+    valid = goals | targets | assumptions.keys()
+    for item in sorted(covered.keys() - valid):
+        kind = {"G": "goal", "N": "quality target", "A": "assumption"}[item.rsplit("-", 1)[1][0]]
+        for path in covered[item]:
+            report.add(True, path, f"**Covers:** names {item}, which is not an active {kind}")
+    for target in sorted(targets - covered.keys()):
         report.add(False, spec.path, f"no QA or SEC case covers {target}")
+    planned = {item: spec.fields[item]["Verification"] for item in goals if "Verification" in spec.fields[item]}
+    planned.update(assumptions)
+    for item, evidence in sorted(planned.items()):
+        if item not in covered and evidence.strip().lower().rstrip(".") in ("", "none", "pending"):
+            report.add(False, spec.path, f"{item} has no verification reference: name its case, task, plan, or evidence")
 
 
-# Return each quality target ID in a **Covers:** line of a QA or SEC document, and the files that name it.
-def covered_targets(docs: Path) -> dict[str, list[Path]]:
+# Return the goals, quality targets, and assumptions named by QA or SEC cases.
+def covered_project_items(docs: Path) -> dict[str, list[Path]]:
     covered: dict[str, list[Path]] = {}
-    for path in sorted((docs / "features").glob("*/*-QA.md")) + sorted((docs / "features").glob("*/*-SEC.md")):
+    paths = sorted((docs / "features").glob("*/*-QA.md")) + sorted((docs / "features").glob("*/*-SEC.md"))
+    for path in paths:
         lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("**Covers:**")]
-        for target in {found for line in lines for found in PROJECT_ID.findall(line) if "-N" in found}:
-            covered.setdefault(target, []).append(path)
+        for item in {found for line in lines for found in VERIFICATION_ID.findall(line)}:
+            covered.setdefault(item, []).append(path)
     return covered
 
 
@@ -468,7 +540,7 @@ def main() -> int:
     check_milestones(spec, report)
     check_index(spec, features, index, report)
     check_reqs(docs, spec, features, report)
-    check_targets(docs, spec, report)
+    check_verification(docs, spec, code, report)
     check_intake(docs, spec, report)
     check_decisions(docs, report)
     for failure in report.failures:

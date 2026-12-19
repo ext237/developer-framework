@@ -9,10 +9,10 @@ QA tests what each user sees and can do in the interface. SEC tests authorizatio
 
 1. Give each case an ID: `**JAMES-001-S01**`. Put the ID at the start of the line.
 2. Give each case a `**Covers:**` line with the requirement IDs it tests. Cover each `[security]` requirement. Add the quality target IDs from `PROJECT.md`, such as `JAMES-N02`, when the case tests one.
-3. Start the document with the threat summary: the protected data, the actors, and the trust boundaries.
+3. Start with the threat summary. Link the project summary when it exists. State the feature's data, actors, or trust boundaries that differ from the shared facts.
 4. Write each case as a misuse attempt and the expected refusal. For a permission case, call the protected operation with a denied test account. Check the refusal and that no protected output or change occurs. Use the security requirement ID in **Covers**.
 5. State the expected protection exactly: the status code, the message, and what must not change.
-6. Test only systems and accounts you have permission to test. State the permitted scope in the document.
+6. Test only systems and accounts you have permission to test. State the permitted scope or link the approved project scope. State any narrower limits.
 7. Use synthetic data and test accounts. Never use real credentials or customer data.
 8. Record each weakness in **Findings**: the case, the impact, the fix, the defect link, and the status.
 9. Use these finding statuses: Open, Fixed, or Accepted risk. An Accepted risk needs the owner's name and a reason.

@@ -31,7 +31,7 @@
 | Limits | Does each number have a unit and a **Why:**? |
 | Screen text | Is the exact text in the UX document or the feature spec where the wording matters? |
 | Integrations | Does each outside service name what it sends and receives? Does each shared contract name both sides of the handoff? |
-| Terms | Does each term have one meaning, from the `PROJECT.md` glossary? |
+| Terms | Do shared domain terms agree with the glossary? Check named terms in bold or code spans. Skip paths and code identifiers. |
 | Examples | Does an example show a rule that the requirement text does not state? |
 
 ## Reader prompt
@@ -40,5 +40,6 @@
 > List gaps or differences in what the feature must do. Use the areas in `clarity.md`.
 > Cite the current source when it answers a finding. Do not ask the owner to repeat a decision.
 > List each unresolved product decision separately. Do not ask how to build the feature.
-> Compare the **Digest:** and the cited source rules with the requirements. Report differences and omissions.
+> Compare the **Digest:** and cited source rules with the requirements. Report differences and omissions.
+> Check shared terms against the glossary. Check that the feature contributes to each goal it names.
 > When you have no findings, write "No findings."

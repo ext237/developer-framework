@@ -37,6 +37,11 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 4. Give each source rule its own row. List the requirement IDs or write "Not included:" and give the reason. **(script)** warns when a row lacks a source rule or a result.
 5. When the rule belongs to another feature, name that feature. Resolve uncaptured work before you ask for approval.
 
+## Shared terms
+
+1. When two or more features use a domain term, give it one definition in the `PROJECT.md` glossary.
+2. Use the same meaning in each interface and in background work. Get the owner's approval when a definition changes product meaning.
+
 ## Shared contracts
 
 1. Use [the shared contracts register](contracts.md) for entities, outcomes, or state that more than one feature uses.

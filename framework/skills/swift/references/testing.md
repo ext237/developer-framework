@@ -15,5 +15,7 @@ swift build
 swift test
 ```
 
-8. For an app, run `xcodebuild test` with the scheme and a named simulator or device.
-9. Record the Xcode or toolchain version, the platform, the commit, the commands, and the results.
+8. For an app, run `xcodebuild test` with the scheme and the destination. Limit it with `-only-testing:<Target>/<Suite>/<test>`. For packages, use `swift test --filter <name>`.
+9. Compile new acceptance tests before Ready. When a signature is missing, use an editable scaffold that returns an unfinished result or throws an error. The test must fail without crashing the runner.
+10. Use `@Test(arguments:)` for rules over generated inputs or a fully enumerated bounded domain. Include boundary values. Assert the same rule for each input.
+11. Record the Xcode or toolchain version, the platform, the commit, the commands, and the results.

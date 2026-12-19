@@ -9,6 +9,8 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 
 ## Threat summary
 
+Link the project threat summary when it exists. State the differences and any narrower scope for this feature.
+
 **Protected data:** What an attacker wants.
 **Actors:** Who uses the feature, and who must not.
 **Trust boundaries:** Where untrusted input enters.
