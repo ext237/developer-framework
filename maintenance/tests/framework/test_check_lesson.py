@@ -49,10 +49,6 @@ c385478
 +3. Validate each number from a request against its range, before the first use.
 ```
 
-## Size
-
-Same.
-
 ## Reason
 
 The old rule did not say "range", so the agent checked only the type.
@@ -104,9 +100,24 @@ class CheckLessonTests(unittest.TestCase):
         self.assertIn("Reason: the field is missing", output)
 
     def test_placeholder_field_fails(self) -> None:
-        code, output = self.run_check(GOOD.replace("Same.", "[Why the file can carry the new text.]"))
+        code, output = self.run_check(GOOD.replace(
+            'The old rule did not say "range", so the agent checked only the type.',
+            "[Why the patch prevents the problem.]"))
         self.assertEqual(code, 1)
-        self.assertIn("Size", output)
+        self.assertIn("Reason: the field is missing", output)
+
+    def test_old_size_field_is_allowed(self) -> None:
+        code, output = self.run_check(GOOD.replace("## Reason", "## Size\n\nSame.\n\n## Reason"))
+        self.assertEqual(code, 0, output)
+
+    def test_pending_or_empty_patch_fails(self) -> None:
+        before, _, rest = GOOD.partition("## Patch\n\n")
+        _, _, after = rest.partition("## Reason")
+        for patch in ("Pending.", "```diff\n```"):
+            with self.subTest(patch=patch):
+                code, output = self.run_check(before + "## Patch\n\n" + patch + "\n\n## Reason" + after)
+                self.assertEqual(code, 1)
+                self.assertIn("Patch: give a unified diff", output)
 
     def test_bad_key_fails(self) -> None:
         for title in ("Build / Ignored rule / php security", "Coding / Ignored rule / framework/x.md / A",

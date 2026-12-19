@@ -48,7 +48,7 @@ Give one cause for the instructions of that stage. The cause sets the type of ch
 
 ## Key
 
-The key finds the same problem in a later lesson. It has 4 fixed parts:
+The key finds lessons to compare with a new occurrence. It has 4 fixed parts:
 
 ```text
 <stage> / <cause> / <framework file> / <section heading>
@@ -60,10 +60,12 @@ Build / Ignored rule / framework/skills/php/references/security.md / Input
 
 ## Repeats
 
-1. Search the index of `docs/project/lessons.md` for the same key.
-2. When you find one, read that lesson. When it is the same problem, do not write a new entry. Add a line to its **Occurrences**, and set its status to **Repeated**. Compare the two patches, and keep the better one.
-3. When it is a different problem with the same key, write a new entry.
-4. Some new lessons are **Repeated** at once: the cause **Wrong rule**, and each Blocking security finding.
+1. Search the index of `docs/project/lessons.md` for the same key. Read the matching entries and any related entries.
+2. Compare the framework cause and the change that prevents the problem. When both agree, use one lesson. Different inputs, files, or tasks can expose the same problem.
+3. When the cause or the fix differs, write a separate entry. Link related entries. When the match is uncertain, record the evidence and link the possible match. Count it as a repeat only after you confirm the match.
+4. Add one **Occurrences** line for each independent failure. Failures can occur in different files during one run, or during different runs. Count multiple messages from one failure as one occurrence. Keep one occurrence when a later review finds the same failure.
+5. When you confirm a second occurrence, set the status to **Repeated**. Keep **Sent** when the lesson is already upstream. Revise its patch or evaluation case when the new evidence changes the proposed fix or how to verify it.
+6. A lesson with the cause **Wrong rule** or a Blocking security finding is **Repeated** on its first occurrence. Record the actual number of occurrences in all cases.
 
 ## Lesson fields
 
@@ -72,21 +74,27 @@ The framework maintainer has no access to the project. From the lesson alone, a 
 | Field | Content |
 | --- | --- |
 | Title | `Lesson: ` and the key. |
-| What occurred | 2 to 4 sentences. For **Not loaded** and **Ignored rule**, say if the skill loaded, and how you know. |
-| Occurrences | One line for each: the date, and what was different. |
-| Framework version | The `installed.commit` value in `.agents/setup.json`. The installed files can be older than the framework. |
+| What occurred | The expected behavior, the observed behavior, and the framework rule that caused the difference. For **Not loaded** and **Ignored rule**, give the evidence that shows if the skill loaded. |
+| Occurrences | One line per independent failure. Give the date or run, the context, and the result. Keep the source reference in the local register. |
+| Framework version | The `installed.commit` value in `.agents/setup.json`. Give a different version on an occurrence line only when it changed. |
 | Patch | A unified diff with framework repository paths, such as `a/framework/skills/php/references/security.md`. |
-| Size | When the patch adds more text than it removes: why the file can carry the new text. Otherwise "Smaller" or "Same". |
-| Reason | Why the patch prevents the problem. Use the stage and the cause. |
-| Evaluation case | The request to the agent, the project state, and the expected result. |
+| Reason | Why the patch prevents the problem. If the patch adds substantial text, explain why the text is necessary. |
+| Evaluation case | The smallest setup and request that reproduced the failure, the observed result, and the expected result after the fix. |
 
-1. Use general words in each field. No project code, project name, client name, project path, project URL, personal data, or secret.
-2. For a **Specification** lesson, write the project item ID, such as `JAMES-001-R04`, in the **Project item** line of the register. It never goes in the lesson fields.
-3. Never change a framework file in the project. The next setup replaces it. The fix goes to the framework.
+1. Keep a link or reference to the finding, decision, or check on each local occurrence line. Keep a short excerpt when the source can disappear.
+2. Use general words in the report you send. Keep project code, project names, client names, project paths, project URLs, personal data, and secrets out of it.
+3. For a **Specification** lesson, keep the project item ID in the local **Project item** line.
+
+## Draft the patch
+
+1. Load the `asd-ste100` skill before you write the patch. Apply its rules to each instruction you add or revise, including instructions in templates and examples.
+2. Check the new or revised text with the writing checker before you send the lesson. Use the profile that the skill specifies. Review the text for meaning as well.
+3. Never change an installed framework file in the project. Prepare the patch separately. The fix goes to the framework.
+4. When the evidence cannot support a patch, mark **Patch** as pending in the local register. Keep the evidence. Complete the patch when new evidence gives the missing information.
 
 ## Send a lesson
 
-Send each **Repeated** lesson, when the **Framework lessons** line in `AGENTS.md` says that agents send them. Never send a lesson with the cause **No change needed**, or a lesson with an empty field.
+When the **Framework lessons** line in `AGENTS.md` permits sending, send each complete **Repeated** lesson. Report new occurrences of **Sent** lessons in their open issues. Follow the separate procedure for security lessons. Never send a lesson with the cause **No change needed**, a pending patch, or a missing field.
 
 1. The framework repository is the `source` value in the `metadata` of an installed `SKILL.md`. Never use the project repository or the project's defect tracker.
 2. Write the lesson fields to `.agents/lessons-outbox/<lesson ID>.md`. Put the title on the first line, as `# Lesson: <key>`.
@@ -105,7 +113,7 @@ Send each **Repeated** lesson, when the **Framework lessons** line in `AGENTS.md
     gh issue list --repo <owner/repo> --state open --search "in:title \"Lesson: <key>\""
     ```
 
-6. When an open issue has the same problem, add the occurrence as a comment. Say if the new occurrence agrees with the patch, or give a better patch: `gh issue comment <number> --repo <owner/repo> --body-file <file>`.
+6. Compare the cause and the fix in matching issues. When an open issue has the same problem, read its comments. Post only evidence from the checked report that the issue does not have. Include the changed patch or evaluation case when the new evidence changes it. Use `gh issue comment <number> --repo <owner/repo> --body-file <file>`.
 7. Otherwise, create the issue: `gh issue create --repo <owner/repo> --title "Lesson: <key>" --body-file <file>`.
 8. When `gh` gives an error, keep the file in the outbox. Tell the owner why the lesson was not sent.
 9. When the lesson is sent, delete the outbox file. Set the status to **Sent**, and write the link in the register.
@@ -122,7 +130,7 @@ A security lesson comes from a finding in the Security area. A lesson for the `s
     gh api repos/<owner>/<repo>/security-advisories/reports -f summary="Lesson: <key>" -F description=@<file>
     ```
 
-4. You cannot see other private reports, so do not search for a duplicate. The framework owner merges them.
+4. When the lesson is already **Sent**, keep later occurrences in the local register. The public comment procedure does not apply. The framework owner merges duplicate private reports.
 5. When the API gives an error, keep the file in the outbox, and tell the owner.
 
 ## Register statuses
@@ -130,5 +138,5 @@ A security lesson comes from a finding in the Security area. A lesson for the `s
 | Status | Meaning |
 | --- | --- |
 | **Logged** | The lesson occurred one time. |
-| **Repeated** | The same problem occurred again, or a rule in "Repeats" step 4 applies. |
-| **Sent** | The lesson is in the framework repository. Write the link. The framework issue records the decision. The project does not follow it. |
+| **Repeated** | The same problem occurred again, or a first occurrence qualified under "Repeats". |
+| **Sent** | The lesson is in the framework repository. Keep its link and continue to record occurrences. |

@@ -17,10 +17,10 @@ A project agent sends a lesson without a person. A person in a project cannot se
 
 Do these steps for each new lesson. Then list the lessons for the owner, with a recommendation for each.
 
-1. **Duplicates:** search the open lessons for the same key. When two lessons have the same problem, close the newer issue as a duplicate. Add a comment with the link to the older issue.
-2. **Fields:** check that each field in the lesson is present. When a field is missing, recommend that the owner closes the lesson. The project agent does not read the comments.
+1. **Duplicates:** search the open lessons for the same key. Compare the framework causes and fixes. When both agree, add any distinct evidence to the older issue. Link the older issue and close the newer one as a duplicate. Keep separate issues when the causes or fixes differ.
+2. **Fields:** check the required fields in the project rules. Confirm that new or revised instructions follow ASD-STE100. When a required field is missing, recommend that the owner closes the lesson. The project agent does not read the comments.
 3. **Still occurs:** compare the **Framework version** with `main`. Read the target section in `main`. When a later change fixed the problem, close the issue, and name the commit.
-4. **Occurrences:** a lesson needs 2 occurrences, or the cause **Wrong rule**, or a Blocking security finding. When it has fewer, recommend that it waits for a second occurrence.
+4. **Occurrences:** count independent failures in the issue and its comments. Count failures across files, runs, or projects. A lesson needs 2 occurrences unless the cause is **Wrong rule** or the finding is Blocking and in Security. When it has fewer, recommend that it waits for a second occurrence.
 5. **Controls:** when the patch weakens a control, say so. The owner must approve it in writing.
 
 The owner decides each lesson: work on it now, later, or close it with the reason.
@@ -29,7 +29,7 @@ The owner decides each lesson: work on it now, later, or close it with the reaso
 
 1. Make a branch with the name `lesson-<issue number>`.
 2. Apply the patch: `git apply`. When it does not apply, because the file changed after the framework version, make the same change by hand.
-3. A different change is correct when it is better and of the same type. The cause sets the type. Example: for **Ignored rule**, a check is better than a second copy of a rule. Say why in the pull request.
+3. A different change is correct when it is better and of the same type. The cause sets the type. Example: for **Ignored rule**, a check is better than a second copy of a rule. Say why in the pull request. Apply ASD-STE100 to each instruction you add or revise.
 4. Add the **Evaluation case** of the lesson to `evals/cases.json`. Put the target file in `covers`. When the case checks the result of the work, add a `result_check`. See "Evaluation runs" in `README.md`.
 5. Do not read `evals/holdout.json`. The agent that writes a change never reads the held-out cases.
 6. Do the checks in "Check a change" in `README.md`, and the token review in `token-review.md`.

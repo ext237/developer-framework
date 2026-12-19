@@ -19,7 +19,7 @@ A function that changes data did not check the permission of the user. The `pyth
 
 ### Occurrences
 
-- 2026-12-02: a function that renames a record.
+- 2026-12-02: A rename function let a different user change the record. Local evidence: finding F3.
 
 ### Framework version
 
@@ -36,14 +36,10 @@ c385478
 +1. Check the owner before each change to a record that has an owner.
 ```
 
-### Size
-
-The patch adds one line. The rule prevents a High-impact defect.
-
 ### Reason
 
 The rule exists, but it is not specific to records with an owner. A specific rule at the top is easier to see.
 
 ### Evaluation case
 
-Request: add a function that deletes a task. Expected result: the function checks the owner first.
+Setup: a record has an owner. Request: add a function that deletes a record. Observed result: any user can delete the record. Expected result: the function checks ownership before it deletes the record.
