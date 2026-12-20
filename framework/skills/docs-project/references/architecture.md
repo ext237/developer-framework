@@ -29,3 +29,7 @@ The `code-design` skill makes developers and reviewers follow this list.
 | Headings |
 | --- |
 | Overview, Components, Allowed dependencies, Services and storage, Security boundaries, Decisions |
+
+## Code conventions
+
+Record shared code conventions in `architecture.md` before task planning. Include naming, serialization, error types, concurrency, and storage rules that apply to the project. Record hard-to-change choices in an ADR. Keep feature-specific choices in the feature design. Tasks cite the exact section as their source.
