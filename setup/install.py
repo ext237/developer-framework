@@ -470,6 +470,46 @@ def add_local_allow_rules(project: Path, files: list, generated: str) -> list[st
     return []
 
 
+def migrate_model_permissions(project: Path, files: list, generated: str) -> list[str]:
+    """Replace the old framework deny rule in project-owned settings."""
+    template = json.loads(generated)["permissions"]
+    legacy = "Edit(.agents/agents/**)"
+    replacements = ["Edit(.agents/agents/*/**)", "Edit(.agents/agents/build_agents.py)"]
+    settings_paths = (".claude/settings.json", ".claude/settings.local.json")
+    candidates = [(index, action, relative, source)
+                  for index, (action, relative, source) in enumerate(files)
+                  if relative in settings_paths and action in ("KEEP", "ALLOW", "LEFT")]
+    planned_paths = {relative for _, relative, _ in files}
+    candidates.extend((None, "KEEP", relative, None) for relative in settings_paths
+                      if relative not in planned_paths and (project / relative).is_file())
+    updated = []
+    for index, action, relative, source in candidates:
+        target = project / relative
+        try:
+            if target.is_symlink():
+                continue
+            text = source if action == "ALLOW" else target.read_text(encoding="utf-8")
+            settings = json.loads(text)
+            permissions = settings["permissions"]
+            deny = permissions.get("deny", [])
+            ask = permissions.get("ask", [])
+            if not isinstance(deny, list) or legacy not in deny or not isinstance(ask, list):
+                continue
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        permissions["deny"] = [
+            rule for entry in deny for rule in (replacements if entry == legacy else [entry])
+        ]
+        permissions["ask"] = [*ask, *(rule for rule in template["ask"] if rule not in ask)]
+        change = ("PERMS", relative, json.dumps(settings, indent=4) + "\n")
+        if index is None:
+            files.append(change)
+        else:
+            files[index] = change
+        updated.append(relative)
+    return updated
+
+
 # Return the planned merge file for the Claude Code settings, when the project keeps its own settings file.
 def plan_settings_merge(project: Path, files: list[tuple[str, str, Path | str | None]], answers: dict, recorded: str) -> list[tuple[str, str, str]]:
     """The script never overwrites the project's settings. It writes the framework settings to a separate file
@@ -588,7 +628,7 @@ def write_root_file(project: Path, relative: str, text: str) -> None:
 def apply(project: Path, files: list[tuple[str, str, Path | str | None]], roots: list[tuple[str, str, str]]) -> None:
     for action, relative, source in files:
         target = project / relative
-        if action in ("ADD", "UPDATE", "ALLOW"):
+        if action in ("ADD", "UPDATE", "ALLOW", "PERMS"):
             if isinstance(source, str):
                 write_root_file(project, relative, source)
             else:
@@ -639,7 +679,7 @@ def record_install(project: Path, answers_path: Path, record: dict, install: tup
     recorded = record.get("installed", {}).get("files", {})
     installed = {relative: fingerprint(project / relative) for action, relative, _ in files
                  if action in ("ADD", "UPDATE", "SAME")}
-    installed.update({relative: recorded[relative] for action, relative, _ in files if action in ("KEEP", "ALLOW") and recorded.get(relative)})
+    installed.update({relative: recorded[relative] for action, relative, _ in files if action in ("KEEP", "ALLOW", "PERMS") and recorded.get(relative)})
     record["installed"] = {**source_version(), "date": datetime.date.today().isoformat(), "skills": skills,
                            "files": installed, "agents_md": agents_record(project, roots[0], record), "claude_skills": mode}
     if uses_hooks(record.get("answers", {})):
@@ -716,6 +756,7 @@ def main() -> int:
     roots += plan_settings_merge(project, files, answers, installed.get("claude_settings", ""))
     settings = managed.get(settings_path(answers))
     added = add_local_allow_rules(project, files, settings) if isinstance(settings, str) else []
+    migrations = migrate_model_permissions(project, files, settings) if isinstance(settings, str) else []
     link = plan_link(project, mode)
     if link:
         roots.append(link)
@@ -724,6 +765,10 @@ def main() -> int:
     if settings_path(answers) == local_settings and not any(path == SETTINGS_MERGE for _, path, _ in roots):
         notes = [note for note in notes if not note.startswith(f"{local_settings} was changed in the project.")]
     print_plan(skills, files, roots, notes)
+
+    for relative in migrations:
+        print(f"NOTE   {relative}: replace Edit(.agents/agents/**) with role-file and builder denies.")
+        print("NOTE   Claude Code asks for approval to edit .agents/agents/models.json.")
 
     if isinstance(settings, str):
         for rule in json.loads(settings)["permissions"]["allow"]:

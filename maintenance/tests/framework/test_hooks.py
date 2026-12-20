@@ -78,6 +78,13 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit(".env.example"), 0)
         self.assertEqual(self.edit("src/app.py"), 0)
 
+    def test_only_the_coordinator_can_edit_model_selection(self) -> None:
+        self.assertEqual(self.edit(".agents/agents/models.json", tool="Edit"), 0)
+        for role in ("developer-t1", "reviewer", "qa"):
+            self.assertEqual(self.edit(".agents/agents/models.json", role), 2)
+        for path in (".agents/agents/developer/AGENT.md", ".agents/agents/build_agents.py"):
+            self.assertEqual(self.edit(path), 2)
+
     def test_local_settings_edits_can_change_only_the_allow_list(self) -> None:
         path = ".claude/settings.local.json"
         original = {"permissions": {"deny": ["Read(.env)"]}, "hooks": {"Stop": []}}

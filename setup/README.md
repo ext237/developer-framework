@@ -105,6 +105,7 @@ Use the same command with a newer copy of this repository. The plan uses these a
 | `UPDATE` | The framework changed the file, and the project did not change the file |
 | `SAME` | The file is the same as the framework copy |
 | `ALLOW` | Setup adds missing rules to the local allow list and keeps all other settings |
+| `PERMS` | Setup replaces the old model-file block with owner approval. It keeps the role files and builder protected |
 | `KEEP` | The project changed the file. The script keeps the project copy. Compare the two copies by hand |
 | `REMOVE` | The answers no longer select the file, and the project did not change the file |
 | `LEFT` | The answers no longer select the file, but the project changed the file. The script does not delete the file |

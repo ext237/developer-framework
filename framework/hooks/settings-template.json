@@ -27,6 +27,10 @@
             "Edit(/tests/**)",
             "Write(/tests/**)"
         ],
+        "ask": [
+            "Edit(/.agents/agents/models.json)",
+            "Write(/.agents/agents/models.json)"
+        ],
         "deny": [
             "Bash(git push *)",
             "Bash(gh pr merge *)",
@@ -56,7 +60,8 @@
             "Edit(.claude/agents/**)",
             "Edit(.codex/agents/**)",
             "Edit(.agents/skills/**)",
-            "Edit(.agents/agents/**)",
+            "Edit(.agents/agents/*/**)",
+            "Edit(.agents/agents/build_agents.py)",
             "Edit(.agents/hooks.json)"
         ]
     },

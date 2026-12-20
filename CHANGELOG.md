@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Let the coordinator edit the model selection with owner approval. Keep role files and their builder protected.
+
 - Require strict SwiftLint on new or changed Swift acceptance tests before Ready. Give test authors examples for descriptive names and optional values.
 
 - Add missing allow rules to existing local settings. Include nested Swift packages and report permission blocks before a retry.

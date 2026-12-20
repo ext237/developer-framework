@@ -15,7 +15,7 @@
     "roles": {
         "all": {
             "deny": ["@framework", "@secrets"],
-            "deny_except": ["@secret_examples"],
+            "deny_except": ["@secret_examples", ".agents/agents/models.json"],
             "deny_reason": "Only the owner changes the framework files, the hook rules, and the secrets files. Tell the owner which change you need, and why."
         },
         "developer": {

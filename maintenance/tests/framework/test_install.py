@@ -409,6 +409,35 @@ class InstallTest(unittest.TestCase):
         for action in ("ADD    .claude", "UPDATE", "REMOVE", "MERGE"):
             self.assertNotIn(action, output)
 
+    def test_update_migrates_legacy_model_deny_in_local_settings(self) -> None:
+        settings = self.project / ".claude/settings.local.json"
+        settings.parent.mkdir()
+        original = {"permissions": {"deny": ["Read(.env)", "Edit(.agents/agents/**)"],
+                                    "ask": ["Bash(git fetch *)"]}, "hooks": {"Stop": []}}
+        settings.write_text(json.dumps(original), encoding="utf-8")
+        shared = settings.with_name("settings.json")
+        shared.write_text(json.dumps(original), encoding="utf-8")
+        answers = good_answers(claude_hooks=True)
+        code, output = self.install(answers, write=False)
+        self.assertEqual(code, 0, output)
+        self.assertIn("PERMS  .claude/settings.local.json", output)
+        self.assertIn("PERMS  .claude/settings.json", output)
+        self.assertEqual(json.loads(settings.read_text()), original)
+        code, output = self.install(answers)
+        self.assertEqual(code, 0, output)
+        updated = json.loads(settings.read_text())
+        self.assertEqual(updated["hooks"], original["hooks"])
+        self.assertEqual(updated["permissions"]["deny"], [
+            "Read(.env)", "Edit(.agents/agents/*/**)", "Edit(.agents/agents/build_agents.py)",
+        ])
+        self.assertEqual(updated["permissions"]["ask"], [
+            "Bash(git fetch *)", "Edit(/.agents/agents/models.json)", "Write(/.agents/agents/models.json)",
+        ])
+        self.assertNotIn("Edit(.agents/agents/**)", json.loads(shared.read_text())["permissions"]["deny"])
+        code, output = self.install(answers, write=False)
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("PERMS ", output)
+
     def test_removed_option_removes_its_skill_folder(self) -> None:
         self.install(good_answers())
         code, output = self.install(good_answers(interfaces=[]))

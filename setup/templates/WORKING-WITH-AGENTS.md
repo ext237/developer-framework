@@ -112,10 +112,10 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 1. Each task file has a **Tier:** from `t0` (simple) to `t4` (highest). The coordinator gives the task to the agent of that tier.
 2. A task for a `[security]` requirement is `t3` or higher. The task checker fails a Ready task that is lower.
 3. `t4` is the most expensive tier. It is only for the code that enforces security, such as a permission check. It is also for high-risk code, such as payments or data deletion. A `[security]` tag alone does not make a task `t4`.
-4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file. Then ask the agent: "Build the agent files again."
+4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file or ask the coordinator to edit it. Approve the edit when Claude Code asks. Then ask the agent: "Build the agent files again."
 5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a feature spec or a task map. In Claude Code, type `/model`.
 6. `runner` in `models.json` chooses the runtime that codes each tier: Claude Code or Codex. Claude Code and Codex have separate usage limits. When one runtime is near its limit, change the runner of a tier to the other runtime.
-7. `t0` can use a free local model, such as Qwen through Ollama. It is off until you set the `t0` command in `models.json`. You approve the install of Ollama and of each model. Until then, `t0` tasks go to the `t1` model.
+7. `t0` can use a free local model, such as Qwen through Ollama. Set the `t0` command in `models.json` or ask the coordinator to set it. You approve the install of Ollama and of each model. Until then, `t0` tasks go to the `t1` model.
 
 ### Audit the token use
 

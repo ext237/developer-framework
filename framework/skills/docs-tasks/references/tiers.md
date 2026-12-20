@@ -12,7 +12,10 @@ Each tier can also set the reasoning effort for each client. An empty effort use
 Do not set the highest efforts, such as `max` or `ultra`, in a tier. They use much more of the usage limits.
 Write the tier in tasks, handoffs, and documents. Never write a model name there.
 
-When a model name changes, the owner edits `models.json`. Then run the agent builder again:
+The owner can edit `models.json` or ask the coordinator to make a specific change.
+Claude Code asks the owner to approve the edit. Role agents do not edit the file.
+When only the `t0` command changes, the next dispatch reads it from `models.json`.
+When a model name or role tier changes, run the agent builder again:
 
 ```sh
 python3 -I .agents/agents/build_agents.py --source .agents/agents --skills .agents/skills --root . --write

@@ -223,6 +223,8 @@ def edit_problem(relative: str, role: str, rules: dict) -> str:
     """Each role can edit the paths in its "allow" list only, when the role has one. The paths in its "deny" list
     are always blocked, except the paths in its "deny_except" list. The "all" entry applies to each role,
     the main session too."""
+    if relative.casefold() == MODELS_FILE and role != "main":
+        return "Only the coordinator changes models.json with the owner's approval."
     groups, roles = rules["paths"], rules["roles"]
     for name in ("all", role):
         entry = roles.get(name, {})
