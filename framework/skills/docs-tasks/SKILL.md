@@ -38,6 +38,7 @@ docs/features/JAMES-004-field-history/
 Write each task map and task file with the `asd-ste100` skill. Load it before you write.
 
 1. Make tasks only from an Approved feature spec that has QA cases. The `docs-features` skill has the rules.
+   Before writing a task map or task file, apply `docs-software-design` and `docs-gui-design`. Each required design must be Approved or Done. Record why a design is not needed. Do not plan tasks while a required design is Draft.
 2. When a requirement needs an owner decision, follow [the scope-gap procedure](references/plan.md#scope-gaps). Keep the affected task Draft.
 3. Read the code before you plan. When no code exists, use [the first task map procedure](references/plan.md#first-task-map).
 4. Write the task map first. A person approves the map before you write the task files.
