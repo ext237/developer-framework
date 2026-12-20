@@ -49,13 +49,28 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 4. Ask a person to approve the map. Record the name and the date on the `**Approved by:**` line.
 5. After approval, write the task files. Use [write.md](write.md).
 
+## Keep the map in step
+
+The map row and the task file header both give **Status**, **Covers**, and **Tier**.
+
+1. Before a task file exists, the approved map row is the source of truth. Copy its **Covers** and **Tier** into the new task file.
+2. After the task file exists, its header is the source of truth for the three fields. Change them only in the task file. Then copy them into the map with the checker:
+
+    ```sh
+    python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root . --sync-map
+    ```
+
+3. The script changes only those cells of the map. It keeps the other columns, the format, and the task order. It never changes a task file, so a Done task stays frozen.
+4. In an Approved map, a different **Covers** is a change of scope. The script reports it and does not change the map. Get the owner's approval. Then change the map, and add a row to its **Changes** table.
+5. The script reports each value that is not correct, and each task with two rows or two files. Fix the source, and run the script again. A second run makes no change.
+
 ## Write the task files in steps
 
 A task file must give exact names and paths. Those names come from the code of the tasks before it.
 
 1. Write the files for the first tasks, 3 or fewer.
 2. When a task is Done, read its code. Then write the next task file.
-3. When the code differs from the map, update the map and the later task files. Record the reason in **Changes**.
+3. When the code differs from the map, update the map and the later task files. Record the reason in **Changes**. Change **Status**, **Covers**, and **Tier** in the task file, and run `--sync-map`.
 4. Do not write all the task files at the start. Files written too early hold guesses, and a developer cannot code from guesses.
 5. Write the acceptance test code with each task file, and commit them together. See "Acceptance tests" in [write.md](write.md).
 

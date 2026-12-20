@@ -130,6 +130,46 @@ class CheckWritingTest(unittest.TestCase):
         code, output = self.run_check(CODE_BLOCK)
         self.assertEqual(code, 0, output)
 
+    def test_agent_profile_allows_30_words(self) -> None:
+        # LONG has 29 words: it fails the controlled profile and passes the agent profile.
+        code, output = self.run_check(LONG, "--profile", "agent")
+        self.assertEqual(code, 0, output)
+        self.assertIn("WRITING CHECK (agent)", output)
+        step = "# Task\n\n1. " + " ".join(["word"] * 30) + ".\n"
+        self.assertEqual(self.run_check(step, "--profile", "agent")[0], 0)
+        self.assertEqual(self.run_check(step, "--profile", "controlled")[0], 1)
+
+    def test_agent_profile_fails_more_than_30_words(self) -> None:
+        code, output = self.run_check("# Task\n\n" + " ".join(["word"] * 31) + ".\n", "--profile", "agent")
+        self.assertEqual(code, 1, output)
+        self.assertIn("31 words (limit 30)", output)
+
+    def test_agent_profile_does_not_count_code_or_tags(self) -> None:
+        line = ("# Task\n\n- `app/Audit/FieldChangeRecorder.php` (new): add `record(Model $model, array $before, User $user): int` "
+                "and return the number of rows that the call inserts for the changed audited columns of the task "
+                "model. [src: JAMES-004-R01, JAMES-004-R02, new] [security]\n")
+        code, output = self.run_check(line, "--profile", "agent")
+        self.assertEqual(code, 0, output)
+        self.assertEqual(self.run_check(line, "--profile", "controlled")[0], 1)
+
+    def test_agent_profile_ends_a_sentence_before_code(self) -> None:
+        text = "# Task\n\n" + " ".join(["word"] * 20) + ". `check_tasks.py` " + " ".join(["word"] * 20) + ".\n"
+        self.assertEqual(self.run_check(text, "--profile", "agent")[0], 0)
+
+    def test_agent_profile_keeps_the_other_checks(self) -> None:
+        code, output = self.run_check(VAGUE, "--profile", "agent")
+        self.assertIn("vague word", output)
+        code, output = self.run_check("# Task\n\nRun the check \u2014 then stop.\n", "--profile", "agent")
+        self.assertEqual(code, 1)
+        self.assertIn("em dash", output)
+        code, output = self.run_check("# Task\n\n### Skipped\n", "--profile", "agent")
+        self.assertEqual(code, 1)
+        self.assertIn("heading level skips", output)
+
+    def test_controlled_profile_still_counts_code_as_one_word(self) -> None:
+        text = "# Guide\n\n" + " ".join(["word"] * 24) + " `a` `b`.\n"
+        self.assertEqual(self.run_check(text)[0], 1)
+
     def test_no_files_is_exit_2(self) -> None:
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(self.root / "missing")],
                                 capture_output=True, text=True, check=False)

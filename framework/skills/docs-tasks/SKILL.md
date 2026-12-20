@@ -35,7 +35,7 @@ docs/features/JAMES-004-field-history/
 
 ## Always apply
 
-Write each task map and task file with the `asd-ste100` skill. Load it before you write.
+Write each task map and task file with the `asd-ste100` skill. Load it before you write. Task files use its `agent` profile.
 
 1. Make tasks only from an Approved feature spec that has QA cases. The `docs-features` skill has the rules.
    Before writing a task map or task file, apply `docs-software-design` and `docs-gui-design`. Each required design must be Approved or Done. Record why a design is not needed. Do not plan tasks while a required design is Draft.
@@ -57,6 +57,8 @@ Write each task map and task file with the `asd-ste100` skill. Load it before yo
 15. Give each task a model tier, `t0` to `t4`. A task that covers a `[security]` requirement is `t3` or `t4`. See [references/tiers.md](references/tiers.md).
     Write the task for the model of its tier. There is no word limit. The ready check on the task's own tier is the measure.
 16. You own the ripple. Your change can affect other files: a task ID, a requirement, the task map, or a status. Update each affected file in the same change. Run the checkers before you hand back the work.
+    Change **Status**, **Covers**, and **Tier** in the task file only. The checker's `--sync-map` option copies them into the task map. See "Keep the map in step" in [references/plan.md](references/plan.md).
+17. A task that covers a `[security]` requirement or has an `S` ID has a `property` test. A `t3` or `t4` task has an **Invariants:** line, and a `property` test for each rule on that line. See "Acceptance tests" in [references/write.md](references/write.md).
 
 ## Read more only when needed
 
@@ -80,6 +82,14 @@ Add this line to the project's `AGENTS.md`:
 
 ## Check the tasks
 
+Run the document check. It runs this checker and the writing check with the `agent` profile on task files:
+
+```sh
+python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <changed files>
+```
+
+To run only the task checker:
+
 ```sh
 python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
 ```
@@ -89,4 +99,5 @@ The checker finds missing sections, tests without values, paths that do not exis
 It also finds a missing or wrong **Tier:**, and a `[security]` task below `t3`.
 It checks the **Type:** lines, the **Controls** lines, the **Run:** line, the test kinds, the **Patterns:** IDs, and the **Done record:**.
 Add `--since <commit>` to fail each task that was Done at that commit and changed after it.
+Add `--sync-map` to copy **Status**, **Covers**, and **Tier** from each task file into its map row before the checks.
 Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.

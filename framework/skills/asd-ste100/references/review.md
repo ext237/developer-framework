@@ -14,7 +14,7 @@ For requirements documents, also apply [requirements.md](requirements.md).
 
 ## Procedure
 
-1. If the document is Markdown, run `scripts/check_writing.py --profile controlled <file>`. Record the result.
+1. If the document is Markdown, run `scripts/check_writing.py --profile controlled <file>`. Record the result. For a task file, an agent handoff, or a hand-back, use `--profile agent`.
 2. If the checker cannot run, apply the same checks by reading. Say so in the report.
 3. Check the text against the core rules in [../SKILL.md](../SKILL.md) and the rules in [rules.md](rules.md).
 4. For requirements, check each requirement against [requirements.md](requirements.md).

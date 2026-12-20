@@ -215,6 +215,20 @@ def test_headers(root: Path) -> list[tuple[str, list[str], list[str] | None]]:
     return tests
 
 
+# Return the document checks of the installed skills, for a project without the docs-repository skill.
+def document_checks(py: str, root: Path, md: list[str]) -> list[tuple[str, list[str] | str]]:
+    items: list[tuple[str, list[str] | str]] = []
+    if has_skill("asd-ste100") and md:
+        items.append(("Writing", [py, "-I", script("asd-ste100", "check_writing.py"), *md]))
+    if has_skill("docs-features") and (root / "docs" / "features").is_dir():
+        items.append(("Feature documents", [py, "-I", script("docs-features", "check_feature_docs.py"), "docs"]))
+    if has_skill("docs-features") and (root / "docs" / "project" / "PROJECT.md").is_file():
+        items.append(("Project spec", [py, "-I", script("docs-features", "check_project_spec.py"), "docs"]))
+    if has_skill("docs-tasks") and (root / "docs" / "features").is_dir():
+        items.append(("Task documents", [py, "-I", script("docs-tasks", "check_tasks.py"), "docs", "--root", "."]))
+    return items
+
+
 # Return the checks that apply: (name, command), or (name, missing program).
 def plan(root: Path, base: str, files: list[str], scan: Path) -> list[tuple[str, list[str] | str]]:
     py = sys.executable
@@ -227,16 +241,12 @@ def plan(root: Path, base: str, files: list[str], scan: Path) -> list[tuple[str,
         items.append(("Diff checks", [py, "-I", script("code-review", "check_diff.py"), "--base", base]))
         if (root / ".agents" / "setup.json").is_file():
             items.append(("Framework folder use", [py, "-I", script("code-review", "check_framework_use.py")]))
+    # The document check runs the repository, feature, project, task, and writing checkers, with a profile for each file.
+    # Without the docs-repository skill, run the checkers of the other installed skills one at a time.
     if has_skill("docs-repository"):
-        items.append(("Repository documents", [py, "-I", script("docs-repository", "check_repo_docs.py"), ".", "--since", base]))
-    if has_skill("asd-ste100") and md:
-        items.append(("Writing", [py, "-I", script("asd-ste100", "check_writing.py"), *md]))
-    if has_skill("docs-features") and (root / "docs" / "features").is_dir():
-        items.append(("Feature documents", [py, "-I", script("docs-features", "check_feature_docs.py"), "docs"]))
-    if has_skill("docs-features") and (root / "docs" / "project" / "PROJECT.md").is_file():
-        items.append(("Project spec", [py, "-I", script("docs-features", "check_project_spec.py"), "docs"]))
-    if has_skill("docs-tasks") and (root / "docs" / "features").is_dir():
-        items.append(("Task documents", [py, "-I", script("docs-tasks", "check_tasks.py"), "docs", "--root", "."]))
+        items.append(("Documents", [py, "-I", script("docs-repository", "check_docs.py"), "--root", ".", "--since", base]))
+    else:
+        items += document_checks(py, root, md)
     if has_skill("python") and pyfiles:
         items.append(("Python structure", [py, "-I", script("python", "check_py_structure.py"), *pyfiles]))
     if has_skill("php") and php:

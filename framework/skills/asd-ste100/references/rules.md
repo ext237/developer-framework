@@ -24,6 +24,7 @@ They are not the full standard and do not include the official dictionary.
 
 1. Procedural sentence: 20 words or fewer.
 2. Descriptive sentence: 25 words or fewer.
+    Task files, agent handoffs, and hand-backs use the agent limit: 30 words or fewer for each sentence. Inline code and machine-readable tags do not count.
 3. One topic per sentence.
 4. Keep the subject near its verb.
 5. Use a vertical list when a sentence has more than three items or conditions.

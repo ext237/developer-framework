@@ -159,25 +159,11 @@
             "command": ["shellcheck", "{files}"]
         },
         {
-            "name": "Feature documents",
-            "skill": "docs-features",
-            "files": ["docs/features/**"],
-            "needs": [".agents/skills/docs-features/scripts/check_feature_docs.py"],
-            "command": ["{python}", "-I", ".agents/skills/docs-features/scripts/check_feature_docs.py", "docs"]
-        },
-        {
-            "name": "Project spec",
-            "skill": "docs-features",
-            "files": ["docs/project/PROJECT.md"],
-            "needs": [".agents/skills/docs-features/scripts/check_project_spec.py"],
-            "command": ["{python}", "-I", ".agents/skills/docs-features/scripts/check_project_spec.py", "docs"]
-        },
-        {
-            "name": "Task files",
-            "skill": "docs-tasks",
-            "files": ["docs/features/**/tasks/**", "docs/features/**/*-TASKS.md"],
-            "needs": [".agents/skills/docs-tasks/scripts/check_tasks.py"],
-            "command": ["{python}", "-I", ".agents/skills/docs-tasks/scripts/check_tasks.py", "docs", "--root", "."]
+            "name": "Documents",
+            "skill": "docs-repository",
+            "files": ["*.md"],
+            "needs": [".agents/skills/docs-repository/scripts/check_docs.py"],
+            "command": ["{python}", "-I", ".agents/skills/docs-repository/scripts/check_docs.py", "--root", ".", "{files}"]
         }
     ]
 }

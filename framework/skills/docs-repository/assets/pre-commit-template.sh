@@ -1,10 +1,10 @@
 #!/bin/sh
-# Git pre-commit hook: warn when staged code changes have no matching document changes,
-# and when project files use the framework folders.
+# Git pre-commit hook: run the document checks on the staged files, warn when staged code changes
+# have no matching document changes, and warn when project files use the framework folders.
 # It does not block a commit. Set REPO_DOCS_STRICT=1 to block when a check finds a problem.
 
 # Where this project keeps the checker, and the documents it needs.
-CHECKER=".agents/skills/docs-repository/scripts/check_repo_docs.py"
+CHECKER=".agents/skills/docs-repository/scripts/check_docs.py"
 EXPECT=""
 
 # Warn when a project file is in, or names a path in, a framework folder. The shipped project does not have them.
@@ -26,11 +26,11 @@ if ! command -v python3 >/dev/null 2>&1 || [ ! -f "$CHECKER" ]; then
     exit 0
 fi
 
-# Check the documents against the staged files.
+# Check the staged documents. --strict counts the repository document warnings as failures.
 if [ -n "$EXPECT" ]; then
-    python3 -I "$CHECKER" . --staged --strict --expect "$EXPECT"
+    python3 -I "$CHECKER" --root . --staged --strict --expect "$EXPECT"
 else
-    python3 -I "$CHECKER" . --staged --strict
+    python3 -I "$CHECKER" --root . --staged --strict
 fi
 status=$?
 

@@ -6,6 +6,7 @@
 """Check task maps and task files for the facts that a developer needs to start coding.
 
 Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices [--task <ID>]] [--since <commit>]
+                      [--sync-map]
 
 For each feature folder in <docs-folder>/features:
 - A task file in tasks/ has a correct name, title, status, and each section.
@@ -28,10 +29,19 @@ For each feature folder in <docs-folder>/features:
 - A task that covers a [security] requirement lists an S ID of the SEC document in **Covers**.
 - **Keep working** paths exist. **Acceptance tests** has a **Run:** line that names this task's tests.
   The test file exists for a Ready task. Each **Kind:** is example, property, browser, or visual.
-  A task with an S ID or a filled Controls line has a property test.
+- A property test is necessary for a task with an S ID in **Covers**, a task that covers a [security]
+  requirement, and a t3 or t4 task whose **Invariants:** line is not "None.". A t3 or t4 task has an
+  **Invariants:** line. A filled Controls line alone does not make a property test necessary.
+- The Covers, Tier, and Status cells of each map row agree with the task file (a warning).
 - A Done task has a **Done record:** line with a date and a commit.
 
 --since <commit> fails each task file that was Done at <commit> and changed after it. A Done task is a frozen record.
+
+--sync-map copies Status, Covers, and Tier from each task file into its task map row, then runs the checks.
+Before a task file exists, the map row is the source of truth. After that, the task file header is.
+The script never changes a task file. It does not change Covers in an Approved or Done map, because that
+is a change of scope: it reports the difference. It reports each conflict and each value that is not
+correct, and does not choose a value. A second run makes no change.
 
 --new-choices lists choices tagged "new" or without a tag. Repeat --task to select the tasks in a batch.
 When the list is empty, the design check needs no model call.
@@ -103,6 +113,7 @@ INTERFACE_FILE = re.compile(
 SENSITIVE = ("Personal", "Secret")
 PATTERN_ID = re.compile(r"[A-Z][A-Z0-9]*-P\d{2,}")
 KINDS = ("example", "property", "browser", "visual")
+INVARIANT_TIERS = ("t3", "t4")  # A task on these tiers states its invariants on an **Invariants:** line.
 KIND_LINE = re.compile(r"Kind:\**\s*`?(\w+)`?")
 MAX_TESTS = 4
 REPEAT_FILES = 3
@@ -325,8 +336,36 @@ def check_tier(task: Task, requirements: dict[str, str], report: Report) -> None
                    f"or t4 for the code that enforces the control")
 
 
+# Return the reason that the task needs a property test, or "" when example tests can be enough.
+# See references/write.md, "Acceptance tests". The reviewer uses the same rule in references/ready.md.
+def property_reason(task: Task, requirements: dict[str, str]) -> str:
+    covers = task.fields.get("Covers", "")
+    if re.search(rf"{FEATURE_ID}-S\d{{2,}}", covers):
+        return "the task has an S ID in **Covers**"
+    if any("[security]" in requirements.get(rid, "") for rid in re.findall(rf"{FEATURE_ID}-R\d{{2,}}", covers)):
+        return "the task covers a [security] requirement"
+    tier = TIER.match(task.fields.get("Tier", "").strip())
+    invariants = task.fields.get("Invariants", "").strip()
+    if tier and tier.group(1) in INVARIANT_TIERS and invariants and not invariants.startswith("None"):
+        return f"the task is {tier.group(1)} and has an **Invariants:** line"
+    return ""
+
+
+# A t3 or t4 task states its invariants, or "None." with a reason. See references/write.md, "Acceptance tests".
+def check_invariants(task: Task, report: Report) -> None:
+    tier = TIER.match(task.fields.get("Tier", "").strip())
+    if task.fields.get("Type", "").strip().rstrip(".") == "spike" or not tier or tier.group(1) not in INVARIANT_TIERS:
+        return
+    value = task.fields.get("Invariants")
+    if value is None:
+        report.add(task.strict, task.path, f"a {tier.group(1)} task needs an **Invariants:** line: each rule about money, "
+                   "counts, permissions, or dates that must always be true, or \"None.\" with a reason")
+    elif value.strip() in ("None", "None."):
+        report.add(task.strict, task.path, "**Invariants:** None. needs a reason")
+
+
 # Check the acceptance tests: the Then values, the Run line, the kinds, and the test file.
-def check_tests(task: Task, root: Path, controls: dict[str, str], report: Report) -> None:
+def check_tests(task: Task, root: Path, requirements: dict[str, str], report: Report) -> None:
     """A value is a code span, a number, or a quoted string. A spike has no acceptance tests."""
     if task.fields.get("Type", "").strip().rstrip(".") == "spike":
         return
@@ -347,10 +386,9 @@ def check_tests(task: Task, root: Path, controls: dict[str, str], report: Report
     for kind in kinds:
         if kind not in KINDS:
             report.add(task.strict, task.path, f"test kind {kind} must be one of {', '.join(KINDS)}")
-    secure = re.search(rf"{FEATURE_ID}-S\d{{2,}}", task.fields.get("Covers", "")) or any(
-        not value.startswith("None") for value in controls.values())
-    if secure and "property" not in kinds:
-        report.add(task.strict, task.path, "the task has an S ID or a Controls fact, so it needs a property test "
+    reason = property_reason(task, requirements)
+    if reason and "property" not in kinds:
+        report.add(task.strict, task.path, f"{reason}, so it needs a property test "
                    "(Kind: property) for its rule that must always be true")
     tests: list[list[tuple[int, str]]] = []
     for number, line in task.sections.get("Acceptance tests", []):
@@ -566,6 +604,143 @@ def check_dependency_cycles(dependencies: dict[str, set[str]], owners: dict[str,
                 remaining.extend(dependencies.get(target, ()))
 
 
+# The fields that the task map repeats from the task file header. See references/plan.md, "Keep the map in step".
+SYNC_FIELDS = ("Covers", "Tier", "Status")
+ITEM_ID = re.compile(rf"{FEATURE_ID}-[RQS]\d{{2,}}")
+CELL_SPLIT = re.compile(r"(?<!\\)\|")
+
+
+@dataclass
+class MapSync:
+    """The result of comparing one task map with its task files."""
+
+    lines: list[str]  # The map lines after the changes, with their line ends.
+    changes: list[tuple[str, str]] = field(default_factory=list)  # (where, what changes) for each changed cell.
+    scope: list[tuple[str, str]] = field(default_factory=list)  # (where, message): a Covers change in an Approved map.
+    problems: list[tuple[bool, str, str]] = field(default_factory=list)  # (failure, where, message).
+
+
+# Return the value that the map cell must hold for one field, or None when the task file value is not correct.
+def header_value(name: str, value: str) -> str | None:
+    if name == "Status":
+        return value if value in STATUSES else None
+    if name == "Tier":
+        match = TIER.match(value)
+        return match.group(1) if match else None
+    ids = ITEM_ID.findall(value)
+    return ", ".join(dict.fromkeys(ids)) if ids else None
+
+
+# Return True when the map cell already holds the value. Spaces, code marks, and the order of IDs do not count.
+def same_value(name: str, cell: str, value: str) -> bool:
+    text = cell.strip().strip("`").strip()
+    if name == "Covers":
+        return set(ITEM_ID.findall(text)) == set(ITEM_ID.findall(value))
+    if name == "Tier":
+        match = TIER.match(text)
+        return bool(match) and match.group(1) == value
+    return text == value
+
+
+# Return the new text of one cell. Keep the spaces around the value, and the code marks around a single value.
+def new_cell(cell: str, value: str) -> str:
+    text = cell.strip()
+    lead = cell[:len(cell) - len(cell.lstrip())] or " "
+    trail = cell[len(cell.rstrip()):] or " "
+    mark = "`" if len(text) > 1 and text.startswith("`") and text.endswith("`") and text.count("`") == 2 else ""
+    return f"{lead}{mark}{value}{mark}{trail}"
+
+
+# Compare the Covers, Tier, and Status cells of each map row with the task file header.
+def plan_map_sync(map_path: Path, task_paths: dict[str, list[Path]], approved: bool) -> MapSync:
+    """The task file wins for Status and Tier. Covers changes only in a Draft map: in an Approved or Done map
+    a different Covers is a change of scope, so it is reported. A row with no task file stays as it is."""
+    lines = map_path.read_text(encoding="utf-8").splitlines(keepends=True)
+    result = MapSync(lines)
+    columns: dict[str, int] = {}
+    rows: dict[str, list[tuple[int, dict[str, int]]]] = defaultdict(list)  # Task ID -> (line index, columns).
+    for index, line in enumerate(lines):
+        if not line.lstrip().startswith("|"):
+            columns = {}
+            continue
+        cells = [cell.strip().strip("`") for cell in CELL_SPLIT.split(line.strip().strip("|"))]
+        if cells[0] == "Task":
+            columns = {name: cells.index(name) for name in SYNC_FIELDS if name in cells}
+            for name in SYNC_FIELDS:
+                if name not in columns:
+                    result.problems.append((False, f"{map_path}:{index + 1}", f"the task table has no {name} column, "
+                                            f"so --sync-map does not copy {name}"))
+        elif TASK_ID.fullmatch(cells[0]) and cells[0] in task_paths:
+            rows[cells[0]].append((index, columns))
+
+    # Change each cell that does not agree with its task file. Report each conflict, and do not choose a value.
+    for tid in sorted(rows):
+        if len(rows[tid]) > 1:
+            result.problems.append((True, map_path, f"{tid} has {len(rows[tid])} rows in the map. Keep one row"))
+            continue
+        if len(task_paths[tid]) > 1:
+            result.problems.append((True, map_path, f"{tid} has {len(task_paths[tid])} task files. Keep one file"))
+            continue
+        index, table = rows[tid][0]
+        task = parse_task(task_paths[tid][0], tid)
+        line = lines[index]
+        parts = CELL_SPLIT.split(line)
+        count = len(parts) - (2 if line.rstrip().endswith("|") else 1)  # The number of cells in the row.
+        where = f"{map_path}:{index + 1}"
+        for name, column in table.items():
+            value = header_value(name, task.fields.get(name, "").strip())
+            if value is None:
+                result.problems.append((task.strict, task.path, f"**{name}:** is missing or not correct, so "
+                                        f"--sync-map cannot copy it to {map_path.name}"))
+                continue
+            if column >= count:
+                result.problems.append((True, where, f"the {tid} row has no {name} cell"))
+                continue
+            cell = parts[column + 1]
+            if same_value(name, cell, value):
+                continue
+            if name == "Covers" and approved:
+                result.scope.append((where, f"{tid} Covers is {cell.strip()} in the map and {value} in the task file. "
+                                     "The map is Approved, so this is a change of scope: get the owner's approval, "
+                                     "then change the map and add a row to its Changes table"))
+                continue
+            parts[column + 1] = new_cell(cell, value)
+            result.changes.append((where, f"{tid} {name} {cell.strip()} -> {value}"))
+        lines[index] = "|".join(parts)
+    return result
+
+
+# Return the task files of one feature folder: task ID -> paths. Two paths for one ID is a conflict.
+def task_files(folder: Path) -> dict[str, list[Path]]:
+    found: dict[str, list[Path]] = defaultdict(list)
+    for path in sorted((folder / "tasks").glob("*.md")) if (folder / "tasks").is_dir() else []:
+        name = TASK_FILE.match(path.name)
+        if name:
+            found[name.group(1)].append(path)
+    return found
+
+
+# Copy Status, Covers, and Tier from the task files into each task map. Write a map only when it changes.
+def sync_maps(features_dir: Path, report: Report) -> list[str]:
+    """Returns one line for each changed cell. Task files never change."""
+    changes: list[str] = []
+    for folder in sorted(p for p in features_dir.iterdir() if p.is_dir()):
+        match = FOLDER.match(folder.name)
+        map_path = folder / f"{match.group(1)}-TASKS.md" if match else None
+        if not map_path or not map_path.is_file():
+            continue
+        approved = bool(re.search(r"^\*\*Status:\*\*\s*(Approved|Done)", map_path.read_text(encoding="utf-8"), re.M))
+        planned = plan_map_sync(map_path, task_files(folder), approved)
+        for failed, where, message in planned.problems:
+            report.add(failed, where, message)
+        for where, message in planned.scope:
+            report.add(True, where, message)
+        if planned.changes:
+            map_path.write_text("".join(planned.lines), encoding="utf-8")
+            changes += [f"{where}: {message}" for where, message in planned.changes]
+    return changes
+
+
 def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path,
                   map_ids: set[str], project_ids: set[str]) -> list[Task]:
     """Returns the tasks of the feature, for the repeated-text check."""
@@ -601,12 +776,20 @@ def check_feature(folder: Path, fid: str, root: Path, report: Report, docs: Path
         check_header(task, report)
         check_links(task, requirements, cases, project_ids, report)
         check_tier(task, requirements, report)
-        controls = read_controls(task)
-        check_controls(task, controls, sensitive, patterns, report)
-        check_tests(task, root, controls, report)
+        check_invariants(task, report)
+        check_controls(task, read_controls(task), sensitive, patterns, report)
+        check_tests(task, root, requirements, report)
         check_paths(task, root, report)
         check_sources(task, requirements, cases, project_ids, root, docs, report)
         check_vague(task, report)
+
+    # The map repeats Status, Covers, and Tier from each task file. Warn when they do not agree.
+    planned = plan_map_sync(map_path, task_files(folder), map_approved)
+    for where, message in planned.changes:
+        report.add(False, where, f"the map does not agree with the task file: {message}. "
+                   "Run check_tasks.py with --sync-map")
+    for where, message in planned.scope:
+        report.add(False, where, message)
 
     # Each requirement that is not retired is covered by the map.
     for rid, text in requirements.items():
@@ -641,6 +824,8 @@ def main() -> int:
     parser.add_argument("--new-choices", action="store_true", help="list each design choice tagged new")
     parser.add_argument("--task", action="append", default=[], help="limit new choices to this task ID")
     parser.add_argument("--since", help="fail each task file that was Done at this commit and changed after it")
+    parser.add_argument("--sync-map", action="store_true",
+                        help="copy Status, Covers, and Tier from each task file into its task map row, then check")
     args = parser.parse_args()
     features_dir = Path(args.docs) / "features"
     if not features_dir.is_dir():
@@ -648,6 +833,14 @@ def main() -> int:
         return 2
 
     report = Report()
+    if args.sync_map:
+        sync_report = Report()
+        changes = sync_maps(features_dir, sync_report)
+        for change in changes:
+            print(f"SYNC {change}")
+        print(f"SYNC: {len(changes)} map cells changed; {len(sync_report.failures)} conflicts.")
+        report.failures += sync_report.failures
+        report.warnings += sync_report.warnings
     tasks: list[Task] = []
     maps: dict[Path, tuple[str, set[str]]] = {}
     dependencies: dict[str, set[str]] = {}
@@ -676,6 +869,7 @@ def main() -> int:
     if args.since:
         check_frozen(args.since, Path(args.root), report)
 
+    report.warnings = [warning for warning in report.warnings if warning not in report.failures]
     for failure in report.failures:
         print(f"FAIL {failure}", file=sys.stderr)
     for warning in report.warnings:

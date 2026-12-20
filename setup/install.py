@@ -321,7 +321,7 @@ def gitignore_text(current: str, block: str) -> str:
 # Return the pre-commit hook text, with the checker path for the first runtime.
 def hook_text(answers: dict) -> str:
     source = (SKILLS / "docs-repository" / "assets" / "pre-commit-template.sh").read_text(encoding="utf-8")
-    checker = f"{SKILL_HOME}/docs-repository/scripts/check_repo_docs.py"
+    checker = f"{SKILL_HOME}/docs-repository/scripts/check_docs.py"
     return re.sub(r'^CHECKER=".*"$', f'CHECKER="{checker}"', source, flags=re.M)
 
 

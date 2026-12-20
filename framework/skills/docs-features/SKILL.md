@@ -130,6 +130,14 @@ Add this line to the project's `AGENTS.md`:
 
 ## Check the documents
 
+Run the document check. It runs the feature, project, task, and writing checkers that apply:
+
+```sh
+python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <changed files>
+```
+
+To run one checker:
+
 ```sh
 python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 ```

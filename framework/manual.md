@@ -47,7 +47,7 @@ PRE-PUSH PASS: each check passed, in 3.2 seconds.
 ```
 
 ```text
-PRE-PUSH BLOCKED: 1 check(s) failed: Writing.
+PRE-PUSH BLOCKED: 1 check(s) failed: Documents.
 Fix each failure. Then push again.
 ```
 
@@ -66,15 +66,17 @@ The Git pre-push hook starts `merge_checks.py`, and `merge_checks.py` starts the
 | `merge_checks.py` | `definition-of-done` | Nothing itself. It runs each check that applies to the change, and gives one result |
 | `check_diff.py` | `code-review` | Mechanical problems in the new lines, such as a debug statement or a secret. The table in "The check IDs" lists them |
 | `check_framework_use.py` | `code-review` | Project files that use the framework folders. The product that you ship does not have those folders, so the product would break |
+| `check_docs.py` | `docs-repository` | Nothing itself. It runs each document checker below that applies, with the writing profile for each file, and gives one result. Also at each stop, and before each commit |
 | `check_repo_docs.py` | `docs-repository` | A missing document, a broken link, or code that changed with no changelog line |
 | `check_writing.py` | `asd-ste100` | Long sentences and vague words in documents |
-| `check_feature_docs.py` | `docs-features` | Feature specs with missing sections, and requirements with no test. Also at each stop |
-| `check_project_spec.py` | `docs-features` | Gaps in `PROJECT.md`, such as a goal with no feature. Also at each stop |
-| `check_tasks.py` | `docs-tasks` | Tasks that do not have the facts that a developer needs, such as exact values. Also at each stop |
+| `check_feature_docs.py` | `docs-features` | Feature specs with missing sections, and requirements with no test |
+| `check_project_spec.py` | `docs-features` | Gaps in `PROJECT.md`, such as a goal with no feature |
+| `check_tasks.py` | `docs-tasks` | Tasks that do not have the facts that a developer needs, such as exact values. With `--sync-map`, it copies **Status**, **Covers**, and **Tier** from each task file into the task map |
 | `check_py_structure.py` | `python` | Python functions that are too large or too complex. Also at each stop |
 | `check_php_structure.php` | `php` | PHP functions that are too large or too complex. Also at each stop |
 
-When you selected the pre-commit hook, `check_repo_docs.py` and `check_framework_use.py` also run before each commit. There they only warn.
+When you selected the pre-commit hook, `check_docs.py` and `check_framework_use.py` also run before each commit. There they only warn.
+`merge_checks.py` runs `check_docs.py` when the `docs-repository` skill is installed. Without that skill, it runs the other document checkers one at a time.
 
 ### Scripts that an agent starts
 
@@ -159,6 +161,7 @@ The writing check reads your Markdown files before each push. It uses the `asd-s
 | --- | --- |
 | A sentence in a list item | Fails at more than 20 words |
 | Other sentences | Fail at more than 25 words |
+| A sentence in a task file or an agent hand-back | Fails at more than 30 words. Inline code and tags such as `[src: JAMES-004-R01]` are not counted |
 | Text in double quotes | Not counted. Quoted text is exact text, such as a message or a label, and you cannot change it |
 | Code, in backquotes or in a code block | Not read |
 | Indented text under a list item | Read as prose |
