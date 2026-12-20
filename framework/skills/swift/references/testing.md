@@ -19,3 +19,6 @@ swift test
 9. Compile new acceptance tests before Ready. When a signature is missing, use an editable scaffold that returns an unfinished result or throws an error. The test must fail without crashing the runner.
 10. Use `@Test(arguments:)` for rules over generated inputs or a fully enumerated bounded domain. Include boundary values. Assert the same rule for each input.
 11. Record the Xcode or toolchain version, the platform, the commit, the commands, and the results.
+12. Use descriptive names in tests. Use `profileName` or `zeroValue` in place of single-letter names.
+13. Never use `try!`, `as!`, or force unwraps in tests. Use `try #require(value)` in Swift Testing and `try XCTUnwrap(value)` in XCTest.
+14. Before Ready, run `swiftlint lint --strict <test-file>` on each new or changed Swift acceptance test. Run it from the directory with the project's SwiftLint config. Fix each failure before handoff.

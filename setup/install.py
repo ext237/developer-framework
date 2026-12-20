@@ -188,7 +188,8 @@ def settings_text(answers: dict, project: Path | None = None) -> str:
     if "swift" in languages or "swiftui" in answers.get("frameworks", []) or "apple-app" in answers.get("interfaces", []):
         allow += [f"Bash({command})" for command in (
             "swift --version", "swift build", "swift build *", "swift test", "swift test *",
-            "swift format lint *", "swiftlint lint", "xcodebuild -list", "xcodebuild build", "xcodebuild test",
+            "swift format lint *", "swiftlint lint", "swiftlint lint --strict *",
+            "xcodebuild -list", "xcodebuild build", "xcodebuild test",
         )]
         paths += ["/Package.swift", "/Sources/**", "/Tests/**"]
         if project is not None:

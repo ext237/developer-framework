@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Require strict SwiftLint on new or changed Swift acceptance tests before Ready. Give test authors examples for descriptive names and optional values.
+
 - Add missing allow rules to existing local settings. Include nested Swift packages and report permission blocks before a retry.
 
 - Add routine Claude Code permissions by project stack. Preflight warns when project settings have no allow rules. The guard permits changes to the local allow list with owner approval.
