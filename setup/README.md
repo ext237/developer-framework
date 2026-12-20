@@ -3,6 +3,8 @@
 This folder installs the framework into a project, and updates an earlier install.
 Setup never copies this folder into a project. The person or the agent that does the setup runs the install script from a copy of this repository.
 
+Setup copies `docs-software-design` and `docs-gui-design` as core skills for every project.
+
 ## Contents
 
 | File | Purpose |
