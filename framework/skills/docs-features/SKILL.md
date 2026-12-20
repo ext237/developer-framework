@@ -49,7 +49,7 @@ docs/
 | feature spec | R | `JAMES-001-R03` | Yes |
 | QA | Q | `JAMES-001-Q07` | Yes, before the feature spec status is Approved |
 | SEC | S | `JAMES-001-S02` | Yes, when a requirement has the `[security]` tag |
-| UX | U | `JAMES-001-U01` | No |
+| UX | U | `JAMES-001-U01` | When required by `docs-gui-design` |
 | TASKS | T | `JAMES-001-T02` | Yes, before development starts. The `docs-tasks` skill has the rules. |
 | DESIGN | None | | Only when a trigger in [references/design.md](references/design.md) applies |
 | DEFECTS | D | `JAMES-001-D01` | When a defect is found during development. The `defects` skill has the rules. |
@@ -94,6 +94,8 @@ Each feature spec also has a `**Goals:**` line. It lists the project goal or con
 You own the ripple. Your change can affect other files: an ID, a requirement, a goal, a feature, or a status. Update each affected file in the same change. Run the checkers before you hand back the work. A broken link or a missing trace is a failure of your work.
 
 ## Write each document
+
+Apply `docs-software-design` and `docs-gui-design` before task planning. Obtain approval for each required design document.
 
 | Task | Read | Template |
 | --- | --- | --- |
