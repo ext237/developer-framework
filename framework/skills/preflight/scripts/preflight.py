@@ -203,6 +203,28 @@ def check_paths(project: Path, paths: list[str]) -> list[Result]:
     ]
 
 
+def check_claude_permissions(project: Path) -> list[Result]:
+    """Check the project settings for a nonempty allow list."""
+    found = False
+    for name in ("settings.json", "settings.local.json"):
+        path = project / ".claude" / name
+        if not path.is_file():
+            continue
+        found = True
+        try:
+            settings = json.loads(path.read_text(encoding="utf-8"))
+            rules = settings.get("permissions", {}).get("allow", [])
+        except (OSError, ValueError, AttributeError):
+            continue
+        if isinstance(rules, list) and any(isinstance(rule, str) and rule.strip() for rule in rules):
+            return []
+    if not found and not (project / ".claude" / "hooks" / "checks.json").is_file():
+        return []
+    return [Result("workspace", "Claude Code permissions", "WARN",
+                   "No allow rules found. Agents will stop at every prompt. "
+                   "Run framework setup or ask the owner to add permissions.allow rules in Claude Code settings.")]
+
+
 # Print the results as a table that a person can read.
 def print_table(results: list[Result], setup: bool) -> None:
     """Print one line for each result, then the install details for each missing tool."""
@@ -248,6 +270,8 @@ def main() -> int:
     results = check_tools(tools, project, args.setup)
     if not args.setup:
         results += check_git(project, args.branch) + check_names(project) + check_paths(project, args.require_path)
+
+    results += check_claude_permissions(project)
 
     if args.json:
         print(json.dumps([asdict(r) for r in results], indent=4))

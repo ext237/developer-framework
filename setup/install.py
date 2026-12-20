@@ -114,6 +114,12 @@ def check_answers(answers: dict, catalog: dict) -> list[str]:
         problems.append("send_lessons: give true or false")
     if not isinstance(answers.get("notice_issues", False), bool):
         problems.append("notice_issues: give true or false")
+    source_dirs = answers.get("source_dirs", [])
+    if not isinstance(source_dirs, list) or any(
+        not isinstance(folder, str) or not re.fullmatch(r"[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*", folder)
+        for folder in source_dirs
+    ):
+        problems.append("source_dirs: give a list of project-relative folders, such as Sources or app/src")
     known = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
     for key in ("extra_skills", "exclude_skills"):
         unknown = set(answers.get(key, [])) - known
@@ -173,11 +179,34 @@ def source_files(folder: Path) -> dict[str, Path]:
             if source.is_file() and not any(part in IGNORED for part in source.parts)}
 
 
-# Return each file that the install manages: project path -> source file.
-def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path]:
+# Fill the settings template with the stack and source folders from setup.
+def settings_text(answers: dict) -> str:
+    settings = json.loads((HOOKS / "settings-template.json").read_text(encoding="utf-8"))
+    allow = settings["permissions"]["allow"]
+    languages = set(answers.get("languages", []))
+    paths = [f"/{folder}/**" for folder in answers.get("source_dirs", [])]
+    if "swift" in languages or "swiftui" in answers.get("frameworks", []) or "apple-app" in answers.get("interfaces", []):
+        allow += [f"Bash({command})" for command in (
+            "swift --version", "swift build", "swift test", "swift test --filter *",
+            "swift format lint *", "swiftlint lint", "xcodebuild -list", "xcodebuild build", "xcodebuild test",
+        )]
+        paths += ["/Package.swift", "/Sources/**", "/Tests/**"]
+    if "python" in languages:
+        allow += ["Bash(uv run --no-sync pytest)", "Bash(uv run --no-sync ruff check .)"]
+        paths.append("/pyproject.toml")
+    if languages & {"javascript", "typescript"}:
+        allow += ["Bash(npm run build)", "Bash(npm test)"]
+        paths.append("/package.json")
+    allow += [f"{tool}({path})" for path in paths for tool in ("Edit", "Write")]
+    settings["permissions"]["allow"] = list(dict.fromkeys(allow))
+    return json.dumps(settings, indent=4) + "\n"
+
+
+# Return each managed file by project path, with its source path or generated text.
+def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path | str]:
     """The skills in .agents/skills/, and a copy in .claude/skills/ for the copy mode. Then the agent sources
     with the builder, and the optional root files."""
-    files: dict[str, Path] = {}
+    files: dict[str, Path | str] = {}
     folders = [SKILL_HOME] + ([CLAUDE_SKILLS] if mode == "copy" else [])
     for folder in folders:
         for skill in skills:
@@ -190,7 +219,7 @@ def managed_files(answers: dict, skills: list[str], mode: str) -> dict[str, Path
     if uses_hooks(answers):
         files[HOOK_FOLDER + "hooks.py"] = HOOKS / "hooks.py"
         files[HOOK_FOLDER + "checks.json"] = HOOKS / "checks.json"
-        files[settings_path(answers)] = HOOKS / "settings-template.json"
+        files[settings_path(answers)] = settings_text(answers)
     if answers.get("editorconfig"):
         files[".editorconfig"] = TEMPLATES / "editorconfig"
     return files
@@ -202,7 +231,7 @@ def fingerprint(path: Path) -> str:
 
 
 # Decide what to do with each managed file. An update keeps each file that the project changed.
-def plan_files(project: Path, files: dict[str, Path], recorded: dict[str, str]) -> list[tuple[str, str, Path | None]]:
+def plan_files(project: Path, files: dict[str, Path | str], recorded: dict[str, str]) -> list[tuple[str, str, Path | str | None]]:
     """Returns (action, project path, source) for each file. Actions: ADD, UPDATE, SAME, KEEP, REMOVE, LEFT."""
     plan = []
     for relative, source in files.items():
@@ -210,7 +239,8 @@ def plan_files(project: Path, files: dict[str, Path], recorded: dict[str, str]) 
         if not target.exists():
             plan.append(("ADD", relative, source))
             continue
-        current, new = fingerprint(target), fingerprint(source)
+        current = fingerprint(target)
+        new = text_fingerprint(source) if isinstance(source, str) else fingerprint(source)
         if current == new:
             plan.append(("SAME", relative, source))
         elif recorded.get(relative) == current:
@@ -401,22 +431,20 @@ def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) 
 
 
 # Return the planned merge file for the Claude Code settings, when the project keeps its own settings file.
-def plan_settings_merge(files: list[tuple[str, str, Path | None]], answers: dict, recorded: str) -> list[tuple[str, str, str]]:
+def plan_settings_merge(files: list[tuple[str, str, Path | str | None]], answers: dict, recorded: str) -> list[tuple[str, str, str]]:
     """The script never overwrites the project's settings. It writes the framework settings to a separate file
     for a merge by hand. recorded is the fingerprint of the framework settings at the last install. When the
     framework settings did not change after that install, the plan says SAME and writes nothing."""
     if not uses_hooks(answers):
         return []
     for action, relative, source in files:
-        if relative == settings_path(answers) and action == "KEEP" and source:
-            # The record has the fingerprint of the file bytes. Compare bytes, so that CRLF line ends also match.
-            text = source.read_text(encoding="utf-8")
-            return [("SAME" if fingerprint(source) == recorded else "MERGE", SETTINGS_MERGE, text)]
+        if relative == settings_path(answers) and action == "KEEP" and isinstance(source, str):
+            return [("SAME" if text_fingerprint(source) == recorded else "MERGE", SETTINGS_MERGE, source)]
     return []
 
 
 # Return the notes for the end of the plan: the changed framework files, and a CLAUDE.md that does not import AGENTS.md.
-def plan_notes(project: Path, answers: dict, files: list[tuple[str, str, Path | None]]) -> list[str]:
+def plan_notes(project: Path, answers: dict, files: list[tuple[str, str, Path | str | None]]) -> list[str]:
     """A CLAUDE.md, .claude/CLAUDE.md, or CLAUDE.local.md makes Claude Code skip AGENTS.md, unless one of them imports it.
     The CLAUDE.md that the script installs has the import."""
     notes = [f"{relative} was changed in the project. Compare it with the framework copy by hand."
@@ -501,18 +529,21 @@ def apply_link(target: Path, action: str, link_target: str) -> None:
 def write_root_file(project: Path, relative: str, text: str) -> None:
     target = project / relative
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    target.write_text(text, encoding="utf-8", newline="\n")
     if relative in (".git/hooks/pre-commit", ".git/hooks/pre-push"):
         target.chmod(0o755)
 
 
 # Apply the plan: copy, remove, and write the files.
-def apply(project: Path, files: list[tuple[str, str, Path | None]], roots: list[tuple[str, str, str]]) -> None:
+def apply(project: Path, files: list[tuple[str, str, Path | str | None]], roots: list[tuple[str, str, str]]) -> None:
     for action, relative, source in files:
         target = project / relative
         if action in ("ADD", "UPDATE"):
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, target)
+            if isinstance(source, str):
+                write_root_file(project, relative, source)
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, target)
         elif action == "REMOVE":
             target.unlink()
             remove_empty_folders(target.parent, project)
@@ -537,7 +568,7 @@ def load_answers(project: Path, answers_path: Path) -> tuple[dict, dict] | None:
 
 
 # Print each line of the plan. Give the skill files as one count.
-def print_plan(skills: list[str], files: list[tuple[str, str, Path | None]], roots: list[tuple[str, str, str]], notes: list[str]) -> None:
+def print_plan(skills: list[str], files: list[tuple[str, str, Path | str | None]], roots: list[tuple[str, str, str]], notes: list[str]) -> None:
     print(f"SKILLS {', '.join(skills)}")
     for action, relative, _ in files:
         if action != "SAME" and not (action == "ADD" and "/skills/" in relative):
@@ -562,7 +593,7 @@ def record_install(project: Path, answers_path: Path, record: dict, install: tup
     record["installed"] = {**source_version(), "date": datetime.date.today().isoformat(), "skills": skills,
                            "files": installed, "agents_md": agents_record(project, roots[0], record), "claude_skills": mode}
     if uses_hooks(record.get("answers", {})):
-        record["installed"]["claude_settings"] = fingerprint(HOOKS / "settings-template.json")
+        record["installed"]["claude_settings"] = text_fingerprint(settings_text(record["answers"]))
     answers_path.parent.mkdir(parents=True, exist_ok=True)
     answers_path.write_text(json.dumps(record, indent=4) + "\n", encoding="utf-8")
 
@@ -629,13 +660,19 @@ def main() -> int:
     skills = select_skills(answers, catalog)
     recorded = installed.get("files", {})
     mode = claude_skills_mode(project, answers, recorded)
-    files = plan_files(project, managed_files(answers, skills, mode), recorded)
+    managed = managed_files(answers, skills, mode)
+    files = plan_files(project, managed, recorded)
     roots = plan_root_files(project, answers, installed.get("agents_md", {}))
     roots += plan_settings_merge(files, answers, installed.get("claude_settings", ""))
     link = plan_link(project, mode)
     if link:
         roots.append(link)
     print_plan(skills, files, roots, plan_notes(project, answers, files))
+
+    settings = managed.get(settings_path(answers))
+    if isinstance(settings, str):
+        for rule in json.loads(settings)["permissions"]["allow"]:
+            print(f"ALLOW  {rule}")
 
     # Apply the plan, build the agent files, and record the install.
     if args.write:

@@ -289,6 +289,28 @@ class InstallTest(unittest.TestCase):
         self.assertIn(".claude/hooks/", gitignore)
         self.assertIn(".claude/settings.local.json", gitignore)
 
+    def test_swift_permissions_follow_setup_answers(self) -> None:
+        answers = good_answers(claude_hooks=True, languages=["swift"], source_dirs=["ClerkKit"])
+        code, output = self.install(answers, write=False)
+        self.assertEqual(code, 0, output)
+        self.assertIn("ALLOW  Bash(swift test)", output)
+        self.assertIn("ALLOW  Write(/ClerkKit/**)", output)
+        path = self.project / ".claude" / "settings.local.json"
+        self.assertFalse(path.exists())
+        code, output = self.install(answers)
+        self.assertEqual(code, 0, output)
+        settings = json.loads(path.read_text(encoding="utf-8"))
+        template = json.loads((ROOT / "framework/hooks/settings-template.json").read_text(encoding="utf-8"))
+        self.assertEqual(settings["permissions"]["deny"], template["permissions"]["deny"])
+        self.assertEqual(settings["hooks"], template["hooks"])
+        self.assertIn("Write(/Package.swift)", settings["permissions"]["allow"])
+        self.assertIn("Edit(/Sources/**)", settings["permissions"]["allow"])
+        code, output = self.install(good_answers(claude_hooks=True, languages=["python"]))
+        self.assertEqual(code, 0, output)
+        self.assertIn("UPDATE .claude/settings.local.json", output)
+        settings = json.loads(path.read_text(encoding="utf-8"))
+        self.assertNotIn("Bash(swift test)", settings["permissions"]["allow"])
+
     def test_hooks_go_in_the_shared_settings_when_the_framework_is_in_git(self) -> None:
         code, output = self.install(good_answers(claude_hooks=True, framework_in_git=True))
         self.assertEqual(code, 0, output)

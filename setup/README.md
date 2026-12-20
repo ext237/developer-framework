@@ -51,7 +51,7 @@ Do these steps in this order. Make no change to the project before step 7.
    ```
 
    Exit code 2 means a wrong answer. Each `ANSWER` line names the field. Correct the answer and make the plan again.
-6. Show the plan to the owner: the skill list, and each file line. Get the owner's approval for this plan.
+6. Show the plan to the owner: the skill list, each file line, and each `ALLOW` line. The allow rules use the languages, frameworks, interfaces, and source folders from the interview. Get the owner's approval for this plan.
 7. In a Git project, make a branch for the setup. Then install:
 
    ```
@@ -59,7 +59,7 @@ Do these steps in this order. Make no change to the project before step 7.
    ```
 
 8. When the plan has a `MERGE` line, merge `.agents/AGENTS-framework.md` into the project's `AGENTS.md`. Keep each project rule. Show the merged file to the owner. Then delete `.agents/AGENTS-framework.md`.
-   For a `MERGE` line for `.agents/claude-settings-framework.json`, merge the `permissions` and `hooks` parts into the project's Claude Code settings file. Keep each project rule. When the hooks are already on, the guard blocks this edit: give the merged text to the owner, and the owner edits the file.
+   For a `MERGE` line for `.agents/claude-settings-framework.json`, merge the `permissions` and `hooks` parts into the project's Claude Code settings file. Keep each project rule. With the guard active, the owner applies changes to shared settings and changes outside `permissions.allow` in local settings.
 9. Check the tools. Do the steps in "Tools" below.
 10. For Codex, tell the owner to trust the project folder. Codex does not read `.codex/agents/` in a project that is not trusted. For `codex exec`, add `--trust`.
 11. Verify the install. Make the plan again: each file must be `SAME`, and the plan must have no `ADD`, `UPDATE`, or `REMOVE` line. Start a new agent session in the project, and ask the session to name the skills that it can use.

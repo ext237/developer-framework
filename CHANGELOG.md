@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add routine Claude Code permissions by project stack. Preflight warns when project settings have no allow rules. The guard permits changes to the local allow list with owner approval.
+
 - Record shared code conventions once, compile-check acceptance tests against stubs, and reuse independent readiness readers with safeguards.
 
 - Add core software-design and GUI-design documentation skills. Require approved designs before task planning.

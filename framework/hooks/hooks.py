@@ -328,6 +328,48 @@ def runs_detector_installer(command: str) -> bool:
     return False
 
 
+def settings_without_allow(text: str) -> dict:
+    """Read settings with unique keys and remove only the allow list."""
+    def unique_keys(pairs: list[tuple]) -> dict:
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate settings key")
+            result[key] = value
+        return result
+
+    settings = json.loads(text, object_pairs_hook=unique_keys)
+    if not isinstance(settings, dict) or not isinstance(settings.get("permissions", {}), dict):
+        raise ValueError("Expected a settings object")
+    permissions = settings.get("permissions", {})
+    allow = permissions.pop("allow", [])
+    if not isinstance(allow, list) or any(not isinstance(rule, str) or not rule.strip() for rule in allow):
+        raise ValueError("Expected a list of permission rules")
+    if not permissions:
+        settings.pop("permissions", None)
+    return settings
+
+
+def local_allow_edit(path: Path, tool: str, data: dict) -> bool:
+    """Check the complete result of a Write or a single Edit."""
+    try:
+        before = path.read_text(encoding="utf-8") if path.exists() else "{}"
+        if tool == "Write":
+            after = data["content"]
+        elif tool == "Edit" and data.get("old_string") and path.is_file():
+            old = data["old_string"]
+            if not data.get("replace_all") and before.count(old) != 1:
+                return False
+            after = before.replace(old, data["new_string"])
+        else:
+            return False
+        original = settings_without_allow(before)
+        proposed = settings_without_allow(after)
+        return json.dumps(original, sort_keys=True) == json.dumps(proposed, sort_keys=True)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 # The PreToolUse hook: block a file edit or a command that breaks a rule.
 def guard(event: dict) -> int:
     project, role = project_root(event), event_role(event)
@@ -351,6 +393,8 @@ def guard(event: dict) -> int:
         return block(f"{path} is outside the project folder. Work only in {project}.")
     rules = load_rules(project)
     problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules)
+    if not problem and relative.casefold() == ".claude/settings.local.json" and not local_allow_edit(project / relative, tool, data):
+        problem = "Ask the owner to apply changes outside permissions.allow in local settings."
     if problem:
         return block(f"Blocked: {relative} ({role}). {problem}")
     return 0

@@ -1,7 +1,7 @@
 {
     "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. A 'deny_except' path is not blocked by the 'deny' list of the same entry. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
     "paths": {
-        "framework": [".claude/hooks/**", ".claude/settings.json", ".claude/settings.local.json", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/skills/**", ".agents/agents/**", ".agents/hooks.json"],
+        "framework": [".claude/hooks/**", ".claude/settings.json", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/skills/**", ".agents/agents/**", ".agents/hooks.json"],
         "secrets": [".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa"],
         "secret_examples": [".env.example", ".env.sample", ".env.template", ".env.dist", ".env.*.example"],
         "developer_tests": ["tests/unit/**", "tests/integration/**"],

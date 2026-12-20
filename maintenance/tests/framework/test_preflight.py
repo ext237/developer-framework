@@ -81,6 +81,21 @@ class PreflightTests(unittest.TestCase):
         self.assertTrue(rows["Python"]["status"] == "READY")
         self.assertNotIn("names that differ only in case", rows)
 
+    def test_project_claude_settings_warn_when_allow_rules_are_missing(self) -> None:
+        skills = write_skills(self.root, "recommended")
+        settings = self.project / ".claude"
+        settings.mkdir()
+        (settings / "settings.json").write_text('{"permissions": {"deny": ["Read(.env)"]}}', encoding="utf-8")
+        code, rows = run(self.project, skills)
+        self.assertEqual(code, 0)
+        warning = rows["Claude Code permissions"]
+        self.assertEqual(warning["status"], "WARN")
+        self.assertIn("No allow rules found. Agents will stop at every prompt.", warning["detail"])
+        (settings / "settings.local.json").write_text('{"permissions": {"allow": ["Bash(ls)"]}}', encoding="utf-8")
+        code, rows = run(self.project, skills, "--setup")
+        self.assertEqual(code, 0)
+        self.assertNotIn("Claude Code permissions", rows)
+
     def test_required_path_and_bad_names(self) -> None:
         (self.project / "CON.txt").write_text("x", encoding="utf-8")
         code, rows = run(self.project, write_skills(self.root, "recommended"), "--require-path", "docs/README.md")

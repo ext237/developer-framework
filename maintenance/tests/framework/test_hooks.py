@@ -78,6 +78,23 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit(".env.example"), 0)
         self.assertEqual(self.edit("src/app.py"), 0)
 
+    def test_local_settings_edits_can_change_only_the_allow_list(self) -> None:
+        path = ".claude/settings.local.json"
+        original = {"permissions": {"deny": ["Read(.env)"]}, "hooks": {"Stop": []}}
+        file = self.project / path
+        file.write_text(json.dumps(original), encoding="utf-8")
+        event = {"tool_name": "Edit", "tool_input": {
+            "file_path": path, "old_string": '"deny":', "new_string": '"allow": ["Bash(ls)"], "deny":',
+        }}
+        self.assertEqual(self.hook("guard", event)[0], 0)
+        self.assertEqual(self.hook("guard", {**event, "agent_type": "reviewer"})[0], 2)
+        event["tool_input"].update(old_string='"Stop"', new_string='"PreToolUse"')
+        self.assertEqual(self.hook("guard", event)[0], 2)
+        event = {"tool_name": "Write", "tool_input": {
+            "file_path": path, "content": json.dumps({**original, "permissions": {"allow": ["Bash(ls)"]}}),
+        }}
+        self.assertEqual(self.hook("guard", event)[0], 2)
+
     def test_secrets_patterns_cover_each_env_file_except_the_examples(self) -> None:
         for path in (".env.development", ".env.test", "keys/cert.p12", "id_ecdsa"):
             self.assertEqual(self.edit(path), 2, path)
