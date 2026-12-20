@@ -34,7 +34,7 @@ CR14 and CR15 apply only in a project that setup installed: the project has `.ag
 | CR03 | FAIL | A `TODO`, `FIXME`, or `HACK` without a task, defect, or issue ID | `code-design`, "Formatters and linters" |
 | CR04 | FAIL | A debug statement, such as `debugger` or `var_dump()` | `code-design`, "Formatters and linters" |
 | CR05 | FAIL | An error that is caught and ignored without a comment that says why | `code-design`, "Errors and failures" |
-| CR06 | FAIL | A local path of one computer or one person | `code-design`, "Files and folders" |
+| CR06 | FAIL | A local path of one computer or one person. Test files can use the fixture prefix `/Users/test/` | `code-design`, "Files and folders" |
 | CR07 | FAIL | A focused test, such as `test.only()`. The other tests do not run. | `code-design`, "Tests" |
 | CR08 | CHECK | A skipped test | `code-design`, "Tests" |
 | CR09 | FAIL | A fixed wait in a test, such as `sleep()` | `code-design`, "Tests" |

@@ -100,7 +100,7 @@ class PreflightTests(unittest.TestCase):
         settings = self.project / ".claude"
         settings.mkdir()
         (settings / "settings.local.json").write_text(json.dumps({"permissions": {
-            "allow": ["Bash(swift test *)", "Write(/ClerkKit/Sources/**)"],
+            "allow": ["Bash(swift test *)", "Edit(/ClerkKit/Sources/**)"],
             "deny": ["Bash(git push *)", "Read(.env)"],
         }}), encoding="utf-8")
         command = "Bash(swift test --package-path ClerkKit --filter SomeTests)"

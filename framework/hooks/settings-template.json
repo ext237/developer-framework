@@ -10,6 +10,7 @@
             "Bash(git status --porcelain)",
             "Bash(git diff)",
             "Bash(git diff --stat)",
+            "Bash(git diff --name-only)",
             "Bash(git diff --cached)",
             "Bash(git log)",
             "Bash(git log -5)",
@@ -21,15 +22,15 @@
             "Bash(git commit *)",
             "Bash(python3 -I .agents/skills/preflight/scripts/preflight.py *)",
             "Bash(python3 -I .agents/skills/docs-repository/scripts/check_docs.py *)",
+            "Bash(python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root . --handoff-base *)",
+            "Bash(python3 -I .agents/skills/team-workflow/scripts/check_handback.py *)",
             "Bash(semgrep scan --metrics=off)",
             "Edit(/src/**)",
-            "Write(/src/**)",
-            "Edit(/tests/**)",
-            "Write(/tests/**)"
+            "Edit(/tests/**)"
         ],
         "ask": [
             "Edit(/.agents/agents/models.json)",
-            "Write(/.agents/agents/models.json)"
+            "Edit(/.claude/settings.local.json)"
         ],
         "deny": [
             "Bash(git push *)",

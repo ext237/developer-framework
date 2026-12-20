@@ -224,7 +224,7 @@ def edit_problem(relative: str, role: str, rules: dict) -> str:
     are always blocked, except the paths in its "deny_except" list. The "all" entry applies to each role,
     the main session too."""
     if relative.casefold() == MODELS_FILE and role != "main":
-        return "Only the coordinator changes models.json with the owner's approval."
+        return "Send the requested models.json change to the coordinator for owner approval."
     groups, roles = rules["paths"], rules["roles"]
     for name in ("all", role):
         entry = roles.get(name, {})
@@ -402,8 +402,11 @@ def guard(event: dict) -> int:
         return block(f"{path} is outside the project folder. Work only in {project}.")
     rules = load_rules(project)
     problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules)
-    if not problem and relative.casefold() == ".claude/settings.local.json" and not local_allow_edit(project / relative, tool, data):
-        problem = "Ask the owner to apply changes outside permissions.allow in local settings."
+    if not problem and relative.casefold() == ".claude/settings.local.json":
+        if role != "main":
+            problem = "Send the requested local allow rule to the coordinator for owner approval."
+        elif not local_allow_edit(project / relative, tool, data):
+            problem = "Use setup or ask the owner to apply changes outside permissions.allow in local settings."
     if problem:
         return block(f"Blocked: {relative} ({role}). {problem}")
     return 0

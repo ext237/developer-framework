@@ -51,7 +51,7 @@ Do these steps in this order. Make no change to the project before step 7.
    ```
 
    Exit code 2 means a wrong answer. Each `ANSWER` line names the field. Correct the answer and make the plan again.
-6. Show the plan to the owner: the skill list, each file line, and each `ALLOW` line. The allow rules use the languages, frameworks, interfaces, and source folders from the interview. Get the owner's approval for this plan.
+6. Show the owner the skill list, file actions, and each `ALLOW` and `ASK` rule. The allow rules use the stack and folders from the interview. Get the owner's approval for the plan.
 7. In a Git project, make a branch for the setup. Then install:
 
    ```
@@ -63,6 +63,10 @@ Do these steps in this order. Make no change to the project before step 7.
 9. Check the tools. Do the steps in "Tools" below.
 10. For Codex, tell the owner to trust the project folder. Codex does not read `.codex/agents/` in a project that is not trusted. For `codex exec`, add `--trust`.
 11. Verify the install. Make the plan again: each file must be `SAME`, and the plan must have no `ADD`, `UPDATE`, or `REMOVE` line. Start a new agent session in the project, and ask the session to name the skills that it can use.
+    When Claude Code permissions change, close the old session and start a new session in the project.
+    Give the developer agent a small Ready task in its assigned worktree.
+    Confirm that the agent can read a file, write a source file, and run the task's test without a permission prompt.
+    When a call is blocked, record the call and the exact rule it needs. Do not mark the permission check as passed.
 12. Give the owner a report. Name the installed skills, each `KEEP` or `LEFT` file, and each skipped step. Name each check that did not run.
 13. Tell the owner to read `framework-docs/working-with-agents.md`. The guide tells people how to start the work and what to approve.
 14. Propose the next work. Read the project's own files again: the root `README.md`, the code, and the documents. Do not read the framework files that setup installed: `.agents/`, `.claude/skills/`, `.claude/agents/`, `.codex/agents/`, and `framework-docs/`. Tell the owner what the project has and what is missing. Then ask which work to start. Examples:
@@ -104,7 +108,7 @@ Use the same command with a newer copy of this repository. The plan uses these a
 | `ADD` | A new file |
 | `UPDATE` | The framework changed the file, and the project did not change the file |
 | `SAME` | The file is the same as the framework copy |
-| `ALLOW` | Setup adds missing rules to the local allow list and keeps all other settings |
+| `ALLOW` | Setup adds missing local allow and approval rules. It keeps the other settings |
 | `PERMS` | Setup replaces the old model-file block with owner approval. It keeps the role files and builder protected |
 | `KEEP` | The project changed the file. The script keeps the project copy. Compare the two copies by hand |
 | `REMOVE` | The answers no longer select the file, and the project did not change the file |

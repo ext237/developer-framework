@@ -108,6 +108,13 @@ class CheckDiffTest(unittest.TestCase):
         self.assert_finds("README.md", "Open C:\\Users\\sam\\shop.", "CR06")
         self.assert_clean("README.md", ["Example: /Users/you/projects/shop"])
 
+    def test_synthetic_macos_path_is_allowed_only_in_tests(self) -> None:
+        fixture = 'let folder = "/Users/test/PDFs"'
+        test_path = "ClerkKit/Tests/ClerkStorageTests/SettingsStoreTests.swift"
+        self.assert_clean(test_path, [fixture])
+        self.assert_finds("ClerkKit/Sources/ClerkStorage/SettingsStore.swift", fixture, "CR06")
+        self.assert_finds(test_path, fixture + ' + "/Users/sam/PDFs"', "CR06")
+
     def test_focused_and_skipped_tests(self) -> None:
         self.assert_finds("tests/e2e/login.spec.ts", "test.only('logs in', async () => {", "CR07")
         self.assert_finds("tests/unit/test_app.py", "@pytest.mark.skip", "CR08", "CHECK")

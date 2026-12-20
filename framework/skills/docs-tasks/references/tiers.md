@@ -169,11 +169,15 @@ Exception: the `security-validator` runs in the other runtime from the `security
 ## Run a `t0` task
 
 1. When the `t0` command in `models.json` is empty, give each `t0` task to the runner of `t1`.
-2. When the command is set, run the command in the task's own worktree. Give the handoff text to the command.
+2. When the command is set, run it on the task's branch. Give the handoff text to the command.
+    When only one agent edits files, use the configured project checkout if `git status --porcelain` is empty.
+    If that checkout has changes, use a separate configured worktree. Keep the existing changes.
+    When agents edit files at the same time, give each its own worktree.
+    Before dispatch, check that the selected checkout has the framework files and Claude Code settings.
     Add the text of `.agents/agents/developer/guided.md` to the handoff. The `t0` model gets the guided steps from the handoff.
     For interface code, add the pattern-register line from step 2 of "Choose the runtime of a task" to the handoff.
-3. The `t0` session is not a role agent, so the role limits of the hooks do not apply to it. When Git does not track the framework files, the worktree has no hooks. The usage report reads the session file of the run.
-    After the run, run `git status --porcelain` in the worktree. Each changed file must be in the task's **Changes**.
+3. The `t0` session is not a role agent, so the role limits of the hooks do not apply to it. The usage report reads the session file of the run.
+    After the run, run `git status --porcelain` in the developer's checkout. Each changed file must be in the task's **Changes**.
     Discard each other change, and report it to the owner.
 4. The checks and the `reviewer` agent check `t0` code the same as other code.
 

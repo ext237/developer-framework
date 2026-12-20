@@ -238,7 +238,7 @@ def generated_rule_matches(rule: str, probe: str) -> bool:
         return True
     if rule.startswith("Bash(") and rule.endswith(" *)"):
         return probe.startswith(rule[:-2]) or probe == rule[:-3] + ")"
-    if rule.startswith(("Edit(/", "Write(/")) and rule.endswith("/**)"):
+    if rule.startswith("Edit(/") and rule.endswith("/**)"):
         return probe.startswith(rule[:-3])
     return False
 
@@ -248,8 +248,10 @@ def probe_claude_permissions(project: Path, probes: list[str]) -> list[Result]:
     _, rules = claude_project_rules(project)
     results = []
     for probe in probes:
+        # Claude Code uses Edit path rules for both Edit and Write.
+        call = probe.replace("Write(", "Edit(", 1) if probe.startswith("Write(") else probe
         decision = next((key for key in ("deny", "ask", "allow")
-                         if any(generated_rule_matches(rule, probe) for rule in rules[key])), "")
+                         if any(generated_rule_matches(rule, call) for rule in rules[key])), "")
         detail = {"deny": "Matching deny rule", "ask": "Matching ask rule", "allow": "Matching allow rule"}
         results.append(Result("workspace", probe, "READY" if decision == "allow" else "WARN",
                               detail.get(decision, "No matching setup-style rule. The call may prompt.")))

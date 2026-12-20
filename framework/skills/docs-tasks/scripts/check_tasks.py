@@ -6,7 +6,7 @@
 """Check task maps and task files for the facts that a developer needs to start coding.
 
 Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices [--task <ID>]] [--since <commit>]
-                      [--sync-map]
+                      [--sync-map] [--handoff-base <commit> --task <ID>]
 
 For each feature folder in <docs-folder>/features:
 - A task file in tasks/ has a correct name, title, status, and each section.
@@ -364,13 +364,18 @@ def check_invariants(task: Task, report: Report) -> None:
         report.add(task.strict, task.path, "**Invariants:** None. needs a reason")
 
 
+def acceptance_test_files(task: Task) -> list[str]:
+    return [span for _, text in task.sections.get("Acceptance tests", [])
+            if "Test file:" in text for span in CODE_SPAN.findall(text)]
+
+
 # Check the acceptance tests: the Then values, the Run line, the kinds, and the test file.
 def check_tests(task: Task, root: Path, requirements: dict[str, str], report: Report) -> None:
     """A value is a code span, a number, or a quoted string. A spike has no acceptance tests."""
     if task.fields.get("Type", "").strip().rstrip(".") == "spike":
         return
     lines = task.sections.get("Acceptance tests", [])
-    test_files = [span for _, text in lines if "Test file:" in text for span in CODE_SPAN.findall(text)]
+    test_files = acceptance_test_files(task)
     run = next((text for _, text in lines if text.startswith("**Run:**")), "")
     if not run:
         report.add(task.strict, task.path, "\"## Acceptance tests\" has no **Run:** line with the command for this task's tests")
@@ -565,6 +570,30 @@ def check_frozen(since: str, root: Path, report: Report) -> None:
         if re.search(r"^\*\*Status:\*\*\s*Done", old.stdout, re.M):
             report.add(True, name, "the task was Done and changed later. A Done task is a frozen record: "
                        "write a new task for the change")
+
+
+def check_handoff_base(base: str, selected: list[str], tasks: list[Task], root: Path, report: Report) -> None:
+    """Check that the developer's base commit contains each protected test file."""
+    result = subprocess.run(["git", "rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}"],
+                            cwd=root, capture_output=True, text=True, check=False)
+    if result.returncode:
+        report.add(True, "--handoff-base", f"{base} is not a Git commit")
+        return
+    commit = result.stdout.strip()
+    by_id = {task.tid: task for task in tasks}
+    for task_id in dict.fromkeys(selected):
+        task = by_id.get(task_id)
+        if task is None:
+            report.add(True, "--task", f"unknown task {task_id}")
+            continue
+        if task.status != "Ready":
+            report.add(True, task.path, "the task must be Ready before the developer handoff")
+            continue
+        for name in dict.fromkeys(acceptance_test_files(task)):
+            tree = subprocess.run(["git", "--literal-pathspecs", "ls-tree", "-z", "--full-tree", commit, "--", name],
+                                  cwd=root, capture_output=True, text=True, check=False)
+            if tree.returncode or not tree.stdout.startswith(("100644 blob ", "100755 blob ")):
+                report.add(True, task.path, f"protected test file {name} is missing from handoff base {commit}")
 
 
 # Check one feature's task map and task files.
@@ -822,17 +851,40 @@ def main() -> int:
     parser.add_argument("docs", nargs="?", default="docs")
     parser.add_argument("--root", default=".", help="repository root, for path checks")
     parser.add_argument("--new-choices", action="store_true", help="list each design choice tagged new")
-    parser.add_argument("--task", action="append", default=[], help="limit new choices to this task ID")
+    parser.add_argument("--task", action="append", default=[], help="select a task for --new-choices or --handoff-base")
     parser.add_argument("--since", help="fail each task file that was Done at this commit and changed after it")
+    parser.add_argument("--handoff-base", help="check that the selected Ready task's test files are committed at this base")
     parser.add_argument("--sync-map", action="store_true",
                         help="copy Status, Covers, and Tier from each task file into its task map row, then check")
     args = parser.parse_args()
+    if args.handoff_base and not args.task:
+        parser.error("--handoff-base needs at least one --task")
+    if args.handoff_base and (args.sync_map or args.new_choices or args.since):
+        parser.error("--handoff-base is a separate check")
     features_dir = Path(args.docs) / "features"
     if not features_dir.is_dir():
         print(f"TASKS: no folder {features_dir}", file=sys.stderr)
         return 2
 
     report = Report()
+    if args.handoff_base:
+        paths: dict[str, list[Path]] = defaultdict(list)
+        for folder in sorted(features_dir.iterdir()):
+            if folder.is_dir() and FOLDER.match(folder.name):
+                for task_id, files in task_files(folder).items():
+                    if task_id in args.task:
+                        paths[task_id].extend(files)
+        selected = []
+        for task_id, files in paths.items():
+            if len(files) == 1:
+                selected.append(parse_task(files[0], task_id))
+            else:
+                report.add(True, "--task", f"{task_id} has more than one task file")
+        check_handoff_base(args.handoff_base, args.task, selected, Path(args.root), report)
+        for failure in report.failures:
+            print(f"FAIL {failure}", file=sys.stderr)
+        print(f"HANDOFF BASE: {len(selected)} tasks; {len(report.failures)} failures.")
+        return 1 if report.failures else 0
     if args.sync_map:
         sync_report = Report()
         changes = sync_maps(features_dir, sync_report)

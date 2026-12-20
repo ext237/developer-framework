@@ -94,6 +94,7 @@ class HookTest(unittest.TestCase):
             "file_path": path, "old_string": '"deny":', "new_string": '"allow": ["Bash(ls)"], "deny":',
         }}
         self.assertEqual(self.hook("guard", event)[0], 0)
+        self.assertEqual(self.hook("guard", {**event, "agent_type": "developer-t1"})[0], 2)
         self.assertEqual(self.hook("guard", {**event, "agent_type": "reviewer"})[0], 2)
         old = event["tool_input"].copy()
         edits = [{key: old[key] for key in ("old_string", "new_string")}]

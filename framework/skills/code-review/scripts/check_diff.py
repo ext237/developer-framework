@@ -318,7 +318,8 @@ def check_lines(change: FileChange, results: list[Result], installed: bool) -> N
         place = f"{change.path}:{number}"
         if CONFLICT.match(text):
             results.append(Result("FAIL", "CR01", place, "Merge conflict marker."))
-        if LOCAL_PATH.search(text):
+        if any(match.group() != "/Users/test/" or not is_test_file(change.path)
+               for match in LOCAL_PATH.finditer(text)):
             results.append(Result("FAIL", "CR06", place, "Local path of one computer or one person."))
         if installed and FRAMEWORK_PATH.search(text) and not path_matches(change.path, FRAMEWORK_REFERENCE_ALLOWED):
             results.append(Result("FAIL", "CR14", place, "Path in a framework folder. The shipped project does not have it."))

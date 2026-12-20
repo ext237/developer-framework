@@ -294,7 +294,7 @@ class InstallTest(unittest.TestCase):
         code, output = self.install(answers, write=False)
         self.assertEqual(code, 0, output)
         self.assertIn("ALLOW  Bash(swift test)", output)
-        self.assertIn("ALLOW  Write(/ClerkKit/**)", output)
+        self.assertIn("ALLOW  Edit(/ClerkKit/**)", output)
         path = self.project / ".claude" / "settings.local.json"
         self.assertFalse(path.exists())
         code, output = self.install(answers)
@@ -303,7 +303,8 @@ class InstallTest(unittest.TestCase):
         template = json.loads((ROOT / "framework/hooks/settings-template.json").read_text(encoding="utf-8"))
         self.assertEqual(settings["permissions"]["deny"], template["permissions"]["deny"])
         self.assertEqual(settings["hooks"], template["hooks"])
-        self.assertIn("Write(/Package.swift)", settings["permissions"]["allow"])
+        self.assertIn("Edit(/Package.swift)", settings["permissions"]["allow"])
+        self.assertIn("Bash(swiftlint lint --strict)", settings["permissions"]["allow"])
         self.assertIn("Edit(/Sources/**)", settings["permissions"]["allow"])
         code, output = self.install(good_answers(claude_hooks=True, languages=["python"]))
         self.assertEqual(code, 0, output)
@@ -395,8 +396,11 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         updated = json.loads(settings.read_text())
         allow = updated["permissions"].pop("allow")
-        self.assertIn("Write(/ClerkKit/Sources/**)", allow)
+        ask = updated["permissions"].pop("ask")
+        self.assertIn("Edit(/ClerkKit/Sources/**)", allow)
         self.assertIn("Edit(/ClerkKit/Tests/**)", allow)
+        self.assertIn("Bash(swift format --in-place --recursive ClerkKit/Sources ClerkKit/Tests)", allow)
+        self.assertIn("Edit(/.claude/settings.local.json)", ask)
         self.assertEqual(updated, original)
         code, output = self.install(answers, write=False)
         self.assertEqual(code, 0, output)
@@ -431,7 +435,7 @@ class InstallTest(unittest.TestCase):
             "Read(.env)", "Edit(.agents/agents/*/**)", "Edit(.agents/agents/build_agents.py)",
         ])
         self.assertEqual(updated["permissions"]["ask"], [
-            "Bash(git fetch *)", "Edit(/.agents/agents/models.json)", "Write(/.agents/agents/models.json)",
+            "Bash(git fetch *)", "Edit(/.agents/agents/models.json)", "Edit(/.claude/settings.local.json)",
         ])
         self.assertNotIn("Edit(.agents/agents/**)", json.loads(shared.read_text())["permissions"]["deny"])
         code, output = self.install(answers, write=False)

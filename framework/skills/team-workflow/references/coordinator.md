@@ -9,6 +9,8 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 3. `qa` and `security` write their cases and acceptance tests, before the code.
 4. The coordinator plans the tasks with the `docs-tasks` skill. The task author writes the acceptance test code with each task file, and commits them together. Each task passes the Ready check. Each new batch passes the design check before handoff. See the `docs-tasks` skill's `references/ready.md`.
 5. For each Ready task: `developer` codes. Then the review stage starts. See "Review stage" in `SKILL.md`.
+    Before handoff, run the task checker with `--handoff-base <commit> --task <ID>` against the developer's exact base commit.
+    Stop the handoff if a protected acceptance test is missing from that commit.
     Before you start two tasks at the same time, run `parallel_tasks.py docs/features` from the `docs-tasks` skill. Show the pairs to the owner. The owner chooses to run them at the same time or one at a time.
 6. After the review stage, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect. Write it with the `defects` skill, in the feature's DEFECTS file. Write a security defect in the place on the **Security defects:** line of `AGENTS.md`. Then write a one-line pointer in the DEFECTS file: the defect ID and where the details are. It goes back to the developer in the same way as a review finding.
 7. At Done, add the **Done record:** line to the task: the date, the commit, the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
@@ -16,6 +18,9 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 8. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
 
 ## Permission blocks
+
+When the owner gives a specific change to `models.json` or the local allow list, apply the requested edit.
+Use the normal edit tool. If the tool asks for approval, show the prompt to the owner.
 
 1. Show the owner the blocked action and the exact allow rule in one line.
 2. Ask the owner once for approval.

@@ -188,7 +188,8 @@ def settings_text(answers: dict, project: Path | None = None) -> str:
     if "swift" in languages or "swiftui" in answers.get("frameworks", []) or "apple-app" in answers.get("interfaces", []):
         allow += [f"Bash({command})" for command in (
             "swift --version", "swift build", "swift build *", "swift test", "swift test *",
-            "swift format lint *", "swiftlint lint", "swiftlint lint --strict *",
+            "swift format lint *", "swift format --in-place --recursive Sources Tests",
+            "swiftlint lint", "swiftlint lint --strict", "swiftlint lint --strict *",
             "xcodebuild -list", "xcodebuild build", "xcodebuild test",
         )]
         paths += ["/Package.swift", "/Sources/**", "/Tests/**"]
@@ -197,6 +198,7 @@ def settings_text(answers: dict, project: Path | None = None) -> str:
                 folder = manifest.parent.name
                 if re.fullmatch(r"[A-Za-z0-9_-]+", folder) and manifest.is_file():
                     paths += [f"/{folder}/Package.swift", f"/{folder}/Sources/**", f"/{folder}/Tests/**"]
+                    allow.append(f"Bash(swift format --in-place --recursive {folder}/Sources {folder}/Tests)")
             for app in sorted(project.glob("*/*.xcodeproj")):
                 folder, name = app.parent.name, app.stem
                 if re.fullmatch(r"[A-Za-z0-9_-]+", folder) and re.fullmatch(r"[A-Za-z0-9_-]+", name):
@@ -208,7 +210,7 @@ def settings_text(answers: dict, project: Path | None = None) -> str:
     if languages & {"javascript", "typescript"}:
         allow += ["Bash(npm run build)", "Bash(npm test)"]
         paths.append("/package.json")
-    allow += [f"{tool}({path})" for path in paths for tool in ("Edit", "Write")]
+    allow += [f"Edit({path})" for path in paths]
     settings["permissions"]["allow"] = list(dict.fromkeys(allow))
     return json.dumps(settings, indent=4) + "\n"
 
@@ -442,7 +444,7 @@ def plan_root_files(project: Path, answers: dict, recorded: dict | None = None) 
 
 
 def add_local_allow_rules(project: Path, files: list, generated: str) -> list[str]:
-    """Append missing rules to project-owned local settings and keep their other keys."""
+    """Append setup allow and approval rules to project-owned local settings."""
     relative = ".claude/settings.local.json"
     for index, (action, path, _) in enumerate(files):
         if action != "KEEP" or path != relative:
@@ -460,11 +462,17 @@ def add_local_allow_rules(project: Path, files: list, generated: str) -> list[st
             allow = permissions.setdefault("allow", [])
             if not isinstance(allow, list) or any(not isinstance(rule, str) for rule in allow):
                 return []
+            ask = permissions.setdefault("ask", [])
+            if not isinstance(ask, list):
+                return []
         except (OSError, ValueError):
             return []
-        missing = [rule for rule in json.loads(generated)["permissions"]["allow"] if rule not in allow]
-        if missing:
+        defaults = json.loads(generated)["permissions"]
+        missing = [rule for rule in defaults["allow"] if rule not in allow]
+        missing_ask = [rule for rule in defaults["ask"] if rule not in ask]
+        if missing or missing_ask:
             allow.extend(missing)
+            ask.extend(missing_ask)
             files[index] = ("ALLOW", relative, json.dumps(settings, indent=4) + "\n")
         return missing
     return []
@@ -525,7 +533,9 @@ def plan_settings_merge(project: Path, files: list[tuple[str, str, Path | str | 
                     proposed = json.loads(source)
                     current["permissions"].pop("allow", None)
                     proposed["permissions"].pop("allow", None)
-                    if current == proposed:
+                    current_ask = current["permissions"].pop("ask", [])
+                    proposed["permissions"].pop("ask", None)
+                    if isinstance(current_ask, list) and current == proposed:
                         return []
                 except (OSError, ValueError, KeyError, TypeError, AttributeError):
                     pass
@@ -771,9 +781,12 @@ def main() -> int:
         print("NOTE   Claude Code asks for approval to edit .agents/agents/models.json.")
 
     if isinstance(settings, str):
-        for rule in json.loads(settings)["permissions"]["allow"]:
+        defaults = json.loads(settings)["permissions"]
+        for rule in defaults["allow"]:
             prefix = "ALLOW+" if rule in added else "ALLOW "
             print(f"{prefix} {rule}")
+        for rule in defaults["ask"]:
+            print(f"ASK    {rule}")
 
     # Apply the plan, build the agent files, and record the install.
     if args.write:

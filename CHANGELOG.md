@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Verify Claude Code permission changes in a new session, check protected tests at the developer's base commit, and accept synthetic `/Users/test/` paths in test files.
+
+- Allow the Swift formatter, strict lint, and hand-back check commands in the setup profile. Use `Edit` path rules for both Claude Code edit tools.
+
 - Let the coordinator edit the model selection with owner approval. Keep role files and their builder protected.
 
 - Require strict SwiftLint on new or changed Swift acceptance tests before Ready. Give test authors examples for descriptive names and optional values.

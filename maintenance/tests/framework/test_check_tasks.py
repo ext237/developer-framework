@@ -78,9 +78,9 @@ def make_repo(root: Path, tasks: dict[str, str]) -> None:
 
 
 # Run the checker and return the exit code and all output.
-def run(root: Path) -> tuple[int, str]:
+def run(root: Path, *args: str) -> tuple[int, str]:
     """Run check_tasks.py on the temporary repository."""
-    result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(root / "docs"), "--root", str(root)],
+    result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(root / "docs"), "--root", str(root), *args],
                             capture_output=True, text=True, check=False)
     return result.returncode, result.stdout + result.stderr
 
@@ -97,6 +97,27 @@ class CheckTasksTests(unittest.TestCase):
     def test_rewritten_example_passes(self) -> None:
         code, output = self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})
         self.assertEqual(code, 0, output)
+
+    def test_handoff_base_requires_the_protected_test_in_the_commit(self) -> None:
+        task_id = f"{FID}-T02"
+        test_path = "tests/Feature/Audit/FieldChangeRecorderTest.php"
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            make_repo(root, {f"{task_id}-record-task-changes.md": GOOD_TASK})
+            git = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                   "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+            subprocess.run([*git, "init", "-q"], cwd=root, check=True, capture_output=True)
+            subprocess.run([*git, "add", "--", "docs"], cwd=root, check=True, capture_output=True)
+            subprocess.run([*git, "commit", "-qm", "Add task"], cwd=root, check=True, capture_output=True)
+            subprocess.run([*git, "add", "-f", "--", test_path], cwd=root, check=True, capture_output=True)
+            subprocess.run([*git, "commit", "-qm", "Add protected test"], cwd=root, check=True, capture_output=True)
+            code, output = run(root, "--handoff-base", "HEAD~1", "--task", task_id)
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"protected test file {test_path} is missing from handoff base", output)
+            unrelated = root / "docs" / "features" / FOLDER / "tasks" / f"{FID}-T03-archive.md"
+            unrelated.write_text("# Incomplete task\n", encoding="utf-8")
+            code, output = run(root, "--handoff-base", "HEAD", "--task", task_id)
+            self.assertEqual(code, 0, output)
 
     def test_missing_purpose_line_is_a_warning(self) -> None:
         self.assertNotIn("no purpose line", self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})[1])

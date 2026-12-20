@@ -93,9 +93,12 @@ The agents cannot edit the hook files. You edit them.
 
 1. To use different test folders, make `.agents/hooks.json`. Example: `{"qa_tests": ["e2e/**"], "security_tests": ["e2e/security/**"]}`. The keys are `qa_tests`, `security_tests`, and `developer_tests`.
    To change which files are interface files, add the `ui_files` key. Example: `{"ui_files": ["templates/**", "*.css"]}`. The default is HTML, CSS, SCSS, JSX, TSX, Vue, and Svelte files. Test files and records are not included. For interface code in JavaScript or PHP files, add their folders.
-2. To change a permission rule, edit the settings file.
+2. Ask the coordinator to add a rule to the local allow list. Approve the edit when Claude Code asks.
+    Use the setup plan for changes to the protected settings or hooks.
 3. To stop the hooks, set `claude_hooks` to `false` in `.agents/setup.json`. Then update the framework. Or remove the `hooks` part of the settings file.
-4. Claude Code reads the hooks when a session starts. Start a new session after a change.
+4. Close the old Claude Code session after a hook or permission change. Start a new session in the project.
+5. Verify the change with a small Ready task in the developer's worktree. Check that the developer can read, write, and run the task's test without a prompt.
+    When a call is blocked, ask the coordinator for the exact rule that the call needs.
 
 ### What the hooks do not do
 
