@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add core software-design and GUI-design documentation skills. Require approved designs before task planning.
+
 The next release is 0.2.0, the first public release. It lists all the content of the framework.
 
 ### Fixed
