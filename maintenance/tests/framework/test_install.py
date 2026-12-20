@@ -304,6 +304,29 @@ class InstallTest(unittest.TestCase):
         self.assertIn('CHECKS=".agents/skills/definition-of-done/scripts/merge_checks.py"', hook.read_text(encoding="utf-8"))
         self.assertTrue(os.access(hook, os.X_OK))
 
+    def test_pre_commit_hook_runs_the_document_check(self) -> None:
+        require(self, shutil.which("git"), "git", "brew install git")
+        subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)
+        code, output = self.install(good_answers(pre_commit_hook=True))
+        self.assertEqual(code, 0, output)
+        hook = (self.project / ".git" / "hooks" / "pre-commit").read_text(encoding="utf-8")
+        self.assertIn('CHECKER=".agents/skills/docs-repository/scripts/check_docs.py"', hook)
+        self.assertIn('"$CHECKER" --root . --staged --strict', hook)
+
+    def test_install_and_update_add_the_document_checkers(self) -> None:
+        self.install(good_answers())
+        skills = self.project / ".agents" / "skills"
+        names = ("docs-repository/scripts/check_docs.py", "docs-tasks/scripts/check_tasks.py",
+                 "asd-ste100/scripts/check_writing.py", "docs-features/scripts/check_feature_docs.py",
+                 "docs-features/scripts/check_project_spec.py", "docs-repository/scripts/check_repo_docs.py")
+        for name in names:
+            self.assertTrue((skills / name).is_file(), name)
+        # An existing project gets the new checker when setup runs again.
+        (skills / "docs-repository" / "scripts" / "check_docs.py").unlink()
+        code, output = self.install(good_answers())
+        self.assertEqual(code, 0, output)
+        self.assertTrue((skills / "docs-repository" / "scripts" / "check_docs.py").is_file())
+
     def test_project_pre_push_hook_is_kept(self) -> None:
         require(self, shutil.which("git"), "git", "brew install git")
         subprocess.run(["git", "init", "-q"], cwd=self.project, check=True)

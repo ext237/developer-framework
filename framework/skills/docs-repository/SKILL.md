@@ -92,6 +92,21 @@ Keep existing document paths in an existing project. Record a changed path in th
 
 ## Check the documents
 
+Run all the document checks with one command. Each document skill's checker runs when it applies: repository documents, feature documents, the project spec, task files, and writing.
+
+```sh
+python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root .
+python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <changed files>
+python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . --since main
+```
+
+1. With no files and no option, the script checks all the documents.
+2. With files, `--changed`, `--since`, or `--staged`, it checks the changed documents. The feature, project, and task checkers still read the whole `docs` folder, so the links between documents are checked.
+3. The writing check uses the `agent` profile for task files and hand-backs, and `controlled` for each other Markdown file.
+4. The script prints one line for each checker, then each failure and warning. Exit 1 means one or more failures. A checker that is not installed is NOT RUN, not a pass.
+
+To run only the repository documents checker:
+
 ```sh
 python3 -I .agents/skills/docs-repository/scripts/check_repo_docs.py .
 python3 -I .agents/skills/docs-repository/scripts/check_repo_docs.py . --expect install,changelog --since main
@@ -115,10 +130,10 @@ The checker cannot prove that a command works, that a fact is true, or that a li
 
 ## Pre-commit hook
 
-[assets/pre-commit-template.sh](assets/pre-commit-template.sh) runs the checker on the staged files before each commit.
+[assets/pre-commit-template.sh](assets/pre-commit-template.sh) runs the document check, `check_docs.py --staged`, on the staged files before each commit.
 
 1. Setup copies it to `.git/hooks/pre-commit` and makes it executable, after the owner approves.
-2. Setup sets `CHECKER` to the checker path, and `EXPECT` to the project's document list.
+2. Setup sets `CHECKER` to the path of `check_docs.py`, and `EXPECT` to the project's document list.
 3. By default, the hook prints the warnings and lets the commit continue.
 4. With `REPO_DOCS_STRICT=1`, the hook stops the commit until the documents are updated.
 5. When a commit needs no document change, use `git commit --no-verify`. Say why in the pull request.

@@ -96,6 +96,26 @@ class MergeChecksTest(unittest.TestCase):
         self.assertEqual(code, 1, output)
         self.assertIn("MERGE CHECKS BLOCKED: 1 check(s) failed: Writing.", output)
 
+    def test_document_check_selects_the_profile_for_each_file(self) -> None:
+        shutil.copytree(SKILLS / "docs-repository", self.project / ".agents" / "skills" / "docs-repository",
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        (self.project / "LICENSE").write_text("MIT\n", encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "Add the document skill")
+        self.git("branch", "-f", "main", "HEAD")  # The installed skill is part of the base, not of the change.
+        # 29 words: more than the controlled limits, and less than the agent limit.
+        long = ("Run the check on each file in the folder and then record the result in the log and then send "
+                "the log to the owner for a review today.\n")
+        self.commit(".agents/runs/DEMO-001-T01/hand-back-developer.md", "# Hand-back\n\n" + long)
+        code, output = self.run_checks("--base", "main")
+        self.assertEqual(code, 0, output)
+        self.assertRegex(output, r"PASS +[0-9.]+s +Documents")
+        self.assertNotRegex(output, r"[0-9.]+s +Writing")
+        self.commit("docs/guide.md", "# Guide\n\n" + long)
+        code, output = self.run_checks("--base", "main")
+        self.assertEqual(code, 1, output)
+        self.assertIn("MERGE CHECKS BLOCKED: 1 check(s) failed: Documents.", output)
+
     def test_missing_gitleaks_blocks_and_asks_for_the_install(self) -> None:
         (self.bin / "gitleaks").unlink()
         self.commit("docs/guide.md", "# Guide\n\nRun the check before each merge.\n")

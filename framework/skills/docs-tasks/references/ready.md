@@ -8,10 +8,10 @@ A task can pass each writing rule and still give nothing to code. The ready chec
 
 ## Steps
 
-1. Run the checker. Fix each failure.
+1. Run the document check on the task file and its map. Fix each failure.
 
     ```sh
-    python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
+    python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <task file> <task map>
     ```
 
 2. Give the task to a reader who did not write it. Use an independent agent with no memory of the plan. See Reader reuse below.
@@ -71,7 +71,7 @@ Use these checks when you review a task, and when you review a task map.
 13. The **Tier:** agrees with the rules in [tiers.md](tiers.md), and with the map.
 14. Each **Controls** line is an exact control with values, or "None." with a reason. The `security` agent checks that the controls are correct and complete for a task with an `S` ID.
 15. The test file has a test for each acceptance test, and each test compares a result with an exact value. No test uses special values only to pass, such as a test that checks one input by name.
-16. A rule that must always be true has a `property` test. See "Acceptance tests" in [write.md](write.md).
+16. A task that covers a `[security]` requirement or has an `S` ID has a `property` test, on each tier. A `t3` or `t4` task has an **Invariants:** line. Each rule on that line about money, counts, permissions, or dates has a `property` test. A filled **Controls** line alone does not need one. See "Acceptance tests" in [write.md](write.md).
 17. Each item in **Keep working** exists.
 
 ## Reader reuse

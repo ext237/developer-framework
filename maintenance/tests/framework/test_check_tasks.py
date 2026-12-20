@@ -226,7 +226,9 @@ class CheckTasksTests(unittest.TestCase):
         self.assertIn("lists no S ID", output)
         task = task.replace(f"{FID}-R02, {FID}-R03", f"{FID}-R02, {FID}-R03, {FID}-S01")
         for tier in ("t3", "t4"):
-            code, output = self.check({f"{FID}-T02-record-task-changes.md": task.replace("**Tier:** t2.", f"**Tier:** {tier}.")})
+            raised = task.replace("**Tier:** t2.", f"**Tier:** {tier}.").replace(
+                "**Patterns:** None.", "**Patterns:** None.\n**Invariants:** The row count equals the changed audited fields.")
+            code, output = self.check({f"{FID}-T02-record-task-changes.md": raised})
             self.assertEqual(code, 0, output)
 
     def test_missing_or_unknown_type_fails(self) -> None:
@@ -256,11 +258,49 @@ class CheckTasksTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("**Input:** None. needs a reason", output)
 
-    def test_controls_fact_needs_a_property_test(self) -> None:
+    def test_controls_fact_alone_does_not_need_a_property_test(self) -> None:
         task = GOOD_TASK.replace("    - Kind: property\n", "    - Kind: example\n")
+        self.assertIn("**Data:** Do not write", task)
         code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
-        self.assertEqual(code, 1)
-        self.assertIn("needs a property test", output)
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("property test", output)
+
+    def test_security_task_needs_a_property_test_on_each_tier(self) -> None:
+        examples = GOOD_TASK.replace("    - Kind: property\n", "    - Kind: example\n")
+        secure = examples.replace(f"**Covers:** {FID}-R01, {FID}-R02", f"**Covers:** {FID}-R01, {FID}-R02, {FID}-S01")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": secure})
+        self.assertEqual(code, 1, output)
+        self.assertIn("S ID in **Covers**, so it needs a property test", output)
+        tagged = examples.replace(f"**Covers:** {FID}-R01, {FID}-R02", f"**Covers:** {FID}-R01, {FID}-R02, {FID}-R03")
+        tagged = tagged.replace("## Requirements\n", f"## Requirements\n\n**{FID}-R03** [security] Only users can read.\n")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": tagged})
+        self.assertEqual(code, 1, output)
+        self.assertIn("covers a [security] requirement, so it needs a property test", output)
+
+    def test_high_tier_invariant_needs_a_property_test(self) -> None:
+        examples = GOOD_TASK.replace("    - Kind: property\n", "    - Kind: example\n").replace("**Tier:** t2.", "**Tier:** t3.")
+        line = "**Patterns:** None."
+        missing = self.check({f"{FID}-T02-record-task-changes.md": examples})
+        self.assertEqual(missing[0], 1, missing[1])
+        self.assertIn("a t3 task needs an **Invariants:** line", missing[1])
+        bare = self.check({f"{FID}-T02-record-task-changes.md": examples.replace(line, line + "\n**Invariants:** None.")})
+        self.assertEqual(bare[0], 1, bare[1])
+        self.assertIn("**Invariants:** None. needs a reason", bare[1])
+        reason = examples.replace(line, line + "\n**Invariants:** None. The task renames a label only.")
+        self.assertEqual(self.check({f"{FID}-T02-record-task-changes.md": reason})[0], 0)
+        stated = examples.replace(line, line + "\n**Invariants:** The total of each invoice equals the sum of its lines.")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": stated})
+        self.assertEqual(code, 1, output)
+        self.assertIn("t3 and has an **Invariants:** line, so it needs a property test", output)
+        self.assertEqual(self.check({f"{FID}-T02-record-task-changes.md": stated.replace(
+            "4. `test_row_count_equals_changed_audited_fields`\n    - Kind: example",
+            "4. `test_row_count_equals_changed_audited_fields`\n    - Kind: property")})[0], 0)
+
+    def test_low_tier_invariant_can_use_example_tests(self) -> None:
+        task = GOOD_TASK.replace("    - Kind: property\n", "    - Kind: example\n").replace(
+            "**Patterns:** None.", "**Patterns:** None.\n**Invariants:** The row count equals the changed fields.")
+        code, output = self.check({f"{FID}-T02-record-task-changes.md": task})
+        self.assertEqual(code, 0, output)
 
     def test_run_line_must_name_the_task_tests(self) -> None:
         task = GOOD_TASK.replace("**Run:** `php artisan test --filter=FieldChangeRecorderTest`", "**Run:** `php artisan test`")
@@ -378,6 +418,126 @@ class CheckTasksTests(unittest.TestCase):
             tasks[f"{FID}-T{number}-part.md"] = text.replace("## Goal\n", "## Goal\n" + line)
         code, output = self.check(tasks)
         self.assertIn("move it to AGENTS.md", output)
+
+
+
+SYNC_MAP = f"""# {FID}-TASKS: Field history
+
+**Status:** {{status}}
+**Approved by:** Owner, 2026-12-03.
+
+## Tasks
+
+| Task | Title | Result | Covers | Depends on | Estimate | Tier | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| {FID}-T01 | Table | Table exists. | {FID}-R01, {FID}-R03 | None | 30 min | t3 | Done |
+| {FID}-T02 |  Record  | 2 rows saved. |  {{covers}}  | {FID}-T01 | 50 min | `t1` | Draft |
+| {FID}-T03 | Archive | Archive row. | {FID}-R01 | {FID}-T02 | 30 min | t2 | Draft |
+
+## Changes
+
+| Date | Change | Reason |
+| --- | --- | --- |
+| 2026-12-03 | First version. | New feature. |
+"""
+
+
+# Run the checker with --sync-map.
+def sync(root: Path) -> tuple[int, str]:
+    result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(root / "docs"), "--root", str(root), "--sync-map"],
+                            capture_output=True, text=True, check=False)
+    return result.returncode, result.stdout + result.stderr
+
+
+class SyncMapTests(unittest.TestCase):
+    """--sync-map copies Status, Covers, and Tier from the task file into the map, and reports conflicts."""
+
+    def repo(self, folder: str, status: str = "Approved", covers: str = f"{FID}-R01, {FID}-R02",
+             task: str = GOOD_TASK) -> tuple[Path, Path, Path]:
+        root = Path(folder)
+        make_repo(root, {f"{FID}-T02-record-task-changes.md": task})
+        feature = root / "docs" / "features" / FOLDER
+        map_path = feature / f"{FID}-TASKS.md"
+        map_path.write_text(SYNC_MAP.format(status=status, covers=covers), encoding="utf-8")
+        return root, map_path, feature / "tasks" / f"{FID}-T02-record-task-changes.md"
+
+    def test_task_file_wins_and_other_cells_keep_their_format(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, task_path = self.repo(folder)
+            before_task = task_path.read_bytes()
+            code, output = run(root)
+            self.assertIn("the map does not agree with the task file", output)
+            self.assertIn("Run check_tasks.py with --sync-map", output)
+            code, output = sync(root)
+            self.assertEqual(code, 0, output)
+            self.assertIn(f"{FID}-T02 Tier `t1` -> t2", output)
+            self.assertIn(f"{FID}-T02 Status Draft -> Ready", output)
+            self.assertIn("SYNC: 2 map cells changed; 0 conflicts.", output)
+            expected = SYNC_MAP.format(status="Approved", covers=f"{FID}-R01, {FID}-R02").replace(
+                "| `t1` | Draft |", "| `t2` | Ready |")
+            self.assertEqual(map_path.read_text(encoding="utf-8"), expected)
+            self.assertEqual(task_path.read_bytes(), before_task)
+            self.assertNotIn("does not agree", run(root)[1])
+
+    def test_second_run_changes_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, _ = self.repo(folder, status="Draft", covers=f"{FID}-R01")
+            sync(root)
+            first = map_path.read_bytes()
+            code, output = sync(root)
+            self.assertIn("SYNC: 0 map cells changed; 0 conflicts.", output)
+            self.assertEqual(map_path.read_bytes(), first)
+
+    def test_draft_map_takes_covers_from_the_task_file(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, _ = self.repo(folder, status="Draft", covers=f"{FID}-R01")
+            code, output = sync(root)
+            self.assertIn(f"{FID}-T02 Covers {FID}-R01 -> {FID}-R01, {FID}-R02", output)
+            self.assertIn(f"|  {FID}-R01, {FID}-R02  |", map_path.read_text(encoding="utf-8"))
+
+    def test_same_covers_in_another_order_is_not_a_change(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, _ = self.repo(folder, covers=f"{FID}-R02, {FID}-R01")
+            sync(root)
+            self.assertIn(f"|  {FID}-R02, {FID}-R01  |", map_path.read_text(encoding="utf-8"))
+
+    def test_approved_map_reports_a_change_of_scope(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, _ = self.repo(folder, covers=f"{FID}-R01")
+            code, output = sync(root)
+            self.assertEqual(code, 1, output)
+            self.assertIn("this is a change of scope", output)
+            self.assertIn("SYNC: 2 map cells changed; 1 conflicts.", output)
+            self.assertIn(f"|  {FID}-R01  |", map_path.read_text(encoding="utf-8"))
+            self.assertEqual(output.count("this is a change of scope"), 1)
+
+    def test_value_that_is_not_correct_is_reported_and_not_copied(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, _ = self.repo(folder, task=GOOD_TASK.replace("**Tier:** t2.", "**Tier:** high."))
+            code, output = sync(root)
+            self.assertEqual(code, 1, output)
+            self.assertIn("**Tier:** is missing or not correct, so --sync-map cannot copy it", output)
+            self.assertIn("| `t1` |", map_path.read_text(encoding="utf-8"))
+
+    def test_two_rows_for_one_task_are_a_conflict(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, _ = self.repo(folder)
+            text = map_path.read_text(encoding="utf-8")
+            row = next(line for line in text.splitlines() if line.startswith(f"| {FID}-T02"))
+            map_path.write_text(text.replace(row, row + "\n" + row), encoding="utf-8")
+            before = map_path.read_bytes()
+            code, output = sync(root)
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"{FID}-T02 has 2 rows in the map", output)
+            self.assertEqual(map_path.read_bytes(), before)
+
+    def test_row_without_a_task_file_keeps_the_approved_values(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root, map_path, _ = self.repo(folder)
+            sync(root)
+            text = map_path.read_text(encoding="utf-8")
+            self.assertIn(f"| {FID}-T03 | Archive | Archive row. | {FID}-R01 | {FID}-T02 | 30 min | t2 | Draft |", text)
+            self.assertIn(f"| {FID}-T01 | Table | Table exists. | {FID}-R01, {FID}-R03 | None | 30 min | t3 | Done |", text)
 
 
 if __name__ == "__main__":

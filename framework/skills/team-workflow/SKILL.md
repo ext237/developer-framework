@@ -42,7 +42,7 @@ Use the folders that the project's test tools require. When the project has no f
 
 ## Always apply
 
-Write each handoff, hand-back, findings file, notice, and lesson with the `asd-ste100` skill. Load it before you write.
+Write each handoff, hand-back, findings file, notice, and lesson with the `asd-ste100` skill. Load it before you write. Handoffs and hand-backs use its `agent` profile.
 
 1. Give each agent one handoff with all the facts it needs. An agent starts with no memory of this session.
 2. A separate `reviewer` agent does each review, also when nobody in this session wrote the code. Never review in the author's session.

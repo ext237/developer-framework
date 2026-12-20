@@ -7,6 +7,9 @@
 
 Profiles:
   controlled  Agent instructions, requirements, and procedures. Long sentences fail.
+  agent       Task files and agent hand-backs. A sentence of more than 30 words fails. Inline code
+              and machine-readable tags, such as [src: JAMES-004-R01, new] and [security], are not counted.
+              Each other check is the same as in the controlled profile.
   general     Other prose. Long sentences are warnings.
 
 Exit codes: 0 = no failures, 1 = failures, 2 = no files found.
@@ -25,6 +28,9 @@ import sys
 
 PROCEDURE_LIMIT = 20
 DESCRIPTION_LIMIT = 25
+AGENT_LIMIT = 30  # The agent profile: one limit for steps and descriptions.
+PROFILES = ("controlled", "agent", "general")
+FAILING_PROFILES = ("controlled", "agent")  # A long sentence fails in these profiles, and is a warning in the others.
 
 INLINE_CODE = re.compile(r"`[^`]*`")
 LINK = re.compile(r"\[([^]]+)\]\([^)]*\)")
@@ -44,6 +50,8 @@ VAGUE = re.compile(
 )
 MAY_DATE = re.compile(r"\b(?:(?:in|during|by|since|through) May|May (?:\d{4}|\d{1,2}(?:, \d{4})?)|\d{1,2} May)\b")
 QUOTED = re.compile(r'"[^"]*"|\u201c[^\u201d]*\u201d')
+UNCOUNTED = "Xuncountedx"  # Takes the place of text that the agent profile does not count.
+TAG = re.compile(r"\[(?:src:[^\]]*|[a-z][a-z0-9-]*)\](?!\()")  # A machine-readable tag, such as [security].
 PLACEHOLDER = re.compile(r"\b(?:TODO|TBD|TBC|FIXME|lorem ipsum)\b", re.IGNORECASE)
 
 
@@ -63,8 +71,12 @@ def markdown_files(inputs: list[str]) -> list[Path]:
 
 
 # Strip code and links, so only prose is checked.
-def prose(text: str) -> str:
-    """Returns the text with Markdown markers, code, and URLs replaced by plain words."""
+def prose(text: str, profile: str = "controlled") -> str:
+    """Returns the text with Markdown markers, code, and URLs replaced by plain words.
+    The agent profile replaces inline code and machine-readable tags with a marker that the word count skips.
+    The marker starts with a capital letter, so that a sentence that starts with code still ends the sentence before it."""
+    if profile == "agent":
+        text = TAG.sub(UNCOUNTED, INLINE_CODE.sub(UNCOUNTED, text))
     text = INLINE_CODE.sub("CODE", text)
     text = URL.sub("URL", text)
     text = LINK.sub(r"\1", text)
@@ -133,12 +145,15 @@ class FileCheck:
         wording = MAY_DATE.sub("DATE", QUOTED.sub("", plain))
         for match in VAGUE.finditer(wording):
             self.note(False, number, f"vague word \"{match.group(0)}\": state the exact action, value, or requirement")
-        limit = PROCEDURE_LIMIT if NUMBERED_STEP.match(line) or BULLET.match(line) else DESCRIPTION_LIMIT
+        if self.profile == "agent":
+            limit = AGENT_LIMIT
+        else:
+            limit = PROCEDURE_LIMIT if NUMBERED_STEP.match(line) or BULLET.match(line) else DESCRIPTION_LIMIT
         for part in parts:
-            for sentence in SENTENCE_END.split(unquoted(prose(part))):
-                words = len(WORD.findall(sentence))
+            for sentence in SENTENCE_END.split(unquoted(prose(part, self.profile))):
+                words = len([word for word in WORD.findall(sentence) if word != UNCOUNTED])
                 if words > limit:
-                    self.note(self.profile == "controlled", number,
+                    self.note(self.profile in FAILING_PROFILES, number,
                               f"{words} words (limit {limit}): {sentence[:100]}")
 
     # Check each line of the file.
@@ -187,7 +202,7 @@ def main() -> int:
     """Checks the given Markdown files and prints the findings."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="*", default=["."])
-    parser.add_argument("--profile", choices=("controlled", "general"), default="controlled")
+    parser.add_argument("--profile", choices=PROFILES, default="controlled")
     args = parser.parse_args()
 
     files = markdown_files(args.paths)

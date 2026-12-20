@@ -17,7 +17,8 @@ metadata:
 
 | You are writing | Apply |
 | --- | --- |
-| Agent instructions: skills, references, `AGENTS.md`, task handoffs, prompts | All rules below, plus [references/agent-instructions.md](references/agent-instructions.md). Run the checker with `--profile controlled`. |
+| Agent instructions: skills, references, `AGENTS.md`, prompts | All rules below, plus [references/agent-instructions.md](references/agent-instructions.md). Run the checker with `--profile controlled`. |
+| Task files, agent handoffs, and hand-backs | All rules below, plus [references/agent-instructions.md](references/agent-instructions.md), with the agent sentence limit. Run the checker with `--profile agent`. |
 | Requirements, specifications, test procedures, acceptance criteria | All rules below, plus [references/rules.md](references/rules.md) and [references/requirements.md](references/requirements.md). Run the checker with `--profile controlled`. |
 | Source comments and doc comments | [references/comments.md](references/comments.md) |
 | READMEs, PR descriptions, reviews, other prose | The core rules, without word limits. Run the checker with `--profile general`. |
@@ -28,6 +29,7 @@ metadata:
 1. **State the goal first.** Say what the result must be, and why, before the steps.
 2. **One instruction per sentence.** Split "Do A and B, then C" into separate steps.
 3. **Keep sentences short.** Instructions: 20 words or fewer. Descriptions: 25 words or fewer.
+    Task files, agent handoffs, and hand-backs: 30 words or fewer in each sentence. Inline code and machine-readable tags, such as `[src: JAMES-004-R01, new]` and `[security]`, do not count. The other rules do not change.
 4. **Use the imperative and active voice.** "Check the nonce." Not "The nonce should be checked."
 5. **Put the condition before the action.** "If the cache is empty, rebuild it."
 6. **Say exactly what to do.** Replace vague words ("handle", "appropriate", "properly", "as needed") with the specific action, value, or limit.
@@ -58,11 +60,19 @@ Add a project term there when a document introduces one.
 
 ## Check the text
 
+Run the document check on the files that you created or changed, before you hand back the work. Fix each failure in those files.
+
+```sh
+python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <changed files>
+```
+
+The document check selects the profile for each file: `agent` for task files and hand-backs, and `controlled` for each other Markdown file.
+To check a file with one profile, run the writing checker:
+
 ```sh
 python3 -I .agents/skills/asd-ste100/scripts/check_writing.py --profile controlled <files-or-folders>
 ```
 
-Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker measures sentence length, vague words, and Markdown structure.
 It cannot judge meaning, vocabulary, or grammar. A person or a second agent must review those.
 Exit 0 means no failures. Exit 1 means failures. Warnings need review but do not fail.

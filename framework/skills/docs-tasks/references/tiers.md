@@ -69,7 +69,7 @@ When a task has a small `t4` part, make the `t4` part its own task. Then the res
 
 1. Write the tier in the **Tier** column of the task map.
 2. Write the tier and one reason on the **Tier:** line of the task file. For example: `**Tier:** t1. Two files. Changes gives each function with its types.`
-3. When the map and the task file do not agree, the task file wins. Correct the map.
+3. When the map and the task file do not agree, the task file wins. Run the task checker with `--sync-map` to correct the map. See "Keep the map in step" in [plan.md](plan.md).
 4. Never set a task below `t3` when the task covers a `[security]` requirement. The checker fails a Ready task that does.
     The checker does not choose between `t3` and `t4`. The author uses the rules above, and the reviewer checks the choice.
     A lower tier for such a task weakens a control. It needs the owner's written approval.

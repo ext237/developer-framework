@@ -171,5 +171,5 @@ None.
 5. The example and the tests use the same values. QA uses them to write the QA case.
 6. The project rules are not in the task. They are in `AGENTS.md`.
 7. The task is longer, but each line is a fact that a developer uses.
-8. Each control is a fact with a reason, or "None." with the reason. The **Data** control has a property test, because it must always be true.
+8. Each control is a fact with a reason, or "None." with the reason. The row count and the **Data** control must always be true, so the author added a property test. The task is `t2` and has no `S` ID, so example tests can also be enough.
 9. The author wrote the test file with the task. The **Run:** line runs only these tests. The developer does not change them.

@@ -11,9 +11,11 @@
 **Estimate:** 45 min
 **Tier:** t2. [One reason, from the rules in the `docs-tasks` skill's `references/tiers.md`.]
 **Patterns:** None.
+**Invariants:** None. [For a `t3` or `t4` task: each rule about money, counts, permissions, or dates that must always be true, or "None." and the reason. Delete this line for `t0` to `t2`.]
 **Ready check:** Not done.
 
 Replace `PROJ-000-T01` and the title. Save the copy as `tasks/PROJ-000-T01-short-description.md`. Delete this line.
+Write **Status:**, **Covers:**, and **Tier:** here. Then run the task checker with `--sync-map` to copy them into the task map. Delete this line.
 Use a full task ID for each dependency. Use "Unknown." when there is no basis for an estimate.
 **Type:** is `feature`, `bugfix`, `refactor`, `spike`, or `migration`. The `docs-tasks` skill's `references/write.md` gives the lines that each type adds. Delete this line.
 

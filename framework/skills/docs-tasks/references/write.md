@@ -84,13 +84,16 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 4. Give the **Run:** line: the command that runs only this task's tests, with the test file or the test names.
 5. Give each test a **Kind:**: `example`, `property`, `browser`, or `visual`.
 6. Each test compares a result with an exact value. A test that only runs the code, or only checks for "no error", is not a test.
-7. Write a `property` test for each rule that must always be true, in these tasks:
-    - each task that touches security: a `[security]` requirement, an `S` ID in **Covers**, or a **Controls** line that is not "None.". Examples: a user without the permission never gets the record; each value outside the allowed range is refused.
-    - each `t3` or `t4` task with a rule about money, counts, permissions, or dates.
+7. Write a `property` test for each rule that must always be true, in these tasks. The checker uses the same list.
+    - each task that covers a `[security]` requirement, or has an `S` ID in **Covers**, on each tier. Examples: a user without the permission never gets the record; each value outside the allowed range is refused.
+    - each `t3` or `t4` task with an **Invariants:** line that is not "None.".
 
-    Write the rule in words in the test's **Then:** line. Use generated inputs, or enumerate every value in a bounded domain. Include boundary values. Assert the same rule for each input. A few chosen examples do not qualify.
+    A filled **Controls** line alone does not make a `property` test necessary. For other tasks, `example` tests are enough when they show each rule. You can also write a `property` test for them.
+8. Give each `t3` and `t4` task an **Invariants:** header line. List each rule about money, counts, permissions, dates, or other values with a large effect that must always be true. Example: "The total of each invoice equals the sum of its lines." When the task has no such rule, write "None." and the reason. The reviewer checks that the line is complete.
+
+    Write the rule of each `property` test in words in the test's **Then:** line. Use generated inputs, or enumerate every value in a bounded domain. Include boundary values. Assert the same rule for each input. A few chosen examples do not qualify.
     Use an approved library or the language skill's native test runner. Get approval before you add a dependency.
-8. A `browser` or `visual` test uses the `web-testing` skill.
+9. A `browser` or `visual` test uses the `web-testing` skill.
 
 ## Words that hide a missing fact
 

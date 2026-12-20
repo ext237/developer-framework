@@ -6,6 +6,14 @@
 
 - Add core software-design and GUI-design documentation skills. Require approved designs before task planning.
 
+- Property tests are necessary for a task that covers a `[security]` requirement or has an `S` ID, on each tier. A `t3` or `t4` task has a new **Invariants:** line, and a property test for each rule on it. A filled **Controls** line alone no longer makes a property test necessary. `check_tasks.py`, `write.md`, and the ready check use the same rule.
+
+- `check_tasks.py --sync-map` copies **Status**, **Covers**, and **Tier** from each task file into its task map row. In an Approved map, a different **Covers** is a change of scope, so the script reports it and does not change the map. The script never changes a task file. A second run makes no change. Without the option, the checker warns when a map row does not agree with its task file.
+
+- New `docs-repository/scripts/check_docs.py` runs the repository, feature, project, task, and writing checkers that apply, and prints one summary. It checks all the documents, or the changed files. The stop hook, the pre-commit hook, and `merge_checks.py` use it. The checkers still run on their own.
+
+- New `agent` profile in `check_writing.py` for task files and agent hand-backs: 30 words or fewer in a sentence. Inline code and machine-readable tags are not counted. `check_docs.py` selects it. The other profiles do not change.
+
 The next release is 0.2.0, the first public release. It lists all the content of the framework.
 
 ### Fixed

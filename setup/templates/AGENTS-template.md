@@ -70,7 +70,7 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 
 ## Finishing
 
-- Before you hand back or report work, run your checks. Run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Report each check to the owner or the coordinator: PASS, FAIL with the reason, or NOT RUN with the reason.
+- Before you hand back or report work, run your checks. Run the checker of each skill that you used, on the files that you created or changed. For documents, run `python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <changed files>`. It runs each document checker that applies. Fix each failure in those files. Report each check to the owner or the coordinator: PASS, FAIL with the reason, or NOT RUN with the reason.
 - You own the ripple. Your change can affect other files: an ID, a requirement, a goal, a status, or a decision record. Update each affected file in the same change. A broken link or a missing trace that your change caused is a failure of your work.
 - When a checker finds a problem in a file that you did not change, do not change that file. Report the problem to the owner, and ask what to do.
 - List each design choice and each pattern entry that you added or changed in `docs/project/patterns.md`, with its status.
