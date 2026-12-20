@@ -351,16 +351,23 @@ def settings_without_allow(text: str) -> dict:
 
 
 def local_allow_edit(path: Path, tool: str, data: dict) -> bool:
-    """Check the complete result of a Write or a single Edit."""
+    """Check the complete result of a Write, Edit, or MultiEdit."""
     try:
         before = path.read_text(encoding="utf-8") if path.exists() else "{}"
         if tool == "Write":
             after = data["content"]
-        elif tool == "Edit" and data.get("old_string") and path.is_file():
-            old = data["old_string"]
-            if not data.get("replace_all") and before.count(old) != 1:
+        elif tool in ("Edit", "MultiEdit") and path.is_file():
+            edits = [data] if tool == "Edit" else data["edits"]
+            if not isinstance(edits, list) or not edits:
                 return False
-            after = before.replace(old, data["new_string"])
+            after = before
+            for edit in edits:
+                old = edit["old_string"]
+                if not old or old not in after:
+                    return False
+                if not edit.get("replace_all") and after.count(old) != 1:
+                    return False
+                after = after.replace(old, edit["new_string"])
         else:
             return False
         original = settings_without_allow(before)

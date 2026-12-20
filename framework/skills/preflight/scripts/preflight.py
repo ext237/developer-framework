@@ -203,8 +203,8 @@ def check_paths(project: Path, paths: list[str]) -> list[Result]:
     ]
 
 
-def check_claude_permissions(project: Path) -> list[Result]:
-    """Check the project settings for a nonempty allow list."""
+def claude_project_rules(project: Path) -> tuple[bool, dict[str, list[str]]]:
+    rules: dict[str, list[str]] = {"allow": [], "ask": [], "deny": []}
     found = False
     for name in ("settings.json", "settings.local.json"):
         path = project / ".claude" / name
@@ -212,17 +212,48 @@ def check_claude_permissions(project: Path) -> list[Result]:
             continue
         found = True
         try:
-            settings = json.loads(path.read_text(encoding="utf-8"))
-            rules = settings.get("permissions", {}).get("allow", [])
+            permissions = json.loads(path.read_text(encoding="utf-8")).get("permissions", {})
+            for key in rules:
+                entries = permissions.get(key, [])
+                if isinstance(entries, list):
+                    rules[key].extend(rule for rule in entries if isinstance(rule, str) and rule.strip())
         except (OSError, ValueError, AttributeError):
             continue
-        if isinstance(rules, list) and any(isinstance(rule, str) and rule.strip() for rule in rules):
-            return []
-    if not found and not (project / ".claude" / "hooks" / "checks.json").is_file():
+    return found, rules
+
+
+def check_claude_permissions(project: Path) -> list[Result]:
+    """Check the project settings for a nonempty allow list."""
+    found, rules = claude_project_rules(project)
+    if rules["allow"] or (not found and not (project / ".claude" / "hooks" / "checks.json").is_file()):
         return []
     return [Result("workspace", "Claude Code permissions", "WARN",
                    "No allow rules found. Agents will stop at every prompt. "
                    "Run framework setup or ask the owner to add permissions.allow rules in Claude Code settings.")]
+
+
+def generated_rule_matches(rule: str, probe: str) -> bool:
+    """Match the rule forms that setup generates against one literal tool call."""
+    if rule == probe or rule == probe.split("(", 1)[0]:
+        return True
+    if rule.startswith("Bash(") and rule.endswith(" *)"):
+        return probe.startswith(rule[:-2]) or probe == rule[:-3] + ")"
+    if rule.startswith(("Edit(/", "Write(/")) and rule.endswith("/**)"):
+        return probe.startswith(rule[:-3])
+    return False
+
+
+def probe_claude_permissions(project: Path, probes: list[str]) -> list[Result]:
+    """Report project rule coverage without running tools or starting Claude Code."""
+    _, rules = claude_project_rules(project)
+    results = []
+    for probe in probes:
+        decision = next((key for key in ("deny", "ask", "allow")
+                         if any(generated_rule_matches(rule, probe) for rule in rules[key])), "")
+        detail = {"deny": "Matching deny rule", "ask": "Matching ask rule", "allow": "Matching allow rule"}
+        results.append(Result("workspace", probe, "READY" if decision == "allow" else "WARN",
+                              detail.get(decision, "No matching setup-style rule. The call may prompt.")))
+    return results
 
 
 # Print the results as a table that a person can read.
@@ -249,10 +280,20 @@ def main() -> int:
     parser.add_argument("--setup", action="store_true", help="setup mode: report all tools for the security review")
     parser.add_argument("--branch", help="the branch that the work must be on")
     parser.add_argument("--require-path", action="append", default=[], metavar="PATH")
+    parser.add_argument("--permission-probe", action="append", default=[], metavar="TOOL_CALL",
+                        help="preview project permission rules for a literal Bash, Edit, or Write call")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
     project = args.project.resolve()
+    if args.permission_probe:
+        results = probe_claude_permissions(project, args.permission_probe)
+        if args.json:
+            print(json.dumps([asdict(row) for row in results], indent=4))
+        else:
+            print_table(results, False)
+            print("Project rule preview only. Claude Code applies its runtime settings and hooks.")
+        return 0
     skills = args.skills if args.skills.is_absolute() else project / args.skills
     try:
         extra = args.project_tools if args.project_tools.is_absolute() else project / args.project_tools

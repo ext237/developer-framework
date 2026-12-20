@@ -23,7 +23,7 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Question | Field | Default or source |
 | --- | --- | --- |
 | Which programming languages does the project use? | `languages` | The package files and the source files |
-| Which source and test folders can Claude Code edit? Give paths from the project root. | `source_dirs` | Setup includes `src/` and `tests/`. For Swift, it also includes `Sources/` and `Tests/`. |
+| Which source and test folders can Claude Code edit? Give paths from the project root. | `source_dirs` | Setup includes `src/` and `tests/`. For Swift, setup finds root and first-level packages from `Package.swift`. It proposes their source and test folders. For an Xcode project, it proposes the app folder when its name matches the project. Give any other package or app folders here. |
 | Which frameworks does the project use? | `frameworks` | The package files |
 | Which interfaces does the project have? Examples: web pages, a command line, an HTTP API, an Apple app, a Windows app. Also a Thunderbird add-on, or a Lightroom Classic plug-in. | `interfaces` | The source folders. A Thunderbird add-on has a `manifest.json` with `browser_specific_settings.gecko`. A Lightroom plug-in has a `.lrplugin` or `.lrdevplugin` folder. |
 | Does the project build or run in Docker or Podman containers? This means a `Dockerfile`, a `Containerfile`, or a `compose.yaml` file. It does not mean HTML layout containers. | `delivery`: `containers` | A `Dockerfile`, `Containerfile`, `compose.yaml`, or `docker-compose.yml` file in the project |

@@ -59,7 +59,7 @@ Do these steps in this order. Make no change to the project before step 7.
    ```
 
 8. When the plan has a `MERGE` line, merge `.agents/AGENTS-framework.md` into the project's `AGENTS.md`. Keep each project rule. Show the merged file to the owner. Then delete `.agents/AGENTS-framework.md`.
-   For a `MERGE` line for `.agents/claude-settings-framework.json`, merge the `permissions` and `hooks` parts into the project's Claude Code settings file. Keep each project rule. With the guard active, the owner applies changes to shared settings and changes outside `permissions.allow` in local settings.
+   For an `ALLOW` line for local settings, setup adds the rules marked `ALLOW+`. It keeps the existing deny rules and hooks. For a `MERGE` line for `.agents/claude-settings-framework.json`, review any other differences in the project settings. Keep each project rule. With the guard active, the owner applies changes to shared settings and changes outside `permissions.allow` in local settings.
 9. Check the tools. Do the steps in "Tools" below.
 10. For Codex, tell the owner to trust the project folder. Codex does not read `.codex/agents/` in a project that is not trusted. For `codex exec`, add `--trust`.
 11. Verify the install. Make the plan again: each file must be `SAME`, and the plan must have no `ADD`, `UPDATE`, or `REMOVE` line. Start a new agent session in the project, and ask the session to name the skills that it can use.
@@ -83,6 +83,18 @@ The `preflight` skill is a core skill. Its script checks only the tools of the i
 5. Ask the owner to choose: install all the tools, choose some tools, or install no tool now.
 6. Install only the tools that the owner approved, one tool at a time. Then run the preflight script again, and report the result.
 
+## Preview Claude Code permissions
+
+Run preflight with a representative command and source write. Repeat `--permission-probe` for each call.
+
+```sh
+python3 -I .agents/skills/preflight/scripts/preflight.py . \
+  --permission-probe 'Bash(swift test --package-path ClerkKit --filter SomeTests)' \
+  --permission-probe 'Write(/ClerkKit/Sources/X/File.swift)'
+```
+
+The preview checks project rule forms that setup generates. Claude Code also applies runtime settings and hooks.
+
 ## Update an install
 
 Use the same command with a newer copy of this repository. The plan uses these actions:
@@ -92,6 +104,7 @@ Use the same command with a newer copy of this repository. The plan uses these a
 | `ADD` | A new file |
 | `UPDATE` | The framework changed the file, and the project did not change the file |
 | `SAME` | The file is the same as the framework copy |
+| `ALLOW` | Setup adds missing rules to the local allow list and keeps all other settings |
 | `KEEP` | The project changed the file. The script keeps the project copy. Compare the two copies by hand |
 | `REMOVE` | The answers no longer select the file, and the project did not change the file |
 | `LEFT` | The answers no longer select the file, but the project changed the file. The script does not delete the file |

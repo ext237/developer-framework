@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add missing allow rules to existing local settings. Include nested Swift packages and report permission blocks before a retry.
+
 - Add routine Claude Code permissions by project stack. Preflight warns when project settings have no allow rules. The guard permits changes to the local allow list with owner approval.
 
 - Record shared code conventions once, compile-check acceptance tests against stubs, and reuse independent readiness readers with safeguards.

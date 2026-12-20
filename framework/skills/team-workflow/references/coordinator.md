@@ -15,6 +15,13 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
     When a feature has two size flags (more than 400 changed lines of code in a task), record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
 8. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
 
+## Permission blocks
+
+1. Show the owner the blocked action and the exact allow rule in one line.
+2. Ask the owner once for approval.
+3. Keep the coding task with the developer. Resume the developer after the permission changes.
+4. Continue work that does not need the permission.
+
 ## Model tiers
 
 **Goal:** low-risk work goes to a lower-cost model. High-risk work always goes to the strongest model.

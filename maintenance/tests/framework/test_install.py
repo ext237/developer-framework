@@ -378,6 +378,30 @@ class InstallTest(unittest.TestCase):
         code, output = self.install(good_answers(claude_hooks=True))
         self.assertNotIn("MERGE  .agents/claude-settings-framework.json", output)
 
+    def test_update_adds_allow_rules_to_existing_local_settings(self) -> None:
+        package = self.project / "ClerkKit"
+        package.mkdir()
+        (package / "Package.swift").write_text("", encoding="utf-8")
+        answers = good_answers(claude_hooks=True, languages=["swift"])
+        settings = self.project / ".claude/settings.local.json"
+        settings.parent.mkdir()
+        original = {"permissions": {"deny": ["Read(.env)"]}, "hooks": {"Stop": []}, "model": "sonnet"}
+        settings.write_text(json.dumps(original, indent=2), encoding="utf-8")
+        code, output = self.install(answers, write=False)
+        self.assertEqual(code, 0, output)
+        self.assertIn("ALLOW+ Bash(swift test *)", output)
+        self.assertEqual(json.loads(settings.read_text()), original)
+        code, output = self.install(answers)
+        self.assertEqual(code, 0, output)
+        updated = json.loads(settings.read_text())
+        allow = updated["permissions"].pop("allow")
+        self.assertIn("Write(/ClerkKit/Sources/**)", allow)
+        self.assertIn("Edit(/ClerkKit/Tests/**)", allow)
+        self.assertEqual(updated, original)
+        code, output = self.install(answers, write=False)
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("ALLOW+", output)
+
     def test_second_plan_with_hooks_has_no_change(self) -> None:
         self.install(good_answers(claude_hooks=True))
         code, output = self.install(good_answers(claude_hooks=True), write=False)

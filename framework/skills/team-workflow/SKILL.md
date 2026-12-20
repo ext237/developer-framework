@@ -56,7 +56,8 @@ Write each handoff, hand-back, findings file, notice, and lesson with the `asd-s
 9. After a `performance` or `security-validator` hand-back, run `git status --porcelain` in its working folder. The output can show only files in `.agents/runs/`.
     Discard each other change, and report it to the owner.
 
-When a permission blocks an action, report the action and the exact rule or approval it needs.
+After a permission denial, report the action and the exact rule or approval it needs.
+Retry the blocked action only after the owner approves the change.
 Continue the work that the permission does not block.
 
 ## Review stage

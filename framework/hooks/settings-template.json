@@ -2,6 +2,7 @@
     "permissions": {
         "allow": [
             "Bash(ls)",
+            "Bash(ls *)",
             "Bash(ls -la)",
             "Bash(which *)",
             "Bash(git status)",
@@ -11,6 +12,7 @@
             "Bash(git diff --stat)",
             "Bash(git diff --cached)",
             "Bash(git log)",
+            "Bash(git log -5)",
             "Bash(git log --oneline)",
             "Bash(git branch)",
             "Bash(git branch --show-current)",

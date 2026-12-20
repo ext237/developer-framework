@@ -96,6 +96,26 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertNotIn("Claude Code permissions", rows)
 
+    def test_permission_probe_covers_nested_swift_and_reports_denied_calls(self) -> None:
+        settings = self.project / ".claude"
+        settings.mkdir()
+        (settings / "settings.local.json").write_text(json.dumps({"permissions": {
+            "allow": ["Bash(swift test *)", "Write(/ClerkKit/Sources/**)"],
+            "deny": ["Bash(git push *)", "Read(.env)"],
+        }}), encoding="utf-8")
+        command = "Bash(swift test --package-path ClerkKit --filter SomeTests)"
+        source = "Write(/ClerkKit/Sources/X/File.swift)"
+        wrong_path = "Write(/ClerkKit/SourceOther/File.swift)"
+        code, rows = run(self.project, self.root / "unused", "--permission-probe", command,
+                         "--permission-probe", source, "--permission-probe", wrong_path,
+                         "--permission-probe", "Bash(git push)", "--permission-probe", "Read(.env)")
+        self.assertEqual(code, 0)
+        self.assertEqual(rows[command]["status"], "READY")
+        self.assertEqual(rows[source]["status"], "READY")
+        self.assertIn("No matching", rows[wrong_path]["detail"])
+        self.assertEqual(rows["Bash(git push)"]["detail"], "Matching deny rule")
+        self.assertEqual(rows["Read(.env)"]["detail"], "Matching deny rule")
+
     def test_required_path_and_bad_names(self) -> None:
         (self.project / "CON.txt").write_text("x", encoding="utf-8")
         code, rows = run(self.project, write_skills(self.root, "recommended"), "--require-path", "docs/README.md")

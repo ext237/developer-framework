@@ -88,6 +88,12 @@ class HookTest(unittest.TestCase):
         }}
         self.assertEqual(self.hook("guard", event)[0], 0)
         self.assertEqual(self.hook("guard", {**event, "agent_type": "reviewer"})[0], 2)
+        old = event["tool_input"].copy()
+        edits = [{key: old[key] for key in ("old_string", "new_string")}]
+        multi = {"tool_name": "MultiEdit", "tool_input": {"file_path": path, "edits": edits}}
+        self.assertEqual(self.hook("guard", multi)[0], 0)
+        edits.append({"old_string": '"Read(.env)"', "new_string": '"Read(.env.test)"'})
+        self.assertEqual(self.hook("guard", multi)[0], 2)
         event["tool_input"].update(old_string='"Stop"', new_string='"PreToolUse"')
         self.assertEqual(self.hook("guard", event)[0], 2)
         event = {"tool_name": "Write", "tool_input": {
