@@ -73,3 +73,9 @@ Use these checks when you review a task, and when you review a task map.
 15. The test file has a test for each acceptance test, and each test compares a result with an exact value. No test uses special values only to pass, such as a test that checks one input by name.
 16. A rule that must always be true has a `property` test. See "Acceptance tests" in [write.md](write.md).
 17. Each item in **Keep working** exists.
+
+## Reader reuse
+
+Use one independent reader for a batch of tasks of the same tier. Give each task its own assessment. The reader must not use facts from another task to fill a gap. Keep the existing inputs and pass criteria for each task.
+
+Reuse the reader for a second round of minor corrections. Give the reader the changed lines and access to the full revised task and tests. Repeat the full check when a change affects design, requirements, dependencies, or test behavior. Use a fresh independent reader for such changes.
