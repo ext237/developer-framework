@@ -12,6 +12,12 @@
 
 - New `docs-repository/scripts/check_docs.py` runs the repository, feature, project, task, and writing checkers that apply, and prints one summary. It checks all the documents, or the changed files. The stop hook, the pre-commit hook, and `merge_checks.py` use it. The checkers still run on their own.
 
+- Accessibility applies to each application, not only web applications (#103). The project spec gives testable accessibility targets for each interface and platform: WCAG 2.2 AA for web content, and the platform standards for native apps. QA cases test each supported platform: keyboard or other non-pointer use, screen reader names, focus, contrast, and text size.
+
+- Framework lessons (#91). A lesson is a repeat only when the cause and the fix agree. Each independent failure is one occurrence. The local register keeps the project references, and the sent report has none. The patch uses the `asd-ste100` skill and passes the writing check. A lesson with a pending patch is not sent.
+
+- Fixed: `check_project_spec.py` never found the feature dependencies in a **Related** table, so it never warned when they differ from the feature map. Long sentences in five skill files, `REFERENCES.md`, and three evaluation fixtures are split. The task checker test names `parallel_tasks.py`, so the skill format check finds its test.
+
 - New `agent` profile in `check_writing.py` for task files and agent hand-backs: 30 words or fewer in a sentence. Inline code and machine-readable tags are not counted. `check_docs.py` selects it. The other profiles do not change.
 
 The next release is 0.2.0, the first public release. It lists all the content of the framework.

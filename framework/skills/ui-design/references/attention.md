@@ -29,7 +29,7 @@
 
 1. Give each area one primary action. A dialog, a form, and a card are each one area.
 2. Do not make a destructive action the primary action, unless destruction is the task of the screen.
-3. Use the same order for actions on each screen: the project's **Order of buttons** rows in `docs/project/patterns.md`. [forms.md](forms.md) has the rules for a form.
+3. Use the same order for actions on each screen: the project's **Order of buttons** rows in `docs/project/patterns.md`. The rules for a form are in [forms.md](forms.md).
 
 ## Color for attention
 

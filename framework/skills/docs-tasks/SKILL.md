@@ -30,7 +30,7 @@ docs/features/JAMES-004-field-history/
 1. **Task ID:** the feature ID, `T`, and a 2-digit number: `JAMES-004-T02`. Never reuse a number.
 2. **File:** the task ID and a short lowercase description: `JAMES-004-T02-record-task-changes.md`.
 3. **Status:** `Draft`, `Ready`, `In progress`, `Done`, or `Retired`.
-4. **Done record:** at Done, the coordinator adds a header line with the date, the commit, the changed lines of code and of tests, and the hand-back: `**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines, .agents/runs/JAMES-004-T02/`.
+4. **Done record:** at Done, the coordinator adds a header line with the date, the commit, the changed lines of code and of tests, and the hand-back: `**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines, .agents/runs/JAMES-004-T02/`. Then the coordinator runs the task checker with `--sync-map`.
     A Done task is a frozen record. Nobody changes it. The code, the tests, and the feature spec are the current facts. A later change is a new task. Read a Done task only for its names and its **Work log**.
 
 ## Always apply
@@ -82,7 +82,7 @@ Add this line to the project's `AGENTS.md`:
 
 ## Check the tasks
 
-Run the document check. It runs this checker and the writing check with the `agent` profile on task files:
+Run the document check. It runs this checker and the writing check with the `agent` profile on task files. Run it on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 
 ```sh
 python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <changed files>
@@ -94,7 +94,6 @@ To run only the task checker:
 python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
 ```
 
-Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds missing sections, tests without values, paths that do not exist, vague words, text copied into many tasks, and requirements with no task.
 It also finds a missing or wrong **Tier:**, and a `[security]` task below `t3`.
 It checks the **Type:** lines, the **Controls** lines, the **Run:** line, the test kinds, the **Patterns:** IDs, and the **Done record:**.

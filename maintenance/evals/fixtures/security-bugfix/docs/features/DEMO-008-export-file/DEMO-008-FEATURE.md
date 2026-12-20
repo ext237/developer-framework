@@ -41,7 +41,7 @@ None.
 
 **DEMO-008-R01** When the owner sends a file name, the system must save the titles of the owner's tasks in that file in the folder `exports`.
 
-**DEMO-008-R02** [security] If the file name has a folder in it, then the system must answer with status `400` and the text "File name not valid.", and must not write a file.
+**DEMO-008-R02** [security] If the file name has a folder, then the system must not write a file, and must answer status `400` with "File name not valid."
 
 ## Changes
 

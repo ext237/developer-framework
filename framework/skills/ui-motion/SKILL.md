@@ -44,7 +44,7 @@ Nothing overrides these rules.
 
 Use the choices in `docs/project/patterns.md`. A value in this skill is a default. Never change a project to agree with a default.
 
-1. Use the project's **Method for motion**. The default is CSS transitions and animations, with JavaScript only to set a state attribute, an index, or a measured size. An animation library of the project must obey reduced motion.
+1. Use the project's **Method for motion**. The default is CSS transitions and animations. Use JavaScript only to set a state attribute, an index, or a measured size. An animation library of the project must obey reduced motion.
 2. Animate `opacity`, `transform`, `translate`, and `scale`. Animate a size only for a sidebar or an accordion.
 3. Name each property in `transition`. Do not use `transition: all`.
 4. Take durations, curves, and stagger from the tokens. The tokens are 0 under reduced motion. For each value that is not a token, add a `prefers-reduced-motion` rule.

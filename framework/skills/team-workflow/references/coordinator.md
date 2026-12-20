@@ -35,7 +35,7 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 2. When a task file has no **Tier:**, use `t2`.
 3. Write each feature spec, each task map, and each task file on a `t3` model. Write each task to the lowest tier that it can fit. When the main session uses a lower model, tell the owner before you start.
 4. Use a `t2` model for the main session for other work.
-5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs, and on each **Done** hand-back, with `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
+5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs and on each **Done** hand-back. Give `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
     Answer each question in the task file. Give an escalated task to the next tier up. Do the same when its change fails the acceptance tests.
     The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims".
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.

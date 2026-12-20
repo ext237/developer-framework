@@ -17,6 +17,14 @@ Projects do not get this file. Setup writes a project's `AGENTS.md` from [setup/
 
 At the start of each session, run `gh issue list --state open`. When issues are open, list them for the owner. List the lessons from projects separately, and do their triage first. [maintenance/lessons-manual.md](maintenance/lessons-manual.md) has the steps. Ask which issues to work on today.
 
+## Development and evaluation
+
+Framework development and evaluation are different work. Different rules apply to each.
+
+1. **Development:** the owner asks a question or asks for a change to the framework. Read each file that the work needs: tests, checkers, fixtures, skills, and scripts. Search them, and read their history with `git log`, `git show`, and `git diff`. Reading a test or a checker is not a test run. It needs no approval.
+2. **Evaluation:** a test or check run proves that a change is correct, before a commit or a release. Run a test or a check only when the owner asks, as rule 4 says. Never change a test to make it pass. Never read the evaluation holdout file, `maintenance/evals/holdout.json`.
+3. In Claude Code, the owner-gate hook (`~/.claude/hooks/owner_gate.py`) blocks each command that names a test or a checker file, also a read-only command. When the hook blocks a read for development, read the file with the Read tool. When you must search, tell the owner in one line that the hook blocked the search. Do not stop the work to ask again.
+
 ## Rules
 
 1. Apply the "Trust and tool use" rules in [the AGENTS template](setup/templates/AGENTS-template.md) to this repository too.

@@ -24,7 +24,7 @@ A task can pass each writing rule and still give nothing to code. The ready chec
     When the reader needs many facts to build one result, split the task.
 7. When the reader has no questions, and their first 3 steps agree with **Changes**, the task passes.
     When the reader of a `t0` or `t1` task has questions that the author cannot answer with facts, raise the tier.
-8. Write the reader and the date on the `**Ready check:**` line. Set the status to `Ready`.
+8. Write the reader and the date on the `**Ready check:**` line. Set the status of the task file to `Ready`. Then run the task checker with `--sync-map`.
 
 ## Design check
 

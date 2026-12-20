@@ -21,7 +21,8 @@ metadata:
 | Task files, agent handoffs, and hand-backs | All rules below, plus [references/agent-instructions.md](references/agent-instructions.md), with the agent sentence limit. Run the checker with `--profile agent`. |
 | Requirements, specifications, test procedures, acceptance criteria | All rules below, plus [references/rules.md](references/rules.md) and [references/requirements.md](references/requirements.md). Run the checker with `--profile controlled`. |
 | Source comments and doc comments | [references/comments.md](references/comments.md) |
-| READMEs, PR descriptions, reviews, other prose | The core rules, without word limits. Run the checker with `--profile general`. |
+| READMEs and other Markdown files in the repository | All rules below. The document check uses `--profile controlled`. |
+| PR descriptions, reviews, other prose outside the repository | The core rules, without word limits. Run the checker with `--profile general`. |
 | A review or test of a document, yours or someone else's | [references/review.md](references/review.md). For requirements, add [references/requirements.md](references/requirements.md). |
 
 ## Core rules

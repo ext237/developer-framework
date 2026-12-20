@@ -387,7 +387,7 @@ def related_dependencies(docs: Path, path: Path, text: str) -> set[str] | None:
             parts = link.relative_to(features_root).parts
             if not parts:
                 continue
-            feature = re.match(rf"{FEATURE_ID}(?=-|$)", parts[0])
+            feature = re.match(rf"{FEATURE_ID.pattern}(?=-|$)", parts[0])
             if feature and (len(parts) == 1 or parts[1:] == (f"{feature[0]}-FEATURE.md",)):
                 dependencies.add(feature[0])
     return dependencies

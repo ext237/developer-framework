@@ -130,7 +130,7 @@ Add this line to the project's `AGENTS.md`:
 
 ## Check the documents
 
-Run the document check. It runs the feature, project, task, and writing checkers that apply:
+Run the document check. It runs the feature, project, task, and writing checkers that apply. Run it on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 
 ```sh
 python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <changed files>
@@ -142,7 +142,6 @@ To run one checker:
 python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 ```
 
-Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
 In a feature spec, it also finds missing sections, wrong sensitivity values, and broken **Related** links. It finds requirements that do not use one of the five forms. It finds a missing clarity check on an Approved feature spec.
 The checker warns about a number with no **Why:** and more than 5 open items. It warns about missing design decisions, incomplete source coverage rows, and missing UX states. It also checks shared contract references.

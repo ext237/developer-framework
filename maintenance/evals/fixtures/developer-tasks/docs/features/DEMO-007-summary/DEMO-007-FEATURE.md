@@ -39,7 +39,7 @@ None.
 
 ## Requirements
 
-**DEMO-007-R01** When the code calls `summary` with an owner, the system must return the number of closed tasks, the number of tasks, and the percentage of closed tasks.
+**DEMO-007-R01** When the code calls `summary` with an owner, the system must return the closed count, the total count, and the closed percentage.
 
 ## Changes
 

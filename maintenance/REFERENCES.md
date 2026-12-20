@@ -226,7 +226,7 @@ These are opinion pieces, not standards. They gave the lists of generic defaults
 
 - [W3C CSS Easing Functions Level 2](https://www.w3.org/TR/css-easing-2/)
 - [MDN, linear() CSS function](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/linear)
-- [Chris Coyier, Overshooting 1.0 in linear() for Fun and Profit](https://blog.master.dev/overshooting-linear/): examples of small overshoots for feedback on state changes.
+- [Chris Coyier, Overshooting 1.0 in linear() for Fun and Profit](https://blog.master.dev/overshooting-linear/): examples of small overshoots. They give feedback on state changes.
 
 ### Micro-interactions and the pattern register
 
@@ -364,7 +364,7 @@ Ideas only, in the framework's own words.
 - [Chromium CL tips](https://chromium.googlesource.com/chromium/src/+show/278fd13f92cd28348c76ddda3e47dbf94de7d8fa/docs/cl_tips.md): one type of change in each change. A refactor and a behavior change are separate tasks.
 - [GitHub Spec Kit tasks command](https://www.mintlify.com/github/spec-kit/commands/tasks): tasks that can run at the same time. The framework finds them with a script, not a mark.
 - [GOV.UK, accessibility acceptance criteria](https://insidegovuk.blog.gov.uk/2018/01/24/improving-accessibility-with-accessibility-acceptance-criteria/) and [Section508.gov, Ready and Done](https://www.section508.gov/develop/integrate-section-508-in-agile-sprint/): specific accessibility results in each work item. The **Accessibility** control.
-- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): a delegated task gives the objective, the output, the tools, and the boundaries.
+- [Anthropic, How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system): each delegated task has four parts. They are the objective, the output, the tools, and the boundaries.
 - [O'Reilly Radar, The right amount of spec](https://oreilly.com/radar/the-right-amount-of-spec-for-agentic-development): old specs mislead. A Done task is a frozen record.
 
 ## Email
