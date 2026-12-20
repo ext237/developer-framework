@@ -92,7 +92,7 @@ Keep existing document paths in an existing project. Record a changed path in th
 
 ## Check the documents
 
-Run all the document checks with one command. Each document skill's checker runs when it applies: repository documents, feature documents, the project spec, task files, and writing.
+Run all the document checks with one command. Each document skill's checker runs when it applies: repository documents, feature documents, the project spec, task files, and writing. Run it on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 
 ```sh
 python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root .
@@ -112,7 +112,6 @@ python3 -I .agents/skills/docs-repository/scripts/check_repo_docs.py .
 python3 -I .agents/skills/docs-repository/scripts/check_repo_docs.py . --expect install,changelog --since main
 ```
 
-Run this checker on the files that you created or changed, before you hand back the work. Fix each failure in those files.
 The checker finds missing required documents, missing headings, broken local links, and changelog errors.
 Use `--expect` to name the documents that the project needs, from the table above.
 Missing headings are warnings, because an existing project can keep its own headings.

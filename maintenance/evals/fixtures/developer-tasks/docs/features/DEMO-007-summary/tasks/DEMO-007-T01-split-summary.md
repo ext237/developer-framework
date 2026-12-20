@@ -20,7 +20,7 @@ Moves the counts of `summary()` to their own function.
 
 ## Requirements
 
-**DEMO-007-R01** When the code calls `summary` with an owner, the system must return the number of closed tasks, the number of tasks, and the percentage of closed tasks.
+**DEMO-007-R01** When the code calls `summary` with an owner, the system must return the closed count, the total count, and the closed percentage.
 
 ## Current state
 
@@ -28,7 +28,7 @@ Moves the counts of `summary()` to their own function.
 
 ## Changes
 
-- `src/tasklog/summary.py`: add `closed_counts(owner: str) -> tuple[int, int]`. It returns the number of closed tasks and the number of all tasks of the owner. [src: src/tasklog/summary.py]
+- `src/tasklog/summary.py`: add `closed_counts(owner: str) -> tuple[int, int]`. It returns the closed count and the total count for the owner. [src: src/tasklog/summary.py]
 - `src/tasklog/summary.py`: `summary()` calls `closed_counts()`. [src: src/tasklog/summary.py]
 
 ## Data and examples

@@ -4,6 +4,7 @@ THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-fr
 
 This test file checks that the docs-tasks checker still finds each problem correctly.
 The checker is framework/skills/docs-tasks/scripts/check_tasks.py. Projects run the checker on their task files.
+It also tests framework/skills/docs-tasks/scripts/parallel_tasks.py, which lists the tasks that can run at the same time.
 
 How to run this test file:
     Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.

@@ -40,7 +40,7 @@ Nothing overrides these rules.
 1. Meet WCAG 2.2 AA contrast in each theme. Text needs 4.5:1. Large text, icons, control edges, and focus outlines need 3:1.
    Never use color as the only signal.
 2. Respect the user's settings: theme, contrast, reduced transparency, reduced motion, forced colors, and text size.
-3. Make each target 24 by 24 CSS pixels or more. WCAG 2.2 success criterion 2.5.8 has the exceptions, such as a link inside text, or a smaller target with enough space around it.
+3. Make each target 24 by 24 CSS pixels or more. WCAG 2.2 success criterion 2.5.8 has the exceptions. Examples: a link inside text, or a smaller target with enough space around it.
 4. Give each swipe, tilt, shake, pinch, or multi-finger action a normal control that does the same thing. Let the user turn off an action that starts from device motion. WCAG 2.2 success criteria 2.5.1 and 2.5.4.
 5. Use one control type for each type of input in the app. Use one style for one meaning: one error style, one card style, one link style.
 6. Give feedback for each user action at once. The control shows its pressed or busy state before the result arrives.
@@ -60,7 +60,7 @@ Use the choices in `docs/project/patterns.md`. A value in this skill is a defaul
 5. Design each screen in each theme of the project. The default is a light and a dark theme. When the **Dark theme** choice is "No", do not add a dark theme, and do not report it as missing.
 6. Group related items with less space between them than between groups.
 7. Align items to a shared edge. Each new edge adds visual noise.
-8. Use decoration, such as glass, glow, and gradients, only when the project's choice permits it, and on a few surfaces only. Content stays on solid surfaces.
+8. Use decoration, such as glass, glow, and gradients, only when the project's choice permits it. Use it on a few surfaces only. Content stays on solid surfaces.
 9. Give each effect a job: it tells the user what is happening, where they are, or what they can do. Remove an effect with no job. The patterns to avoid are in [references/smells.md](references/smells.md).
 10. Write the interface text for the user. Do not show library names, internal state names, or IDs without a user reason.
 
