@@ -14,13 +14,13 @@ A task can pass each writing rule and still give nothing to code. The ready chec
     python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root .
     ```
 
-2. Give the task to a reader who did not write it. Use a separate agent with no memory of the plan.
+2. Give the task to a reader who did not write it. Use an independent agent with no memory of the plan. See Reader reuse below.
     Use a reader of the task's tier. For `t0`, use a `t1` reader. When a reader of that tier cannot code from the task, the coder of that tier cannot either.
 3. The reader gets the task file, its test file, and the repository only. The reader does not code.
 4. The reader writes each question that they must ask before they can code. Each guess that the reader must make is a question.
 5. The reader also writes the first 3 things they will do, with file paths.
     The reader also lists each rule that only an example shows, with no sentence that states it.
-6. When the reader has a question, the author adds the fact to the task. Then run the check again.
+6. When the reader has a question, the author adds the fact to the task. Then run the check again. See Reader reuse below.
     When the reader needs many facts to build one result, split the task.
 7. When the reader has no questions, and their first 3 steps agree with **Changes**, the task passes.
     When the reader of a `t0` or `t1` task has questions that the author cannot answer with facts, raise the tier.
