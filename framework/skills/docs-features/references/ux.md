@@ -2,7 +2,7 @@
 
 **Goal:** a designer or a developer knows each screen, each state, and each step of the flow, so no state is left to a guess.
 
-The UX document is optional. Add it when the feature has screens or flows that the feature spec cannot describe in short requirements.
+Apply the `docs-gui-design` skill. A UX document is required when the feature adds or changes screens, controls, states, or user flows that need design decisions. Obtain approval before task planning. Record the reason when no UX document is needed.
 Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
 
 ## Rules
