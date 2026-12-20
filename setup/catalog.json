@@ -8,6 +8,8 @@
         "dependencies",
         "defects",
         "docs-features",
+        "docs-software-design",
+        "docs-gui-design",
         "docs-repository",
         "docs-tasks",
         "logging",
