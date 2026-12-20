@@ -15,7 +15,7 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 6. Test the normal path, the limits, and each failure path in the requirement. Bad input includes a missing value, the wrong type, and a value out of range. Failure paths include a repeated request, two users who change one record, and a lost connection.
 7. Test the user-visible permission behavior with an allowed user and a denied user. Use the interface requirement ID in **Covers**. Confirm the enabled, absent, or disabled state that the requirement specifies. Check any required explanation with the keyboard and screen reader.
    Example: the allowed user sees an enabled Export button. The denied user does not see the Export button. The separate SEC case proves that the app refuses the protected action.
-8. Include accessibility cases for each accessibility requirement: keyboard only, screen reader names, zoom to 200%.
+8. Include accessibility cases for each accessibility requirement on every supported platform. Test keyboard or equivalent non-pointer operation, screen reader names and navigation, focus, contrast, and text scaling. For web content, test zoom to 200%. For native apps, test the platform's accessibility settings and assistive technologies. Record the applicable criteria, test method, and expected result.
 9. Mark each case **Automated** (give the test file and test name) or **Manual**.
 10. Use synthetic test data only. Never use real customer data.
 

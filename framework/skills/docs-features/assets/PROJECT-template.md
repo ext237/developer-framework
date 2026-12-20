@@ -46,7 +46,7 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 
 ## Quality targets
 
-**PROJ-N01** [A target for the whole product, such as "Each page meets WCAG 2.2 AA."]
+**PROJ-N01** [A target for the whole product. For accessibility, use WCAG 2.2 AA for web content and applicable accessibility criteria and platform standards for native applications.]
 
 ## Feature map
 

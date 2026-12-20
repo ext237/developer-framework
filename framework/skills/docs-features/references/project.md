@@ -47,7 +47,9 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 13. List the users and stakeholders of the current scope. A stakeholder can be affected without using the product. Describe future audiences outside the current scope in **Non-goals**.
 14. Put excluded work in **Non-goals**. Put a value that a person can change in the settings register. **(reviewer)**
 15. Keep a target for the whole product or a shared behavior in **Quality targets**. Put a result that only one feature must produce in that feature's requirements.
-16. When features share threat facts, record a **Data and threat summary**. State protected data categories, actors, trust boundaries, and approved test scope. SEC files link to the summary and state additions or narrower scope.
+16. Accessibility applies to every application, not only web applications. Define testable accessibility targets for each supported interface and platform. Use WCAG 2.2 AA for web content and applicable accessibility criteria and native platform standards for other interfaces. Link the QA cases that verify these targets.
+
+17. When features share threat facts, record a **Data and threat summary**. State protected data categories, actors, trust boundaries, and approved test scope. SEC files link to the summary and state additions or narrower scope.
 
 ## IDs
 
