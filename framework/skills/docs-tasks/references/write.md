@@ -105,3 +105,7 @@ Each of these words means that the author did not write the fact. Replace the wo
 | "as needed", "if needed", "where needed" | The condition |
 | "etc." | The closed list |
 | "confirm before coding" | The fact. Find it now, or add a question. |
+
+## Test compilation
+
+When the language and test runner support it, compile acceptance tests against the approved interface stubs before handoff. Use the project test toolchain. Do not add a reference implementation only to compile tests. Compilation does not replace execution against the finished code or any required behavioral test.
