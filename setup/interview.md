@@ -45,7 +45,7 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 
 | Question | Field | Default or source |
 | --- | --- | --- |
-| Do you want the framework files in Git? Answer yes when other people or a cloud agent work on the project. Answer no when only you use the framework, on this computer. | `framework_in_git` | `false`: the framework files go in `.gitignore` |
+| Do you want the framework files in Git? Answer yes when other people or a cloud agent work on the project. Answer no when only you use the framework, on this computer. **Ask this question for every Git project. Do not use the default without the owner's answer.** | `framework_in_git` | `false`: after the owner answers no, the framework files go in `.gitignore` |
 | Ask only when the framework files are in Git: do you want the framework files in the zip downloads and release archives of the project? | `framework_in_archives` | `false`. Setup adds `export-ignore` lines to `.gitattributes` |
 | Does Git track the feature documents? | `git_tracks.features` | `true` |
 | Does Git track the security test documents? Ask this question for a public repository. | `git_tracks.security_docs` | `true` for a private repository |

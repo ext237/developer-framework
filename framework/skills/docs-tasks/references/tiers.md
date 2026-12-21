@@ -26,7 +26,7 @@ Add `--project-skills` with the language skills, such as `python,react`. Setup g
 
 | Tier | Strength | Agents | Work |
 | --- | --- | --- | --- |
-| `t0` | Simple. A local model. | The `t0` command in `models.json` | Stubs, scaffolding, renames, moves, and simple code that copies a pattern in the project |
+| `t0` | Simple. Codex, with the settings that `models.json` gives. | The `t0` runner in `models.json` | Stubs, scaffolding, renames, moves, and simple code that copies a pattern in the project |
 | `t1` | Light | `developer-t1` | Simple code to a design that the task gives, test data, and small document updates |
 | `t2` | Standard | `developer`, `reviewer`, `qa`, `performance` | Most tasks, task files, code comments, tests, and reviews |
 | `t3` | Strong | `developer-t3`, `reviewer-t3`, `security` | Requirements, task maps, SEC cases, security reviews, complex code, other `[security]` tasks, and the review of `t3` and `t4` code |
@@ -163,7 +163,7 @@ Exception: the `security-validator` runs in the other runtime from the `security
     After the run, run `git status --porcelain` in the worktree. Each changed file must be in the task's **Changes**.
     Discard each other change, and report it to the owner.
 4. The other runtime can be missing, logged out, or out of usage. Then give the task to the developer agent of the tier. Tell the owner.
-5. The checks and the review stage check the code the same for each runtime.
+5. The checks, and the merge review stage, check the code the same for each runtime.
 
 ## Run a `t0` task
 
@@ -190,4 +190,4 @@ ANTHROPIC_BASE_URL=http://localhost:11434 ANTHROPIC_AUTH_TOKEN=ollama ANTHROPIC_
 
 1. A local model needs memory for a large context. Set `OLLAMA_CONTEXT_LENGTH` to 32768 or more. Claude Code sends long instructions with each request.
 2. A local model does not fall back to a cloud model. When Ollama does not answer, the run fails. Report the run as NOT RUN, and give the task to `developer-t1`.
-3. Use a local model only for `t0` tasks. Local models do multi-step tool work less reliably than cloud models.
+3. The `t0` runner is codex. This local-model example is an option only. No tier uses it by default. Code reviews run on `t0` by default, and a frontier reviewer runs only when the owner asks. Local models do multi-step tool work less reliably than cloud models. Check each review finding against the file.

@@ -57,7 +57,7 @@ Cost controls:
 - The whole run stops at --max-cost (default $1.00).
 - --dry-run lists the cases and the highest expected cost. Show this list to the owner before a run.
   With --holdout, it lists only the case IDs, so that the session does not see the held-out prompts.
-  The owner approves each run that uses model calls.
+  The owner's explicit request approves the run that uses model calls. Do not ask for a second approval.
 - The sessions have no per-session spending limit. The model can see such a limit, and it changes
   its choices to save money. Example: it does the work itself instead of handing it to a role agent.
 - Each case runs 1 time by default. Use --runs 3 only when the owner asks.
@@ -603,7 +603,7 @@ def main() -> int:
             for case in cases:
                 print(f"SELECTED {case['id']}" if args.holdout else f"SELECTED {case['id']}: {case['prompt']}")
             print(f"COST up to ${expected_cost(cases, args.runtime or ['claude'], args.runs):.2f}, "
-                  f"and the run stops at ${args.max_cost:.2f}. The owner approves the run first.")
+                  f"and the run stops at ${args.max_cost:.2f}. The owner's explicit request approves the run.")
             return 0
         runtimes = find_programs(args.runtime or ["claude"])
     except (RuntimeError, OSError, json.JSONDecodeError) as error:

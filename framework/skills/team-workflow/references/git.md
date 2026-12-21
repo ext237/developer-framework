@@ -15,7 +15,7 @@ The merge and release rules are in the `definition-of-done` skill. This file cov
     ```
 
 4. Remove the worktree after the merge: `git worktree remove ../james-004-t02`.
-5. A reviewer, QA, or security agent works at the final commit of the change. It does not commit to the developer's branch.
+5. At merge, a reviewer, QA, or security agent works at the final commit of the change. It does not commit to the developer's branch.
 
 ## Commits
 

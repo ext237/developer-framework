@@ -30,7 +30,7 @@ Keep the **Results** table empty until the first run. Record each run of each ca
 
 Cases from the feature spec find missing protection. Cases from the code find the entry points that the feature spec does not name.
 
-1. After the review stage, read the diff at the final commit.
+1. At merge, after the merge review stage, read the diff at the final commit.
 2. List each new or changed entry point. Entry points: routes, form fields, API parameters, file uploads, and command-line arguments.
     Webhooks and calls to external services are entry points too.
 3. Add a case for each entry point that no case covers. Use the "Cases to consider" table.

@@ -61,13 +61,13 @@ A cut in the first three rows saves the most tokens.
     python3 -I maintenance/scripts/token_review.py compare
     ```
 
-3. Get a review from a separate agent. Never review the work of your own session. Use Codex in read-only mode, with the brief in "Review brief" below. Close the input with `< /dev/null`, and stop the run after 20 minutes:
+3. Get a review from a separate agent. Never review the work of your own session. Use the `t0` runner from `models.json`, with the brief in "Review brief" below. Run it in a working folder that holds the branch, and follow "Merge code reviews" in `maintenance/README.md`. The model makes its own diff. Stop the run after 20 minutes:
 
     ```sh
-    perl -e 'alarm shift; exec @ARGV' 1200 codex exec -s read-only \
-      -c model_reasoning_effort="medium" --ephemeral -C . -o review.md \
-      "Read the Review brief in maintenance/token-review.md and follow it." < /dev/null
+    perl -e 'alarm shift; exec @ARGV' 1200 codex exec -s read-only -m <t0 model from models.json> -c model_reasoning_effort="<t0 codex_effort from models.json>" --ephemeral -C . -o review.md "Read the Review brief in maintenance/token-review.md and follow it. The branch is <branch>. The base is main." < /dev/null
     ```
+
+    Run `git status --porcelain` in the working folder after the review. The output must be empty. When codex does not answer, report the review as NOT RUN.
 
 4. Check each finding against the file. Remove each finding that is false, or that a decision above closes.
 5. Write each finding that remains in "Open items" below. Use the format in "Finding format".

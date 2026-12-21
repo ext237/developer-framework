@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- Make the initial documentation workflow explicit when setup finds no `docs/README.md`.
+- Require the coordinator to read the current project brief before asking release-scope questions.
+- Require an explicit Git-tracking decision before setup installs framework files.
+- Clarify that setup must show the dependency and security review before asking the owner to install tools.
+- Treat a clear owner request as approval. Limit replies to a plain-spoken risk explanation or completion.
+- Workflow change: the code review, QA, and security agents no longer run after each task. They run at merge only when the owner requests each review. Asking to merge does not start a review. The coordinator asks which reviews to run, and runs only those. The team-workflow skill and its references changed. So did the reviewer and security agents, the AGENTS template, the working guide, the docs-tasks tiers reference, and the README.
+- New review instructions file, `code-review/assets/review-prompt.md`. Each review request sends it to the reviewer. It sets the expected result: a verdict and a list of defects with file, line, severity, and rule. A description of the change is not a result. The `code-review` skill, the `reviewer` agent, and the team-workflow coordinator name the file.
+- The `t0` runner is codex, with the settings that `models.json` gives. The local Ollama command is no longer the `t0` runner. `build_agents.py` accepts codex or claude for each tier, with no `command` runner. Code reviews run on the `t0` runner by default. A frontier reviewer runs only when the owner asks. The coordinator sends the reviewer only the repository, the branch, and the base branch. No bundle of files or diff goes to any reviewer. The reviewer makes its own diff. Each credential passes as an environment variable for one run. The `reviewer`, `code-review`, and `team-workflow` files, the AGENTS template, and the token review changed. The security review keeps its runner.
+
 - Faster checks for this repository. `run_checks.py` runs each framework test file in its own process, at the same time. New `--fast` leaves out the two browser test files. New `--browser` runs only those. A new GitHub workflow, "Browser tests", runs them when a UI file changes. A new pre-commit hook, `maintenance/hooks/pre-commit`, checks the staged Markdown files with the writing rules. `AGENTS.md` rule 3 gives the word limits.
 
 - The coordinator can change `models.json`, `settings.json`, and `settings.local.json` after one confirm prompt. A change to the hooks in the settings gets a prompt that says so. An edit of a skill, an agent, or a test file also gets a prompt. The prompt says that the owner and the coordinator must agree first. It also says that no file changes to make a test pass. A registered Git worktree counts as part of the project. Nobody reads a secrets file, except the example files. In the settings template, the framework edit rules move from `deny` to `ask`. The push, merge, release, publish, and deploy rules move too. The secret read rules stay in `deny`.

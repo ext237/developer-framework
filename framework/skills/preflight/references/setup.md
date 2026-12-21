@@ -7,8 +7,8 @@
 1. Run the script with `--setup`. It lists each tool of the selected skills, installed or missing.
 2. Remove the tools whose "When" condition does not apply to the project. Say which, and why.
 3. Write the dependency report for the remaining tools. Use the `dependencies` skill's `references/report.md`.
-4. Ask the owner about the missing tools that are RECOMMENDED. Use one message, in the format below.
-5. Tell the owner about each tool that is not safe or not current, installed or missing. Recommend an update or a replacement.
+4. Tell the owner about each tool that is not safe or not current, installed or missing. Recommend an update or a replacement.
+5. Ask the owner about the missing tools that are RECOMMENDED. Use one message, in the format below.
 6. Run the script again after the owner installs tools. Record the result.
 
 ## Report and ask

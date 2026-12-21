@@ -1,10 +1,13 @@
 {
-    "about": "The one place that names the models. tiers: t0 is the weakest and t4 is the strongest. t4 is only for security code and high-risk code. Each tier gives a model name for each runtime. An empty name means that the agent uses the model of the main session. claude_effort and codex_effort set the reasoning effort, such as low, medium, high, or xhigh. An empty effort uses the default of the client. t0 is a local model: it runs as a separate command, not as an agent file. An empty t0 command means that t0 tasks go to t1. roles: the tier of each role agent, and the extra tier copies of the role. A copy is named <role>-<tier>, such as developer-t1. runner: the runtime that codes the tasks of the tier: claude, codex, or command (t0 only). runners: the command line that starts each runtime for one task, from the other runtime. After a change, run build_agents.py again. The docs-tasks skill's references/tiers.md has the rules.",
+    "about": "The one place that names the models. tiers: t0 is the weakest and t4 is the strongest. t4 is only for security code and high-risk code. Each tier gives a model name for each runtime. An empty name means that the agent uses the model of the main session. claude_effort and codex_effort set the reasoning effort, such as low, medium, high, or xhigh. An empty effort uses the default of the client. t0 runs on codex, with the same settings as t1. A role can use t0, and code reviews run on t0 by default. roles: the tier of each role agent, and the extra tier copies of the role. A copy is named <role>-<tier>, such as developer-t1. runner: the runtime that codes the tasks of the tier: claude or codex. runners: the command line that starts each runtime for one task, from the other runtime. After a change, run build_agents.py again. The docs-tasks skill's references/tiers.md has the rules.",
     "tiers": {
         "t0": {
-            "use": "Simple, local: stubs, scaffolding, renames, and simple code from a Ready task that names each function",
-            "runner": "command",
-            "command": ""
+            "use": "Simple: stubs, scaffolding, renames, and simple code from a Ready task that names each function. Code reviews run on t0 by default",
+            "runner": "codex",
+            "claude": "haiku",
+            "claude_effort": "",
+            "codex": "gpt-6-luna",
+            "codex_effort": "high"
         },
         "t1": {
             "use": "Light: simple code to a given design, test data, and small document updates",
@@ -45,7 +48,7 @@
     },
     "roles": {
         "developer": {"tier": "t2", "copies": ["t1", "t3", "t4"]},
-        "reviewer": {"tier": "t2", "copies": ["t3"]},
+        "reviewer": {"tier": "t0", "copies": ["t2", "t3"]},
         "qa": {"tier": "t2", "copies": []},
         "security": {"tier": "t3", "copies": ["t4"]},
         "security-validator": {
