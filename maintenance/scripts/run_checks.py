@@ -17,8 +17,16 @@ Commands:
         Run the checks of the three groups. Do this before a release. Show one line for each check.
     python3 -I maintenance/scripts/run_checks.py --repo
         Run only the repo checks. Also --framework and --project.
+    python3 -I maintenance/scripts/run_checks.py --fast
+        Run the three groups, but leave out the browser tests (BROWSER_TESTS). They are slow and need Playwright.
+        GitHub runs them when a UI asset file changes. Run the full set before a release.
+    python3 -I maintenance/scripts/run_checks.py --browser
+        Run only the browser tests. The GitHub "Browser tests" workflow uses this.
     python3 -I maintenance/scripts/run_checks.py --csv
         Also add one row for each test and each action to test-times.csv. Temporary, for issue #64.
+        With --csv, the framework tests run one after another, so that each test has its own time.
+
+The framework test files run at the same time, each in its own process. The test files use temporary folders only.
     python3 -I maintenance/scripts/run_checks.py --verbose
         Also show the full output of each check.
 
@@ -35,12 +43,14 @@ Exit codes: 0 = each check passed, 1 = a check failed, 3 = a tool is missing, so
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -74,6 +84,9 @@ TOOLS = {
 # The tools of the checks that are not unit tests. The unit tests name their tools in require() calls.
 GROUP_TOOLS = {"repo": ["git", "gitleaks"], "framework": [], "project": ["git", "gitleaks", "pytest", "uv", "ruff"]}
 TEST_FOLDERS = {"repo": "maintenance/tests/repo", "framework": "maintenance/tests/framework"}
+# The framework test files that start a browser. They are slow, and they need Playwright.
+# --fast leaves them out, and the GitHub "Browser tests" workflow runs them when a UI asset file changes.
+BROWSER_TESTS = ("test_ui_assets.py", "test_check_images.py")
 # A missing tool in the output of a check. Two formats: "MISSING DEPENDENCY: php." and "MISSING DEPENDENCY gitleaks (needed by ...)".
 MISSING_TOOL = re.compile(r"MISSING DEPENDENCY:? ([@A-Za-z][\w@/+.-]*?)(?=[.:](?:\s|$)|\s\()")
 
@@ -85,12 +98,15 @@ REQUIRE = re.compile(r'require\(self, [^,]+, "([^"]+)"')
 
 
 # Return each missing tool, with the groups that need it. A tool that is not in TOOLS is missing too.
-def missing_tools(groups: list[str]) -> dict[str, list[str]]:
+# framework_files names the framework test files that run. None means each file. Only those files give tools.
+def missing_tools(groups: list[str], framework_files: list[str] | None = None) -> dict[str, list[str]]:
     needed: dict[str, list[str]] = {}
     for group in groups:
         names = list(GROUP_TOOLS[group])
         if group in TEST_FOLDERS:
             for path in sorted((ROOT / TEST_FOLDERS[group]).glob("test_*.py")):
+                if group == "framework" and framework_files is not None and path.name not in framework_files:
+                    continue
                 names += REQUIRE.findall(path.read_text(encoding="utf-8"))
         for name in names:
             needed.setdefault(name, [])
@@ -127,9 +143,46 @@ def repo_checks() -> list[tuple[str, list[str] | None]]:
     return items
 
 
-def framework_checks() -> list[tuple[str, list[str] | None]]:
-    py = sys.executable
-    return [("Framework tests", [py, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests/framework"])]
+# Return the names of the framework test files that run. mode: "all", "fast" (no browser tests), or "browser" (only those).
+def framework_files(mode: str = "all", folder: Path | None = None) -> list[str]:
+    names = sorted(path.name for path in (folder or ROOT / TEST_FOLDERS["framework"]).glob("test_*.py"))
+    if mode == "fast":
+        return [name for name in names if name not in BROWSER_TESTS]
+    if mode == "browser":
+        return [name for name in names if name in BROWSER_TESTS]
+    return names
+
+
+# Return the framework test check. With serial, one command runs the whole folder, for the times of --csv.
+def framework_checks(mode: str = "all", serial: bool = False) -> list[tuple[str, list[str] | tuple | None]]:
+    if serial:
+        return [("Framework tests", [sys.executable, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests/framework"])]
+    label = {"all": "Framework tests", "fast": "Framework tests (without browser tests)", "browser": "Framework browser tests"}[mode]
+    return [(label, ("parallel", framework_files(mode)))]
+
+
+# Run each test file in its own process, all at the same time. Return one result for all of them.
+# The output lists each file. It also shows the full output of each file that failed.
+def run_parallel(files: list[str], folder: Path | None = None) -> subprocess.CompletedProcess:
+    folder = folder or ROOT / TEST_FOLDERS["framework"]
+
+    def run_one(name: str) -> subprocess.CompletedProcess:
+        command = [sys.executable, "-B", "-m", "unittest", "discover", "-s", str(folder), "-p", name]
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+        # Python 3.10 and 3.11 exit with 0 when no test ran. A misspelled file name must not pass.
+        if result.returncode == 0 and "Ran 0 tests" in result.stderr + result.stdout:
+            return subprocess.CompletedProcess(command, 1, result.stdout, result.stderr + "\nNo test ran in " + name)
+        return result
+
+    if not files:
+        return subprocess.CompletedProcess(files, 1, "No test file ran. The list of test files is empty.", "")
+    with ThreadPoolExecutor(max_workers=min(len(files), os.cpu_count() or 4)) as pool:
+        results = list(pool.map(run_one, files))
+    lines = [f"{'FAIL' if result.returncode else 'ok  '} {name}" for name, result in zip(files, results)]
+    for name, result in zip(files, results):
+        if result.returncode:
+            lines += ["", f"--- {name} ---", (result.stdout + result.stderr).rstrip()]
+    return subprocess.CompletedProcess(files, 1 if any(result.returncode for result in results) else 0, "\n".join(lines), "")
 
 
 def project_checks() -> list[tuple[str, list[str] | None]]:
@@ -149,7 +202,8 @@ def with_csv(name: str, cmd: list[str]) -> list[str]:
 
 
 GROUPS = {"Skill format": "repo", "Chat versions in dist/": "repo", "Writing": "repo", "Token review open items": "repo",
-          "Repo tests": "repo", "Secret scan (Gitleaks)": "repo", "Framework tests": "framework", "Project pass": "project"}
+          "Repo tests": "repo", "Secret scan (Gitleaks)": "repo", "Framework tests": "framework", "Project pass": "project",
+          "Framework tests (without browser tests)": "framework", "Framework browser tests": "framework"}
 
 
 def main() -> int:
@@ -158,6 +212,8 @@ def main() -> int:
     group.add_argument("--repo", action="store_true", help="run only the repo checks")
     group.add_argument("--framework", action="store_true", help="run only the framework checks")
     group.add_argument("--project", action="store_true", help="run only the project pass")
+    group.add_argument("--browser", action="store_true", help="run only the browser tests")
+    parser.add_argument("--fast", action="store_true", help="leave out the browser tests")
     parser.add_argument("--csv", action="store_true", help="add one row for each test and action to test-times.csv")
     parser.add_argument("--verbose", action="store_true", help="show the full output of each check")
     args = parser.parse_args()
@@ -165,21 +221,22 @@ def main() -> int:
     import timing
 
     # Select the groups. With no group option, run the three groups.
-    every = not (args.repo or args.framework or args.project)
-    selected: list[tuple[str, list[str] | None]] = []
+    every = not (args.repo or args.framework or args.project or args.browser)
+    mode = "browser" if args.browser else "fast" if args.fast else "all"
+    selected: list[tuple[str, list[str] | tuple | None]] = []
     if every or args.repo:
         selected += repo_checks()
-    if every or args.framework:
-        selected += framework_checks()
+    if every or args.framework or args.browser:
+        selected += framework_checks(mode, serial=args.csv and mode == "all")
     if every or args.project:
         selected += project_checks()
     if args.csv:
         timing.run_id()
 
     # Find each tool first. When one is missing, run no check: the run would only fail.
-    groups = [group for group, chosen in (("repo", args.repo), ("framework", args.framework), ("project", args.project))
+    groups = [group for group, chosen in (("repo", args.repo), ("framework", args.framework or args.browser), ("project", args.project))
               if every or chosen]
-    missing = missing_tools(groups)
+    missing = missing_tools(groups, framework_files(mode))
     if missing:
         line = "=" * 72
         print(f"{line}\nSTOPPED: no check ran. {len(missing)} tool(s) are missing:")
@@ -198,7 +255,10 @@ def main() -> int:
     total = 0.0
     for name, cmd in selected:
         start = time.monotonic()
-        result = subprocess.run(with_csv(name, cmd) if args.csv else cmd, cwd=ROOT, capture_output=True, text=True)
+        if isinstance(cmd, tuple):
+            result = run_parallel(cmd[1])
+        else:
+            result = subprocess.run(with_csv(name, cmd) if args.csv else cmd, cwd=ROOT, capture_output=True, text=True)
         seconds = time.monotonic() - start
         total += seconds
         status = "PASS" if result.returncode == 0 else "FAIL"

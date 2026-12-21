@@ -40,7 +40,7 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 10. Short sentences do not mean less information. Use more sentences, not fewer facts.
 11. Give the expected result, not the steps to write the code. A task gives the result, the inputs and outputs, the limits, the acceptance tests, and the controls. The developer agent of each tier has its own process.
 12. For a `t0` or `t1` task, also give the full signature of each function, and exact inputs with their outputs. In **Current state**, name one file to copy. For the first scaffold, give the file layout and target names instead.
-13. When an example in **Data and examples** shows a rule, such as an order, a format, a limit, or a default, also write the rule in a sentence in **Changes**, **Errors**, or **Controls**. A model can miss a rule that only an example shows.
+13. An example in **Data and examples** can show a rule. Examples of a rule: an order, a format, a limit, or a default. Also write the rule in a sentence in **Changes**, **Errors**, or **Controls**. A model can miss a rule that only an example shows.
 14. Do not repeat rules from `AGENTS.md` or from a skill. The agent loads those files already. More text costs tokens and does not give better code.
 15. A task that changes a screen names the pattern register entries that it uses on its **Patterns:** line, from `docs/project/patterns.md`. Use the IDs from the UX document. When no UX document exists, use the register entries directly. Never use a `Replaced` entry.
 16. When no pattern applies, write "None." and state why. Use the platform rules and the feature's accessibility requirements.
@@ -66,10 +66,10 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 2. Each line is a fact with values, and a source tag. Copy the control from the feature's SEC case, and add its `S` ID to **Covers**.
    For a shared project rule, cite the section in `architecture.md` or `AGENTS.md`. Give the exact value that applies to this task.
 3. **Access** uses the role names in **Actors**. When the app has no roles, identify any permissions the task still uses. Examples include file permission, sandbox access, and access to a service.
-4. Give the **Data** control for each field that the feature's **Data** section marks Personal or Secret: how the code stores it, logs it, and shows it.
-5. Write "None." and the reason when a line does not apply. When **Changes** names a route, a form, a query, a login, a permission, a secret, a token, or an outside call, "None." alone fails the checker.
+4. Give the **Data** control for each field that the feature's **Data** section marks Personal or Secret. Say how the code stores it, logs it, and shows it.
+5. Write "None." and the reason when a line does not apply. Some names make "None." wrong. These are a route, a form, a query, a login, a permission, a secret, a token, and an outside call. When **Changes** names one, "None." alone fails the checker.
 6. Never write a general phrase, such as "best practices", "secure coding", or "industry standards". The checker fails it.
-7. **Accessibility** gives the result for the user. For web work, cite the WCAG 2.2 success criterion. For native screens, cite the requirement and the platform guidance. Examples: the keyboard order, where the focus goes after an action, the name of a control, and the message that a screen reader announces. Do not give code steps.
+7. **Accessibility** gives the result for the user. For web work, cite the WCAG 2.2 success criterion. For native screens, cite the requirement and the platform guidance. Examples: the keyboard order, where the focus goes after an action, and the name of a control. Another example: the message that a screen reader announces. Do not give code steps.
 8. A task with a `[security]` requirement lists at least one `S` ID in **Covers**.
 9. Each control that is not "None." has an acceptance test that shows it. A test that shows a refusal gives the exact refusal result.
 
@@ -79,7 +79,7 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 
 1. The task author writes the acceptance test code, in the same pass as the task file. Write each test against the names, paths, and types in **Changes**, and the exact values in **Given**, **When**, and **Then**. The test must fail for the missing behavior.
    For a compiled target, follow the language skill. Add the smallest compiling signatures or fixture the tests need. Keep this scaffold editable by the developer. Before Ready, compile the target. See the new test fail without a compiler error or a process crash. Existing tests must still build and pass.
-   For Swift, run `swiftlint lint --strict <test-file>` on each new or changed acceptance test before Ready. Run it from the directory with the project's SwiftLint config.
+   For Swift, run `swiftlint lint --no-cache --strict <test-file>` on each new or changed acceptance test before Ready. Run it from the directory with the project's SwiftLint config.
 2. Commit the test file with the task file. The ready check reads both.
 3. After that commit, the test file is protected. The developer does not change, skip, or weaken a test in it. When a test must change, for example because a name must change, the developer hands back a **Question**. The hand-back checker fails a change to a protected test file, and each new skip marker.
 4. Give the **Run:** line: the command that runs only this task's tests, with the test file or the test names.

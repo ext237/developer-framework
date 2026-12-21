@@ -23,6 +23,8 @@ Keep names that protocol requirements, overrides, Objective-C selectors, or publ
 1. Use 4 spaces, unless the Xcode project records another width.
 2. Keep line length, wrapping, and trailing commas in one swift-format file. Start from [../assets/swift-format-template.json](../assets/swift-format-template.json).
 3. Run `swift format --in-place --recursive Sources Tests`. Do not format by hand.
+    In a sandbox, format files in the writable project checkout.
+    If formatting is blocked, continue the source edits and report the formatter as NOT RUN.
 
 ## Documentation comments
 

@@ -24,6 +24,7 @@ metadata:
 7. When a "When" condition does not apply to the project, the tool is not needed. Say so in the report.
 8. A tool marked `OTHER SYSTEM` is for another operating system. Tell the owner which system needs it.
 9. Record the commands that you ran, and the results.
+10. Also run it while you plan a feature, before the first handoff. Tell the owner about each missing tool then, in the approval sweep. Then the build run does not stop in the middle. The `team-workflow` skill's `references/coordinator.md` has the steps.
 
 ## Run it
 

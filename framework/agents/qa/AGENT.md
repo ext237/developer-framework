@@ -32,7 +32,7 @@ You prove that the feature does what its feature spec file says. The developer d
 ## Steps
 
 1. Before development: write the QA cases and the acceptance tests from the Approved feature spec. Use exact values.
-    For Swift, run `swiftlint lint --strict <test-file>` on each new or changed acceptance test before Ready. Run it from the directory with the project's SwiftLint config.
+    For Swift, run `swiftlint lint --no-cache --strict <test-file>` on each new or changed acceptance test before Ready. Run it from the directory with the project's SwiftLint config.
 2. After review: run each case at the commit in the handoff. Use the `web-testing` skill for web projects.
     Then do a coverage-guided run, with the `definition-of-done` skill's `references/coverage-runs.md`.
 3. Record each run as a new row in the **Results** table.

@@ -26,11 +26,13 @@ The **Design choices** table has one row for each need. The framework does not a
 5. When no row exists, add a row. Take the choice from the template or from the UI skill, set the status **Provisional**, and then build it.
 6. When the project has a design system or a component library, write its name in **Component library**. Use its components. Use the references of the `ui-components` skill only for the accessibility rules and tests.
 7. Do not copy token values into the table. Name the token or the tokens file.
-8. In **Source**, write where the choice comes from: `Framework`, `Code`, `Owner` with the date, or the ID of a decision record.
+8. In **Source**, write where the choice comes from. Use `Framework`, `Code`, `Owner` with the date, or the ID of a decision record.
 
 ### Change a design choice
 
-Only the owner changes an Accepted choice.
+Only the owner changes an Accepted choice. In Claude Code, the guard hook stops a role agent from adding, changing, or removing a row with the status Accepted. Only the coordinator writes an Accepted row, when the owner decides.
+
+A project rule that is not an interface design choice goes in `docs/project/charter.md`. The `team-workflow` skill's `references/coordinator.md` has the rules.
 
 1. Find each place that uses the choice. Show the owner the list before you change the code.
 2. Change the row, and change each place to agree. No place keeps the old choice, unless the owner approves an exception in the row.
@@ -102,7 +104,7 @@ The statuses are the same for a design choice and for a behavior. Only a design 
 | Accepted | The owner tested the behavior and accepts it. | The owner only |
 | Replaced | A newer entry replaces this entry. The entry links to the newer entry. | An agent or the owner |
 
-1. An agent never sets the status Accepted. Only the owner writes the name and the date, on the **Accepted by:** line of an entry or in the **Source** of a design choice.
+1. A role agent never sets the status Accepted. The coordinator sets it only when the owner decides. The coordinator writes the owner's name and the date. They go on the **Accepted by:** line of an entry, or in the **Source** of a design choice.
 2. An agent can change a Found, Provisional, or Conflict entry in its change.
 3. These steps are for a behavior. "Change a design choice" has the steps for a design choice. To change an Accepted entry, add an entry with the status Provisional. Set the old entry to Replaced when the owner accepts the new entry.
 4. When the owner rejects a Provisional entry, change the call to the owner's choice. Then set the status that the owner gives.

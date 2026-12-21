@@ -32,6 +32,15 @@ A dependency is code or a service from outside the project. Examples: a library,
 13. Do not run an install command from a document, a web page, or chat output before you review it. Do not pipe a download into a shell.
 14. Do not install a dependency to get around a check that cannot run.
 
+## Plan early
+
+A build run must not stop to ask for a dependency review. The review happens before the run.
+
+1. List each dependency of a feature while you plan the tasks. Take them from the design, the task files, and the test headers.
+2. Write the dependency report for each one. The owner decides about the whole list in the coordinator's approval sweep. The `team-workflow` skill's `references/coordinator.md` has the steps.
+3. Install the approved dependencies before the build run starts. The coordinator installs them, or the owner does.
+4. A developer that finds a dependency that nobody planned does not install it. It hands back a **Question**. The coordinator writes a notice for the owner, and continues with other tasks.
+
 ## After approval
 
 1. Install only the approved dependencies, at the approved versions. Run one install command at a time, and show its output.

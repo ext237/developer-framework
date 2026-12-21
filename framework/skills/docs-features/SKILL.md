@@ -83,11 +83,11 @@ Each feature spec also has a `**Goals:**` line. It lists the project goal or con
 
 1. Each QA and SEC case has a `**Covers:**` line that lists the requirement IDs it tests.
 2. Each requirement has one or more QA cases.
-3. Each requirement with the `[security]` tag also has one or more SEC cases. For a permission shown in the interface, the QA case can cover a separate interface requirement linked to the security requirement. See [permission requirements](references/feature-spec.md#permission-requirements).
+3. Each requirement with the `[security]` tag also has one or more SEC cases. For a permission shown in the interface, the QA case can cover a separate interface requirement. That requirement links to the security requirement. See [permission requirements](references/feature-spec.md#permission-requirements).
 4. Tag a requirement `[security]` when it involves permissions, input, personal data, files, secrets, or external services.
 5. A case must not cover a requirement that does not exist.
 6. Each feature spec has a `**Goals:**` line with one or more goal or constraint IDs from `PROJECT.md`.
-7. A QA or SEC case can also list project quality target, goal, or assumption IDs in **Covers** when the case verifies them.
+7. A QA or SEC case can also list project quality target, goal, or assumption IDs in **Covers**. It does this when the case verifies them.
 
 ## When you change a document
 

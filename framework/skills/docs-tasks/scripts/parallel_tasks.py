@@ -12,7 +12,7 @@ Two tasks can run at the same time when both are true:
 2. Their **Changes** and **Keep working** sections share no file path.
 
 Only Ready or In progress tasks are candidates. The script reads the task maps and task files for dependency links.
-The coordinator shows the result to the owner. The owner chooses to run the tasks at the same time or one at a time.
+The coordinator chooses to run the tasks at the same time or one at a time, and tells the owner.
 Exit codes: 0 = done, 2 = no tasks folder.
 """
 

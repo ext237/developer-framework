@@ -10,6 +10,7 @@ Copy the part that you need into the message to the agent. Replace each part in 
 **Work:** [one sentence: the result that the agent must give]
 **Read first:** [task file, feature spec, QA, SEC, or defect record path]
 **Skills:** [each skill that the work needs and the agent's file does not have, or "None". For interface code: `ui-design`, `html`, and `css`. When the interface tells the user something: also `ui-notifications`.]
+**Charter:** [the IDs of the entries in `docs/project/charter.md` that apply to the work, such as C01, or "None"]
 **Branch or worktree:** [name and path]
 **Base commit:** [commit]
 **Final commit:** [commit, for a review or a test run. "None" for new code.]
@@ -47,4 +48,5 @@ Copy the part that you need into the message to the agent. Replace each part in 
 **For other reviewers:** [area, file and line, and one sentence each, or "None"]
 **Lessons:** [For each Blocking or Major finding that you fixed or confirmed: the stage, the cause, and the lesson fields. The `team-workflow` skill's `references/lessons.md` has the fields. Or "None".]
 **Pattern entries:** [Each design choice and each entry in `docs/project/patterns.md` that you added or changed, with its ID and status, or "None"]
+**Charter request:** [A rule in a skill or an agent file that does not fit this project, with your reason, or "None". You cannot change the charter. The coordinator decides.]
 **Questions for the owner:** [each question, with your recommendation, or "None"]

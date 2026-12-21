@@ -43,13 +43,15 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 
 1. The coordinator writes the requirements (feature spec). You read the feature spec and approve the feature spec. Agents do not build from a Draft feature spec.
 2. The `qa` and `security` agents write their test cases before the code.
-3. The coordinator splits the work into tasks.
+3. The coordinator splits the work into tasks. Before the build starts, the coordinator runs the approval sweep with you. It lists the Draft documents to approve. It also lists dependencies and tools to review, approvals that need a date, and open questions. Answer them in one session. Then a long run, such as an overnight run, does not stop to ask. A new question goes in `agent-logs/notices.md`.
 4. For each task, `developer` writes the code. Then `reviewer`, `security`, and sometimes `performance` review the code at the same time. The coordinator puts their findings in one list, and the developer fixes them in one pass. Then `qa` and `security` test the code.
 5. The coordinator checks the definition of done, and reports to you.
 6. You merge. An agent never merges its own change.
     When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
 
 ## What you approve
+
+You lead the project. When you ask the coordinator for something, the coordinator does it, or tells you why you should wait. It never tells you to do the work yourself. The list below is what the agents ask you about, when you did not already ask for it.
 
 1. Each feature spec, before the agents build.
 2. Each package or tool install.
@@ -68,6 +70,7 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Bug reports after release | GitHub issues with the label `defect`, or `docs/defects/` |
 | Security defects, at any time | The place on the **Security defects:** line of `AGENTS.md`: a draft GitHub security advisory, or the Git-ignored `security-defects/` folder in the feature folder |
 | Lessons for the framework: problems in a framework file, with a proposed fix. When `AGENTS.md` says "Sent", agents send each repeated lesson to the framework repository with your GitHub account. Lessons that did not send wait in `.agents/lessons-outbox/`. | `docs/project/lessons.md` |
+| The rules of this project that differ from a skill or an agent file, such as "no animation" or "double the padding". Only the coordinator writes it, when you ask. The agents read it. Ask: "Add a charter rule: no animation." | `docs/project/charter.md` |
 | The list of features and documents | `docs/README.md` |
 | Each agent run: the start, the duration, the task, the tier, the model, the tokens, and the result, for a spreadsheet | `agent-logs/activity.csv` |
 | Notices for you: a new model, the end of a probation, and questions that need you | `agent-logs/notices.md` |
@@ -78,8 +81,8 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 
 | Hook | What it does |
 | --- | --- |
-| Permission rules | Block `git push`, merges and releases with `gh`, `npm publish`, and some deploy commands. Block reading `.env` files, keys, and the `~/.ssh` and `~/.aws` folders with the Read tool. Block edits to the framework files |
-| Guard, before each edit | Blocks an edit outside the project folder, and an edit to a secrets file or a framework file. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks `git push` with options, such as `git -C . push`, after a prefix such as `sudo` or `env`, and inside `bash -c` or `eval`. Below `~/.claude`, allows only edits to the memory folders and the plan files. When the guard fails, it blocks the tool call. When the project has `docs/project/patterns.md`, blocks an edit to an interface file until the agent reads that file |
+| Permission rules | Ask you to confirm `git push`, merges, releases, `npm publish`, and some deploy commands. Also ask you to confirm edits to the hooks, the settings, and the agent and skill files. Block reading `.env` files, keys, and the `~/.ssh` and `~/.aws` folders. The coordinator can do each confirmed action when you ask |
+| Guard, before each edit | For the role agents: blocks an edit outside the project folder, and an edit to a secrets file or a framework file. For the coordinator, it never blocks an edit. It asks you to confirm an edit to an agent file, a skill file, a hook, the settings, or `models.json`. It never lets an agent edit a secrets file, or a file outside the project and its Git worktrees. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks merges, releases, publishes, and deploys by a role agent, so that it never waits for a permission prompt that nobody answers. Also blocks `git push` with options, such as `git -C . push`, after a prefix such as `sudo` or `env`, and inside `bash -c` or `eval`. Below `~/.claude`, allows only edits to the memory folders and the plan files. When the guard fails, it blocks the tool call. When the project has `docs/project/patterns.md`, blocks an edit to an interface file until the agent reads that file |
 | Read record, after each read | Records that the agent read `docs/project/patterns.md`, with the Read tool or a read program such as `cat`. An agent that writes the file also counts. Then the guard allows its interface edits. Each agent must read it one time in each session |
 | Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
 | Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds, and all the checks of one stop in 240 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
@@ -89,12 +92,11 @@ A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the
 
 ### Change the rules
 
-The agents cannot edit the hook files. You edit them.
+The role agents cannot edit the hook files. You can edit them, or ask the coordinator to edit them. The coordinator does the change, and warns you when it is a security risk.
 
 1. To use different test folders, make `.agents/hooks.json`. Example: `{"qa_tests": ["e2e/**"], "security_tests": ["e2e/security/**"]}`. The keys are `qa_tests`, `security_tests`, and `developer_tests`.
    To change which files are interface files, add the `ui_files` key. Example: `{"ui_files": ["templates/**", "*.css"]}`. The default is HTML, CSS, SCSS, JSX, TSX, Vue, and Svelte files. Test files and records are not included. For interface code in JavaScript or PHP files, add their folders.
-2. Ask the coordinator to add a rule to the local allow list. Approve the edit when Claude Code asks.
-    Use the setup plan for changes to the protected settings or hooks.
+2. Ask the coordinator to add a rule to the local allow list, or to change a setting or a hook. Confirm the prompt when Claude Code asks.
 3. To stop the hooks, set `claude_hooks` to `false` in `.agents/setup.json`. Then update the framework. Or remove the `hooks` part of the settings file.
 4. Close the old Claude Code session after a hook or permission change. Start a new session in the project.
 5. Verify the change with a small Ready task in the developer's worktree. Check that the developer can read, write, and run the task's test without a prompt.
@@ -115,7 +117,7 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 1. Each task file has a **Tier:** from `t0` (simple) to `t4` (highest). The coordinator gives the task to the agent of that tier.
 2. A task for a `[security]` requirement is `t3` or higher. The task checker fails a Ready task that is lower.
 3. `t4` is the most expensive tier. It is only for the code that enforces security, such as a permission check. It is also for high-risk code, such as payments or data deletion. A `[security]` tag alone does not make a task `t4`.
-4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file or ask the coordinator to edit it. Approve the edit when Claude Code asks. Then ask the agent: "Build the agent files again."
+4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file or ask the coordinator to edit it. The coordinator makes the change and builds the agent files again.
 5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a feature spec or a task map. In Claude Code, type `/model`.
 6. `runner` in `models.json` chooses the runtime that codes each tier: Claude Code or Codex. Claude Code and Codex have separate usage limits. When one runtime is near its limit, change the runner of a tier to the other runtime.
 7. `t0` can use a free local model, such as Qwen through Ollama. Set the `t0` command in `models.json` or ask the coordinator to set it. You approve the install of Ollama and of each model. Until then, `t0` tasks go to the `t1` model.

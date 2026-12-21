@@ -1,0 +1,21 @@
+#!/bin/sh
+# Git pre-commit hook for the framework repository. THIS FILE IS NOT COPIED INTO PROJECTS.
+# It runs the document check, with the writing check, on the staged Markdown files. The check takes about a second.
+# It blocks the commit when a check fails, so that no edit, by a person or by an agent, skips the writing rules.
+# Install it one time in each clone:  cp maintenance/hooks/pre-commit .git/hooks/pre-commit
+# Skip it for one commit with --no-verify, and say why in the pull request.
+
+CHECKER="framework/skills/docs-repository/scripts/check_docs.py"
+
+# A missing Python or checker is not a pass. Say so, and let the commit go on.
+if ! command -v python3 >/dev/null 2>&1 || [ ! -f "$CHECKER" ]; then
+    echo "pre-commit hook: python3 or $CHECKER is missing. The documents are not checked." >&2
+    exit 0
+fi
+
+python3 -I "$CHECKER" --root . --staged --strict
+if [ "$?" -ne 0 ]; then
+    echo "pre-commit hook: fix each failure above. The asd-ste100 skill has the rules: 20 words in a list item, 25 in other text." >&2
+    exit 1
+fi
+exit 0

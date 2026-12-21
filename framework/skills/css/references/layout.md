@@ -62,7 +62,7 @@ Set the size apart from the color, so a primary and a secondary button in one ro
 | `.button` (medium) | 1rem / 1.4 | 2.75rem | 0.5rem / 1rem | 0.5rem |
 | `.button--large` | 1.125rem / 1.4 | 3.25rem | 0.75rem / 1.5rem | 0.5rem |
 
-1. Use medium for normal actions, small for dense toolbars when the project's **Density** is compact, and large for the main call to action.
+1. Use medium for normal actions. Use large for the main call to action. Use small for dense toolbars when the project's **Density** is compact.
 2. Use `box-sizing: border-box` and `min-block-size`, not a fixed height. Let labels wrap and buttons grow with zoom.
 3. Give each control a target of `--target-min` or more. Its default is 2.75rem (44px). The project's **Target size** in `docs/project/patterns.md` can change it, but never below 1.5rem (24px). A 1 to 1.25rem icon can sit inside it.
 4. Give each variant a visible focus indicator.

@@ -56,8 +56,8 @@ Write each handoff, hand-back, findings file, notice, and lesson with the `asd-s
 9. After a `performance` or `security-validator` hand-back, run `git status --porcelain` in its working folder. The output can show only files in `.agents/runs/`.
     Discard each other change, and report it to the owner.
 
-After a permission denial, report the action and the exact rule or approval it needs.
-Retry the blocked action only after the owner approves the change.
+After a permission denial, a role agent reports the action and the exact rule that it needs to the coordinator.
+The coordinator changes the rule when the owner asked for the action, and the role agent retries. The coordinator does not send the work back to the owner. See "Permission blocks" in [references/coordinator.md](references/coordinator.md).
 Continue the work that the permission does not block.
 
 ## Review stage
@@ -95,6 +95,7 @@ Continue the work that the permission does not block.
 | Plan the order of work, assign a tier, or report the token use | [references/coordinator.md](references/coordinator.md) | |
 | Combine the findings of the review stage | "Review stage" in this file | [assets/findings-template.md](assets/findings-template.md) |
 | Plan QA for work that automated tests cannot test, such as a Lightroom Classic plug-in | The `docs-features` skill's `references/qa.md`, "Manual-verification mode" | |
+| Write a rule for one project that differs from a skill, such as "no animation" | "Project charter" in [references/coordinator.md](references/coordinator.md) | [assets/charter-template.md](assets/charter-template.md) |
 | Record a lesson for the framework, or send one | [references/lessons.md](references/lessons.md) | [assets/lessons-template.md](assets/lessons-template.md) |
 | Branches, worktrees, commits, and merges for agent work | [references/git.md](references/git.md) | |
 | Read CI results, and choose the checks for CI | [references/ci.md](references/ci.md) | |

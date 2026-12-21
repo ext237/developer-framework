@@ -56,10 +56,13 @@ GIT = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "
        "-c", "core.hooksPath=/dev/null", "-c", "init.defaultBranch=main"]
 
 # The change on the branch. The text follows the project rules, so that each check can pass.
+# The Markdown file is a new file, not in docs/ and not a repository document. A change to docs/README.md or to
+# README.md makes the document check read the planted gaps of the seed project (no LICENSE, no SEC document),
+# so the stop gate would fail for a file that the change did not break.
 CHANGE_PY = "src/tasklog/app.py"
-CHANGE_MD = "docs/README.md"
+CHANGE_MD = "NOTES.md"
 PY_ADDITION = '\n\ndef count_open(tasks: list) -> int:\n    """Return the number of open tasks."""\n    return sum(1 for task in tasks if task.status == "open")\n'
-MD_ADDITION = "\nThe app can count the open tasks.\n"
+MD_ADDITION = "# Notes\n\nThe app can count the open tasks.\n"
 
 
 # Run one command in a folder. Stop it at the time limit.
