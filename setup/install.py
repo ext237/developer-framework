@@ -188,8 +188,10 @@ def settings_text(answers: dict, project: Path | None = None) -> str:
     if "swift" in languages or "swiftui" in answers.get("frameworks", []) or "apple-app" in answers.get("interfaces", []):
         allow += [f"Bash({command})" for command in (
             "swift --version", "swift build", "swift build *", "swift test", "swift test *",
-            "swift format lint *", "swift format --in-place --recursive Sources Tests",
-            "swiftlint lint", "swiftlint lint --strict", "swiftlint lint --strict *",
+            "swift format --version", "swift format lint *", "swift format format *",
+            "swift format --in-place *", "swift-format --version", "swift-format lint *",
+            "swift-format format *", "swift-format --in-place *",
+            "swiftlint version", "swiftlint lint", "swiftlint lint *",
             "xcodebuild -list", "xcodebuild build", "xcodebuild test",
         )]
         paths += ["/Package.swift", "/Sources/**", "/Tests/**"]
@@ -198,7 +200,6 @@ def settings_text(answers: dict, project: Path | None = None) -> str:
                 folder = manifest.parent.name
                 if re.fullmatch(r"[A-Za-z0-9_-]+", folder) and manifest.is_file():
                     paths += [f"/{folder}/Package.swift", f"/{folder}/Sources/**", f"/{folder}/Tests/**"]
-                    allow.append(f"Bash(swift format --in-place --recursive {folder}/Sources {folder}/Tests)")
             for app in sorted(project.glob("*/*.xcodeproj")):
                 folder, name = app.parent.name, app.stem
                 if re.fullmatch(r"[A-Za-z0-9_-]+", folder) and re.fullmatch(r"[A-Za-z0-9_-]+", name):
@@ -478,11 +479,20 @@ def add_local_allow_rules(project: Path, files: list, generated: str) -> list[st
     return []
 
 
+# The deny rules that earlier framework versions wrote. The current template asks the owner to confirm these actions,
+# so that the coordinator can do them when the owner asks. The guard hook still blocks the role agents.
+MOVED_DENY = (
+    "Edit(.agents/agents/**)", "Edit(.agents/agents/*/**)", "Edit(.agents/agents/build_agents.py)",
+    "Edit(.claude/hooks/**)", "Edit(.claude/settings.json)", "Edit(.claude/skills/**)", "Edit(.claude/agents/**)",
+    "Edit(.codex/agents/**)", "Edit(.agents/skills/**)", "Edit(.agents/hooks.json)",
+    "Bash(git push *)", "Bash(gh pr merge *)", "Bash(gh release create *)", "Bash(npm publish *)",
+    "Bash(vercel *)", "Bash(npx vercel *)", "Bash(netlify deploy *)",
+)
+
+
 def migrate_model_permissions(project: Path, files: list, generated: str) -> list[str]:
-    """Replace the old framework deny rule in project-owned settings."""
+    """Move the old framework deny rules in project-owned settings to the ask list. The rules for secrets stay in deny."""
     template = json.loads(generated)["permissions"]
-    legacy = "Edit(.agents/agents/**)"
-    replacements = ["Edit(.agents/agents/*/**)", "Edit(.agents/agents/build_agents.py)"]
     settings_paths = (".claude/settings.json", ".claude/settings.local.json")
     candidates = [(index, action, relative, source)
                   for index, (action, relative, source) in enumerate(files)
@@ -501,13 +511,11 @@ def migrate_model_permissions(project: Path, files: list, generated: str) -> lis
             permissions = settings["permissions"]
             deny = permissions.get("deny", [])
             ask = permissions.get("ask", [])
-            if not isinstance(deny, list) or legacy not in deny or not isinstance(ask, list):
+            if not isinstance(deny, list) or not any(rule in MOVED_DENY for rule in deny) or not isinstance(ask, list):
                 continue
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue
-        permissions["deny"] = [
-            rule for entry in deny for rule in (replacements if entry == legacy else [entry])
-        ]
+        permissions["deny"] = [rule for rule in deny if rule not in MOVED_DENY]
         permissions["ask"] = [*ask, *(rule for rule in template["ask"] if rule not in ask)]
         change = ("PERMS", relative, json.dumps(settings, indent=4) + "\n")
         if index is None:

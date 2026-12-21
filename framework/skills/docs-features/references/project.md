@@ -78,7 +78,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 ## Traceability to features
 
 1. Each feature spec has a `**Goals:**` line with one or more goal or constraint IDs. Maintenance work, such as a PHP upgrade, traces to the constraint that it keeps true. Never invent a goal to pass the check. **(script)**
-2. A QA or SEC case can list a quality target, goal, or assumption ID in **Covers** when the case verifies it. **(script)** checks those IDs and warns about a quality target with no case.
+2. A QA or SEC case can list a quality target, goal, or assumption ID in **Covers**. It does this when the case verifies it. **(script)** checks those IDs and warns about a quality target with no case.
 3. When a goal method needs work, link its case, test plan, or task in **Verification:**. For manual or external measurement, state who measures it and what evidence to keep.
 4. Give each new assumption an ID. Name its case, task, test plan, or evidence in **Verification**. Use existing evidence when it settles the assumption.
 5. If unproved feasibility blocks implementation, plan a spike before the affected work. **(script)** warns when a tracked goal or numbered assumption has no verification reference.

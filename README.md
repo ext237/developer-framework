@@ -33,7 +33,7 @@ The agent asks you a few questions, shows you the install plan, and installs onl
 - **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules.
 - **Spend tokens where the risk is.** Each task has a model tier, from `t0` (a local model) to `t4` (security code only). One file, `models.json`, names the models and the runtime of each tier. Every run's start time, duration, model, tokens, and result go to `agent-logs/activity.csv`, for a spreadsheet. A new model is on probation until it finishes 3 clean tasks.
 - **You stay in charge.** Agents ask you before they install a tool, change a permission, or merge a change.
-- **Rules that hold in Claude Code.** Optional hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers. At each stop, they record the token use in `.claude/hooks/state/usage.jsonl`.
+- **Rules that hold in Claude Code.** Optional hooks block a role agent from edits that it does not own, from `git push`, and from secrets files. The coordinator gets a confirm prompt for each push, merge, and settings change. It also gets one for each edit of a skill or an agent file. Nobody reads secrets files. The hooks format each changed file. Before an agent stops, they run lint and the skill checkers. At each stop, they record the token use in `.claude/hooks/state/usage.jsonl`.
 
 For developers who use Claude Code or Codex, alone or in a team. Setup installs only the skills that your project needs. You do not copy this repository into your project.
 
@@ -119,7 +119,7 @@ When the app cannot read the link, attach the file. For the same rules each time
 | Document | Contents |
 | --- | --- |
 | [START_HERE.md](START_HERE.md) | How to set up a project |
-| [framework/manual.md](framework/manual.md) | How the framework works, for people: when the checks run, what each script does, the check IDs, missing tools, the writing check, and how to add your own test |
+| [framework/manual.md](framework/manual.md) | How the framework works, for people. It covers when the checks run, what each script does, the check IDs, missing tools, the writing check, and how to add your own test |
 | [setup/README.md](setup/README.md) | The install procedure that the agent follows, and how to update an install |
 | [CHANGELOG.md](CHANGELOG.md) | Release changes |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to change this framework |

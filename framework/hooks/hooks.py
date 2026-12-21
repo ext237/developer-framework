@@ -20,6 +20,9 @@ guard       Blocks an edit outside the project, an edit to a secrets file, an ed
             interface file until the agent read the project's pattern register ("read_first" in
             checks.json). Blocks "git push" in a Bash command, and the unslop-anything installer.
             Exit 2 blocks the tool call, and the reason goes to the agent.
+            These limits are for the role agents. The main session works for the owner, so the guard
+            never blocks it for a framework file. For a security control or a secrets file ("main" in
+            checks.json), and for a push, the guard asks the owner to confirm, with the risk as the reason.
 after-edit  Records each changed file for the stop gate. Then runs the formatter for the file,
             when the project has that formatter. This hook cannot undo an edit.
 after-read  Records each "read_first" file that the agent read, with the Read tool or with a read
@@ -90,6 +93,7 @@ MISSING_TOOL_STOP = ("STOPPED: a tool is missing. Stop all work now. Do not look
                      " Each tool call is blocked until the owner answers. Give the dependency report from the dependencies"
                      " skill only after the owner answers, before an install.")
 MODELS_FILE = ".agents/agents/models.json"
+PATTERNS_FILE = "docs/project/patterns.md"
 TASK_ID = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}-T\d{2,}\b")
 TIER_SUFFIX = re.compile(r"-(t\d+)$")
 PROJECT_RULES = ".agents/hooks.json"
@@ -195,13 +199,33 @@ def expand(patterns: list[str], groups: dict) -> list[str]:
     return result
 
 
-# Return the path of a file in the project, with each link resolved. Return None for a path outside the project.
+# Return the folders of the Git worktrees that the project registered, such as "git worktree add ../task-x".
+def worktree_roots(project: Path) -> list[Path]:
+    """Agents work in a worktree for parallel tasks, and a worktree is often a sibling folder of the project.
+    Git writes one folder for each worktree in .git/worktrees. Its "gitdir" file names the .git file of the worktree."""
+    roots = []
+    try:
+        entries = list((project / ".git" / "worktrees").iterdir())
+    except OSError:
+        return roots
+    for entry in entries:
+        try:
+            roots.append(Path(os.path.realpath(Path((entry / "gitdir").read_text(encoding="utf-8").strip()).parent)))
+        except OSError:
+            continue
+    return roots
+
+
+# Return the path of a file in the project or in one of its worktrees, with each link resolved.
+# Return None for a path outside both. The path is relative to the folder that holds it.
 def project_path(project: Path, path: str, cwd: str) -> str | None:
     full = Path(os.path.realpath(Path(cwd or project, path)))
-    try:
-        return full.relative_to(project).as_posix()
-    except ValueError:
-        return None
+    for root in [*worktree_roots(project), project]:
+        try:
+            return full.relative_to(root).as_posix()
+        except ValueError:
+            continue
+    return None
 
 
 # Return True when an edit outside the project goes to a folder that Claude Code uses for its own work.
@@ -224,11 +248,14 @@ def edit_problem(relative: str, role: str, rules: dict) -> str:
     are always blocked, except the paths in its "deny_except" list. The "all" entry applies to each role,
     the main session too."""
     if relative.casefold() == MODELS_FILE and role != "main":
-        return "Send the requested models.json change to the coordinator for owner approval."
+        return "Send the requested models.json change to the coordinator. The coordinator makes it when the owner asks."
     groups, roles = rules["paths"], rules["roles"]
     for name in ("all", role):
+        # The main session is not limited by the "all" entry. The owner directs it. See owner_warning().
+        if name == "all" and role == "main":
+            continue
         entry = roles.get(name, {})
-        if matches(relative, expand(entry.get("deny", []), groups), ignore_case=name == "all") and \
+        if matches(relative, expand(entry.get("deny", []), groups), ignore_case=name in ("all", "main")) and \
                 not matches(relative, expand(entry.get("deny_except", []), groups)):
             return entry.get("deny_reason", "This file is not yours to edit.")
     entry = roles.get(role, {})
@@ -308,6 +335,40 @@ def is_git_push(words: list[str]) -> bool:
     return index < len(words) and words[index] == "push"
 
 
+# Return True when the words of one command merge, release, publish, or deploy.
+def is_publish(words: list[str]) -> bool:
+    """Examples: "gh pr merge 5", "gh -R a/b release create v1", "npm publish", "vercel --prod", "npx vercel", "netlify deploy"."""
+    program = os.path.basename(words[0])
+    rest = [word for word in words[1:] if not word.startswith("-")]
+    pairs = [rest[index:index + 2] for index in range(len(rest))]
+    if program == "gh":
+        return ["pr", "merge"] in pairs or ["release", "create"] in pairs
+    if program in ("npm", "pnpm", "yarn", "bun"):
+        return rest[:1] == ["publish"]
+    if program == "vercel":
+        return True
+    if program == "netlify":
+        return rest[:1] == ["deploy"]
+    if program in ("npx", "pnpx", "bunx") and rest:
+        return os.path.basename(rest[0]) == "vercel" or (os.path.basename(rest[0]) == "netlify" and rest[1:2] == ["deploy"])
+    return False
+
+
+# Return True when a Bash command merges, releases, publishes, or deploys, also inside "bash -c", "eval", or "$(...)".
+def has_publish_command(command: str, depth: int = 0) -> bool:
+    segments = command_segments(command, groups=True)
+    if not segments and command.strip():
+        return bool(re.search(r"\bgh\b.*\b(pr\s+merge|release\s+create)\b|\b(npm|pnpm|yarn|bun)\s+publish\b|\bvercel\b|\bnetlify\s+deploy\b",
+                              command, re.S))
+    for words in segments:
+        if depth < 5 and any(has_publish_command(inner, depth + 1) for inner in inner_commands(words)):
+            return True
+        words = command_words(words)
+        if words and is_publish(words):
+            return True
+    return False
+
+
 # Return True when a Bash command runs the unslop-anything installer. Only its "detect" command is allowed.
 def runs_detector_installer(command: str) -> bool:
     """Without "detect", the package copies its own skill into the agent folders and deletes older copies there.
@@ -330,8 +391,8 @@ def runs_detector_installer(command: str) -> bool:
     return False
 
 
-def settings_without_allow(text: str) -> dict:
-    """Read settings with unique keys and remove only the allow list."""
+def settings_hooks(text: str) -> str:
+    """Read settings with unique keys. Return the "hooks" part as text, so that two settings can be compared."""
     def unique_keys(pairs: list[tuple]) -> dict:
         result = {}
         for key, value in pairs:
@@ -341,19 +402,14 @@ def settings_without_allow(text: str) -> dict:
         return result
 
     settings = json.loads(text, object_pairs_hook=unique_keys)
-    if not isinstance(settings, dict) or not isinstance(settings.get("permissions", {}), dict):
+    if not isinstance(settings, dict):
         raise ValueError("Expected a settings object")
-    permissions = settings.get("permissions", {})
-    allow = permissions.pop("allow", [])
-    if not isinstance(allow, list) or any(not isinstance(rule, str) or not rule.strip() for rule in allow):
-        raise ValueError("Expected a list of permission rules")
-    if not permissions:
-        settings.pop("permissions", None)
-    return settings
+    return json.dumps(settings.get("hooks"), sort_keys=True)
 
 
-def local_allow_edit(path: Path, tool: str, data: dict) -> bool:
-    """Check the complete result of a Write, Edit, or MultiEdit."""
+def settings_keep_hooks(path: Path, tool: str, data: dict) -> bool:
+    """Check the complete result of a Write, Edit, or MultiEdit. A change to the permissions, the model, or
+    any other setting is free. A change to the "hooks" part is not, because it can turn the hooks off."""
     try:
         before = path.read_text(encoding="utf-8") if path.exists() else "{}"
         if tool == "Write":
@@ -372,11 +428,66 @@ def local_allow_edit(path: Path, tool: str, data: dict) -> bool:
                 after = after.replace(old, edit["new_string"])
         else:
             return False
-        original = settings_without_allow(before)
-        proposed = settings_without_allow(after)
-        return json.dumps(original, sort_keys=True) == json.dumps(proposed, sort_keys=True)
+        return settings_hooks(before) == settings_hooks(after)
     except (OSError, ValueError, KeyError, TypeError):
         return False
+
+
+# Return the rows of the tables in a text that have the status "Accepted". A row is its cells, joined by " | ".
+def accepted_rows(text: str) -> set[str]:
+    rows = set()
+    for line in text.splitlines():
+        if line.lstrip().startswith("|"):
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if "Accepted" in cells:
+                rows.add(" | ".join(cells))
+    return rows
+
+
+# Return the reason to block a role agent's edit of an Accepted row in the pattern register, or "" to allow it.
+def accepted_problem(project: Path, relative: str, role: str, tool: str, data: dict) -> str:
+    """Only the owner accepts a design choice, and only the main session writes it. A role agent adds and changes
+    other rows (Default, Found, Provisional, Conflict). It cannot add, change, or remove an Accepted row."""
+    if role == "main" or relative != PATTERNS_FILE or tool not in ("Write", "Edit", "MultiEdit"):
+        return ""
+    path = project / relative
+    try:
+        before = path.read_text(encoding="utf-8") if path.is_file() else ""
+        if tool == "Write":
+            after = data["content"]
+        else:
+            edits = [data] if tool == "Edit" else data["edits"]
+            after = before
+            for edit in edits:
+                if edit["old_string"] not in after:
+                    return ""
+                after = after.replace(edit["old_string"], edit["new_string"], 1 if not edit.get("replace_all") else -1)
+    except (OSError, KeyError, TypeError):
+        return ""
+    if accepted_rows(before) != accepted_rows(after):
+        return ("Only the owner accepts a design choice, and only the coordinator writes it. You cannot add, change, or remove "
+                "a row with the status Accepted. Use Found, Provisional, or Conflict. Tell the coordinator when an Accepted row is wrong.")
+    return ""
+
+
+# Return the reason to warn the owner before the main session edits this file, or "" for no warning.
+def owner_warning(relative: str, rules: dict) -> str:
+    """The main session works for the owner, so the guard never blocks it. For a security control or a
+    secrets file, the guard asks the owner to confirm, with the risk as the reason. For an agent or skill
+    file, the owner and the coordinator must have agreed on the change first."""
+    groups = rules["paths"]
+    for entry in rules["roles"].get("main", {}).get("ask", []):
+        if matches(relative, expand(entry.get("paths", []), groups), ignore_case=True) and \
+                not matches(relative, expand(entry.get("except", []), groups)):
+            return entry.get("reason", "Confirm this change with the owner.")
+    return ""
+
+
+# Send the owner a confirmation request with the reason, and let the owner decide. This is not a block.
+def ask(reason: str) -> int:
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "ask",
+                                              "permissionDecisionReason": reason}}))
+    return 0
 
 
 # The PreToolUse hook: block a file edit or a command that breaks a rule.
@@ -385,10 +496,18 @@ def guard(event: dict) -> int:
     tool, data = event.get("tool_name", ""), event.get("tool_input") or {}
     if tool == "Bash":
         if has_git_push(str(data.get("command", ""))):
-            return block("Agents do not push. Tell the owner that the branch is ready to push.")
+            if role == "main":
+                return ask("This command pushes to a remote. Push only because the owner asked for it.")
+            return block("Role agents do not push. Tell the coordinator that the branch is ready to push.")
+        if has_publish_command(str(data.get("command", ""))):
+            if role == "main":
+                return ask("This command merges, releases, publishes, or deploys. Do it only because the owner asked for it.")
+            return block("Role agents do not merge, release, publish, or deploy. Tell the coordinator. "
+                         "Do not wait for a permission prompt: nobody can answer it in a run.")
         if runs_detector_installer(str(data.get("command", ""))):
-            return block("Run unslop-anything only with its detect command. Without it, the package installs its own skill "
-                         "into the agent folders. See the ui-design skill's references/detector.md.")
+            reason = ("Run unslop-anything only with its detect command. Without it, the package installs its own skill "
+                      "into the agent folders. See the ui-design skill's references/detector.md.")
+            return ask(reason) if role == "main" else block(reason)
         return 0
     if tool not in EDIT_TOOLS:
         return 0
@@ -401,15 +520,17 @@ def guard(event: dict) -> int:
             return 0
         return block(f"{path} is outside the project folder. Work only in {project}.")
     rules = load_rules(project)
-    problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules)
-    if not problem and relative.casefold() == ".claude/settings.local.json":
+    problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules) \
+        or accepted_problem(project, relative, role, tool, data)
+    if not problem and relative.casefold() in (".claude/settings.local.json", ".claude/settings.json"):
         if role != "main":
-            problem = "Send the requested local allow rule to the coordinator for owner approval."
-        elif not local_allow_edit(project / relative, tool, data):
-            problem = "Use setup or ask the owner to apply changes outside permissions.allow in local settings."
+            problem = "Send the requested settings change to the coordinator. The coordinator makes it when the owner asks."
+        elif not settings_keep_hooks(project / relative, tool, data):
+            return ask("This edit changes the hooks in the settings. The hooks keep the role agents inside their limits. Confirm that the owner asked for it.")
     if problem:
         return block(f"Blocked: {relative} ({role}). {problem}")
-    return 0
+    warning = owner_warning(relative, rules) if role == "main" else ""
+    return ask(f"{relative}: {warning}") if warning else 0
 
 
 # Return the reason to block an edit until the agent reads a file, or "" to allow it.

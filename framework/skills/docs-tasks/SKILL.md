@@ -30,7 +30,7 @@ docs/features/JAMES-004-field-history/
 1. **Task ID:** the feature ID, `T`, and a 2-digit number: `JAMES-004-T02`. Never reuse a number.
 2. **File:** the task ID and a short lowercase description: `JAMES-004-T02-record-task-changes.md`.
 3. **Status:** `Draft`, `Ready`, `In progress`, `Done`, or `Retired`.
-4. **Done record:** at Done, the coordinator adds a header line with the date, the commit, the changed lines of code and of tests, and the hand-back: `**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines, .agents/runs/JAMES-004-T02/`. Then the coordinator runs the task checker with `--sync-map`.
+4. **Done record:** at Done, the coordinator adds a header line. The line has the date, the commit, the changed lines of code and of tests, and the hand-back: `**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines, .agents/runs/JAMES-004-T02/`. Then the coordinator runs the task checker with `--sync-map`.
     A Done task is a frozen record. Nobody changes it. The code, the tests, and the feature spec are the current facts. A later change is a new task. Read a Done task only for its names and its **Work log**.
 
 ## Always apply

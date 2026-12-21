@@ -62,6 +62,32 @@ class HookTest(unittest.TestCase):
             event["agent_type"] = role
         return self.hook("guard", event)[0]
 
+    # Return the decision of the guard for one event: "block" (exit 2), "ask" (the owner confirms), or "allow".
+    # Also return the reason that the guard gives.
+    def verdict(self, event: dict) -> tuple[str, str]:
+        code, output, error = self.hook("guard", event)
+        if code == 2:
+            return "block", error
+        if output.strip():
+            info = json.loads(output)["hookSpecificOutput"]
+            self.assertEqual(info["hookEventName"], "PreToolUse")
+            return info["permissionDecision"], info["permissionDecisionReason"]
+        return "allow", ""
+
+    # Return the decision of the guard for one file edit by one role.
+    def decide(self, path: str, role: str = "", tool: str = "Write") -> str:
+        event = {"tool_name": tool, "tool_input": {"file_path": path}}
+        if role:
+            event["agent_type"] = role
+        return self.verdict(event)[0]
+
+    # Return the decision of the guard for one Bash command by one role.
+    def decide_command(self, command: str, role: str = "") -> str:
+        event = {"tool_name": "Bash", "tool_input": {"command": command}}
+        if role:
+            event["agent_type"] = role
+        return self.verdict(event)[0]
+
     # Install a skill with one checker script that fails when a file contains "BAD".
     def add_skill_with_checker(self) -> None:
         folder = self.project / ".agents" / "skills" / "python"
@@ -70,44 +96,140 @@ class HookTest(unittest.TestCase):
         (folder / "scripts" / "check_py_structure.py").write_text(
             "import sys\nsys.exit(1 if any('BAD' in open(p).read() for p in sys.argv[1:]) else 0)\n", encoding="utf-8")
 
-    def test_framework_and_secrets_files_are_blocked_for_each_role(self) -> None:
-        for role in ("", "developer"):
-            self.assertEqual(self.edit(".claude/hooks/checks.json", role), 2)
-            self.assertEqual(self.edit(".agents/skills/python/SKILL.md", role), 2)
-            self.assertEqual(self.edit("config/.env", role), 2)
-        self.assertEqual(self.edit(".env.example"), 0)
-        self.assertEqual(self.edit("src/app.py"), 0)
+    def test_role_agents_are_blocked_and_the_coordinator_is_asked_for_framework_files(self) -> None:
+        for path in (".claude/hooks/checks.json", ".agents/skills/python/SKILL.md", ".agents/agents/developer/AGENT.md",
+                     ".agents/agents/build_agents.py", ".claude/agents/reviewer.md", ".codex/agents/reviewer.toml"):
+            self.assertEqual(self.decide(path, "developer"), "block", path)
+            self.assertEqual(self.decide(path, "reviewer"), "block", path)
+            self.assertEqual(self.decide(path), "ask", path)
+        self.assertEqual(self.decide("config/.env", "developer"), "block")
+        self.assertEqual(self.decide(".env.example"), "allow")
+        self.assertEqual(self.decide("src/app.py"), "allow")
 
-    def test_only_the_coordinator_can_edit_model_selection(self) -> None:
-        self.assertEqual(self.edit(".agents/agents/models.json", tool="Edit"), 0)
+    def test_coordinator_is_asked_with_the_reason_for_an_agent_or_skill_file(self) -> None:
+        decision, reason = self.verdict({"tool_name": "Edit", "tool_input": {"file_path": ".agents/skills/python/SKILL.md"}})
+        self.assertEqual(decision, "ask")
+        self.assertIn("agreed", reason)
+        self.assertIn("make a test pass", reason)
+
+    def test_secrets_files_are_closed_to_each_agent_including_the_coordinator(self) -> None:
+        for role in ("", "developer", "qa"):
+            for path in ("config/.env", ".env.production", "keys/server.pem", "id_rsa"):
+                self.assertEqual(self.decide(path, role), "block", f"{role or 'main'} {path}")
+
+    def test_only_the_coordinator_can_edit_model_selection_after_a_confirm(self) -> None:
+        self.assertEqual(self.decide(".agents/agents/models.json", tool="Edit"), "ask")
         for role in ("developer-t1", "reviewer", "qa"):
-            self.assertEqual(self.edit(".agents/agents/models.json", role), 2)
-        for path in (".agents/agents/developer/AGENT.md", ".agents/agents/build_agents.py"):
-            self.assertEqual(self.edit(path), 2)
+            self.assertEqual(self.decide(".agents/agents/models.json", role), "block")
 
-    def test_local_settings_edits_can_change_only_the_allow_list(self) -> None:
-        path = ".claude/settings.local.json"
-        original = {"permissions": {"deny": ["Read(.env)"]}, "hooks": {"Stop": []}}
-        file = self.project / path
-        file.write_text(json.dumps(original), encoding="utf-8")
-        event = {"tool_name": "Edit", "tool_input": {
-            "file_path": path, "old_string": '"deny":', "new_string": '"allow": ["Bash(ls)"], "deny":',
-        }}
-        self.assertEqual(self.hook("guard", event)[0], 0)
-        self.assertEqual(self.hook("guard", {**event, "agent_type": "developer-t1"})[0], 2)
-        self.assertEqual(self.hook("guard", {**event, "agent_type": "reviewer"})[0], 2)
-        old = event["tool_input"].copy()
-        edits = [{key: old[key] for key in ("old_string", "new_string")}]
-        multi = {"tool_name": "MultiEdit", "tool_input": {"file_path": path, "edits": edits}}
-        self.assertEqual(self.hook("guard", multi)[0], 0)
-        edits.append({"old_string": '"Read(.env)"', "new_string": '"Read(.env.test)"'})
-        self.assertEqual(self.hook("guard", multi)[0], 2)
-        event["tool_input"].update(old_string='"Stop"', new_string='"PreToolUse"')
-        self.assertEqual(self.hook("guard", event)[0], 2)
-        event = {"tool_name": "Write", "tool_input": {
-            "file_path": path, "content": json.dumps({**original, "permissions": {"allow": ["Bash(ls)"]}}),
-        }}
-        self.assertEqual(self.hook("guard", event)[0], 2)
+    def test_settings_edits_by_the_coordinator_need_a_confirm_and_a_hooks_edit_says_so(self) -> None:
+        for path in (".claude/settings.local.json", ".claude/settings.json"):
+            original = {"permissions": {"deny": ["Read(.env)"]}, "hooks": {"Stop": []}}
+            (self.project / path).write_text(json.dumps(original), encoding="utf-8")
+            event = {"tool_name": "Edit", "tool_input": {
+                "file_path": path, "old_string": '"deny":', "new_string": '"allow": ["Bash(ls)"], "deny":',
+            }}
+            # A permission change is a confirm, never a block, and it does not claim to change the hooks.
+            decision, reason = self.verdict(event)
+            self.assertEqual(decision, "ask", path)
+            self.assertNotIn("changes the hooks", reason)
+            for role in ("developer-t1", "reviewer"):
+                self.assertEqual(self.verdict({**event, "agent_type": role})[0], "block", f"{role} {path}")
+            # A MultiEdit that also changes a deny rule is still a confirm, never a block.
+            edits = [{"old_string": '"deny":', "new_string": '"allow": ["Bash(ls)"], "deny":'},
+                     {"old_string": '"Read(.env)"', "new_string": '"Read(.env.test)"'}]
+            multi = {"tool_name": "MultiEdit", "tool_input": {"file_path": path, "edits": edits}}
+            decision, reason = self.verdict(multi)
+            self.assertEqual(decision, "ask", path)
+            self.assertNotIn("changes the hooks", reason)
+            # A change to the hooks is a confirm with a stronger reason.
+            hooks_edit = {"tool_name": "Edit", "tool_input": {"file_path": path, "old_string": '"Stop"', "new_string": '"PreToolUse"'}}
+            decision, reason = self.verdict(hooks_edit)
+            self.assertEqual(decision, "ask", path)
+            self.assertIn("changes the hooks", reason)
+            # A Write that removes the hooks, and a text that is not valid settings, get the same reason.
+            for content in (json.dumps({"permissions": original["permissions"]}), "not json"):
+                decision, reason = self.verdict({"tool_name": "Write", "tool_input": {"file_path": path, "content": content}})
+                self.assertEqual(decision, "ask", f"{path} {content[:12]}")
+                self.assertIn("changes the hooks", reason)
+            # A Write that keeps the hooks and changes only the permissions does not claim a hooks change.
+            kept = json.dumps({**original, "permissions": {"allow": ["Bash(ls)"]}})
+            decision, reason = self.verdict({"tool_name": "Write", "tool_input": {"file_path": path, "content": kept}})
+            self.assertEqual(decision, "ask", path)
+            self.assertNotIn("changes the hooks", reason)
+
+    def test_charter_is_read_only_for_role_agents_and_free_for_the_coordinator(self) -> None:
+        path = "docs/project/charter.md"
+        for role in ("developer", "developer-t1", "reviewer", "qa", "security", "performance", "security-validator"):
+            self.assertEqual(self.decide(path, role), "block", role)
+        decision, reason = self.verdict({"tool_name": "Write", "tool_input": {"file_path": path}, "agent_type": "developer"})
+        self.assertIn("Charter request", reason)
+        self.assertEqual(self.decide(path), "allow")
+        self.assertEqual(self.decide("docs/project/other.md", "developer"), "allow")
+
+    # Write a pattern register with one Accepted row and one Provisional row.
+    def add_register_with_accepted_row(self) -> Path:
+        register = self.project / "docs" / "project" / "patterns.md"
+        register.parent.mkdir(parents=True)
+        register.write_text("# Pattern register\n\n| Need | Choice | Status | Source |\n| --- | --- | --- | --- |\n"
+                            "| Dark theme | Yes | Accepted | Owner 2026-12-20 |\n"
+                            "| Icons | Set A | Provisional | Code |\n", encoding="utf-8")
+        return register
+
+    def test_role_agent_cannot_add_change_or_remove_an_accepted_row(self) -> None:
+        register = self.add_register_with_accepted_row()
+        path = "docs/project/patterns.md"
+        self.hook("after-read", {"tool_name": "Read", "tool_input": {"file_path": str(register)}, "agent_type": "developer"})
+        edit = {"tool_name": "Edit", "agent_type": "developer", "tool_input": {"file_path": path}}
+        # Change the choice or the source of an Accepted row.
+        for old, new in (("| Dark theme | Yes | Accepted | Owner 2026-12-20 |", "| Dark theme | No | Accepted | Owner 2026-12-20 |"),
+                         ("| Dark theme | Yes | Accepted | Owner 2026-12-20 |", "| Dark theme | Yes | Accepted | Code |"),
+                         ("| Dark theme | Yes | Accepted | Owner 2026-12-20 |", "| Dark theme | Yes | Provisional | Owner 2026-12-20 |"),
+                         ("| Dark theme | Yes | Accepted | Owner 2026-12-20 |\n", ""),
+                         ("| Icons | Set A | Provisional | Code |", "| Icons | Set A | Accepted | Code |")):
+            decision, reason = self.verdict({**edit, "tool_input": {**edit["tool_input"], "old_string": old, "new_string": new}})
+            self.assertEqual(decision, "block", new)
+            self.assertIn("Accepted", reason)
+        # A Write that drops the Accepted row, and a Write that adds a new one.
+        text = register.read_text(encoding="utf-8")
+        for content in (text.replace("| Dark theme | Yes | Accepted | Owner 2026-12-20 |\n", ""),
+                        text + "| Motion | None | Accepted | Owner |\n"):
+            self.assertEqual(self.verdict({"tool_name": "Write", "agent_type": "developer",
+                                           "tool_input": {"file_path": path, "content": content}})[0], "block")
+        # A role agent can still change other rows and add new ones.
+        for old, new in (("| Icons | Set A | Provisional | Code |", "| Icons | Set B | Found | Code |"),
+                         ("| Icons | Set A | Provisional | Code |", "| Icons | Set A | Provisional | Code |\n| Toast | Bottom | Provisional | Code |")):
+            self.assertEqual(self.verdict({**edit, "tool_input": {**edit["tool_input"], "old_string": old, "new_string": new}})[0], "allow", new)
+
+    def test_coordinator_can_write_an_accepted_row(self) -> None:
+        register = self.add_register_with_accepted_row()
+        event = {"tool_name": "Edit", "tool_input": {"file_path": "docs/project/patterns.md",
+                 "old_string": "| Icons | Set A | Provisional | Code |", "new_string": "| Icons | Set A | Accepted | Owner 2026-12-21 |"}}
+        self.hook("after-read", {"tool_name": "Read", "tool_input": {"file_path": str(register)}})
+        self.assertEqual(self.verdict(event)[0], "allow")
+
+    def test_edit_in_a_registered_worktree_follows_the_rules_of_the_project(self) -> None:
+        parent = Path(os.path.realpath(tempfile.mkdtemp()))
+        try:
+            worktree = parent / "task-x"
+            (worktree / "src").mkdir(parents=True)
+            registry = self.project / ".git" / "worktrees" / "task-x"
+            registry.mkdir(parents=True)
+            (registry / "gitdir").write_text(str(worktree / ".git") + "\n", encoding="utf-8")
+            # The worktree is outside the project folder, but the project registered it.
+            self.assertEqual(self.decide(str(worktree / "src" / "app.py"), "developer", "Edit"), "allow")
+            self.assertEqual(self.decide(str(worktree / "src" / "app.py")), "allow")
+            # The rules for roles and for the framework files apply inside the worktree too.
+            self.assertEqual(self.decide(str(worktree / "tests" / "e2e" / "a.spec.ts"), "developer"), "block")
+            self.assertEqual(self.decide(str(worktree / ".agents" / "skills" / "python" / "SKILL.md"), "developer"), "block")
+            self.assertEqual(self.decide(str(worktree / ".agents" / "skills" / "python" / "SKILL.md")), "ask")
+            self.assertEqual(self.decide(str(worktree / "config" / ".env")), "block")
+            # A folder next to the worktree that nobody registered stays closed.
+            (parent / "other").mkdir()
+            self.assertEqual(self.decide(str(parent / "other" / "app.py")), "block")
+            self.assertEqual(self.decide(str(parent / "other" / "app.py"), "developer"), "block")
+        finally:
+            shutil.rmtree(parent)
 
     def test_secrets_patterns_cover_each_env_file_except_the_examples(self) -> None:
         for path in (".env.development", ".env.test", "keys/cert.p12", "id_ecdsa"):
@@ -115,9 +237,14 @@ class HookTest(unittest.TestCase):
         for path in (".env.sample", ".env.template", ".env.local.example"):
             self.assertEqual(self.edit(path), 0, path)
 
-    def test_block_rules_ignore_letter_case(self) -> None:
-        for path in (".CLAUDE/hooks/hooks.py", ".ENV", "config/.Env.Production", ".Agents/skills/python/SKILL.md"):
-            self.assertEqual(self.edit(path), 2, path)
+    def test_block_and_ask_rules_ignore_letter_case(self) -> None:
+        # On macOS and Windows, ".ENV" and ".env" are the same file.
+        for path in (".ENV", "config/.Env.Production", "KEYS/Cert.P12"):
+            self.assertEqual(self.decide(path), "block", path)
+            self.assertEqual(self.decide(path, "developer"), "block", path)
+        for path in (".CLAUDE/hooks/hooks.py", ".Agents/skills/python/SKILL.md"):
+            self.assertEqual(self.decide(path, "developer"), "block", path)
+            self.assertEqual(self.decide(path), "ask", path)
 
     def test_only_memory_and_plans_are_allowed_below_the_claude_home_folder(self) -> None:
         home = Path(tempfile.mkdtemp())
@@ -232,26 +359,46 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit("e2e/home.spec.ts", "qa"), 0)
         self.assertEqual(self.edit("tests/e2e/home.spec.ts", "developer"), 0)
 
-    def test_git_push_is_blocked_with_or_without_options(self) -> None:
+    def test_git_push_is_blocked_for_role_agents_and_asks_the_owner_for_the_coordinator(self) -> None:
         for command in ("git push", "cd src && git -C .. push origin main", "GIT_TRACE=1 git push -f", "git -c a=b push",
                         'bash -c "git push"', "env git push", "sudo -u root git push", "command git push", "xargs git push",
                         'eval "git push"', "if true; then git push; fi", "{ git push; }", "! git push", "timeout 10 git push",
                         'git -C "/tmp/a (b)" push', "git -c alias.p=push p", "echo $(git push)", "echo `git push`",
                         "echo 'git push' | sh", "echo git push | bash -s", "sh <<< 'git push'", "find . -exec git push \\;",
                         "xargs -n 1 git push", "git -calias.p=push p"):
-            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 2, command)
+            self.assertEqual(self.decide_command(command), "ask", command)
+            self.assertEqual(self.decide_command(command, "developer"), "block", command)
+            self.assertEqual(self.decide_command(command, "developer-t1"), "block", command)
         for command in ("git commit -m 'push it'", "git status", "echo push", 'git commit -m "x; git push docs"'):
-            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
+            self.assertEqual(self.decide_command(command), "allow", command)
+            self.assertEqual(self.decide_command(command, "developer"), "allow", command)
 
-    def test_detector_installer_is_blocked_and_detect_is_allowed(self) -> None:
+    def test_merge_release_publish_and_deploy_are_blocked_for_roles_and_ask_the_owner_for_the_coordinator(self) -> None:
+        # A role agent that meets a permission prompt waits for an answer that nobody gives. It must get a block instead.
+        for command in ("gh pr merge 5", "gh -R a/b pr merge 5 --squash", "gh release create v1.0", "npm publish", "npm publish --tag next",
+                        "pnpm publish", "yarn publish", "vercel", "vercel --prod", "npx vercel", "npx --yes vercel deploy",
+                        "netlify deploy --prod", "npx netlify deploy", "cd web && npm publish", 'bash -c "npm publish"',
+                        "env CI=1 gh pr merge 5", "echo $(vercel)", "if true; then netlify deploy; fi"):
+            self.assertEqual(self.decide_command(command), "ask", command)
+            for role in ("developer", "developer-t1", "qa", "reviewer"):
+                self.assertEqual(self.decide_command(command, role), "block", f"{role} {command}")
+        for command in ("gh pr view 5", "gh pr list", "gh release list", "gh issue create --title x", "npm install", "npm run build",
+                        "npm view publish", "netlify status", "echo vercel", 'git commit -m "npm publish"', "rg vercel docs",
+                        "gh issue comment 5 --body 'pr merge'"):
+            self.assertEqual(self.decide_command(command), "allow", command)
+            self.assertEqual(self.decide_command(command, "developer"), "allow", command)
+
+    def test_detector_installer_is_blocked_for_roles_and_asks_the_owner_for_the_coordinator(self) -> None:
         for command in ("npx unslop-anything", "npx unslop-anything --agent codex", "npx unslop-anything@3.5.0 hook", "npx --yes unslop-anything@3.5.0 --project",
                         "cd web && npx unslop-anything"):
-            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 2, command)
+            self.assertEqual(self.decide_command(command), "ask", command)
+            self.assertEqual(self.decide_command(command, "developer"), "block", command)
         for command in ("npx --no-install unslop-anything detect src --fail-on noticeable",
                         "npx --yes unslop-anything@3.5.0 detect web --json",
                         "npm install --save-dev --save-exact --ignore-scripts unslop-anything@3.5.0",
                         "cat .unslop-anything/config.json", 'git commit -m "add unslop-anything"', "rg unslop-anything docs"):
-            self.assertEqual(self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": command}})[0], 0, command)
+            self.assertEqual(self.decide_command(command), "allow", command)
+            self.assertEqual(self.decide_command(command, "developer"), "allow", command)
 
     def test_other_tools_are_allowed(self) -> None:
         self.assertEqual(self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "/etc/hosts"}})[0], 0)
@@ -494,7 +641,21 @@ class HookTest(unittest.TestCase):
         self.assertIn("UserPromptSubmit", settings["hooks"])
         for name in ("guard", "after-edit", "after-read", "stop-gate", "missing-tool"):
             self.assertIn(f'hooks.py\\" {name}', commands)
-        self.assertIn("Bash(git push *)", settings["permissions"]["deny"])
+        permissions = settings["permissions"]
+        # The coordinator asks the owner to confirm each of these. A role agent is blocked by the guard hook.
+        for rule in ("Bash(git push *)", "Bash(gh pr merge *)", "Bash(gh release create *)", "Bash(npm publish *)",
+                     "Bash(vercel *)", "Bash(netlify deploy *)", "Edit(/.agents/agents/models.json)",
+                     "Edit(/.claude/settings.local.json)", "Edit(/.claude/settings.json)", "Edit(/.claude/hooks/**)",
+                     "Edit(/.agents/skills/**)", "Edit(/.agents/agents/*/**)"):
+            self.assertIn(rule, permissions["ask"], rule)
+            self.assertNotIn(rule, permissions["deny"], rule)
+        # Secrets stay closed to each agent.
+        for rule in ("Read(.env)", "Read(*.pem)", "Read(id_rsa)", "Read(~/.ssh/**)", "Read(~/.aws/**)"):
+            self.assertIn(rule, permissions["deny"], rule)
+        # No deny rule blocks an edit. A deny rule would block the coordinator when the owner asks for the change (issue 108).
+        self.assertEqual([rule for rule in permissions["deny"] if not rule.startswith("Read(")], [])
+        # A rule in "ask" wins over one in "allow", so no allow rule may hide behind an ask rule.
+        self.assertEqual(set(permissions["allow"]) & set(permissions["ask"]), set())
 
 
 if __name__ == "__main__":

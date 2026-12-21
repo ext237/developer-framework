@@ -1,0 +1,57 @@
+# Run the browser tests when a file that they test changes. They are slow on a local computer and need Playwright.
+# The local runs leave them out: python3 -I maintenance/scripts/run_checks.py --fast
+# To run them on your computer: python3 -I maintenance/scripts/run_checks.py --browser
+# Pin each action to a full commit SHA. The dependencies skill gives the rule.
+name: Browser tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'framework/skills/ui-*/**'
+      - 'framework/skills/css/**'
+      - 'framework/skills/web-testing/**'
+      - 'maintenance/tests/framework/test_ui_assets.py'
+      - 'maintenance/tests/framework/test_check_images.py'
+      - 'maintenance/package.json'
+      - 'maintenance/package-lock.json'
+      - 'maintenance/scripts/run_checks.py'
+      - '.github/workflows/browser-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'framework/skills/ui-*/**'
+      - 'framework/skills/css/**'
+      - 'framework/skills/web-testing/**'
+      - 'maintenance/tests/framework/test_ui_assets.py'
+      - 'maintenance/tests/framework/test_check_images.py'
+      - 'maintenance/package.json'
+      - 'maintenance/package-lock.json'
+      - 'maintenance/scripts/run_checks.py'
+      - '.github/workflows/browser-tests.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the Playwright and axe-core packages, and Chromium
+        working-directory: maintenance
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+
+      - name: Run the browser tests
+        run: python3 -I maintenance/scripts/run_checks.py --browser --verbose

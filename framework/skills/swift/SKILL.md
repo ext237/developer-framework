@@ -25,7 +25,7 @@ These rules apply to all Swift code. The `swiftui` skill adds the rules for Swif
 8. Do not block the main actor with file, network, or database work.
 9. Store secrets in the Keychain. Never in source, `UserDefaults`, logs, or plist files.
 10. Shape functions by what they do: follow the `code-design` skill. Put each security-sensitive decision in its own named function.
-11. Run swift-format, SwiftLint, the build, and the tests before handing in a change.
+11. Run swift-format, SwiftLint with `--no-cache`, the build, and the tests before handing in a change. If a command is blocked, continue the work that can run. Record the blocked check as NOT RUN.
 12. Do not add a Swift package or a build plug-in without human approval.
 
 ## Read more only when needed

@@ -2,7 +2,7 @@
 
 **Goal:** prove that a person or an agent can code from the task, before the task goes to them.
 
-The ready check is the measure of a task. A task has no word limit. A task passes when a reader on its own tier can build well-made code from it: code that meets the spec, is fast, is secure, and is well organized.
+The ready check is the measure of a task. A task has no word limit. A task passes when a reader on its own tier can build well-made code from it. The code meets the spec, is fast, is secure, and is well organized.
 
 A task can pass each writing rule and still give nothing to code. The ready check finds that.
 
@@ -25,7 +25,7 @@ A task can pass each writing rule and still give nothing to code. The ready chec
 7. When the reader has no questions, and their first 3 steps agree with **Changes**, the task passes.
     When the reader of a `t0` or `t1` task has questions that the author cannot answer with facts, raise the tier.
 8. Write the reader and the date on the `**Ready check:**` line. Set the status of the task file to `Ready`. Then run the task checker with `--sync-map`.
-    Before you set a Swift task to `Ready`, confirm that each new or changed acceptance test passed `swiftlint lint --strict <test-file>`. The task author runs it from the directory with the project's SwiftLint config.
+    Before you set a Swift task to `Ready`, confirm that each new or changed acceptance test passed `swiftlint lint --no-cache --strict <test-file>`. The task author runs it from the directory with the project's SwiftLint config.
 9. Commit the Ready task and its acceptance tests. Before developer handoff, check the exact base commit for the worktree.
 
     ```sh

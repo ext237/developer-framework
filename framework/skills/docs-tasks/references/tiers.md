@@ -12,8 +12,7 @@ Each tier can also set the reasoning effort for each client. An empty effort use
 Do not set the highest efforts, such as `max` or `ultra`, in a tier. They use much more of the usage limits.
 Write the tier in tasks, handoffs, and documents. Never write a model name there.
 
-The owner can edit `models.json` or ask the coordinator to make a specific change.
-Claude Code asks the owner to approve the edit. Role agents do not edit the file.
+The owner can edit `models.json` or ask the coordinator to make a specific change, such as another model for `t0` or `t1`, or another runner. The coordinator makes the change at once, and runs the agent builder when it is needed. Role agents do not edit the file.
 When only the `t0` command changes, the next dispatch reads it from `models.json`.
 When a model name or role tier changes, run the agent builder again:
 
@@ -75,7 +74,7 @@ When a task has a small `t4` part, make the `t4` part its own task. Then the res
 3. When the map and the task file do not agree, the task file wins. Run the task checker with `--sync-map` to correct the map. See "Keep the map in step" in [plan.md](plan.md).
 4. Never set a task below `t3` when the task covers a `[security]` requirement. The checker fails a Ready task that does.
     The checker does not choose between `t3` and `t4`. The author uses the rules above, and the reviewer checks the choice.
-    A lower tier for such a task weakens a control. It needs the owner's written approval.
+    A lower tier for such a task weakens a control. A role agent or the checker never allows it alone. When the owner asks for it, tell the owner the risk in two or three sentences. Then record the owner's request on the **Tier:** line.
 
 ## Tiers for other work
 
@@ -129,7 +128,7 @@ A free-text reason, such as "too complex", is not a claim.
 2. Also write the fact in the body of the task, such as in **Data and examples** or **Errors**. The body gives the current facts. **Questions** gives the history.
 3. The answer is a new fact. Send the task back to the same tier, in the same worktree, so that the work stays.
 4. When an answer changes a requirement, use the [scope-gap procedure](plan.md#scope-gaps). Keep the approved spec intact during the build.
-5. When you do not know the answer, ask the owner. Do not give the question to a higher tier.
+5. Decide the answer yourself when it is a detail, a name, an order, or a format. Ask the owner only when the answer is a product, money, or security decision. Do not give the question to a higher tier.
 6. Each task has a maximum of 2 questions, for all tiers together. After 2 questions, raise the tier. Your answer is final. A question that argues with an answer is a rejected question.
 7. Each answered question shows a fact that the task file did not give. Record a Specification lesson. The `team-workflow` skill's `references/lessons.md` has the steps.
 
@@ -139,7 +138,7 @@ A free-text reason, such as "too complex", is not a claim.
 2. When the claim passes the check, give the task to the next tier up.
     Do the same when its change fails the acceptance tests at hand-back.
 3. Give a failed `t3` task to `t4` only when the task matches row 1 of the tier rules above.
-    For each other failed `t3` task, stop and tell the owner. Split the task, or add facts to the task.
+    For each other failed `t3` task, split the task, or add facts to the task. Tell the owner what you did, after.
 4. Change the **Tier:** line of the task. Add a row to the **Work log** with the reason.
 5. Do not give the task again to the same tier without a new fact in the task.
 6. Do not lower the tier of a task after work starts.

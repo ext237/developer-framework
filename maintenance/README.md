@@ -8,8 +8,9 @@ A project that uses the skills runs its own checks, with the tools from the skil
 
 | Path | Use |
 | --- | --- |
-| `scripts/run_checks.py` | Runs all the checks of the GitHub "Checks" workflow on this computer, one at a time. It shows the time of each check. Use `--repo`, `--framework`, or `--project` to run only one group. With `--csv`, it adds one row for each test and each action to `test-times.csv`. |
+| `scripts/run_checks.py` | Runs all the checks of the GitHub "Checks" workflow on this computer, one at a time. It shows the time of each check. Use `--repo`, `--framework`, or `--project` to run only one group. Use `--fast` to leave out the browser tests, and `--browser` to run only them. The framework test files run at the same time, each in its own process. With `--csv`, it adds one row for each test and each action to `test-times.csv`. |
 | `scripts/project_pass.py` | Runs the checks that a project owner runs before a merge, in the local test project. It shows the time of each action. |
+| `hooks/pre-commit` | The Git pre-commit hook for this repository. It runs the document check and the writing check on the staged Markdown files, and blocks the commit when one fails. Install it in each clone: `cp maintenance/hooks/pre-commit .git/hooks/pre-commit`. |
 | `local-project/` | The local test project of `project_pass.py`. Git ignores it. Do not delete it. `base/` is built one time. Each run copies it to `work/`, and can change or break `work/`. |
 | `scripts/timing.py` | Temporary, for issue #64. Writes `test-times.csv` in the root: the run, the group, the test or the action, finished, passed, the cost, and the time in seconds. |
 | `scripts/check_skills.py` | Checks the format of each skill in `framework/skills/`. |
@@ -60,7 +61,7 @@ A missing or skipped check is NOT RUN, not a pass.
 | `setup/install.py`, `setup/catalog.json`, or `maintenance/test-project/` | `test_install.py` and `test_run_evals.py`. The evaluation runner builds its project with `install.py` |
 | `maintenance/scripts/run_evals.py`, `maintenance/evals/cases.json`, or `maintenance/evals/holdout.json` | `test_run_evals.py` |
 | A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `dist/` |
-| A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/framework/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels |
+| A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/framework/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels. GitHub also runs it, in the "Browser tests" workflow, for each pull request that changes such a file |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/framework/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed --dry-run`, then the run after the owner approves it. This uses model calls. |
 | All the checks, when the owner asks, and before a release | `python3 -I maintenance/scripts/run_checks.py`. It runs the two test groups, `maintenance/tests/repo/` and `maintenance/tests/framework/`. A full run finds a change that breaks the test of a different script |

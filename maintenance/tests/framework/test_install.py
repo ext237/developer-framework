@@ -304,7 +304,9 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(settings["permissions"]["deny"], template["permissions"]["deny"])
         self.assertEqual(settings["hooks"], template["hooks"])
         self.assertIn("Edit(/Package.swift)", settings["permissions"]["allow"])
-        self.assertIn("Bash(swiftlint lint --strict)", settings["permissions"]["allow"])
+        self.assertIn("Bash(swiftlint lint *)", settings["permissions"]["allow"])
+        self.assertIn("Bash(swift-format format *)", settings["permissions"]["allow"])
+        self.assertNotIn("Bash(swift *)", settings["permissions"]["allow"])
         self.assertIn("Edit(/Sources/**)", settings["permissions"]["allow"])
         code, output = self.install(good_answers(claude_hooks=True, languages=["python"]))
         self.assertEqual(code, 0, output)
@@ -399,7 +401,7 @@ class InstallTest(unittest.TestCase):
         ask = updated["permissions"].pop("ask")
         self.assertIn("Edit(/ClerkKit/Sources/**)", allow)
         self.assertIn("Edit(/ClerkKit/Tests/**)", allow)
-        self.assertIn("Bash(swift format --in-place --recursive ClerkKit/Sources ClerkKit/Tests)", allow)
+        self.assertIn("Bash(swift format --in-place *)", allow)
         self.assertIn("Edit(/.claude/settings.local.json)", ask)
         self.assertEqual(updated, original)
         code, output = self.install(answers, write=False)
@@ -413,10 +415,11 @@ class InstallTest(unittest.TestCase):
         for action in ("ADD    .claude", "UPDATE", "REMOVE", "MERGE"):
             self.assertNotIn(action, output)
 
-    def test_update_migrates_legacy_model_deny_in_local_settings(self) -> None:
+    def test_update_moves_old_framework_deny_rules_to_ask_and_keeps_secret_rules_denied(self) -> None:
         settings = self.project / ".claude/settings.local.json"
         settings.parent.mkdir()
-        original = {"permissions": {"deny": ["Read(.env)", "Edit(.agents/agents/**)"],
+        original = {"permissions": {"deny": ["Read(.env)", "Edit(.agents/agents/**)", "Edit(.claude/hooks/**)",
+                                             "Bash(git push *)", "Read(~/.ssh/**)"],
                                     "ask": ["Bash(git fetch *)"]}, "hooks": {"Stop": []}}
         settings.write_text(json.dumps(original), encoding="utf-8")
         shared = settings.with_name("settings.json")
@@ -431,12 +434,15 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         updated = json.loads(settings.read_text())
         self.assertEqual(updated["hooks"], original["hooks"])
-        self.assertEqual(updated["permissions"]["deny"], [
-            "Read(.env)", "Edit(.agents/agents/*/**)", "Edit(.agents/agents/build_agents.py)",
-        ])
-        self.assertEqual(updated["permissions"]["ask"], [
-            "Bash(git fetch *)", "Edit(/.agents/agents/models.json)", "Edit(/.claude/settings.local.json)",
-        ])
+        template = json.loads((ROOT / "framework/hooks/settings-template.json").read_text(encoding="utf-8"))["permissions"]
+        # The secret rules stay in deny. The old framework rules leave deny. The project's own ask rule stays first.
+        self.assertEqual(updated["permissions"]["deny"], ["Read(.env)", "Read(~/.ssh/**)"])
+        self.assertEqual(updated["permissions"]["ask"], ["Bash(git fetch *)", *template["ask"]])
+        for rule in ("Edit(/.agents/agents/models.json)", "Edit(/.claude/settings.local.json)", "Bash(git push *)"):
+            self.assertIn(rule, updated["permissions"]["ask"])
+        for name in (".claude/settings.json", ".claude/settings.local.json"):
+            moved = json.loads((self.project / name).read_text())["permissions"]["deny"]
+            self.assertEqual(moved, ["Read(.env)", "Read(~/.ssh/**)"], name)
         self.assertNotIn("Edit(.agents/agents/**)", json.loads(shared.read_text())["permissions"]["deny"])
         code, output = self.install(answers, write=False)
         self.assertEqual(code, 0, output)

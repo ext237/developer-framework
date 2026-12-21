@@ -57,7 +57,7 @@ docs/defects/JAMES-DEF-007-import-drops-quantity.md
 1. Give each fix that you submit an attempt number: Attempt 1, Attempt 2.
 2. For each attempt, record the cause that you found, the fix, the commit, the test, and the result.
 3. Add new entries at the end. Do not change or delete an earlier entry. Add a note to correct it.
-4. After two failed attempts, stop. Set the status to Escalated, and ask the owner.
+4. After two failed attempts, stop. Set the status to Escalated, and send the defect to the owner. Before that, the coordinator checks the requirement and the documents, and writes which one looks wrong.
 5. The next attempt starts from the full record. Prefer a different agent or person.
 
 ## Status

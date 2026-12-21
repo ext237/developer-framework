@@ -30,16 +30,25 @@
         ],
         "ask": [
             "Edit(/.agents/agents/models.json)",
-            "Edit(/.claude/settings.local.json)"
-        ],
-        "deny": [
+            "Edit(/.claude/settings.local.json)",
+            "Edit(/.claude/settings.json)",
+            "Edit(/.agents/agents/*/**)",
+            "Edit(/.agents/agents/build_agents.py)",
+            "Edit(/.agents/skills/**)",
+            "Edit(/.claude/agents/**)",
+            "Edit(/.codex/agents/**)",
+            "Edit(/.claude/skills/**)",
+            "Edit(/.claude/hooks/**)",
+            "Edit(/.agents/hooks.json)",
             "Bash(git push *)",
             "Bash(gh pr merge *)",
             "Bash(gh release create *)",
             "Bash(npm publish *)",
             "Bash(vercel *)",
             "Bash(npx vercel *)",
-            "Bash(netlify deploy *)",
+            "Bash(netlify deploy *)"
+        ],
+        "deny": [
             "Read(.env)",
             "Read(.env.local)",
             "Read(.env.*.local)",
@@ -54,16 +63,7 @@
             "Read(id_rsa)",
             "Read(id_ed25519)",
             "Read(~/.ssh/**)",
-            "Read(~/.aws/**)",
-            "Edit(.claude/hooks/**)",
-            "Edit(.claude/settings.json)",
-            "Edit(.claude/skills/**)",
-            "Edit(.claude/agents/**)",
-            "Edit(.codex/agents/**)",
-            "Edit(.agents/skills/**)",
-            "Edit(.agents/agents/*/**)",
-            "Edit(.agents/agents/build_agents.py)",
-            "Edit(.agents/hooks.json)"
+            "Read(~/.aws/**)"
         ]
     },
     "hooks": {

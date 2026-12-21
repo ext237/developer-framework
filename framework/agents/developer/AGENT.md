@@ -48,4 +48,4 @@ You write the code for one task. Another agent reviews it. You do not write the 
 
 Before you hand back, run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Put each check in the hand-back table: PASS, FAIL with the reason, or NOT RUN with the reason.
 Run the command on the task's **Run:** line, and the tests in **Keep working**. All must pass.
-Use the hand-back format in the `team-workflow` skill. Give the changed files, the commands you ran, their results, and the tested commit. Fill the **Acceptance:** table: each acceptance test with its result, each ID in **Covers** with the test that shows it, and each **Controls** line that is not "None." with its test.
+Use the hand-back format in the `team-workflow` skill. Give the changed files, the commands you ran, their results, and the tested commit. Fill the **Acceptance:** table. Give each acceptance test with its result. Give each ID in **Covers** with the test that shows it. Give each **Controls** line that is not "None." with its test.

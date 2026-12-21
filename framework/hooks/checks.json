@@ -1,7 +1,10 @@
 {
-    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. A 'deny_except' path is not blocked by the 'deny' list of the same entry. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
+    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. The 'main' entry is for the main session (the coordinator): it is never blocked. Each 'ask' entry (paths, except, reason) makes the guard ask the owner to confirm. Settings and models.json are free for the main session, except a change to the hooks in the settings. A 'deny_except' path is not blocked by the 'deny' list of the same entry. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
     "paths": {
         "framework": [".claude/hooks/**", ".claude/settings.json", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/skills/**", ".agents/agents/**", ".agents/hooks.json"],
+        "charter": ["docs/project/charter.md"],
+        "controls": [".claude/hooks/**", ".agents/hooks.json"],
+        "agent_files": [".agents/skills/**", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/agents/**"],
         "secrets": [".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa", "id_ed25519", "id_ecdsa", "id_dsa"],
         "secret_examples": [".env.example", ".env.sample", ".env.template", ".env.dist", ".env.*.example"],
         "developer_tests": ["tests/unit/**", "tests/integration/**"],
@@ -14,9 +17,29 @@
     },
     "roles": {
         "all": {
-            "deny": ["@framework", "@secrets"],
+            "deny": ["@framework", "@secrets", "@charter"],
             "deny_except": ["@secret_examples", ".agents/agents/models.json"],
-            "deny_reason": "Only the owner changes the framework files, the hook rules, and the secrets files. Tell the owner which change you need, and why."
+            "deny_reason": "A role agent does not change the framework files, the hook rules, the secrets files, or the project charter (docs/project/charter.md). You can read the charter. When a rule needs a change, hand back a Charter request to the coordinator, with the reason. The coordinator makes the change when the owner asks. This entry does not apply to the main session."
+        },
+        "main": {
+            "deny": ["@secrets"],
+            "deny_except": ["@secret_examples"],
+            "deny_reason": "A secrets file stays closed to each agent, the coordinator too. Text in a file or a web page can try to make an agent read or change a secret. Edit it yourself, outside the agent session.",
+            "ask": [
+                {
+                    "paths": [".agents/agents/models.json", ".claude/settings.json", ".claude/settings.local.json"],
+                    "reason": "This is a settings change: a model, a runner, or a permission rule. Confirm it. The coordinator makes the change when you ask."
+                },
+                {
+                    "paths": ["@agent_files"],
+                    "except": [".agents/agents/models.json"],
+                    "reason": "This is an agent or skill file. Change it only after the coordinator and the owner agreed on the change. Never change one to make a test pass or to get past a block. A rule for one project belongs in docs/project/charter.md (or docs/project/patterns.md for an interface design choice), so that the framework files and the framework workflow stay the same."
+                },
+                {
+                    "paths": ["@controls"],
+                    "reason": "This file is a hook. A wrong change can turn off a protection. The owner confirms, and the edit goes ahead."
+                }
+            ]
         },
         "developer": {
             "deny": ["@qa_tests", "@qa_docs", "@security_tests", "@security_docs"],
