@@ -89,4 +89,4 @@ Use these checks when you review a task, and when you review a task map.
 
 Use one independent reader for a batch of tasks of the same tier. Give each task its own assessment. The reader must not use facts from another task to fill a gap. Keep the existing inputs and pass criteria for each task.
 
-Do not start a second round. The author's one revision ends the check. When the revision changes the design, a requirement, a dependency, or test behavior, tell the coordinator. The coordinator uses the run budget in the `team-workflow` skill's `references/coordinator.md`.
+Do not start a second round. The author's one revision ends the check. When the revision changes the design, a requirement, a dependency, or test behavior, tell the coordinator. The coordinator uses the run limit in the `team-workflow` skill's `references/coordinator.md`.

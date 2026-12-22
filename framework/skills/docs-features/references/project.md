@@ -88,9 +88,10 @@ Do it before the Draft is ready, and each time that the owner adds a source. A p
 2. For each feature, find the earliest source that asks for it.
 3. When only a later source asks for a feature, ask the owner: "Is this feature in milestone 1?" Record the answer as a closed open item.
 4. Milestone 1 holds the smallest set of features that does the core job of the earliest source. Put each other feature in a later milestone.
-5. Write the **Size budget:** line for milestone 1: the expected number of features, requirements, and tasks. The owner approves it with the spec. **(script)**: an Approved spec needs the line.
-6. **(script)** fails when milestone 1 has more features, requirements, or tasks than 125 percent of the budget. Then stop, and show the owner the counts.
-7. The owner removes work, or approves a new budget. Record a new budget in **Changes**.
+5. Write the **Milestone 1 size:** line: the expected number of features, requirements, and tasks. The owner approves it with the spec. **(script)**: an Approved spec needs the line.
+    The milestone size counts work, not money or time. It is not the run limit of the coordinator.
+6. **(script)** counts the tasks in the task maps and the task files of milestone 1. It fails when a count is more than 125 percent of the milestone size. Then stop, and show the owner the counts.
+7. The owner removes work, or approves a new milestone size. Record a new milestone size in **Changes**.
 8. Plan tasks only for the current milestone: the first milestone in the table with a feature that is not Done. A feature in a later milestone keeps its feature spec, and gets no tasks.
 
 ## Traceability to features
@@ -116,7 +117,7 @@ Do it for each project, before the spec is Approved.
 
 1. A Draft spec is not authority. An Approved spec is authority.
 2. The spec cannot be Approved with a blocking open item, a `(proposed)` marker, or no pre-mortem date. **(script)** Open items that do not block can stay open.
-    Three more items block the approval: an intake file that is not in **Sources**, a feature with no milestone, and no **Size budget:** line. **(script)**
+    Three more items block the approval: an intake file that is not in **Sources**, a feature with no milestone, and no **Milestone 1 size:** line. **(script)**
 3. When the owner approves, write the name and the date on `**Approved by:**`. **(script)**
 4. Only the owner approves a change to goals, non-goals, and constraints. An agent proposes the change. An agent can fix a link or a typing error.
 5. A feature spec can conflict with the spec: it builds a non-goal, breaks a constraint, or misses a quality target. Then stop. Add an open item to the feature spec. The owner changes one of the two documents. **(reviewer)**

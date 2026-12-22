@@ -13,7 +13,8 @@ The checks:
 - An Approved spec has no "(proposed)" marker, no blocking open item, a pre-mortem date, and an accessibility quality target.
 - The feature map: ranks, goal and constraint IDs, dependencies, loops, and the same features as the index.
 - Each feature has a milestone in the Milestones table (a failure for an Approved spec).
-- The size budget: milestone 1 stays inside 125 percent of the features, requirements, and tasks in **Size budget:**.
+- The milestone size: milestone 1 stays inside 125 percent of the features, requirements, and tasks on the
+  **Milestone 1 size:** line. Tasks count from the task maps and the task files.
 - Each goal has a feature. Each feature spec has a **Goals:** line. No feature spec is Approved before the spec.
 - A feature spec agrees with the feature map about goals and direct prerequisites (warnings).
 - Each quality target has a QA or SEC case (warning). QA and SEC references to goals and assumptions must exist.
@@ -51,14 +52,14 @@ ASSUMPTION_ID = re.compile(r"[A-Z][A-Z0-9]*-A\d{2,}")
 RELATED_LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 RELATED_SECTION = re.compile(r"^## Related[ \t]*\n(.*?)(?=^## |\Z)", re.M | re.S)
 FEATURE_ID = re.compile(r"\b[A-Z][A-Z0-9]*-\d{3}\b")
-FIELD = re.compile(r"^\*\*([A-Za-z][A-Za-z -]*):\*\*\s*(.*)$")
+FIELD = re.compile(r"^\*\*([A-Za-z][A-Za-z0-9 -]*):\*\*\s*(.*)$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ANY_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 PROJECT_CODE = re.compile(r"^\*\*Project code:\*\*\s*([A-Z][A-Z0-9]*)", re.MULTILINE)
 LINK_TARGET = re.compile(r"\]\([^)]*\)")
 FILE_PATH = re.compile(r"\b[\w.-]+/[\w./-]*\.[A-Za-z]{1,5}\b")
 SIZE = re.compile(r"(\d+)\s+(feature|requirement|task)s?\b", re.IGNORECASE)
-BUDGET_KINDS = ("feature", "requirement", "task")
+SIZE_KINDS = ("feature", "requirement", "task")
 ACCESSIBILITY = re.compile(r"accessib|WCAG|screen reader|VoiceOver|keyboard", re.IGNORECASE)
 STATED_IN = re.compile(r"^\*\*Stated in:\*\*\s*\[[^\]]*\]\(([^)#]+)[^)]*\)(?:,\s*\"([^\"]+)\")?", re.MULTILINE)
 
@@ -339,34 +340,58 @@ def milestone_one(spec: Spec) -> list[str]:
     return features
 
 
+# Return the task IDs of one feature's task map: task ID -> True when the map row is Retired.
+def map_tasks(path: Path, fid: str) -> dict[str, bool]:
+    """The map is planned before the task files. A row with no task file yet still counts."""
+    tasks: dict[str, bool] = {}
+    status = -1
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.lstrip().startswith("|"):
+            status = -1
+            continue
+        cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
+        if cells[0] == "Task":
+            status = cells.index("Status") if "Status" in cells else -1
+        elif re.fullmatch(rf"{re.escape(fid)}-T\d{{2,}}", cells[0]):
+            tasks[cells[0]] = 0 <= status < len(cells) and cells[status].startswith("Retired")
+    return tasks
+
+
 # Count the active requirements and tasks of one feature.
 def feature_size(docs: Path, fid: str) -> tuple[int, int]:
-    """A retired requirement and a Retired task do not count."""
+    """A task counts when its map row or its task file exists. A retired requirement, and a task that is Retired
+    in its map row or its task file, do not count."""
     requirement = re.compile(rf"^\*\*{re.escape(fid)}-R\d{{2,}}\*\*")
-    requirements = tasks = 0
+    requirements = 0
     for path in (docs / "features").glob(f"{fid}-*/{fid}-FEATURE.md"):
         lines = path.read_text(encoding="utf-8").splitlines()
         requirements += sum(1 for line in lines if requirement.match(line) and "[retired]" not in line)
+    retired: dict[str, bool] = {}
+    for path in (docs / "features").glob(f"{fid}-*/{fid}-TASKS.md"):
+        retired.update(map_tasks(path, fid))
     for path in (docs / "features").glob(f"{fid}-*/tasks/{fid}-T*.md"):
-        if not re.search(r"^\*\*Status:\*\*\s*Retired", path.read_text(encoding="utf-8"), re.MULTILINE):
-            tasks += 1
-    return requirements, tasks
+        found = re.match(rf"{re.escape(fid)}-T\d{{2,}}", path.name)
+        if found:
+            gone = bool(re.search(r"^\*\*Status:\*\*\s*Retired", path.read_text(encoding="utf-8"), re.MULTILINE))
+            retired[found.group(0)] = retired.get(found.group(0), False) or gone
+    return requirements, sum(1 for gone in retired.values() if not gone)
 
 
-# Check the size of milestone 1 against the **Size budget:** line.
+# Check the size of milestone 1 against the **Milestone 1 size:** line.
 def check_size(docs: Path, spec: Spec, report: Report) -> None:
-    """More than 125 percent of a budget number is a failure. The owner removes work or approves a new budget."""
-    budget = {kind.lower(): int(number) for number, kind in SIZE.findall(spec.header.get("Size budget", ""))}
-    if set(budget) != set(BUDGET_KINDS):
+    """More than 125 percent of a number on the line is a failure. The owner removes work or approves a new
+    milestone size. The milestone size counts work. It is not the run limit of the coordinator."""
+    size = {kind.lower(): int(number) for number, kind in SIZE.findall(spec.header.get("Milestone 1 size", ""))}
+    if set(size) != set(SIZE_KINDS):
         report.add(approved(spec), spec.path,
-                   "**Size budget:** must give the number of features, requirements, and tasks for milestone 1")
+                   "**Milestone 1 size:** must give the number of features, requirements, and tasks")
     features = milestone_one(spec)
     sizes = [feature_size(docs, fid) for fid in features]
-    counts = {"feature": len(features), "requirement": sum(size[0] for size in sizes), "task": sum(size[1] for size in sizes)}
-    for kind, limit in budget.items():
+    counts = {"feature": len(features), "requirement": sum(item[0] for item in sizes), "task": sum(item[1] for item in sizes)}
+    for kind, limit in size.items():
         if counts[kind] * 4 > limit * 5:
-            report.add(True, spec.path, f"milestone 1 has {counts[kind]} {kind}s, more than 125 percent of the budget "
-                       f"of {limit}: show the owner the counts")
+            report.add(True, spec.path, f"milestone 1 has {counts[kind]} {kind}s, more than 125 percent of the milestone "
+                       f"size of {limit}: show the owner the counts")
 
 
 # Return True when a feature can reach itself through its dependencies.

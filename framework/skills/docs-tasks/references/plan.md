@@ -47,8 +47,8 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
     When a row covers a `[security]` requirement, put the `S` IDs of its SEC cases in **Covers** too.
 2. Write the result as a test result: "`GET /tasks/7/history` returns the 2 changes." Not: "History endpoint."
 3. Under **Not in this feature**, list the work that a reader can expect, but that the feature does not include.
-4. Estimate the agent runs: the tasks of each tier times the run budget in the `team-workflow` skill's `references/coordinator.md`. Write it in the summary for the approval.
-    When the tasks of milestone 1 pass the **Size budget:** in `PROJECT.md`, stop. Ask the owner before you plan more.
+4. Estimate the agent runs: the tasks of each tier times the run limit in the `team-workflow` skill's `references/coordinator.md`. Write it in the summary for the approval.
+    When the tasks of milestone 1 pass the **Milestone 1 size:** in `PROJECT.md`, stop. Ask the owner before you plan more.
 5. Ask a person to approve the map. Record the name and the date on the `**Approved by:**` line.
 6. After approval, write the task files. Use [write.md](write.md).
 

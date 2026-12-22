@@ -39,7 +39,7 @@ def spec(**parts: str) -> str:
         "risks": "| The client sends no tenant list. | feasibility | Joe | Ask for the list in week 1. |\n",
         "open": "**JAMES-O01** [closed] Which fields to show?\n**Blocking:** yes\n**Decision:** Name and unit.\n",
         "targets": "**JAMES-N01** Each page meets WCAG 2.2 AA.\n",
-        "budget": "Milestone 1: 3 features, 30 requirements, 10 tasks.",
+        "size": "3 features, 30 requirements, 10 tasks.",
         "extra": "",
     }
     values.update(parts)
@@ -55,7 +55,7 @@ Why the project exists.
 **Owner:** Joe
 **Last review:** 2026-12-10
 **Done at last review:** {values['done']}
-**Size budget:** {values['budget']}
+**Milestone 1 size:** {values['size']}
 
 ## Summary
 
@@ -366,34 +366,49 @@ class ProjectSpecTest(unittest.TestCase):
         self.assertEqual(code, 1, output)
         self.assertIn("milestone \"Someday\" is not in the Milestones table", output)
 
-    def test_size_budget_is_needed_for_approval(self) -> None:
-        code, output = self.run_check_with_code(budget="Not set.")
+    def test_milestone_size_is_needed_for_approval(self) -> None:
+        code, output = self.run_check_with_code(size="Not set.")
         self.assertEqual(code, 1, output)
-        self.assertIn("**Size budget:** must give the number of features, requirements, and tasks", output)
-        self.write("project/PROJECT.md", spec(budget="Not set.", status="Draft", approved="Not approved."))
+        self.assertIn("**Milestone 1 size:** must give the number of features, requirements, and tasks", output)
+        self.write("project/PROJECT.md", spec(size="Not set.", status="Draft", approved="Not approved."))
         self.write("features/JAMES-001-search/JAMES-001-FEATURE.md", SPEC.format(status="Draft", goals="JAMES-G01"))
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertIn("WARN", output)
 
-    def test_milestone_one_over_budget_fails(self) -> None:
+    def test_milestone_one_over_its_size_fails(self) -> None:
         tasks = "features/JAMES-001-search/tasks/JAMES-001-T0{}-part.md"
         self.write(tasks.format(1), "# Task\n\n**Status:** Ready\n")
         self.write(tasks.format(2), "# Task\n\n**Status:** Ready\n")
         self.write(tasks.format(3), "# Task\n\n**Status:** Retired\n")
 
-        # 2 active tasks are 200 percent of a budget of 1. The Retired task does not count.
-        code, output = self.run_check_with_code(budget="Milestone 1: 1 feature, 1 requirement, 1 task.")
+        # 2 active tasks are 200 percent of a milestone size of 1. The Retired task does not count.
+        code, output = self.run_check_with_code(size="1 feature, 1 requirement, 1 task.")
         self.assertEqual(code, 1, output)
-        self.assertIn("milestone 1 has 2 tasks, more than 125 percent of the budget of 1", output)
+        self.assertIn("milestone 1 has 2 tasks, more than 125 percent of the milestone size of 1", output)
         self.assertNotIn("requirements, more than", output)
-        code, output = self.run_check_with_code(budget="Milestone 1: 1 feature, 1 requirement, 2 tasks.")
+        code, output = self.run_check_with_code(size="1 feature, 1 requirement, 2 tasks.")
         self.assertEqual(code, 0, output)
 
-    def test_later_milestone_is_not_in_the_budget(self) -> None:
+    def test_planned_map_rows_count_before_the_task_files(self) -> None:
+        # The map is planned first. 4 rows count, with only 1 task file. The Retired row does not count.
+        self.write("features/JAMES-001-search/tasks/JAMES-001-T01-part.md", "# Task\n\n**Status:** Ready\n")
+        self.write("features/JAMES-001-search/JAMES-001-TASKS.md",
+                   "# JAMES-001-TASKS: Search\n\n**Status:** Approved\n\n"
+                   "| Task | Title | Result | Covers | Depends on | Estimate | Tier | Status |\n"
+                   "| --- | --- | --- | --- | --- | --- | --- | --- |\n"
+                   + "".join(f"| JAMES-001-T0{n} | Part | Saved. | JAMES-001-R01 | None | 30 min | t2 | Draft |\n" for n in range(1, 5))
+                   + "| JAMES-001-T05 | Old | Saved. | JAMES-001-R01 | None | 30 min | t2 | Retired |\n")
+        code, output = self.run_check_with_code(size="1 feature, 1 requirement, 3 tasks.")
+        self.assertEqual(code, 1, output)
+        self.assertIn("milestone 1 has 4 tasks, more than 125 percent of the milestone size of 3", output)
+        code, output = self.run_check_with_code(size="1 feature, 1 requirement, 4 tasks.")
+        self.assertEqual(code, 0, output)
+
+    def test_later_milestone_is_not_in_the_milestone_size(self) -> None:
         self.write("README.md", index([("JAMES-001", "Search", "Approved"), ("JAMES-002", "Import", "Draft")]))
         rows = "| 1 | JAMES-001 | Search | JAMES-G01 | None |\n| 2 | JAMES-002 | Import | JAMES-C01 | None | Later |\n"
-        code, output = self.run_check_with_code(map=rows, budget="Milestone 1: 1 feature, 1 requirement, 0 tasks.")
+        code, output = self.run_check_with_code(map=rows, size="1 feature, 1 requirement, 0 tasks.")
         self.assertEqual(code, 0, output)
         self.assertNotIn("more than 125 percent", output)
 

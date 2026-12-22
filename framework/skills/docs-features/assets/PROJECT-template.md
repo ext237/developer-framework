@@ -7,7 +7,7 @@ Why the project exists, who it is for, what success is, and what it does not do.
 **Owner:** [The person who decides. One name.]
 **Last review:** YYYY-MM-DD
 **Done at last review:** None.
-**Size budget:** Milestone 1: [4] features, [40] requirements, [15] tasks.
+**Milestone 1 size:** [4] features, [40] requirements, [15] tasks.
 
 Replace `PROJ` with the project code from `docs/README.md`, and each part in [square brackets]. Save the copy as `docs/project/PROJECT.md`. Delete this line.
 

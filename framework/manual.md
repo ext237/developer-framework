@@ -71,8 +71,8 @@ The Git pre-push hook starts `merge_checks.py`, and `merge_checks.py` starts the
 | `check_repo_docs.py` | `docs-repository` | A missing document, a broken link, or code that changed with no changelog line |
 | `check_writing.py` | `asd-ste100` | Long sentences and vague words in documents |
 | `check_feature_docs.py` | `docs-features` | Feature specs with missing sections, and requirements with no test |
-| `check_project_spec.py` | `docs-features` | Gaps in `PROJECT.md`, such as a goal with no feature |
-| `check_tasks.py` | `docs-tasks` | Tasks that do not have the facts that a developer needs, such as exact values. With `--sync-map`, it copies **Status**, **Covers**, and **Tier** from each task file into the task map |
+| `check_project_spec.py` | `docs-features` | Gaps in `PROJECT.md`, such as a goal with no feature. For an Approved spec, also a feature with no milestone, an unread intake file, and no accessibility quality target. It also fails a milestone 1 that is more than 125 percent of the **Milestone 1 size:** line. It counts the tasks in the task maps and the task files |
+| `check_tasks.py` | `docs-tasks` | Tasks that do not have the facts that a developer needs, such as exact values. With `--sync-map`, it copies **Status**, **Covers**, and **Tier** from each task file into the task map. In an Approved map, it copies an added `S` ID whose SEC case covers an `R` ID of the same row. `--new-choices` does not list a choice tagged `[src: local]` |
 | `check_py_structure.py` | `python` | Python functions that are too large or too complex. Also at each stop |
 | `check_php_structure.php` | `php` | PHP functions that are too large or too complex. Also at each stop |
 

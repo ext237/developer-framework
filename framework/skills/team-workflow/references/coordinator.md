@@ -29,11 +29,11 @@ A mechanical fix is a fix that a review names exactly: the file, the line, and t
 3. The reviewer that found it checks only the fix commit, with `git show <commit>`. A full review run is not needed.
 4. Each other fix goes to the developer, as "Merge review stage" in `SKILL.md` says.
 
-## Run budget
+## Run limit
 
-Each task has an expected number of agent runs: 3 for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run.
+Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run. The run limit counts agent starts, not money or time. It is not the milestone size in `PROJECT.md`.
 
-1. When a task passes its count, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
+1. When a task passes its run limit, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
 2. When a round gives only Advisory or local findings, the work moves on. Do not start another round for them.
 
 ## Approval sweep
