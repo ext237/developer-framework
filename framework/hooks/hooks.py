@@ -28,7 +28,12 @@ after-edit  Records each changed file for the stop gate. Then runs the formatter
 after-read  Records each "read_first" file that the agent read, with the Read tool or with a read
             program in a Bash command, for the guard. after-edit records a "read_first" file
             that the agent wrote, because the agent knows its content.
-stop-gate   Runs the fast checks (lint and the skill checkers) on the files that the agent
+stop-gate   Runs the integrity check first, at the stop of the main session. The guard records the protected
+            files ("integrity" in checks.json) that were changed when the session started. after-edit
+            records each approved edit of a protected file. A protected file that changed in another way,
+            such as by a Bash command, a script, or a hand edit, blocks the stop one time. The agent and
+            the owner both get the list. A reported change is not reported again.
+            Then runs the fast checks (lint and the skill checkers) on the files that the agent
             changed. A failure blocks the stop one time, so that the agent fixes it. When the
             checks fail again, the agent can stop, and the result is "needs-review".
             When a program that a check needs is missing, no check runs, and the gate blocks the
@@ -99,6 +104,8 @@ TIER_SUFFIX = re.compile(r"-(t\d+)$")
 PROJECT_RULES = ".agents/hooks.json"
 SKILL_FOLDERS = (".agents/skills", ".claude/skills")
 EDIT_TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
+BASELINE_FILE = "integrity-baseline.json"
+APPROVED_FILE = "integrity-approved.tsv"
 READ_PROGRAMS = ("cat", "head", "tail", "less", "more", "sed", "awk", "grep", "egrep", "rg", "bat", "nl")
 # The read programs whose first operand is a pattern or a script, not a file.
 SCRIPT_PROGRAMS = ("grep", "egrep", "rg", "sed", "awk")
@@ -473,8 +480,8 @@ def accepted_problem(project: Path, relative: str, role: str, tool: str, data: d
 # Return the reason to warn the owner before the main session edits this file, or "" for no warning.
 def owner_warning(relative: str, rules: dict) -> str:
     """The main session works for the owner, so the guard never blocks it. For a security control or a
-    secrets file, the guard asks the owner to confirm, with the risk as the reason. For an agent or skill
-    file, the owner and the coordinator must have agreed on the change first."""
+    secrets file, the guard asks the owner to confirm, with the risk as the reason. For an agent, skill, or
+    hook file, the owner confirms that the owner asked for the change. That prompt is the one approval."""
     groups = rules["paths"]
     for entry in rules["roles"].get("main", {}).get("ask", []):
         if matches(relative, expand(entry.get("paths", []), groups), ignore_case=True) and \
@@ -490,10 +497,103 @@ def ask(reason: str) -> int:
     return 0
 
 
+# Return the state file of the session with this name, for the integrity check.
+def session_file(project: Path, event: dict, name: str) -> Path:
+    return changes_file(project, event).parent / name
+
+
+# Return each protected file that differs from the Git HEAD, with a hash of its content. A deleted file has "deleted".
+def protected_changes(project: Path, rules: dict) -> dict[str, str]:
+    """A folder that is not a Git repository has no changes. The hook state folder is not a protected file."""
+    patterns = expand(rules.get("integrity", {}).get("paths", []), rules["paths"])
+    if not patterns:
+        return {}
+    try:
+        output = subprocess.run(["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=project,
+                                capture_output=True, text=True, timeout=10, check=True).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    entries, changes, index = output.split("\0"), {}, 0
+    while index < len(entries):
+        entry = entries[index]
+        index += 1
+        if len(entry) < 4:
+            continue
+        status, relative = entry[:2], entry[3:]
+
+        # A rename or a copy has a second entry: the old path.
+        if "R" in status or "C" in status:
+            index += 1
+        if relative.startswith(STATE + "/") or not matches(relative, patterns, ignore_case=True):
+            continue
+        path = project / relative
+        changes[relative] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "deleted"
+    return changes
+
+
+# Record the protected files that were changed when the session started. Do this one time for each session.
+def record_baseline(project: Path, event: dict) -> None:
+    """The guard runs before the first tool call, so the baseline shows the state before the agent did work."""
+    baseline = session_file(project, event, BASELINE_FILE)
+    if baseline.exists():
+        return
+    try:
+        changes = protected_changes(project, load_rules(project))
+        baseline.parent.mkdir(parents=True, exist_ok=True)
+        baseline.write_text(json.dumps(changes, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        return
+
+
+# Record the content of a protected file after an approved edit, or after a reported change.
+def record_approved(project: Path, event: dict, relative: str, digest: str) -> None:
+    record = session_file(project, event, APPROVED_FILE)
+    record.parent.mkdir(parents=True, exist_ok=True)
+    with record.open("a", encoding="utf-8") as handle:
+        handle.write(f"{digest}\t{relative}\n")
+
+
+# Return the protected files that changed without an approved edit in this session.
+def unapproved_changes(project: Path, event: dict, rules: dict) -> dict[str, str]:
+    baseline_path = session_file(project, event, BASELINE_FILE)
+    if not baseline_path.is_file():
+        return {}
+    try:
+        baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        baseline = {}
+    approved = set()
+    record = session_file(project, event, APPROVED_FILE)
+    if record.is_file():
+        approved = {tuple(line.split("\t", 1)) for line in record.read_text(encoding="utf-8").splitlines() if "\t" in line}
+    return {relative: digest for relative, digest in protected_changes(project, rules).items()
+            if baseline.get(relative) != digest and (digest, relative) not in approved}
+
+
+# Block the stop one time when a protected file changed without an approved edit. Tell the agent and the owner.
+def integrity_check(project: Path, event: dict, rules: dict) -> int | None:
+    """Return None when each change is approved. A reported change is recorded, so that it is not reported again.
+    So the block happens one time, and the next stop runs the fast checks."""
+    changes = unapproved_changes(project, event, rules)
+    if not changes:
+        return None
+    for relative, digest in changes.items():
+        record_approved(project, event, relative, digest)
+    files = ", ".join(sorted(changes))
+    owner = (f"Integrity check: these protected files changed without an approved edit: {files}. "
+             "A Bash command, a script, another tool, or a hand edit made the change. Look at it with git diff.")
+    agent = (f"Integrity check: these agent, skill, hook, or test files changed without an approved edit: {files}. "
+             "Tell the owner each file, what changed, and why. Do not undo or redo the change to clear this check. "
+             "The owner decides.")
+    print(json.dumps({"systemMessage": owner, "decision": "block", "reason": agent}))
+    return 0
+
+
 # The PreToolUse hook: block a file edit or a command that breaks a rule.
 def guard(event: dict) -> int:
     project, role = project_root(event), event_role(event)
     tool, data = event.get("tool_name", ""), event.get("tool_input") or {}
+    record_baseline(project, event)
     if tool == "Bash":
         if has_git_push(str(data.get("command", ""))):
             if role == "main":
@@ -794,6 +894,7 @@ def after_edit(event: dict) -> int:
         handle.write(relative + "\n")
     rules = load_rules(project)
     record_reads(project, event, [rule["read"] for rule in rules.get("read_first", []) if rule.get("read") == relative])
+    result = 0
     for formatter in rules.get("formatters", []):
         if not has_skill(project, formatter["skill"]) or not matches(relative, formatter["files"]):
             continue
@@ -803,9 +904,14 @@ def after_edit(event: dict) -> int:
         code, output = run(project, command, formatter.get("timeout", 30))
         if code not in formatter.get("ok_codes", [0]):
             print(f"{formatter['name']} could not format {relative} (exit {code}):\n{tail(output)}", file=sys.stderr)
-            return 2
+            result = 2
         break
-    return 0
+
+    # The edit tool ran, so the edit is approved. Record the content after the formatter, for the integrity check.
+    protected = expand(rules.get("integrity", {}).get("paths", []), rules["paths"])
+    if matches(relative, protected, ignore_case=True) and (project / relative).is_file():
+        record_approved(project, event, relative, hashlib.sha256((project / relative).read_bytes()).hexdigest())
+    return result
 
 
 # Return the last lines of a command output.
@@ -885,6 +991,12 @@ def stop_gate(event: dict) -> int:
     rules = load_rules(project)
     if role in rules.get("stop_gate_skip", []):
         return 0
+
+    # The integrity check covers the whole session, so it runs at the stop of the main session.
+    if event.get("hook_event_name") == "Stop":
+        reported = integrity_check(project, event, rules)
+        if reported is not None:
+            return reported
     files = changed_files(project, event)
     if not files:
         return 0

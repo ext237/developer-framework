@@ -1,5 +1,5 @@
 {
-    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. The 'main' entry is for the main session (the coordinator): it is never blocked. Each 'ask' entry (paths, except, reason) makes the guard ask the owner to confirm. Settings and models.json are free for the main session, except a change to the hooks in the settings. A 'deny_except' path is not blocked by the 'deny' list of the same entry. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
+    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. The 'main' entry is for the main session (the coordinator): it is never blocked. Each 'ask' entry (paths, except, reason) makes the guard ask the owner to confirm. Settings and models.json are free for the main session, except a change to the hooks in the settings. A 'deny_except' path is not blocked by the 'deny' list of the same entry. integrity: the protected files. At the stop of the main session, a protected file that changed without an approved edit, such as by a Bash command or a script, blocks the stop one time, and the owner gets the list. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
     "paths": {
         "framework": [".claude/hooks/**", ".claude/settings.json", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/skills/**", ".agents/agents/**", ".agents/hooks.json"],
         "charter": ["docs/project/charter.md"],
@@ -33,11 +33,11 @@
                 {
                     "paths": ["@agent_files"],
                     "except": [".agents/agents/models.json"],
-                    "reason": "This is an agent or skill file. Change it only after the coordinator and the owner agreed on the change. Never change one to make a test pass or to get past a block. A rule for one project belongs in docs/project/charter.md (or docs/project/patterns.md for an interface design choice), so that the framework files and the framework workflow stay the same."
+                    "reason": "This is an agent or skill file. Confirm only if you asked for this change."
                 },
                 {
                     "paths": ["@controls"],
-                    "reason": "This file is a hook. A wrong change can turn off a protection. The owner confirms, and the edit goes ahead."
+                    "reason": "This is a hook file. A wrong change can turn off a protection. Confirm only if you asked for this change."
                 }
             ]
         },
@@ -65,6 +65,9 @@
             "allow": [],
             "allow_reason": "The reviewer does not edit files. Report each problem as a finding."
         }
+    },
+    "integrity": {
+        "paths": ["@framework", "@charter", "@developer_tests", "@qa_tests", "@security_tests"]
     },
     "read_first": [
         {

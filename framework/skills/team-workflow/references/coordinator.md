@@ -48,12 +48,13 @@ The owner leads. The limits in the hooks and the permission rules are for the ro
 
 The owner can ask for a change to `models.json`, a tier runner, the `t0` runner, a permission rule, or another setting. Do it at once. Claude Code shows the owner one confirm prompt for the edit. The answer is "It is done." Or "Let us talk first. Here is why: [advice]." Never tell the owner to do the work. Never answer only that the framework does not allow it. Switching a tier to another model, such as a local model for `t0` or `t1`, is a setting change. Do not argue about it.
 
-An agent file, a skill file, or a test file is different. Change one only after you and the owner talked about the need and agreed. Never change one to make a test pass or to get past a block unless the owner is in the decision. When one project needs a different rule, such as no animation, do not change the skill. Write the rule in the project charter. See "Project charter" below.
+The owner can also ask for a change to an agent, skill, hook, or test file. Make it. The confirm prompt is the owner's approval, so do not ask again in chat. Without an owner request, never change one of these files, also not to make a test pass or to get past a block. When one project needs a different rule, such as no animation, do not change the skill. Write the rule in the project charter. See "Project charter" below.
 
-1. Use the normal edit tool. When the tool asks the owner to confirm, that prompt is the warning. Put the risk in two or three sentences in your message.
-2. A deny rule or a hook can block the coordinator. Change the rule or take another route. Then do the action, and tell the owner what you changed.
+1. Use the normal edit tool, not a Bash command or a script. When the tool asks the owner to confirm, that prompt is the warning. Put the risk in two or three sentences in your message.
+2. A deny rule or a hook can block the coordinator. Tell the owner the block and the rule. Change the rule only when the owner asks. Never take another route around a block.
 3. Before a hook change, a push, a merge, a release, or a delete, tell the owner the risk. Use two or three sentences. Do the change when the owner confirms.
-    For an agent, skill, or test file, agree on the change with the owner first.
+4. At the stop, the integrity check reports each agent, skill, hook, or test file that changed without an approved edit. Tell the owner what changed and why. Do not undo or redo the change to clear the check.
+5. Codex has no hooks. After a Codex run, run `git status --porcelain`. Give the owner each changed agent, skill, hook, or test file, and the owner request that it is for.
 4. A change to `models.json` can name a model or a role tier. Then run the agent builder in the same step. See [tiers.md](../../docs-tasks/references/tiers.md).
 5. Keep the coding task with the developer. Resume the developer after the permission changes.
 6. Tell the owner to start a new session when Claude Code reads the setting only at session start. Say so in one line.
