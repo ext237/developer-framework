@@ -35,6 +35,7 @@ The checks find problems in your code and your documents. Each check is a script
 | --- | --- | --- | --- |
 | At the start of a session | `preflight.py`: are the tools installed? | The agent, because `AGENTS.md` tells it | A missing required tool stops the work that needs it |
 | After each edit by an agent | The formatter for the changed file | The Claude Code hook | No |
+| Each time the main session stops | The integrity check: each agent, skill, hook, settings, charter, or test file that changed without a confirmed edit | The Claude Code hook | Yes. It blocks the stop one time, and gives you the list |
 | Each time an agent stops | The lint checks and the skill checkers, on the changed files | The Claude Code hook | Yes. A failed check blocks the stop one time |
 | When an agent hands back a task | The checker of each skill that the agent used | The agent, because `AGENTS.md` tells it | The agent reports each result |
 | Before each push | `merge_checks.py`: the secret scan, the skill checkers, and each test that has a test header | The Git pre-push hook | Yes. A failed check or a missing tool stops the push |

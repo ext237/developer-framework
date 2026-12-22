@@ -88,6 +88,7 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 | Guard, before each edit | For the role agents: blocks an edit outside the project folder, and an edit to a secrets file or a framework file. For the coordinator, it never blocks an edit. It asks you to confirm an edit to an agent file, a skill file, a hook, the settings, or `models.json`. It never lets an agent edit a secrets file, or a file outside the project and its Git worktrees. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks merges, releases, publishes, and deploys by a role agent, so that it never waits for a permission prompt that nobody answers. Also blocks `git push` with options, such as `git -C . push`, after a prefix such as `sudo` or `env`, and inside `bash -c` or `eval`. Below `~/.claude`, allows only edits to the memory folders and the plan files. When the guard fails, it blocks the tool call. When the project has `docs/project/patterns.md`, blocks an edit to an interface file until the agent reads that file |
 | Read record, after each read | Records that the agent read `docs/project/patterns.md`, with the Read tool or a read program such as `cat`. An agent that writes the file also counts. Then the guard allows its interface edits. Each agent must read it one time in each session |
 | Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
+| Integrity check, at the stop | Before the main session stops, finds each agent, skill, hook, settings, charter, or test file that changed without an edit that you confirmed. Examples are a change by a Bash command, a script, or a hand edit. It blocks the stop one time, and gives the list to you and to the agent. The agent must tell you what changed and why. A reported change is not reported again. Codex has no hooks, so the coordinator lists these files after each Codex run |
 | Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds, and all the checks of one stop in 240 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
 | Usage log, at each stop | Records the agent, its tier, the task, the tokens of each model, the start, and the duration in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
 
@@ -107,11 +108,11 @@ The role agents cannot edit the hook files. You can edit them, or ask the coordi
 
 ### What the hooks do not do
 
-1. A Bash command can change a file in ways that the guard does not see. The review and the CI checks are still necessary.
+1. A Bash command can change a file in ways that the guard does not see. The integrity check reports such a change to a protected file when the session stops. It does not report other files. The review and the CI checks are still necessary.
 2. A Bash command, such as `cat .env`, can read a secrets file. The Read rules do not stop it. Keep secrets out of the project folder when you can.
 3. The guard stops the usual forms of `git push` only. It does not read the scripts that a command runs, and it does not expand shell variables. A script, `python3 -c`, or `$g push` can still push.
 4. The stop check runs lint and the skill checkers only. It does not run the full test suite. The `qa` agent and CI run the tests.
-5. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills.
+5. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills. After each Codex run, the coordinator lists each changed agent, skill, hook, or test file for you.
 
 ## Models and cost
 
@@ -123,7 +124,7 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file or ask the coordinator to edit it. The coordinator makes the change and builds the agent files again.
 5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a feature spec or a task map. In Claude Code, type `/model`.
 6. `runner` in `models.json` chooses the runtime that codes each tier: Claude Code or Codex. Claude Code and Codex have separate usage limits. When one runtime is near its limit, change the runner of a tier to the other runtime.
-7. `t0` runs on Codex, with the settings that `models.json` gives. Ask the coordinator to change the `t0` runner in `models.json` when you want a different runner.
+7. `t0` runs on Codex, with the settings that `models.json` gives. Ask the coordinator to change the `t0` runner in `models.json` when you want a different runner. When `models.json` has no `t0` runner, the coordinator uses the `t1` runner, then the `t2` runner.
 
 ### Audit the token use
 

@@ -4,7 +4,7 @@ THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-fr
 
 This test file checks framework/hooks/hooks.py: the guard blocks the edits and the commands that the rules
 do not allow, the guard blocks an interface edit until the agent reads the pattern register, the after-edit
-hook records each changed file, the stop gate blocks one time on a failed check, and the missing-tool hook stops each tool call at a missing tool until the owner answers. Each test runs the hook as Claude Code runs it, in a temporary project folder.
+hook records each changed file, the stop gate blocks one time on a failed check, the integrity check reports a protected file that changed without an approved edit, and the missing-tool hook stops each tool call at a missing tool until the owner answers. Each test runs the hook as Claude Code runs it, in a temporary project folder.
 
 How to run this test file:
     Run this test on request. If this test changes, ask the user to queue time for a test run. Don't run until asked/authorized.
@@ -109,8 +109,8 @@ class HookTest(unittest.TestCase):
     def test_coordinator_is_asked_with_the_reason_for_an_agent_or_skill_file(self) -> None:
         decision, reason = self.verdict({"tool_name": "Edit", "tool_input": {"file_path": ".agents/skills/python/SKILL.md"}})
         self.assertEqual(decision, "ask")
-        self.assertIn("agreed", reason)
-        self.assertIn("make a test pass", reason)
+        self.assertIn("agent or skill file", reason)
+        self.assertIn("Confirm only if you asked for this change", reason)
 
     def test_secrets_files_are_closed_to_each_agent_including_the_coordinator(self) -> None:
         for role in ("", "developer", "qa"):
@@ -517,6 +517,78 @@ class HookTest(unittest.TestCase):
         self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
         code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
         self.assertEqual(code, 0, error)
+
+    # Make the project a Git repository with one commit, and a skill file. Start the session with one guard call.
+    def start_git_session(self) -> Path:
+        require(self, shutil.which("git"), "git", "brew install git")
+        skill = self.project / ".claude" / "skills" / "demo" / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text("# Demo\n", encoding="utf-8")
+        (self.project / ".gitignore").write_text(".claude/hooks/state/\n", encoding="utf-8")
+        git = ["git", "-c", "user.name=test", "-c", "user.email=test@example.com"]
+        for command in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "start"]):
+            subprocess.run(git + command, cwd=self.project, check=True, capture_output=True)
+        return skill
+
+    # Return the integrity output of one main-session stop, or {} when the stop gate reports nothing.
+    def integrity_stop(self) -> dict:
+        code, output, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        self.assertEqual(code, 0, error)
+        return json.loads(output) if output.strip() else {}
+
+    def test_integrity_check_allows_an_approved_edit_of_a_skill_file(self) -> None:
+        skill = self.start_git_session()
+        self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "x"}})
+        skill.write_text("# Demo\nApproved.\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Edit", "tool_input": {"file_path": str(skill)}})
+        self.assertEqual(self.integrity_stop(), {})
+
+    def test_integrity_check_reports_a_skill_change_without_an_approved_edit_one_time(self) -> None:
+        skill = self.start_git_session()
+        self.hook("guard", {"tool_name": "Bash", "tool_input": {"command": "ls"}})
+        with skill.open("a", encoding="utf-8") as handle:
+            handle.write("Changed by a script.\n")
+        result = self.integrity_stop()
+        self.assertEqual(result.get("decision"), "block")
+        self.assertIn(".claude/skills/demo/SKILL.md", result["reason"])
+        self.assertIn("Tell the owner", result["reason"])
+        self.assertIn(".claude/skills/demo/SKILL.md", result["systemMessage"])
+        self.assertEqual(self.integrity_stop(), {})
+
+    def test_integrity_check_reports_a_later_change_to_an_approved_file(self) -> None:
+        skill = self.start_git_session()
+        self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "x"}})
+        skill.write_text("# Demo\nApproved.\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Edit", "tool_input": {"file_path": str(skill)}})
+        with skill.open("a", encoding="utf-8") as handle:
+            handle.write("Changed by a script after the edit.\n")
+        self.assertEqual(self.integrity_stop().get("decision"), "block")
+
+    def test_integrity_check_ignores_a_change_from_before_the_session(self) -> None:
+        skill = self.start_git_session()
+        skill.write_text("# Demo\nChanged before the session.\n", encoding="utf-8")
+        self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "x"}})
+        self.assertEqual(self.integrity_stop(), {})
+
+    def test_integrity_check_reports_a_deleted_test_file_and_ignores_other_files(self) -> None:
+        test_file = self.project / "tests" / "unit" / "test_app.py"
+        test_file.parent.mkdir(parents=True)
+        test_file.write_text("def test_app():\n    assert True\n", encoding="utf-8")
+        self.start_git_session()
+        self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "x"}})
+        test_file.unlink()
+        (self.project / "notes.txt").write_text("Not a protected file.\n", encoding="utf-8")
+        result = self.integrity_stop()
+        self.assertIn("tests/unit/test_app.py", result.get("reason", ""))
+        self.assertNotIn("notes.txt", result.get("reason", ""))
+
+    def test_subagent_stop_does_not_run_the_integrity_check(self) -> None:
+        skill = self.start_git_session()
+        self.hook("guard", {"tool_name": "Read", "tool_input": {"file_path": "x"}})
+        skill.write_text("# Demo\nChanged by a script.\n", encoding="utf-8")
+        event = {"hook_event_name": "SubagentStop", "agent_type": "developer", "agent_id": "d1", "stop_hook_active": False}
+        code, output, _ = self.hook("stop-gate", event)
+        self.assertEqual((code, output.strip()), (0, ""))
 
     def test_missing_program_stops_the_work_and_runs_no_check(self) -> None:
         self.add_skill_with_checker()
