@@ -10,7 +10,7 @@ The docs folder contains README.md (the index), project/PROJECT.md, features/, a
 
 The checks:
 - Sections, header lines, IDs, and the fields of goals, non-goals, assumptions, risks, and open items.
-- An Approved spec has no "(proposed)" marker, no blocking open item, and a pre-mortem date.
+- An Approved spec has no "(proposed)" marker, no blocking open item, a pre-mortem date, and an accessibility quality target.
 - The feature map: ranks, goal and constraint IDs, dependencies, loops, and the same features as the index.
 - Each feature has a milestone in the Milestones table (a failure for an Approved spec).
 - The size budget: milestone 1 stays inside 125 percent of the features, requirements, and tasks in **Size budget:**.
@@ -40,7 +40,7 @@ NEVER_NONE = ("Summary", "Problem", "Users and stakeholders", "Goals", "Constrai
 READABLE = ("Summary", "Problem", "Users and stakeholders", "Goals", "Non-goals", "Feature map")
 STATUSES = ("Draft", "Approved", "Done", "Retired")
 RISK_TYPES = ("value", "usability", "feasibility", "viability", "security")
-GOAL_FIELDS = ("Measure", "Target", "Method", "By")
+GOAL_FIELDS = ("Measure", "Target", "Method")
 VAGUE = ("fast", "easy", "user-friendly", "intuitive", "seamless", "robust", "quickly", "etc.", "as needed")
 SOLUTION_WORDS = ("build", "add", "create", "make", "implement")
 
@@ -59,6 +59,7 @@ LINK_TARGET = re.compile(r"\]\([^)]*\)")
 FILE_PATH = re.compile(r"\b[\w.-]+/[\w./-]*\.[A-Za-z]{1,5}\b")
 SIZE = re.compile(r"(\d+)\s+(feature|requirement|task)s?\b", re.IGNORECASE)
 BUDGET_KINDS = ("feature", "requirement", "task")
+ACCESSIBILITY = re.compile(r"accessib|WCAG|screen reader|VoiceOver|keyboard", re.IGNORECASE)
 STATED_IN = re.compile(r"^\*\*Stated in:\*\*\s*\[[^\]]*\]\(([^)#]+)[^)]*\)(?:,\s*\"([^\"]+)\")?", re.MULTILINE)
 
 
@@ -198,16 +199,15 @@ def check_items(spec: Spec, report: Report) -> None:
             report.add(True, spec.path, f"{item} needs **Blocking:** yes or no")
 
 
-# Check that one goal has each field, a number in its target, a date, and reads as an outcome.
+# Check that one goal has each field, a number in its target, and reads as an outcome.
 def check_goal(spec: Spec, item: str, text: str, report: Report) -> None:
+    """The spec has no deadlines. A **By:** line from an earlier version is not checked, and it can be removed."""
     fields = spec.fields[item]
     for name in GOAL_FIELDS:
         if not fields.get(name, "").strip("[] "):
             report.add(True, spec.path, f"{item} has no **{name}:** line")
     if fields.get("Target") and not re.search(r"\d", fields["Target"]):
         report.add(True, spec.path, f"{item} **Target:** has no number")
-    if fields.get("By") and not DATE.match(fields["By"].replace("(proposed)", "").strip()):
-        report.add(True, spec.path, f"{item} **By:** must be a date: YYYY-MM-DD")
     if text.split(" ", 1)[0].lower() in SOLUTION_WORDS:
         report.add(False, spec.path, f"{item} reads like a feature, not an outcome: \"{text[:40]}\"")
 
@@ -220,8 +220,8 @@ def check_tables(spec: Spec, report: Report) -> None:
     for row in table_rows(spec, "Assumptions"):
         if inactive(row.get("ID", "")) or inactive(row.get("Assumption", "")):
             continue
-        if not row.get("Test") or not DATE.match(row.get("By", "").replace("(proposed)", "").strip()):
-            report.add(True, spec.path, f"assumption \"{row.get('Assumption', '')[:40]}\" needs a test and a date")
+        if not row.get("Test"):
+            report.add(True, spec.path, f"assumption \"{row.get('Assumption', '')[:40]}\" needs a test")
     for row in table_rows(spec, "Risks"):
         risk = row.get("Risk", "")[:40]
         if row.get("Type", "").lower() not in RISK_TYPES:
@@ -247,6 +247,10 @@ def check_approval(spec: Spec, report: Report) -> None:
     for item, text in spec.items.items():
         if "-O" in item and not inactive(text) and spec.fields[item].get("Blocking", "").lower() == "yes":
             report.add(strict, spec.path, f"blocking open item {item} is not closed")
+
+    # Accessibility is a baseline for each app, not an option. Do not ask the owner whether to include it.
+    if not any("-N" in item and not inactive(text) and ACCESSIBILITY.search(text) for item, text in spec.items.items()):
+        report.add(strict, spec.path, "no quality target for accessibility: it is a required baseline for each app")
 
 
 # Warn about code text, file paths, and vague words in the sections that a person who does not code reads.

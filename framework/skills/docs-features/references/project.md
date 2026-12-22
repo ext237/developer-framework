@@ -34,9 +34,10 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 1. Never write a fact that no source gives. When you suggest a value to fill a gap, write `(proposed)` after it. Only the owner's approval removes the marker. **(script)**: a marker blocks the Approved status.
 2. Goal or constraint: ask "Can we trade this away to save time or money?" Yes: it is a goal. No: it is a constraint. Example: "PHP 8.2 or later" on a client site is a constraint. On a maintenance project, the goal is "the site stays secure and supported", and the PHP version is how we measure it. **(reviewer)**
 3. Each goal is an outcome for a person, not a feature. **(script)** warns about a goal that starts with "Build", "Add", "Create", "Make", or "Implement". **(reviewer)** decides.
-4. Each goal has `**Measure:**`, `**Target:**` with a number, `**Method:**`, and `**By:**` with a date. **(script)**
+4. Each goal has `**Measure:**`, `**Target:**` with a number, and `**Method:**`. **(script)**
+    The spec has no deadlines. Never propose, ask for, or write a goal date, a test-by date, or a milestone date. A project manager sets the schedule outside the framework. Order the work by dependencies.
 5. In **Problem**, give a fact from a source. Write "Not measured" for a baseline you do not have. Do not include the solution. **(reviewer)**
-6. Each non-goal has a reason. Each assumption has a test and a date. Each risk has a type, an owner, and a plan. **(script)**
+6. Each non-goal has a reason. Each assumption has a test. Each risk has a type, an owner, and a plan. **(script)**
 7. Risk types: `value`, `usability`, `feasibility`, `viability`, `security`. **(script)**
 8. Write "None." in an empty section. A missing section is a failure. **(script)** "None." is not valid in Summary, Problem, Users and stakeholders, Goals, and Constraints. Each project has a reason, users, and a place where it runs. **(script)**
 9. Write **Summary**, **Problem**, **Users and stakeholders**, **Goals**, **Non-goals**, and **Feature map** for a person who does not write code. No code text, file paths, or function names. Item IDs and links are allowed. **(script)** warns about backticks and file paths there. The owner decides if the spec goes to the client.
@@ -48,6 +49,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 14. Put excluded work in **Non-goals**. Put a value that a person can change in the settings register. **(reviewer)**
 15. Keep a target for the whole product or a shared behavior in **Quality targets**. Put a result that only one feature must produce in that feature's requirements.
 16. Accessibility applies to every application, not only web applications. Define testable accessibility targets for each supported interface and platform. Use WCAG 2.2 AA for web content and applicable accessibility criteria and native platform standards for other interfaces. Link the QA cases that verify these targets.
+    Accessibility is a required baseline from the first release, also for a personal or internal tool. Never ask the owner whether to include it. Ask only about needs beyond the baseline. **(script)**: an Approved spec has an accessibility quality target.
 
 17. When features share threat facts, record a **Data and threat summary**. State protected data categories, actors, trust boundaries, and approved test scope. SEC files link to the summary and state additions or narrower scope.
     The summary is the project threat model. List the attackers in scope and out of scope. The owner approves it with the spec.

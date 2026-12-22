@@ -32,7 +32,6 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 **Measure:** [What we measure.]
 **Target:** [A number, such as "Under 60 seconds".]
 **Method:** [How we measure it, such as "Test with 5 people".]
-**By:** YYYY-MM-DD
 **Verification:** [Optional. Link the case, test plan, or task when this method needs work.]
 
 ## Non-goals
@@ -61,15 +60,15 @@ Each feature has a milestone. Milestone 1 holds the smallest set of features tha
 
 The first row is milestone 1.
 
-| Milestone | Date |
+| Milestone | What it delivers |
 | --- | --- |
-| [First release] | YYYY-MM-DD |
+| [First release] | [The core job of the earliest source.] |
 
 ## Assumptions
 
-| ID | Assumption | Test | By | Verification |
-| --- | --- | --- | --- | --- |
-| PROJ-A01 | [Something we think is true, but did not prove.] | [How we will prove it.] | YYYY-MM-DD | [Case, task, test plan, or evidence.] |
+| ID | Assumption | Test | Verification |
+| --- | --- | --- | --- |
+| PROJ-A01 | [Something we think is true, but did not prove.] | [How we will prove it.] | [Case, task, test plan, or evidence.] |
 
 ## Risks
 

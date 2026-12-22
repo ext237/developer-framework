@@ -94,10 +94,10 @@ Visitors ask the front desk where each business is.
 {rows}
 ## Milestones
 
-| Milestone | Date |
+| Milestone | What it delivers |
 | --- | --- |
-| First release | 2027-03-01 |
-| Later | 2027-09-01 |
+| First release | Search. |
+| Later | Import. |
 
 ## Assumptions
 
@@ -244,6 +244,23 @@ class ProjectSpecTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("0 failures; 0 warnings", output)
 
+    def test_spec_needs_no_deadlines(self) -> None:
+        # No goal date and no test-by date. A legacy **By:** line, as in spec(), also passes.
+        goals = spec().split("## Goals\n\n")[1].split("## Non-goals")[0].replace("**By:** 2027-03-01\n", "")
+        text = spec(goals=goals).replace("## Assumptions\n\nNone.", "## Assumptions\n\n"
+                                         "| ID | Assumption | Test | Verification |\n"
+                                         "| --- | --- | --- | --- |\n"
+                                         "| JAMES-A01 | The source has unit numbers. | Check a sample. | JAMES-001-Q01 |")
+        self.write("project/PROJECT.md", text)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("date", output)
+
+    def test_accessibility_target_is_required(self) -> None:
+        code, output = self.run_check_with_code(targets="**JAMES-N01** Each page loads in under 2 seconds.\n")
+        self.assertEqual(code, 1, output)
+        self.assertIn("no quality target for accessibility", output)
+
     def test_project_threat_summary_is_optional_and_recognized(self) -> None:
         text = spec().replace("## Changes", "## Data and threat summary\n\n"
                               "The directory includes business names. Tests use synthetic records.\n\n## Changes")
@@ -255,7 +272,7 @@ class ProjectSpecTest(unittest.TestCase):
     def test_goal_needs_fields_and_a_number(self) -> None:
         goal = "**JAMES-G01** Build a search page.\n**Measure:** Time\n**Target:** Short\n**Method:** Test\n"
         output = self.run_check_with(goals=goal)
-        self.assertIn("JAMES-G01 has no **By:** line", output)
+        self.assertNotIn("**By:**", output)
         self.assertIn("JAMES-G01 **Target:** has no number", output)
         self.assertIn("WARN", output)
         self.assertIn("reads like a feature", output)
