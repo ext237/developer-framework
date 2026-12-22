@@ -2,7 +2,7 @@
 
 THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
 
-This test file checks maintenance/scripts/bundle_skills.py: the files in dist/ are current, the zip file has
+This test file checks maintenance/scripts/bundle_skills.py: the files in framework/chat-skills/ are current, the zip file has
 the skill folder, the single file has each file of the skill, and each link goes to a heading in the single file.
 
 How to run this test file:

@@ -18,6 +18,7 @@ One row for each finding, after the coordinator removes duplicates. Number the f
 
 Area: Correctness, Security, Performance, Tests, or Documents.
 Severity: Blocking, Major, Minor, or Advisory. The `code-review` skill's `references/findings.md` gives each meaning.
+Advisory: recorded in this file only. No notice, no task, and no change, unless the owner asks.
 Lesson: the stage and the cause for a Blocking or Major finding, or "None". The `team-workflow` skill's `references/lessons.md` gives each value.
 Status: Open, Fixed, Accepted, or Task. Task means that the owner made a new task for the finding.
 

@@ -77,7 +77,7 @@ Continue the work that the permission does not block.
     Write each Blocking and Major finding as a defect record, with the `defects` skill. A security defect goes to the place on the **Security defects:** line of `AGENTS.md`, not to the DEFECTS file. Write a one-line pointer in the DEFECTS file: the defect ID and where the details are. Write its defect ID in the findings file.
 4. When two findings have the same file, the same line, and the same cause, keep one. Keep the higher severity, and record both reviewers.
 5. Give each "For other reviewers" line to the owner of that area. When that reviewer has handed back, start it again for the line only.
-6. Give the defect IDs to the developer in one handoff. The developer reads each defect record, fixes each one in one change, and adds an attempt to each record.
+6. The coordinator applies each mechanical fix. See "Mechanical fixes" in [references/coordinator.md](references/coordinator.md). Give the other defect IDs to the developer in one handoff. The developer reads each defect record, fixes each one in one change, and adds an attempt to each record.
 7. Each reviewer verifies only its own findings, on the fix commit. The coordinator writes the result on the **Check:** line of the attempt: Accepted, or Rejected with the reason. A rejected attempt goes back to the developer. The `defects` skill limits the attempts. The `reviewer` also reviews the full fix diff.
 8. An Advisory finding does not stop the merge. At the end of the task, show each Advisory finding to the owner. The owner makes a task for it, or closes it.
 9. At the end of the task, record the lessons from the Blocking and Major findings. Use [references/lessons.md](references/lessons.md).

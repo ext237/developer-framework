@@ -14,7 +14,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 3. Check the latest controlling source before you ask a question. State the conflicting sources when the current sources disagree.
 4. Before the Draft, ask only for missing sources or product decisions that prevent a useful Draft. Ask one question at a time. Give options and a recommendation when you can. Use the owner's requested format.
 5. When the owner asks for an interview first, resolve remaining product decisions in that interview. Otherwise, record unresolved decisions as Draft open items. Give each item options, a recommendation, and a `**Blocking:**` line. Send implementation questions to design or a spike. Record hard-to-change choices in decision records.
-6. Do the pre-mortem (see below).
+6. Do the scope check and the pre-mortem (see below).
 7. Tell the owner: "The draft is ready. N open items block it. Feature specs cannot start until they are closed." Then work through the open items with the owner, one at a time. Record each decision in the open item, and update the spec.
 8. The owner approves the spec. Then feature specs can start.
 9. Before you write related feature specs, start the [shared contracts register](contracts.md) when the feature map shows a shared contract.
@@ -23,7 +23,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 ## Intake folder
 
 1. Git ignores `docs/intake/` by default. Source documents can hold personal data or secrets. The owner can change this with the setup answer `git_tracks.intake`.
-2. List each intake file in **Sources**: the file name, a one-line summary, and the date that you read it. **(script)** warns about a file that is not in the table.
+2. List each intake file in **Sources**: the file name, a one-line summary, and the date that you read it. **(script)** warns about a file that is not in the table. When the spec is Approved, it is a failure.
 3. Never copy personal data or a secret from a source into a spec. **(reviewer)**
 4. When the owner adds or revises a source, read the new or changed material. Compare it with the approved specs. The owner approves scope changes.
 5. Keep intake as evidence. When the owner approves the specs that carry a source section, link those specs in **Sources**. Mark the source section superseded only when the owner confirms the transfer.
@@ -50,6 +50,8 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 16. Accessibility applies to every application, not only web applications. Define testable accessibility targets for each supported interface and platform. Use WCAG 2.2 AA for web content and applicable accessibility criteria and native platform standards for other interfaces. Link the QA cases that verify these targets.
 
 17. When features share threat facts, record a **Data and threat summary**. State protected data categories, actors, trust boundaries, and approved test scope. SEC files link to the summary and state additions or narrower scope.
+    The summary is the project threat model. List the attackers in scope and out of scope. The owner approves it with the spec.
+    Default for a local, sandboxed, one-user app: a process of the same user that edits the app's own container is out of scope. The app checks its stored data at load, and refuses a file that does not decode.
 
 ## IDs
 
@@ -71,9 +73,23 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 3. Build order: dependencies first, then rank. A feature starts only when the features that it depends on are Done. From the features that can start, start the one with the lowest rank number.
 4. Each goal is served by one or more features, before the spec is Approved. **(script)**
 5. **(script)** fails on a dependency loop and on a dependency that is not in the map. It warns when a feature depends on a feature with a higher rank number. That feature must then be built first.
-6. When the project has milestones, the map can have a **Milestone** column. Each name in it is in the **Milestones** table. **(script)** There is no level between the project and the features. A large feature splits into more features.
+6. Each feature has a name in the **Milestone** column. Each name is in the **Milestones** table. The first row of that table is milestone 1. **(script)**
+    There is no level between the project and the features. A large feature splits into more features. Put each feature that milestone 1 does not need in a later milestone.
 7. After you draft the feature specs, compare each **Goals:** line with **Serves**. Check that a requirement contributes to the goal's measure.
 8. Compare each feature's **Related** rows of type **Depends on** with the map. Record only build prerequisites in the map. Keep references in **Related**. **(script)** warns when the feature dependencies differ.
+
+## Scope check
+
+Do it before the Draft is ready, and each time that the owner adds a source. A plan can grow larger than the product. This check keeps the first release small.
+
+1. Find the earliest source: the first brief or request from the owner. It gives the core job of the product.
+2. For each feature, find the earliest source that asks for it.
+3. When only a later source asks for a feature, ask the owner: "Is this feature in milestone 1?" Record the answer as a closed open item.
+4. Milestone 1 holds the smallest set of features that does the core job of the earliest source. Put each other feature in a later milestone.
+5. Write the **Size budget:** line for milestone 1: the expected number of features, requirements, and tasks. The owner approves it with the spec. **(script)**: an Approved spec needs the line.
+6. **(script)** fails when milestone 1 has more features, requirements, or tasks than 125 percent of the budget. Then stop, and show the owner the counts.
+7. The owner removes work, or approves a new budget. Record a new budget in **Changes**.
+8. Plan tasks only for the current milestone: the first milestone in the table with a feature that is not Done. A feature in a later milestone keeps its feature spec, and gets no tasks.
 
 ## Traceability to features
 
@@ -98,6 +114,7 @@ Do it for each project, before the spec is Approved.
 
 1. A Draft spec is not authority. An Approved spec is authority.
 2. The spec cannot be Approved with a blocking open item, a `(proposed)` marker, or no pre-mortem date. **(script)** Open items that do not block can stay open.
+    Three more items block the approval: an intake file that is not in **Sources**, a feature with no milestone, and no **Size budget:** line. **(script)**
 3. When the owner approves, write the name and the date on `**Approved by:**`. **(script)**
 4. Only the owner approves a change to goals, non-goals, and constraints. An agent proposes the change. An agent can fix a link or a typing error.
 5. A feature spec can conflict with the spec: it builds a non-goal, breaks a constraint, or misses a quality target. Then stop. Add an open item to the feature spec. The owner changes one of the two documents. **(reviewer)**

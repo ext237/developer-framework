@@ -12,7 +12,8 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 4. Write one action per step. Use the names that the user interface shows.
 5. State the expected result with exact values, such as `Total: 42.00` or 2 rows. "Works" and "is recorded" are not results.
    Give the exact test data in the preconditions.
-6. Test the normal path, the limits, and each failure path in the requirement. Bad input includes a missing value, the wrong type, and a value out of range. Failure paths include a repeated request, two users who change one record, and a lost connection.
+6. Test the normal path, the limits, and each failure path in the requirement. Bad input includes a missing value, the wrong type, and a value out of range. Examples of failure paths are a repeated request, two users who change one record, and a lost connection.
+   Test only the failure paths that the project's actors and constraints allow. Skip a failure path that a non-goal excludes, such as two users on a one-user app.
 7. Test the user-visible permission behavior with an allowed user and a denied user. Use the interface requirement ID in **Covers**. Confirm the enabled, absent, or disabled state that the requirement specifies. Check any required explanation with the keyboard and screen reader.
    Example: the allowed user sees an enabled Export button. The denied user does not see the Export button. The separate SEC case proves that the app refuses the protected action.
 8. Include accessibility cases for each accessibility requirement on every supported platform. Test keyboard or equivalent non-pointer operation, screen reader names and navigation, focus, contrast, and text scaling. For web content, test zoom to 200%. For native apps, test the platform's accessibility settings and assistive technologies. Record the applicable criteria, test method, and expected result.

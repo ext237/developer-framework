@@ -67,7 +67,7 @@ The Git pre-push hook starts `merge_checks.py`, and `merge_checks.py` starts the
 | `merge_checks.py` | `definition-of-done` | Nothing itself. It runs each check that applies to the change, and gives one result |
 | `check_diff.py` | `code-review` | Mechanical problems in the new lines, such as a debug statement or a secret. The table in "The check IDs" lists them |
 | `check_framework_use.py` | `code-review` | Project files that use the framework folders. The product that you ship does not have those folders, so the product would break |
-| `check_docs.py` | `docs-repository` | Nothing itself. It runs each document checker below that applies, with the writing profile for each file, and gives one result. Also at each stop, and before each commit |
+| `check_docs.py` | `docs-repository` | Nothing itself. It runs each document checker below that applies, with the writing profile for each file, and gives one result. Also at each stop, and before each commit. The stop gate does not check the run records in `.agents/runs/` and `agent-logs/` |
 | `check_repo_docs.py` | `docs-repository` | A missing document, a broken link, or code that changed with no changelog line |
 | `check_writing.py` | `asd-ste100` | Long sentences and vague words in documents |
 | `check_feature_docs.py` | `docs-features` | Feature specs with missing sections, and requirements with no test |

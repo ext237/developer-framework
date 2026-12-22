@@ -12,11 +12,13 @@ The checks:
 - Sections, header lines, IDs, and the fields of goals, non-goals, assumptions, risks, and open items.
 - An Approved spec has no "(proposed)" marker, no blocking open item, and a pre-mortem date.
 - The feature map: ranks, goal and constraint IDs, dependencies, loops, and the same features as the index.
+- Each feature has a milestone in the Milestones table (a failure for an Approved spec).
+- The size budget: milestone 1 stays inside 125 percent of the features, requirements, and tasks in **Size budget:**.
 - Each goal has a feature. Each feature spec has a **Goals:** line. No feature spec is Approved before the spec.
 - A feature spec agrees with the feature map about goals and direct prerequisites (warnings).
 - Each quality target has a QA or SEC case (warning). QA and SEC references to goals and assumptions must exist.
 - The review: a Done feature in the index after the last review (warning).
-- Intake files that are not in Sources (warning).
+- Intake files that are not in Sources (a warning, and a failure for an Approved spec).
 - Decision records: an Accepted record has a **Stated in:** link, and that section links back.
 - Readable sections: no code text or file paths, and no vague words (warnings).
 
@@ -55,6 +57,8 @@ ANY_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 PROJECT_CODE = re.compile(r"^\*\*Project code:\*\*\s*([A-Z][A-Z0-9]*)", re.MULTILINE)
 LINK_TARGET = re.compile(r"\]\([^)]*\)")
 FILE_PATH = re.compile(r"\b[\w.-]+/[\w./-]*\.[A-Za-z]{1,5}\b")
+SIZE = re.compile(r"(\d+)\s+(feature|requirement|task)s?\b", re.IGNORECASE)
+BUDGET_KINDS = ("feature", "requirement", "task")
 STATED_IN = re.compile(r"^\*\*Stated in:\*\*\s*\[[^\]]*\]\(([^)#]+)[^)]*\)(?:,\s*\"([^\"]+)\")?", re.MULTILINE)
 
 
@@ -304,14 +308,61 @@ def check_map(spec: Spec, features: dict, report: Report) -> None:
             report.add(approved(spec), spec.path, f"no feature serves {item}")
 
 
-# Check that each milestone in the optional Milestone column of the feature map is in the Milestones table.
+# Check that each feature in the map has a milestone, and that each milestone is in the Milestones table.
 def check_milestones(spec: Spec, report: Report) -> None:
-    """An empty cell is allowed. A name that is not in the Milestones table is a failure."""
-    names = {row.get("Milestone", "") for row in table_rows(spec, "Milestones")}
+    """A feature with no milestone is a warning for a Draft and a failure for an Approved spec."""
+    names = {row.get("Milestone", "").strip() for row in table_rows(spec, "Milestones")}
     for row in table_rows(spec, "Feature map"):
         milestone = row.get("Milestone", "").strip()
         if milestone and milestone not in names:
             report.add(True, spec.path, f"feature map milestone \"{milestone}\" is not in the Milestones table")
+        elif not milestone:
+            found = FEATURE_ID.search(row.get("Feature", ""))
+            label = found.group(0) if found else row.get("Feature", "")[:30]
+            report.add(approved(spec), spec.path, f"{label} has no milestone: put each feature in a milestone")
+
+
+# Return the features of milestone 1: the first row of the Milestones table.
+def milestone_one(spec: Spec) -> list[str]:
+    """When the Milestones table has no rows, each feature with no milestone is in milestone 1."""
+    rows = table_rows(spec, "Milestones")
+    first = rows[0].get("Milestone", "").strip() if rows else ""
+    features = []
+    for row in table_rows(spec, "Feature map"):
+        found = FEATURE_ID.search(row.get("Feature", ""))
+        if found and row.get("Milestone", "").strip() == first:
+            features.append(found.group(0))
+    return features
+
+
+# Count the active requirements and tasks of one feature.
+def feature_size(docs: Path, fid: str) -> tuple[int, int]:
+    """A retired requirement and a Retired task do not count."""
+    requirement = re.compile(rf"^\*\*{re.escape(fid)}-R\d{{2,}}\*\*")
+    requirements = tasks = 0
+    for path in (docs / "features").glob(f"{fid}-*/{fid}-FEATURE.md"):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        requirements += sum(1 for line in lines if requirement.match(line) and "[retired]" not in line)
+    for path in (docs / "features").glob(f"{fid}-*/tasks/{fid}-T*.md"):
+        if not re.search(r"^\*\*Status:\*\*\s*Retired", path.read_text(encoding="utf-8"), re.MULTILINE):
+            tasks += 1
+    return requirements, tasks
+
+
+# Check the size of milestone 1 against the **Size budget:** line.
+def check_size(docs: Path, spec: Spec, report: Report) -> None:
+    """More than 125 percent of a budget number is a failure. The owner removes work or approves a new budget."""
+    budget = {kind.lower(): int(number) for number, kind in SIZE.findall(spec.header.get("Size budget", ""))}
+    if set(budget) != set(BUDGET_KINDS):
+        report.add(approved(spec), spec.path,
+                   "**Size budget:** must give the number of features, requirements, and tasks for milestone 1")
+    features = milestone_one(spec)
+    sizes = [feature_size(docs, fid) for fid in features]
+    counts = {"feature": len(features), "requirement": sum(size[0] for size in sizes), "task": sum(size[1] for size in sizes)}
+    for kind, limit in budget.items():
+        if counts[kind] * 4 > limit * 5:
+            report.add(True, spec.path, f"milestone 1 has {counts[kind]} {kind}s, more than 125 percent of the budget "
+                       f"of {limit}: show the owner the counts")
 
 
 # Return True when a feature can reach itself through its dependencies.
@@ -473,7 +524,7 @@ def covered_project_items(docs: Path) -> dict[str, list[Path]]:
     return covered
 
 
-# Warn about each intake file that is not in the Sources table.
+# Report each intake file that is not in the Sources table: a warning for a Draft, a failure for an Approved spec.
 def check_intake(docs: Path, spec: Spec, report: Report) -> None:
     intake = docs / "intake"
     if not intake.is_dir():
@@ -481,7 +532,7 @@ def check_intake(docs: Path, spec: Spec, report: Report) -> None:
     listed = " ".join(row.get("File", "") for row in table_rows(spec, "Sources"))
     for path in sorted(intake.rglob("*")):
         if path.is_file() and not path.name.startswith(".") and path.name not in listed:
-            report.add(False, path, "new source, not read: read it, and add it to Sources in PROJECT.md")
+            report.add(approved(spec), path, "new source, not read: read it, and add it to Sources in PROJECT.md")
 
 
 # Check that each Accepted decision record is stated in a section, and that the section links back.
@@ -538,6 +589,7 @@ def main() -> int:
     features = read_map(spec, report)
     check_map(spec, features, report)
     check_milestones(spec, report)
+    check_size(docs, spec, report)
     check_index(spec, features, index, report)
     check_reqs(docs, spec, features, report)
     check_verification(docs, spec, code, report)

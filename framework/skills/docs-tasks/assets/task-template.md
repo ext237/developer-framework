@@ -89,7 +89,5 @@ None.
 
 ## Work log
 
-Add a row when a session ends before the task is done, and when an approach fails. The next session reads this log first, so that it does not try a failed approach again.
-
 | Date | What was tried | Result | Next step |
 | --- | --- | --- | --- |

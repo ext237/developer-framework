@@ -40,10 +40,12 @@ For each feature folder in <docs-folder>/features:
 --sync-map copies Status, Covers, and Tier from each task file into its task map row, then runs the checks.
 Before a task file exists, the map row is the source of truth. After that, the task file header is.
 The script never changes a task file. It does not change Covers in an Approved or Done map, because that
-is a change of scope: it reports the difference. It reports each conflict and each value that is not
+is a change of scope: it reports the difference. One exception: it copies an added S ID whose SEC case
+covers an R ID of the same row. It reports each conflict and each value that is not
 correct, and does not choose a value. A second run makes no change.
 
---new-choices lists choices tagged "new" or without a tag. Repeat --task to select the tasks in a batch.
+--new-choices lists choices tagged "new" or without a tag. A choice tagged "local" is not listed.
+Repeat --task to select the tasks in a batch.
 When the list is empty, the design check needs no model call.
 
 A problem in a Draft task is a warning. In a Ready, In progress, or Done task it is a failure.
@@ -435,7 +437,7 @@ def check_paths(task: Task, root: Path, report: Report) -> None:
 # Check the source tag of each design choice: each list item in Changes and Errors.
 def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str], map_ids: set[str],
                   root: Path, docs: Path, report: Report) -> None:
-    """A source is "new", a feature spec or QA ID, a task ID, a decision ID, a design document ID, or a file in the repository."""
+    """A source is "new", "local", a feature spec or QA ID, a task ID, a decision ID, a design document ID, or a file in the repository."""
     for name in TAGGED_SECTIONS:
         for number, line in task.sections.get(name, []):
             if not line.lstrip().startswith("- "):
@@ -447,6 +449,8 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
                 report.new_choices.append((task.tid, f"{where}: (no tag) {line.strip()[:150]}"))
                 continue
             for source in (item.strip() for item in tag.group(1).split(",")):
+                if source == "local":
+                    continue  # A local choice belongs to the developer. The design check does not review it.
                 if source == "new":
                     report.new_choices.append((task.tid, f"{where}: {line.strip()[:160]}"))
                 elif source in requirements or source in cases or source in map_ids:
@@ -680,10 +684,37 @@ def new_cell(cell: str, value: str) -> str:
     return f"{lead}{mark}{value}{mark}{trail}"
 
 
+# Read the SEC document of a feature: S ID -> the requirement IDs on the **Covers:** line of that case.
+def sec_covers(path: Path) -> dict[str, set[str]]:
+    covers: dict[str, set[str]] = {}
+    if not path.is_file():
+        return covers
+    current = ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = ITEM.match(line)
+        if match:
+            current = match.group(1)
+        elif current and line.startswith("**Covers:**"):
+            covers.setdefault(current, set()).update(re.findall(rf"{FEATURE_ID}-R\d{{2,}}", line))
+    return covers
+
+
+# Return True when the task file only adds S IDs whose SEC cases cover an R ID of the same row.
+def only_security_cases_added(cell: str, value: str, security: dict[str, set[str]]) -> bool:
+    """An added S ID tests a requirement that the row already covers, so it is not a change of scope."""
+    in_map, in_task = set(ITEM_ID.findall(cell)), set(ITEM_ID.findall(value))
+    added = in_task - in_map
+    rids = {item for item in in_task if re.search(r"-R\d{2,}$", item)}
+    return (bool(added) and in_map <= in_task
+            and all(re.search(r"-S\d{2,}$", item) and security.get(item, set()) & rids for item in added))
+
+
 # Compare the Covers, Tier, and Status cells of each map row with the task file header.
 def plan_map_sync(map_path: Path, task_paths: dict[str, list[Path]], approved: bool) -> MapSync:
     """The task file wins for Status and Tier. Covers changes only in a Draft map: in an Approved or Done map
-    a different Covers is a change of scope, so it is reported. A row with no task file stays as it is."""
+    a new R or Q ID, or a removed ID, is a change of scope, so it is reported. An added S ID whose SEC case
+    covers an R ID of the same row is copied. A row with no task file stays as it is."""
+    security = sec_covers(map_path.with_name(map_path.name.replace("-TASKS.md", "-SEC.md")))
     lines = map_path.read_text(encoding="utf-8").splitlines(keepends=True)
     result = MapSync(lines)
     columns: dict[str, int] = {}
@@ -728,7 +759,7 @@ def plan_map_sync(map_path: Path, task_paths: dict[str, list[Path]], approved: b
             cell = parts[column + 1]
             if same_value(name, cell, value):
                 continue
-            if name == "Covers" and approved:
+            if name == "Covers" and approved and not only_security_cases_added(cell, value, security):
                 result.scope.append((where, f"{tid} Covers is {cell.strip()} in the map and {value} in the task file. "
                                      "The map is Approved, so this is a change of scope: get the owner's approval, "
                                      "then change the map and add a row to its Changes table"))

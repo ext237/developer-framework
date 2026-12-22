@@ -477,6 +477,19 @@ def accepted_problem(project: Path, relative: str, role: str, tool: str, data: d
     return ""
 
 
+# Return True when the file is in the "approved_docs" paths and its first **Status:** line is Approved or Done.
+def approved_document(project: Path, relative: str, rules: dict) -> bool:
+    """An Approved spec, task map, design, or UX document is the authority during the build. A new file is not approved."""
+    entry = rules.get("approved_docs", {})
+    if not matches(relative, expand(entry.get("paths", []), rules["paths"]), ignore_case=True):
+        return False
+    try:
+        status = re.search(r"^\*\*Status:\*\*\s*(\w+)", (project / relative).read_text(encoding="utf-8"), re.MULTILINE)
+    except (OSError, UnicodeDecodeError):
+        return False
+    return bool(status) and status.group(1) in ("Approved", "Done")
+
+
 # Return the reason to warn the owner before the main session edits this file, or "" for no warning.
 def owner_warning(relative: str, rules: dict) -> str:
     """The main session works for the owner, so the guard never blocks it. For a security control or a
@@ -622,6 +635,9 @@ def guard(event: dict) -> int:
     rules = load_rules(project)
     problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules) \
         or accepted_problem(project, relative, role, tool, data)
+    approved = approved_document(project, relative, rules)
+    if not problem and approved and role != "main":
+        problem = rules["approved_docs"].get("agent_reason", "This document is Approved. Hand back a Question to the coordinator.")
     if not problem and relative.casefold() in (".claude/settings.local.json", ".claude/settings.json"):
         if role != "main":
             problem = "Send the requested settings change to the coordinator. The coordinator makes it when the owner asks."
@@ -630,6 +646,8 @@ def guard(event: dict) -> int:
     if problem:
         return block(f"Blocked: {relative} ({role}). {problem}")
     warning = owner_warning(relative, rules) if role == "main" else ""
+    if not warning and approved:
+        warning = rules["approved_docs"].get("main_reason", "This document is Approved. Confirm only if you approved this change.")
     return ask(f"{relative}: {warning}") if warning else 0
 
 
@@ -945,7 +963,8 @@ def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
     for check in rules.get("checks", []):
         if not has_skill(project, check["skill"]):
             continue
-        selected = [file for file in files if matches(file, check["files"])]
+        # A check's "except" patterns leave out files that are not deliverables, such as run records.
+        selected = [file for file in files if matches(file, check["files"]) and not matches(file, check.get("except", []))]
         if not selected:
             continue
         needs = check.get("needs", [])

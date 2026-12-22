@@ -13,6 +13,7 @@ Check the file with `python3 -I .agents/skills/security-review/scripts/check_fin
 3. Give a proposed fix in words. The developer writes the fix. You do not edit source code.
 4. Give each finding a key with 3 parts: the file, the function, and the weakness type. Example: `src/api.php / update_task / Authorization`.
 5. An idea that has no proof test is not a finding. List it under **Ideas not proved**, with the reason. The validator does not check ideas.
+    List 3 ideas or fewer in each review. Put them only in the findings file. An idea is not a notice, a task, or a requirement.
 6. Never change source code to make an exploit work. A proof that needs changed source code is not a proof.
 
 ## Validator rules

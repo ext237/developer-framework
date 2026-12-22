@@ -13,10 +13,28 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
     Before handoff, run the task checker with `--handoff-base <commit> --task <ID>` against the developer's exact base commit.
     Stop the handoff if a protected acceptance test is missing from that commit.
     Before you start two tasks at the same time, run `parallel_tasks.py docs/features` from the `docs-tasks` skill. Decide for each pair: run them at the same time, or one at a time. Tell the owner your choice in one line. The owner can change it.
+    Never let two agents change the same file at the same time. Start at most 2 agents at the same time, unless the owner gives a different number.
+    When a rate limit stops an agent, start it again alone, after the limit resets. Do not start more agents.
 7. At merge, when the owner requests it, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect. Write it with the `defects` skill, in the feature's DEFECTS file. Write a security defect in the place on the **Security defects:** line of `AGENTS.md`. Then write a one-line pointer in the DEFECTS file: the defect ID and where the details are. It goes back to the developer in the same way as a review finding.
 8. At Done, add the **Done record:** line to the task. It gives the date and the commit. It also gives the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
     A size flag is more than 400 changed lines of code in a task. When a feature has two size flags, record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
 9. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
+
+## Mechanical fixes
+
+A mechanical fix is a fix that a review names exactly: the file, the line, and the new text. The behavior does not change. Examples: a rename, a literal to a named constant, a stale comment, and formatting.
+
+1. The coordinator applies a mechanical fix. Do not start a developer for it.
+2. Run the task's tests and the linter. Record the diff and the results in the hand-back of the task.
+3. The reviewer that found it checks only the fix commit, with `git show <commit>`. A full review run is not needed.
+4. Each other fix goes to the developer, as "Merge review stage" in `SKILL.md` says.
+
+## Run budget
+
+Each task has an expected number of agent runs: 3 for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run.
+
+1. When a task passes its count, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
+2. When a round gives only Advisory or local findings, the work moves on. Do not start another round for them.
 
 ## Approval sweep
 
@@ -55,9 +73,9 @@ The owner can also ask for a change to an agent, skill, hook, or test file. Make
 3. Before a hook change, a push, a merge, a release, or a delete, tell the owner the risk. Use two or three sentences. Do the change when the owner confirms.
 4. At the stop, the integrity check reports each agent, skill, hook, or test file that changed without an approved edit. Tell the owner what changed and why. Do not undo or redo the change to clear the check.
 5. Codex has no hooks. After a Codex run, run `git status --porcelain`. Give the owner each changed agent, skill, hook, or test file, and the owner request that it is for.
-4. A change to `models.json` can name a model or a role tier. Then run the agent builder in the same step. See [tiers.md](../../docs-tasks/references/tiers.md).
-5. Keep the coding task with the developer. Resume the developer after the permission changes.
-6. Tell the owner to start a new session when Claude Code reads the setting only at session start. Say so in one line.
+6. A change to `models.json` can name a model or a role tier. Then run the agent builder in the same step. See [tiers.md](../../docs-tasks/references/tiers.md).
+7. Keep the coding task with the developer. Resume the developer after the permission changes.
+8. Tell the owner to start a new session when Claude Code reads the setting only at session start. Say so in one line.
 
 ## Questions from agents
 
@@ -117,6 +135,7 @@ A role agent sends a question to the coordinator. The coordinator answers it. On
 A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is only for the code that enforces security, and high-risk code. `.agents/agents/models.json` names the model of each tier. No other file names a model.
 
 1. Give each task to the agent for the **Tier:** of its task file.
+    Never give a task to a higher tier than its **Tier:**. To raise the tier, follow "Raise the tier" in the `docs-tasks` skill's `references/tiers.md`. Change the **Tier:** line first, and tell the owner why.
     When the `runner` of the tier in `models.json` is the other runtime, run that runtime instead. See "Choose the runtime of a task" in the `docs-tasks` skill's `references/tiers.md`.
 
     | Tier | Developer | Reviewer |
@@ -128,7 +147,7 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
     | `t4` | `developer-t4` | `t0` review, the default, and `security-t4` |
 
 2. When a task file has no **Tier:**, use `t2`.
-3. Write each feature spec, each task map, and each task file on a `t3` model. Write each task to the lowest tier that it can fit. When the main session uses a lower model, tell the owner before you start.
+3. Write each feature spec and each task map on a `t3` model. Write the task file of a `t0` to `t2` task on a `t2` model. Write the others on a `t3` model. Write each task to the lowest tier that it can fit. When the main session uses a lower model, tell the owner before you start.
 4. Use a `t2` model for the main session for other work.
 5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs and on each **Done** hand-back. Give `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
     Answer each question in the task file. Give an escalated task to the next tier up. Do the same when its change fails the acceptance tests.
@@ -161,6 +180,7 @@ The line gives the agent, its tier, the task ID, the tokens of each model, the s
 5. Do not edit or delete the usage log or `agent-logs/activity.csv` by hand. Only the report adds rows. Only the owner deletes rows.
 6. The report also reads the Codex session files in `~/.codex/sessions/` for this project. Use `--by runtime` to compare Claude Code and Codex.
 7. The report also reads the Claude Code session files of each worktree. Example: a `t0` run in a worktree without the hooks. These runs show as agent `worktree`, with the tier of their task.
+8. For a token review, use only the output of `usage_report.py`. Do not count tokens by hand from the session files, the usage log, or a transcript.
 
 ## Model probation
 
@@ -189,6 +209,7 @@ The report finds the real model of each run in the session files. Thus it also f
 `agent-logs/notices.md` is the inbox of the owner. Git tracks it. Make it from [../assets/notices-template.md](../assets/notices-template.md) when you write the first notice.
 
 1. Write one line for each event, with the date. Events: a change in the `--probation` output, a question that you cannot answer, and a design choice for the owner.
+    These are not notices: an Advisory finding, an idea not proved, a fixed Minor finding, and an author choice that follows the spec. They stay in their findings file or task file.
 2. Each line points to its source, such as a task file or a findings file. Do not copy the source into the notice.
 3. Before you plan or assign work in a session, show each open notice to the owner. Load the skills for the request first.
 4. `AGENTS.md` can say that notices also go to GitHub. Then also make a GitHub issue for each notice, with the label `agent-notice`.

@@ -7,6 +7,7 @@ Why the project exists, who it is for, what success is, and what it does not do.
 **Owner:** [The person who decides. One name.]
 **Last review:** YYYY-MM-DD
 **Done at last review:** None.
+**Size budget:** Milestone 1: [4] features, [40] requirements, [15] tasks.
 
 Replace `PROJ` with the project code from `docs/README.md`, and each part in [square brackets]. Save the copy as `docs/project/PROJECT.md`. Delete this line.
 
@@ -54,9 +55,11 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 | --- | --- | --- | --- | --- | --- |
 | 1 | [PROJ-001](../features/PROJ-001-short-name/) | Feature name | PROJ-G01 | None | [First release] |
 
-The **Milestone** column is optional. Delete it when the project has no milestones.
+Each feature has a milestone. Milestone 1 holds the smallest set of features that does the core job of the earliest source.
 
 ## Milestones
+
+The first row is milestone 1.
 
 | Milestone | Date |
 | --- | --- |
@@ -105,6 +108,9 @@ When the owner gives the answer directly, use this form instead:
 ## Data and threat summary
 
 Optional. State shared data categories, actors, and trust boundaries. Record the approved test scope and exclusions. Keep private data out of the spec.
+
+**Attackers in scope:** [Who can attack, such as a user on the network.]
+**Attackers out of scope:** [Who is not in the threat model, and why. Local sandboxed app: a process of the same user that edits the app's own container.]
 
 ## Changes
 
