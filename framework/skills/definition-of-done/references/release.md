@@ -8,7 +8,7 @@
 2. Record the commit, the build command, the tool versions, and the name of each release file.
 3. Write the release test report. See [test-records.md](test-records.md). For a web project, put the image report beside it. Each image file problem is fixed, or the owner accepted it. The `web-testing` skill has the rules.
 4. Update the version and the changelog with the `docs-repository` skill.
-5. List each Provisional and Conflict entry and design choice in `docs/project/patterns.md` in the release test report. The owner accepts each entry, or approves the release with it open.
+5. Read the current project brief before deciding the release scope. List each Provisional and Conflict entry and design choice in `docs/project/patterns.md` in the release test report. The owner accepts each entry, or approves the release with it open.
 6. A person approves the release. Approval to merge is not approval to release.
 
 ## Data migrations

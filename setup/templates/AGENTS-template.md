@@ -3,6 +3,10 @@
 Setup copies this file to the project root as `AGENTS.md`, and fills in the parts in [square brackets]. Delete this line.
 Each agent reads this file at the start of each task. Keep it short. Put details in the skills.
 
+## Code reviews on the t0 model
+
+When the owner requests a merge review, the code review runs on the t0 model by default: the `t0` runner in `models.json`, which is codex. A frontier reviewer runs only when the owner asks. The coordinator gives the reviewer only the repository, the branch, the base branch, and the task file. Do not generate a bundle of files or a diff for any reviewer. The reviewer makes its own diff with `git diff <base>...<branch>`. Do not paste a diff, a file list, or file contents into the prompt. Pass each credential that the review needs as an environment variable for that one command. Never write a credential to a file, a prompt, or a review. When codex does not answer, report the review as NOT RUN. Do not send the review to a frontier model unless the owner asks. Check each finding against the file before you report it.
+
 ## Project
 
 - **Project code:** [JAMES]
@@ -48,7 +52,7 @@ Only the coordinator writes the charter, and only when the owner asks. Each entr
 
 The charter wins over a skill's default. It never removes a security rule, a review, or a required test. Warn the owner before you write such an entry.
 
-When the owner tells the coordinator to proceed, that is the owner's approval for each gate that says "ask the owner" or "needs approval". Give the warning first. A checker still enforces its own limits, and the coordinator tells the owner when one fails.
+When the owner tells the coordinator to proceed, that is the owner's approval for each gate that says "ask the owner" or "needs approval". Give the warning first. A clear owner request has only two acceptable replies: "That's not a good idea, here's the plain spoken reason(s) why:" or "Ok, complete." Never ask the owner to repeat or reconfirm a clear request. A checker still enforces its own limits, and the coordinator tells the owner when one fails.
 
 Ask the owner before the work, not during it. Before a long run, the coordinator runs the approval sweep in the `team-workflow` skill's `references/coordinator.md`. It lists the Draft documents to approve, the dependencies and the tools to review, the written approvals, and the open questions. A run does not stop to ask. A new question goes in `agent-logs/notices.md`, and the run continues with other tasks.
 
@@ -83,13 +87,13 @@ When the project has no `docs/README.md`, the first task is to make the project 
 
 The main session is the coordinator. Use the `team-workflow` skill. Read its `references/coordinator.md` before you plan or assign work.
 
-1. Give coding to the `developer` agent, reviews to `reviewer`, tests to `qa`, and security work to `security`. Give measurements to `performance` only when the performance impact is "Measure", or when the owner asks.
+1. Give coding to the `developer` agent. Give reviews to `reviewer`, tests to `qa`, and security work to `security`, at merge, only when the owner requests them. They do not run after each task. Give measurements to `performance` only when the performance impact is "Measure", or when the owner asks.
 2. Give each agent one handoff with all the facts. Use the template in the `team-workflow` skill.
    For interface work, read `docs/project/patterns.md` first, when it exists. Name the entries that the work uses in the handoff.
    Some requests do not use the word "notification". When the user must know that something occurred, the work is a notification. Examples: "people can't tell if it saved", or "show something when it fails". Load the `ui-notifications` skill before you plan or hand off the work, and name it on the **Skills:** line of the handoff.
 3. Give each task to the agent for its **Tier:**, `t0` to `t4`. Use "Model tiers" in the `team-workflow` skill's `references/coordinator.md`. Only `.agents/agents/models.json` names the models.
-4. Give each review to the `reviewer` agent, also when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
-5. Start the reviewers at the same time, and combine their findings in one list. Use the "Review stage" in the `team-workflow` skill.
+4. When the owner requests a merge review, give the code review to the `reviewer` agent. Use it even when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
+5. When the owner requests a merge review, start the reviewers at the same time. Combine their findings in one list. Use the "Merge review stage" in the `team-workflow` skill.
 6. Check each hand-back against the files and the test results, then report to the owner.
 
 ## Documents

@@ -37,6 +37,8 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 | Check the tools | "Run preflight." |
 | Prepare a release | "Is JAMES-001 done? Use the definition of done." |
 
+When `docs/README.md` does not exist, start the documentation workflow before feature work. Say: `Set up the project documents. Ask me what the project does.`
+
 `JAMES` is an example. Use your project code. The project code is in `AGENTS.md`.
 
 ## The order of work for a feature
@@ -44,7 +46,8 @@ Do not edit the skill files to change a project rule. Put the project rule in `A
 1. The coordinator writes the requirements (feature spec). You read the feature spec and approve the feature spec. Agents do not build from a Draft feature spec.
 2. The `qa` and `security` agents write their test cases before the code.
 3. The coordinator splits the work into tasks. Before the build starts, the coordinator runs the approval sweep with you. It lists the Draft documents to approve. It also lists dependencies and tools to review, approvals that need a date, and open questions. Answer them in one session. Then a long run, such as an overnight run, does not stop to ask. A new question goes in `agent-logs/notices.md`.
-4. For each task, `developer` writes the code. Then `reviewer`, `security`, and sometimes `performance` review the code at the same time. The coordinator puts their findings in one list, and the developer fixes them in one pass. Then `qa` and `security` test the code.
+4. For each task, `developer` writes the code. The coordinator checks the hand-back and the test results. No review, QA, or security agent runs after a task.
+5. When you ask to merge, the coordinator asks which reviews to run: the code review, QA, and security review. Asking to merge does not start a review. The coordinator runs only the reviews that you request. The reviewers review at the same time, and the coordinator puts their findings in one list. The developer fixes them in one pass. Then `qa` and `security` test the code. `performance` runs when the developer wrote "Measure" for the performance impact, or when the owner asks.
 5. The coordinator checks the definition of done, and reports to you.
 6. You merge. An agent never merges its own change.
     When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
@@ -120,7 +123,7 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file or ask the coordinator to edit it. The coordinator makes the change and builds the agent files again.
 5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a feature spec or a task map. In Claude Code, type `/model`.
 6. `runner` in `models.json` chooses the runtime that codes each tier: Claude Code or Codex. Claude Code and Codex have separate usage limits. When one runtime is near its limit, change the runner of a tier to the other runtime.
-7. `t0` can use a free local model, such as Qwen through Ollama. Set the `t0` command in `models.json` or ask the coordinator to set it. You approve the install of Ollama and of each model. Until then, `t0` tasks go to the `t1` model.
+7. `t0` runs on Codex, with the settings that `models.json` gives. Ask the coordinator to change the `t0` runner in `models.json` when you want a different runner.
 
 ### Audit the token use
 

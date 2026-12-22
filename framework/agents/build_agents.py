@@ -58,8 +58,6 @@ CLAUDE_TOOLS = {
 SKILL_FOLDERS = {"claude": ".claude/skills", "codex": ".agents/skills"}
 MODELS_FILE = "models.json"
 TIERS = ("t0", "t1", "t2", "t3", "t4")
-RUNNERS = ("claude", "codex", "command")  # "command" is for t0 only: the local model command.
-AGENT_TIERS = TIERS[1:]  # t0 is a local model. It runs as a separate command, not as an agent file.
 GUIDED_TIERS = ("t0", "t1")  # Weak tiers get the guided steps. Strong tiers get only the expectations and the controls.
 GUIDED_FILE = "guided.md"
 SKILL_NOTE = "Use each skill that the work needs. When a skill is not in this file, read its SKILL.md file from the skills folder."
@@ -110,7 +108,7 @@ def role_skills(path: Path, fields: dict, project_skills: list[str], skills_dir:
 
 # Read models.json. Return an empty setting when the file is not there.
 def read_models(source: Path, problems: list[str]) -> dict:
-    """Checks the tier names, and that each role tier and copy is an agent tier (t1 to t4)."""
+    """Read the file. It checks only that the file is valid JSON."""
     path = source / MODELS_FILE
     if not path.is_file():
         return {"tiers": {}, "roles": {}}
@@ -119,20 +117,7 @@ def read_models(source: Path, problems: list[str]) -> dict:
     except json.JSONDecodeError as error:
         problems.append(f"{path}: not valid JSON: {error}")
         return {"tiers": {}, "roles": {}}
-    tiers, roles = models.get("tiers", {}), models.get("roles", {})
-    for tier, entry in tiers.items():
-        if tier not in TIERS:
-            problems.append(f"{path}: tier {tier} must be one of {', '.join(TIERS)}")
-        runner = entry.get("runner", "claude")
-        if runner not in RUNNERS or (runner == "command") != (tier == "t0"):
-            problems.append(f"{path}: tier {tier}: runner {runner} must be claude or codex, or command for t0 only")
-    for role, entry in roles.items():
-        for tier in [entry.get("tier", "")] + list(entry.get("copies", [])):
-            if tier not in AGENT_TIERS:
-                problems.append(f"{path}: role {role}: tier {tier or '(none)'} must be one of {', '.join(AGENT_TIERS)}")
-        if entry.get("tier") in entry.get("copies", []):
-            problems.append(f"{path}: role {role}: copy {entry['tier']} is the same as the role tier")
-    return {"tiers": tiers, "roles": roles}
+    return {"tiers": models.get("tiers", {}), "roles": models.get("roles", {})}
 
 
 # Return each agent to build for one role: (agent name, tier). The first is the role itself.

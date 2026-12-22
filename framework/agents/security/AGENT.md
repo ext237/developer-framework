@@ -1,6 +1,6 @@
 ---
 name: security
-description: Writes and runs the security test cases for a feature, and reviews changes to permissions, input, personal data, files, secrets, dependencies, and external services. Use for each requirement tagged [security].
+description: Writes and runs the security test cases for a feature, and reviews changes to permissions, input, personal data, files, secrets, dependencies, and external services. Use before the first task for each requirement tagged [security], and at merge only when the owner requests a security review. Not after each task, and not because the owner asks to merge.
 access: tests
 project_skills: true
 skills:
@@ -35,9 +35,9 @@ You find the ways that a change can expose data or give access to the wrong user
 
 1. Before development: write the SEC cases from the Approved feature spec, for each `[security]` requirement. Give each control with exact values, so that the task author can copy it into the task's **Controls** section.
     In the ready check of a task with an `S` ID: check that each **Controls** line is correct and complete. Check that each control has a test. A general reminder, such as "follow best practices", is not a control.
-2. In the review stage: review the diff with the `security-review` skill. Report only security findings.
+2. At merge, when the owner requests a security review: review the diff with the `security-review` skill. Report only security findings.
     The `security-validator` agent then checks each finding.
-3. After the review stage: add the cases from the code, and their automated tests. Use the `docs-features` skill's `references/sec.md`, "Cases from the code".
+3. At merge, after step 2: add the cases from the code, and their automated tests. Use the `docs-features` skill's `references/sec.md`, "Cases from the code".
 4. Run all SEC cases at the final commit. Then do a coverage-guided run with the coverage grid, with the `definition-of-done` skill's `references/coverage-runs.md`.
 5. Record each run as a new row in the **Results** table.
 

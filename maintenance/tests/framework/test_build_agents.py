@@ -127,26 +127,6 @@ class BuildAgentsTests(unittest.TestCase):
             self.assertEqual(codex["model_reasoning_effort"], "low")
             self.assertNotIn("effort:", (Path(folder) / ".claude" / "agents" / "developer-t3.md").read_text(encoding="utf-8"))
 
-    def test_bad_tier_is_a_problem(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            source = copy_source(Path(folder))
-            models = json.loads((source / "models.json").read_text(encoding="utf-8"))
-            models["roles"]["developer"]["copies"] = ["t0"]
-            (source / "models.json").write_text(json.dumps(models), encoding="utf-8")
-            result = run(Path(folder), source=source)
-            self.assertEqual(result.returncode, 1)
-            self.assertIn("role developer: tier t0", result.stderr)
-
-    def test_bad_runner_is_a_problem(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            source = copy_source(Path(folder))
-            models = json.loads((source / "models.json").read_text(encoding="utf-8"))
-            models["tiers"]["t2"]["runner"] = "command"
-            (source / "models.json").write_text(json.dumps(models), encoding="utf-8")
-            result = run(Path(folder), source=source)
-            self.assertEqual(result.returncode, 1)
-            self.assertIn("tier t2: runner command", result.stderr)
-
     def test_removed_copy_file_is_removed(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             source = copy_source(Path(folder))

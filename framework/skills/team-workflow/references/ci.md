@@ -43,7 +43,7 @@ gitleaks git --redact --ignore-gitleaks-allow --config "$scan/gitleaks.toml" \
 3. A result counts only for the commit that it tested.
 4. Read the log of each failed check. Do not report a failure from its name only.
 5. Read each AI review finding before the merge, also when the AI review check passed. Give each finding to the `developer` agent, or reply with the reason that it is wrong.
-6. An AI review in CI does not replace the `reviewer` agent. A separate `reviewer` agent still reviews each change.
+6. An AI review in CI does not replace the `reviewer` agent. A separate `reviewer` agent still reviews each change at merge.
 
 ## Set up CI
 

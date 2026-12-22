@@ -53,6 +53,24 @@ Run a check only when the change modified the files that the check covers, or mo
 Do not run a check again when no file that it covers changed after its last pass.
 A missing or skipped check is NOT RUN, not a pass.
 
+## Merge code reviews
+
+When the owner requests a merge review of this repository, the code review runs on the `t0` runner by default. That runner is codex, with the model that `models.json` names. A frontier reviewer runs only when the owner asks. Do not generate a bundle of files or a diff for any reviewer. Codex gives the model the tools to read the repository and to run `git diff` itself.
+
+1. Give the review only the branch and the base branch. Do not paste a diff, a file list, or file contents.
+2. Run the review in its own working folder, such as a worktree of the branch.
+3. Pass each credential that the review needs before `perl`, as `NAME="$NAME"`. Take the value from the owner's environment. Do not write a credential to a file or to the review output.
+4. Run the command below from the working folder. It stops after 20 minutes.
+5. Run `git status --porcelain` in the working folder. The output must be empty.
+6. Check each finding against the file before you report it.
+7. When codex does not answer, report the review as NOT RUN. Do not use a frontier model in its place unless the owner asks.
+
+The review instructions come from `framework/skills/code-review/assets/review-prompt.md`. Send that file with each review. Do not write the prompt by hand. The output must start with `Verdict:`. Otherwise the review is NOT RUN.
+
+```sh
+perl -e 'alarm shift; exec @ARGV' 1200 codex exec -s read-only -m <t0 model from models.json> -c model_reasoning_effort="<t0 codex_effort from models.json>" --ephemeral -C . -o review-raw.md "Read framework/skills/code-review/assets/review-prompt.md and follow it. Review branch <branch> against base <base>. The task file is none." < /dev/null
+```
+
 | Change | Check |
 | --- | --- |
 | Any Markdown file | `python3 -I framework/skills/asd-ste100/scripts/check_writing.py <changed files>` |
@@ -63,13 +81,13 @@ A missing or skipped check is NOT RUN, not a pass.
 | A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `dist/` |
 | A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/framework/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels. GitHub also runs it, in the "Browser tests" workflow, for each pull request that changes such a file |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/framework/test_install.py`. Add each new skill to `setup/catalog.json` |
-| A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed --dry-run`, then the run after the owner approves it. This uses model calls. |
+| A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed --dry-run`, then the run after the owner's explicit request. The request is approval. This uses model calls. |
 | All the checks, when the owner asks, and before a release | `python3 -I maintenance/scripts/run_checks.py`. It runs the two test groups, `maintenance/tests/repo/` and `maintenance/tests/framework/`. A full run finds a change that breaks the test of a different script |
 | Only the health of this repository, when the owner asks | `python3 -I maintenance/scripts/run_checks.py --repo`. It does not run the framework tests |
 | The checks that a project runs before a merge, when the owner asks, and before a release | `python3 -I maintenance/scripts/run_checks.py --project` |
 | `maintenance/scripts/token_review.py` or `maintenance/token-review.md` | `python3 -I maintenance/tests/repo/test_token_review.py` |
 | A file in `.github/workflows/` | `zizmor .github/workflows`, when zizmor is installed. Pin each action to a full commit SHA |
-| Before a release | `python3 -I maintenance/scripts/run_evals.py --all --dry-run`, then the run with `--max-cost` set to the dry-run cost, after the owner approves it. Add `--runtime codex` and `--runs 3` only when the owner asks. `--runs 3` makes the cost 3 times larger |
+| Before a release | `python3 -I maintenance/scripts/run_evals.py --all --dry-run`, then the run with `--max-cost` set to the dry-run cost, after the owner's explicit request. The request is approval. Add `--runtime codex` and `--runs 3` only when the owner asks. `--runs 3` makes the cost 3 times larger |
 | Before a release | The security benchmark sample. See "Security benchmark sample" below. This uses model calls. |
 | A file in `framework/skills/code-review/scripts/` or `framework/skills/security-review/scripts/` | That script's test file only, such as `python3 -I maintenance/tests/framework/test_check_findings.py` |
 

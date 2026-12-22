@@ -52,15 +52,17 @@ Do these steps in this order. Make no change to the project before step 7.
 
    Exit code 2 means a wrong answer. Each `ANSWER` line names the field. Correct the answer and make the plan again.
 6. Show the owner the skill list, file actions, and each `ALLOW` and `ASK` rule. The allow rules use the stack and folders from the interview. Get the owner's approval for the plan.
-7. In a Git project, make a branch for the setup. Then install:
+7. In a Git project, confirm the owner's `framework_in_git` answer is recorded. Make a branch for the setup. Then install. When the answer is no, verify that the generated `.gitignore` block covers the framework files before committing:
 
    ```
    python3 -I setup/install.py --project <project folder> --write
    ```
 
+   Do not add framework files manually with `git add -f`. The generated ignore block keeps them out of the setup commit.
+
 8. When the plan has a `MERGE` line, merge `.agents/AGENTS-framework.md` into the project's `AGENTS.md`. Keep each project rule. Show the merged file to the owner. Then delete `.agents/AGENTS-framework.md`.
    For an `ALLOW` line for local settings, setup adds the rules marked `ALLOW+`. It keeps the existing deny rules and hooks. For a `MERGE` line for `.agents/claude-settings-framework.json`, review any other differences in the project settings. Keep each project rule. With the guard active, the owner applies changes to shared settings and changes outside `permissions.allow` in local settings.
-9. Check the tools. Do the steps in "Tools" below.
+9. Check the tools. Do the steps in "Tools" below. Complete the security and currency review before asking the owner about any installation.
 10. For Codex, tell the owner to trust the project folder. Codex does not read `.codex/agents/` in a project that is not trusted. For `codex exec`, add `--trust`.
 11. Verify the install. Make the plan again: each file must be `SAME`, and the plan must have no `ADD`, `UPDATE`, or `REMOVE` line. Start a new agent session in the project, and ask the session to name the skills that it can use.
     When Claude Code permissions change, close the old session and start a new session in the project.
@@ -69,8 +71,8 @@ Do these steps in this order. Make no change to the project before step 7.
     When a call is blocked, record the call and the exact rule it needs. Do not mark the permission check as passed.
 12. Give the owner a report. Name the installed skills, each `KEEP` or `LEFT` file, and each skipped step. Name each check that did not run.
 13. Tell the owner to read `framework-docs/working-with-agents.md`. The guide tells people how to start the work and what to approve.
-14. Propose the next work. Read the project's own files again: the root `README.md`, the code, and the documents. Do not read the framework files that setup installed: `.agents/`, `.claude/skills/`, `.claude/agents/`, `.codex/agents/`, and `framework-docs/`. Tell the owner what the project has and what is missing. Then ask which work to start. Examples:
-    - A project with no `docs/README.md`: make the project documents with the `docs-repository` and `docs-features` skills.
+14. Propose the next work. Read the project's own files again: the root `README.md`, the code, and the documents. Do not read the framework files that setup installed: `.agents/`, `.claude/skills/`, `.claude/agents/`, `.codex/agents/`, and `framework-docs/`. Tell the owner what the project has and what is missing. Then ask which work to start. When the project has no `docs/README.md`, explicitly offer the documentation workflow as the first task. Examples:
+    - A project with no `docs/README.md`: make the project documents with the `docs-repository` and `docs-features` skills. Tell the owner to start with: `Set up the project documents. Ask me what the project does.`
     - A project with code but no tests: plan the tests with the `qa` agent.
     - A project with an approved feature spec: plan the tasks with the `docs-tasks` skill.
 
@@ -82,9 +84,9 @@ The `preflight` skill is a core skill. Its script checks only the tools of the i
 
 1. Add the tools that no skill names to `.agents/tools.json`. Ask the owner which tools the project needs.
 2. Run the preflight script with `--setup`. The script installs nothing. The script reports each tool that is ready, and each tool that is missing.
-3. Check the security status of each tool, installed or missing. Follow `preflight/references/setup.md` in the installed skills folder.
-4. Show the owner each missing tool that is safe: the name, the project site, the purpose, and the install command.
-5. Ask the owner to choose: install all the tools, choose some tools, or install no tool now.
+3. Check the security status and current stable version of each tool, installed or missing. Follow `preflight/references/setup.md` in the installed skills folder.
+4. Write and show the dependency report before asking about installation. Include each tool's site, purpose, security status, current version, and install command.
+5. Ask the owner to choose: install all recommended tools, choose some recommended tools, or install no tool now. Do not ask about a tool until its report is shown.
 6. Install only the tools that the owner approved, one tool at a time. Then run the preflight script again, and report the result.
 
 ## Preview Claude Code permissions
