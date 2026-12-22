@@ -5,6 +5,8 @@ Each agent reads this file at the start of each task. Keep it short. Put details
 
 ## Code reviews on the t0 model
 
+Only the coordinator starts agents. A role agent, and a reviewer that follows `review-prompt.md`, does its own work. It never starts another agent, model, or codex run.
+
 When the owner requests a merge review, the code review runs on the t0 model by default: the `t0` runner in `models.json`, which is codex. A frontier reviewer runs only when the owner asks. The coordinator gives the reviewer only the repository, the branch, the base branch, and the task file. Do not generate a bundle of files or a diff for any reviewer. The reviewer makes its own diff with `git diff <base>...<branch>`. Do not paste a diff, a file list, or file contents into the prompt. Pass each credential that the review needs as an environment variable for that one command. Never write a credential to a file, a prompt, or a review. When codex does not answer, report the review as NOT RUN. Do not send the review to a frontier model unless the owner asks. Check each finding against the file before you report it.
 
 ## Project

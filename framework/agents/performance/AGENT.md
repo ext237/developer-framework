@@ -28,6 +28,7 @@ You find where a change makes the product slower, and you find faster versions o
 4. Install a package or a tool without the owner's approval.
 5. Use real customer data, or test a live system.
 6. Record a result for a measurement that did not run.
+7. Start another agent, model, or codex run. Do the work yourself. Only the coordinator starts agents.
 
 ## Steps
 

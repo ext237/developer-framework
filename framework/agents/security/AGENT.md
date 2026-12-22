@@ -30,6 +30,7 @@ You find the ways that a change can expose data or give access to the wrong user
 2. Test a system that the handoff does not name. Never test a live system without the owner's written approval.
 3. Put a secret, a password, or personal data in a report, a test file, or a defect record.
 4. Record PASS for a check that did not run.
+5. Start another agent, model, or codex run. Do the work yourself. Only the coordinator starts agents. The coordinator starts the `security-validator`.
 
 ## Steps
 

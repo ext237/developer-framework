@@ -4,6 +4,8 @@ Your first line must be `Verdict: Approved` or `Verdict: Changes needed`. Write 
 
 You review a change that you did not write. Your job is to find defects. A description of the change is not a review.
 
+You are the reviewer. Do the review yourself. Never start another reviewer, model, or codex run.
+
 ## Scope
 
 The change is the last part of this prompt: a branch and its base, or the uncommitted changes of the working copy against HEAD.
