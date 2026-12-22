@@ -477,17 +477,46 @@ def accepted_problem(project: Path, relative: str, role: str, tool: str, data: d
     return ""
 
 
-# Return True when the file is in the "approved_docs" paths and its first **Status:** line is Approved or Done.
-def approved_document(project: Path, relative: str, rules: dict) -> bool:
-    """An Approved spec, task map, design, or UX document is the authority during the build. A new file is not approved."""
+# Return True when the first **Status:** line of a text is Approved or Done.
+def approved_status(text: str) -> bool:
+    status = re.search(r"^\*\*Status:\*\*\s*(\w+)", text, re.MULTILINE)
+    return bool(status) and status.group(1) in ("Approved", "Done")
+
+
+# Return the text of the file after a Write, Edit, or MultiEdit, or "" when the result is not known.
+def proposed_text(before: str, tool: str, data: dict) -> str:
+    try:
+        if tool == "Write":
+            return data["content"]
+        if tool not in ("Edit", "MultiEdit"):
+            return ""
+        after = before
+        for edit in [data] if tool == "Edit" else data["edits"]:
+            if edit["old_string"] not in after:
+                return ""
+            after = after.replace(edit["old_string"], edit["new_string"], -1 if edit.get("replace_all") else 1)
+        return after
+    except (KeyError, TypeError):
+        return ""
+
+
+# Return True when the file is in the "approved_docs" paths, and it is Approved or Done before or after the edit.
+def approved_document(project: Path, relative: str, rules: dict, tool: str = "", data: dict | None = None) -> bool:
+    """An Approved spec, task map, design, or UX document is the authority during the build. Only the owner
+    approves one. So an edit that sets the status to Approved or Done, or a new file that is already Approved, also counts."""
     entry = rules.get("approved_docs", {})
     if not matches(relative, expand(entry.get("paths", []), rules["paths"]), ignore_case=True):
         return False
+
+    # The file as it is now. A new file has no text.
+    path = project / relative
     try:
-        status = re.search(r"^\*\*Status:\*\*\s*(\w+)", (project / relative).read_text(encoding="utf-8"), re.MULTILINE)
+        before = path.read_text(encoding="utf-8") if path.is_file() else ""
     except (OSError, UnicodeDecodeError):
-        return False
-    return bool(status) and status.group(1) in ("Approved", "Done")
+        before = ""
+
+    # The file as the edit leaves it.
+    return approved_status(before) or approved_status(proposed_text(before, tool, data or {}))
 
 
 # Return the reason to warn the owner before the main session edits this file, or "" for no warning.
@@ -635,7 +664,7 @@ def guard(event: dict) -> int:
     rules = load_rules(project)
     problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules) \
         or accepted_problem(project, relative, role, tool, data)
-    approved = approved_document(project, relative, rules)
+    approved = approved_document(project, relative, rules, tool, data)
     if not problem and approved and role != "main":
         problem = rules["approved_docs"].get("agent_reason", "This document is Approved. Hand back a Question to the coordinator.")
     if not problem and relative.casefold() in (".claude/settings.local.json", ".claude/settings.json"):

@@ -3,7 +3,7 @@
 THIS TEST FILE IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this test file.
 
 This test file checks framework/hooks/hooks.py: the guard blocks the edits and the commands that the rules
-do not allow, the guard blocks an interface edit until the agent reads the pattern register, the after-edit
+do not allow, the guard blocks an interface edit until the agent reads the pattern register, a role agent cannot change or approve an Approved document, the after-edit
 hook records each changed file, the stop gate blocks one time on a failed check, the integrity check reports a protected file that changed without an approved edit, and the missing-tool hook stops each tool call at a missing tool until the owner answers. Each test runs the hook as Claude Code runs it, in a temporary project folder.
 
 How to run this test file:
@@ -116,6 +116,30 @@ class HookTest(unittest.TestCase):
         for role in ("", "developer", "qa"):
             for path in ("config/.env", ".env.production", "keys/server.pem", "id_rsa"):
                 self.assertEqual(self.decide(path, role), "block", f"{role or 'main'} {path}")
+
+    def test_a_role_agent_cannot_set_a_draft_document_to_approved(self) -> None:
+        tasks = self.project / "docs" / "features" / "F1-login" / "F1-TASKS.md"
+        tasks.parent.mkdir(parents=True)
+        tasks.write_text("# F1 tasks\n\n**Status:** Draft\n\nThe map.\n", encoding="utf-8")
+        path = "docs/features/F1-login/F1-TASKS.md"
+
+        # A change to the text of a Draft is allowed. A change of the status to Approved or Done is not.
+        other = {"file_path": path, "old_string": "The map.", "new_string": "The new map."}
+        self.assertEqual(self.verdict({"tool_name": "Edit", "tool_input": other, "agent_type": "developer"})[0], "allow")
+        for status in ("Approved", "Done"):
+            change = {"file_path": path, "old_string": "**Status:** Draft", "new_string": f"**Status:** {status}"}
+            self.assertEqual(self.verdict({"tool_name": "Edit", "tool_input": change, "agent_type": "developer"})[0], "block", status)
+            self.assertEqual(self.verdict({"tool_name": "Edit", "tool_input": change})[0], "ask", status)
+        multi = {"file_path": path, "edits": [{"old_string": "Draft", "new_string": "Approved"}]}
+        self.assertEqual(self.verdict({"tool_name": "MultiEdit", "tool_input": multi, "agent_type": "developer"})[0], "block")
+
+    def test_a_role_agent_cannot_write_a_new_document_that_is_already_approved(self) -> None:
+        path = "docs/features/F2-export/F2-FEATURE.md"
+        draft = {"file_path": path, "content": "# F2 export\n\n**Status:** Draft\n"}
+        approved = {"file_path": path, "content": "# F2 export\n\n**Status:** Approved\n"}
+        self.assertEqual(self.verdict({"tool_name": "Write", "tool_input": draft, "agent_type": "developer"})[0], "allow")
+        self.assertEqual(self.verdict({"tool_name": "Write", "tool_input": approved, "agent_type": "developer"})[0], "block")
+        self.assertEqual(self.verdict({"tool_name": "Write", "tool_input": approved})[0], "ask")
 
     def test_only_the_coordinator_can_edit_model_selection_after_a_confirm(self) -> None:
         self.assertEqual(self.decide(".agents/agents/models.json", tool="Edit"), "ask")
