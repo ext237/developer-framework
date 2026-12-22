@@ -167,7 +167,7 @@ Exception: the `security-validator` runs in the other runtime from the `security
 
 ## Run a `t0` task
 
-1. When the `t0` command in `models.json` is empty, give each `t0` task to the runner of `t1`.
+1. Use the `t0` runner. If `models.json` has no `t0` runner, use the `t1` runner. If it has no `t1` runner, use the `t2` runner.
 2. When the command is set, run it on the task's branch. Give the handoff text to the command.
     When only one agent edits files, use the configured project checkout if `git status --porcelain` is empty.
     If that checkout has changes, use a separate configured worktree. Keep the existing changes.

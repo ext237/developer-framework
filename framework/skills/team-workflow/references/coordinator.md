@@ -120,7 +120,7 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 
     | Tier | Developer | Reviewer |
     | --- | --- | --- |
-    | `t0` | The `t0` command in `models.json`. When the command is empty, the `t1` runner | `t0` review, the default |
+    | `t0` | The `t0` runner. If none, the `t1` runner. If none, the `t2` runner | `t0` review, the default |
     | `t1` | `developer-t1` | `t0` review, the default |
     | `t2` | `developer` | `t0` review, the default |
     | `t3` | `developer-t3` | `t0` review, the default. Also `security` for a `[security]` task. |
