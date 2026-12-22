@@ -163,6 +163,17 @@ class CheckDocsTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("No document checker applies", output)
 
+    def test_generated_markdown_is_not_checked(self) -> None:
+        # The built chat skills have one H1 title for each file of the skill. Neither check reads them.
+        self.write("framework/chat-skills/brand-skill.md", f"# Brand\n\n{LONG}\n\n# File: one.md\n")
+        self.write("dist/notes.md", f"# Notes\n\n{LONG}\n")
+        code, output = self.run_check("framework/chat-skills/brand-skill.md", "dist/notes.md")
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("Writing", output)
+        code, output = self.run_check()
+        self.assertNotIn("brand-skill.md", output)
+        self.assertNotIn("dist/notes.md", output)
+
     def test_checker_that_is_not_installed_is_not_run(self) -> None:
         self.feature()
         shutil.rmtree(self.project / ".agents" / "skills" / "docs-tasks")

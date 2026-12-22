@@ -201,7 +201,7 @@ def with_csv(name: str, cmd: list[str]) -> list[str]:
     return cmd
 
 
-GROUPS = {"Skill format": "repo", "Chat versions in dist/": "repo", "Writing": "repo", "Token review open items": "repo",
+GROUPS = {"Skill format": "repo", "Chat versions in framework/chat-skills/": "repo", "Writing": "repo", "Token review open items": "repo",
           "Repo tests": "repo", "Secret scan (Gitleaks)": "repo", "Framework tests": "framework", "Project pass": "project",
           "Framework tests (without browser tests)": "framework", "Framework browser tests": "framework"}
 
