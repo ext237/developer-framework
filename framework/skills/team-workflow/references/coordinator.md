@@ -132,6 +132,8 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 4. Use a `t2` model for the main session for other work.
 5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs and on each **Done** hand-back. Give `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
     Answer each question in the task file. Give an escalated task to the next tier up. Do the same when its change fails the acceptance tests.
+    When a role agent fails a test, give it only the test name and the failure output of the run.
+    Do not read the test to find a fix. Never give code, values, or hints that aim to pass the test.
     The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims".
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.
 7. Write the task ID on the **Task:** line of each handoff. The usage log finds the task ID in the handoff.

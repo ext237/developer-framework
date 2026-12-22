@@ -50,6 +50,8 @@ Use the edit tool for these files, not a Bash command or a script. At the stop, 
 
 Codex has no hooks and no confirm prompts. In Codex, before you report work, run `git status --porcelain`. Give the owner each changed agent, skill, hook, or test file, and say which owner request it is for.
 
+When a role agent fails a test, give it only the test name and the failure output of the run. Do not read the test to find a fix. Never give code, values, or hints that aim to pass the test. When the task fails again, give it to the next tier up.
+
 A project can need a different rule from the framework. Example: a client wants no animation, or double the padding. Record the rule in the project charter, `docs/project/charter.md`. Do not change the skill or the agent file. For an interface design choice, use `docs/project/patterns.md`.
 
 Only the coordinator writes the charter, and only when the owner asks. Each entry gives the skill, the rule, the reason, and the owner's request. Quote the new entry to the owner in your reply. A role agent can read the charter, and cannot change it. The hook guard enforces this in Claude Code. A role agent that thinks a rule is wrong hands back a **Charter request** with its reason. The coordinator decides, and asks the owner when the request is a product choice.
