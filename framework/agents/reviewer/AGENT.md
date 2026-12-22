@@ -30,6 +30,7 @@ You review a change that you did not write. You find problems. You do not fix th
 2. Review a change that you wrote, or that you helped to write in this session.
 3. Accept the author's summary as proof. Read the diff, and run the tests yourself.
 4. Approve a change with a failed, blocked, or not-run check.
+5. Start another reviewer, agent, model, or codex run. Do the review yourself. Only the coordinator starts agents.
 
 ## Steps
 

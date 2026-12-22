@@ -44,23 +44,27 @@ When `docs/README.md` does not exist, start the documentation workflow before fe
 ## The order of work for a feature
 
 1. The coordinator writes the requirements (feature spec). You read the feature spec and approve the feature spec. Agents do not build from a Draft feature spec.
+    The project spec, `docs/project/PROJECT.md`, puts each feature in a milestone. Milestone 1 holds the smallest set of features that does the core job. You approve the **Milestone 1 size:** line: the number of features, requirements, and tasks. When the plan grows past it, the work stops, and you decide. The specs have no deadlines.
 2. The `qa` and `security` agents write their test cases before the code.
 3. The coordinator splits the work into tasks. Before the build starts, the coordinator runs the approval sweep with you. It lists the Draft documents to approve. It also lists dependencies and tools to review, approvals that need a date, and open questions. Answer them in one session. Then a long run, such as an overnight run, does not stop to ask. A new question goes in `agent-logs/notices.md`.
 4. For each task, `developer` writes the code. The coordinator checks the hand-back and the test results. No review, QA, or security agent runs after a task.
-5. When you ask to merge, the coordinator asks which reviews to run: the code review, QA, and security review. Asking to merge does not start a review. The coordinator runs only the reviews that you request. The reviewers review at the same time, and the coordinator puts their findings in one list. The developer fixes them in one pass. Then `qa` and `security` test the code. `performance` runs when the developer wrote "Measure" for the performance impact, or when the owner asks.
-5. The coordinator checks the definition of done, and reports to you.
-6. You merge. An agent never merges its own change.
+    Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. When a task passes it, the coordinator asks you: "Continue, simplify, or defer?"
+5. When you ask to merge, the coordinator asks which reviews to run: the code review, QA, and security review. Asking to merge does not start a review. The coordinator runs only the reviews that you request. The reviewers review at the same time, and the coordinator puts their findings in one list. The developer fixes them in one pass. The coordinator applies a mechanical fix itself, such as a rename that the review names exactly. Then `qa` and `security` test the code. `performance` runs when the developer wrote "Measure" for the performance impact, or when the owner asks.
+6. The coordinator checks the definition of done, and reports to you.
+7. You merge. An agent never merges its own change.
     When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
 
 ## What you approve
 
 You lead the project. When you ask the coordinator for something, the coordinator does it, or tells you why you should wait. It never tells you to do the work yourself. The list below is what the agents ask you about, when you did not already ask for it.
 
-1. Each feature spec, before the agents build.
+1. Each feature spec, before the agents build. Also the project spec and its milestone size.
 2. Each package or tool install.
 3. Each merge and each release.
 4. Each change to a permission, and each deletion of data.
 5. Each run of the generic UI detector before a merge, when `AGENTS.md` says "Ask before each merge". This applies to projects with interface code. To stop the questions, change the line to "Run before each merge" or "Not used".
+
+When you approve a commit, a push, a merge, or a test run, put that word in your reply, such as "merge". Without the word, a hook can block the action. The coordinator reminds you of the word when it asks.
 
 ## Where the documents go
 
@@ -88,8 +92,9 @@ When you select the hooks at setup, Claude Code runs them for each agent. The ho
 | Guard, before each edit | For the role agents: blocks an edit outside the project folder, and an edit to a secrets file or a framework file. For the coordinator, it never blocks an edit. It asks you to confirm an edit to an agent file, a skill file, a hook, the settings, or `models.json`. It never lets an agent edit a secrets file, or a file outside the project and its Git worktrees. Blocks the `developer` agent from the QA and security tests. Lets the `qa` and `security` agents edit only their tests, test data, and records. Lets the `performance` agent edit only its run folder. Blocks each edit by the `reviewer` agent. Also blocks merges, releases, publishes, and deploys by a role agent, so that it never waits for a permission prompt that nobody answers. Also blocks `git push` with options, such as `git -C . push`, after a prefix such as `sudo` or `env`, and inside `bash -c` or `eval`. Below `~/.claude`, allows only edits to the memory folders and the plan files. When the guard fails, it blocks the tool call. When the project has `docs/project/patterns.md`, blocks an edit to an interface file until the agent reads that file |
 | Read record, after each read | Records that the agent read `docs/project/patterns.md`, with the Read tool or a read program such as `cat`. An agent that writes the file also counts. Then the guard allows its interface edits. Each agent must read it one time in each session |
 | Format, after each edit | Formats the changed file with the project's formatter: Prettier, Ruff, PHP Code Beautifier, StyLua, or shfmt. Only when the project has that tool |
+| Approved documents, before each edit | A project spec, feature spec, task map, DESIGN, or UX document with the status Approved or Done. A role agent cannot edit it, and hands back a Question. The coordinator gets a confirm prompt. Confirm only a change that you approved |
 | Integrity check, at the stop | Before the main session stops, finds each agent, skill, hook, settings, charter, or test file that changed without an edit that you confirmed. Examples are a change by a Bash command, a script, or a hand edit. It blocks the stop one time, and gives the list to you and to the agent. The agent must tell you what changed and why. A reported change is not reported again. Codex has no hooks, so the coordinator lists these files after each Codex run |
-| Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds, and all the checks of one stop in 240 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json` |
+| Stop check | Before an agent stops, runs lint and the skill checkers on the files that it changed. Each check must finish in 60 seconds, and all the checks of one stop in 240 seconds. When a check fails, the agent must try again one time. When the check fails again, the agent stops and reports `needs-review`. The last result is in `.claude/hooks/state/last-check.json`. The document check does not read the run records in `.agents/runs/` and `agent-logs/` |
 | Usage log, at each stop | Records the agent, its tier, the task, the tokens of each model, the start, and the duration in `.claude/hooks/state/usage.jsonl`. Never blocks. See "Audit the token use" |
 
 A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the agent, but you see a MISSING DEPENDENCY message. The agent asks you to approve the install. A check that did not run stops the merge.

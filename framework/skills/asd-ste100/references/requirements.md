@@ -17,7 +17,7 @@ Write each requirement in one of these five forms. They come from EARS (Easy App
 | Optional part | A rule for a part that a setting turns on | Where `<setting or part is on>`, the `<system>` must `<response>`. |
 
 1. Use "If ..., then" only for unwanted behavior. Then each error case is easy to find.
-2. For each "When" requirement that can fail, write its "If ..., then" partner.
+2. For each "When" requirement that can fail, write its "If ..., then" partner. Do this only when the failure has a result that the user sees, or an effect on data. Leave a small failure to the developer.
 3. You can join a state and a trigger in this order: "While `<state>`, when `<trigger>`, the `<system>` must `<response>`."
 4. Use "must" or "must not". Do not use "shall".
 

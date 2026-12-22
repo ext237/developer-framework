@@ -78,7 +78,7 @@ perl -e 'alarm shift; exec @ARGV' 1200 codex exec -s read-only -m <t0 model from
 | A script in `framework/` or `setup/`, or its test file | That test file only, such as `python3 -I maintenance/tests/framework/test_check_tasks.py` |
 | `setup/install.py`, `setup/catalog.json`, or `maintenance/test-project/` | `test_install.py` and `test_run_evals.py`. The evaluation runner builds its project with `install.py` |
 | `maintenance/scripts/run_evals.py`, `maintenance/evals/cases.json`, or `maintenance/evals/holdout.json` | `test_run_evals.py` |
-| A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `dist/` |
+| A skill in `CHAT_SKILLS` in `maintenance/scripts/bundle_skills.py`, or that script | `python3 -I maintenance/scripts/bundle_skills.py`, then `test_bundle_skills.py`. Commit the changed files in `framework/chat-skills/` |
 | A file in a `ui-*` skill's `assets/` folder, or the `css` skill's `tokens-template.css` or `base-template.css` | `python3 -I maintenance/tests/framework/test_ui_assets.py`. It checks each component in the light theme, the dark theme, and at 320 pixels. GitHub also runs it, in the "Browser tests" workflow, for each pull request that changes such a file |
 | A new skill, or a file in `setup/` | `python3 -I maintenance/tests/framework/test_install.py`. Add each new skill to `setup/catalog.json` |
 | A skill's `description`, or a file in `framework/agents/` | `python3 -I maintenance/scripts/run_evals.py --changed --dry-run`, then the run after the owner's explicit request. The request is approval. This uses model calls. |

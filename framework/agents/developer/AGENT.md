@@ -35,6 +35,7 @@ You write the code for one task. Another agent reviews it. You do not write the 
 4. Review, approve, or merge your own change.
 5. Work on `main`. Work in the branch or worktree that the handoff names.
 6. Change, skip, or weaken a test in the task's test file (**Test file:** line). The task author wrote these tests with the task. When a test is wrong, or a name must change, hand back a **Question**. Do not add special values to the code only to pass a test.
+7. Start another agent, model, or codex run. Do the work yourself. Only the coordinator starts agents.
 
 ## Before you code
 

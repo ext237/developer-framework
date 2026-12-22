@@ -14,16 +14,18 @@ A task can pass each writing rule and still give nothing to code. The ready chec
     python3 -I .agents/skills/docs-repository/scripts/check_docs.py --root . <task file> <task map>
     ```
 
-2. Give the task to a reader who did not write it. Use an independent agent with no memory of the plan. See Reader reuse below.
+2. Give the task to a reader who did not write it. Use an independent agent with no memory of the plan. Give one reader the full batch of task files. See Reader reuse below.
     Use a reader of the task's tier. For `t0`, use a `t1` reader. When a reader of that tier cannot code from the task, the coder of that tier cannot either.
+    Skip the reader for a small `t0`, `t1`, or `t2` task: the checkers pass, and the task changes 3 files or fewer. Write `**Ready check:** Skipped, small task, <date>.` Then go to step 8.
 3. The reader gets the task file, its test file, and the repository only. The reader does not code.
-4. The reader writes each question that they must ask before they can code. Each guess that the reader must make is a question.
+4. The reader writes only the questions that block a correct contract: see the two classes of decision in [write.md](write.md). A local choice is not a question.
 5. The reader also writes the first 3 things they will do, with file paths.
     The reader also lists each rule that only an example shows, with no sentence that states it.
-6. When the reader has a question, the author adds the fact to the task. Then run the check again. See Reader reuse below.
-    When the reader needs many facts to build one result, split the task.
+6. When the reader has a question, the author adds the fact to the task. Each task gets one reader round and one revision. After the revision, the task is Ready. Do not start a second reader round.
+    A local question that stays open goes to the developer. When the reader needs many facts to build one result, split the task.
 7. When the reader has no questions, and their first 3 steps agree with **Changes**, the task passes.
     When the reader of a `t0` or `t1` task has questions that the author cannot answer with facts, raise the tier.
+    When a round gives only Advisory or local findings, the task passes. Do not revise it.
 8. Write the reader and the date on the `**Ready check:**` line. Set the status of the task file to `Ready`. Then run the task checker with `--sync-map`.
     Before you set a Swift task to `Ready`, confirm that each new or changed acceptance test passed `swiftlint lint --no-cache --strict <test-file>`. The task author runs it from the directory with the project's SwiftLint config.
 9. Commit the Ready task and its acceptance tests. Before developer handoff, check the exact base commit for the worktree.
@@ -40,7 +42,7 @@ A task can pass each writing rule and still give nothing to code. The ready chec
 
 The ready check proves that a reader can code from a task. It does not prove that the design is correct. Do the design check for each new batch of task files. Do it after the Ready checks and before you hand off the batch.
 
-1. List the new design choices, and the choices without a source tag. The script uses no model calls.
+1. List the new contract choices, and the choices without a source tag. A choice tagged `local` is not listed. The script uses no model calls.
 
     ```sh
     python3 -I .agents/skills/docs-tasks/scripts/check_tasks.py docs --root . --new-choices --task JAMES-004-T02
@@ -55,7 +57,8 @@ The ready check proves that a reader can code from a task. It does not prove tha
 ## Reader prompt
 
 > Read `<task path>`. Do not write code. Read the repository files that the task names.
-> List each question that you must ask before you can code this task. Each guess is a question.
+> List only the questions that block a correct contract: a public API, a stored data format, a behavior that the user sees, or a security control.
+> A local choice is not a question: a private name, a helper, an internal type, or handling of bad input. Standard practice decides it.
 > List each rule that only an example shows.
 > Then list the first 3 things you will do, with the file paths.
 > When you have no questions, write "No questions."
@@ -86,4 +89,4 @@ Use these checks when you review a task, and when you review a task map.
 
 Use one independent reader for a batch of tasks of the same tier. Give each task its own assessment. The reader must not use facts from another task to fill a gap. Keep the existing inputs and pass criteria for each task.
 
-Reuse the reader for a second round of minor corrections. Give the reader the changed lines and access to the full revised task and tests. Repeat the full check when a change affects design, requirements, dependencies, or test behavior. Use a fresh independent reader for such changes.
+Do not start a second round. The author's one revision ends the check. When the revision changes the design, a requirement, a dependency, or test behavior, tell the coordinator. The coordinator uses the run limit in the `team-workflow` skill's `references/coordinator.md`.

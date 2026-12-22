@@ -9,7 +9,7 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 
 ## Threat summary
 
-Link the project threat summary when it exists. State the differences and any narrower scope for this feature.
+Link the project threat summary when it exists. State the differences and any narrower scope for this feature. Do not add an attacker that the project summary puts out of scope.
 
 **Protected data:** What an attacker wants.
 **Actors:** Who uses the feature, and who must not.

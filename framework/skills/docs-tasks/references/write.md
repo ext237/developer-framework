@@ -28,18 +28,24 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 1. Say each thing in the names that the code uses. Put names, paths, and values in code spans.
 2. Copy the requirement text. A developer must not open three other files to know what to build.
 3. Read each path in **Current state** in the code. Mark each new file `(new)` in **Changes**.
-4. Make the design decisions: names, types, data shapes, and error results. That is the purpose of the task.
+4. Make the contract decisions. That is the purpose of the task. There are two classes of decision:
+    - **Contract:** a public API, a stored data format, a behavior that the user sees, or a security control. The task fixes each one.
+    - **Local:** a private name, a helper, an internal type, or defensive handling of bad input. The developer makes it with the language skill and standard practice. Do not write it in the task.
+
     End each list item in **Changes** and **Errors** with its source tag: `[src: JAMES-004-R01, new]`.
-    A source is a feature spec or QA ID, or a task ID. It can be a decision ID such as `JAMES-ADR-004`, or a design document ID such as `JAMES-004-DESIGN`. It can also be a file in the repository, or `new`.
-    `new` means that you made the choice, with no source in the project. The design check in [ready.md](ready.md) reviews each `new` choice.
+    A source is a feature spec or QA ID, or a task ID. It can be a decision ID such as `JAMES-ADR-004`, or a design document ID such as `JAMES-004-DESIGN`. It can also be a file in the repository, `new`, or `local`.
+    `new` means that you made a contract choice, with no source in the project. The design check in [ready.md](ready.md) reviews each `new` choice. `local` marks a local choice that you must name, such as a file that a test needs. The design check does not review it.
+    Bad or impossible input gets the safe result: refuse it, skip it, or send it to review. Examples are a NaN size and a damaged file. Write the rule once. Do not list each case.
+    A task file is about as long as the code that it expects, or shorter.
 5. Use the names from the tasks that this task depends on. Read their code when they are Done.
+    An earlier Advisory finding or idea not proved is not a requirement. Do not design for it, unless the owner made it a requirement.
 6. Give each acceptance test exact values. "It works" and "is recorded" are not values.
 7. Link each acceptance test to the QA case that it automates, when there is one.
 8. Write each "do not" as a fact: "Do not call `Task::save()` events for history. `TaskService::update()` calls the recorder." Not: "Do not rely only on model events."
 9. Do not copy project rules into the task. Test data, evidence, commit, and review rules go in `AGENTS.md` once.
 10. Short sentences do not mean less information. Use more sentences, not fewer facts.
 11. Give the expected result, not the steps to write the code. A task gives the result, the inputs and outputs, the limits, the acceptance tests, and the controls. The developer agent of each tier has its own process.
-12. For a `t0` or `t1` task, also give the full signature of each function, and exact inputs with their outputs. In **Current state**, name one file to copy. For the first scaffold, give the file layout and target names instead.
+12. For a `t0` or `t1` task, also give the full signature of each public function. Give exact inputs with their outputs. In **Current state**, name one file to copy. For the first scaffold, give the file layout and target names instead.
 13. An example in **Data and examples** can show a rule. Examples of a rule: an order, a format, a limit, or a default. Also write the rule in a sentence in **Changes**, **Errors**, or **Controls**. A model can miss a rule that only an example shows.
 14. Do not repeat rules from `AGENTS.md` or from a skill. The agent loads those files already. More text costs tokens and does not give better code.
 15. A task that changes a screen names the pattern register entries that it uses on its **Patterns:** line, from `docs/project/patterns.md`. Use the IDs from the UX document. When no UX document exists, use the register entries directly. Never use a `Replaced` entry.

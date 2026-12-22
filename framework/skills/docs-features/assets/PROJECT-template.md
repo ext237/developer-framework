@@ -7,6 +7,7 @@ Why the project exists, who it is for, what success is, and what it does not do.
 **Owner:** [The person who decides. One name.]
 **Last review:** YYYY-MM-DD
 **Done at last review:** None.
+**Milestone 1 size:** [4] features, [40] requirements, [15] tasks.
 
 Replace `PROJ` with the project code from `docs/README.md`, and each part in [square brackets]. Save the copy as `docs/project/PROJECT.md`. Delete this line.
 
@@ -31,7 +32,6 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 **Measure:** [What we measure.]
 **Target:** [A number, such as "Under 60 seconds".]
 **Method:** [How we measure it, such as "Test with 5 people".]
-**By:** YYYY-MM-DD
 **Verification:** [Optional. Link the case, test plan, or task when this method needs work.]
 
 ## Non-goals
@@ -54,19 +54,21 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 | --- | --- | --- | --- | --- | --- |
 | 1 | [PROJ-001](../features/PROJ-001-short-name/) | Feature name | PROJ-G01 | None | [First release] |
 
-The **Milestone** column is optional. Delete it when the project has no milestones.
+Each feature has a milestone. Milestone 1 holds the smallest set of features that does the core job of the earliest source.
 
 ## Milestones
 
-| Milestone | Date |
+The first row is milestone 1.
+
+| Milestone | What it delivers |
 | --- | --- |
-| [First release] | YYYY-MM-DD |
+| [First release] | [The core job of the earliest source.] |
 
 ## Assumptions
 
-| ID | Assumption | Test | By | Verification |
-| --- | --- | --- | --- | --- |
-| PROJ-A01 | [Something we think is true, but did not prove.] | [How we will prove it.] | YYYY-MM-DD | [Case, task, test plan, or evidence.] |
+| ID | Assumption | Test | Verification |
+| --- | --- | --- | --- |
+| PROJ-A01 | [Something we think is true, but did not prove.] | [How we will prove it.] | [Case, task, test plan, or evidence.] |
 
 ## Risks
 
@@ -105,6 +107,9 @@ When the owner gives the answer directly, use this form instead:
 ## Data and threat summary
 
 Optional. State shared data categories, actors, and trust boundaries. Record the approved test scope and exclusions. Keep private data out of the spec.
+
+**Attackers in scope:** [Who can attack, such as a user on the network.]
+**Attackers out of scope:** [Who is not in the threat model, and why. Local sandboxed app: a process of the same user that edits the app's own container.]
 
 ## Changes
 

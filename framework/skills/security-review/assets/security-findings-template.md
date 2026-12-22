@@ -23,7 +23,7 @@
 
 ## Ideas not proved
 
-[Each idea that has no proof test, with the reason. Or "None".]
+[Each idea that has no proof test, with the reason. 3 ideas or fewer. Or "None".]
 
 ## For the security agent
 

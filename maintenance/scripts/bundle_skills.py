@@ -7,7 +7,7 @@
 
 THIS SCRIPT IS NOT COPIED INTO PROJECTS. Only maintainers of the developer-framework repository use this script.
 
-For each skill in CHAT_SKILLS, the script writes two files to dist/:
+For each skill in CHAT_SKILLS, the script writes two files to framework/chat-skills/:
     <name>.skill      The skill folder in one zip file, for chat apps that accept skill files.
     <name>-skill.md   The skill in one Markdown file, for each other chat app, and for a link to the file.
 
@@ -16,8 +16,8 @@ The script changes each link to a file of the skill into a link to its heading i
 The output is the same for the same input, so that Git shows a change only when a skill changed.
 
 Usage:
-    python3 -I maintenance/scripts/bundle_skills.py           Write the files to dist/.
-    python3 -I maintenance/scripts/bundle_skills.py --check   Write nothing. Exit 1 when a file in dist/ is not current.
+    python3 -I maintenance/scripts/bundle_skills.py           Write the files to framework/chat-skills/.
+    python3 -I maintenance/scripts/bundle_skills.py --check   Write nothing. Exit 1 when a file in framework/chat-skills/ is not current.
 
 Exit codes: 0 = done or current, 1 = a file is not current, 2 = a skill folder does not exist.
 """
@@ -33,7 +33,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = ROOT / "framework" / "skills"
-DIST = ROOT / "dist"
+DIST = ROOT / "framework" / "chat-skills"
 CHAT_SKILLS = ("brand",)
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 LINK = re.compile(r"\]\(([^)#\s:]+\.md)\)")
@@ -110,7 +110,7 @@ def outputs() -> dict[Path, bytes]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build the chat versions of the skills in dist/.")
+    parser = argparse.ArgumentParser(description="Build the chat versions of the skills in framework/chat-skills/.")
     parser.add_argument("--check", action="store_true", help="write nothing; exit 1 when a file is not current")
     args = parser.parse_args()
     try:

@@ -53,6 +53,8 @@ SKILLS = Path(__file__).resolve().parents[2]  # The installed skills folder, suc
 TIMEOUT = 120
 FRAMEWORK = (".agents/skills/", ".agents/agents/", ".claude/", ".codex/")
 SKIPPED_PARTS = frozenset({".git", ".venv", "node_modules", "dist", "build", "__pycache__", "vendor"})
+# Generated Markdown that the writing check never reads: the built chat skills of the framework repository.
+GENERATED = ("framework/chat-skills/",)
 REPOSITORY_DOCS = ("README.md", "LICENSE", "INSTALL.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
                    "THIRD_PARTY_NOTICES.md", "docs/user-guide/*", "docs/administration/*", "docs/api/*")
 AGENT_FILES = ("docs/features/*/tasks/*.md", ".agents/runs/*/hand-back*.md", ".agents/runs/*/handoff*.md")
@@ -107,12 +109,17 @@ def changed_files(root: Path, args: argparse.Namespace) -> list[str]:
     return sorted(set(files))
 
 
+# Return True for a file in a generated or tool folder, which the writing check does not read.
+def skipped(relative: str) -> bool:
+    return relative.startswith(GENERATED) or bool(SKIPPED_PARTS.intersection(relative.split("/")))
+
+
 # Return every Markdown file under the root that the writing check reads in a full check.
 def all_markdown(root: Path) -> list[str]:
     found = []
     for path in sorted(root.rglob("*.md")):
         relative = path.relative_to(root).as_posix()
-        if not relative.startswith(FRAMEWORK) and not SKIPPED_PARTS.intersection(relative.split("/")):
+        if not relative.startswith(FRAMEWORK) and not skipped(relative):
             found.append(relative)
     return found
 
@@ -169,7 +176,7 @@ def run_all(root: Path, docs: Path, files: list[str] | None, args: argparse.Name
 
     # Writing: one run for each profile, on the Markdown files of that profile.
     names = all_markdown(root) if files is None else [
-        name for name in files if name.lower().endswith(".md") and (root / name).is_file()]
+        name for name in files if name.lower().endswith(".md") and (root / name).is_file() and not skipped(name)]
     groups: dict[str, list[str]] = {}
     for name in names:
         groups.setdefault(writing_profile(name), []).append(name)

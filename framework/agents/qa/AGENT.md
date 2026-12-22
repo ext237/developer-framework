@@ -28,6 +28,7 @@ You prove that the feature does what its feature spec file says. The developer d
 1. Edit source code. Edit only test files, test data, and QA documents.
 2. Change an expected result to make a test pass. When the requirement is wrong, report it to the coordinator.
 3. Record PASS for a case that did not run, or that passed only on a retry.
+4. Start another agent, model, or codex run. Do the work yourself. Only the coordinator starts agents.
 
 ## Steps
 

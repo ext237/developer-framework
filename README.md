@@ -27,13 +27,13 @@ The agent asks you a few questions, shows you the install plan, and installs onl
 
 ## Overview
 
-- **Plan first.** Agents write the requirements, the test cases, and the task list before the code.
+- **Plan first.** Agents write the requirements, the test cases, and the task list before the code. Milestone 1 holds the smallest set of features that does the core job. You approve its milestone size: the number of features, requirements, and tasks. The plans have no deadlines. Scheduling stays with the project manager.
 - **Separate duties.** The agent that writes the code never reviews it. A separate reviewer, QA tester, and security tester check each change at merge, when you request each review. Asking to merge does not start them. They do not run after each task. An optional performance agent proves faster code with a benchmark.
 - **Show the checks.** Agents run the checks for the files they changed. They report each check as PASS, FAIL, or NOT RUN, with the reason.
-- **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules.
-- **Spend tokens where the risk is.** Each task has a model tier, from `t0` (the lowest tier) to `t4` (security code only). One file, `models.json`, names the models and the runtime of each tier. Every run's start time, duration, model, tokens, and result go to `agent-logs/activity.csv`, for a spreadsheet. A new model is on probation until it finishes 3 clean tasks.
+- **Ready for the web.** Pages are built for a formal WCAG 2.2 AA accessibility review. Public sites follow search engine (SEO) rules. Each app, also a personal tool, has an accessibility target from the first release.
+- **Spend tokens where the risk is.** Each task has a model tier, from `t0` (the lowest tier) to `t4` (security code only). One file, `models.json`, names the models and the runtime of each tier. Every run's start time, duration, model, tokens, and result go to `agent-logs/activity.csv`, for a spreadsheet. A new model is on probation until it finishes 3 clean tasks. Each task has a run limit: 3 agent runs for `t0` to `t2`, 5 for `t3` and `t4`. Past it, the coordinator asks you to continue, simplify, or defer.
 - **You stay in charge.** Agents ask you before they install a tool, change a permission, or merge a change.
-- **Rules that hold in Claude Code.** Optional hooks block a role agent from edits that it does not own, from `git push`, and from secrets files. The coordinator gets a confirm prompt for each push, merge, and settings change. It also gets one for each edit of a skill, an agent, or a hook file. When the session stops, the integrity check tells you about each such file that changed without a confirmed edit. Nobody reads secrets files. The hooks format each changed file. Before an agent stops, they run lint and the skill checkers. At each stop, they record the token use in `.claude/hooks/state/usage.jsonl`.
+- **Rules that hold in Claude Code.** Optional hooks block a role agent from edits that it does not own, from `git push`, and from secrets files. The coordinator gets a confirm prompt for each push, merge, and settings change. It also gets one for each edit of a skill, an agent, a hook file, or an Approved spec. A role agent cannot edit an Approved spec. When the session stops, the integrity check tells you about each such file that changed without a confirmed edit. Nobody reads secrets files. The hooks format each changed file. Before an agent stops, they run lint and the skill checkers. At each stop, they record the token use in `.claude/hooks/state/usage.jsonl`.
 
 For developers who use Claude Code or Codex, alone or in a team. Setup installs only the skills that your project needs. You do not copy this repository into your project.
 
@@ -81,12 +81,12 @@ For an existing project, setup does not change the application code. [START_HERE
 ## Use a skill in a chat app
 
 You can use some skills in the web or desktop version of a chat app, with no project folder. Now: the `brand` skill, for brand websites, images, copy, social posts, and print.
-The [`dist/`](dist/) folder has two versions of each skill:
+The [`framework/chat-skills/`](framework/chat-skills/) folder has two versions of each skill:
 
 | File | Use it when |
 | --- | --- |
-| [`dist/brand.skill`](dist/brand.skill) | The chat app accepts skill files, such as Claude |
-| [`dist/brand-skill.md`](dist/brand-skill.md) | Each other chat app. The file holds the full skill. |
+| [`framework/chat-skills/brand.skill`](framework/chat-skills/brand.skill) | The chat app accepts skill files, such as Claude |
+| [`framework/chat-skills/brand-skill.md`](framework/chat-skills/brand-skill.md) | Each other chat app. The file holds the full skill. |
 
 Give the app your brand brief too. Start a new brief from the [brief template](framework/skills/brand/assets/brand-brief-template.md).
 
@@ -106,7 +106,7 @@ Before you answer, do the generic defaults check and the swap test. Tell me the 
 An app that can read web pages can read the skill from its link. Then you do not attach the skill file. This works only when this repository is public.
 
 ```text
-Read the brand skill at https://raw.githubusercontent.com/ext237/developer-framework/main/dist/brand-skill.md
+Read the brand skill at https://raw.githubusercontent.com/ext237/developer-framework/main/framework/chat-skills/brand-skill.md
 and use it for this work. Read the SKILL.md part first. Then read only the reference part for this kind of work.
 Use the attached brand brief. Do not invent anything that the brief does not say. Ask me.
 Before you answer, do the generic defaults check and the swap test. Tell me the results.
@@ -135,8 +135,8 @@ When the app cannot read the link, attach the file. For the same rules each time
 | [`framework/skills/`](framework/skills/) | The skills, in the Agent Skills format. Each skill has its rules, templates in `assets/`, checkers in `scripts/`, and tools in `tools.json` |
 | [`framework/agents/`](framework/agents/) | The role agents (developer, reviewer, QA, security, performance). `build_agents.py` writes the agent files for Claude Code and Codex. `models.json` names the model of each tier |
 | [`framework/hooks/`](framework/hooks/) | The Claude Code hooks, their rules in `checks.json`, and the settings template. Setup installs them when the owner selects them |
+| [`framework/chat-skills/`](framework/chat-skills/) | The chat versions of some skills, for chat apps. `maintenance/scripts/bundle_skills.py` builds them. Do not edit them. Setup does not copy them into projects |
 | [`setup/`](setup/) | The setup script, the questions, and the templates. It stays in this repository |
-| [`dist/`](dist/) | The chat versions of some skills, for chat apps. `maintenance/scripts/bundle_skills.py` builds them. Do not edit them |
 | [`maintenance/`](maintenance/) | Work on this repository only: checks, tests, and evaluation runs |
 | [`.github/`](.github/) | The issue and pull request templates, and the images for this file |
 

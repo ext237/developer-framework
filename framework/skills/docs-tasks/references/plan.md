@@ -44,10 +44,13 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 
 1. Write one row for each task: ID, title, result, covers, depends on, estimate, tier, and status.
     Choose the tier with [tiers.md](tiers.md). Write the plan on a `t3` model.
+    When a row covers a `[security]` requirement, put the `S` IDs of its SEC cases in **Covers** too.
 2. Write the result as a test result: "`GET /tasks/7/history` returns the 2 changes." Not: "History endpoint."
 3. Under **Not in this feature**, list the work that a reader can expect, but that the feature does not include.
-4. Ask a person to approve the map. Record the name and the date on the `**Approved by:**` line.
-5. After approval, write the task files. Use [write.md](write.md).
+4. Estimate the agent runs: the tasks of each tier times the run limit in the `team-workflow` skill's `references/coordinator.md`. Write it in the summary for the approval.
+    When the tasks of milestone 1 pass the **Milestone 1 size:** in `PROJECT.md`, stop. Ask the owner before you plan more.
+5. Ask a person to approve the map. Record the name and the date on the `**Approved by:**` line.
+6. After approval, write the task files. Use [write.md](write.md).
 
 ## Keep the map in step
 
@@ -61,7 +64,8 @@ The map row and the task file header both give **Status**, **Covers**, and **Tie
     ```
 
 3. The script changes only those cells of the map. It keeps the other columns, the format, and the task order. It never changes a task file, so a Done task stays frozen.
-4. In an Approved map, a different **Covers** is a change of scope. The script reports it and does not change the map. Get the owner's approval. Then change the map, and add a row to its **Changes** table.
+4. In an Approved map, a new `R` or `Q` ID in **Covers** is a change of scope. So is a removed ID. The script reports it and does not change the map. Get the owner's approval. Then change the map, and add a row to its **Changes** table.
+    An added `S` ID is not a change of scope when its SEC case covers an `R` ID of the same row. The script copies it into the map.
 5. The script reports each value that is not correct, and each task with two rows or two files. Fix the source, and run the script again. A second run makes no change.
 
 ## Write the task files in steps

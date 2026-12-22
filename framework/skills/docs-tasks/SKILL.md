@@ -38,16 +38,20 @@ docs/features/JAMES-004-field-history/
 Write each task map and task file with the `asd-ste100` skill. Load it before you write. Task files use its `agent` profile.
 
 1. Make tasks only from an Approved feature spec that has QA cases. The `docs-features` skill has the rules.
+   Make tasks only for a feature in the current milestone: the first milestone in the project spec with a feature that is not Done. A later feature gets no tasks.
    Before writing a task map or task file, apply `docs-software-design` and `docs-gui-design`. Each required design must be Approved or Done. Record why a design is not needed. Do not plan tasks while a required design is Draft.
 2. When a requirement needs an owner decision, follow [the scope-gap procedure](references/plan.md#scope-gaps). Keep the affected task Draft.
 3. Read the code before you plan. When no code exists, use [the first task map procedure](references/plan.md#first-task-map).
 4. Write the task map first. A person approves the map before you write the task files.
 5. Write a task file only when you know its details. Write 3 task files or fewer ahead of the code.
+    One exception: when the tasks of one feature share one contract, write their task files in one batch.
 6. Each task gives one result that a test can show. Write 1 to 4 acceptance tests, with exact values.
     Write the test code with the task file, in the same pass, and commit them together. Then the tests are protected: the developer does not change them. See "Acceptance tests" in [references/write.md](references/write.md).
 7. Split by testable result. When comparable work supports an estimate, aim for 60 minutes or less.
+    Low-risk work can be one task of up to 1 day. Low risk: the change stays in one component, adds no contract, and has no `[security]` requirement.
 8. Copy the requirement text into the task. A section number alone is not enough.
-9. Make the design decisions in the task: names, paths, data, errors, and controls. Put each decision you cannot make under **Questions**.
+9. Make the contract decisions in the task: public names, paths, stored data, errors that the user sees, and controls. Put each decision you cannot make under **Questions**.
+    Leave local choices to the developer: private names, helpers, internal types, and handling of bad input. See [references/write.md](references/write.md) rule 4.
     Write each control with exact values. Never write a general reminder, such as "follow security best practices".
 10. Do not repeat project rules in each task. Rules for test data, evidence, and commits go in `AGENTS.md`.
 11. A task is Ready only after the ready check passes. The developer does not start a Draft task.
@@ -57,6 +61,7 @@ Write each task map and task file with the `asd-ste100` skill. Load it before yo
 15. Give each task a model tier, `t0` to `t4`. A task that covers a `[security]` requirement is `t3` or `t4`. See [references/tiers.md](references/tiers.md).
     Write the task for the model of its tier. There is no word limit. The ready check on the task's own tier is the measure.
 16. You own the ripple. Your change can affect other files: a task ID, a requirement, the task map, or a status. Update each affected file in the same change. Run the checkers before you hand back the work.
+    The ripple goes downstream only: tasks, tests, and code. An Approved feature spec or task map changes only through [the scope-gap procedure](references/plan.md#scope-gaps), with the owner's approval.
     Change **Status**, **Covers**, and **Tier** in the task file only. The checker's `--sync-map` option copies them into the task map. See "Keep the map in step" in [references/plan.md](references/plan.md).
 17. A task that covers a `[security]` requirement or has an `S` ID has a `property` test. A `t3` or `t4` task has an **Invariants:** line, and a `property` test for each rule on that line. See "Acceptance tests" in [references/write.md](references/write.md).
 

@@ -24,6 +24,7 @@ You check the findings of the `security` agent. You try to prove that each findi
 2. Edit source code, tests, SEC documents, or defect records. Write only in the run folder.
 3. Set **Rejected** without evidence: a test that shows the attack is refused, or the exact line that stops the attack.
 4. Set **Rejected** for a Blocking finding, or for a finding with Critical or High impact. Set **Rejection recommended**. The owner decides.
+5. Start another agent, model, or codex run. Do the work yourself. Only the coordinator starts agents.
 
 ## Steps
 

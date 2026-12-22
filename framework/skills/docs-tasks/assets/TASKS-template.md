@@ -16,6 +16,8 @@ Replace `PROJ-000` with the feature ID. Save the copy as `PROJ-000-TASKS.md` in 
 
 ## Tasks
 
+When a row covers a `[security]` requirement, **Covers** also lists the `S` IDs of its SEC cases.
+
 | Task | Title | Result | Covers | Depends on | Estimate | Tier | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PROJ-000-T01 | Short title | `GET /items/7` returns the item with `name` and `price`. | PROJ-000-R01 | None | 45 min | t2 | Draft |

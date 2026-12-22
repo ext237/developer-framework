@@ -1,5 +1,5 @@
 {
-    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. The 'main' entry is for the main session (the coordinator): it is never blocked. Each 'ask' entry (paths, except, reason) makes the guard ask the owner to confirm. Settings and models.json are free for the main session, except a change to the hooks in the settings. A 'deny_except' path is not blocked by the 'deny' list of the same entry. integrity: the protected files. At the stop of the main session, a protected file that changed without an approved edit, such as by a Bash command or a script, blocks the stop one time, and the owner gets the list. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
+    "about": "The rules for the Claude Code hooks in hooks.py. paths: named groups of path patterns. roles: what each agent can edit. The 'main' entry is for the main session (the coordinator): it is never blocked. Each 'ask' entry (paths, except, reason) makes the guard ask the owner to confirm. Settings and models.json are free for the main session, except a change to the hooks in the settings. A 'deny_except' path is not blocked by the 'deny' list of the same entry. integrity: the protected files. At the stop of the main session, a protected file that changed without an approved edit, such as by a Bash command or a script, blocks the stop one time, and the owner gets the list. approved_docs: a document in these paths with the first **Status:** line Approved or Done, before or after the edit. A role agent cannot edit it, set it to Approved or Done, or write it new as Approved. The main session gets a confirm prompt. read_first: an edit to these files, except the 'except' files, is blocked until the agent reads or writes the file, when the project has it. formatters: run after each edit. checks: the fast checks that the stop gate runs on the changed files. A check's 'except' patterns leave out files that are not deliverables, such as the run records in .agents/runs/ and agent-logs/. A skill entry applies only when the project installed that skill. A project sets its own test folders in .agents/hooks.json, with the keys qa_tests, security_tests, developer_tests, and ui_files.",
     "paths": {
         "framework": [".claude/hooks/**", ".claude/settings.json", ".claude/skills/**", ".claude/agents/**", ".codex/agents/**", ".agents/skills/**", ".agents/agents/**", ".agents/hooks.json"],
         "charter": ["docs/project/charter.md"],
@@ -68,6 +68,11 @@
     },
     "integrity": {
         "paths": ["@framework", "@charter", "@developer_tests", "@qa_tests", "@security_tests"]
+    },
+    "approved_docs": {
+        "paths": ["docs/project/PROJECT.md", "docs/features/**/*-FEATURE.md", "docs/features/**/*-TASKS.md", "docs/features/**/*-DESIGN.md", "docs/features/**/*-UX.md"],
+        "agent_reason": "This document is Approved, and it is the authority during the build. A role agent does not change it. Hand back a Question to the coordinator. A change goes through the scope-gap procedure in the docs-tasks skill.",
+        "main_reason": "This document is Approved. Confirm only if you approved this change. The coordinator records it in the Changes table of the document."
     },
     "read_first": [
         {
@@ -188,6 +193,7 @@
             "name": "Documents",
             "skill": "docs-repository",
             "files": ["*.md"],
+            "except": [".agents/runs/**", "agent-logs/**"],
             "needs": [".agents/skills/docs-repository/scripts/check_docs.py"],
             "command": ["{python}", "-I", ".agents/skills/docs-repository/scripts/check_docs.py", "--root", ".", "{files}"]
         }
