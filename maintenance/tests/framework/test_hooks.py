@@ -141,6 +141,23 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.verdict({"tool_name": "Write", "tool_input": approved, "agent_type": "developer"})[0], "block")
         self.assertEqual(self.verdict({"tool_name": "Write", "tool_input": approved})[0], "ask")
 
+    def test_the_guard_reads_an_approved_document_in_the_worktree_that_holds_it(self) -> None:
+        worktree = Path(os.path.realpath(tempfile.mkdtemp()))
+        self.addCleanup(shutil.rmtree, worktree)
+        record = self.project / ".git" / "worktrees" / "task-1"
+        record.mkdir(parents=True)
+        (record / "gitdir").write_text(str(worktree / ".git") + "\n", encoding="utf-8")
+        relative = "docs/features/F1-login/F1-FEATURE.md"
+        for root, status in ((self.project, "Draft"), (worktree, "Approved")):
+            (root / relative).parent.mkdir(parents=True)
+            (root / relative).write_text(f"# F1\n\n**Status:** {status}\n\nThe rules.\n", encoding="utf-8")
+
+        # The main copy is Draft, so its edit is allowed. The worktree copy is Approved, so its edit is blocked.
+        for root, expected in ((self.project, "allow"), (worktree, "block")):
+            change = {"file_path": str(root / relative), "old_string": "The rules.", "new_string": "New rules."}
+            event = {"tool_name": "Edit", "tool_input": change, "agent_type": "developer", "cwd": str(root)}
+            self.assertEqual(self.verdict(event)[0], expected, str(root))
+
     def test_only_the_coordinator_can_edit_model_selection_after_a_confirm(self) -> None:
         self.assertEqual(self.decide(".agents/agents/models.json", tool="Edit"), "ask")
         for role in ("developer-t1", "reviewer", "qa"):
@@ -541,6 +558,28 @@ class HookTest(unittest.TestCase):
         self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "app.py"}})
         code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
         self.assertEqual(code, 0, error)
+
+    def test_stop_gate_skips_the_run_records_and_the_agent_logs(self) -> None:
+        folder = self.project / ".agents" / "skills" / "docs-repository"
+        (folder / "scripts").mkdir(parents=True)
+        (folder / "SKILL.md").write_text("---\nname: docs-repository\n---\n", encoding="utf-8")
+        (folder / "scripts" / "check_docs.py").write_text(
+            "import sys\nsys.exit(1 if any('BAD' in open(p).read() for p in sys.argv[3:]) else 0)\n", encoding="utf-8")
+
+        # A run record and an agent log are not deliverables, so the Documents check does not read them.
+        for path in (".agents/runs/T01/notes.md", "agent-logs/notices.md"):
+            (self.project / path).parent.mkdir(parents=True, exist_ok=True)
+            (self.project / path).write_text("BAD\n", encoding="utf-8")
+            self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": path}})
+        code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        self.assertEqual(code, 0, error)
+
+        # A document is a deliverable, so the same text fails the check.
+        (self.project / "README.md").write_text("BAD\n", encoding="utf-8")
+        self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": "README.md"}})
+        code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        self.assertEqual(code, 2)
+        self.assertIn("FAIL Documents", error)
 
     # Make the project a Git repository with one commit, and a skill file. Start the session with one guard call.
     def start_git_session(self) -> Path:

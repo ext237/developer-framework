@@ -98,6 +98,33 @@ class CheckTasksTests(unittest.TestCase):
         code, output = self.check({f"{FID}-T02-record-task-changes.md": GOOD_TASK})
         self.assertEqual(code, 0, output)
 
+    def test_a_local_choice_is_not_a_new_choice(self) -> None:
+        task = GOOD_TASK.replace("returns status `500`. [src: new]", "returns status `500`. [src: local]")
+        self.assertNotEqual(task, GOOD_TASK)
+        with tempfile.TemporaryDirectory() as folder:
+            make_repo(Path(folder), {f"{FID}-T02-record-task-changes.md": task})
+            code, output = run(Path(folder), "--new-choices", "--task", f"{FID}-T02")
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("status `500`", output)
+        self.assertIn("`app/Audit/FieldChangeRecorder.php` (new)", output)
+
+    def test_sync_map_copies_an_added_security_case_only_for_a_requirement_of_the_row(self) -> None:
+        task = GOOD_TASK.replace(f"**Covers:** {FID}-R01, {FID}-R02", f"**Covers:** {FID}-R01, {FID}-R02, {FID}-S01")
+        self.assertNotEqual(task, GOOD_TASK)
+        for covered, copied in ((f"{FID}-R02", True), (f"{FID}-R03", False)):
+            with tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                make_repo(root, {f"{FID}-T02-record-task-changes.md": task})
+                feature = root / "docs" / "features" / FOLDER
+                (feature / f"{FID}-SEC.md").write_text(SEC + f"\n**Covers:** {covered}\n", encoding="utf-8")
+                _, output = run(root, "--sync-map")
+                row = next(line for line in (feature / f"{FID}-TASKS.md").read_text(encoding="utf-8").splitlines()
+                           if line.startswith(f"| {FID}-T02 "))
+
+                # S01 tests R02, which the row covers: the map gets S01. S01 tests R03, which the row does not cover: a change of scope.
+                self.assertEqual(f"{FID}-S01" in row, copied, output)
+                self.assertEqual("change of scope" in output, not copied, output)
+
     def test_handoff_base_requires_the_protected_test_in_the_commit(self) -> None:
         task_id = f"{FID}-T02"
         test_path = "tests/Feature/Audit/FieldChangeRecorderTest.php"

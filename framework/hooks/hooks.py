@@ -235,6 +235,15 @@ def project_path(project: Path, path: str, cwd: str) -> str | None:
     return None
 
 
+# Return the folder that holds the file: a worktree of the project, or the project. The guard reads the file there.
+def holding_root(project: Path, path: str, cwd: str) -> Path:
+    full = Path(os.path.realpath(Path(cwd or project, path)))
+    for root in [*worktree_roots(project), project]:
+        if full.is_relative_to(root):
+            return root
+    return project
+
+
 # Return True when an edit outside the project goes to a folder that Claude Code uses for its own work.
 def allowed_outside(path: str, event: dict) -> bool:
     """Below ~/.claude, only the memory folders and the plan files. The settings, hooks, agents, and skills
@@ -662,15 +671,18 @@ def guard(event: dict) -> int:
             return 0
         return block(f"{path} is outside the project folder. Work only in {project}.")
     rules = load_rules(project)
+
+    # Read the file in the folder that holds it. In a worktree, the main copy can have a different status.
+    root = holding_root(project, path, event.get("cwd", ""))
     problem = edit_problem(relative, role, rules) or read_first_problem(project, relative, event, rules) \
-        or accepted_problem(project, relative, role, tool, data)
-    approved = approved_document(project, relative, rules, tool, data)
+        or accepted_problem(root, relative, role, tool, data)
+    approved = approved_document(root, relative, rules, tool, data)
     if not problem and approved and role != "main":
         problem = rules["approved_docs"].get("agent_reason", "This document is Approved. Hand back a Question to the coordinator.")
     if not problem and relative.casefold() in (".claude/settings.local.json", ".claude/settings.json"):
         if role != "main":
             problem = "Send the requested settings change to the coordinator. The coordinator makes it when the owner asks."
-        elif not settings_keep_hooks(project / relative, tool, data):
+        elif not settings_keep_hooks(root / relative, tool, data):
             return ask("This edit changes the hooks in the settings. The hooks keep the role agents inside their limits. Confirm that the owner asked for it.")
     if problem:
         return block(f"Blocked: {relative} ({role}). {problem}")
