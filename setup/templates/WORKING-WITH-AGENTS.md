@@ -108,11 +108,11 @@ The role agents cannot edit the hook files. You can edit them, or ask the coordi
 
 ### What the hooks do not do
 
-1. A Bash command can change a file in ways that the guard does not see. The review and the CI checks are still necessary.
+1. A Bash command can change a file in ways that the guard does not see. The integrity check reports such a change to a protected file when the session stops. It does not report other files. The review and the CI checks are still necessary.
 2. A Bash command, such as `cat .env`, can read a secrets file. The Read rules do not stop it. Keep secrets out of the project folder when you can.
 3. The guard stops the usual forms of `git push` only. It does not read the scripts that a command runs, and it does not expand shell variables. A script, `python3 -c`, or `$g push` can still push.
 4. The stop check runs lint and the skill checkers only. It does not run the full test suite. The `qa` agent and CI run the tests.
-5. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills.
+5. Codex does not use these hooks. In Codex, the agents follow the same rules from `AGENTS.md` and the skills. After each Codex run, the coordinator lists each changed agent, skill, hook, or test file for you.
 
 ## Models and cost
 
@@ -124,7 +124,7 @@ The agents use lower-cost models for simple work, and the strongest model for hi
 4. `.agents/agents/models.json` names the model of each tier. When a model name changes, edit only that file or ask the coordinator to edit it. The coordinator makes the change and builds the agent files again.
 5. Use a standard model, such as Sonnet, for the main session. Change to the strongest model when the agent writes a feature spec or a task map. In Claude Code, type `/model`.
 6. `runner` in `models.json` chooses the runtime that codes each tier: Claude Code or Codex. Claude Code and Codex have separate usage limits. When one runtime is near its limit, change the runner of a tier to the other runtime.
-7. `t0` runs on Codex, with the settings that `models.json` gives. Ask the coordinator to change the `t0` runner in `models.json` when you want a different runner.
+7. `t0` runs on Codex, with the settings that `models.json` gives. Ask the coordinator to change the `t0` runner in `models.json` when you want a different runner. When `models.json` has no `t0` runner, the coordinator uses the `t1` runner, then the `t2` runner.
 
 ### Audit the token use
 
