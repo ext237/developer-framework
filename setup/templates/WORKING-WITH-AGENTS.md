@@ -64,6 +64,8 @@ You lead the project. When you ask the coordinator for something, the coordinato
 4. Each change to a permission, and each deletion of data.
 5. Each run of the generic UI detector before a merge, when `AGENTS.md` says "Ask before each merge". This applies to projects with interface code. To stop the questions, change the line to "Run before each merge" or "Not used".
 
+When you approve a commit, a push, a merge, or a test run, put that word in your reply, such as "merge". Without the word, a hook can block the action. The coordinator reminds you of the word when it asks.
+
 ## Where the documents go
 
 | Documents | Folder |

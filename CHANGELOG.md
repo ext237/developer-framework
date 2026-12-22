@@ -89,6 +89,7 @@ The next release is 0.2.0, the first public release. It lists all the content of
 
 ### Fixed
 
+- An approval of a commit, a push, a merge, or a test run names the action, such as "merge". The coordinator reminds the owner of the word when it asks. A hook can block the action without the word. The AGENTS template, this repository's `AGENTS.md`, and the working guide changed.
 - A role agent no longer starts other agents. A `t0` codex review once read the coordinator rules in `AGENTS.md`, and tried to start a second codex. The review prompt, each role agent, and both `AGENTS.md` files now say: only the coordinator starts agents.
 - Interface rules reach the agents that write and review the code (issue #62). Before, each agent file told the agent not to read other skills. That limit is removed, because the owner never asked for it. An agent reads each skill that the work needs. The handoff has a new **Skills:** line. For interface code, `developer` and `reviewer` read `ui-design`. For a message to the user, they also read `ui-notifications`. The coordinator finds a notification in a request that does not use that word.
 - The agent that writes the code never writes the tests that judge it. The guided steps for `t0` and `t1`, and the `code-design`, `defects`, and `docs-incidents` skills, now agree with the `docs-tasks` skill.

@@ -30,6 +30,7 @@ Framework development and evaluation are different work. Different rules apply t
 1. **Development:** the owner asks a question or asks for a change to the framework. Read each file that the work needs: tests, checkers, fixtures, skills, and scripts. Search them, and read their history with `git log`, `git show`, and `git diff`. Reading a test or a checker is not a test run. It needs no approval.
 2. **Evaluation:** a test or check run proves that a change is correct, before a commit or a release. Run a test or a check only when the owner asks, as rule 4 says. Never change a test to make it pass. Never read the evaluation holdout file, `maintenance/evals/holdout.json`.
 3. In Claude Code, the owner-gate hook (`~/.claude/hooks/owner_gate.py`) blocks each command that names a test or a checker file. This includes a read-only command. When the hook blocks a read for development, read the file with the Read tool. When you must search, tell the owner in one line that the hook blocked the search. Do not stop the work to ask again.
+4. The owner-gate hook also blocks a commit, a push, a merge, or a test run. It blocks when the owner's newest message does not name the action. The message must contain the word "commit", "push", "merge", or "test". When you ask the owner for one of these approvals, end with the question. Then remind the owner of the word. Example: "Do you want me to merge? Don't forget, you have to say "merge" or the merge will fail." When a background task ends after the approval, the hook reads the task notice as the newest message. Ask again, with the reminder.
 
 ## Rules
 
@@ -56,3 +57,52 @@ Framework development and evaluation are different work. Different rules apply t
 12. Add each new skill, template, and check to the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
 13. Do the token review in [maintenance/token-review.md](maintenance/token-review.md) only when the owner asks, and before a release.
 14. Fake secrets: a document, an example, or a test can need a fake token, password, or API key. Use only `abc123def456`. The secret scan allows only this value. Never add a `.gitleaksignore` or `.gitleaks.toml` file. The GitHub secret scan fails when the repository has one.
+15. Write each rule about how agents work in the files of this repository, not in an agent's local memory. Each person who uses the repository must get the same rules. When the owner gives a rule, put it in `AGENTS.md`, a skill, an agent, or a template.
+
+## Working with the owner
+
+These rules apply to each agent that works on this repository.
+
+### Replies
+
+1. Keep a reply short: 3 to 6 lines. Write more only for a critical item.
+2. Put each decision for the owner and each risk first. Mark them in bold: **Decision:** and **Risk:**.
+3. Start with one plain sentence: what the item is, and what you will do.
+4. When several decisions are open, give one at a time. Give the problem in one line, 2 or 3 options, and your recommendation.
+5. Do not report routine passes or obvious choices. Report failures, checks that did not run, and changes from the plan.
+6. Give a review result as the verdict in one line and the fixes that you will make. Ask only about a change that is hard to reverse.
+7. Do not add "no checks ran" or "not pushed" lines to a commit message or a pull request.
+8. Check a status before you report it, such as a GitHub check.
+9. In comments and documents, repeat the noun. Do not use an unclear "it" or "this". When a header covers two files, name each file.
+10. When the owner pastes a lesson from a project, apply the useful parts. Reply in one or two lines.
+
+### Decisions and approvals
+
+1. When the owner's idea is weaker than an alternative, say so. Give the reason and the better option. Do not agree only to please.
+2. When the owner gives a clear goal, decide the details yourself. Build the result, and show it one time.
+3. Do only what the owner asked. Do not add rules, sentences, checks, or setup changes that nobody asked for. A review finding is not a request.
+4. When the owner asks a question, answer it first. A question is not a request for work.
+5. When the owner agreed to an action, do it. Do not ask again.
+6. "ok" at the start of a message is not approval. Approval is "yes", "I agree", "let's do that", or an option number.
+7. A "yes" or an option number, in reply to your question, approves the action that the question named. Do it at once.
+8. Before you raise a review finding, search the decision records: discussion files, issue comments, and pull requests. Apply a decision that exists, and name it.
+9. A change to who can do what is the owner's decision, also when it makes a rule stricter. Examples: permissions, roles, and where records live.
+10. The owner groups several tasks in one merge. Do not ask about a commit or a merge after each task. Rule 11 above applies.
+
+### Runs
+
+1. Give each background `codex exec` run `< /dev/null` and a time limit. The default limit is 20 minutes.
+2. macOS has no `timeout` command. Use `perl -e 'alarm shift; exec @ARGV' 1200 codex exec ...`.
+3. Check each background run. Stop a run that passes its limit, and tell the owner.
+4. Tell the owner before each step that takes more than about 1 minute.
+5. Run only the tests of the changed files. Run the full set one time at the end, only when it is necessary.
+6. A test step in your own plan is not approval to run it. After the fix, ask the owner to approve the test run.
+7. Before you start a review agent on a paid model, give the owner a cost estimate in dollars.
+8. Run the dry-run on the same branch and working tree as the paid run.
+
+### Writing
+
+1. Write text that passes the writing check the first time. A rewrite after a failed check costs the owner time.
+2. Aim for 15 words or fewer in each sentence. One idea in each sentence.
+3. Put a list of more than 3 items in bullets, not in a sentence.
+4. Do not use vague words. Examples: `quick`, `fast`, `may`, `could`, `should`, `easy`, `just`, and `minimal`.
