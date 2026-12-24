@@ -23,6 +23,8 @@ The script fails these hand-backs:
 9. A Done result that added a skip marker, such as skip, xfail, or "expected failure", to a test file.
 10. A Done result whose **Acceptance:** table does not give PASS for each acceptance test of the task,
     and a line for each ID in **Covers** and each filled **Controls** line.
+11. A Done result that changed, added, or deleted a file that the task's **Changes** section does not name.
+    A document (.md, .txt, or .rst) is allowed. The developer agent stops and reports when the task needs more files.
 
 It also warns, and does not fail, for these:
 - An acceptance test with no assertion that compares a result with a value.
@@ -72,6 +74,7 @@ TEST_PATH = re.compile(r"(^|/)(tests?|spec|__tests__)/|(_test|\.test|\.spec|Test
 CONTROL_FIELD = re.compile(r"^\*\*(Access|Input|Output|Data|Limits|Accessibility):\*\*\s*(.*)$", re.M)
 COVERS = re.compile(r"^\*\*Covers:\*\*\s*(.*)$", re.M)
 ITEM_ID = re.compile(r"[A-Z][A-Z0-9]*-\d{3}-[RQSN]\d{2,}")
+CODE_SPAN = re.compile(r"`([^`\s]+)`")
 
 
 # Split the hand-back into its fields. A value continues until the next field line.
@@ -209,6 +212,26 @@ def changed_files(root: Path, base: str) -> list[tuple[str, int]]:
     return files
 
 
+# Return the names of the files that the change added, changed, or deleted since the base commit.
+def changed_names(root: Path, base: str) -> list[str]:
+    result = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{base}..HEAD"], cwd=root,
+                            capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        raise OSError(result.stderr.strip() or f"git diff {base}..HEAD failed")
+    return [name for name in result.stdout.splitlines() if name]
+
+
+# Return each code span in the task's Changes section. The file paths are among them.
+def task_paths(task_text: str) -> set[str]:
+    section = task_text.split("## Changes", 1)
+    return set(CODE_SPAN.findall(section[1].split("\n## ", 1)[0] if len(section) == 2 else ""))
+
+
+# Return True when Changes names the file, or a folder that contains it.
+def named(name: str, paths: set[str]) -> bool:
+    return name in paths or any(path.endswith("/") and name.startswith(path) for path in paths)
+
+
 # Return the acceptance test names and the test files of the task.
 def task_tests(task_text: str) -> tuple[list[str], list[str]]:
     section = task_text.split("## Acceptance tests", 1)
@@ -217,7 +240,7 @@ def task_tests(task_text: str) -> tuple[list[str], list[str]]:
     return names, TEST_FILE.findall(body)
 
 
-# Check a Done result of each tier: protected tests, skip markers, and the Acceptance table. Warn for weak tests and size.
+# Check a Done result of each tier: protected tests, the scope, skip markers, and the Acceptance table. Warn for weak tests and size.
 def check_tests(fields: dict[str, str], task_text: str, root: Path, base: str) -> tuple[list[str], list[str]]:
     problems, warnings = [], []
     names, test_files = task_tests(task_text)
@@ -225,6 +248,12 @@ def check_tests(fields: dict[str, str], task_text: str, root: Path, base: str) -
     for name, _ in files:
         if name in test_files:
             problems.append(f"{name}: the change edits a protected test file. Ask the coordinator with a Question")
+
+    # The scope: each changed file is in Changes, or is a document.
+    paths = task_paths(task_text)
+    for name in changed_names(root, base):
+        if name not in test_files and not name.endswith(TEXT_FILES) and not named(name, paths):
+            problems.append(f"{name}: the task's Changes section does not name this file. Report the need to the coordinator")
     for name, line in added_lines(root, base):
         if TEST_PATH.search(name) and SKIP.search(line):
             problems.append(f"{name}: skip marker in an added line: {line.strip()[:80]}")

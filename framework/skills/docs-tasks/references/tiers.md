@@ -132,13 +132,36 @@ A free-text reason, such as "too complex", is not a claim.
 6. Each task has a maximum of 2 questions, for all tiers together. After 2 questions, raise the tier. Your answer is final. A question that argues with an answer is a rejected question.
 7. Each answered question shows a fact that the task file did not give. Record a Specification lesson. The `team-workflow` skill's `references/lessons.md` has the steps.
 
+## Split a failed task
+
+**Goal:** a failed task stays at its tier when smaller parts of the work can pass.
+
+A developer gets one try at a task. When the change fails the acceptance tests, split the task before you raise the tier. An **Escalated** result with the claim `Test fails` is the same. The split is the coordinator's decision. Do not ask the owner.
+
+When each test fails at the same time, or the test run stops at its time limit, do not split the task. The cause is usually one crash or one hang in the new code. Give the failure output to a new agent of the same tier. That run counts in the run limit.
+
+1. Split the work into 2 or 3 parts. Each part is one function or one step of the result. Example: a long validation function becomes one helper for each group of rules.
+2. In **Changes**, write each part as `Part 1:`, `Part 2:`, and so on. Give the function of each part, with its types, its inputs, and its outputs.
+3. Add a test for each part to the acceptance test file. Do not change or remove the acceptance tests of the task.
+4. Give each part to a new agent of the same tier, in order, in the same worktree. The handoff gives only the work of that part.
+5. Do not tell a developer that a split is possible. A developer that knows can hand back early to get one.
+6. The parts of one split count as one developer run in the run limit. See "Run limit" in the `team-workflow` skill's `references/coordinator.md`.
+7. Split a task one time only. When a part fails, raise the tier of the task. Do not split the part again. The higher tier gets the full task, with the parts.
+8. Keep the parts in the task file. Do not write a file for a part. The task checker and the usage report read each file in `tasks/` with the task ID at the start. They read it as that task.
+9. Save the hand-back of each part as `.agents/runs/<task ID>/hand-back-developer-part<n>.md`, such as `hand-back-developer-part2.md`. Do not replace the hand-back of the first try.
+10. Record the split and each part in the **Work log**. Keep each row, also for a failed part:
+    - `Split into 2 parts (t0): <the test that failed>`
+    - `Part 1 of 2 (t0): Done`
+    - `Part 2 of 2 (t0): Failed: <the test that failed>. Raised to t1.`
+11. A split shows that the first try of the tier failed. The probation of the tier counts the task as not clean. See `usage_report.py --probation` in the `team-workflow` skill.
+
 ## Raise the tier
 
 1. An agent stops when the work is above its tier. The agent hands back an **Escalated** result with a claim. See "Questions and escalation claims".
 2. When the claim passes the check, give the task to the next tier up.
-    Do the same when its change fails the acceptance tests at hand-back.
+    Do the same when a part of a split task fails. See "Split a failed task".
 3. Give a failed `t3` task to `t4` only when the task matches row 1 of the tier rules above.
-    For each other failed `t3` task, split the task, or add facts to the task. Tell the owner what you did, after.
+    For each other failed `t3` task, add facts to the task. Tell the owner what you did, after.
 4. Change the **Tier:** line of the task. Add a row to the **Work log** with the reason.
 5. Do not give the task again to the same tier without a new fact in the task.
 6. Do not lower the tier of a task after work starts.
@@ -157,6 +180,8 @@ Exception: the `security-validator` runs in the other runtime from the `security
     - Run the command in the task's own worktree.
     - Replace `{model}` with the model of the tier for that runtime. Replace `{agent}` with the developer agent of the tier.
     - For Codex, when the tier sets `codex_effort`, add `-c model_reasoning_effort="<effort>"`.
+    - Start the command with a time limit: 20 minutes for `t0` to `t2`, and 40 minutes for `t3` and `t4`. Example: `perl -e 'alarm shift; exec @ARGV' 1200 codex exec ...`. For Claude Code, also add `--max-turns 100`.
+    - A run that stops at a limit is a failed run. Read the session file for a loop. Then follow "Split a failed task".
     - Give the handoff text to the command. Start the handoff with this line: "Follow the developer instructions in `.codex/agents/<agent>.toml`." Codex cannot start a named agent from the command line.
     - When the task changes interface code and the project has `docs/project/patterns.md`, add this line to the handoff: "Read `docs/project/patterns.md` before you change interface code."
 3. The Claude Code hooks do not run for a Codex run. The hooks do not apply the developer limits. The guard does not make Codex read the pattern register first.

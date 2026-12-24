@@ -191,8 +191,10 @@ class HandbackCheckTest(unittest.TestCase):
             subprocess.run(git + ["commit", "-q", "-m", "task and tests"], check=True)
             base = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
             (root / "task.md").write_text(task, encoding="utf-8")
-            (root / "save.py").write_text("def save_task(title):\n    return 1\n", encoding="utf-8")
-            subprocess.run(git + ["add", "save.py"], check=True)
+            (root / "src").mkdir()
+            (root / "src" / "save.py").write_text("def save_task(title):\n    return 1\n", encoding="utf-8")
+            (root / "README.md").write_text("Save a task with its title.\n", encoding="utf-8")
+            subprocess.run(git + ["add", "src/save.py", "README.md"], check=True)
             subprocess.run(git + ["commit", "-q", "-m", "code"], check=True)
             command = [sys.executable, "-I", str(SCRIPT), str(root / "h.md"), "--task", str(root / "task.md"), "--base", base, "--root", str(root)]
 
@@ -207,6 +209,17 @@ class HandbackCheckTest(unittest.TestCase):
             result = subprocess.run(command, capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 1)
             self.assertIn("Controls: Input", result.stdout)
+
+            # A file that Changes does not name fails. A document is allowed.
+            (root / "h.md").write_text(handback("Done") + table, encoding="utf-8")
+            (root / "src" / "config.py").write_text("LIMIT = 200\n", encoding="utf-8")
+            subprocess.run(git + ["add", "src/config.py"], check=True)
+            subprocess.run(git + ["commit", "-q", "-m", "other file"], check=True)
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("src/config.py: the task's Changes section does not name this file", result.stdout)
+            self.assertNotIn("README.md", result.stdout)
+            self.assertNotIn("src/save.py:", result.stdout)
 
             # A change to the protected test file, with a skip marker, fails.
             (root / "h.md").write_text(handback("Done") + table, encoding="utf-8")

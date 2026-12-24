@@ -34,7 +34,8 @@ stop-gate   Runs the integrity check first, at the stop of the main session. The
             such as by a Bash command, a script, or a hand edit, blocks the stop one time. The agent and
             the owner both get the list. A reported change is not reported again.
             Then runs the fast checks (lint and the skill checkers) on the files that the agent
-            changed. A failure blocks the stop one time, so that the agent fixes it. When the
+            changed. A check with a "fix" command first applies its safe fixes to those files,
+            and the agent gets the list of fixed files. A failure blocks the stop one time, so that the agent fixes it. When the
             checks fail again, the agent can stop, and the result is "needs-review".
             When a program that a check needs is missing, no check runs, and the gate blocks the
             stop one time: the agent must stop its work and ask the owner to install the program.
@@ -136,7 +137,9 @@ CLAUDE_HOME_WRITES = (re.compile(r"projects/[^/]+/memory(?:/.*)?\Z"), re.compile
 STOP_BUDGET = 240
 
 # Stop check commands from installing or syncing packages as a side effect. The preflight script does the same.
-SAFE_ENV = {"npm_config_yes": "false", "UV_NO_SYNC": "1"}
+SAFE_ENV = {"npm_config_yes": "false", "UV_NO_SYNC": "1", "NO_COLOR": "1", "FORCE_COLOR": "0"}
+# Color and cursor codes hide the error lines from a model. run() removes the codes that a tool sends anyway.
+TERMINAL_CODE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07")
 
 
 # Return the project root folder, with each link resolved.
@@ -935,7 +938,7 @@ def run(project: Path, command: list[str], timeout: int) -> tuple[int, str]:
         process.kill()
         process.communicate()
         return 124, f"stopped after {timeout} seconds"
-    return process.returncode, (stdout + stderr).strip()
+    return process.returncode, TERMINAL_CODE.sub("", stdout + stderr).strip()
 
 
 # The PostToolUse hook: record the changed file, then format it.
@@ -999,7 +1002,7 @@ def file_need(need: str) -> bool:
 # Run each check that applies to the changed files. Return one result for each check.
 # A missing program stops the gate before any check runs: those results have "missing". A missing project
 # file, such as a config file, makes only that check NOT RUN.
-def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
+def run_checks(project: Path, files: list[str], rules: dict, event: dict | None = None) -> list[dict]:
     results, missing, applicable = [], [], []
     for check in rules.get("checks", []):
         if not has_skill(project, check["skill"]):
@@ -1026,6 +1029,11 @@ def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
         if left < 1:
             results.append({"name": check["name"], "result": "NOT RUN", "detail": f"the stop checks used all {STOP_BUDGET} seconds"})
             continue
+        if check.get("fix"):
+            fixed = apply_fix(project, event or {}, rules, check, selected, min(check.get("timeout", 60), left))
+            if fixed:
+                results.append({"name": check["name"], "result": "FIXED", "detail": ", ".join(fixed)})
+            left = max(1, int(end - time.monotonic()))
         command = []
         for part in check["command"]:
             command += selected if part == "{files}" else [part]
@@ -1035,6 +1043,27 @@ def run_checks(project: Path, files: list[str], rules: dict) -> list[dict]:
         else:
             results.append({"name": check["name"], "result": "PASS" if code == 0 else "FAIL", "detail": tail(output) if code else ""})
     return results
+
+
+# Apply the safe fixes of a check to the changed files, before the check runs. Return the files that changed.
+# The fix runs at the stop, not after each edit: after one edit, a fix can remove an import that the next edit uses.
+def apply_fix(project: Path, event: dict, rules: dict, check: dict, selected: list[str], timeout: int) -> list[str]:
+    before = {file: (project / file).read_bytes() for file in selected if (project / file).is_file()}
+    command = []
+    for part in check["fix"]:
+        command += selected if part == "{files}" else [part]
+    run(project, command, timeout)  # The exit code does not matter. The check after the fix reports each problem that is left.
+
+    # A fixed protected file keeps its approval, as after a formatter.
+    protected = expand(rules.get("integrity", {}).get("paths", []), rules["paths"])
+    fixed = []
+    for file, content in before.items():
+        path = project / file
+        if path.is_file() and path.read_bytes() != content:
+            fixed.append(file)
+            if event and matches(file, protected, ignore_case=True):
+                record_approved(project, event, file, hashlib.sha256(path.read_bytes()).hexdigest())
+    return fixed
 
 
 # Return a fingerprint of the changed files and the rules, so that the gate does not run the same checks two times.
@@ -1068,7 +1097,9 @@ def stop_gate(event: dict) -> int:
         last = {}
     if last.get("fingerprint") == fingerprint and last.get("status") == "PASS":
         return 0
-    results = run_checks(project, files, rules)
+    results = run_checks(project, files, rules, event)
+    fixed = [f"Stop check: {result['name']} fixed lint problems in {result['detail']}. Read each file again before you edit it."
+             for result in results if result["result"] == "FIXED"]
     missing = [result for result in results if result.get("missing")]
     if missing and not event.get("stop_hook_active"):
         # A check cannot run. Stop the work one time, so that the agent asks the owner. Do not guess a result.
@@ -1090,11 +1121,11 @@ def stop_gate(event: dict) -> int:
     if status == "FAIL":
         lines = [(f"Stop check: {len(failed)} check(s) failed on the files that you changed. Fix each failure in those files,"
                   " then run the check again. When you cannot fix a failure, or it is in a file that you did not change,"
-                  " stop and report it as FAIL with the reason.")]
+                  " stop and report it as FAIL with the reason."), *fixed]
         for result in failed:
             lines += [f"FAIL {result['name']}", result["detail"]]
         return block("\n".join(lines))
-    notes = []
+    notes = list(fixed)
     if status == "needs-review":
         notes.append("Stop check: the checks still fail after one more try. Result: needs-review. "
                      "Report each failed check to the owner. See .claude/hooks/state/last-check.json.")

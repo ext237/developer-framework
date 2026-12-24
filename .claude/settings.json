@@ -16,6 +16,16 @@
                         "timeout": 10
                     }
                 ]
+            },
+            {
+                "matcher": "Bash",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/maintenance/hooks/owner_gate.py\"",
+                        "timeout": 5
+                    }
+                ]
             }
         ],
         "PostToolUse": [
@@ -49,6 +59,11 @@
                         "type": "command",
                         "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/framework/hooks/hooks.py\" missing-tool",
                         "timeout": 10
+                    },
+                    {
+                        "type": "command",
+                        "command": "python3 -I \"${CLAUDE_PROJECT_DIR}/maintenance/hooks/owner_gate.py\"",
+                        "timeout": 5
                     }
                 ]
             }

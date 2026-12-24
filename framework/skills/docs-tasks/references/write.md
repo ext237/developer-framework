@@ -46,6 +46,8 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 10. Short sentences do not mean less information. Use more sentences, not fewer facts.
 11. Give the expected result, not the steps to write the code. A task gives the result, the inputs and outputs, the limits, the acceptance tests, and the controls. The developer agent of each tier has its own process.
 12. For a `t0` or `t1` task, also give the full signature of each public function. Give exact inputs with their outputs. In **Current state**, name one file to copy. For the first scaffold, give the file layout and target names instead.
+    Write each rule as exact checks that a literal reader can follow. "Validate the date" is not a rule. "Split at `-`. Each part has only ASCII digits. The month is 1 to 12. Check the day against the calendar." is a rule.
+    Name each trap of a library or function that the task uses, as a fact: "Do not use `strtotime()`: it changes February 30 to March 2." A trap of the whole language goes in the language skill, not in the task.
 13. An example in **Data and examples** can show a rule. Examples of a rule: an order, a format, a limit, or a default. Also write the rule in a sentence in **Changes**, **Errors**, or **Controls**. A model can miss a rule that only an example shows.
 14. Do not repeat rules from `AGENTS.md` or from a skill. The agent loads those files already. More text costs tokens and does not give better code.
 15. A task that changes a screen names the pattern register entries that it uses on its **Patterns:** line, from `docs/project/patterns.md`. Use the IDs from the UX document. When no UX document exists, use the register entries directly. Never use a `Replaced` entry.

@@ -17,8 +17,8 @@ Escalated. A row keeps its first result. So export after each hand-back.
 
 --probation prints the probation status of the developer model of each tier, from the activity file.
 A tier is on probation until its model has 3 clean tasks in a row. A clean task has a Done result,
-no Blocking or Major finding in .agents/runs/<task ID>/findings.md, and no "Rejected" line in the
-Work log of the task, such as "Rejected Escalated (t0): ...". A failed task starts the count again, also
+no Blocking or Major finding in .agents/runs/<task ID>/findings.md, and no "Rejected" or "Split" line in the
+Work log of the task, such as "Rejected Escalated (t0): ..." or "Split into 2 parts (t0): ...". A failed task starts the count again, also
 after the model was trusted. Agents run this option, and never open
 the activity file.
 
@@ -431,7 +431,8 @@ def task_failed(root: Path, task: str, tier: str) -> bool:
         return True
     for path in (root / "docs" / "features").glob(f"*/tasks/{task}-*.md"):
         log = path.read_text(encoding="utf-8", errors="replace").split("## Work log", 1)
-        if len(log) == 2 and re.search(rf"Rejected \w+ \({tier}\)", log[1]):
+        # A split also fails the probation: the first try of the tier did not pass the tests.
+        if len(log) == 2 and re.search(rf"(?:Rejected \w+|Split into \d+ parts) \({tier}\)", log[1]):
             return True
     return False
 

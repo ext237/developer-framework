@@ -29,7 +29,7 @@ Framework development and evaluation are different work. Different rules apply t
 
 1. **Development:** the owner asks a question or asks for a change to the framework. Read each file that the work needs: tests, checkers, fixtures, skills, and scripts. Search them, and read their history with `git log`, `git show`, and `git diff`. Reading a test or a checker is not a test run. It needs no approval.
 2. **Evaluation:** a test or check run proves that a change is correct, before a commit or a release. Run a test or a check only when the owner asks, as rule 4 says. Never change a test to make it pass. Never read the evaluation holdout file, `maintenance/evals/holdout.json`.
-3. In Claude Code, the owner-gate hook (`~/.claude/hooks/owner_gate.py`) blocks each command that names a test or a checker file. This includes a read-only command. When the hook blocks a read for development, read the file with the Read tool. When you must search, tell the owner in one line that the hook blocked the search. Do not stop the work to ask again.
+3. In Claude Code, the owner-gate hook (`maintenance/hooks/owner_gate.py`) blocks each command that names a test or a checker file. This includes a read-only command. When the hook blocks a read for development, read the file with the Read tool. When you must search, tell the owner in one line that the hook blocked the search. Do not stop the work to ask again.
 4. The owner-gate hook also blocks a commit, a push, a merge, or a test run. It blocks when the owner's newest message does not name the action. The message must contain the word "commit", "push", "merge", or "test". When you ask the owner for one of these approvals, end with the question. Then remind the owner of the word. Example: "Do you want me to merge? Don't forget, you have to say "merge" or the merge will fail." When a background task ends after the approval, the hook reads the task notice as the newest message. Ask again, with the reminder.
 
 ## Rules
@@ -58,6 +58,7 @@ Framework development and evaluation are different work. Different rules apply t
 13. Do the token review in [maintenance/token-review.md](maintenance/token-review.md) only when the owner asks, and before a release.
 14. Fake secrets: a document, an example, or a test can need a fake token, password, or API key. Use only `abc123def456`. The secret scan allows only this value. Never add a `.gitleaksignore` or `.gitleaks.toml` file. The GitHub secret scan fails when the repository has one.
 15. Write each rule about how agents work in the files of this repository, not in an agent's local memory. Each person who uses the repository must get the same rules. When the owner gives a rule, put it in `AGENTS.md`, a skill, an agent, or a template.
+16. Never install a hook, a skill, an agent, a setting, or an instruction file in a global folder. Examples: `~/.claude/` and `~/.codex/`. A global file changes each project of the person, not only this one. Put it in the repository, and start it from the project settings, such as `.claude/settings.json`. The hooks of this repository are in `maintenance/hooks/`. The same rule applies to the framework in a project. Setup writes only into the project folder.
 
 ## Working with the owner
 

@@ -559,6 +559,24 @@ class HookTest(unittest.TestCase):
         code, _, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
         self.assertEqual(code, 0, error)
 
+    def test_stop_gate_applies_the_fix_before_the_check_and_names_the_fixed_files(self) -> None:
+        self.add_skill_with_checker()
+        rules_file = self.project / ".claude" / "hooks" / "checks.json"
+        rules = json.loads(rules_file.read_text(encoding="utf-8"))
+        check = next(check for check in rules["checks"] if check["name"] == "Python structure")
+        check["fix"] = ["{python}", "-c", "import pathlib, sys\nfor name in sys.argv[1:]:\n    path = pathlib.Path(name)\n"
+                        "    path.write_text(path.read_text().replace('BAD', 'GOOD'))", "{files}"]
+        rules_file.write_text(json.dumps(rules), encoding="utf-8")
+        for name, text in (("app.py", "BAD = 1\n"), ("clean.py", "GOOD = 2\n")):
+            (self.project / name).write_text(text, encoding="utf-8")
+            self.hook("after-edit", {"tool_name": "Write", "tool_input": {"file_path": name}})
+        code, output, error = self.hook("stop-gate", {"hook_event_name": "Stop", "stop_hook_active": False})
+        self.assertEqual(code, 0, error)
+        self.assertEqual((self.project / "app.py").read_text(encoding="utf-8"), "GOOD = 1\n")
+        message = json.loads(output)["systemMessage"]
+        self.assertIn("Python structure fixed lint problems in app.py.", message)
+        self.assertNotIn("clean.py", message)
+
     def test_stop_gate_skips_the_run_records_and_the_agent_logs(self) -> None:
         folder = self.project / ".agents" / "skills" / "docs-repository"
         (folder / "scripts").mkdir(parents=True)

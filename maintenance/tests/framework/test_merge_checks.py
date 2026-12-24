@@ -16,6 +16,7 @@ How to run this test file:
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import shutil
@@ -50,6 +51,7 @@ class MergeChecksTest(unittest.TestCase):
             shutil.copytree(SKILLS / name, self.project / ".agents" / "skills" / name,
                             ignore=shutil.ignore_patterns("__pycache__"))
         (self.project / "README.md").write_text("# Demo\n\nThe demo project.\n", encoding="utf-8")
+        (self.project / ".gitignore").write_text(".agents/warnings.md\n", encoding="utf-8")  # Setup adds this line.
         self.git("init", "-q", "-b", "main")
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "Base")
@@ -115,6 +117,65 @@ class MergeChecksTest(unittest.TestCase):
         code, output = self.run_checks("--base", "main")
         self.assertEqual(code, 1, output)
         self.assertIn("MERGE CHECKS BLOCKED: 1 check(s) failed: Documents.", output)
+
+    def test_fix_applies_the_safe_lint_fixes_before_the_checks_and_never_in_a_push(self) -> None:
+        # A hook check with a fix command: the fix changes BAD to GOOD, and the check fails on BAD.
+        skill = self.project / ".agents" / "skills" / "demo" / "SKILL.md"
+        skill.parent.mkdir(parents=True)
+        skill.write_text("---\nname: demo\n---\n", encoding="utf-8")
+        fix = ("import pathlib, sys\nfor name in sys.argv[1:]:\n    path = pathlib.Path(name)\n"
+               "    path.write_text(path.read_text().replace('BAD', 'GOOD'))")
+        check = "import pathlib, sys\nsys.exit(1 if any('BAD' in pathlib.Path(name).read_text() for name in sys.argv[1:]) else 0)"
+        rules = {"checks": [{"name": "Demo lint", "skill": "demo", "files": ["*.txt"],
+                             "fix": ["{python}", "-c", fix, "{files}"], "command": ["{python}", "-c", check, "{files}"]}]}
+        (self.project / ".claude" / "hooks").mkdir(parents=True)
+        (self.project / ".claude" / "hooks" / "checks.json").write_text(json.dumps(rules), encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "Add the demo check")
+        self.git("branch", "-f", "main", "HEAD")  # The check is part of the base, not of the change.
+        self.commit("notes.txt", "BAD = 1\n")
+
+        # Without --fix, the check fails. With --fix, the fix runs first, and the check passes.
+        code, output = self.run_checks("--base", "main")
+        self.assertEqual(code, 1, output)
+        self.assertIn("failed: Demo lint", output)
+        code, output = self.run_checks("--base", "main", "--fix")
+        self.assertEqual(code, 0, output)
+        self.assertIn("FIXED  notes.txt", output)
+        self.assertIn("1 file(s) have lint fixes that are not committed. Commit them.", output)
+        self.assertEqual((self.project / "notes.txt").read_text(encoding="utf-8"), "GOOD = 1\n")
+
+        # A push never changes the code that it sends.
+        code, output = self.run_checks("--pre-push", "--fix")
+        self.assertEqual(code, 2, output)
+        self.assertIn("--fix does not run in a push", output)
+
+    def test_warning_of_a_passing_check_goes_to_the_warnings_file_one_time(self) -> None:
+        self.commit("docs/guide.md", "# Guide\n\nYou should run the check before each merge.\n")
+        code, output = self.run_checks("--base", "main")
+        self.assertEqual(code, 0, output)
+        self.assertIn("1 warning(s) wait for the owner's review in .agents/warnings.md.", output)
+        warnings = (self.project / ".agents" / "warnings.md").read_text(encoding="utf-8")
+        self.assertRegex(warnings, r"\n- \d{4}-\d{2}-\d{2} Writing: WARN docs/guide.md:3: ")
+        # A second run, with the warning on a new line number, adds no line.
+        self.commit("docs/guide.md", "# Guide\n\nThe guide.\n\nYou should run the check before each merge.\n")
+        code, output = self.run_checks("--base", "main")
+        self.assertIn("1 warning(s) wait", output)
+        self.assertEqual((self.project / ".agents" / "warnings.md").read_text(encoding="utf-8"), warnings)
+
+    def test_check_result_for_the_reviewer_goes_to_the_warnings_file(self) -> None:
+        self.commit("package.json", "{}\n")
+        code, output = self.run_checks("--base", "main")
+        self.assertEqual(code, 0, output)
+        warnings = (self.project / ".agents" / "warnings.md").read_text(encoding="utf-8")
+        self.assertIn("Diff checks: CHECK CR13 package.json: Dependency file changed.", warnings)
+
+    def test_change_without_warnings_writes_no_warnings_file(self) -> None:
+        self.commit("docs/guide.md", "# Guide\n\nRun the check before each merge.\n")
+        code, output = self.run_checks("--base", "main")
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("warning(s) wait", output)
+        self.assertFalse((self.project / ".agents" / "warnings.md").exists())
 
     def test_missing_gitleaks_blocks_and_asks_for_the_install(self) -> None:
         (self.bin / "gitleaks").unlink()

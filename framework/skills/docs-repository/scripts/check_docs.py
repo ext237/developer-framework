@@ -53,8 +53,9 @@ SKILLS = Path(__file__).resolve().parents[2]  # The installed skills folder, suc
 TIMEOUT = 120
 FRAMEWORK = (".agents/skills/", ".agents/agents/", ".claude/", ".codex/")
 SKIPPED_PARTS = frozenset({".git", ".venv", "node_modules", "dist", "build", "__pycache__", "vendor"})
-# Generated Markdown that the writing check never reads: the built chat skills of the framework repository.
-GENERATED = ("framework/chat-skills/",)
+# Generated Markdown that the writing check never reads: the built chat skills of the framework repository,
+# and the warnings file of the merge checks, which quotes the text of each warning.
+GENERATED = ("framework/chat-skills/", ".agents/warnings.md")
 REPOSITORY_DOCS = ("README.md", "LICENSE", "INSTALL.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
                    "THIRD_PARTY_NOTICES.md", "docs/user-guide/*", "docs/administration/*", "docs/api/*")
 AGENT_FILES = ("docs/features/*/tasks/*.md", ".agents/runs/*/hand-back*.md", ".agents/runs/*/handoff*.md")

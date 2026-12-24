@@ -9,16 +9,45 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 3. `qa` and `security` write their cases and acceptance tests, before the code.
 4. The coordinator plans the tasks with the `docs-tasks` skill. The task author writes the acceptance test code with each task file, and commits them together. Each task passes the Ready check. Each new batch passes the design check before handoff. See the `docs-tasks` skill's `references/ready.md`.
 5. Before the first handoff of a feature or a batch, run the approval sweep. See "Approval sweep" below. Every question for the owner is asked before the build starts.
-6. For each Ready task: `developer` codes. No reviewer, QA, or security agent runs after the task. The coordinator checks the hand-back. At merge, reviews, QA, and security run only when the owner requests them. Asking to merge does not start them. See "Merge review stage" in `SKILL.md`.
+6. For each Ready task: `developer` codes. Hand off the tasks of a batch as one chain. See "Batches" below. No reviewer, QA, or security agent runs after the task. The coordinator checks the hand-back. At merge, reviews, QA, and security run only when the owner requests them. Asking to merge does not start them. See "Merge review stage" in `SKILL.md`.
     Before handoff, run the task checker with `--handoff-base <commit> --task <ID>` against the developer's exact base commit.
     Stop the handoff if a protected acceptance test is missing from that commit.
     Before you start two tasks at the same time, run `parallel_tasks.py docs/features` from the `docs-tasks` skill. Decide for each pair: run them at the same time, or one at a time. Tell the owner your choice in one line. The owner can change it.
     Never let two agents change the same file at the same time. Start at most 2 agents at the same time, unless the owner gives a different number.
     When a rate limit stops an agent, start it again alone, after the limit resets. Do not start more agents.
 7. At merge, when the owner requests it, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect. Write it with the `defects` skill, in the feature's DEFECTS file. Write a security defect in the place on the **Security defects:** line of `AGENTS.md`. Then write a one-line pointer in the DEFECTS file: the defect ID and where the details are. It goes back to the developer in the same way as a review finding.
-8. At Done, add the **Done record:** line to the task. It gives the date and the commit. It also gives the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
+8. At Done, merge the task branch into its feature branch. When each task of the feature is Done, merge the feature branch into the milestone branch. Do not ask the owner. "Milestone branches" in [git.md](git.md) gives the checks that must pass first.
+    Add the **Done record:** line to the task. It gives the date and the commit. It also gives the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
     A size flag is more than 400 changed lines of code in a task. When a feature has two size flags, record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
 9. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
+    After each Done task, check if the owner has something new to try. See "Try-outs for the owner" below.
+
+## Batches
+
+**Goal:** the coordinator and the developer work at the same time. A developer does not wait for the next task file.
+
+1. Write the task files of a batch together, with their acceptance tests and interface stubs. The `docs-tasks` skill limits a batch to 3 task files ahead of the code.
+2. The batch passes the Ready check, the design check, and the approval sweep before the first handoff.
+3. Hand off the tasks of a batch as one chain, in the order of the task map. Start the next task after the task before it merges into the feature branch. Do not stop between tasks to report.
+4. When a task fails, stop the chain. Split the task or raise its tier, as the `docs-tasks` skill's `references/tiers.md` says. Continue the chain when the task is Done.
+5. When the run limit stops a task, continue with the tasks of the chain that do not depend on it. The **Depends on:** lines tell you which tasks.
+6. While a chain runs, write the next task file each time a task of the chain is Done. The task author never changes a file that the chain changes. An author agent counts in the limit of 2 agents at the same time.
+7. A task can depend on a task that is not Done. Write its **Current state** from the task file of that task. Before its handoff, compare **Current state** with the merged code, and correct it.
+
+## Try-outs for the owner
+
+**Goal:** the owner tries each new result that a person can use by hand, and no other result.
+
+1. After each Done task, find out if a person can now use something new by hand. Examples: a screen, a command, a menu item, or a file that a person can open.
+2. When nothing new can be used by hand, do not tell the owner about the task. Tests that pass give the owner nothing to try.
+3. When something new can be used, write a try-out for the owner. One try-out can cover several tasks. Give:
+    - how to start the app, in one command or one step;
+    - 1 to 5 exact steps, with the values to type or select;
+    - the expected result of each step;
+    - what to report: the step number and what the owner saw.
+4. Write the try-out as a notice. See "Notices for the owner". Also show it in your next message to the owner.
+5. Do not stop the work to wait for the result of a try-out.
+6. When the owner reports a problem, write it as a defect with the `defects` skill.
 
 ## Mechanical fixes
 
@@ -31,7 +60,7 @@ A mechanical fix is a fix that a review names exactly: the file, the line, and t
 
 ## Run limit
 
-Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run. The run limit counts agent starts, not money or time. It is not the milestone size in `PROJECT.md`.
+Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run. The parts of a split task count as one developer run. The run limit counts agent starts, not money or time. It is not the milestone size in `PROJECT.md`.
 
 1. When a task passes its run limit, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
 2. When a round gives only Advisory or local findings, the work moves on. Do not start another round for them.
@@ -150,10 +179,11 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 3. Write each feature spec and each task map on a `t3` model. Write the task file of a `t0` to `t2` task on a `t2` model. Write the others on a `t3` model. Write each task to the lowest tier that it can fit. When the main session uses a lower model, tell the owner before you start.
 4. Use a `t2` model for the main session for other work.
 5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs and on each **Done** hand-back. Give `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
-    Answer each question in the task file. Give an escalated task to the next tier up. Do the same when its change fails the acceptance tests.
+    Answer each question in the task file. Give an escalated task to the next tier up.
+    When the change fails the acceptance tests, split the task first. Raise the tier only when a part fails.
     When a role agent fails a test, give it only the test name and the failure output of the run.
     Do not read the test to find a fix. Never give code, values, or hints that aim to pass the test.
-    The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims".
+    The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims" and "Split a failed task".
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.
 7. Write the task ID on the **Task:** line of each handoff. The usage log finds the task ID in the handoff.
 
@@ -186,7 +216,7 @@ The line gives the agent, its tier, the task ID, the tokens of each model, the s
 
 **Goal:** a new model proves itself on real work, with no separate evaluation runs.
 
-A model is on probation at its tier until it has 3 clean tasks in a row. A clean task has a **Done** result, no Blocking or Major finding, and no rejected question or claim. A failed task starts the count again, also after the model was trusted. The report calculates the status from the activity file:
+A model is on probation at its tier until it has 3 clean tasks in a row. A clean task has a **Done** result, no Blocking or Major finding, no rejected question or claim, and no split. A failed task starts the count again, also after the model was trusted. The report calculates the status from the activity file:
 
 ```sh
 python3 -I .agents/skills/team-workflow/scripts/usage_report.py --probation
@@ -208,7 +238,11 @@ The report finds the real model of each run in the session files. Thus it also f
 
 `agent-logs/notices.md` is the inbox of the owner. Git tracks it. Make it from [../assets/notices-template.md](../assets/notices-template.md) when you write the first notice.
 
-1. Write one line for each event, with the date. Events: a change in the `--probation` output, a question that you cannot answer, and a design choice for the owner.
+1. Write one line for each event, with the date. Events:
+    - a change in the `--probation` output;
+    - a question that you cannot answer;
+    - a design choice for the owner;
+    - a try-out.
     These are not notices: an Advisory finding, an idea not proved, a fixed Minor finding, and an author choice that follows the spec. They stay in their findings file or task file.
 2. Each line points to its source, such as a task file or a findings file. Do not copy the source into the notice.
 3. Before you plan or assign work in a session, show each open notice to the owner. Load the skills for the request first.
