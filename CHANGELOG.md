@@ -3,12 +3,13 @@
 ## [Unreleased]
 
 - Limit each mechanical Python test file to 15 minutes. Stop its process group on timeout. Target 5 minutes per file.
+- Limit each coding-agent run to 15 minutes. Stop a stalled repeating run and revise or split its task before retrying.
 - Add Apple interface design guidance and a native UI designer agent. Route UI skills by interface.
 - Describe each screen's layout in the UX document. Use platform-specific text and accessibility guidance.
 - Group feature documents in numbered milestone folders. Update the project, task, setup, and permission rules for the new paths.
 - Run tests on request and at each milestone end. Finish the milestone tests before work starts on the next milestone.
 - Tool output is now readable for a model. The hooks and `merge_checks.py` turn off color in the tools, and remove each color code from the output.
-- Each developer run in the other runtime now has a time limit. It is 20 minutes for `t0` to `t2`, and 40 minutes for `t3` and `t4`. A Claude Code run also gets `--max-turns 100`. A run that stops at a limit is a failed run. The `docs-tasks` tiers reference changed.
+- Each developer run has a 15-minute time limit at every tier. A Claude Code command in the other runtime also gets `--max-turns 100`. A run that stops at a limit is unsuccessful. The `docs-tasks` tiers reference changed.
 - A failure of each test at the same time is not a reason to split the task. A test run that stops at its time limit is the same. The cause is usually one crash or one hang. A new agent of the same tier gets the failure output. The `docs-tasks` tiers reference changed.
 - The code review now reports a required field that parsing code makes optional, with a default. The `code-review` general reference changed.
 - Scripts now apply the safe lint fixes, so that no agent spends tokens on them. Ruff, ESLint, and Stylelint have a "fix" command in `checks.json`. The stop gate applies it to the changed files before the lint check, and tells the agent which files changed. `merge_checks.py --fix` does the same before a merge, for runs without the hooks, such as codex. A push never applies fixes. The coordinator never fixes a lint problem by hand when a script can fix it. The hooks, `merge_checks.py`, and the Git reference changed.

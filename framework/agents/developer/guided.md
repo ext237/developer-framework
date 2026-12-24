@@ -10,3 +10,5 @@ Do these steps in this order. Take the time that the steps need.
 5. Run tests when the owner requests them. Fix each failure. Never change a test or its expected value to make it pass.
 6. Run the checkers in "Hand back".
 7. Before you hand back **Escalated**, try the work. Give evidence for the claim.
+
+If you are stuck repeating the same answer or file content without progress, stop and hand back the obstacle and the work completed. Do not claim success without evidence. The coordinator can revise or split the task.

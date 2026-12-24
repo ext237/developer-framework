@@ -175,13 +175,17 @@ The `runner` of each tier in `models.json` names the runtime that codes the task
 The runner applies to developer work only. Reviews, QA, and security work stay with the role agents of the coordinator's runtime.
 Exception: the `security-validator` runs in the other runtime from the `security` agent. The `security-review` skill's `references/validation.md` has the rule.
 
+Each coding-agent run has a 15-minute limit, at every tier and in either runtime. The coordinator monitors the elapsed time and stops the run at the limit. When the runtime does not support cancellation, stop dispatching dependent work and report the block. This limit is separate from the limit for each mechanical Python test file.
+
+Stop a coding run early when it is stuck repeating the same answer or file content without progress. Repeated output alone is not proof of a stall. Preserve the session and work, record the reason, and revise or split the task before another run. A timeout or stalled run is unsuccessful; do not claim the task is Done. Follow the run and tier limits when you retry. Do not run tests unless the owner requests them or a milestone test is due.
+
 1. When the runner is the coordinator's runtime, give the task to the developer agent of the tier, such as `developer-t1`.
 2. When the runner is the other runtime, run the command for that runtime from `runners` in `models.json`.
     - Run the command in the task's own worktree.
     - Replace `{model}` with the model of the tier for that runtime. Replace `{agent}` with the developer agent of the tier.
     - For Codex, when the tier sets `codex_effort`, add `-c model_reasoning_effort="<effort>"`.
-    - Start the command with a time limit: 20 minutes for `t0` to `t2`, and 40 minutes for `t3` and `t4`. Example: `perl -e 'alarm shift; exec @ARGV' 1200 codex exec ...`. For Claude Code, also add `--max-turns 100`.
-    - A run that stops at a limit is a failed run. Read the session file for a loop. Then follow "Split a failed task".
+    - Start the command with a 15-minute time limit. Example: `perl -e 'alarm shift; exec @ARGV' 900 codex exec ...`. For Claude Code, also add `--max-turns 100`.
+    - When a run stops at a limit, preserve its session and work. Revise or split the task before a retry as described above. A coding-run timeout is not a test timeout.
     - Give the handoff text to the command. Start the handoff with this line: "Follow the developer instructions in `.codex/agents/<agent>.toml`." Codex cannot start a named agent from the command line.
     - When the task changes interface code and the project has `docs/project/patterns.md`, add this line to the handoff: "Read `docs/project/patterns.md` before you change interface code."
 3. The Claude Code hooks do not run for a Codex run. The hooks do not apply the developer limits. The guard does not make Codex read the pattern register first.

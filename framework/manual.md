@@ -67,6 +67,10 @@ PRE-PUSH PASS: each check passed, in 3.2 seconds.
 
 Review the warnings before a release. Fix the cause or accept it, then delete the line. A warning comes back only when a later check finds it again.
 
+## Coding-agent time limits
+
+Each coding-agent run has a 15-minute limit, regardless of tier or runtime. The coordinator monitors the run and stops it at the limit, or sooner if it is stuck repeating without progress. The coordinator preserves the work and revises or splits the task before retrying. If the runtime cannot stop the agent, the coordinator reports the block. This is an instruction for the coordinator; it is not an automatic limit for every runtime.
+
 ## Python test time limits
 
 Each mechanical Python test file has a 5-minute target and a 15-minute maximum. The limit applies to each file, not to the full test suite or other test types. The runner reports a timeout as a failure. The owner can set a shorter limit with `--python-test-timeout`, in seconds.
