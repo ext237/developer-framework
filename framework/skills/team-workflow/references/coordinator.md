@@ -65,6 +65,9 @@ A mechanical fix is a fix that a review names exactly: the file, the line, and t
 
 Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run. The parts of a split task count as one developer run. The run limit counts agent starts, not money or time. It is not the milestone size in `PROJECT.md`.
 
+For a mechanical Python test, aim for 5 minutes or less. Set a time limit for each test run, at most 15 minutes. The orchestrator stops a timed-out run and its own child processes. Report a timeout as a failure. Do not stop unrelated processes. If cleanup cannot be verified, report that gap.
+When a test hangs, preserve its output. The coordinator can assign a focused temporary diagnostic test with extra logging. Keep secrets and personal data out of logs. Run the diagnostic test only when the owner requests a test run. Remove the temporary files when they are no longer needed.
+
 1. When a task passes its run limit, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
 2. When a round gives only Advisory or local findings, the work moves on. Do not start another round for them.
 

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Limit each test run to 15 minutes. Stop its process group on timeout. Target 5 minutes for a mechanical Python test.
 - Add Apple interface design guidance and a native UI designer agent. Route UI skills by interface.
 - Describe each screen's layout in the UX document. Use platform-specific text and accessibility guidance.
 - Group feature documents in numbered milestone folders. Update the project, task, setup, and permission rules for the new paths.

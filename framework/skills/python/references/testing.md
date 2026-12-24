@@ -13,3 +13,7 @@
 11. Measure coverage with `pytest --cov` when the project sets a coverage goal. Coverage does not prove correctness.
 12. Run the formatter, the linter, the type checker, and the structure checker with the tests.
 13. Record the commands, exit codes, test counts, Python version, and tested commit.
+14. A mechanical Python test has a target of 5 minutes or less. Stop a test at 15 minutes, or an earlier configured limit.
+15. Clean up processes and background loops in teardown, also after a failure or timeout. Stop only work that the test started.
+16. When a test hangs, capture safe diagnostic output. If needed, create a temporary, focused diagnostic test with additional logging. Keep secrets and personal data out of logs.
+17. Run a diagnostic test only when the owner requests a test run. Remove temporary diagnostic code and logs after they are no longer needed.
