@@ -9,6 +9,8 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 3. `qa` and `security` write their cases and acceptance tests, before the code.
 4. The coordinator plans the tasks with the `docs-tasks` skill. The task author writes the acceptance test code with each task file, and commits them together. Each task passes the Ready check. Each new batch passes the design check before handoff. See the `docs-tasks` skill's `references/ready.md`.
 5. Before the first handoff of a feature or a batch, run the approval sweep. See "Approval sweep" below. Every question for the owner is asked before the build starts.
+    Start a feature only after its prerequisite features are Done and available on its branch. Follow the project feature map. Complete milestone tests before starting a later milestone.
+    Plan each required screen and its behavior in the task map. Name the owner and dependencies of a shared screen.
 6. For each Ready task: `developer` codes. Hand off the tasks of a batch as one chain. See "Batches" below. No reviewer, QA, or security agent runs after the task. The coordinator checks the hand-back. At merge, reviews, QA, and security run only when the owner requests them. Asking to merge does not start them. See "Merge review stage" in `SKILL.md`.
     Before handoff, run the task checker with `--handoff-base <commit> --task <ID>` against the developer's exact base commit.
     Stop the handoff if a protected acceptance test is missing from that commit.
@@ -17,7 +19,8 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
     When a rate limit stops an agent, start it again alone, after the limit resets. Do not start more agents.
 7. At merge, when the owner requests it, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect. Write it with the `defects` skill, in the feature's DEFECTS file. Write a security defect in the place on the **Security defects:** line of `AGENTS.md`. Then write a one-line pointer in the DEFECTS file: the defect ID and where the details are. It goes back to the developer in the same way as a review finding.
 8. At Done, merge the task branch into its feature branch. When each task of the feature is Done, merge the feature branch into the milestone branch. Do not ask the owner. "Milestone branches" in [git.md](git.md) gives the checks that must pass first.
-    Add the **Done record:** line to the task. It gives the date and the commit. It also gives the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
+    Set the task status to Done and add its **Done record:** line. Give the date, commit, line counts, and hand-back. Sync the map before the next handoff. Then freeze the task file.
+    Record work that also completes other tasks. Update their remaining work or status. The `docs-tasks` skill's `references/plan.md` gives the rules.
     A size flag is more than 400 changed lines of code in a task. When a feature has two size flags, record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
 9. At the end of the milestone, the coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
     After each Done task, check if the owner has something new to try. See "Try-outs for the owner" below.
