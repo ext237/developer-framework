@@ -17,11 +17,13 @@ Keep names that protocol requirements, overrides, Objective-C selectors, or publ
 2. Omit words that repeat the type: `remove(_ order:)`, not `removeOrder(_ order:)`.
 3. Name a function with side effects as a verb: `sort()`. Name a function that returns a new value with `-ed` or `-ing`: `sorted()`.
 4. Omit an argument label only when the call reads better without it.
+5. Follow the project's configured identifier-length rule and its exceptions. For example, when the minimum is 3 characters, do not invent shorter names.
 
 ## Formatting
 
 1. Use 4 spaces, unless the Xcode project records another width.
 2. Keep line length, wrapping, and trailing commas in one swift-format file. Start from [../assets/swift-format-template.json](../assets/swift-format-template.json).
+    Read the project's SwiftLint configuration before writing Swift. Follow its force-unwrap and naming rules.
 3. Run `swift format --in-place --recursive Sources Tests`. Do not format by hand.
     In a sandbox, format files in the writable project checkout.
     If formatting is blocked, continue the source edits and report the formatter as NOT RUN.
