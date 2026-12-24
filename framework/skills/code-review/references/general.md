@@ -33,6 +33,7 @@ Report the results of these tools. Do not look for the same problems by hand.
 - Each class, module, and file has one job. A file that collected a second job is a finding, whatever its length.
 - A fix changes the cause, not only the symptom. Use the `defects` skill.
 - A fix adds a guard only when the contract allows the case. Guards: a null check, a default value, an empty `catch`, a retry, or an early return. Report each other guard as a symptom patch.
+- A required field stays required in parsing and validation code. A required field that the code makes optional, with a default, hides a missing value. Report it, also when each test passes.
 
 ## Tests
 

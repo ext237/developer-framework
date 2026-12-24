@@ -108,6 +108,10 @@ class AnswersTest(unittest.TestCase):
         self.assertNotIn(".claude/", block)
         self.assertEqual(INSTALL.gitattributes_block(good_answers(framework_in_git=False)), "")
 
+    def test_warnings_file_is_ignored_also_when_git_tracks_the_framework(self) -> None:
+        self.assertIn(INSTALL.WARNINGS_FILE, INSTALL.gitignore_block(good_answers(framework_in_git=True)).splitlines())
+        self.assertIn(".agents/", INSTALL.gitignore_block(good_answers(framework_in_git=False)).splitlines())
+
     def test_own_claude_file_stays_in_git(self) -> None:
         answers = good_answers(framework_in_git=False)
         self.assertIn("CLAUDE.md", INSTALL.gitignore_block(answers).splitlines())

@@ -49,10 +49,15 @@ When `docs/README.md` does not exist, start the documentation workflow before fe
 3. The coordinator splits the work into tasks. Before the build starts, the coordinator runs the approval sweep with you. It lists the Draft documents to approve. It also lists dependencies and tools to review, approvals that need a date, and open questions. Answer them in one session. Then a long run, such as an overnight run, does not stop to ask. A new question goes in `agent-logs/notices.md`.
 4. For each task, `developer` writes the code. The coordinator checks the hand-back and the test results. No review, QA, or security agent runs after a task.
     Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. When a task passes it, the coordinator asks you: "Continue, simplify, or defer?"
+    When a change fails its tests, the coordinator splits the task into 2 or 3 smaller parts at the same tier. It does not ask you first. The parts count as one run.
+    The coordinator does not ask you to review each task. When you can use something new by hand, such as a screen or a command, you get a try-out. It gives the exact steps and the expected result of each step. Tell the coordinator the step number and what you saw. The work continues while you try it.
 5. When you ask to merge, the coordinator asks which reviews to run: the code review, QA, and security review. Asking to merge does not start a review. The coordinator runs only the reviews that you request. The reviewers review at the same time, and the coordinator puts their findings in one list. The developer fixes them in one pass. The coordinator applies a mechanical fix itself, such as a rename that the review names exactly. Then `qa` and `security` test the code. `performance` runs when the developer wrote "Measure" for the performance impact, or when the owner asks.
 6. The coordinator checks the definition of done, and reports to you.
-7. You merge. An agent never merges its own change.
+7. Each milestone has its own branch, such as `milestone-1`. The coordinator merges each task and each feature into it when the checks pass, and does not ask you. Only a merge into `main` needs you.
+    Before a milestone merges into `main`, the coordinator reminds you of what it needs. It needs the full tests, the code review, QA, and the security review of each feature. It also needs your try-outs. You approve the test run and the merge.
+    A bug fix does not use milestone branches. You decide its branch, its reviews, and its merge.
     When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
+    A check can pass with warnings. The checks add each new warning to `.agents/warnings.md`, and the last lines give the count. Review the warnings before a release. Fix the cause or accept it, then delete the line.
 
 ## What you approve
 

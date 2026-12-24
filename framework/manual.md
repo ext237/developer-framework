@@ -52,6 +52,21 @@ PRE-PUSH BLOCKED: 1 check(s) failed: Documents.
 Fix each failure. Then push again.
 ```
 
+A check can pass and still give lines that need your review:
+
+- a warning, such as a vague word in a document
+- a CHECK result for the reviewer, such as CR10, a deleted test
+- a checker that did not run
+
+The pre-push hook adds each new line to `.agents/warnings.md`, with the date. Git does not track the file. The last lines give the count:
+
+```text
+PRE-PUSH PASS: each check passed, in 3.2 seconds.
+4 warning(s) wait for the owner's review in .agents/warnings.md.
+```
+
+Review the warnings before a release. Fix the cause or accept it, then delete the line. A warning comes back only when a later check finds it again.
+
 ## The scripts
 
 A script does a check that does not need an AI model, so it costs no tokens. A project has only the scripts of the skills that it selected.
@@ -166,7 +181,7 @@ The writing check reads your Markdown files before each push. It uses the `asd-s
 | Text in double quotes | Not counted. Quoted text is exact text, such as a message or a label, and you cannot change it |
 | Code, in backquotes or in a code block | Not read |
 | Indented text under a list item | Read as prose |
-| Vague words, such as "should" or "as needed" | A warning. A warning does not stop the push |
+| Vague words, such as "should" or "as needed" | A warning. A warning does not stop the push. The pre-push hook adds it to `.agents/warnings.md` |
 
 To fix a long sentence, split it into two sentences. The check cannot judge meaning or grammar. A reviewer checks those.
 

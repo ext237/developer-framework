@@ -10,6 +10,9 @@ Usage: merge_checks.py [--base REF] [--pre-push] [--root DIR]
 --base REF   Check the commits after REF. Default: the merge base with origin/HEAD, else main.
 --pre-push   Git runs the script from the pre-push hook. The script reads the pushed refs on
              standard input, and checks the commits that the push sends.
+--fix        Before the checks, apply the safe lint fixes ("fix" in .claude/hooks/checks.json) to the
+             changed files. The coordinator uses it before a merge, so that no agent fixes what a
+             script can fix. Then commit the fixed files. A push never uses it.
 
 The script runs each check that applies to the project and to the changed files:
 - the secret scan with Gitleaks, on each change;
@@ -26,6 +29,11 @@ cannot run is not a pass. The script stops, and names each missing tool and its 
 When a check fails with "command not found", "No module named", or "Cannot find module", the script reports
 a missing tool, not a failed check: the test header does not name that tool.
 To push without the checks, use "git push --no-verify", and say why in the pull request.
+
+A check can pass and still give lines that need the owner's review: a WARN line, a CHECK result for the reviewer,
+or a checker that did NOT RUN. The script adds each new line to .agents/warnings.md, with the date. Git does not
+track the file. The summary gives the number of lines in the file. The owner reviews them, and deletes each
+reviewed line.
 
 Uses only the Python standard library. Run with Python 3.10 or later.
 Exit codes: 0 = each check passed, 1 = a check failed, 2 = the script cannot run, 3 = a tool is missing,
@@ -46,6 +54,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from datetime import date
 
 SKILLS = Path(__file__).resolve().parents[2]
 ZERO = "0" * 40
@@ -60,17 +69,31 @@ SKIP_FOLDERS = (".agents/", ".claude/", ".codex/", "node_modules/", "vendor/", "
 NOT_FOUND = [re.compile(pattern) for pattern in (r"([\w.@/+-]+): command not found", r"command not found: ([\w.@/+-]+)",
              r"No module named '([^']+)'", r"Cannot find module '([^']+)'",
              r"'([^']+)' is not recognized as an internal or external command")]
+WARNINGS_FILE = ".agents/warnings.md"
+WARNINGS_HEADER = """# Warnings for review
+
+The pre-push checks passed with these warnings. Review each line. Fix the cause, or accept it.
+Then delete the line. The checks add each new warning, with the date that they found it.
+Git does not track this file.
+
+"""
+# The lines that need the owner's review: a warning, a CHECK result for the reviewer, or a checker that did not run.
+WARNING_LINE = re.compile(r"^\s*(?:WARN |CHECK [A-Z]{2}\d+ |NOT RUN: )")
+LINE_NUMBER = re.compile(r":\d+(?=[:\s])")
+TERMINAL_CODE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07")
 
 
 # Run a command in the project. Return the exit code, or None when the program is missing, and the output.
+# The tools get no color, and the output loses each color code, so that a model can read the error lines.
 def run(cmd: list[str], root: Path, timeout: int = TIME_LIMIT) -> tuple[int | None, str]:
+    env = {**os.environ, "NO_COLOR": "1", "FORCE_COLOR": "0"}
     try:
-        result = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=timeout, check=False)
+        result = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=timeout, check=False, env=env)
     except FileNotFoundError:
         return None, ""
     except subprocess.TimeoutExpired:
         return 1, f"stopped at the {timeout}-second limit"
-    return result.returncode, result.stdout + result.stderr
+    return result.returncode, TERMINAL_CODE.sub("", result.stdout + result.stderr)
 
 
 def git(args: list[str], root: Path) -> str:
@@ -110,9 +133,10 @@ def other_branches(root: Path, pushed: list[str]) -> list[str]:
     return others
 
 
+# The warnings file is never checked, also when Git tracks it by mistake: it quotes the text of each warning.
 def changed_files(root: Path, base: str) -> list[str]:
     output = git(["diff", "--name-only", "--diff-filter=ACMR", f"{base}...HEAD"], root)
-    return [line for line in output.splitlines() if line]
+    return [line for line in output.splitlines() if line and line != WARNINGS_FILE]
 
 
 def has_skill(name: str) -> bool:
@@ -156,12 +180,15 @@ def matches(path: str, patterns: list[str]) -> bool:
 
 
 # The lint checks of the Claude Code hooks, on the changed files. A missing config file means the check does not apply.
-def hook_checks(root: Path, files: list[str]) -> list[tuple[str, list[str] | str]]:
+# The key "fix" returns the safe fix commands of the checks that have one, in place of the check commands.
+def hook_checks(root: Path, files: list[str], key: str = "command") -> list[tuple[str, list[str] | str]]:
     path = root / HOOK_RULES
     if not path.is_file():
         return []
     items: list[tuple[str, list[str] | str]] = []
     for check in json.loads(path.read_text(encoding="utf-8")).get("checks", []):
+        if key not in check:
+            continue
         skills = check["skill"] if isinstance(check["skill"], list) else [check["skill"]]
         selected = [file for file in files if matches(file, check["files"])]
         if not selected or not any(has_skill(name) for name in skills):
@@ -177,7 +204,7 @@ def hook_checks(root: Path, files: list[str]) -> list[tuple[str, list[str] | str
             items.append((check["name"], next(c for c in unmet[0] if is_program(c))))
             continue
         command: list[str] = []
-        for part in check["command"]:
+        for part in check[key]:
             command += selected if part == "{files}" else [sys.executable if part == "{python}" else part]
         items.append((check["name"], command))
     return items
@@ -265,14 +292,55 @@ def plan(root: Path, base: str, files: list[str], scan: Path) -> list[tuple[str,
     return items
 
 
+# Add each new warning to the warnings file. Return the number of warnings in the file.
+def record_warnings(root: Path, found: list[str]) -> int:
+    """A warning is new when the file has no line with the same text. Line numbers are not compared,
+    because they change when a file above the warning changes."""
+    path = root / WARNINGS_FILE
+    text = path.read_text(encoding="utf-8") if path.is_file() else WARNINGS_HEADER
+    entries = [line for line in text.splitlines() if line.startswith("- ")]
+    known = {LINE_NUMBER.sub("", line.split(" ", 2)[-1]) for line in entries}
+    added = []
+    for warning in found:
+        if LINE_NUMBER.sub("", warning) not in known:
+            known.add(LINE_NUMBER.sub("", warning))
+            added.append(f"- {date.today().isoformat()} {warning}")
+    if added:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text.rstrip("\n") + "\n" + ("\n" if not entries else "") + "\n".join(added) + "\n", encoding="utf-8")
+    return len(entries) + len(added)
+
+
+# Apply the safe lint fixes of the hook checks to the changed files. Print each fixed file. Return the fixed files.
+def apply_fixes(root: Path, files: list[str]) -> list[str]:
+    """A fix with a missing tool does not run. The check after it reports the missing tool."""
+    before = {file: (root / file).read_bytes() for file in files if (root / file).is_file()}
+    for name, action in hook_checks(root, files, "fix"):
+        if isinstance(action, list):
+            run(action, root)  # The exit code does not matter. The check reports each problem that is left.
+    fixed = [file for file, content in before.items() if (root / file).is_file() and (root / file).read_bytes() != content]
+    for file in fixed:
+        print(f"FIXED  {file}")
+    return fixed
+
+
+# Return the warning lines of one check, with the check name in front of each line.
+def warnings_in(name: str, output: str) -> list[str]:
+    return [f"{name}: {line.strip()}" for line in output.splitlines() if WARNING_LINE.match(line)]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--base")
     parser.add_argument("--pre-push", action="store_true")
+    parser.add_argument("--fix", action="store_true")
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args()
     root = args.root.resolve()
     label = "PRE-PUSH" if args.pre_push else "MERGE CHECKS"
+    if args.fix and args.pre_push:
+        print(f"{label} BLOCKED: --fix does not run in a push. A push never changes the code that it sends.", file=sys.stderr)
+        return 2
     if not shutil.which("git") or not git(["rev-parse", "--git-dir"], root):
         print(f"{label} BLOCKED: git is missing, or {root} is not a Git repository.", file=sys.stderr)
         return 2
@@ -290,6 +358,7 @@ def main() -> int:
         print(f"{label}: the push only deletes branches. Nothing to check.")
         return 0
     files = changed_files(root, base)
+    fixed = apply_fixes(root, files) if args.fix else []
 
     # Find each tool first. When one is missing, run no check: the run would only fail.
     line = "=" * 72
@@ -310,11 +379,12 @@ def main() -> int:
             return 3
 
         # Run each check. Show one line for each check.
-        failed, start = [], time.monotonic()
+        failed, warnings, start = [], [], time.monotonic()
         for name, action in checks:
             began = time.monotonic()
             code, output = run(action, root)
             seconds = time.monotonic() - began
+            warnings += warnings_in(name, output)
             # A tool that no header names: the check could not run. Stop, and run no more checks.
             found = [match.group(1) for pattern in NOT_FOUND for match in pattern.finditer(output)]
             if code is None or (code != 0 and found):
@@ -336,13 +406,24 @@ def main() -> int:
 
     # End with one summary that a person sees without reading the lines above.
     seconds = time.monotonic() - start
+    # A warnings file that cannot be written does not change the result of the checks.
+    try:
+        count = record_warnings(root, warnings)
+        review = f"{count} warning(s) wait for the owner's review in {WARNINGS_FILE}." if count else ""
+    except OSError as error:
+        review = f"The checks cannot write {WARNINGS_FILE}: {error}. {len(warnings)} warning(s) are not recorded."
+    if fixed:
+        review = f"{len(fixed)} file(s) have lint fixes that are not committed. Commit them. {review}".strip()
     if not failed:
-        print(f"{line}\n{label} PASS: each check passed, in {seconds:.1f} seconds.\n{line}")
+        print(f"{line}\n{label} PASS: each check passed, in {seconds:.1f} seconds.")
+        print(f"{review}\n{line}" if review else line)
         return 0
     print(line)
     print(f"{label} BLOCKED: {len(failed)} check(s) failed: {', '.join(failed)}.")
     print("Fix each failure. Then push again.")
     print("To push without the checks: git push --no-verify. Say why in the pull request.")
+    if review:
+        print(review)
     print(line)
     return 1
 

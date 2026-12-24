@@ -85,6 +85,7 @@ GUIDE, MANUAL, INVENTORY = DOCS_FOLDER + "working-with-agents.md", DOCS_FOLDER +
 CLAUDE_FILE, CLAUDE_IMPORT = "CLAUDE.md", "@AGENTS.md"
 PATTERNS_FILE = "docs/project/patterns.md"
 HOOK_FOLDER, HOOK_STATE, SETTINGS_MERGE = ".claude/hooks/", ".claude/hooks/state/", ".agents/claude-settings-framework.json"
+WARNINGS_FILE = ".agents/warnings.md"  # The warnings of the pre-push checks, for the owner's review. Git never tracks it.
 BLOCK_START, BLOCK_END = "# developer-framework start", "# developer-framework end"
 IGNORED = ("__pycache__", ".DS_Store")
 
@@ -324,7 +325,7 @@ def framework_paths(answers: dict) -> list[str]:
 # Return the .gitignore block for the answers.
 def gitignore_block(answers: dict, own_claude_file: bool = False) -> str:
     """Ignores the framework files when Git does not track them, the document groups that Git does not track,
-    the SEC documents when Git does not track them, and the test run records unless kept.
+    the SEC documents when Git does not track them, the test run records unless kept, and the warnings file.
     own_claude_file: the project has its own CLAUDE.md. Git must still track that file."""
     lines = [BLOCK_START]
     if not answers.get("framework_in_git", False):
@@ -332,6 +333,7 @@ def gitignore_block(answers: dict, own_claude_file: bool = False) -> str:
         lines += paths + ([settings_path(answers)] if uses_hooks(answers) else [])
     else:
         lines += [] if answers.get("keep_test_runs") else [".agents/runs/"]
+        lines += [WARNINGS_FILE]
         lines += [HOOK_STATE] if uses_hooks(answers) else []
     tracks = answers.get("git_tracks", {})
     lines += [path for group, path in DOC_GROUPS.items() if not tracks.get(group, group not in UNTRACKED_DOC_GROUPS)]
