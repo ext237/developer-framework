@@ -35,9 +35,9 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Does the project have an Ecwid store, or code that changes or reads one? This selects the `ecwid` skill. | `features`: `ecwid` | Default: no |
 | Do the agents maintain live sites on a host: updates, backups, deploys, or health checks over SSH? This selects the `site-operations` skill. | `features`: `site-operations` | Default: no |
 | Which browsers must the web pages support? Give a Baseline target, such as Baseline Widely available or Baseline 2024, or a browser list. Setup writes the answer into the **Browser support** line of `AGENTS.md`. | `browser_support` | Ask only when the interfaces include web pages. Default: `Baseline Widely available` |
-| Ask only when the project has interface code: run the generic UI detector before merges? The detector finds generic patterns and some accessibility problems in the code. It needs an npm package that the owner approves first. | `ui_detector` | `ask`. Values: `ask` (the agent asks before each merge), `always`, `never` |
+| Ask only for web interface code: run the generic UI detector before merges? The detector needs an npm package that the owner approves first. | `ui_detector` | `ask`. Values: `ask`, `always`, `never` |
 | Does the project need charts, tree data, incident records, or project documents? | `features` | `["project-docs"]` |
-| Which chart level do the charts need? Use the table in the `ui-charts` skill. | `chart_level` | Ask only when the features include charts. Values: `svg`, `chartjs`, `d3` |
+| Which web chart level is needed? Use the table in the `ui-charts` skill. | `chart_level` | Ask only for web charts. Values: `svg`, `chartjs`, `d3` |
 | Do you want a skill that the answers do not select? | `extra_skills` | `[]` |
 | Do you want to leave out a selected skill? | `exclude_skills` | `[]` |
 

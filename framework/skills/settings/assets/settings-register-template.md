@@ -45,7 +45,7 @@ Do not put a secret value in this file.
 | Takes effect | At once |
 | Storage | `user_meta.theme`; local storage `theme` for the device value |
 | Security | None |
-| Links | JAMES-002-R05, the `ui-design` skill theme switch |
+| Links | JAMES-002-R05, the project's appearance pattern |
 
 ## APP_URL
 

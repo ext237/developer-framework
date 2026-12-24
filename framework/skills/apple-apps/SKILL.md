@@ -11,7 +11,7 @@ metadata:
 
 # Apple apps
 
-Use this skill with the `swift` skill for code and the `swiftui` skill for SwiftUI views. Use the `ui-design` skill for layout and the `cli` and `shell` skills for installed command-line helpers.
+Use this skill with `swift` for code, `swiftui` for SwiftUI views, and `apple-ui-design` for native layout and feedback. Use `cli` and `shell` for command-line helpers.
 
 ## Always apply
 

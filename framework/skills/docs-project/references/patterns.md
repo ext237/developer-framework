@@ -2,7 +2,7 @@
 
 **Goal:** one app has one design. Each need has one choice, and each interface behavior that repeats has one implementation. Each agent and each session builds it the same way.
 
-The register is `docs/project/patterns.md`. It is the one source of truth for the design of the project. Setup makes it for a web project. When it does not exist, make it from [../assets/patterns-template.md](../assets/patterns-template.md).
+The register is `docs/project/patterns.md`. It is the one source of truth for the design of the project. Setup chooses the template for the interface. For Apple or mixed interfaces, use [../assets/platform-patterns-template.md](../assets/platform-patterns-template.md). For web only, use [../assets/patterns-template.md](../assets/patterns-template.md).
 
 ## What controls the design
 
@@ -24,7 +24,7 @@ The **Design choices** table has one row for each need. The framework does not a
 3. When the code uses two or more choices for one need, set the row to **Conflict**. List each choice and its files. Use the choice that more screens use, until the owner decides.
 4. When the code has no choice, use the Default. Do not ask the owner, and do not change the status.
 5. When no row exists, add a row. Take the choice from the template or from the UI skill, set the status **Provisional**, and then build it.
-6. When the project has a design system or a component library, write its name in **Component library**. Use its components. Use the references of the `ui-components` skill only for the accessibility rules and tests.
+6. When the project has a design system or component library, record its name and use its components. Use the UI skill for the target platform.
 7. Do not copy token values into the table. Name the token or the tokens file.
 8. In **Source**, write where the choice comes from. Use `Framework`, `Code`, `Owner` with the date, or the ID of a decision record.
 
@@ -43,7 +43,7 @@ A project rule that is not an interface design choice goes in `docs/project/char
 Add an entry for each behavior that more than one screen uses:
 
 - The feedback for a user action. Examples: the result of a save, a busy state, or a copy to the clipboard.
-- Notifications: toasts, notice boxes, banners, and dialogs. The `ui-notifications` skill gives the types.
+- Feedback and notifications. Use `apple-ui-design` for Apple, `ui-notifications` for web, and `cli` for commands.
 - A confirmation before a delete, or before an action that cannot be undone.
 - Empty, loading, and error states.
 - How a form shows errors, help, and rules while the user types.
@@ -58,7 +58,7 @@ A behavior on one screen only goes in the feature's UX document. The `docs-featu
 3. When no entry exists, search the code for an implementation. Search for these words: `toast`, `notify`, `alert`, `dialog`, `banner`, `aria-live`, `role="alert"`, `role="status"`, and the names of the project's components.
 4. When the code has one implementation, add an entry with the status **Found**. Write what the code does, not what it must do. Then use it.
 5. When the code has two or more implementations, add one entry with the status **Conflict**. List each implementation and its files. Use the implementation that more screens use, until the owner decides. Do not add an implementation.
-6. When the code has no implementation, choose the behavior. Use the related entries, the decision records, the UX document, and the skill for the behavior, such as `ui-notifications`. Add an entry with the status **Provisional**. Write the need, the choice, the reason, and the entries that the choice is **Based on**.
+6. When the code has no implementation, choose the behavior. Use the related entries, decisions, UX document, and the target platform's skill. Add a **Provisional** entry with the need, choice, reason, and sources.
 
 ## Build each pattern behind one call
 
@@ -84,7 +84,7 @@ You can build on a Provisional entry before the owner accepts it. This is differ
 | Behavior | Success: a toast with the text "[name] saved". It closes after 6 seconds. A polite live region announces it. |
 | Failure | A notice box above the form, with the text "Record not saved: [reason]" and the next step. It stays until the user fixes the problem. Never a toast only. |
 | Feedback before the result | `notify.saving(button)` shows the busy state of the Save button at once. The form cannot send a second time. |
-| Based on | Position of a toast. The `ui-notifications` skill: a notice box for an error that stops the work. |
+| Based on | The target platform's feedback guidance and the project's approved UX. |
 | Do not | Use `alert()`, add toast markup in a screen, or add a second toast library. |
 | Exceptions | None. |
 | Review | 1. Save a record. The toast shows, and a screen reader announces it. 2. Stop the network, then save. The notice box shows the reason, and the form keeps the data. |

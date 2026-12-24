@@ -71,6 +71,21 @@ class BuildAgentsTests(unittest.TestCase):
             self.assertIn("Use each skill that the work needs.", codex["developer_instructions"])
             self.assertIn("Use each skill that the work needs.", reviewer)
 
+    def test_apple_designer_is_built_only_for_apple_projects(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            result = run(root, "--project-skills", "swift,swiftui,apple-ui-design", "--write")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            claude = root / ".claude" / "agents" / "apple-ui-designer.md"
+            codex = root / ".codex" / "agents" / "apple-ui-designer.toml"
+            self.assertTrue(claude.is_file())
+            self.assertIn("  - apple-ui-design", claude.read_text(encoding="utf-8"))
+            self.assertIn("apple-ui-design", tomllib.loads(codex.read_text(encoding="utf-8"))["developer_instructions"])
+            result = run(root, "--project-skills", "python", "--write")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse(claude.exists())
+            self.assertFalse(codex.exists())
+
     def test_models_file_sets_the_model_and_the_tier_copies(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             result = run(Path(folder), "--write")
@@ -98,7 +113,8 @@ class BuildAgentsTests(unittest.TestCase):
             for name in ("developer", "developer-t1", "reviewer"):
                 text = (agents / f"{name}.md").read_text(encoding="utf-8")
                 self.assertIn("Use each skill that the work needs.", text, name)
-                self.assertIn("`ui-notifications` skill", text, name)
+                self.assertIn("apple-ui-design", text, name)
+                self.assertIn("ui-notifications", text, name)
 
     def test_only_weak_tiers_get_the_guided_steps(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

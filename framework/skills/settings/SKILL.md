@@ -1,6 +1,6 @@
 ---
 name: settings
-description: Settings and configuration - the settings register in docs/project/settings.md, setting scopes, defaults, who can change a setting, where users find it in the interface, deployment configuration, environment variables, and secrets. Use when adding, changing, removing, or reviewing a setting, an option, a preference, or a configuration value. The Settings page layout is in the ui-navigation skill.
+description: Settings and configuration - the settings register in docs/project/settings.md, setting scopes, defaults, interface locations, deployment configuration, environment variables, and secrets. Use when adding, changing, removing, or reviewing a setting.
 license: MIT
 metadata:
   author: "Joe Lippeatt"
@@ -34,7 +34,7 @@ For a setting with no interface, write where an operator sets it: `Environment v
 3. Give each setting a scope: deployment, site, account, user, or device. Add only the scopes that the product needs.
 4. A lower scope cannot weaken a higher-scope rule. A user cannot turn off a security policy that an administrator set.
 5. Give each setting a safe default. When a value is not valid, reject it. Do not use a less safe value in its place.
-6. Check the permission for each read and each write on the server. A hidden control is not a permission check.
+6. Enforce permissions at the application's trust boundary for each read and write. A hidden control is not a permission check.
 7. Never put a secret value in the register, a sample file, a log, or a settings response.
 8. When a setting changes, update the register, the user or administration guide, and `INSTALL.md` in the same change.
 
@@ -44,5 +44,5 @@ For a setting with no interface, write where an operator sets it: `Environment v
 | --- | --- |
 | Writing or reviewing a register entry, scopes, precedence | [references/register.md](references/register.md) |
 | Environment variables, configuration files, secrets, startup checks | [references/deployment.md](references/deployment.md) |
-| The Settings page: where to put it, tabs or sections, controls, saving | The `ui-navigation` skill's `references/settings-page.md` |
+| Settings interface and controls | Apple: `apple-ui-design`. Web: `ui-navigation` `references/settings-page.md`. CLI: `cli`. |
 | Testing and reviewing settings | [references/review.md](references/review.md) |

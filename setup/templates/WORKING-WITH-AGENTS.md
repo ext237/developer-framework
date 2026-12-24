@@ -10,7 +10,7 @@ This guide is for the people who work on this project. The agents read `AGENTS.m
 | `CLAUDE.md` | For Claude Code: the one line `@AGENTS.md`. Claude Code skips `AGENTS.md` when the project has a `CLAUDE.md` without this line. Put project rules in `AGENTS.md`, not here |
 | `.agents/skills/` | The skills: the detailed rules for each type of work. An agent reads a skill only when the work needs it |
 | `.claude/skills` | For Claude Code: a link to `.agents/skills/`, or a copy on Windows. Edit the files in `.agents/skills/` |
-| `.claude/agents/`, `.codex/agents/` | The role agents: `developer`, `reviewer`, `qa`, `security`, `security-validator`, and `performance`. Also the tier copies, such as `developer-t1`. See "Models and cost" |
+| `.claude/agents/`, `.codex/agents/` | The role agents and tier copies. Apple projects also get `apple-ui-designer`. See "Models and cost" |
 | `.agents/agents/models.json` | The model of each tier, and the tier of each role agent. See "Models and cost" |
 | `.agents/setup.json` | Your setup answers. Setup reads this file when you update the framework |
 | `.claude/hooks/` | For Claude Code, when you selected the hooks: the hook script and its rules. See "Claude Code hooks" |
@@ -109,7 +109,7 @@ A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the
 The role agents cannot edit the hook files. You can edit them, or ask the coordinator to edit them. The coordinator does the change, and warns you when it is a security risk.
 
 1. To use different test folders, make `.agents/hooks.json`. Example: `{"qa_tests": ["e2e/**"], "security_tests": ["e2e/security/**"]}`. The keys are `qa_tests`, `security_tests`, and `developer_tests`.
-   To change which files are interface files, add the `ui_files` key. Example: `{"ui_files": ["templates/**", "*.css"]}`. The default is HTML, CSS, SCSS, JSX, TSX, Vue, and Svelte files. Test files and records are not included. For interface code in JavaScript or PHP files, add their folders.
+   To change which files are interface files, add the `ui_files` key. The defaults include web interface files and Swift files named `*View.swift` or `*Screen.swift`. Add other interface files for the project. Test files and records are not included.
 2. Ask the coordinator to add a rule to the local allow list, or to change a setting or a hook. Confirm the prompt when Claude Code asks.
 3. To stop the hooks, set `claude_hooks` to `false` in `.agents/setup.json`. Then update the framework. Or remove the `hooks` part of the settings file.
 4. Close the old Claude Code session after a hook or permission change. Start a new session in the project.

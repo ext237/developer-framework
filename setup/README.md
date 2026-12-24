@@ -25,7 +25,7 @@ Setup copies `docs-software-design` and `docs-gui-design` as core skills for eve
 | `.claude/agents/`, `.codex/agents/` | The role agent files, from `build_agents.py` |
 | `AGENTS.md` | The agent rules, from `templates/AGENTS-template.md`. When the project has an `AGENTS.md`, the script writes `.agents/AGENTS-framework.md` for a merge by hand |
 | `framework-docs/` | The documents for people: `working-with-agents.md` from `templates/WORKING-WITH-AGENTS.md`, `manual.md` from `framework/manual.md`, and `inventory.md`. The inventory lists each place where setup put framework files. The script writes it again at each install |
-| `docs/project/patterns.md` | For a web project with no such file: the design choices, filled with the framework defaults. After the install, the file belongs to the project. An update never changes it |
+| `docs/project/patterns.md` | For a web or Apple interface with no such file: a platform-specific design register. An update never changes it |
 | `.gitignore` | One block of lines between `# developer-framework start` and `# developer-framework end`. When the framework files stay out of Git, the block lists them |
 | `.gitattributes` | A block with the same markers. The `export-ignore` lines keep the framework files out of zip downloads. The block can also set the line endings |
 | `.agents/setup.json` | The answers, and the install record: the source commit, the skills, and a fingerprint of each installed file |

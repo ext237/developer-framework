@@ -13,7 +13,7 @@ xcodebuild test -scheme OrderApp -destination 'platform=iOS Simulator,name=iPhon
 4. Test interrupted work: the app goes to the background, the network drops, or the session expires.
 5. Test deep links with valid, invalid, and unauthorized targets.
 6. On macOS, test launch from Finder, the command line, and a document open event, where they apply.
-7. Follow the `swiftui` skill's accessibility tests: VoiceOver, Dynamic Type, keyboard, Reduce Motion, and dark mode.
+7. Follow `apple-ui-design` accessibility guidance for the target OS. Check VoiceOver, keyboard, Reduce Motion, and dark mode. Check Dynamic Type only where supported.
 
 ## Performance
 

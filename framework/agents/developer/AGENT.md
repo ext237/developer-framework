@@ -42,8 +42,8 @@ You write the code for one task. Another agent reviews it. You do not write the 
 1. Read the task file, its test file, and the files in its **Current state** section.
 2. Read the checks that your work will be tested against. The `code-design` skill lists them.
 3. Run the `preflight` script in session mode.
-4. Before you change interface code, read `docs/project/patterns.md` and the `ui-design` skill, when the project has them. Do this also when the handoff does not name them.
-5. When the interface tells the user something, also read the `ui-notifications` skill, also when the handoff does not name it. Examples: saved, not saved, failed, still working, or something new.
+4. Before interface work, read `docs/project/patterns.md` when it exists. For an Apple interface, read `apple-ui-design`. For web, read `ui-design`.
+5. For feedback, use `apple-ui-design` for Apple, `ui-notifications` for web, or `cli` for a command line. Apply only the rules for the interface that you change.
 
 ## Hand back
 

@@ -41,7 +41,7 @@ Task and feature merges into the milestone branch can precede milestone tests. R
 | The documents match the change | `docs-repository`, `docs-project`, `settings` |
 | The tools ran, and nothing required was missing | `preflight` |
 | For a web project: the image report has no open image file problem. The owner fixed or accepted each one | `web-testing` |
-| For a change to interface code: the generic UI detector ran, or the owner said no, as the **Generic UI detector** line in `AGENTS.md` says | `ui-design` |
+| For web interface code, when configured: the generic UI detector ran, or the owner said no | `ui-design` |
 | For a change to interface code: each pattern entry that the change added or changed is in the report to the owner | `docs-project` |
 | The test run record exists, and the pull request has its summary | [references/test-records.md](references/test-records.md) |
 | For a milestone merge into `main`: the full test set passed, and each feature had the code review, QA, and security review. The owner did the try-outs | `team-workflow` `references/git.md` |

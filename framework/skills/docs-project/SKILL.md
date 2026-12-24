@@ -60,6 +60,6 @@ Add these lines to the project's `AGENTS.md`:
 | The architecture document, components, allowed dependencies | [references/architecture.md](references/architecture.md) | [assets/architecture-template.md](assets/architecture-template.md) |
 | Shared entities, outcomes, and state | [Shared contracts](../docs-features/references/contracts.md) | [Contract register](../docs-features/assets/contracts-template.md) |
 | Decision records | [references/decisions.md](references/decisions.md) | [assets/decision-template.md](assets/decision-template.md) |
-| The pattern register: design choices, such as a switch or a checkbox, and feedback, notifications, and other behavior that repeats | [references/patterns.md](references/patterns.md) | [assets/patterns-template.md](assets/patterns-template.md) |
+| The pattern register: design choices and repeated behavior | [references/patterns.md](references/patterns.md) | Apple or mixed: [assets/platform-patterns-template.md](assets/platform-patterns-template.md). Web only: [assets/patterns-template.md](assets/patterns-template.md) |
 | Design discussion notes | [references/design.md](references/design.md) | [assets/design-notes-template.md](assets/design-notes-template.md) |
 | Reviewing project documents | [references/review.md](references/review.md) | |

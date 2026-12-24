@@ -12,6 +12,8 @@ Replace `PROJ-000` with the feature ID, and `Feature name` with the feature's na
 **PROJ-000-U01** Name of the screen or flow.
 
 **Supports:** PROJ-000-R01
+**Platform:** [macOS, iOS, iPadOS, web, or another target.]
+**Layout:** [Describe the regions, containers, controls, actions, and their order. Include resizing and scrolling.]
 **Mockup:** [Description of the image](mockup-file.png)
 
 1. The user does an action. The screen shows a result.

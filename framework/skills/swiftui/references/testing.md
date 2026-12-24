@@ -6,6 +6,6 @@
 4. Find elements in UI tests by accessibility identifier or label, not by position.
 5. Test the allowed and denied interface states. Check the control and any access explanation that the UX specifies.
    When permission changes while a protected view is open, check the specified denied state.
-6. Test by hand: VoiceOver, the largest text size, keyboard use, Reduce Motion, and dark mode.
+6. Test by hand: VoiceOver, keyboard use, Reduce Motion, and dark mode. Test large Dynamic Type sizes on platforms that support them. On macOS, test applicable text and display settings.
 7. Check that screenshots and UI test logs contain no protected values.
 8. Record the platform, the device or simulator, the OS version, the commit, and the results.

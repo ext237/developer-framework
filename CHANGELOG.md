@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add Apple interface design guidance and a native UI designer agent. Route UI skills by interface.
+- Describe each screen's layout in the UX document. Use platform-specific text and accessibility guidance.
 - Group feature documents in numbered milestone folders. Update the project, task, setup, and permission rules for the new paths.
 - Run tests on request and at each milestone end. Finish the milestone tests before work starts on the next milestone.
 - Tool output is now readable for a model. The hooks and `merge_checks.py` turn off color in the tools, and remove each color code from the output.

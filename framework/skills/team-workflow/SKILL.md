@@ -24,6 +24,7 @@ The main session is the coordinator. It talks to the owner, gives work to the ro
 | Coordinator (main session) | Plans, assigns, checks hand-backs, reports to the owner | Documents | The project's `AGENTS.md` |
 | `developer` | Codes one Ready task | Source and developer tests | `developer` |
 | `reviewer` | Reviews a change that it did not write | Nothing | `reviewer` |
+| `apple-ui-designer` | Designs native Apple screens when installed | Draft UX documents | `apple-ui-designer` |
 | `qa` | Writes and runs QA cases and acceptance tests | Tests and QA documents | `qa` |
 | `security` | Writes and runs SEC cases, reviews security | Security tests and SEC documents | `security` |
 | `security-validator` | Tries to disprove each security finding | Its run folder only | `security-validator` |

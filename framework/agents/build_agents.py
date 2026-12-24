@@ -275,6 +275,9 @@ def main() -> int:
     for path in roles:
         try:
             fields, body = read_role(path)
+            required = fields.get("requires_project_skill")
+            if required and required not in project_skills:
+                continue
             skills = role_skills(path, fields, project_skills, Path(args.skills), problems, args.allow_missing)
             if fields.get("access") in ACCESS:
                 built.update(build_role(path, fields, skills, body, models, root, targets, args.write, problems))

@@ -11,7 +11,7 @@ metadata:
 
 # SwiftUI
 
-Use this skill with the `swift` skill. Swift rules apply to all view code. For app signing, privacy, and distribution, use the `apple-apps` skill. For layout, color, and type choices, use the `ui-design` skill.
+Use this skill with the `swift` skill. For Apple app integration, use `apple-apps`. For native layout, feedback, and visual design, use `apple-ui-design`. Web UI skills apply only to web interfaces.
 
 ## What these rules replace
 
@@ -19,8 +19,8 @@ Use this skill with the `swift` skill. Swift rules apply to all view code. For a
 | --- | --- |
 | Shared mutable state in an actor | UI state on `@MainActor`, in `@State` or an `@Observable` model |
 | One type for each file | A small private subview can share the file of the view that uses it |
-| `ui-design` theme switch with a body class | `preferredColorScheme` and asset catalog colors with light and dark values |
-| Web accessibility tests | VoiceOver, Dynamic Type, and Accessibility Inspector tests |
+| Web theme switch | System appearance, semantic colors, and `preferredColorScheme` only when the product needs an override |
+| Web accessibility tests | VoiceOver, keyboard access, and Accessibility Inspector. Use Dynamic Type where the platform supports it. |
 
 ## Always apply
 
@@ -31,7 +31,7 @@ Use this skill with the `swift` skill. Swift rules apply to all view code. For a
 5. Give list items and navigation values stable identities.
 6. Do not do slow work in `body`. Load data in `.task`, which cancels when the view goes away.
 7. Show the loading, empty, error, denied, and success states.
-8. Use native controls. Give each control an accessibility label. Support Dynamic Type without clipping.
+8. Use native controls with meaningful accessibility labels. On platforms with Dynamic Type, support larger text without clipping. On macOS, support the applicable text and display settings.
 9. Do not use color, animation, or sound as the only signal. Respect Reduce Motion and Increase Contrast.
 10. Keep the user's input after a failed save.
 11. Confirm destructive actions with `confirmationDialog` when the product rule needs it.
