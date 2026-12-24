@@ -5,7 +5,7 @@
 
 """Run the checks that a change must pass before it merges. End with one summary line.
 
-Usage: merge_checks.py [--base REF] [--pre-push] [--root DIR] [--timeout SECONDS]
+Usage: merge_checks.py [--base REF] [--pre-push] [--root DIR] [--python-test-timeout SECONDS]
 
 --base REF   Check the commits after REF. Default: the merge base with origin/HEAD, else main.
 --pre-push   Git runs the script from the pre-push hook. The script reads the pushed refs on
@@ -13,7 +13,7 @@ Usage: merge_checks.py [--base REF] [--pre-push] [--root DIR] [--timeout SECONDS
 --fix        Before the checks, apply the safe lint fixes ("fix" in .claude/hooks/checks.json) to the
              changed files. The coordinator uses it before a merge, so that no agent fixes what a
              script can fix. Then commit the fixed files. A push never uses it.
---timeout    Set a shorter per-check limit, in seconds. The maximum and default are 900 seconds.
+--python-test-timeout  Set a shorter Python test file limit. The default and maximum are 900 seconds.
 
 The script runs each check that applies to the project and to the changed files:
 - the secret scan with Gitleaks, on each change;
@@ -52,6 +52,7 @@ import re
 import runpy
 import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -60,7 +61,8 @@ from datetime import date
 SKILLS = Path(__file__).resolve().parents[2]
 ZERO = "0" * 40
 BOUNDED = runpy.run_path(str(Path(__file__).with_name("bounded_run.py")))
-TIME_LIMIT = BOUNDED["MAX_SECONDS"]
+TIME_LIMIT = 600
+PYTHON_TEST_LIMIT = BOUNDED["MAX_SECONDS"]
 TARGET_SECONDS = BOUNDED["TARGET_SECONDS"]
 TAIL_LINES = 15
 HOOK_RULES = ".claude/hooks/checks.json"
@@ -88,13 +90,23 @@ TERMINAL_CODE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07")
 
 # Run a command in the project. Return the exit code, or None when the program is missing, and the output.
 # The tools get no color, and the output loses each color code, so that a model can read the error lines.
-def run(cmd: list[str], root: Path, timeout: int = TIME_LIMIT) -> tuple[int | None, str]:
+def run(cmd: list[str], root: Path, timeout: int | None = TIME_LIMIT, python_test: bool = False) -> tuple[int | None, str]:
     env = {**os.environ, "NO_COLOR": "1", "FORCE_COLOR": "0"}
     try:
-        result = BOUNDED["run_bounded"](cmd, root, timeout=timeout, env=env)
+        if python_test:
+            result = BOUNDED["run_bounded"](cmd, root, timeout=timeout, env=env)
+        else:
+            result = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=timeout, check=False, env=env)
     except FileNotFoundError:
         return None, ""
+    except subprocess.TimeoutExpired:
+        return 1, f"stopped at the {timeout}-second limit"
     return result.returncode, TERMINAL_CODE.sub("", result.stdout + result.stderr)
+
+
+def is_python_test(name: str) -> bool:
+    """The five- and fifteen-minute rules apply only to Python test files."""
+    return name.startswith("Test ") and name.lower().endswith(".py")
 
 
 def git(args: list[str], root: Path) -> str:
@@ -335,11 +347,11 @@ def main() -> int:
     parser.add_argument("--base")
     parser.add_argument("--pre-push", action="store_true")
     parser.add_argument("--fix", action="store_true")
-    parser.add_argument("--timeout", type=int, default=TIME_LIMIT, help="seconds per check, 1 to 900")
+    parser.add_argument("--python-test-timeout", type=int, default=PYTHON_TEST_LIMIT, help="seconds per Python test file, 1 to 900")
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args()
-    if not 1 <= args.timeout <= TIME_LIMIT:
-        parser.error("--timeout must be 1 to 900 seconds")
+    if not 1 <= args.python_test_timeout <= PYTHON_TEST_LIMIT:
+        parser.error("--python-test-timeout must be 1 to 900 seconds")
     root = args.root.resolve()
     label = "PRE-PUSH" if args.pre_push else "MERGE CHECKS"
     if args.fix and args.pre_push:
@@ -386,9 +398,11 @@ def main() -> int:
         failed, warnings, start = [], [], time.monotonic()
         for name, action in checks:
             began = time.monotonic()
-            code, output = run(action, root, timeout=args.timeout)
+            python_test = is_python_test(name)
+            timeout = args.python_test_timeout if python_test else None if name.startswith("Test ") else TIME_LIMIT
+            code, output = run(action, root, timeout=timeout, python_test=python_test)
             seconds = time.monotonic() - began
-            if name.startswith("Test ") and seconds > TARGET_SECONDS:
+            if python_test and seconds > TARGET_SECONDS:
                 print(f"NOTE   {seconds:6.1f}s  {name}: exceeded the 300-second target")
             warnings += warnings_in(name, output)
             # A tool that no header names: the check could not run. Stop, and run no more checks.

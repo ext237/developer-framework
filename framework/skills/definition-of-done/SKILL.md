@@ -50,9 +50,13 @@ Task and feature merges into the milestone branch can precede milestone tests. R
 
 [scripts/merge_checks.py](scripts/merge_checks.py) runs the checks that apply to the change. They are the secret scan, the checker of each installed skill, and the lint checks of the Claude Code hooks. They also include each project test that has a test header. The script ends with one summary line: PASS, BLOCKED with each failed check, or STOPPED with each missing tool.
 
-The runner uses [scripts/bounded_run.py](scripts/bounded_run.py) to limit each check to 900 seconds. A shorter limit can be set with `--timeout`. A mechanical Python test has a 300-second target. A test above that target needs investigation. A timeout is a failure, not a pass.
+The runner uses [scripts/bounded_run.py](scripts/bounded_run.py) to limit each Python test file to 900 seconds. Set a shorter limit with `--python-test-timeout`. A mechanical Python test has a 300-second target. A test above that target needs investigation. A timeout is a failure, not a pass. These Python limits do not apply to other tests.
 The runner stops its own process group on timeout. On POSIX, it also stops remaining group members after the command exits. On Windows, timeout cleanup uses `taskkill /T /F`. Tests must clean up their own background work on each platform.
 An independently detached process can escape process-group cleanup. On Windows, a child that outlives an already exited parent is not covered by `taskkill`. Report cleanup that cannot be verified.
+
+### Windows cleanup fix
+
+Use a Windows Job Object for each Python test run. Create the test inside the job before it starts running. Configure `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`. Close the job at timeout and when the run ends. This stops processes still in the job, even after the test parent exits. Do not allow child processes to break away. Preserve the test output and report a timeout as a failure. If job creation or assignment fails, report the failure and do not claim cleanup succeeded. Verify the implementation on Windows before closing the cleanup issue. See [Microsoft's Job Object documentation](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects).
 
 1. Run `scripts/merge_checks.py` when the owner requests it and at the end of a milestone. Report the summary line.
     A check can pass with warnings, such as a CHECK result for the reviewer or a checker that did not run. The script adds each new warning to `.agents/warnings.md`. When the summary gives a count of warnings, tell the owner one time in the session. Tell the owner that the warnings need a review before the release. Do not delete a warning yourself.
