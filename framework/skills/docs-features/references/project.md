@@ -44,6 +44,7 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 10. The spec never contains a rule about how to write code or how agents work. A source can have such a rule, such as "each feature must have unit tests". Then propose a change to the correct document: `AGENTS.md`, a decision record, or `patterns.md`. **(reviewer)**
 11. Do not copy text from `architecture.md`, a decision record, or a feature spec. Link to it. Each fact has one home. **(reviewer)**
 12. Give each fact the level where it applies. A rule for the whole project goes in a project document. A detail of one feature goes in that feature's documents. **(reviewer)**
+    Number each milestone with a positive integer. Assign each feature to one milestone. Put the feature folder under `docs/milestones/milestone-<number>/`. **(script)**
 
 13. List the users and stakeholders of the current scope. A stakeholder can be affected without using the product. Describe future audiences outside the current scope in **Non-goals**.
 14. Put excluded work in **Non-goals**. Put a value that a person can change in the settings register. **(reviewer)**
@@ -75,8 +76,8 @@ Each rule below has a mark. **(script)**: `check_project_spec.py` checks it. **(
 3. Build order: dependencies first, then rank. A feature starts only when the features that it depends on are Done. From the features that can start, start the one with the lowest rank number.
 4. Each goal is served by one or more features, before the spec is Approved. **(script)**
 5. **(script)** fails on a dependency loop and on a dependency that is not in the map. It warns when a feature depends on a feature with a higher rank number. That feature must then be built first.
-6. Each feature has a name in the **Milestone** column. Each name is in the **Milestones** table. The first row of that table is milestone 1. **(script)**
-    There is no level between the project and the features. A large feature splits into more features. Put each feature that milestone 1 does not need in a later milestone.
+6. Each feature has a number in the **Milestone** column. Each number is in the **Milestones** table. The first row is milestone 1. **(script)**
+    A milestone groups features. A large feature splits into more features. Put each feature that milestone 1 does not need in a later milestone.
 7. After you draft the feature specs, compare each **Goals:** line with **Serves**. Check that a requirement contributes to the goal's measure.
 8. Compare each feature's **Related** rows of type **Depends on** with the map. Record only build prerequisites in the map. Keep references in **Related**. **(script)** warns when the feature dependencies differ.
 

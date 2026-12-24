@@ -24,7 +24,7 @@ Each test run gets one folder:
 
 The report links to each source by its path and the commit, so Git can show the exact file that was used:
 
-- The requirements document: `docs/features/JAMES-001-tenant-export/JAMES-001-FEATURE.md`
+- The requirements document: `docs/milestones/milestone-1/JAMES-001-tenant-export/JAMES-001-FEATURE.md`
 - The QA instructions: `JAMES-001-QA.md`, and the SEC instructions: `JAMES-001-SEC.md`
 - Each test script that ran: `tests/e2e/JAMES-001-export.spec.ts`
 - The settings and data that the tests used, such as a fixture file

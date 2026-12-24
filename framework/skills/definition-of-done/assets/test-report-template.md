@@ -14,9 +14,9 @@ All paths are at the commit above.
 
 | Source | Path |
 | --- | --- |
-| Requirements | `docs/features/[folder]/[ID]-FEATURE.md` |
-| QA instructions | `docs/features/[folder]/[ID]-QA.md` |
-| SEC instructions | `docs/features/[folder]/[ID]-SEC.md`, or "None" |
+| Requirements | `docs/milestones/milestone-[number]/[folder]/[ID]-FEATURE.md` |
+| QA instructions | `docs/milestones/milestone-[number]/[folder]/[ID]-QA.md` |
+| SEC instructions | `docs/milestones/milestone-[number]/[folder]/[ID]-SEC.md`, or "None" |
 | Test scripts | `tests/e2e/[file]`, one row for each script |
 | Test data | `tests/fixtures/[file]`, or "None" |
 

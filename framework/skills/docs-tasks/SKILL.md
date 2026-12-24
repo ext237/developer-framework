@@ -18,7 +18,7 @@ A task is the "how" for one small part of a feature. The feature spec file is th
 ## Layout
 
 ```text
-docs/features/JAMES-004-field-history/
+docs/milestones/milestone-1/JAMES-004-field-history/
     JAMES-004-FEATURE.md
     JAMES-004-QA.md
     JAMES-004-TASKS.md                        Task map: one row per task, in order.
@@ -79,11 +79,11 @@ Write each task map and task file with the `asd-ste100` skill. Load it before yo
 
 ## Hand a task to a developer
 
-Give the developer the task file path. Tell the developer to make its acceptance tests pass and change only the files in **Changes**. The developer does not change the acceptance test file. The developer runs the tests in **Keep working** too.
+Give the developer the task file path. Tell the developer to satisfy its acceptance tests and change only the files in **Changes**. The developer does not change the acceptance test file. Run tests when the owner requests them and at the end of the milestone.
 
 Add this line to the project's `AGENTS.md`:
 
-> Task files are in `docs/features/<ID>-<description>/tasks/`. Start only a Ready task. When the task is wrong or not complete, stop and report it.
+> Task files are in `docs/milestones/milestone-<number>/<ID>-<description>/tasks/`. Start only a Ready task. When the task is wrong or not complete, stop and report it.
 
 ## Check the tasks
 

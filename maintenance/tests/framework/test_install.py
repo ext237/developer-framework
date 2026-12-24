@@ -89,9 +89,9 @@ class AnswersTest(unittest.TestCase):
     def test_untracked_security_documents_are_ignored(self) -> None:
         tracks = {"features": True, "security_docs": False, "project": True, "defects": True, "incidents": False}
         block = INSTALL.gitignore_block(good_answers(git_tracks=tracks))
-        self.assertIn(INSTALL.SECURITY_DOCS, block)
+        self.assertIn(INSTALL.MILESTONE_SECURITY_DOCS, block)
         self.assertIn("docs/incidents/", block)
-        self.assertNotIn(INSTALL.SECURITY_DOCS, INSTALL.gitignore_block(good_answers()))
+        self.assertNotIn(INSTALL.MILESTONE_SECURITY_DOCS, INSTALL.gitignore_block(good_answers()))
 
     def test_intake_documents_are_ignored_by_default(self) -> None:
         self.assertIn("docs/intake/", INSTALL.gitignore_block(good_answers()))

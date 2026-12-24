@@ -28,5 +28,5 @@ Run these before you open a pull request:
 ## Standards
 
 - Code and writing standards: [AGENTS.md](AGENTS.md).
-- Feature documents: `docs/features/`.
+- Feature documents: `docs/milestones/`.
 - Report a bug in the issue tracker. Report a security problem as [SECURITY.md](SECURITY.md) tells you.

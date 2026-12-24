@@ -15,7 +15,7 @@ Copy the part that you need into the message to the agent. Replace each part in 
 **Base commit:** [commit]
 **Final commit:** [commit, for a review or a test run. "None" for new code.]
 **Files the agent can change:** [paths, or "None" for a review]
-**Done when:** [the tests or checks that must pass. For a task: the command on its **Run:** line, and the tests in **Keep working**.]
+**Done when:** [the task result and tests planned for the milestone. Run tests when the owner requests them.]
 **Stop and report when:** [the task is wrong, a file outside the list must change, or a check cannot run]
 **Gaps:** Never guess. When the task does not give a fact, hand back **Question**. When the work is above your tier, hand back **Escalated** with a claim. The `docs-tasks` skill's `references/tiers.md` gives the claims.
 
@@ -34,9 +34,9 @@ Copy the part that you need into the message to the agent. Replace each part in 
 
 | Item | Test | Result |
 | --- | --- | --- |
-| [test name, such as test_saves_one_row] | [same] | [PASS or FAIL] |
-| [ID, such as JAMES-004-R01] | [test name] | [PASS or FAIL] |
-| [Controls: Data] | [test name] | [PASS or FAIL] |
+| [test name, such as test_saves_one_row] | [same] | [PASS, FAIL, or NOT RUN] |
+| [ID, such as JAMES-004-R01] | [test name] | [PASS, FAIL, or NOT RUN] |
+| [Controls: Data] | [test name] | [PASS, FAIL, or NOT RUN] |
 
 **Checks:**
 

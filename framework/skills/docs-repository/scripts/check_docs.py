@@ -27,7 +27,7 @@ is in their folders. With --since or --staged, they run each time, because a cod
 that a task names.
 
 Writing profiles:
-  agent       task files (docs/features/*/tasks/*.md) and agent handoffs and hand-backs in .agents/runs/.
+  agent       task files in docs/milestones/ and agent handoffs and hand-backs in .agents/runs/.
   controlled  each other Markdown file. The pre-push check used this profile for each Markdown file before
               the agent profile, so no file gets a weaker check. Use the writing checker with --profile general
               by hand for other prose.
@@ -58,7 +58,7 @@ SKIPPED_PARTS = frozenset({".git", ".venv", "node_modules", "dist", "build", "__
 GENERATED = ("framework/chat-skills/", ".agents/warnings.md")
 REPOSITORY_DOCS = ("README.md", "LICENSE", "INSTALL.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
                    "THIRD_PARTY_NOTICES.md", "docs/user-guide/*", "docs/administration/*", "docs/api/*")
-AGENT_FILES = ("docs/features/*/tasks/*.md", ".agents/runs/*/hand-back*.md", ".agents/runs/*/handoff*.md")
+AGENT_FILES = ("docs/milestones/*/*/tasks/*.md", ".agents/runs/*/hand-back*.md", ".agents/runs/*/handoff*.md")
 
 
 @dataclass
@@ -164,14 +164,15 @@ def run_all(root: Path, docs: Path, files: list[str] | None, args: argparse.Name
         results.append(run_checker("Repository documents", "docs-repository/scripts/check_repo_docs.py", options, root))
 
     # Feature documents and task files read the whole docs folder, so links between documents are checked.
-    features = f"{docs_name}/features"
-    if (docs / "features").is_dir() and touched(features, f"{docs_name}/README.md"):
+    milestones = f"{docs_name}/milestones"
+    has_features = (docs / "milestones").is_dir()
+    if has_features and touched(milestones, f"{docs_name}/README.md"):
         results.append(run_checker("Feature documents", "docs-features/scripts/check_feature_docs.py", [docs_name], root))
-    if (docs / "features").is_dir() and touched(features):
+    if has_features and touched(milestones):
         results.append(run_checker("Task files", "docs-tasks/scripts/check_tasks.py", [docs_name, "--root", "."], root))
 
     # The project spec links to the feature specs, the index, and the intake files.
-    if (docs / "project" / "PROJECT.md").is_file() and touched(f"{docs_name}/project", features, f"{docs_name}/intake",
+    if (docs / "project" / "PROJECT.md").is_file() and touched(f"{docs_name}/project", milestones, f"{docs_name}/intake",
                                                                f"{docs_name}/README.md"):
         results.append(run_checker("Project spec", "docs-features/scripts/check_project_spec.py", [docs_name], root))
 

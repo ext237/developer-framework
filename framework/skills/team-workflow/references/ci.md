@@ -19,7 +19,7 @@ Run each check that the change affects. Use the commands from the skills and fro
 | Dependency review, with the `dependencies` skill | A dependency or a workflow file changes |
 | Performance checks | The task says "Measure" for performance |
 | Repository documents | Each change. The `docs-repository` checker. |
-| Feature and task documents | A document in `docs/features/` changes |
+| Feature and task documents | A document in `docs/milestones/` changes |
 | AI review, with the `ci` skill's `references/ai-review.md` | Each pull request, when the owner selected an AI reviewer |
 
 ## The secret scan

@@ -28,17 +28,14 @@ These rules apply to a development round: the work of one milestone in `PROJECT.
 3. Make each task branch from its feature branch, as "Branches and worktrees" says.
 4. The coordinator merges a task branch into its feature branch, and does not ask the owner. All of these must be true:
     - `check_handback.py` passed on the **Done** hand-back;
-    - the acceptance tests of the task passed on the final commit;
-    - `merge_checks.py` passed on the final commit.
-
-    Run `merge_checks.py --fix` first, and commit the fixed files. The script applies the safe lint fixes. Never fix a lint problem by hand, or start an agent for it, when the script can fix it. Give only the problems that are left to the developer.
+    - the hand-back records the task status and any tests that ran.
 5. When each task of a feature is Done, the coordinator merges the feature branch into the milestone branch. The same checks apply, on the final commit of the feature branch.
 6. Use `git merge --no-ff`. Write the task ID or the feature ID in the merge message: `Merge JAMES-004-T02: record task changes`.
 7. Only the people on the **Who can merge:** line of `AGENTS.md` merge a milestone branch into `main`.
 
 ### Merge a milestone into main
 
-A milestone merges into `main` only when each of these ran on the final commit of the milestone branch, and passed:
+A milestone merges into `main` only when each of these ran on the final commit of the milestone branch, and passed. Complete the milestone tests before work starts on the next milestone.
 
 1. The full automated test set, and `merge_checks.py`.
 2. For each feature: the code review, the QA run, and the security review. No Blocking or Major finding is open.
@@ -50,10 +47,10 @@ When the work of a milestone is done, remind the owner before the merge. List ea
 
 ## Commits
 
-1. Make small commits. Each commit is one complete step that builds and passes its tests.
+1. Make small commits. Each commit is one complete step.
 2. Write the task ID or the defect ID in each commit message.
 3. Record the base commit and the final commit in the hand-back.
-4. When the final commit changes after a review or a test, run the review and the tests again.
+4. When the final commit changes after a review or a test, repeat the affected reviews and tests before the milestone is complete.
 
 ## Limits
 

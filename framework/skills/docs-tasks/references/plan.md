@@ -83,7 +83,7 @@ A task file must give exact names and paths. Those names come from the code of t
 The script finds the Ready and In progress tasks that can run at the same time. Two tasks can when neither depends on the other, and their **Changes** and **Keep working** sections share no file. It uses no model calls.
 
 ```sh
-python3 -I .agents/skills/docs-tasks/scripts/parallel_tasks.py docs/features
+python3 -I .agents/skills/docs-tasks/scripts/parallel_tasks.py docs/milestones/milestone-1
 ```
 
 Use one feature folder to limit the candidates to that feature. The script still reads dependencies from other feature folders. Do not write a "parallel" mark in the map. The script reads the facts from **Depends on**, **Changes**, and **Keep working**. Parallel runs use more tokens at the same time, so the owner chooses to run them at the same time or one at a time.

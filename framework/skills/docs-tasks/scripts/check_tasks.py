@@ -8,7 +8,7 @@
 Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices [--task <ID>]] [--since <commit>]
                       [--sync-map] [--handoff-base <commit> --task <ID>]
 
-For each feature folder in <docs-folder>/features:
+For each feature folder in <docs-folder>/milestones/milestone-<number>/:
 - A task file in tasks/ has a correct name, title, status, and each section.
 - Covers, Automates, and Depends on point to real IDs.
 - Each covered requirement's text is copied into the task.
@@ -456,9 +456,10 @@ def check_sources(task: Task, requirements: dict[str, str], cases: dict[str, str
                 elif source in requirements or source in cases or source in map_ids:
                     continue
                 elif DESIGN_ID.match(source):
-                    found = list((docs / "features").glob(f"{DESIGN_ID.match(source).group(1)}-*/{source}.md"))
+                    pattern = f"{DESIGN_ID.match(source).group(1)}-*/{source}.md"
+                    found = list((docs / "milestones").glob(f"milestone-[0-9]*/{pattern}"))
                     if not found:
-                        report.add(task.strict, where, f"source {source}: no design document in docs/features/")
+                        report.add(task.strict, where, f"source {source}: no design document in docs/milestones/")
 
                     # A design that is not Approved or Done is not a resolved source. The design check reviews the choice.
                     # Read only the first status line: the one in the header.
@@ -781,10 +782,10 @@ def task_files(folder: Path) -> dict[str, list[Path]]:
 
 
 # Copy Status, Covers, and Tier from the task files into each task map. Write a map only when it changes.
-def sync_maps(features_dir: Path, report: Report) -> list[str]:
+def sync_maps(features_dir: Path, report: Report, folders: list[Path] | None = None) -> list[str]:
     """Returns one line for each changed cell. Task files never change."""
     changes: list[str] = []
-    for folder in sorted(p for p in features_dir.iterdir() if p.is_dir()):
+    for folder in folders if folders is not None else sorted(p for p in features_dir.iterdir() if p.is_dir()):
         match = FOLDER.match(folder.name)
         map_path = folder / f"{match.group(1)}-TASKS.md" if match else None
         if not map_path or not map_path.is_file():
@@ -892,15 +893,17 @@ def main() -> int:
         parser.error("--handoff-base needs at least one --task")
     if args.handoff_base and (args.sync_map or args.new_choices or args.since):
         parser.error("--handoff-base is a separate check")
-    features_dir = Path(args.docs) / "features"
-    if not features_dir.is_dir():
-        print(f"TASKS: no folder {features_dir}", file=sys.stderr)
+    milestones_dir = Path(args.docs) / "milestones"
+    if not milestones_dir.is_dir():
+        print(f"TASKS: no folder {milestones_dir}", file=sys.stderr)
         return 2
+    folders = list(milestones_dir.glob("milestone-[0-9]*/*"))
+    folders = sorted(p for p in folders if p.is_dir())
 
     report = Report()
     if args.handoff_base:
         paths: dict[str, list[Path]] = defaultdict(list)
-        for folder in sorted(features_dir.iterdir()):
+        for folder in folders:
             if folder.is_dir() and FOLDER.match(folder.name):
                 for task_id, files in task_files(folder).items():
                     if task_id in args.task:
@@ -918,7 +921,7 @@ def main() -> int:
         return 1 if report.failures else 0
     if args.sync_map:
         sync_report = Report()
-        changes = sync_maps(features_dir, sync_report)
+        changes = sync_maps(milestones_dir, sync_report, folders)
         for change in changes:
             print(f"SYNC {change}")
         print(f"SYNC: {len(changes)} map cells changed; {len(sync_report.failures)} conflicts.")
@@ -928,7 +931,7 @@ def main() -> int:
     maps: dict[Path, tuple[str, set[str]]] = {}
     dependencies: dict[str, set[str]] = {}
     owners: dict[str, Path] = {}
-    for folder in sorted(p for p in features_dir.iterdir() if p.is_dir()):
+    for folder in folders:
         match = FOLDER.match(folder.name)
         if match:
             fid = match.group(1)

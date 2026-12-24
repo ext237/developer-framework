@@ -32,7 +32,7 @@ import subprocess
 import sys
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
-FEATURES = Path("docs/features")
+FEATURES = Path("docs/milestones/milestone-1")
 CODE_TIMEOUT_SECONDS = 20
 COPIED_WORDS = 10  # This number of equal words in a row is a copy.
 

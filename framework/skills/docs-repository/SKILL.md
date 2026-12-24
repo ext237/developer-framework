@@ -76,7 +76,7 @@ Add this line to the project's `AGENTS.md`:
 | API guide | `docs/api/README.md` | The project provides or uses an API. |
 
 Keep existing document paths in an existing project. Record a changed path in the README.
-`docs/README.md` and `docs/features/` belong to the `docs-features` skill. `docs/project/` belongs to the `docs-project` skill. `docs/incidents/` belongs to the `docs-incidents` skill.
+`docs/README.md` and `docs/milestones/` belong to the `docs-features` skill. `docs/project/` belongs to the `docs-project` skill. `docs/incidents/` belongs to the `docs-incidents` skill.
 
 ## Read more only when needed
 

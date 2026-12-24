@@ -5,7 +5,7 @@
 
 """List tasks that can run at the same time.
 
-Usage: parallel_tasks.py <feature folder or docs/features>
+Usage: parallel_tasks.py <feature folder, milestone folder, or docs/milestones>
 
 Two tasks can run at the same time when both are true:
 1. Neither task depends on the other, also through other tasks (**Depends on:**).
@@ -73,15 +73,17 @@ def main() -> int:
     parser.add_argument("feature")
     args = parser.parse_args()
     folder = Path(args.feature)
-    all_features = folder.name == "features"
+    all_features = folder.name == "milestones" or folder.name.startswith("milestone-")
     tasks_dir = folder / "tasks"
     if not (folder if all_features else tasks_dir).is_dir():
         print(f"PARALLEL: no folder {folder if all_features else tasks_dir}", file=sys.stderr)
         return 2
 
     features_root = folder if all_features else folder.parent
-    project_layout = all_features or features_root.name == "features"
-    if project_layout:
+    if folder.name == "milestones":
+        task_paths = features_root.glob("milestone-[0-9]*/*/tasks/*.md")
+        map_paths = features_root.glob("milestone-[0-9]*/*/*-TASKS.md")
+    elif all_features or features_root.name.startswith("milestone-"):
         task_paths = features_root.glob("*/tasks/*.md")
         map_paths = features_root.glob("*/*-TASKS.md")
     else:

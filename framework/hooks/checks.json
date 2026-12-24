@@ -9,10 +9,10 @@
         "secret_examples": [".env.example", ".env.sample", ".env.template", ".env.dist", ".env.*.example"],
         "developer_tests": ["tests/unit/**", "tests/integration/**"],
         "qa_tests": ["tests/e2e/**", "tests/accessibility/**"],
-        "qa_docs": ["docs/features/**/*-QA.md"],
+        "qa_docs": ["docs/milestones/**/*-QA.md"],
         "security_tests": ["tests/security/**"],
-        "security_docs": ["docs/features/**/*-SEC.md"],
-        "records": ["tests/fixtures/**", "docs/defects/**", "docs/features/**/*-DEFECTS.md", "docs/features/**/security-defects/**", ".agents/runs/**"],
+        "security_docs": ["docs/milestones/**/*-SEC.md"],
+        "records": ["tests/fixtures/**", "docs/defects/**", "docs/milestones/**/*-DEFECTS.md", "docs/milestones/**/security-defects/**", ".agents/runs/**"],
         "ui_files": ["*.html", "*.htm", "*.css", "*.scss", "*.jsx", "*.tsx", "*.vue", "*.svelte"]
     },
     "roles": {
@@ -70,7 +70,7 @@
         "paths": ["@framework", "@charter", "@developer_tests", "@qa_tests", "@security_tests"]
     },
     "approved_docs": {
-        "paths": ["docs/project/PROJECT.md", "docs/features/**/*-FEATURE.md", "docs/features/**/*-TASKS.md", "docs/features/**/*-DESIGN.md", "docs/features/**/*-UX.md"],
+        "paths": ["docs/project/PROJECT.md", "docs/milestones/**/*-FEATURE.md", "docs/milestones/**/*-TASKS.md", "docs/milestones/**/*-DESIGN.md", "docs/milestones/**/*-UX.md"],
         "agent_reason": "This document is Approved, and it is the authority during the build. A role agent does not change it. Hand back a Question to the coordinator. A change goes through the scope-gap procedure in the docs-tasks skill.",
         "main_reason": "This document is Approved. Confirm only if you approved this change. The coordinator records it in the Changes table of the document."
     },

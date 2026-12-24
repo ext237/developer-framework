@@ -63,7 +63,7 @@ MAP = f"""# {FID}-TASKS: Field history
 # Build a repository with one feature, its map, and the given task files.
 def make_repo(root: Path, tasks: dict[str, str]) -> None:
     """Write the docs and the source files that the good task names."""
-    feature = root / "docs" / "features" / FOLDER
+    feature = root / "docs" / "milestones" / "milestone-1" / FOLDER
     (feature / "tasks").mkdir(parents=True)
     (feature / f"{FID}-FEATURE.md").write_text(SPEC, encoding="utf-8")
     (feature / f"{FID}-QA.md").write_text(QA, encoding="utf-8")
@@ -115,7 +115,7 @@ class CheckTasksTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 make_repo(root, {f"{FID}-T02-record-task-changes.md": task})
-                feature = root / "docs" / "features" / FOLDER
+                feature = root / "docs" / "milestones" / "milestone-1" / FOLDER
                 (feature / f"{FID}-SEC.md").write_text(SEC + f"\n**Covers:** {covered}\n", encoding="utf-8")
                 _, output = run(root, "--sync-map")
                 row = next(line for line in (feature / f"{FID}-TASKS.md").read_text(encoding="utf-8").splitlines()
@@ -141,7 +141,7 @@ class CheckTasksTests(unittest.TestCase):
             code, output = run(root, "--handoff-base", "HEAD~1", "--task", task_id)
             self.assertEqual(code, 1, output)
             self.assertIn(f"protected test file {test_path} is missing from handoff base", output)
-            unrelated = root / "docs" / "features" / FOLDER / "tasks" / f"{FID}-T03-archive.md"
+            unrelated = root / "docs" / "milestones" / "milestone-1" / FOLDER / "tasks" / f"{FID}-T03-archive.md"
             unrelated.write_text("# Incomplete task\n", encoding="utf-8")
             code, output = run(root, "--handoff-base", "HEAD", "--task", task_id)
             self.assertEqual(code, 0, output)
@@ -371,7 +371,7 @@ class CheckTasksTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             make_repo(root, {local_name: task})
-            features = root / "docs" / "features"
+            features = root / "docs" / "milestones" / "milestone-1"
             local_map = features / FOLDER / f"{FID}-TASKS.md"
             local_map.write_text(MAP.replace(f"| {FID}-T01 | 50 min |", "| JAMES-005-T01 | 50 min |"),
                                  encoding="utf-8")
@@ -395,7 +395,7 @@ class CheckTasksTests(unittest.TestCase):
 
     def test_parallel_tasks_checks_across_features(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
-            features = Path(folder) / "docs" / "features"
+            features = Path(folder) / "docs" / "milestones" / "milestone-1"
             tasks = [
                 ("JAMES-004", "JAMES-004-T01", "None", "Package.swift"),
                 ("JAMES-005", "JAMES-005-T01", "None", "Package.swift"),
@@ -505,7 +505,7 @@ class SyncMapTests(unittest.TestCase):
              task: str = GOOD_TASK) -> tuple[Path, Path, Path]:
         root = Path(folder)
         make_repo(root, {f"{FID}-T02-record-task-changes.md": task})
-        feature = root / "docs" / "features" / FOLDER
+        feature = root / "docs" / "milestones" / "milestone-1" / FOLDER
         map_path = feature / f"{FID}-TASKS.md"
         map_path.write_text(SYNC_MAP.format(status=status, covers=covers), encoding="utf-8")
         return root, map_path, feature / "tasks" / f"{FID}-T02-record-task-changes.md"

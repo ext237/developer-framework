@@ -16,7 +16,7 @@ Each name says what the document is. Each requirement can be traced to its tests
 
 ## Milestone hierarchy
 
-The target structure groups features under numbered milestone folders. Tasks and subtasks stay under their feature. See [milestone layout](references/milestone-layout.md) for the target structure and milestone test rule. The layout below remains the supported layout until the scripts and related instructions are updated.
+Numbered milestone folders group features. Tasks and subtasks stay under their feature. See [milestone layout](references/milestone-layout.md) for the layout and milestone test rule.
 
 ## Layout
 
@@ -26,7 +26,8 @@ docs/
     intake/                   Source documents for the specs. Git ignores this folder by default.
     project/
         PROJECT.md            Project spec: goals, non-goals, constraints, quality targets, feature map.
-    features/
+    milestones/
+      milestone-1/
         JAMES-001-tenant-export/
             JAMES-001-FEATURE.md  Goal, scope, numbered requirements.
             JAMES-001-QA.md   Test cases for people or automated tests.
@@ -120,7 +121,7 @@ Write all feature documents with the `asd-ste100` skill.
 
 Give the agent the feature folder path and its goal. For example:
 
-> Read `docs/features/JAMES-001-tenant-export/`. Start with `JAMES-001-FEATURE.md`. Build the requirements. Make the QA and SEC cases pass.
+> Read `docs/milestones/milestone-1/JAMES-001-tenant-export/`. Start with `JAMES-001-FEATURE.md`. Build the requirements. Make the QA and SEC cases pass.
 
 The **Related** section of a feature spec lists references, not work. Do not build or change a related feature unless the owner asks.
 
@@ -128,7 +129,7 @@ For a feature that needs more than one hour of coding, split it into tasks with 
 
 Add this line to the project's `AGENTS.md`:
 
-> Feature documents are in `docs/features/<ID>-<description>/`. Read the feature spec file first. Do not build from a Draft feature spec.
+> Feature documents are in `docs/milestones/milestone-<number>/<ID>-<description>/`. Read the feature spec file first. Do not build from a Draft feature spec.
 >
 > The project spec is `docs/project/PROJECT.md`. Read the goals, constraints, and quality targets that the feature spec names. Do not read the whole spec for each task.
 
@@ -149,7 +150,7 @@ python3 -I .agents/skills/docs-features/scripts/check_feature_docs.py docs
 The checker finds wrong names, missing status or approval lines, duplicate IDs, untested requirements, and features missing from the index.
 In a feature spec, it also finds missing sections, wrong sensitivity values, and broken **Related** links. It finds requirements that do not use one of the five forms. It finds a missing clarity check on an Approved feature spec.
 The checker warns about a number with no **Why:** and more than 5 open items. It warns about missing design decisions, incomplete source coverage rows, and missing UX states. It also checks shared contract references.
-Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `features` folder.
+Exit 0 means no failures. Exit 1 means failures. Exit 2 means no `milestones` folder.
 
 ```sh
 python3 -I .agents/skills/docs-features/scripts/check_project_spec.py docs

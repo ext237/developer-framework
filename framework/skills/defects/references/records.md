@@ -19,7 +19,7 @@ When a review missed the defect, write the review in **Missed by**. The defect t
 
 | When | Record |
 | --- | --- |
-| During development | One entry in `docs/features/<feature folder>/<feature ID>-DEFECTS.md`. Git tracks this file. IDs: the feature ID, `D`, and a 2-digit number: `JAMES-004-D01`. |
+| During development | One entry in `docs/milestones/milestone-<number>/<feature folder>/<feature ID>-DEFECTS.md`. Git tracks this file. IDs: the feature ID, `D`, and a 2-digit number: `JAMES-004-D01`. |
 | After release, `AGENTS.md` says GitHub issues | One issue for each defect, with the label `defect`. The issue title starts with the record ID. Each attempt is a new comment. |
 | After release, `AGENTS.md` says files | One file in `docs/defects/` for each defect, with the name below. |
 

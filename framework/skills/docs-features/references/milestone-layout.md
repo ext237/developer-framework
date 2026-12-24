@@ -1,6 +1,6 @@
 # Milestone document layout
 
-This document records the target layout and milestone test rule for projects that use the framework. The current scripts and other instructions still use `docs/features/`. They must be updated before this layout is used for a project.
+This document records the layout and milestone test rule for projects that use the framework.
 
 ## Hierarchy
 
@@ -21,19 +21,19 @@ docs/
                 PROJ-001-SEC.md
                 PROJ-001-TASKS.md
                 tasks/
-                    PROJ-001-T01.md
-                    PROJ-001-T02.md
+                    PROJ-001-T01-first-step.md
+                    PROJ-001-T02-second-step.md
             PROJ-002-short-name/
                 PROJ-002-FEATURE.md
                 PROJ-002-TASKS.md
                 tasks/
-                    PROJ-002-T01.md
+                    PROJ-002-T01-first-step.md
         milestone-2/
             PROJ-003-short-name/
                 PROJ-003-FEATURE.md
                 PROJ-003-TASKS.md
                 tasks/
-                    PROJ-003-T01.md
+                    PROJ-003-T01-first-step.md
 ```
 
 Use the existing feature and task IDs. A milestone folder groups features; it does not replace their IDs. The project spec and document index must link to the feature's actual folder and identify its milestone.
@@ -43,7 +43,3 @@ Use the existing feature and task IDs. A milestone folder groups features; it do
 Run tests when the owner requests them. Do not run tests after every edit.
 
 At the end of each milestone, run the required milestone tests and resolve failures before work starts on the next milestone. Record the results. A request for tests during a milestone does not replace the required end-of-milestone tests.
-
-## Transition
-
-The current feature and task checkers, paths, templates, and agent instructions must be updated together to support this hierarchy and the milestone test rule. Existing projects need a migration that preserves their documents, IDs, and links. Until that work is complete, the existing `docs/features/` layout remains the supported layout.
