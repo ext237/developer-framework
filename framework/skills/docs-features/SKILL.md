@@ -14,6 +14,10 @@ metadata:
 **Goal:** a person or an agent finds all documents for one feature in one place.
 Each name says what the document is. Each requirement can be traced to its tests, and up to a project goal or constraint.
 
+## Milestone hierarchy
+
+The target structure groups features under numbered milestone folders. Tasks and subtasks stay under their feature. See [milestone layout](references/milestone-layout.md) for the target structure and milestone test rule. The layout below remains the supported layout until the scripts and related instructions are updated.
+
 ## Layout
 
 ```text
