@@ -140,6 +140,10 @@ A developer gets one try at a task. When acceptance tests fail, the coordinator 
 
 Correct the actual cause or send it to the appropriate owner. Requirements control if code and tests disagree. When the cause is unclear, record what is known and give a focused follow-up to the appropriate agent. Split the task only when the evidence indicates that smaller parts will help; do not split merely because a test failed. An **Escalated** result with the claim `Test fails` gets the same review. The coordinator decides without asking the owner.
 
+When one test fails and the others pass, check that test against the rule in the task first. A wrong expected value is a task defect, not a developer failure. Fix the test, and do not count the run against the tier.
+
+A test with no result is NOT RUN, not failed. Example: a crash in other code stopped the run before the test reported. Do not split the task or start a new run for it. At the next test run, run the task's tests alone.
+
 Each test can fail at the same time, or the test run can stop at its time limit. Then look for a shared crash or hang before a split. Give the relevant failure output to the appropriate agent. That run counts in the run limit.
 
 1. Split the work into 2 or 3 parts. Each part is one function or one step of the result. Example: a long validation function becomes one helper for each group of rules.

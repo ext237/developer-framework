@@ -34,6 +34,8 @@ Report the results of these tools. Do not look for the same problems by hand.
 - A fix changes the cause, not only the symptom. Use the `defects` skill.
 - A fix adds a guard only when the contract allows the case. Guards: a null check, a default value, an empty `catch`, a retry, or an early return. Report each other guard as a symptom patch.
 - A required field stays required in parsing and validation code. A required field that the code makes optional, with a default, hides a missing value. Report it, also when each test passes.
+- A `catch` covers only the call that it guards. A check that throws its own error, such as "newer version", is outside that block. A `catch` that changes a specific error into a general one, such as "unreadable", is a finding.
+- Code that deletes or remakes data to recover from an error names each error that leads there. Each error must prove that the data is lost. A busy, locked, or permission error does not. A test holds the store open with a second connection.
 
 ## Tests
 

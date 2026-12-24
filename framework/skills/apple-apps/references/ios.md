@@ -11,6 +11,7 @@
 1. Save the user's unsaved input when the app goes to the background.
 2. Restore the user's place with scene storage or state restoration.
 3. Finish or cancel work before the system suspends the app. Use `BGTaskScheduler` for deferred work.
+    Turn on a background mode only when the feature needs it. App Review checks each mode.
 4. Handle a lost or slow network. Show the offline state and keep the user's data.
 5. Handle an expired session. Ask the user to sign in again without losing their input.
 
@@ -32,8 +33,15 @@
 1. Test touch, a hardware keyboard on iPad, pointer input, and Switch Control where it applies.
 2. Follow the `swiftui` skill's accessibility rules for VoiceOver, Dynamic Type, motion, and contrast.
 
+## Stored data and updates
+
+1. Version the data model. With SwiftData, use `VersionedSchema` and a `SchemaMigrationPlan`. With Core Data, use a new model version and a migration.
+2. Test each migration with a copy of the data from the last release. Install the last release, add data, then install the new build.
+3. When a migration fails, keep the old store. Do not delete it to start again. Show an error, and report the failure.
+4. Do not delete or remake a store on an error that does not prove damage. See the `sql` skill.
+5. Back up only the data that the person cannot get again. Mark a large file that the app can download again with `isExcludedFromBackup`.
+
 ## App Store
 
-1. Keep the App Privacy answers in App Store Connect the same as the privacy manifest.
-2. Use the App Store's in-app purchase for digital goods where the App Store rules require it.
-3. Test each build in TestFlight before release.
+1. Follow [app-store.md](app-store.md) for App Review, accounts, purchases, tracking, metadata, and the upload.
+2. Test each build in TestFlight before release.

@@ -1,6 +1,6 @@
 ---
 name: apple-apps
-description: Standards for iPhone, iPad, and Mac apps - platform versions, app lifecycle, permissions and privacy manifests, Keychain and data protection, App Transport Security, App Sandbox, entitlements, XPC and helpers, signing, Hardened Runtime, notarization, App Store and Developer ID distribution, Xcode project layout, and device testing. Use when creating, changing, reviewing, testing, or releasing an iOS, iPadOS, or macOS app, extension, widget, or helper.
+description: Standards for iPhone, iPad, and Mac apps - platform versions, app lifecycle, permissions and privacy manifests, Keychain and data protection, App Transport Security, App Sandbox, entitlements, XPC and helpers, signing, Hardened Runtime, notarization, App Review rules, App Store Connect, in-app purchases, account deletion, App Store and Developer ID distribution, Xcode project layout, data migration, and device testing. Use when creating, changing, reviewing, testing, or releasing an iOS, iPadOS, or macOS app, extension, widget, or helper.
 license: MIT
 metadata:
   author: "Joe Lippeatt"
@@ -27,6 +27,8 @@ Use this skill with `swift` for code, `swiftui` for SwiftUI views, and `apple-ui
 10. Keep signing certificates, profiles, and notarization credentials out of the repository and out of untrusted build steps.
 11. Test on a simulator and at least one physical device or Mac for each supported platform before release.
 12. Do not add a package, SDK, extension, or embedded binary without human approval.
+13. An update never loses the person's data. Test each data model change with data from the last release.
+14. Before the design of an App Store app is Approved, check it against [references/app-store.md](references/app-store.md). Check it again before each submission.
 
 ## Read more only when needed
 
@@ -35,6 +37,7 @@ Use this skill with `swift` for code, `swiftui` for SwiftUI views, and `apple-ui
 | iPhone or iPad behavior: lifecycle, scenes, background work, data protection, extensions | [references/ios.md](references/ios.md) |
 | Mac behavior: windows, menus, sandbox, XPC, helpers, Developer ID, notarization | [references/macos.md](references/macos.md) |
 | Permissions, privacy manifests, Keychain, ATS, web views, signing | [references/security.md](references/security.md) |
+| App Review, accounts, purchases, tracking, metadata, upload, rejections | [references/app-store.md](references/app-store.md) |
 | Xcode project layout, targets, assets, data locations | [references/project-layout.md](references/project-layout.md) |
 | Device tests, accessibility checks, performance, release checks | [references/testing.md](references/testing.md) |
 | Reviewing an app change or a release | [references/review.md](references/review.md) and [references/security.md](references/security.md) |

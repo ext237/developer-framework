@@ -2,7 +2,7 @@
 """Owner gate: Claude runs no test, check, commit, push, or merge unless the owner's last message asks for it.
 
 UserPromptSubmit  Records the words of the owner's last message for the session.
-PreToolUse Bash   Blocks a test or check command unless the last message asks for one, such as "run the tests".
+PreToolUse Bash   Blocks a test or check command unless the last message asks for one: it says "test", or such as "run the checks".
                   A git command that names a test file, such as "git add tests/test_app.py", is not a test run.
                   Blocks a commit, a push, or a PR merge unless the last message says "commit", "push", or "merge".
                   Blocks a branch delete on GitHub unless the last message asks for a push, or asks to delete
@@ -51,8 +51,10 @@ def runs_test(command: str) -> bool:
     return False
 
 
-# An ask: a verb, then the object in the same sentence, such as "run the tests".
-TEST_ASK = re.compile(r"\b(?:run|re-?run|execute|start|do)\b[^.?!\n]{0,40}?\b(?:tests?|checks?)\b", re.IGNORECASE)
+# An ask: the word "test" alone, as AGENTS.md tells the owner ("test and merge"), or a verb and its object,
+# such as "run the checks".
+TEST_ASK = re.compile(r"\btest(?:s|ing)?\b|\b(?:run|re-?run|execute|start|do)\b[^.?!\n]{0,40}?\bchecks?\b",
+                      re.IGNORECASE)
 
 # Commands that change Git history or GitHub.
 GIT_COMMAND = re.compile(r"\bgit\s+(?:-\S+\s+)*(?:commit|push)\b|\bgh\s+pr\s+merge\b")
