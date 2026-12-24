@@ -11,6 +11,7 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 3. State the preconditions: the user role, the test data, and the starting screen or state.
 4. Write one action per step. Use the names that the user interface shows.
 5. State the expected result with exact values, such as `Total: 42.00` or 2 rows. "Works" and "is recorded" are not results.
+    When code and a test disagree, compare both with the task and the approved feature requirements. The requirements control the expected behavior. Report an unresolved requirement gap to the coordinator.
    Give the exact test data in the preconditions.
 6. Test the normal path, the limits, and each failure path in the requirement. Bad input includes a missing value, the wrong type, and a value out of range. Examples of failure paths are a repeated request, two users who change one record, and a lost connection.
    Test only the failure paths that the project's actors and constraints allow. Skip a failure path that a non-goal excludes, such as two users on a one-user app.
@@ -37,7 +38,7 @@ Copy [../assets/QA-template.md](../assets/QA-template.md) to start.
 1. Record each run of each case as a new row in the **Results** table. Leave the table empty until the first run.
 2. Put the run's files in a run folder in `.agents/runs/`. The `definition-of-done` skill's `references/test-records.md` gives the layout.
 3. Use PASS, FAIL, BLOCKED, or NOT RUN.
-4. When a case fails, keep the expected result unchanged. Record the defect link.
+4. When a case fails, record the result and the defect link. Do not change the expected result to make code pass. When the coordinator establishes that the test contradicts an approved requirement, correct the test and retain the prior result.
 5. Keep the case steps unchanged when you record a result. Change steps only when the requirement changes.
 
 ## Manual-verification mode

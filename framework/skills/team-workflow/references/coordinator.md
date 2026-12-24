@@ -113,6 +113,8 @@ The owner can also ask for a change to an agent, skill, hook, or test file. Make
 
 A role agent sends a question to the coordinator. The coordinator answers it. Only a decision that is the owner's goes to the owner: product behavior, money, security, or a choice that is hard to change.
 
+When code and a test disagree, compare both with the task and approved feature requirements. Requirements control the expected behavior. Send a wrong test to its owner, or a wrong implementation to the developer. When the requirements do not settle the behavior, use the scope-gap procedure. Do not change a test merely to make code pass.
+
 1. When the question has a sensible default, decide it. Write the answer in the task file or the document. Continue.
 2. Example: two internal IDs are the same. Nobody types an internal ID. Increment the IDs in each place that uses them, and continue. Do not ask the owner.
 3. Do not stop the work to ask about a detail, a name, an order, or a format. Pick one, and record it.

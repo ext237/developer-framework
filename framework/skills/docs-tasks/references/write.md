@@ -41,6 +41,8 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
     An earlier Advisory finding or idea not proved is not a requirement. Do not design for it, unless the owner made it a requirement.
 6. Give each acceptance test exact values. "It works" and "is recorded" are not values.
 7. Link each acceptance test to the QA case that it automates, when there is one.
+   When a test and the code disagree, compare both with the task and the approved feature requirements. Requirements control the expected behavior. Do not assume the existing code or the test is correct.
+   Correct the part that conflicts with the requirements. When the requirements do not settle the behavior, report the gap to the coordinator. Use the scope-gap procedure when the approved requirement must change.
 8. Write each "do not" as a fact: "Do not call `Task::save()` events for history. `TaskService::update()` calls the recorder." Not: "Do not rely only on model events."
 9. Do not copy project rules into the task. Test data, evidence, commit, and review rules go in `AGENTS.md` once.
 10. Short sentences do not mean less information. Use more sentences, not fewer facts.
