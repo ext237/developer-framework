@@ -32,7 +32,7 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 1. Write the task files of a batch together, with their acceptance tests and interface stubs. The `docs-tasks` skill limits a batch to 3 task files ahead of the code.
 2. The batch passes the Ready check, the design check, and the approval sweep before the first handoff.
 3. Hand off the tasks of a batch as one chain, in the order of the task map. Start the next task after the task before it merges into the feature branch. Do not stop between tasks to report.
-4. When a task fails, stop the chain. Split the task or raise its tier, as the `docs-tasks` skill's `references/tiers.md` says. Continue the chain when the task is Done.
+4. When a task fails, stop the chain. Briefly review the failure and address its cause, as the `docs-tasks` skill's `references/tiers.md` says. Split the task only when smaller parts will help. Continue the chain when the task is Done.
 5. When the run limit stops a task, continue with the tasks of the chain that do not depend on it. The **Depends on:** lines tell you which tasks.
 6. While a chain runs, write the next task file each time a task of the chain is Done. The task author never changes a file that the chain changes. An author agent counts in the limit of 2 agents at the same time.
 7. A task can depend on a task that is not Done. Write its **Current state** from the task file of that task. Before its handoff, compare **Current state** with the merged code, and correct it.
@@ -190,9 +190,9 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 4. Use a `t2` model for the main session for other work.
 5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs and on each **Done** hand-back. Give `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
     Answer each question in the task file. Give an escalated task to the next tier up.
-    When the change fails the acceptance tests, split the task first. Raise the tier only when a part fails.
+    When the change fails the acceptance tests, briefly review the failure and address its cause before deciding whether to split the task or raise its tier.
     When a role agent fails a test, give it only the test name and the failure output of the run.
-    Do not read the test to find a fix. Never give code, values, or hints that aim to pass the test.
+    Read a test when needed to determine whether it matches the requirements. Never give code, values, or hints that aim only to pass the test.
     The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims" and "Split a failed task".
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.
 7. Write the task ID on the **Task:** line of each handoff. The usage log finds the task ID in the handoff.

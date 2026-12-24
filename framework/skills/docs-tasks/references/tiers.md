@@ -136,9 +136,11 @@ A free-text reason, such as "too complex", is not a claim.
 
 **Goal:** a failed task stays at its tier when smaller parts of the work can pass.
 
-A developer gets one try at a task. When the change fails the acceptance tests, split the task before you raise the tier. An **Escalated** result with the claim `Test fails` is the same. The split is the coordinator's decision. Do not ask the owner.
+A developer gets one try at a task. When acceptance tests fail, the coordinator first makes a brief review of the failure output and the relevant task and feature requirements. Look at the affected code, test, or dependency only as needed to identify the likely cause. Do not start a separate review agent or run more tests solely for this step. Tests run only on request or at milestone end.
 
-When each test fails at the same time, or the test run stops at its time limit, do not split the task. The cause is usually one crash or one hang in the new code. Give the failure output to a new agent of the same tier. That run counts in the run limit.
+Correct the actual cause or send it to the appropriate owner. Requirements control if code and tests disagree. When the cause is unclear, record what is known and give a focused follow-up to the appropriate agent. Split the task only when the evidence indicates that smaller parts will help; do not split merely because a test failed. An **Escalated** result with the claim `Test fails` gets the same review. The coordinator decides without asking the owner.
+
+When each test fails at the same time, or the test run stops at its time limit, investigate a shared crash or hang before considering a split. Give the relevant failure output to the appropriate agent. That run counts in the run limit.
 
 1. Split the work into 2 or 3 parts. Each part is one function or one step of the result. Example: a long validation function becomes one helper for each group of rules.
 2. In **Changes**, write each part as `Part 1:`, `Part 2:`, and so on. Give the function of each part, with its types, its inputs, and its outputs.
