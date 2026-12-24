@@ -43,6 +43,7 @@ Give each case one result:
 | NOT RUN | The case was not run yet. |
 
 Never change the expected result in the QA or SEC document to match a failure. The `defects` skill covers the fix.
+Record a Python test timeout as FAIL. Give the file, limit, duration, output, and cleanup result. State when cleanup could not be verified. Do not record a timed-out test as PASS.
 
 ## Hand-off between agents
 

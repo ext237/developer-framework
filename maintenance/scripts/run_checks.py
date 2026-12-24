@@ -26,7 +26,7 @@ Commands:
         Also add one row for each test and each action to test-times.csv. Temporary, for issue #64.
         With --csv, the framework tests run one after another, so that each test has its own time.
 
-The framework test files run at the same time, each in its own process. The test files use temporary folders only.
+The repository and framework test files run at the same time, each in its own process. With --csv, they run in sequence.
     python3 -I maintenance/scripts/run_checks.py --verbose
         Also show the full output of each check.
     python3 -I maintenance/scripts/run_checks.py --python-test-timeout 300

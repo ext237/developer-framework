@@ -4,11 +4,15 @@
 
 A project that uses the skills runs its own checks, with the tools from the skills that it installed.
 
+The repository and framework test groups run each Python test file separately. The target is 5 minutes per file. The default limit is 15 minutes per file. Use `--python-test-timeout` for a shorter limit. The 5-minute target and 15-minute limit do not apply to other test types or to the full suite.
+
+On Windows, the current runner cannot guarantee cleanup of a child after its parent exits. The Job Object fix is documented in the `definition-of-done` skill and is not implemented. Report unverified cleanup.
+
 ## Contents
 
 | Path | Use |
 | --- | --- |
-| `scripts/run_checks.py` | Runs all the checks of the GitHub "Checks" workflow on this computer, one at a time. It shows the time of each check. Use `--repo`, `--framework`, or `--project` to run only one group. Use `--fast` to leave out the browser tests, and `--browser` to run only them. The framework test files run at the same time, each in its own process. With `--csv`, it adds one row for each test and each action to `test-times.csv`. |
+| `scripts/run_checks.py` | Runs repository checks. Use `--repo`, `--framework`, or `--project` to select a group. Use `--fast` or `--browser` to select browser tests. Python test files run in separate processes. With `--csv`, they run in sequence and add rows to `test-times.csv`. |
 | `scripts/project_pass.py` | Runs the checks that a project owner runs before a merge, in the local test project. It shows the time of each action. |
 | `hooks/pre-commit` | The Git pre-commit hook for this repository. It runs the document check and the writing check on the staged Markdown files, and blocks the commit when one fails. Install it in each clone: `cp maintenance/hooks/pre-commit .git/hooks/pre-commit`. |
 | `hooks/owner_gate.py` | The Claude Code owner-gate hook for this repository. It blocks a test, a check, a commit, a push, or a merge when the owner's newest message does not ask for it. `.claude/settings.json` starts it, so it needs no install. It writes only to `.claude/hooks/state/owner-gate/`. |

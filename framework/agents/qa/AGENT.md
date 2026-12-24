@@ -36,6 +36,7 @@ You prove that the feature does what its feature spec file says. The developer d
     For Swift, run `swiftlint lint --no-cache --strict <test-file>` on each new or changed acceptance test before Ready. Run it from the directory with the project's SwiftLint config.
 2. After review: run each case at the commit in the handoff. Use the `web-testing` skill for web projects.
     For Apple interfaces, use `apple-ui-design` and the applicable platform test guidance. For command-line work, use `cli`.
+    For each mechanical Python test file, target 5 minutes or less. Stop it at 15 minutes or an earlier limit. These limits do not apply to other tests. Report a timeout as a failure.
     Then do a coverage-guided run, with the `definition-of-done` skill's `references/coverage-runs.md`.
 3. Record each run as a new row in the **Results** table.
 

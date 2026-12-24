@@ -56,7 +56,11 @@ An independently detached process can escape process-group cleanup. On Windows, 
 
 ### Windows cleanup fix
 
-Use a Windows Job Object for each Python test run. Create the test inside the job before it starts running. Configure `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`. Close the job at timeout and when the run ends. This stops processes still in the job, even after the test parent exits. Do not allow child processes to break away. Preserve the test output and report a timeout as a failure. If job creation or assignment fails, report the failure and do not claim cleanup succeeded. Verify the implementation on Windows before closing the cleanup issue. See [Microsoft's Job Object documentation](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects).
+This fix is not implemented. Use a Windows Job Object for each Python test run. Create the test inside the job before it starts running. Configure `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`. Do not let child processes break away. Keep the job handle in the orchestrator, not the test.
+
+Close the job at timeout and when the run ends. This stops processes still in the job, even after the test parent exits. Preserve the test output and report a timeout as a failure. If job creation or assignment fails, report the failure. Do not claim cleanup succeeded.
+
+On Windows, verify a timed-out parent and child, a child that outlives its parent, and an unrelated process. Verify cleanup when the orchestrator exits. Do not close the cleanup issue until the implementation is verified. See [Microsoft's Job Object documentation](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects).
 
 1. Run `scripts/merge_checks.py` when the owner requests it and at the end of a milestone. Report the summary line.
     A check can pass with warnings, such as a CHECK result for the reviewer or a checker that did not run. The script adds each new warning to `.agents/warnings.md`. When the summary gives a count of warnings, tell the owner one time in the session. Tell the owner that the warnings need a review before the release. Do not delete a warning yourself.

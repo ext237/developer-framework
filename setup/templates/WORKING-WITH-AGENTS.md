@@ -59,6 +59,10 @@ When `docs/README.md` does not exist, start the documentation workflow before fe
     When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
     A check can pass with warnings. The checks add each new warning to `.agents/warnings.md`, and the last lines give the count. Review the warnings before a release. Fix the cause or accept it, then delete the line.
 
+For each mechanical Python test file, the target is 5 minutes or less. The runner stops it after 15 minutes, or an earlier configured limit. These limits do not apply to other test types. The runner reports a timeout as a failure. It can prepare a temporary diagnostic test with extra logging, but runs that test only on request.
+
+On Windows, cleanup can miss a child after its parent exits. A Job Object fix is documented but not implemented. The agent must report cleanup that it cannot verify.
+
 ## What you approve
 
 You lead the project. When you ask the coordinator for something, the coordinator does it, or tells you why you should wait. It never tells you to do the work yourself. The list below is what the agents ask you about, when you did not already ask for it.
