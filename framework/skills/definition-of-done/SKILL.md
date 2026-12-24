@@ -11,15 +11,17 @@ metadata:
 
 # Definition of done
 
-**Goal:** a change merges only when each required check ran on the exact code that merges, and passed.
+**Goal:** a milestone merges into `main` only when each required check ran on the exact code that merges, and passed.
+
+Task and feature merges into the milestone branch can precede milestone tests. Record tests that did not run as NOT RUN. Complete the required milestone tests before starting the next milestone.
 
 ## Always apply
 
 1. A test result counts only for the commit that it tested. When the code changes after a test, run the affected tests again.
-2. A required check that failed, was blocked, or did not run stops the merge. Never report it as passed.
+2. A required check that failed, was blocked, or did not run stops the milestone merge into `main`. Never report it as passed.
 3. A test that failed and then passed on a retry is not a pass. Record both results, and find the cause.
 4. The author of a change does not approve or merge it. The project's `AGENTS.md` names who can merge into `main`.
-    In a development round, the coordinator merges task and feature branches into the milestone branch when the checks pass. The `team-workflow` skill's `references/git.md` gives the rules.
+    In a development round, the coordinator merges task and feature branches into the milestone branch. The `team-workflow` skill's `references/git.md` gives the rules.
 5. A merge is not a release. A release, and each change to production, needs a person's approval.
 6. Report each check that did not run, and why. Do not leave it out. When a tool is missing, stop all work and ask the owner, as the project's `AGENTS.md` says.
 
@@ -48,7 +50,7 @@ metadata:
 
 [scripts/merge_checks.py](scripts/merge_checks.py) runs the checks that apply to the change. They are the secret scan, the checker of each installed skill, and the lint checks of the Claude Code hooks. They also include each project test that has a test header. The script ends with one summary line: PASS, BLOCKED with each failed check, or STOPPED with each missing tool.
 
-1. Run `scripts/merge_checks.py` before each merge, and report the summary line.
+1. Run `scripts/merge_checks.py` when the owner requests it and at the end of a milestone. Report the summary line.
     A check can pass with warnings, such as a CHECK result for the reviewer or a checker that did not run. The script adds each new warning to `.agents/warnings.md`. When the summary gives a count of warnings, tell the owner one time in the session. Tell the owner that the warnings need a review before the release. Do not delete a warning yourself.
 2. The script finds each tool before any check runs. When a tool is missing, no check runs, and the script stops. Then stop all work, and ask the owner, as the project's `AGENTS.md` says.
 3. Setup can install [assets/pre-push-template.sh](assets/pre-push-template.sh) as `.git/hooks/pre-push`. Then the checks run before each push, also when the owner pushes without an agent.

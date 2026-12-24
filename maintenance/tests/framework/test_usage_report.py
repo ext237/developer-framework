@@ -44,7 +44,7 @@ class UsageReportTests(unittest.TestCase):
         self.root = Path(self.folder.name)
         (self.root / ".agents" / "agents").mkdir(parents=True)
         (self.root / ".agents" / "agents" / "models.json").write_text(MODELS.read_text(encoding="utf-8"), encoding="utf-8")
-        tasks = self.root / "docs" / "features" / "JAMES-004-history" / "tasks"
+        tasks = self.root / "docs" / "milestones" / "milestone-1" / "JAMES-004-history" / "tasks"
         tasks.mkdir(parents=True)
         (tasks / "JAMES-004-T02-record.md").write_text("# JAMES-004-T02: Record\n\n**Tier:** t1. Two files.\n", encoding="utf-8")
         lines = [
@@ -240,7 +240,7 @@ class UsageReportTests(unittest.TestCase):
 
     def test_rejected_claim_in_the_work_log_fails_the_task(self) -> None:
         self.write_activity([("2026-12-01", "t1", "luna", "JAMES-004-T02", "Done")])
-        task = self.root / "docs" / "features" / "JAMES-004-history" / "tasks" / "JAMES-004-T02-record.md"
+        task = self.root / "docs" / "milestones" / "milestone-1" / "JAMES-004-history" / "tasks" / "JAMES-004-T02-record.md"
         task.write_text(task.read_text(encoding="utf-8") + "\n## Work log\n\nRejected Escalated (t0): the fact is in Errors.\n", encoding="utf-8")
         self.assertNotIn("Last failed task", self.run_report("--probation").stdout)
         task.write_text(task.read_text(encoding="utf-8") + "Rejected Question (t1): the task gives the table.\n", encoding="utf-8")
@@ -248,7 +248,7 @@ class UsageReportTests(unittest.TestCase):
 
     def test_split_in_the_work_log_fails_the_task_for_that_tier_only(self) -> None:
         self.write_activity([("2026-12-01", "t1", "luna", "JAMES-004-T02", "Done")])
-        task = self.root / "docs" / "features" / "JAMES-004-history" / "tasks" / "JAMES-004-T02-record.md"
+        task = self.root / "docs" / "milestones" / "milestone-1" / "JAMES-004-history" / "tasks" / "JAMES-004-T02-record.md"
         task.write_text(task.read_text(encoding="utf-8") + "\n## Work log\n\nSplit into 2 parts (t0): test_saves_change.\n", encoding="utf-8")
         self.assertNotIn("Last failed task", self.run_report("--probation").stdout)
         task.write_text(task.read_text(encoding="utf-8") + "Split into 3 parts (t1): test_lists_changes.\n", encoding="utf-8")

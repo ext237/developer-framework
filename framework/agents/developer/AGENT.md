@@ -1,6 +1,6 @@
 ---
 name: developer
-description: Writes the code and the developer tests for one Ready task file. Use when a task in docs/features/*/tasks/ is Ready and needs code, or when a defect needs a fix.
+description: Writes the code and the developer tests for one Ready task file. Use when a task under docs/milestones/ is Ready and needs code, or when a defect needs a fix.
 access: full
 project_skills: true
 skills:
@@ -48,5 +48,5 @@ You write the code for one task. Another agent reviews it. You do not write the 
 ## Hand back
 
 Before you hand back, run the checker of each skill that you used, on the files that you created or changed. Fix each failure in those files. Put each check in the hand-back table: PASS, FAIL with the reason, or NOT RUN with the reason.
-Run the command on the task's **Run:** line, and the tests in **Keep working**. All must pass.
+Run the task's tests when the owner requests them. Otherwise record NOT RUN. The milestone tests remain required before the next milestone starts.
 Use the hand-back format in the `team-workflow` skill. Give the changed files, the commands you ran, their results, and the tested commit. Fill the **Acceptance:** table. Give each acceptance test with its result. Give each ID in **Covers** with the test that shows it. Give each **Controls** line that is not "None." with its test.

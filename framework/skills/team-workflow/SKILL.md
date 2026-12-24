@@ -50,7 +50,7 @@ Write each handoff, hand-back, findings file, notice, and lesson with the `asd-s
 4. Check each hand-back against the files and the test results. Do not accept a summary as proof.
 5. Show each failed, blocked, or not-run check to the owner. Never hide one in a summary.
 6. Only the people in `AGENTS.md` merge into `main` and release. A role agent never merges.
-    In a development round, the coordinator merges task and feature branches into the milestone branch when the checks pass. See "Milestone branches" in [references/git.md](references/git.md).
+    In a development round, the coordinator merges task and feature branches into the milestone branch. See "Milestone branches" in [references/git.md](references/git.md).
 7. For small work, the main session can code. A separate `reviewer` agent still reviews it at merge.
 8. After a `reviewer` hand-back, run `git status --porcelain` in the reviewer's working folder. The output must be empty.
     A change by the reviewer fails the review. Discard the change, and give the review to a new `reviewer` agent.
@@ -67,7 +67,7 @@ Continue the work that the permission does not block.
 
 **When:** at merge. No reviewer, QA, or security agent runs after each task. The coordinator checks each hand-back and its test results. When the owner asks to merge, the coordinator asks which reviews to run: the code review, the QA run, and the security review. Asking to merge does not start a review. The coordinator runs only the reviews that the owner requests.
 
-A milestone merge into `main` is different. It needs the code review, the QA run, and the security review of each feature. The coordinator reminds the owner, and runs them when the owner approves. In a development round, code reviews happen only at the end of a milestone. A task or feature merge into the milestone branch starts no review. A review starts when the owner requests it. It also starts when the owner says to finish the coding and then do the reviews. See "Merge a milestone into main" in [references/git.md](references/git.md).
+A milestone merge into `main` is different. It needs the code review, the QA run, and the security review of each feature. The coordinator reminds the owner, and runs them when the owner approves. Complete milestone tests before work on the next milestone. In a development round, code reviews happen only at the end of a milestone. A task or feature merge into the milestone branch starts no review. A review starts when the owner requests it. It also starts when the owner says to finish the coding and then do the reviews. See "Merge a milestone into main" in [references/git.md](references/git.md).
 
 `performance` is not part of this change. It runs when the developer wrote "Measure" for the performance impact, or when the owner asks. Do not start it for other changes.
 

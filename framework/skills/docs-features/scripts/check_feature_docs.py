@@ -6,7 +6,7 @@
 """Check feature documents for names, status, IDs, traceability, and the index.
 
 Usage: check_feature_docs.py <docs-folder>
-The docs folder contains README.md (the index) and features/.
+The docs folder contains README.md (the index) and milestones/.
 
 A missing QA or SEC case is a failure when the feature spec is Approved or Done.
 It is a warning while the feature spec is Draft.
@@ -459,12 +459,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("docs", nargs="?", default="docs")
     docs_dir = Path(parser.parse_args().docs)
-    features_dir = docs_dir / "features"
-    if not features_dir.is_dir():
-        print(f"FEATURE DOCS: no folder {features_dir}", file=sys.stderr)
+    milestones_dir = docs_dir / "milestones"
+    if not milestones_dir.is_dir():
+        print(f"FEATURE DOCS: no folder {milestones_dir}", file=sys.stderr)
         return 2
     report = Report()
-    folders = sorted(p for p in features_dir.iterdir() if p.is_dir())
+    for folder in milestones_dir.iterdir():
+        if folder.is_dir() and not re.fullmatch(r"milestone-[1-9][0-9]*", folder.name):
+            report.add(True, folder, "milestone folder must be named milestone-<positive number>")
+    folders = list(milestones_dir.glob("milestone-[0-9]*/*"))
+    folders = sorted(p for p in folders if p.is_dir())
     features = [f for f in (load_feature(folder, report) for folder in folders) if f]
     for feature in features:
         check_required_docs(feature, report)

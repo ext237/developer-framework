@@ -94,7 +94,7 @@ None.
 UX_STATES = "| First use | Text. |\n| Empty | Text. |\n| Loading | Spinner. |\n| Partial | One row. |\n| Normal | Rows. |\n| Error | Text. |\n| No permission | Text. |\n"
 QA = document("QA", APPROVED, f"**{FID}-Q01** Saves rows.\n**Covers:** {FID}-R01\n")
 SEC = document("SEC", APPROVED, f"**{FID}-S01** Only owners see rows.\n**Covers:** {FID}-R01\n")
-INDEX = f"# Docs\n\n**Project code:** JAMES\n\n- [{FOLDER}](features/{FOLDER}/{FID}-FEATURE.md)\n"
+INDEX = f"# Docs\n\n**Project code:** JAMES\n\n- [{FOLDER}](milestones/milestone-1/{FOLDER}/{FID}-FEATURE.md)\n"
 
 
 class FeatureDocsTest(unittest.TestCase):
@@ -111,7 +111,7 @@ class FeatureDocsTest(unittest.TestCase):
 
     # Write the docs folder and return the exit code and the output.
     def run_check(self) -> tuple[int, str]:
-        feature = self.docs / "features" / FOLDER
+        feature = self.docs / "milestones" / "milestone-1" / FOLDER
         feature.mkdir(parents=True, exist_ok=True)
         for name, text in self.files.items():
             (feature / name).write_text(text, encoding="utf-8")
@@ -182,7 +182,7 @@ class FeatureDocsTest(unittest.TestCase):
         # A successful QA case does not remove the need for SEC coverage.
         self.files[f"{FID}-QA.md"] = QA.replace(f"{FID}-R01", f"{FID}-R02")
         del self.files[f"{FID}-SEC.md"]
-        (self.docs / "features" / FOLDER / f"{FID}-SEC.md").unlink()
+        (self.docs / "milestones" / "milestone-1" / FOLDER / f"{FID}-SEC.md").unlink()
         code, output = self.run_check()
         self.assertEqual(code, 1, output)
         self.assertIn("[security] requirement has no SEC case", output)
@@ -345,6 +345,12 @@ class FeatureDocsTest(unittest.TestCase):
         result = subprocess.run([sys.executable, "-I", str(SCRIPT), str(self.docs)],
                                 capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
+    def test_milestone_folder_must_have_a_number(self) -> None:
+        (self.docs / "milestones" / "release-one").mkdir(parents=True)
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("milestone folder must be named", output)
 
 
 if __name__ == "__main__":

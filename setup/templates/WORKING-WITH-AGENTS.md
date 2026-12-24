@@ -53,8 +53,8 @@ When `docs/README.md` does not exist, start the documentation workflow before fe
     The coordinator does not ask you to review each task. When you can use something new by hand, such as a screen or a command, you get a try-out. It gives the exact steps and the expected result of each step. Tell the coordinator the step number and what you saw. The work continues while you try it.
 5. When you ask to merge, the coordinator asks which reviews to run: the code review, QA, and security review. Asking to merge does not start a review. The coordinator runs only the reviews that you request. The reviewers review at the same time, and the coordinator puts their findings in one list. The developer fixes them in one pass. The coordinator applies a mechanical fix itself, such as a rename that the review names exactly. Then `qa` and `security` test the code. `performance` runs when the developer wrote "Measure" for the performance impact, or when the owner asks.
 6. The coordinator checks the definition of done, and reports to you.
-7. Each milestone has its own branch, such as `milestone-1`. The coordinator merges each task and each feature into it when the checks pass, and does not ask you. Only a merge into `main` needs you.
-    Before a milestone merges into `main`, the coordinator reminds you of what it needs. It needs the full tests, the code review, QA, and the security review of each feature. It also needs your try-outs. You approve the test run and the merge.
+7. Each milestone has its own branch, such as `milestone-1`. The coordinator merges each task and feature into it. Only a merge into `main` needs you.
+    Before a milestone merges into `main`, the coordinator reminds you of what it needs. It needs the full tests, the code review, QA, and the security review of each feature. It also needs your try-outs. You approve the test run and the merge. The milestone tests must pass before work starts on the next milestone.
     A bug fix does not use milestone branches. You decide its branch, its reviews, and its merge.
     When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
     A check can pass with warnings. The checks add each new warning to `.agents/warnings.md`, and the last lines give the count. Review the warnings before a release. Fix the cause or accept it, then delete the line.
@@ -75,7 +75,7 @@ When you approve a commit, a push, a merge, or a test run, put that word in your
 
 | Documents | Folder |
 | --- | --- |
-| Feature requirements, QA cases, and security cases | `docs/features/` |
+| Feature requirements, QA cases, and security cases | `docs/milestones/milestone-<number>/<feature>/` |
 | Architecture and decisions | `docs/project/` |
 | The design of the app: each design choice, such as a switch or a checkbox, and each behavior that repeats. Change a choice here, then ask the agent to change each place that uses it. Do not edit the skills. | `docs/project/patterns.md` |
 | Defects found during development | The feature folder: `<feature ID>-DEFECTS.md` |

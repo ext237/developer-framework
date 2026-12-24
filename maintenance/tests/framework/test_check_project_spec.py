@@ -34,7 +34,7 @@ def spec(**parts: str) -> str:
         "summary": "A directory page for the tenants of one building.",
         "goals": ("**JAMES-G01** Visitors find a business without help.\n**Measure:** Median time to find a listing\n"
                   "**Target:** Under 60 seconds\n**Method:** Test with 5 people\n**By:** 2027-03-01\n"),
-        "map": "| 1 | [JAMES-001](../features/JAMES-001-search/) | Search | JAMES-G01 | None |\n",
+        "map": "| 1 | [JAMES-001](../milestones/milestone-1/JAMES-001-search/) | Search | JAMES-G01 | None |\n",
         "premortem": "2026-12-09",
         "risks": "| The client sends no tenant list. | feasibility | Joe | Ask for the list in week 1. |\n",
         "open": "**JAMES-O01** [closed] Which fields to show?\n**Blocking:** yes\n**Decision:** Name and unit.\n",
@@ -44,8 +44,8 @@ def spec(**parts: str) -> str:
     }
     values.update(parts)
 
-    # Each map row gets the milestone "First release", unless the row already has 6 cells.
-    rows = "".join(line + (" First release |\n" if line.count("|") == 6 else "\n") for line in values["map"].splitlines())
+    # Each map row gets milestone 1, unless the row already has 6 cells.
+    rows = "".join(line + (" 1 |\n" if line.count("|") == 6 else "\n") for line in values["map"].splitlines())
     return f"""# Project: Building directory
 
 Why the project exists.
@@ -96,7 +96,7 @@ Visitors ask the front desk where each business is.
 
 | Milestone | What it delivers |
 | --- | --- |
-| First release | Search. |
+| 1 | Search. |
 | Later | Import. |
 
 ## Assumptions
@@ -133,7 +133,7 @@ None.
 
 # Return the text of the index with one row for each (feature, name, status).
 def index(rows: list[tuple[str, str, str]]) -> str:
-    lines = "".join(f"| [{fid}](features/{fid}-x/) | {name} | {status} |\n" for fid, name, status in rows)
+    lines = "".join(f"| [{fid}](milestones/milestone-1/{fid}-x/) | {name} | {status} |\n" for fid, name, status in rows)
     return f"# Docs\n\n**Project code:** JAMES\n\n| Feature | Name | Status |\n| --- | --- | --- |\n{lines}"
 
 
@@ -157,6 +157,8 @@ class ProjectSpecTest(unittest.TestCase):
 
     # Write one file below the docs folder.
     def write(self, name: str, text: str) -> None:
+        if name.startswith("features/"):
+            name = name.replace("features/", "milestones/milestone-1/", 1)
         path = self.docs / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
@@ -365,6 +367,22 @@ class ProjectSpecTest(unittest.TestCase):
         code, output = self.run_check_with_code(map="| 1 | JAMES-001 | Search | JAMES-G01 | None | Someday |\n")
         self.assertEqual(code, 1, output)
         self.assertIn("milestone \"Someday\" is not in the Milestones table", output)
+
+    def test_feature_folder_must_match_the_milestone(self) -> None:
+        source = self.docs / "milestones" / "milestone-1" / "JAMES-001-search"
+        target = self.docs / "milestones" / "milestone-2" / "JAMES-001-search"
+        target.parent.mkdir(parents=True)
+        source.rename(target)
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("feature belongs in milestone-1", output)
+
+    def test_milestones_use_numbers(self) -> None:
+        text = spec().replace("| 1 | Search. |", "| First release | Search. |")
+        self.write("project/PROJECT.md", text)
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn("milestone must be a positive number", output)
 
     def test_milestone_size_is_needed_for_approval(self) -> None:
         code, output = self.run_check_with_code(size="Not set.")

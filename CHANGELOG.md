@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Group feature documents in numbered milestone folders. Update the project, task, setup, and permission rules for the new paths.
+- Run tests on request and at each milestone end. Finish the milestone tests before work starts on the next milestone.
 - Tool output is now readable for a model. The hooks and `merge_checks.py` turn off color in the tools, and remove each color code from the output.
 - Each developer run in the other runtime now has a time limit. It is 20 minutes for `t0` to `t2`, and 40 minutes for `t3` and `t4`. A Claude Code run also gets `--max-turns 100`. A run that stops at a limit is a failed run. The `docs-tasks` tiers reference changed.
 - A failure of each test at the same time is not a reason to split the task. A test run that stops at its time limit is the same. The cause is usually one crash or one hang. A new agent of the same tier gets the failure output. The `docs-tasks` tiers reference changed.

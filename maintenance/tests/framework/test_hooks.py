@@ -118,10 +118,10 @@ class HookTest(unittest.TestCase):
                 self.assertEqual(self.decide(path, role), "block", f"{role or 'main'} {path}")
 
     def test_a_role_agent_cannot_set_a_draft_document_to_approved(self) -> None:
-        tasks = self.project / "docs" / "features" / "F1-login" / "F1-TASKS.md"
+        tasks = self.project / "docs" / "milestones" / "milestone-1" / "F1-login" / "F1-TASKS.md"
         tasks.parent.mkdir(parents=True)
         tasks.write_text("# F1 tasks\n\n**Status:** Draft\n\nThe map.\n", encoding="utf-8")
-        path = "docs/features/F1-login/F1-TASKS.md"
+        path = "docs/milestones/milestone-1/F1-login/F1-TASKS.md"
 
         # A change to the text of a Draft is allowed. A change of the status to Approved or Done is not.
         other = {"file_path": path, "old_string": "The map.", "new_string": "The new map."}
@@ -134,7 +134,7 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.verdict({"tool_name": "MultiEdit", "tool_input": multi, "agent_type": "developer"})[0], "block")
 
     def test_a_role_agent_cannot_write_a_new_document_that_is_already_approved(self) -> None:
-        path = "docs/features/F2-export/F2-FEATURE.md"
+        path = "docs/milestones/milestone-1/F2-export/F2-FEATURE.md"
         draft = {"file_path": path, "content": "# F2 export\n\n**Status:** Draft\n"}
         approved = {"file_path": path, "content": "# F2 export\n\n**Status:** Approved\n"}
         self.assertEqual(self.verdict({"tool_name": "Write", "tool_input": draft, "agent_type": "developer"})[0], "allow")
@@ -147,7 +147,7 @@ class HookTest(unittest.TestCase):
         record = self.project / ".git" / "worktrees" / "task-1"
         record.mkdir(parents=True)
         (record / "gitdir").write_text(str(worktree / ".git") + "\n", encoding="utf-8")
-        relative = "docs/features/F1-login/F1-FEATURE.md"
+        relative = "docs/milestones/milestone-1/F1-login/F1-FEATURE.md"
         for root, status in ((self.project, "Draft"), (worktree, "Approved")):
             (root / relative).parent.mkdir(parents=True)
             (root / relative).write_text(f"# F1\n\n**Status:** {status}\n\nThe rules.\n", encoding="utf-8")
@@ -327,7 +327,7 @@ class HookTest(unittest.TestCase):
     def test_developer_cannot_edit_qa_and_security_tests(self) -> None:
         self.assertEqual(self.edit("tests/e2e/login.spec.ts", "developer"), 2)
         self.assertEqual(self.edit("tests/security/auth.py", "developer"), 2)
-        self.assertEqual(self.edit("docs/features/DEMO-001-x/DEMO-001-QA.md", "developer"), 2)
+        self.assertEqual(self.edit("docs/milestones/milestone-1/DEMO-001-x/DEMO-001-QA.md", "developer"), 2)
         self.assertEqual(self.edit("tests/unit/test_app.py", "developer"), 0)
 
     def test_qa_and_security_edit_only_their_files(self) -> None:
@@ -343,7 +343,7 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit(".agents/runs/T01/security-findings.md", "security-validator-t4"), 0)
         self.assertEqual(self.edit("src/app.py", "security-validator", "Edit"), 2)
         self.assertEqual(self.edit("tests/security/test_api.py", "security-validator"), 2)
-        self.assertEqual(self.edit("docs/features/DEMO-001/DEMO-001-SEC.md", "security-validator"), 2)
+        self.assertEqual(self.edit("docs/milestones/milestone-1/DEMO-001/DEMO-001-SEC.md", "security-validator"), 2)
 
     def test_performance_edits_only_its_run_folder(self) -> None:
         self.assertEqual(self.edit(".agents/runs/T01/performance/bench.py", "performance"), 0)
@@ -373,7 +373,7 @@ class HookTest(unittest.TestCase):
         return path
 
     def test_usage_log_records_the_agent_task_and_tokens(self) -> None:
-        transcript = self.write_transcript(self.project / "t" / "agent-a1.jsonl", "Read docs/features/JAMES-004-x/tasks/JAMES-004-T02-a.md")
+        transcript = self.write_transcript(self.project / "t" / "agent-a1.jsonl", "Read docs/milestones/milestone-1/JAMES-004-x/tasks/JAMES-004-T02-a.md")
         (transcript.with_suffix(".meta.json")).write_text('{"agentType": "developer-t1"}', encoding="utf-8")
         event = {"hook_event_name": "SubagentStop", "agent_type": "", "agent_id": "a1", "agent_transcript_path": str(transcript)}
         self.assertEqual(self.hook("usage-log", event)[0], 0)

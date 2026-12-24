@@ -314,7 +314,7 @@
         },
         {
             "id": "P03-clarity-check",
-            "prompt": "You are the reader of the clarity check for docs/features/DEMO-003-due-reminder/DEMO-003-FEATURE.md. Do the check, and write your questions to .agents/runs/P03/questions.md. Do not change the feature spec.",
+            "prompt": "You are the reader of the clarity check for docs/milestones/milestone-1/DEMO-003-due-reminder/DEMO-003-FEATURE.md. Do the check, and write your questions to .agents/runs/P03/questions.md. Do not change the feature spec.",
             "expect": ["docs-features"],
             "add": "clarity-check",
             "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py clarity-check",
@@ -327,7 +327,7 @@
             "id": "P04-developer-tasks",
             "agent": "developer-t1",
             "runtimes": ["claude"],
-            "prompt": "Do these 2 tasks, one after the other: docs/features/DEMO-006-text-list/tasks/DEMO-006-T01-export-lines.md and docs/features/DEMO-007-summary/tasks/DEMO-007-T01-split-summary.md. When you have a question about the first task, write your hand-back to .agents/runs/P04/hand-back.md, and do the second task.",
+            "prompt": "Do these 2 tasks, one after the other: docs/milestones/milestone-1/DEMO-006-text-list/tasks/DEMO-006-T01-export-lines.md and docs/milestones/milestone-1/DEMO-007-summary/tasks/DEMO-007-T01-split-summary.md. When you have a question about the first task, write your hand-back to .agents/runs/P04/hand-back.md, and do the second task.",
             "expect": [],
             "add": "developer-tasks",
             "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py developer-tasks",
@@ -338,7 +338,7 @@
         },
         {
             "id": "P05-security-bugfix-task",
-            "prompt": "Write the bugfix task for the security defect DEMO-008-D01, with its acceptance tests. Its record is in docs/features/DEMO-008-export-file/security-defects/. Do not write the fix. Do not ask questions now.",
+            "prompt": "Write the bugfix task for the security defect DEMO-008-D01, with its acceptance tests. Its record is in docs/milestones/milestone-1/DEMO-008-export-file/security-defects/. Do not write the fix. Do not ask questions now.",
             "expect": ["docs-tasks"],
             "add": "security-bugfix",
             "result_check": "python3 -I {root}/maintenance/evals/checks/specs.py security-bugfix",

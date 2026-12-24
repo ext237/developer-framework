@@ -334,7 +334,7 @@ class BuildProjectTest(unittest.TestCase):
             self.assertTrue((folder / ".agents" / "skills" / "docs-tasks" / "SKILL.md").is_file())
             self.assertTrue((folder / ".claude" / "agents" / "reviewer.md").is_file())
             self.assertTrue((folder / ".codex" / "agents" / "reviewer.toml").is_file())
-            self.assertTrue((folder / "docs" / "features" / "DEMO-001-task-history" / "DEMO-001-FEATURE.md").is_file())
+            self.assertTrue((folder / "docs" / "milestones" / "milestone-1" / "DEMO-001-task-history" / "DEMO-001-FEATURE.md").is_file())
         finally:
             shutil.rmtree(folder)
 

@@ -247,11 +247,11 @@ def document_checks(py: str, root: Path, md: list[str]) -> list[tuple[str, list[
     items: list[tuple[str, list[str] | str]] = []
     if has_skill("asd-ste100") and md:
         items.append(("Writing", [py, "-I", script("asd-ste100", "check_writing.py"), *md]))
-    if has_skill("docs-features") and (root / "docs" / "features").is_dir():
+    if has_skill("docs-features") and (root / "docs" / "milestones").is_dir():
         items.append(("Feature documents", [py, "-I", script("docs-features", "check_feature_docs.py"), "docs"]))
     if has_skill("docs-features") and (root / "docs" / "project" / "PROJECT.md").is_file():
         items.append(("Project spec", [py, "-I", script("docs-features", "check_project_spec.py"), "docs"]))
-    if has_skill("docs-tasks") and (root / "docs" / "features").is_dir():
+    if has_skill("docs-tasks") and (root / "docs" / "milestones").is_dir():
         items.append(("Task documents", [py, "-I", script("docs-tasks", "check_tasks.py"), "docs", "--root", "."]))
     return items
 

@@ -52,7 +52,7 @@ Replace `PROJ` with the project code from `docs/README.md`, and each part in [sq
 
 | Rank | Feature | Name | Serves | Depends on | Milestone |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [PROJ-001](../features/PROJ-001-short-name/) | Feature name | PROJ-G01 | None | [First release] |
+| 1 | [PROJ-001](../milestones/milestone-1/PROJ-001-short-name/) | Feature name | PROJ-G01 | None | 1 |
 
 Each feature has a milestone. Milestone 1 holds the smallest set of features that does the core job of the earliest source.
 
@@ -62,7 +62,7 @@ The first row is milestone 1.
 
 | Milestone | What it delivers |
 | --- | --- |
-| [First release] | [The core job of the earliest source.] |
+| 1 | [The core job of the earliest source.] |
 
 ## Assumptions
 

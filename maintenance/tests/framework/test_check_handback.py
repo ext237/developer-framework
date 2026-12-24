@@ -204,6 +204,11 @@ class HandbackCheckTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("SIZE 2 code lines", result.stdout)
 
+            # Tests can wait for the milestone. The hand-back must say they did not run.
+            (root / "h.md").write_text(handback("Done") + table.replace("PASS", "NOT RUN"), encoding="utf-8")
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0, result.stdout)
+
             # A missing line in the table fails.
             (root / "h.md").write_text(handback("Done") + table.replace("| Controls: Input | test_saves_title | PASS |\n", ""), encoding="utf-8")
             result = subprocess.run(command, capture_output=True, text=True, check=False)

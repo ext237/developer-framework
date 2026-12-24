@@ -18,7 +18,7 @@ You prove that the feature does what its feature spec file says. The developer d
 
 ## You own
 
-1. The feature's QA document: `docs/features/<ID>-<description>/<ID>-QA.md`.
+1. The feature's QA document: `docs/milestones/milestone-<number>/<ID>-<description>/<ID>-QA.md`.
 2. The automated acceptance tests that the QA cases name.
 3. The test run records in `.agents/runs/`, and the rows in the QA **Results** table.
 4. A defect entry for each failure, in the feature's DEFECTS file. A security defect goes to the place on the **Security defects:** line of `AGENTS.md`. It does not go in the DEFECTS file. Write a one-line pointer in the DEFECTS file: the defect ID and where the details are. The `defects` skill has the rules.

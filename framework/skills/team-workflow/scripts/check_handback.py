@@ -21,7 +21,7 @@ The script fails these hand-backs:
 8. A Done result that changed a protected test file: a file on the task's **Test file:** line.
    The task author wrote these tests with the task file. The developer does not change them.
 9. A Done result that added a skip marker, such as skip, xfail, or "expected failure", to a test file.
-10. A Done result whose **Acceptance:** table does not give PASS for each acceptance test of the task,
+10. A Done result whose **Acceptance:** table does not give PASS or NOT RUN for each acceptance test of the task,
     and a line for each ID in **Covers** and each filled **Controls** line.
 11. A Done result that changed, added, or deleted a file that the task's **Changes** section does not name.
     A document (.md, .txt, or .rst) is allowed. The developer agent stops and reports when the task needs more files.
@@ -258,12 +258,13 @@ def check_tests(fields: dict[str, str], task_text: str, root: Path, base: str) -
         if TEST_PATH.search(name) and SKIP.search(line):
             problems.append(f"{name}: skip marker in an added line: {line.strip()[:80]}")
 
-    # The Acceptance table: each test with PASS, each covered ID, and each filled Controls line.
+    # The Acceptance table: each test with an honest result, each covered ID, and each filled Controls line.
     table = fields.get("Acceptance", "")
     for name in names:
         row = next((line for line in table.splitlines() if name in line), "")
-        if "PASS" not in row:
-            problems.append(f"Acceptance: give {name} with PASS")
+        cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+        if not cells or cells[-1] not in ("PASS", "NOT RUN"):
+            problems.append(f"Acceptance: give {name} with PASS or NOT RUN")
     covers = COVERS.search(task_text)
     for item in ITEM_ID.findall(covers.group(1) if covers else ""):
         if item not in table:

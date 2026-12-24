@@ -6,7 +6,7 @@
 """Check the project spec, docs/project/PROJECT.md, and its links to the other documents.
 
 Usage: check_project_spec.py <docs-folder>
-The docs folder contains README.md (the index), project/PROJECT.md, features/, and intake/.
+The docs folder contains README.md (the index), project/PROJECT.md, milestones/, and intake/.
 
 The checks:
 - Sections, header lines, IDs, and the fields of goals, non-goals, assumptions, risks, and open items.
@@ -316,7 +316,13 @@ def check_map(spec: Spec, features: dict, report: Report) -> None:
 # Check that each feature in the map has a milestone, and that each milestone is in the Milestones table.
 def check_milestones(spec: Spec, report: Report) -> None:
     """A feature with no milestone is a warning for a Draft and a failure for an Approved spec."""
-    names = {row.get("Milestone", "").strip() for row in table_rows(spec, "Milestones")}
+    milestone_rows = table_rows(spec, "Milestones")
+    names = {row.get("Milestone", "").strip() for row in milestone_rows}
+    if milestone_rows and milestone_rows[0].get("Milestone", "").strip() != "1":
+        report.add(approved(spec), spec.path, "the first milestone must be 1")
+    for name in names:
+        if name and not re.fullmatch(r"[1-9][0-9]*", name):
+            report.add(approved(spec), spec.path, f"milestone must be a positive number: {name}")
     for row in table_rows(spec, "Feature map"):
         milestone = row.get("Milestone", "").strip()
         if milestone and milestone not in names:
@@ -325,6 +331,12 @@ def check_milestones(spec: Spec, report: Report) -> None:
             found = FEATURE_ID.search(row.get("Feature", ""))
             label = found.group(0) if found else row.get("Feature", "")[:30]
             report.add(approved(spec), spec.path, f"{label} has no milestone: put each feature in a milestone")
+        found = FEATURE_ID.search(row.get("Feature", ""))
+        if found and re.fullmatch(r"[1-9][0-9]*", milestone):
+            docs = spec.path.parent.parent
+            for feature in feature_paths(docs, f"{found.group(0)}-*/*-FEATURE.md"):
+                if feature.parent.parent.name != f"milestone-{milestone}":
+                    report.add(True, feature, f"feature belongs in milestone-{milestone}")
 
 
 # Return the features of milestone 1: the first row of the Milestones table.
@@ -358,18 +370,23 @@ def map_tasks(path: Path, fid: str) -> dict[str, bool]:
 
 
 # Count the active requirements and tasks of one feature.
+def feature_paths(docs: Path, pattern: str) -> list[Path]:
+    """Find feature documents under numbered milestones."""
+    return sorted((docs / "milestones").glob(f"milestone-[0-9]*/{pattern}"))
+
+
 def feature_size(docs: Path, fid: str) -> tuple[int, int]:
     """A task counts when its map row or its task file exists. A retired requirement, and a task that is Retired
     in its map row or its task file, do not count."""
     requirement = re.compile(rf"^\*\*{re.escape(fid)}-R\d{{2,}}\*\*")
     requirements = 0
-    for path in (docs / "features").glob(f"{fid}-*/{fid}-FEATURE.md"):
+    for path in feature_paths(docs, f"{fid}-*/{fid}-FEATURE.md"):
         lines = path.read_text(encoding="utf-8").splitlines()
         requirements += sum(1 for line in lines if requirement.match(line) and "[retired]" not in line)
     retired: dict[str, bool] = {}
-    for path in (docs / "features").glob(f"{fid}-*/{fid}-TASKS.md"):
+    for path in feature_paths(docs, f"{fid}-*/{fid}-TASKS.md"):
         retired.update(map_tasks(path, fid))
-    for path in (docs / "features").glob(f"{fid}-*/tasks/{fid}-T*.md"):
+    for path in feature_paths(docs, f"{fid}-*/tasks/{fid}-T*.md"):
         found = re.match(rf"{re.escape(fid)}-T\d{{2,}}", path.name)
         if found:
             gone = bool(re.search(r"^\*\*Status:\*\*\s*Retired", path.read_text(encoding="utf-8"), re.MULTILINE))
@@ -450,7 +467,7 @@ def related_dependencies(docs: Path, path: Path, text: str) -> set[str] | None:
     section = RELATED_SECTION.search(text)
     if section is None:
         return None
-    features_root = (docs / "features").resolve()
+    feature_folders = {p.parent.resolve() for p in feature_paths(docs, "*/*-FEATURE.md")}
     dependencies: set[str] = set()
     for line in section[1].splitlines():
         if not line.lstrip().startswith("|"):
@@ -462,14 +479,10 @@ def related_dependencies(docs: Path, path: Path, text: str) -> set[str] | None:
             if target.startswith(("#", "http://", "https://", "mailto:", "/")):
                 continue
             link = (path.parent / target.split("#", 1)[0]).resolve()
-            if not link.is_relative_to(features_root):
-                continue
-            parts = link.relative_to(features_root).parts
-            if not parts:
-                continue
-            feature = re.match(rf"{FEATURE_ID.pattern}(?=-|$)", parts[0])
-            if feature and (len(parts) == 1 or parts[1:] == (f"{feature[0]}-FEATURE.md",)):
-                dependencies.add(feature[0])
+            for folder in feature_folders:
+                feature = re.match(rf"{FEATURE_ID.pattern}(?=-|$)", folder.name)
+                if feature and link in (folder, folder / f"{feature[0]}-FEATURE.md"):
+                    dependencies.add(feature[0])
     return dependencies
 
 
@@ -477,7 +490,7 @@ def related_dependencies(docs: Path, path: Path, text: str) -> set[str] | None:
 def check_reqs(docs: Path, spec: Spec, features: dict, report: Report) -> None:
     """A feature spec cannot be Approved before the spec. A feature spec with no goal is a failure when the feature spec is Approved."""
     active = {item for item, text in spec.items.items() if not inactive(text)}
-    for path in sorted((docs / "features").glob("*/*-FEATURE.md")):
+    for path in feature_paths(docs, "*/*-FEATURE.md"):
         text = path.read_text(encoding="utf-8")
         status = re.search(r"^\*\*Status:\*\*\s*(\w+)", text, re.MULTILINE)
         strict = bool(status) and status.group(1) in ("Approved", "Done")
@@ -545,7 +558,7 @@ def check_verification(docs: Path, spec: Spec, code: str | None, report: Report)
 # Return the goals, quality targets, and assumptions named by QA or SEC cases.
 def covered_project_items(docs: Path) -> dict[str, list[Path]]:
     covered: dict[str, list[Path]] = {}
-    paths = sorted((docs / "features").glob("*/*-QA.md")) + sorted((docs / "features").glob("*/*-SEC.md"))
+    paths = feature_paths(docs, "*/*-QA.md") + feature_paths(docs, "*/*-SEC.md")
     for path in paths:
         lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("**Covers:**")]
         for item in {found for line in lines for found in VERIFICATION_ID.findall(line)}:

@@ -86,7 +86,7 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 **Goal:** the developer never writes the tests that judge its own work.
 
 1. The task author writes the acceptance test code, in the same pass as the task file. Write each test against the names, paths, and types in **Changes**, and the exact values in **Given**, **When**, and **Then**. The test must fail for the missing behavior.
-   For a compiled target, follow the language skill. Add the smallest compiling signatures or fixture the tests need. Keep this scaffold editable by the developer. Before Ready, compile the target. See the new test fail without a compiler error or a process crash. Existing tests must still build and pass.
+   For a compiled target, follow the language skill. Add the smallest compiling signatures or fixture the tests need. Keep this scaffold editable by the developer. Run tests when the owner requests them and at the end of the milestone.
    For Swift, run `swiftlint lint --no-cache --strict <test-file>` on each new or changed acceptance test before Ready. Run it from the directory with the project's SwiftLint config.
 2. Commit the test file with the task file. The ready check reads both.
 3. After that commit, the test file is protected. The developer does not change, skip, or weaken a test in it. When a test must change, for example because a name must change, the developer hands back a **Question**. The hand-back checker fails a change to a protected test file, and each new skip marker.

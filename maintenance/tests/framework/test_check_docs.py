@@ -37,7 +37,7 @@ LONG = ("Run the check on each file in the folder and then record the result in 
 GOOD_TASK = re.search(r"~~~~markdown\n(.*?)\n~~~~", (SKILLS / "docs-tasks" / "references" / "example.md")
                       .read_text(encoding="utf-8"), re.S).group(1)
 FID = "JAMES-004"
-FOLDER = f"docs/features/{FID}-field-history"
+FOLDER = f"docs/milestones/milestone-1/{FID}-field-history"
 SPEC = f"""# {FID}-FEATURE: Field history
 
 **Status:** Draft

@@ -12,14 +12,14 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 6. For each Ready task: `developer` codes. Hand off the tasks of a batch as one chain. See "Batches" below. No reviewer, QA, or security agent runs after the task. The coordinator checks the hand-back. At merge, reviews, QA, and security run only when the owner requests them. Asking to merge does not start them. See "Merge review stage" in `SKILL.md`.
     Before handoff, run the task checker with `--handoff-base <commit> --task <ID>` against the developer's exact base commit.
     Stop the handoff if a protected acceptance test is missing from that commit.
-    Before you start two tasks at the same time, run `parallel_tasks.py docs/features` from the `docs-tasks` skill. Decide for each pair: run them at the same time, or one at a time. Tell the owner your choice in one line. The owner can change it.
+    Before you start two tasks at the same time, run `parallel_tasks.py` on the current milestone folder. Decide for each pair: run them at the same time, or one at a time. Tell the owner your choice in one line. The owner can change it.
     Never let two agents change the same file at the same time. Start at most 2 agents at the same time, unless the owner gives a different number.
     When a rate limit stops an agent, start it again alone, after the limit resets. Do not start more agents.
 7. At merge, when the owner requests it, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect. Write it with the `defects` skill, in the feature's DEFECTS file. Write a security defect in the place on the **Security defects:** line of `AGENTS.md`. Then write a one-line pointer in the DEFECTS file: the defect ID and where the details are. It goes back to the developer in the same way as a review finding.
 8. At Done, merge the task branch into its feature branch. When each task of the feature is Done, merge the feature branch into the milestone branch. Do not ask the owner. "Milestone branches" in [git.md](git.md) gives the checks that must pass first.
     Add the **Done record:** line to the task. It gives the date and the commit. It also gives the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
     A size flag is more than 400 changed lines of code in a task. When a feature has two size flags, record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
-9. The coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
+9. At the end of the milestone, the coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
     After each Done task, check if the owner has something new to try. See "Try-outs for the owner" below.
 
 ## Batches
@@ -54,7 +54,7 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 A mechanical fix is a fix that a review names exactly: the file, the line, and the new text. The behavior does not change. Examples: a rename, a literal to a named constant, a stale comment, and formatting.
 
 1. The coordinator applies a mechanical fix. Do not start a developer for it.
-2. Run the task's tests and the linter. Record the diff and the results in the hand-back of the task.
+2. Run the task's tests when the owner requests them. Record the diff and any results in the hand-back of the task.
 3. The reviewer that found it checks only the fix commit, with `git show <commit>`. A full review run is not needed.
 4. Each other fix goes to the developer, as "Merge review stage" in `SKILL.md` says.
 

@@ -18,7 +18,7 @@ When the owner requests a merge review, the code review runs on the t0 model by 
 - **Generic UI detector:** [Ask before each merge]. The `ui-design` skill's `references/detector.md` has the rules.
 - **Branch protection:** [Enforced by the platform, or Written rule only]
 - **Who can merge:** [name] merges a milestone branch into `main`, or tells the coordinator to. A role agent never merges.
-    In a development round, the coordinator merges task and feature branches into the milestone branch when the checks pass. It does not ask the owner. A milestone merges into `main` only after the full tests, the reviews, and the owner's try-outs. The coordinator reminds the owner of them. Bug fixes do not use these rules: the owner decides each one. The `team-workflow` skill's `references/git.md` has the rules.
+    In a development round, the coordinator merges task and feature branches into the milestone branch. It does not ask the owner. Run tests when the owner requests them. At the end of a milestone, complete the required tests before work starts on the next milestone. A milestone merges into `main` only after the full tests, the reviews, and the owner's try-outs. Bug fixes do not use these rules: the owner decides each one. The `team-workflow` skill's `references/git.md` has the rules.
 - **Who approves releases:** [name]
 - **Bug reports after release:** [Files in `docs/defects/`, or GitHub issues]. Security defects never go into a public issue. The `defects` skill has the rules.
 - **Defects during development:** In the feature's `<feature ID>-DEFECTS.md` file. A security defect goes to the place on the next line, not to that file. The `defects` skill has the rules.
@@ -110,13 +110,13 @@ The main session is the coordinator. Use the `team-workflow` skill. Read its `re
 4. When the owner requests a merge review, give the code review to the `reviewer` agent. Use it even when nobody in this session wrote the code. The reviewer uses the `code-review` skill. Never review the work of your own session.
 5. When the owner requests a merge review, start the reviewers at the same time. Combine their findings in one list. Use the "Merge review stage" in the `team-workflow` skill.
 6. Check each hand-back against the files and the test results, then report to the owner.
-7. Never let two agents change the same file at the same time. Before you start two tasks together, run `python3 -I .agents/skills/docs-tasks/scripts/parallel_tasks.py docs/features`.
+7. Never let two agents change the same file at the same time. Before you start two tasks together, run `parallel_tasks.py` on the current milestone folder.
    Start at most 2 agents at the same time, unless the owner gives a different number. When a rate limit stops an agent, start it again alone, after the limit resets.
 
 ## Documents
 
 - The project spec is `docs/project/PROJECT.md`. A feature spec cannot be Approved before it is Approved. Read the goals, constraints, and quality targets that a feature spec names, not the whole spec. Source documents for the specs are in `docs/intake/`.
-- Feature documents are in `docs/features/<ID>-<description>/`. Read the feature spec file first. Do not build from a Draft feature spec.
+- Feature documents are in `docs/milestones/milestone-<number>/<ID>-<description>/`. Read the feature spec file first. Do not build from a Draft feature spec.
 - Read `docs/project/architecture.md` before you change the structure of the code. Record hard-to-change choices in `docs/project/decisions/`.
 - When the `docs-project` skill is installed, read `docs/project/patterns.md` before you write or change interface code. It is the one source of truth for the design. Use its design choices, and the entry for each feedback, notification, and repeated interaction. When no row or entry exists, follow that skill's `references/patterns.md`. Never change the design to agree with a default in a skill. Never set an entry to Accepted. For a notification, also load the `ui-notifications` skill. The entry gives the component. The skill gives the rules.
 - Before each commit, update the repository documents for the change. Use the table in the `docs-repository` skill. Tell the owner which documents changed, or why none needed a change. This applies to each commit, also when the owner wrote the code.

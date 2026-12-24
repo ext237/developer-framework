@@ -59,7 +59,7 @@ The skills for each answer are in `catalog.json`. Give the owner the skill list 
 | Does Git track the source documents in `docs/intake/`? Client emails and notes can hold personal data or secrets. | `git_tracks.intake` | `false` |
 | Keep the test run records for each release? | `keep_test_runs` | `false`. The release test reports in `docs/releases/` are always in Git |
 | Install the `docs-repository` pre-commit hook? | `pre_commit_hook` | `false`. Only for a Git project |
-| Install the `definition-of-done` pre-push hook? Before each push, it runs the merge checks. A failed check or a missing tool stops the push. | `pre_push_hook` | `true`. Only for a Git project |
+| Install the `definition-of-done` pre-push hook? It runs tests before each push. Enable it only when the owner requests automatic tests. | `pre_push_hook` | `false`. Only for a Git project |
 | Ask only when the runtimes include Claude Code: install the Claude Code hooks? The hooks block edits that a role does not own, `git push`, and secrets files. They format each changed file. Before an agent stops, they run lint and the skill checkers. | `claude_hooks` | `true`. `framework-docs/working-with-agents.md` tells the owner what the hooks do |
 | Install the framework `.editorconfig`? The file has `root = true`, so the editor ignores each `.editorconfig` in a parent folder. | `editorconfig` | `false`. The script keeps an `.editorconfig` that the project has |
 | Set the line endings of text files in `.gitattributes`? Do not normalize the line endings of old files in the setup branch. | `gitattributes` | `false`. Only for a Git project. Setup adds one line, `* text=auto`, to the setup block |

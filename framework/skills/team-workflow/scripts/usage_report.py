@@ -310,10 +310,11 @@ def tier_of(model: str, names: dict[str, str]) -> str:
     return found[0] if found else ""
 
 
-# Return the **Tier:** of each task file in docs/features/*/tasks/.
+# Return the **Tier:** of each task file in a milestone feature.
 def task_tiers(root: Path) -> dict[str, str]:
     tiers: dict[str, str] = {}
-    for path in sorted((root / "docs" / "features").glob("*/tasks/*.md")):
+    paths = list((root / "docs" / "milestones").glob("milestone-[0-9]*/*/tasks/*.md"))
+    for path in sorted(paths):
         match = TIER_LINE.search(path.read_text(encoding="utf-8", errors="replace"))
         task = re.match(r"^([A-Z][A-Z0-9]*-\d{3}-T\d{2,})", path.name)
         if match and task:
@@ -429,7 +430,8 @@ def task_failed(root: Path, task: str, tier: str) -> bool:
     findings = root / RUNS_FOLDER / task / "findings.md"
     if findings.is_file() and SERIOUS.search(findings.read_text(encoding="utf-8", errors="replace")):
         return True
-    for path in (root / "docs" / "features").glob(f"*/tasks/{task}-*.md"):
+    paths = list((root / "docs" / "milestones").glob(f"milestone-[0-9]*/*/tasks/{task}-*.md"))
+    for path in paths:
         log = path.read_text(encoding="utf-8", errors="replace").split("## Work log", 1)
         # A split also fails the probation: the first try of the tier did not pass the tests.
         if len(log) == 2 and re.search(rf"(?:Rejected \w+|Split into \d+ parts) \({tier}\)", log[1]):
