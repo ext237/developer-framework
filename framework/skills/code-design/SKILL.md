@@ -99,6 +99,8 @@ A test value that looks like a secret also fails the scan. Build it when the tes
 2. The steps must stay together: a transaction, or a lock that is taken and released. Splitting hides that rule.
 3. The function is long but flat, and a reader follows it in one pass. Examples: a mapping table, or a dispatch over many event types.
 
+When a large file or function makes the assigned change hard to understand, consider separating distinct responsibilities within the approved task scope. Do not split a file or function only because it exceeds a line count, and do not require a refactor before every task. Keep transaction, lock, and security behavior intact.
+
 ## Shared utility files
 
 1. A function goes in a utility file only when two or more modules, classes, or files use it. Until then, keep it next to the code it serves.

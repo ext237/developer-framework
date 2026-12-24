@@ -13,8 +13,9 @@
 
 ## Text and layout
 
-1. Use text styles (`.font(.body)`), not fixed point sizes. Use `@ScaledMetric` for custom sizes and spacing.
-2. Test the largest accessibility text sizes. Let text wrap. Switch an `HStack` to a `VStack` with `ViewThatFits` or `dynamicTypeSize` when it does not fit.
+1. Use system text styles when they fit the design. On platforms with Dynamic Type, use `@ScaledMetric` for custom sizes and spacing.
+2. On iOS and iPadOS, test the largest supported accessibility text sizes. Let text wrap. Rearrange controls when text does not fit.
+    macOS does not support Dynamic Type. Check the supported Mac text and display accessibility settings and window resizing.
 3. Do not clip or truncate a control's label at large sizes.
 
 ## Color, motion, and contrast
@@ -23,7 +24,7 @@
 2. Do not use color as the only signal. Add an icon, text, or a shape.
 3. Check `accessibilityReduceMotion`. Replace movement with a fade, or no animation.
 4. Check `colorSchemeContrast` and `accessibilityDifferentiateWithoutColor` where the design depends on color.
-5. Respect the system appearance by default. A System, Light, and Dark setting follows the `ui-design` skill. Apply it with `preferredColorScheme`. Use `nil` for System.
+5. Respect the system appearance by default. When the product has an appearance setting, follow `apple-ui-design`. Use `nil` for System with `preferredColorScheme`.
 
 ## Keyboard and focus
 

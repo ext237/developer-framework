@@ -338,6 +338,12 @@ class HookTest(unittest.TestCase):
         self.assertEqual(self.edit("tests/security/auth.py", "security"), 0)
         self.assertEqual(self.edit("src/app.py", "security", "MultiEdit"), 2)
 
+    def test_apple_designer_edits_only_ux_and_run_records(self) -> None:
+        self.assertEqual(self.edit("docs/milestones/milestone-1/DEMO-001-x/DEMO-001-UX.md", "apple-ui-designer"), 0)
+        self.assertEqual(self.edit(".agents/runs/T01/notes.md", "apple-ui-designer"), 0)
+        self.assertEqual(self.edit("Sources/Screen.swift", "apple-ui-designer"), 2)
+        self.assertEqual(self.edit("tests/unit/test_app.py", "apple-ui-designer"), 2)
+
     def test_security_validator_edits_only_its_run_folder(self) -> None:
         self.assertEqual(self.edit(".agents/runs/T01/security-findings.md", "security-validator"), 0)
         self.assertEqual(self.edit(".agents/runs/T01/security-findings.md", "security-validator-t4"), 0)

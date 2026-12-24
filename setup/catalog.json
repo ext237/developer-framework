@@ -36,13 +36,13 @@
             "laravel": ["laravel", "php"],
             "wordpress": ["wordpress", "php", "javascript", "html", "css"],
             "react": ["react", "javascript"],
-            "swiftui": ["swiftui", "swift"]
+            "swiftui": ["swiftui", "swift", "apple-ui-design", "docs-project"]
         },
         "interfaces": {
             "web": ["html", "css", "javascript", "ui-design", "ui-components", "ui-notifications", "ui-navigation", "ui-motion", "web-testing", "docs-project"],
             "cli": ["cli"],
             "http-api": ["http-api"],
-            "apple-app": ["apple-apps", "swift"],
+            "apple-app": ["apple-apps", "swift", "apple-ui-design", "docs-project"],
             "windows-app": ["windows-apps", "csharp"],
             "thunderbird-addon": ["thunderbird-addons", "javascript", "html", "css"],
             "lightroom-classic-plugin": ["lightroom-classic-plugins", "lua"]
@@ -64,5 +64,5 @@
             "site-operations": ["site-operations"]
         }
     },
-    "project_skills": ["python", "php", "javascript", "csharp", "swift", "shell", "powershell", "sql", "lua", "laravel", "wordpress", "react", "swiftui"]
+    "project_skills": ["python", "php", "javascript", "csharp", "swift", "shell", "powershell", "sql", "lua", "laravel", "wordpress", "react", "swiftui", "apple-ui-design"]
 }

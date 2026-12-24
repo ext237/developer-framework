@@ -13,7 +13,7 @@
         "security_tests": ["tests/security/**"],
         "security_docs": ["docs/milestones/**/*-SEC.md"],
         "records": ["tests/fixtures/**", "docs/defects/**", "docs/milestones/**/*-DEFECTS.md", "docs/milestones/**/security-defects/**", ".agents/runs/**"],
-        "ui_files": ["*.html", "*.htm", "*.css", "*.scss", "*.jsx", "*.tsx", "*.vue", "*.svelte"]
+        "ui_files": ["*.html", "*.htm", "*.css", "*.scss", "*.jsx", "*.tsx", "*.vue", "*.svelte", "*View.swift", "*Screen.swift"]
     },
     "roles": {
         "all": {
@@ -48,6 +48,10 @@
         "qa": {
             "allow": ["@qa_tests", "@qa_docs", "@records"],
             "allow_reason": "The qa agent edits only the acceptance tests, the test data, the QA documents, the defect records, and the test run records. Report a code problem as a defect."
+        },
+        "apple-ui-designer": {
+            "allow": ["docs/milestones/**/*-UX.md", ".agents/runs/**"],
+            "allow_reason": "The Apple UI designer edits only Draft UX documents and its run records. Report other changes to the coordinator."
         },
         "security": {
             "allow": ["@security_tests", "@security_docs", "@records"],

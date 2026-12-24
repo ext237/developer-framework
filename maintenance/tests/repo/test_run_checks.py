@@ -64,10 +64,11 @@ class FrameworkTestSelectionTest(unittest.TestCase):
     def test_a_skipped_test_file_gives_no_missing_tool(self) -> None:
         self.assertEqual(RUN_CHECKS.missing_tools(["framework"], []), {})
 
-    def test_serial_run_for_the_times_is_one_command(self) -> None:
+    def test_serial_run_for_the_times_uses_individual_files(self) -> None:
         name, command = RUN_CHECKS.framework_checks("all", serial=True)[0]
         self.assertEqual(name, "Framework tests")
-        self.assertIsInstance(command, list)
+        self.assertEqual(command[0], "python-files")
+        self.assertEqual(command[2], "framework")
 
 
 class RunParallelTest(unittest.TestCase):

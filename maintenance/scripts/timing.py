@@ -115,10 +115,10 @@ class TimedResult(unittest.TextTestResult):
 
 
 # Run the tests in one folder, with one row for each test.
-def run_unittest(folder: Path, group: str, path: Path) -> int:
+def run_unittest(folder: Path, group: str, path: Path, pattern: str = "test*.py") -> int:
     """Return 0 when all the tests passed, else 1."""
     TimedResult.group, TimedResult.path = group, path
-    suite = unittest.defaultTestLoader.discover(str(folder), top_level_dir=str(folder))
+    suite = unittest.defaultTestLoader.discover(str(folder), pattern=pattern, top_level_dir=str(folder))
     runner = unittest.TextTestRunner(resultclass=TimedResult, verbosity=1)
     result = runner.run(suite)
     return 0 if result.wasSuccessful() else 1
@@ -130,10 +130,11 @@ def main() -> int:
     tests = commands.add_parser("unittest", help="run unittest tests with one row for each test")
     tests.add_argument("folder")
     tests.add_argument("--group", required=True)
+    tests.add_argument("--pattern", default="test*.py")
     tests.add_argument("--csv", default=str(CSV_FILE))
     args = parser.parse_args()
     sys.dont_write_bytecode = True
-    return run_unittest(Path(args.folder).resolve(), args.group, Path(args.csv))
+    return run_unittest(Path(args.folder).resolve(), args.group, Path(args.csv), args.pattern)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,8 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 3. `qa` and `security` write their cases and acceptance tests, before the code.
 4. The coordinator plans the tasks with the `docs-tasks` skill. The task author writes the acceptance test code with each task file, and commits them together. Each task passes the Ready check. Each new batch passes the design check before handoff. See the `docs-tasks` skill's `references/ready.md`.
 5. Before the first handoff of a feature or a batch, run the approval sweep. See "Approval sweep" below. Every question for the owner is asked before the build starts.
+    Start a feature only after its prerequisite features are Done and available on its branch. Follow the project feature map. Complete milestone tests before starting a later milestone.
+    Plan each required screen and its behavior in the task map. Name the owner and dependencies of a shared screen.
 6. For each Ready task: `developer` codes. Hand off the tasks of a batch as one chain. See "Batches" below. No reviewer, QA, or security agent runs after the task. The coordinator checks the hand-back. At merge, reviews, QA, and security run only when the owner requests them. Asking to merge does not start them. See "Merge review stage" in `SKILL.md`.
     Before handoff, run the task checker with `--handoff-base <commit> --task <ID>` against the developer's exact base commit.
     Stop the handoff if a protected acceptance test is missing from that commit.
@@ -17,7 +19,8 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
     When a rate limit stops an agent, start it again alone, after the limit resets. Do not start more agents.
 7. At merge, when the owner requests it, `security` adds the cases for the code, then `qa` and `security` test. A failed case is a defect. Write it with the `defects` skill, in the feature's DEFECTS file. Write a security defect in the place on the **Security defects:** line of `AGENTS.md`. Then write a one-line pointer in the DEFECTS file: the defect ID and where the details are. It goes back to the developer in the same way as a review finding.
 8. At Done, merge the task branch into its feature branch. When each task of the feature is Done, merge the feature branch into the milestone branch. Do not ask the owner. "Milestone branches" in [git.md](git.md) gives the checks that must pass first.
-    Add the **Done record:** line to the task. It gives the date and the commit. It also gives the changed lines of code and of tests from the hand-back checker, and the hand-back. After that, nobody changes the task file. A later change is a new task.
+    Set the task status to Done and add its **Done record:** line. Give the date, commit, line counts, and hand-back. Sync the map before the next handoff. Then freeze the task file.
+    Record work that also completes other tasks. Update their remaining work or status. The `docs-tasks` skill's `references/plan.md` gives the rules.
     A size flag is more than 400 changed lines of code in a task. When a feature has two size flags, record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
 9. At the end of the milestone, the coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
     After each Done task, check if the owner has something new to try. See "Try-outs for the owner" below.
@@ -29,7 +32,7 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 1. Write the task files of a batch together, with their acceptance tests and interface stubs. The `docs-tasks` skill limits a batch to 3 task files ahead of the code.
 2. The batch passes the Ready check, the design check, and the approval sweep before the first handoff.
 3. Hand off the tasks of a batch as one chain, in the order of the task map. Start the next task after the task before it merges into the feature branch. Do not stop between tasks to report.
-4. When a task fails, stop the chain. Split the task or raise its tier, as the `docs-tasks` skill's `references/tiers.md` says. Continue the chain when the task is Done.
+4. When a task fails, stop the chain. Briefly review the failure and address its cause, as the `docs-tasks` skill's `references/tiers.md` says. Split the task only when smaller parts will help. Continue the chain when the task is Done.
 5. When the run limit stops a task, continue with the tasks of the chain that do not depend on it. The **Depends on:** lines tell you which tasks.
 6. While a chain runs, write the next task file each time a task of the chain is Done. The task author never changes a file that the chain changes. An author agent counts in the limit of 2 agents at the same time.
 7. A task can depend on a task that is not Done. Write its **Current state** from the task file of that task. Before its handoff, compare **Current state** with the merged code, and correct it.
@@ -61,6 +64,11 @@ A mechanical fix is a fix that a review names exactly: the file, the line, and t
 ## Run limit
 
 Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run. The parts of a split task count as one developer run. The run limit counts agent starts, not money or time. It is not the milestone size in `PROJECT.md`.
+
+Each coding-agent run has a 15-minute limit. "Choose the runtime of a task" in the `docs-tasks` skill's `references/tiers.md` has the rules. Review, QA, and security runs have their own rules.
+
+For each mechanical Python test file, aim for 5 minutes or less. Stop it at 15 minutes or an earlier configured limit. These limits do not apply to other tests. The orchestrator stops a timed-out Python test and its own child processes. Report a timeout as a failure. Do not stop unrelated processes. If cleanup cannot be verified, report that gap.
+When a test hangs, preserve its output. The coordinator can assign a focused temporary diagnostic test with extra logging. Keep secrets and personal data out of logs. Run the diagnostic test only when the owner requests a test run. Remove the temporary files when they are no longer needed.
 
 1. When a task passes its run limit, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
 2. When a round gives only Advisory or local findings, the work moves on. Do not start another round for them.
@@ -109,6 +117,8 @@ The owner can also ask for a change to an agent, skill, hook, or test file. Make
 ## Questions from agents
 
 A role agent sends a question to the coordinator. The coordinator answers it. Only a decision that is the owner's goes to the owner: product behavior, money, security, or a choice that is hard to change.
+
+When code and a test disagree, compare both with the task and approved feature requirements. Requirements control the expected behavior. Send a wrong test to its owner, or a wrong implementation to the developer. When the requirements do not settle the behavior, use the scope-gap procedure. Do not change a test merely to make code pass.
 
 1. When the question has a sensible default, decide it. Write the answer in the task file or the document. Continue.
 2. Example: two internal IDs are the same. Nobody types an internal ID. Increment the IDs in each place that uses them, and continue. Do not ask the owner.
@@ -180,9 +190,9 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 4. Use a `t2` model for the main session for other work.
 5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs and on each **Done** hand-back. Give `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
     Answer each question in the task file. Give an escalated task to the next tier up.
-    When the change fails the acceptance tests, split the task first. Raise the tier only when a part fails.
+    When the change fails the acceptance tests, review the failure and fix its cause. Then decide: split the task, or raise its tier.
     When a role agent fails a test, give it only the test name and the failure output of the run.
-    Do not read the test to find a fix. Never give code, values, or hints that aim to pass the test.
+    Read a test when needed to determine whether it matches the requirements. Never give code, values, or hints that aim only to pass the test.
     The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims" and "Split a failed task".
 6. Group the small `t0` and `t1` tasks of one feature into one handoff when they change different files. Each agent start reads its skills again.
 7. Write the task ID on the **Task:** line of each handoff. The usage log finds the task ID in the handoff.

@@ -39,6 +39,9 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 8. At about 15 tasks, review the feature boundary privately. Split only when separate workflows or deliverables can have their own specs and tests.
 9. Each requirement goes in one or more tasks. Each task covers one or more requirements.
 10. Put each task after the tasks that it uses. A dependency can name a task in another feature map. Use the full task ID.
+11. Plan the screens and required screen behavior from the feature and UX documents. Name the task or tasks that deliver each screen. A screen can need more than one task.
+12. For a shared screen, name the feature and tasks that create it. Add dependencies for each feature or task that needs it. Do not assume another task will build it.
+13. Start a feature only after its prerequisite features are Done and their work is available on the feature branch. A later milestone also waits for the earlier milestone tests.
 
 ## Write the map
 
@@ -67,6 +70,16 @@ The map row and the task file header both give **Status**, **Covers**, and **Tie
 4. In an Approved map, a new `R` or `Q` ID in **Covers** is a change of scope. So is a removed ID. The script reports it and does not change the map. Get the owner's approval. Then change the map, and add a row to its **Changes** table.
     An added `S` ID is not a change of scope when its SEC case covers an `R` ID of the same row. The script copies it into the map.
 5. The script reports each value that is not correct, and each task with two rows or two files. Fix the source, and run the script again. A second run makes no change.
+
+### Record progress as work finishes
+
+1. When a task is completed, update its status and Done record immediately. Sync the task map before assigning the next task.
+2. When the completed work also covers another open task, record the completed part in that task's work log. Name the source task and commit.
+3. When only part of the other task is complete, revise its remaining work before assigning it. Keep the approved requirements and acceptance coverage.
+4. When the other task's full result is complete, mark it Done. Add its Done record with the source commit and hand-back. Do not count the same changed lines twice. Sync the map. Record tests that did not run as NOT RUN.
+5. When no task file exists, record the source task and commit in the map's **Changes** table. Update the row's status or remaining result there.
+6. Do not schedule completed work. Do not run tests to decide whether to update task progress. Run tests on request and at the milestone end.
+7. Follow the scope-gap procedure when a change alters approved requirements or acceptance coverage. A progress update alone does not change the feature scope.
 
 ## Write the task files in steps
 

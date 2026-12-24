@@ -9,6 +9,7 @@ Copy [../assets/UX-template.md](../assets/UX-template.md) to start.
 
 1. Give each screen or flow an ID: `**JAMES-001-U01**`. Put the ID at the start of the line.
 2. Link each item to the requirements it supports, with a `**Supports:**` line.
+    For each screen, name the target platform and describe its regions, containers, controls, and their order. Describe resizing and scrolling. Use the interface skill for that platform.
 3. Describe the flow as numbered steps: what the user does and what the screen shows.
 4. Give each screen its own **States:** table, with one row for each state. The states are first use, empty, loading, partial, normal, error, and no permission. Write "Not applicable." for a state that the screen cannot have. Do not share one table between screens. **(script)**
 5. Give the exact text for buttons, labels, and error messages when the wording matters.

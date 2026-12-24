@@ -82,9 +82,9 @@ class AnswersTest(unittest.TestCase):
             self.assertIn(field, problems)
 
     def test_charts_need_a_chart_level(self) -> None:
-        problems = "\n".join(INSTALL.check_answers(good_answers(features=["charts"]), CATALOG))
+        problems = "\n".join(INSTALL.check_answers(good_answers(interfaces=["web"], features=["charts"]), CATALOG))
         self.assertIn("chart_level", problems)
-        self.assertEqual(INSTALL.check_answers(good_answers(features=["charts"], chart_level="svg"), CATALOG), [])
+        self.assertEqual(INSTALL.check_answers(good_answers(interfaces=["web"], features=["charts"], chart_level="svg"), CATALOG), [])
 
     def test_untracked_security_documents_are_ignored(self) -> None:
         tracks = {"features": True, "security_docs": False, "project": True, "defects": True, "incidents": False}
@@ -129,6 +129,35 @@ class AnswersTest(unittest.TestCase):
         self.assertIn("web-testing", skills)
         self.assertIn("javascript", skills)
         self.assertNotIn("cli", skills)
+
+    def test_apple_ui_and_web_ui_are_selected_by_interface(self) -> None:
+        web_only = {"ui-design", "ui-notifications", "ui-components", "ui-navigation", "ui-motion", "ui-charts", "ui-hierarchy", "web-testing"}
+        apple = good_answers(languages=["swift"], frameworks=["swiftui"], interfaces=["apple-app"], features=["charts", "tree-data"])
+        selected = set(INSTALL.select_skills(apple, CATALOG))
+        self.assertIn("apple-ui-design", selected)
+        self.assertFalse(selected & web_only)
+        self.assertNotIn("chart_level", "\n".join(INSTALL.check_answers(apple, CATALOG)))
+        mixed = dict(apple, interfaces=["apple-app", "web"], chart_level="svg")
+        selected = set(INSTALL.select_skills(mixed, CATALOG))
+        self.assertTrue({"apple-ui-design", "ui-design", "ui-notifications", "ui-charts"} <= selected)
+        cli = good_answers(languages=["swift"], interfaces=["cli"], features=["charts"])
+        selected = set(INSTALL.select_skills(cli, CATALOG))
+        self.assertIn("cli", selected)
+        self.assertNotIn("apple-ui-design", selected)
+        self.assertFalse(selected & web_only)
+
+    def test_apple_patterns_do_not_use_web_defaults(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)
+            apple = good_answers(languages=["swift"], frameworks=["swiftui"], interfaces=["apple-app"])
+            plan = INSTALL.plan_patterns_file(project, apple)
+            self.assertEqual(len(plan), 1)
+            self.assertIn("Apple: system controls", plan[0][2])
+            self.assertNotIn("<input", plan[0][2])
+            self.assertNotIn("CSS", plan[0][2])
+            self.assertNotIn("Generic UI detector", INSTALL.agents_text(apple))
+            mixed = dict(apple, interfaces=["apple-app", "web"])
+            self.assertNotIn("<input", INSTALL.plan_patterns_file(project, mixed)[0][2])
 
     def test_delivery_answers_add_containers_and_ci(self) -> None:
         self.assertNotIn("containers", INSTALL.select_skills(good_answers(), CATALOG))

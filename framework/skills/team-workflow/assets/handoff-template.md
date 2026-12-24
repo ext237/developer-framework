@@ -4,12 +4,12 @@ Copy the part that you need into the message to the agent. Replace each part in 
 
 ## Handoff (coordinator to agent)
 
-**Agent:** [developer, reviewer, qa, security, or performance. For a tier copy: developer-t1, developer-t3, developer-t4, reviewer-t3, or security-t4]
+**Agent:** [developer, reviewer, qa, security, performance, or apple-ui-designer. For a tier copy: developer-t1, developer-t3, developer-t4, reviewer-t3, or security-t4]
 **Tier:** [t0, t1, t2, t3, or t4, from the task file]
 **Task:** [task ID, such as JAMES-004-T02, or the defect ID. The usage log reads the ID from the handoff.]
 **Work:** [one sentence: the result that the agent must give]
 **Read first:** [task file, feature spec, QA, SEC, or defect record path]
-**Skills:** [each skill that the work needs and the agent's file does not have, or "None". For interface code: `ui-design`, `html`, and `css`. When the interface tells the user something: also `ui-notifications`.]
+**Skills:** [each skill that the work needs and the agent's file does not have, or "None". Apple UI: `apple-ui-design`. Web UI: `ui-design`, `html`, and `css`; use `ui-notifications` for web feedback. CLI: `cli`.]
 **Charter:** [the IDs of the entries in `docs/project/charter.md` that apply to the work, such as C01, or "None"]
 **Branch or worktree:** [name and path]
 **Base commit:** [commit]

@@ -77,7 +77,6 @@ DOC_GROUPS = {"features": "docs/milestones/", "project": "docs/project/", "defec
 UNTRACKED_DOC_GROUPS = ("incidents", "intake")  # Git ignores these groups unless the answers say otherwise.
 CHART_LEVELS = ("svg", "chartjs", "d3")
 UI_DETECTOR = {"ask": "Ask before each merge", "always": "Run before each merge", "never": "Not used"}
-UI_SKILLS = ("ui-design", "swiftui", "apple-apps", "windows-apps", "react")
 DEFAULT_BROWSER_SUPPORT = "Baseline Widely available"
 MILESTONE_SECURITY_DOCS = "docs/milestones/*/*/*-SEC.md"
 DOCS_FOLDER = "framework-docs/"
@@ -91,6 +90,12 @@ IGNORED = ("__pycache__", ".DS_Store")
 
 
 # Read the answers, and return the problems that stop the install.
+def has_web_ui(answers: dict) -> bool:
+    """Return whether the project selects a web interface or web framework."""
+    return bool(set(answers.get("interfaces", [])) & {"web", "thunderbird-addon"} or
+                set(answers.get("frameworks", [])) & {"wordpress", "react"})
+
+
 def check_answers(answers: dict, catalog: dict) -> list[str]:
     """Checks each required answer and each option name against the catalog."""
     problems = []
@@ -105,7 +110,7 @@ def check_answers(answers: dict, catalog: dict) -> list[str]:
         unknown = set(answers.get(group, [])) - set(options)
         if unknown:
             problems.append(f"{group}: unknown {', '.join(sorted(unknown))}. Choose from {', '.join(options)}")
-    if "charts" in answers.get("features", []) and answers.get("chart_level") not in CHART_LEVELS:
+    if "charts" in answers.get("features", []) and has_web_ui(answers) and answers.get("chart_level") not in CHART_LEVELS:
         problems.append(f"chart_level: give one of {', '.join(CHART_LEVELS)}, because the features include charts")
     if answers.get("ui_detector", "ask") not in UI_DETECTOR:
         problems.append(f"ui_detector: give one of {', '.join(UI_DETECTOR)}")
@@ -135,6 +140,9 @@ def select_skills(answers: dict, catalog: dict) -> list[str]:
     skills = set(catalog["core"])
     for group, options in catalog["options"].items():
         for choice in answers.get(group, []):
+            if group == "features" and choice in ("charts", "tree-data"):
+                if not has_web_ui(answers):
+                    continue
             skills.update(options[choice])
     skills.update(answers.get("extra_skills", []))
     return sorted(skills - set(answers.get("exclude_skills", [])))
@@ -277,7 +285,7 @@ def agents_text(answers: dict) -> str:
     # The browser support line applies only to a project with web pages. The html skill marks such a project.
     # The detector line applies only to a project with interface code.
     skills = select_skills(answers, json.loads(CATALOG.read_text(encoding="utf-8")))
-    if any(name in skills for name in UI_SKILLS):
+    if "ui-design" in skills:
         text = text.replace("[Ask before each merge]", UI_DETECTOR[answers.get("ui_detector", "ask")], 1)
     else:
         text = re.sub(r"^- \*\*Generic UI detector:\*\* .*\n", "", text, flags=re.M)
@@ -403,10 +411,13 @@ def plan_agents_file(project: Path, answers: dict, recorded: dict) -> tuple[str,
 
 # Return the planned change to the pattern register, the design choices of a web project.
 def plan_patterns_file(project: Path, answers: dict) -> list[tuple[str, str, str]]:
-    """ADD only when a web project has no register. After that, the file belongs to the project: an update never changes it."""
-    if "web" not in answers.get("interfaces", []):
+    """Add a platform-appropriate register. Never overwrite a project register."""
+    web = "web" in answers.get("interfaces", [])
+    apple = "apple-app" in answers.get("interfaces", []) or "swiftui" in answers.get("frameworks", [])
+    if not web and not apple:
         return []
-    template = SKILLS / "docs-project" / "assets" / "patterns-template.md"
+    name = "platform-patterns-template.md" if apple else "patterns-template.md"
+    template = SKILLS / "docs-project" / "assets" / name
     blocks = template.read_text(encoding="utf-8").split("\n\n")
     text = "\n\n".join(block for block in blocks if not block.startswith("Save the copy as"))
     return [("SAME" if (project / PATTERNS_FILE).exists() else "ADD", PATTERNS_FILE, text)]

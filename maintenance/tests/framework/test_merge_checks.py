@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import runpy
 from pathlib import Path
 import shutil
 import subprocess
@@ -31,6 +32,14 @@ SKILL = SKILLS / "definition-of-done"
 INSTALLED = ("definition-of-done", "code-review", "asd-ste100", "security-review")
 GIT = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
        "-c", "core.hooksPath=/dev/null"]
+
+
+class PythonTestRoutingTest(unittest.TestCase):
+    def test_python_limits_apply_only_to_python_test_files(self) -> None:
+        check = runpy.run_path(str(SKILL / "scripts" / "merge_checks.py"))["is_python_test"]
+        self.assertTrue(check("Test tests/unit/test_one.py"))
+        self.assertFalse(check("Test tests/e2e/page.spec.ts"))
+        self.assertFalse(check("Writing"))
 
 
 # A missing tool fails the test. The message names the tool and its install command, so that the owner can decide.

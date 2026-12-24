@@ -22,4 +22,4 @@ The names here are examples. Use the project's recorded convention when it has o
 
 1. Add a `#Preview` for each view, with the main states: loaded, empty, error, and denied.
 2. Use synthetic data in previews. Never real accounts or secrets.
-3. Add previews for dark mode and a large text size.
+3. Add dark mode previews and supported larger text sizes. On macOS, use the applicable Mac text and display settings.

@@ -7,7 +7,6 @@ skills:
   - team-workflow
   - asd-ste100
   - performance
-  - web-testing
   - definition-of-done
 ---
 

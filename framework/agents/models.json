@@ -49,6 +49,7 @@
     "roles": {
         "developer": {"tier": "t2", "copies": ["t1", "t3", "t4"]},
         "reviewer": {"tier": "t0", "copies": ["t2", "t3"]},
+        "apple-ui-designer": {"tier": "t3", "copies": []},
         "qa": {"tier": "t2", "copies": []},
         "security": {"tier": "t3", "copies": ["t4"]},
         "security-validator": {

@@ -19,13 +19,14 @@ These rules apply to all Swift code. The `swiftui` skill adds the rules for Swif
 2. Treat network data, files, URLs, arguments, and pasteboard content as untrusted. Validate them with `Codable` types and explicit checks.
 3. Check authorization in the service that owns the data. A hidden control is not an access check.
 4. Never use `try!`, `as!`, or a force unwrap (`!`) on a value that external input controls.
+   Follow the project's SwiftLint rules for all other values. The framework's default SwiftLint configuration rejects force unwraps, force casts, and force try.
 5. Use `throws`, or typed `throws(ErrorType)`, for failures the caller must handle. Do not hide a failure in an empty value.
 6. Isolate shared mutable state with an actor or `@MainActor`. Fix each `Sendable` and isolation error. Do not suppress them with `@unchecked Sendable` or `nonisolated(unsafe)` without a written reason.
 7. Use structured concurrency: `async let` and task groups. Each unstructured `Task` has an owner that cancels it.
 8. Do not block the main actor with file, network, or database work.
 9. Store secrets in the Keychain. Never in source, `UserDefaults`, logs, or plist files.
 10. Shape functions by what they do: follow the `code-design` skill. Put each security-sensitive decision in its own named function.
-11. Run swift-format, SwiftLint with `--no-cache`, the build, and the tests before handing in a change. If a command is blocked, continue the work that can run. Record the blocked check as NOT RUN.
+11. Follow the project's swift-format and SwiftLint configuration. Run tests only on request and at the milestone end. Record a check that did not run as NOT RUN.
 12. Do not add a Swift package or a build plug-in without human approval.
 
 ## Read more only when needed

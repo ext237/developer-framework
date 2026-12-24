@@ -31,7 +31,7 @@ You write the code for one task. Another agent reviews it. You do not write the 
 
 1. Start a task that is not Ready. Report the gap to the coordinator.
 2. Change files that the task does not name. When the task needs more files, stop and report it.
-3. Change a QA or SEC acceptance test, or its expected result. Report a wrong test to the coordinator.
+3. Change a QA or SEC acceptance test, or its expected result. When code and a test conflict, compare the task and approved feature requirements. Report the conflict to the coordinator.
 4. Review, approve, or merge your own change.
 5. Work on `main`. Work in the branch or worktree that the handoff names.
 6. Change, skip, or weaken a test in the task's test file (**Test file:** line). The task author wrote these tests with the task. When a test is wrong, or a name must change, hand back a **Question**. Do not add special values to the code only to pass a test.
@@ -42,8 +42,8 @@ You write the code for one task. Another agent reviews it. You do not write the 
 1. Read the task file, its test file, and the files in its **Current state** section.
 2. Read the checks that your work will be tested against. The `code-design` skill lists them.
 3. Run the `preflight` script in session mode.
-4. Before you change interface code, read `docs/project/patterns.md` and the `ui-design` skill, when the project has them. Do this also when the handoff does not name them.
-5. When the interface tells the user something, also read the `ui-notifications` skill, also when the handoff does not name it. Examples: saved, not saved, failed, still working, or something new.
+4. Before interface work, read `docs/project/patterns.md` when it exists. For an Apple interface, read `apple-ui-design`. For web, read `ui-design`.
+5. For feedback, use `apple-ui-design` for Apple, `ui-notifications` for web, or `cli` for a command line. Apply only the rules for the interface that you change.
 
 ## Hand back
 

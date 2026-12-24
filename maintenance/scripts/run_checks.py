@@ -26,9 +26,11 @@ Commands:
         Also add one row for each test and each action to test-times.csv. Temporary, for issue #64.
         With --csv, the framework tests run one after another, so that each test has its own time.
 
-The framework test files run at the same time, each in its own process. The test files use temporary folders only.
+The repository and framework test files run at the same time, each in its own process. With --csv, they run in sequence.
     python3 -I maintenance/scripts/run_checks.py --verbose
         Also show the full output of each check.
+    python3 -I maintenance/scripts/run_checks.py --python-test-timeout 300
+        Stop each Python test file after 300 seconds. The default and maximum are 900 seconds.
 
 The checks are the same as the "checks" job in .github/workflows/checks.yml.
 Before any check runs, the script finds each tool that the selected groups need. The tests name their tools
@@ -45,6 +47,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -54,6 +57,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+BOUNDED = runpy.run_path(str(ROOT / "framework" / "skills" / "definition-of-done" / "scripts" / "bounded_run.py"))
 TAIL_LINES = 20
 MODULES = ROOT / "maintenance" / "node_modules"
 NPM = "cd maintenance && npm ci --ignore-scripts && npx playwright install chromium"
@@ -122,14 +126,14 @@ def markdown_files() -> list[str]:
     return [f for f in out.stdout.splitlines() if not f.startswith(skip)]
 
 
-def repo_checks() -> list[tuple[str, list[str] | None]]:
+def repo_checks() -> list[tuple[str, list[str] | tuple | None]]:
     py = sys.executable
-    items: list[tuple[str, list[str] | None]] = [
+    items: list[tuple[str, list[str] | tuple | None]] = [
         ("Skill format", [py, "-I", "maintenance/scripts/check_skills.py"]),
         ("Chat versions in framework/chat-skills/", [py, "-I", "maintenance/scripts/bundle_skills.py", "--check"]),
         ("Writing", [py, "-I", "framework/skills/asd-ste100/scripts/check_writing.py", *markdown_files()]),
         ("Token review open items", [py, "-I", "maintenance/scripts/token_review.py", "open-items"]),
-        ("Repo tests", [py, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests/repo"]),
+        ("Repo tests", ("python-files", framework_files(folder=ROOT / TEST_FOLDERS["repo"]), "repo")),
     ]
     # missing_tools() stops the run before this check when Gitleaks is missing.
     # As in .github/workflows/secrets.yml: the config and the ignore folder are outside the checkout, so the
@@ -153,22 +157,27 @@ def framework_files(mode: str = "all", folder: Path | None = None) -> list[str]:
     return names
 
 
-# Return the framework test check. With serial, one command runs the whole folder, for the times of --csv.
+# Return one plan entry. The runner uses serial execution for --csv.
 def framework_checks(mode: str = "all", serial: bool = False) -> list[tuple[str, list[str] | tuple | None]]:
-    if serial:
-        return [("Framework tests", [sys.executable, "-B", "-m", "unittest", "discover", "-s", "maintenance/tests/framework"])]
     label = {"all": "Framework tests", "fast": "Framework tests (without browser tests)", "browser": "Framework browser tests"}[mode]
-    return [(label, ("parallel", framework_files(mode)))]
+    return [(label, ("python-files", framework_files(mode), "framework"))]
 
 
 # Run each test file in its own process, all at the same time. Return one result for all of them.
 # The output lists each file. It also shows the full output of each file that failed.
-def run_parallel(files: list[str], folder: Path | None = None) -> subprocess.CompletedProcess:
+def run_parallel(files: list[str], folder: Path | None = None, timeout: int = 900,
+                 timed: bool = False, group: str = "framework") -> subprocess.CompletedProcess:
     folder = folder or ROOT / TEST_FOLDERS["framework"]
 
     def run_one(name: str) -> subprocess.CompletedProcess:
         command = [sys.executable, "-B", "-m", "unittest", "discover", "-s", str(folder), "-p", name]
-        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+        if timed:
+            command = [sys.executable, "-B", "maintenance/scripts/timing.py", "unittest", str(folder),
+                       "--group", group, "--pattern", name]
+        started = time.monotonic()
+        result = BOUNDED["run_bounded"](command, ROOT, timeout=timeout)
+        if time.monotonic() - started > BOUNDED["TARGET_SECONDS"]:
+            result.stderr += "\nExceeded the 300-second target."
         # Python 3.10 and 3.11 exit with 0 when no test ran. A misspelled file name must not pass.
         if result.returncode == 0 and "Ran 0 tests" in result.stderr + result.stdout:
             return subprocess.CompletedProcess(command, 1, result.stdout, result.stderr + "\nNo test ran in " + name)
@@ -176,9 +185,14 @@ def run_parallel(files: list[str], folder: Path | None = None) -> subprocess.Com
 
     if not files:
         return subprocess.CompletedProcess(files, 1, "No test file ran. The list of test files is empty.", "")
-    with ThreadPoolExecutor(max_workers=min(len(files), os.cpu_count() or 4)) as pool:
-        results = list(pool.map(run_one, files))
+    if timed:
+        results = [run_one(name) for name in files]
+    else:
+        with ThreadPoolExecutor(max_workers=min(len(files), os.cpu_count() or 4)) as pool:
+            results = list(pool.map(run_one, files))
     lines = [f"{'FAIL' if result.returncode else 'ok  '} {name}" for name, result in zip(files, results)]
+    lines += [f"NOTE {name}: exceeded the 300-second target" for name, result in zip(files, results)
+              if "Exceeded the 300-second target." in result.stderr]
     for name, result in zip(files, results):
         if result.returncode:
             lines += ["", f"--- {name} ---", (result.stdout + result.stderr).rstrip()]
@@ -216,7 +230,10 @@ def main() -> int:
     parser.add_argument("--fast", action="store_true", help="leave out the browser tests")
     parser.add_argument("--csv", action="store_true", help="add one row for each test and action to test-times.csv")
     parser.add_argument("--verbose", action="store_true", help="show the full output of each check")
+    parser.add_argument("--python-test-timeout", type=int, default=900, help="seconds per Python test file, 1 to 900")
     args = parser.parse_args()
+    if not 1 <= args.python_test_timeout <= 900:
+        parser.error("--python-test-timeout must be 1 to 900 seconds")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import timing
 
@@ -256,7 +273,8 @@ def main() -> int:
     for name, cmd in selected:
         start = time.monotonic()
         if isinstance(cmd, tuple):
-            result = run_parallel(cmd[1])
+            result = run_parallel(cmd[1], ROOT / TEST_FOLDERS[cmd[2]], timeout=args.python_test_timeout,
+                                  timed=args.csv, group=cmd[2])
         else:
             result = subprocess.run(with_csv(name, cmd) if args.csv else cmd, cwd=ROOT, capture_output=True, text=True)
         seconds = time.monotonic() - start
@@ -273,10 +291,15 @@ def main() -> int:
         elif result.returncode != 0 and output:
             # Show only the end of the output of a failed check.
             print("\n".join(output.splitlines()[-TAIL_LINES:]))
+        elif output:
+            for line in output.splitlines():
+                if line.startswith("NOTE "):
+                    print(line)
         if result.returncode != 0:
             failed.append(name)
         # Find each missing tool in the output, also in the lines that are not shown.
-        missing.update(missing_in_output(output))
+        if "TIMEOUT:" not in output:
+            missing.update(missing_in_output(output))
 
     # End with one summary that a person sees without reading the lines above.
     line = "=" * 72

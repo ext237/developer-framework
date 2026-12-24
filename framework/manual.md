@@ -24,7 +24,7 @@ The framework is a set of rules and tools for AI coding agents. Setup installs i
 | `.agents/skills/` | The skills that your answers selected. `.claude/skills/` is a link to this folder |
 | `.agents/agents/`, `.claude/agents/`, `.codex/agents/` | The role agents |
 | `.claude/hooks/` | The Claude Code hooks, when you selected them |
-| `.git/hooks/pre-push` | The pre-push hook, when you selected it. This is the default |
+| `.git/hooks/pre-push` | The pre-push hook, when you selected it. Setup does not select it by default |
 | `framework-docs/` | The documents for people: this manual, `working-with-agents.md`, and `inventory.md`. The inventory lists each place where setup put framework files in your project |
 
 ## When the checks run
@@ -38,10 +38,10 @@ The checks find problems in your code and your documents. Each check is a script
 | Each time the main session stops | The integrity check: each agent, skill, hook, settings, charter, or test file that changed without a confirmed edit | The Claude Code hook | Yes. It blocks the stop one time, and gives you the list |
 | Each time an agent stops | The lint checks and the skill checkers, on the changed files | The Claude Code hook | Yes. A failed check blocks the stop one time |
 | When an agent hands back a task | The checker of each skill that the agent used | The agent, because `AGENTS.md` tells it | The agent reports each result |
-| Before each push | `merge_checks.py`: the secret scan, the skill checkers, and each test that has a test header | The Git pre-push hook | Yes. A failed check or a missing tool stops the push |
+| Before each push, when selected | `merge_checks.py`: the secret scan, the skill checkers, and each test that has a test header | The Git pre-push hook | Yes. A failed check or a missing tool stops the push |
 | On each pull request | The checks that your CI runs | GitHub, when the project has CI | Yes, when the check is required |
 
-The pre-push hook is the check that you see most. Its last lines give the result:
+When installed, the pre-push hook gives its result in the last lines:
 
 ```text
 PRE-PUSH PASS: each check passed, in 3.2 seconds.
@@ -67,6 +67,18 @@ PRE-PUSH PASS: each check passed, in 3.2 seconds.
 
 Review the warnings before a release. Fix the cause or accept it, then delete the line. A warning comes back only when a later check finds it again.
 
+## Coding-agent time limits
+
+Each coding-agent run has a 15-minute limit, regardless of tier or runtime. The coordinator monitors the run and stops it at the limit, or sooner if it is stuck repeating without progress. The coordinator preserves the work and revises or splits the task before retrying. If the runtime cannot stop the agent, the coordinator reports the block. This is an instruction for the coordinator; it is not an automatic limit for every runtime.
+
+## Python test time limits
+
+Each mechanical Python test file has a 5-minute target and a 15-minute maximum. The limit applies to each file, not to the full test suite or other test types. The runner reports a timeout as a failure. The owner can set a shorter limit with `--python-test-timeout`, in seconds.
+
+The runner stops the timed-out test's own process group. A test must also stop its background work when it finishes or fails. The agent can prepare a focused diagnostic test with temporary logging for a hang. Run that diagnostic test only on request. Keep sensitive data out of the logs.
+
+On Windows, the current cleanup uses `taskkill`. A child can remain after its parent has already exited. The planned fix uses one Windows Job Object per test. It is not implemented yet. An independently detached process can escape process-group cleanup on other platforms too. Report any cleanup that cannot be verified.
+
 ## The scripts
 
 A script does a check that does not need an AI model, so it costs no tokens. A project has only the scripts of the skills that it selected.
@@ -75,11 +87,12 @@ Each script is in `.agents/skills/<skill>/scripts/`. The rules of a script are i
 
 ### Scripts that run before each push
 
-The Git pre-push hook starts `merge_checks.py`, and `merge_checks.py` starts the others. "Also at each stop" means that the Claude Code hooks run the script too, when an agent stops.
+When installed, the Git pre-push hook starts `merge_checks.py`. The owner can also request the checks. "Also at each stop" means that the Claude Code hooks run the script too, when an agent stops.
 
 | Script | Skill | What it finds, and why |
 | --- | --- | --- |
 | `merge_checks.py` | `definition-of-done` | Nothing itself. It runs each check that applies to the change, and gives one result |
+| `bounded_run.py` | `definition-of-done` | Gives each Python test file its time limit and stops its process group on timeout |
 | `check_diff.py` | `code-review` | Mechanical problems in the new lines, such as a debug statement or a secret. The table in "The check IDs" lists them |
 | `check_framework_use.py` | `code-review` | Project files that use the framework folders. The product that you ship does not have those folders, so the product would break |
 | `check_docs.py` | `docs-repository` | Nothing itself. It runs each document checker below that applies, with the writing profile for each file, and gives one result. Also at each stop, and before each commit. The stop gate does not check the run records in `.agents/runs/` and `agent-logs/` |

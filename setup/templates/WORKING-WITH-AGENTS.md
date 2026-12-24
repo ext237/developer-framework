@@ -10,7 +10,7 @@ This guide is for the people who work on this project. The agents read `AGENTS.m
 | `CLAUDE.md` | For Claude Code: the one line `@AGENTS.md`. Claude Code skips `AGENTS.md` when the project has a `CLAUDE.md` without this line. Put project rules in `AGENTS.md`, not here |
 | `.agents/skills/` | The skills: the detailed rules for each type of work. An agent reads a skill only when the work needs it |
 | `.claude/skills` | For Claude Code: a link to `.agents/skills/`, or a copy on Windows. Edit the files in `.agents/skills/` |
-| `.claude/agents/`, `.codex/agents/` | The role agents: `developer`, `reviewer`, `qa`, `security`, `security-validator`, and `performance`. Also the tier copies, such as `developer-t1`. See "Models and cost" |
+| `.claude/agents/`, `.codex/agents/` | The role agents and tier copies. Apple projects also get `apple-ui-designer`. See "Models and cost" |
 | `.agents/agents/models.json` | The model of each tier, and the tier of each role agent. See "Models and cost" |
 | `.agents/setup.json` | Your setup answers. Setup reads this file when you update the framework |
 | `.claude/hooks/` | For Claude Code, when you selected the hooks: the hook script and its rules. See "Claude Code hooks" |
@@ -49,7 +49,7 @@ When `docs/README.md` does not exist, start the documentation workflow before fe
 3. The coordinator splits the work into tasks. Before the build starts, the coordinator runs the approval sweep with you. It lists the Draft documents to approve. It also lists dependencies and tools to review, approvals that need a date, and open questions. Answer them in one session. Then a long run, such as an overnight run, does not stop to ask. A new question goes in `agent-logs/notices.md`.
 4. For each task, `developer` writes the code. The coordinator checks the hand-back and the test results. No review, QA, or security agent runs after a task.
     Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. When a task passes it, the coordinator asks you: "Continue, simplify, or defer?"
-    When a change fails its tests, the coordinator splits the task into 2 or 3 smaller parts at the same tier. It does not ask you first. The parts count as one run.
+    When a change fails its tests, the coordinator briefly investigates the cause. It splits the task into 2 or 3 smaller parts at the same tier only when smaller parts will help. It does not ask you first. The parts count as one run.
     The coordinator does not ask you to review each task. When you can use something new by hand, such as a screen or a command, you get a try-out. It gives the exact steps and the expected result of each step. Tell the coordinator the step number and what you saw. The work continues while you try it.
 5. When you ask to merge, the coordinator asks which reviews to run: the code review, QA, and security review. Asking to merge does not start a review. The coordinator runs only the reviews that you request. The reviewers review at the same time, and the coordinator puts their findings in one list. The developer fixes them in one pass. The coordinator applies a mechanical fix itself, such as a rename that the review names exactly. Then `qa` and `security` test the code. `performance` runs when the developer wrote "Measure" for the performance impact, or when the owner asks.
 6. The coordinator checks the definition of done, and reports to you.
@@ -58,6 +58,10 @@ When `docs/README.md` does not exist, start the documentation workflow before fe
     A bug fix does not use milestone branches. You decide its branch, its reviews, and its merge.
     When setup installed the pre-push hook, each push runs the merge checks first. The last lines of the output say PASS or BLOCKED. BLOCKED names each failed check and each missing tool. Fix them, then push again.
     A check can pass with warnings. The checks add each new warning to `.agents/warnings.md`, and the last lines give the count. Review the warnings before a release. Fix the cause or accept it, then delete the line.
+
+For each mechanical Python test file, the target is 5 minutes or less. The runner stops it after 15 minutes, or an earlier configured limit. These limits do not apply to other test types. The runner reports a timeout as a failure. It can prepare a temporary diagnostic test with extra logging, but runs that test only on request.
+
+On Windows, cleanup can miss a child after its parent exits. A Job Object fix is documented but not implemented. The agent must report cleanup that it cannot verify.
 
 ## What you approve
 
@@ -109,7 +113,7 @@ A check whose tool is not installed shows as NOT RUN. NOT RUN does not block the
 The role agents cannot edit the hook files. You can edit them, or ask the coordinator to edit them. The coordinator does the change, and warns you when it is a security risk.
 
 1. To use different test folders, make `.agents/hooks.json`. Example: `{"qa_tests": ["e2e/**"], "security_tests": ["e2e/security/**"]}`. The keys are `qa_tests`, `security_tests`, and `developer_tests`.
-   To change which files are interface files, add the `ui_files` key. Example: `{"ui_files": ["templates/**", "*.css"]}`. The default is HTML, CSS, SCSS, JSX, TSX, Vue, and Svelte files. Test files and records are not included. For interface code in JavaScript or PHP files, add their folders.
+   To change which files are interface files, add the `ui_files` key. The defaults include web interface files and Swift files named `*View.swift` or `*Screen.swift`. Add other interface files for the project. Test files and records are not included.
 2. Ask the coordinator to add a rule to the local allow list, or to change a setting or a hook. Confirm the prompt when Claude Code asks.
 3. To stop the hooks, set `claude_hooks` to `false` in `.agents/setup.json`. Then update the framework. Or remove the `hooks` part of the settings file.
 4. Close the old Claude Code session after a hook or permission change. Start a new session in the project.

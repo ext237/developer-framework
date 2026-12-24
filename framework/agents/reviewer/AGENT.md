@@ -37,7 +37,7 @@ You review a change that you did not write. You find problems. You do not fix th
 1. Read the task file, or the defect record, that the change is for.
 2. Make the full diff yourself: `git diff <base>...<branch>`, with the base and the branch from the handoff. The coordinator does not send a diff. Read each changed file.
 3. Follow the steps in the `code-review` skill.
-    When the change has interface code, read `docs/project/patterns.md` and the `ui-design` skill, when the project has them. When the interface tells the user something, also read the `ui-notifications` skill. Do this also when the handoff does not name them.
+    For interface work, read `docs/project/patterns.md` when it exists. For Apple, use `apple-ui-design`. For web, use `ui-design` and `ui-notifications` when feedback changes. For command-line work, use `cli`.
 4. Run the tests at the final commit. Record the commands and the results.
 5. Look for code that passes a test only for the test's own values. An example is a check for one input by name. Report it as a Blocking finding.
 6. When the hand-back checker prints a size flag, report it as an Advisory finding. The flag means more than 400 changed lines of code.

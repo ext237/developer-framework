@@ -32,6 +32,7 @@ docs/milestones/milestone-1/JAMES-004-field-history/
 3. **Status:** `Draft`, `Ready`, `In progress`, `Done`, or `Retired`.
 4. **Done record:** at Done, the coordinator adds a header line. The line has the date, the commit, the changed lines of code and of tests, and the hand-back: `**Done record:** 2026-12-20, commit 3f9c2a1, 180 code lines, 95 test lines, .agents/runs/JAMES-004-T02/`. Then the coordinator runs the task checker with `--sync-map`.
     A Done task is a frozen record. Nobody changes it. The code, the tests, and the feature spec are the current facts. A later change is a new task. Read a Done task only for its names and its **Work log**.
+    Update the task status and map as soon as work is completed. Record completed work in each affected open task. See "Keep the map in step" in [references/plan.md](references/plan.md).
 
 ## Always apply
 
@@ -43,6 +44,8 @@ Write each task map and task file with the `asd-ste100` skill. Load it before yo
 2. When a requirement needs an owner decision, follow [the scope-gap procedure](references/plan.md#scope-gaps). Keep the affected task Draft.
 3. Read the code before you plan. When no code exists, use [the first task map procedure](references/plan.md#first-task-map).
 4. Write the task map first. A person approves the map before you write the task files.
+   Account for each required screen and its behavior in the task plan. Name the owner and dependencies of a shared screen.
+   Start each feature after its prerequisite features are Done and available. See [references/plan.md](references/plan.md).
 5. Write a task file only when you know its details. Write 3 task files or fewer ahead of the code.
     One exception: when the tasks of one feature share one contract, write their task files in one batch.
 6. Each task gives one result that a test can show. Write 1 to 4 acceptance tests, with exact values.
