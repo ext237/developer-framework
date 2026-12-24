@@ -1,6 +1,6 @@
 ---
 name: swiftui
-description: SwiftUI standards for views, state and data flow with Observation, navigation, accessibility, Dynamic Type, dark mode, rendering performance, previews, and UI tests on iOS, iPadOS, macOS, watchOS, and visionOS. Use when writing, changing, reviewing, or testing SwiftUI views or the models that drive them.
+description: SwiftUI standards for views, state and data flow with Observation, navigation, forms and text input, localization, accessibility, Dynamic Type, dark mode, rendering performance, previews, and UI tests on iOS, iPadOS, macOS, watchOS, and visionOS. Use when writing, changing, reviewing, or testing SwiftUI views or the models that drive them.
 license: MIT
 metadata:
   author: "Joe Lippeatt"
@@ -35,6 +35,9 @@ Use this skill with the `swift` skill. For Apple app integration, use `apple-app
 9. Do not use color, animation, or sound as the only signal. Respect Reduce Motion and Increase Contrast.
 10. Keep the user's input after a failed save.
 11. Confirm destructive actions with `confirmationDialog` when the product rule needs it.
+12. Do not let a swipe close a sheet with unsaved changes. Ask before the changes are lost.
+13. Put each string that a person sees in the string catalog. Format numbers, money, and dates with `FormatStyle`.
+14. Give each field a visible label, a `textContentType`, and the keyboard for its value.
 
 ## Read more only when needed
 
@@ -42,6 +45,8 @@ Use this skill with the `swift` skill. For Apple app integration, use `apple-app
 | --- | --- |
 | `@State`, `@Observable`, `@Bindable`, `@Environment`, view models | [references/state.md](references/state.md) |
 | `NavigationStack`, `NavigationSplitView`, sheets, deep links | [references/navigation.md](references/navigation.md) |
+| Forms, text fields, sign-in, validation, the keyboard, unsaved changes | [references/forms.md](references/forms.md) |
+| Strings, plurals, number and date formats, right-to-left layout | [references/localization.md](references/localization.md) |
 | VoiceOver, Dynamic Type, keyboard focus, motion, contrast, dark mode | [references/accessibility.md](references/accessibility.md) |
 | Slow views, lists, images, animation | [references/performance.md](references/performance.md) |
 | View names, file layout, previews, assets | [references/coding-style.md](references/coding-style.md) |

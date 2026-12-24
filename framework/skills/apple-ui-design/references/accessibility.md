@@ -5,7 +5,7 @@
 1. Prefer system controls with their built-in accessibility behavior. Add meaningful labels, values, and actions when the defaults are insufficient.
 2. Check VoiceOver reading order, grouping, names, values, and actions. Use Accessibility Inspector as an aid, not as the only review.
 3. Check keyboard navigation, focus visibility, shortcuts, and Full Keyboard Access where supported.
-4. Check light and dark appearance, Increase Contrast, and Differentiate Without Color. Pair color with text or shape.
+4. Check light and dark appearance, Increase Contrast, Reduce Transparency, and Differentiate Without Color. Pair color with text or shape.
 5. Respect Reduce Motion. Do not put essential information only in an animation.
 6. On iOS and iPadOS, check the supported larger Dynamic Type sizes. Let text wrap and controls rearrange.
 7. On macOS, check supported text and display accessibility settings and window resizing. Do not claim macOS has Dynamic Type.
