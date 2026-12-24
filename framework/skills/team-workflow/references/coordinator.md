@@ -65,7 +65,7 @@ A mechanical fix is a fix that a review names exactly: the file, the line, and t
 
 Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run. The parts of a split task count as one developer run. The run limit counts agent starts, not money or time. It is not the milestone size in `PROJECT.md`.
 
-Each coding-agent run has a 15-minute limit at every tier, in either runtime. Monitor and stop it at the limit. Stop earlier if it is stuck repeating without progress. Preserve the work and session, record the reason, and revise or split the task before a retry. Report a run that cannot be stopped. See "Choose the runtime of a task" in `docs-tasks/references/tiers.md`. Review, QA, and security runs have their own rules.
+Each coding-agent run has a 15-minute limit. "Choose the runtime of a task" in the `docs-tasks` skill's `references/tiers.md` has the rules. Review, QA, and security runs have their own rules.
 
 For each mechanical Python test file, aim for 5 minutes or less. Stop it at 15 minutes or an earlier configured limit. These limits do not apply to other tests. The orchestrator stops a timed-out Python test and its own child processes. Report a timeout as a failure. Do not stop unrelated processes. If cleanup cannot be verified, report that gap.
 When a test hangs, preserve its output. The coordinator can assign a focused temporary diagnostic test with extra logging. Keep secrets and personal data out of logs. Run the diagnostic test only when the owner requests a test run. Remove the temporary files when they are no longer needed.
@@ -190,7 +190,7 @@ A tier is a level of model strength: `t0` (weakest) to `t4` (strongest). `t4` is
 4. Use a `t2` model for the main session for other work.
 5. A developer never guesses on a gap in the task. It hands back **Question** or **Escalated**. Run `check_handback.py` on each of these hand-backs and on each **Done** hand-back. Give `--base` and the base commit of the handoff. The checker fails a change to a protected test file, a new skip marker, and a missing **Acceptance:** line.
     Answer each question in the task file. Give an escalated task to the next tier up.
-    When the change fails the acceptance tests, briefly review the failure and address its cause before deciding whether to split the task or raise its tier.
+    When the change fails the acceptance tests, review the failure and fix its cause. Then decide: split the task, or raise its tier.
     When a role agent fails a test, give it only the test name and the failure output of the run.
     Read a test when needed to determine whether it matches the requirements. Never give code, values, or hints that aim only to pass the test.
     The `docs-tasks` skill's `references/tiers.md` has the steps, in "Questions and escalation claims" and "Split a failed task".

@@ -140,7 +140,7 @@ A developer gets one try at a task. When acceptance tests fail, the coordinator 
 
 Correct the actual cause or send it to the appropriate owner. Requirements control if code and tests disagree. When the cause is unclear, record what is known and give a focused follow-up to the appropriate agent. Split the task only when the evidence indicates that smaller parts will help; do not split merely because a test failed. An **Escalated** result with the claim `Test fails` gets the same review. The coordinator decides without asking the owner.
 
-When each test fails at the same time, or the test run stops at its time limit, investigate a shared crash or hang before considering a split. Give the relevant failure output to the appropriate agent. That run counts in the run limit.
+Each test can fail at the same time, or the test run can stop at its time limit. Then look for a shared crash or hang before a split. Give the relevant failure output to the appropriate agent. That run counts in the run limit.
 
 1. Split the work into 2 or 3 parts. Each part is one function or one step of the result. Example: a long validation function becomes one helper for each group of rules.
 2. In **Changes**, write each part as `Part 1:`, `Part 2:`, and so on. Give the function of each part, with its types, its inputs, and its outputs.
@@ -187,7 +187,6 @@ Stop a coding run early when it is stuck repeating the same answer or file conte
     - Replace `{model}` with the model of the tier for that runtime. Replace `{agent}` with the developer agent of the tier.
     - For Codex, when the tier sets `codex_effort`, add `-c model_reasoning_effort="<effort>"`.
     - Start the command with a 15-minute time limit. Example: `perl -e 'alarm shift; exec @ARGV' 900 codex exec ...`. For Claude Code, also add `--max-turns 100`.
-    - When a run stops at a limit, preserve its session and work. Revise or split the task before a retry as described above. A coding-run timeout is not a test timeout.
     - Give the handoff text to the command. Start the handoff with this line: "Follow the developer instructions in `.codex/agents/<agent>.toml`." Codex cannot start a named agent from the command line.
     - When the task changes interface code and the project has `docs/project/patterns.md`, add this line to the handoff: "Read `docs/project/patterns.md` before you change interface code."
 3. The Claude Code hooks do not run for a Codex run. The hooks do not apply the developer limits. The guard does not make Codex read the pattern register first.
