@@ -61,6 +61,7 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 15. A task that changes a screen names the pattern register entries that it uses on its **Patterns:** line, from `docs/project/patterns.md`. Use the IDs from the UX document. When no UX document exists, use the register entries directly. Never use a `Replaced` entry.
 16. When no pattern applies, write "None." and state why. Use the platform rules and the feature's accessibility requirements.
 17. In **Depends on**, use full task IDs from this or another feature map.
+18. Before handoff, self-review each example, pseudo-code fragment, and test value. Follow the project's formatting, naming, type, and data conventions. Mark intentionally non-literal pseudo-code. Do not present an illustrative code shape as required implementation.
 
 ## Task types
 
