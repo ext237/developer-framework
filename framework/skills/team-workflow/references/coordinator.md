@@ -22,7 +22,7 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
     Set the task status to Done and add its **Done record:** line. Give the date, commit, line counts, and hand-back. Sync the map before the next handoff. Then freeze the task file.
     Record work that also completes other tasks. Update their remaining work or status. The `docs-tasks` skill's `references/plan.md` gives the rules.
     A size flag is more than 400 changed lines of code in a task. When a feature has two size flags, record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
-9. At the end of the milestone, the coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
+9. At the end of the milestone, after implementation and required focused tests exist, the coordinator reviews the affected feature paths before acceptance. The coordinator uses separate feature-acceptance, code-review, and security-review checklists in one coordinated review window. The coordinator then uses the `definition-of-done` skill and reports to the owner. The report includes each Advisory finding, each checklist finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
     After each Done task, check if the owner has something new to try. See "Try-outs for the owner" below.
 
 ## Batches
