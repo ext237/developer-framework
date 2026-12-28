@@ -33,6 +33,13 @@ metadata:
 | Audit a full codebase that exists | [references/full-audit.md](references/full-audit.md) |
 | Set up or run the ZAP web scanner | [references/tools/zap.md](references/tools/zap.md) |
 
+## Milestone review boundary
+
+During a milestone review, security remains a separate responsibility and checklist.
+Security may inspect the same affected paths during the same review window.
+Feature acceptance and ordinary code review do not replace security review.
+Record security evidence and security findings separately.
+
 ## Procedure
 
 1. Confirm the scope: the commit, the files or the system, and the permitted test environment.
