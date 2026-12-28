@@ -22,6 +22,7 @@ Record the distribution path. The rules for each path are different.
 2. Use a Developer ID Installer certificate for `.pkg` installers.
 3. Sign each embedded framework, helper, and plug-in. Sign from the inside out. Do not use `codesign --deep` to sign.
 4. Use an update framework that checks signatures, such as Sparkle with EdDSA keys, for Developer ID apps.
+    A Mac App Store app never updates itself. The App Store installs each update. Follow [app-store.md](app-store.md).
 5. Test install, update, uninstall, and a damaged package.
 
 ## Sandbox and entitlements

@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+- A choice from a list now gets three QA cases. They are an empty list, a list of one wrong option, and a full list. This applies also when a language model makes the choice. The `docs-features` QA reference changed.
+- The task author walks each test input through the rules by hand, and checks inputs that meet two rules first. When one test fails and the others pass, the coordinator checks that test against the rule first. A wrong expected value is a task defect, and the run does not count against the tier. The `docs-tasks` write and tiers references changed.
+- Code that a task shows gives the type of each declaration. The `swift` skill lists the APIs that cannot fail, to use in place of a force unwrap. It also says that an implicit member needs a known type. The `docs-tasks` write reference and the `swift` design reference changed.
+- A `t0` or `t1` task now shows the code for two patterns. One is a changed copy of a large value. The other is an error that a nearby `catch` must not catch. The code review reports a `catch` that changes a specific error into a general one. The `docs-tasks` write reference and the `code-review` general reference changed.
+- A test with no result is NOT RUN, not failed. The coordinator does not split the task or start a new run for it. The next test run runs the task's tests alone. The `docs-tasks` tiers reference changed.
+- New App Review reference in the `apple-apps` skill. It covers a complete app, accounts and account deletion, sign-in, purchases, privacy and tracking, and content from people. It also covers the age rating, metadata, the upload, and rejections. The skill's review checks have an App Review list.
+- The `apple-apps` skill now requires a migration for each data model change. A test uses data from the last release. An update never loses data.
+- New `swiftui` references for forms and for localization. They cover labels, AutoFill, passkeys, validation, and the keyboard. They also cover unsaved changes in sheets, the string catalog, `FormatStyle`, and right-to-left layout.
+- The Apple interface rules now add 44-point touch targets, Reduce Transparency, Voice Control, and contrast ratios. They also add system bars, materials, and iPad window sizes. The `swift` skill adds a retain cycle check.
+- Code that deletes or remakes data to recover from an error must name each error that leads there. Each error must prove that the data is lost. A busy or locked error does not. The code review checks it, and the `sql` skill gives the SQLite errors. A test holds the store open with a second connection.
 - Limit each mechanical Python test file to 15 minutes. Stop its process group on timeout. Target 5 minutes per file.
 - Add Apple interface design guidance and a native UI designer agent. Route UI skills by interface.
 - Describe each screen's layout in the UX document. Use platform-specific text and accessibility guidance.

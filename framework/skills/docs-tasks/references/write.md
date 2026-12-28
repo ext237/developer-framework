@@ -40,6 +40,7 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 5. Use the names from the tasks that this task depends on. Read their code when they are Done.
     An earlier Advisory finding or idea not proved is not a requirement. Do not design for it, unless the owner made it a requirement.
 6. Give each acceptance test exact values. "It works" and "is recorded" are not values.
+    Walk each test input through the rules of the task by hand, and compare the result with the expected value. Check an input that meets two rules first, such as text that matches two patterns.
 7. Link each acceptance test to the QA case that it automates, when there is one.
    When a test and the code disagree, compare both with the task and the approved feature requirements. Requirements control the expected behavior. Do not assume the existing code or the test is correct.
    Correct the part that conflicts with the requirements. When the requirements do not settle the behavior, report the gap to the coordinator. Use the scope-gap procedure when the approved requirement must change.
@@ -50,6 +51,11 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 12. For a `t0` or `t1` task, also give the full signature of each public function. Give exact inputs with their outputs. In **Current state**, name one file to copy. For the first scaffold, give the file layout and target names instead.
     Write each rule as exact checks that a literal reader can follow. "Validate the date" is not a rule. "Split at `-`. Each part has only ASCII digits. The month is 1 to 12. Check the day against the calendar." is a rule.
     Name each trap of a library or function that the task uses, as a fact: "Do not use `strtotime()`: it changes February 30 to March 2." A trap of the whole language goes in the language skill, not in the task.
+    Two patterns get the few lines of code in **Changes**, as an exception to item 11:
+    - a changed copy of a large value: `var copy = settings`, then `copy.isSyncEnabled = false`;
+    - an error that a nearby `catch` must not catch: the exact `do`/`catch` shape, with the check after the block.
+
+    Give the type of each declaration in code that a task shows: `let values: [SQLiteValue] = [.text(id)]`, not `let values = [.text(id)]`.
 13. An example in **Data and examples** can show a rule. Examples of a rule: an order, a format, a limit, or a default. Also write the rule in a sentence in **Changes**, **Errors**, or **Controls**. A model can miss a rule that only an example shows.
 14. Do not repeat rules from `AGENTS.md` or from a skill. The agent loads those files already. More text costs tokens and does not give better code.
 15. A task that changes a screen names the pattern register entries that it uses on its **Patterns:** line, from `docs/project/patterns.md`. Use the IDs from the UX document. When no UX document exists, use the register entries directly. Never use a `Replaced` entry.

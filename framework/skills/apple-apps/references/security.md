@@ -6,6 +6,8 @@
 2. Write each purpose string (`NS...UsageDescription`) for the user: what the app uses and why.
 3. Use the smallest access that works, such as the limited photo picker or "while using" location.
 4. Handle denied, limited, and revoked access. Show how to change the setting.
+5. A screen before a system prompt explains the reason. Its button says "Continue", not "Allow". Ask for tracking with App Tracking Transparency only. See [app-store.md](app-store.md).
+6. Ask for notification permission when the person turns on a feature that sends them. Do not send advertising in a notification without a separate opt-in.
 
 ## Privacy manifest
 

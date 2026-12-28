@@ -25,6 +25,7 @@ These rules apply to SQL in each language and framework. A framework skill, such
 8. Put each schema change in a versioned migration. Never edit a migration that has run in a shared environment.
 9. Enforce data rules with constraints: `NOT NULL`, `UNIQUE`, `CHECK`, and foreign keys.
 10. Connect with a database user that has only the rights the application needs.
+11. Delete or remake a database only on an error that proves damage. For SQLite, only `SQLITE_CORRUPT` and `SQLITE_NOTADB` prove damage. Set a busy timeout and write-ahead logging, and wait on `SQLITE_BUSY`. Test the recovery with the database held open by a second connection.
 
 ## Read more only when needed
 
