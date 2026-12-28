@@ -93,6 +93,8 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 
 **Goal:** the developer never writes the tests that judge its own work.
 
+Before indexing, unwrapping, casting, or dereferencing a value in a test, establish a hard precondition or use a safe test-framework helper. Do not use a soft expectation and then continue as though it passed. Make fixtures and stubs provide the state that the test requires.
+
 1. The task author writes the acceptance test code, in the same pass as the task file. Write each test against the names, paths, and types in **Changes**, and the exact values in **Given**, **When**, and **Then**. The test must fail for the missing behavior.
    For a compiled target, follow the language skill. Add the smallest compiling signatures or fixture the tests need. Keep this scaffold editable by the developer. Run tests when the owner requests them and at the end of the milestone.
    For Swift, run `swiftlint lint --no-cache --strict <test-file>` on each new or changed acceptance test before Ready. Run it from the directory with the project's SwiftLint config.
