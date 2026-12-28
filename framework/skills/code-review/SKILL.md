@@ -42,6 +42,26 @@ metadata:
 12. Report the findings with [references/findings.md](references/findings.md).
 13. When the change touches a `[security]` requirement or a security-sensitive function, recommend a `security-review`. Security-sensitive functions include authentication, permissions, payments, and data deletion.
 
+## Milestone feature-acceptance review
+
+During a milestone review, use a separate feature-acceptance checklist on the affected paths.
+For each important requirement:
+
+1. Identify the code path that implements the requirement.
+2. Confirm that the code follows the requirement.
+3. Check control-flow order when one rule can bypass another.
+4. Confirm that required helpers or safeguards are used.
+5. Check missing, empty, invalid, and boundary states.
+6. Identify behavior that the requirement did not request.
+7. Link the requirement to a test or other evidence.
+8. Compare test assertions with the approved requirement.
+9. Flag each unstated tolerance or shortcut.
+10. Use the requirement-change process for an approved tolerance.
+
+Passing tests do not prove compliance when the tests and code share a weakened assumption.
+Keep the ordinary code checks separate from this feature-acceptance checklist.
+Keep the security review separate and use the security-review skill for it.
+
 ## Expected result
 
 1. The coordinator gives the reviewer the file [assets/review-prompt.md](assets/review-prompt.md) with each review request. The file holds the scope, what to look for, and the expected result. A review without that file is NOT RUN.
