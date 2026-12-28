@@ -30,6 +30,7 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
     Prefer one rule sentence to a table of cases. Write a table of cases only when a source gives the cases. **(reviewer)**
 19. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
 20. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
+21. Before handoff, self-review each example, pseudo-code fragment, and test value. Follow the project's formatting, naming, type, and data conventions. Mark intentionally non-literal pseudo-code. Do not present an illustrative code shape as required implementation. **(reviewer)**
 
 ## Source coverage
 
