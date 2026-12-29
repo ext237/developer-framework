@@ -69,6 +69,9 @@ On Windows, verify a timed-out parent and child, a child that outlives its paren
 
 1. Run `scripts/merge_checks.py` when the owner requests it and at the end of a milestone. Report the summary line.
     A check can pass with warnings, such as a CHECK result for the reviewer or a checker that did not run. The script adds each new warning to `.agents/warnings.md`. When the summary gives a count of warnings, tell the owner one time in the session. Tell the owner that the warnings need a review before the release. Do not delete a warning yourself.
+When a scheduled build is part of the required checks, a successful build is not evidence that warnings were reviewed. Capture compiler warnings with the build result and compare their details with a comparable baseline from the same configuration when available. Surface new warnings, investigate those caused by the change, and record unresolved warnings with their reason. If no comparable baseline exists, record that the comparison is unavailable.
+
+Do not require an additional clean build before and after every task solely for warning comparison. Use existing scheduled build output and the project's normal build rules.
 2. The script finds each tool before any check runs. When a tool is missing, no check runs, and the script stops. Then stop all work, and ask the owner, as the project's `AGENTS.md` says.
 3. Setup can install [assets/pre-push-template.sh](assets/pre-push-template.sh) as `.git/hooks/pre-push`. Then the checks run before each push, also when the owner pushes without an agent.
 4. When you add a test, give it a test header. In its first 10 lines, in comments, name its tools and its command:
