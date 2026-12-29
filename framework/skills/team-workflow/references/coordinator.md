@@ -93,7 +93,7 @@ Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4
 
 Each coding-agent run has a 15-minute limit. "Choose the runtime of a task" in the `docs-tasks` skill's `references/tiers.md` has the rules. Review, QA, and security runs have their own rules.
 
-For each mechanical Python test file, aim for 5 minutes or less. Stop it at 15 minutes or an earlier configured limit. These limits do not apply to other tests. The orchestrator stops a timed-out Python test and its own child processes. Report a timeout as a failure. Do not stop unrelated processes. If cleanup cannot be verified, report that gap.
+For each mechanical Python test file, aim for 5 minutes or less. Stop it at 15 minutes or an earlier configured limit. These limits do not apply to other tests. The orchestrator stops a timed-out Python test and its own child processes. Report a timeout as a failure. Do not stop unrelated processes. If cleanup cannot be verified, report that gap. Investigate both the product behavior and the test for an infinite wait, invalid assumption, missing cleanup, or other defect; do not assume which one is at fault.
 When a test hangs, preserve its output. The coordinator can assign a focused temporary diagnostic test with extra logging. Keep secrets and personal data out of logs. Run the diagnostic test only when the owner requests a test run. Remove the temporary files when they are no longer needed.
 
 1. When a task passes its run limit, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
