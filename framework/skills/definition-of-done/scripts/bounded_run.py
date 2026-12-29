@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Joe Lippeatt
 # SPDX-License-Identifier: MIT
 
-"""Run one command with a time limit and stop its process group on timeout."""
+"""Run one command with a time limit, stop its process group, and report cleanup gaps."""
 
 from __future__ import annotations
 

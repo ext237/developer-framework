@@ -27,8 +27,6 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 
 1. Say each thing in the names that the code uses. Put names, paths, and values in code spans.
 2. Copy the requirement text. A developer must not open three other files to know what to build.
-3. For every named value in the requirement, error, report, screen message, API response, file or event contract, and acceptance example, identify its source in **Actors**, **Data**, the approved design contract, or an explicit derivation rule. Do not invent a missing field or weaken the required output. If the source is absent, stop task writing and correct the feature spec or design first.
-2. Copy the requirement text. A developer must not open three other files to know what to build.
 3. Read each path in **Current state** in the code. Mark each new file `(new)` in **Changes**.
 4. Make the contract decisions. That is the purpose of the task. There are two classes of decision:
     - **Contract:** a public API, a stored data format, a behavior that the user sees, or a security control. The task fixes each one.
@@ -39,6 +37,9 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
     `new` means that you made a contract choice, with no source in the project. The design check in [ready.md](ready.md) reviews each `new` choice. `local` marks a local choice that you must name, such as a file that a test needs. The design check does not review it.
     Bad or impossible input gets the safe result: refuse it, skip it, or send it to review. Examples are a NaN size and a damaged file. Write the rule once. Do not list each case.
     A task file is about as long as the code that it expects, or shorter.
+
+Surface a meaningful technical or interface choice before implementation when it can affect user-visible behavior, data or storage, security or privacy, platform support, dependencies, architecture, product-affecting performance, maintenance, or reversibility. Give real options, a recommendation, tradeoffs, impact, reversibility, and the exact owner choice needed. Routine details within the approved direction may proceed without interruption and should be recorded for traceability.
+
 5. Use the names from the tasks that this task depends on. Read their code when they are Done.
     An earlier Advisory finding or idea not proved is not a requirement. Do not design for it, unless the owner made it a requirement.
 6. Give each acceptance test exact values. "It works" and "is recorded" are not values.
@@ -134,3 +135,5 @@ Each of these words means that the author did not write the fact. Replace the wo
 ## Test compilation
 
 When the language and test runner support it, compile acceptance tests against the approved interface stubs before handoff. Use the project test toolchain. Do not add a reference implementation only to compile tests. Compilation does not replace execution against the finished code or any required behavioral test.
+
+When a task uses a newer language, compiler, SDK, or runtime feature, state the material benefit, minimum toolchain version, exact signatures and error behavior, required annotations or syntax, and a small exact usage example. Add a compile check, stub, or integration harness before handoff. If the feature does not compile, correct the verified task or choose a simpler equivalent; do not silently remove required error information.

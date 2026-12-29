@@ -9,6 +9,8 @@ Usage: check_tasks.py <docs-folder> [--root <repository root>] [--new-choices [-
                       [--sync-map] [--handoff-base <commit> --task <ID>]
 
 For each feature folder in <docs-folder>/milestones/milestone-<number>/:
+- The task has the mandatory core sections. Conditional requirements are checked from its Type, security requirements, interface paths, compiled target, and other project facts.
+For each feature folder in <docs-folder>/milestones/milestone-<number>/:
 - A task file in tasks/ has a correct name, title, status, and each section.
 - Covers, Automates, and Depends on point to real IDs.
 - Each covered requirement's text is copied into the task.

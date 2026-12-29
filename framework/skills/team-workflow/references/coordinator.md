@@ -93,7 +93,7 @@ Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4
 
 Each coding-agent run has a 15-minute limit. "Choose the runtime of a task" in the `docs-tasks` skill's `references/tiers.md` has the rules. Review, QA, and security runs have their own rules.
 
-For each mechanical Python test file, aim for 5 minutes or less. Stop it at 15 minutes or an earlier configured limit. These limits do not apply to other tests. The orchestrator stops a timed-out Python test and its own child processes. Report a timeout as a failure. Do not stop unrelated processes. If cleanup cannot be verified, report that gap.
+For each mechanical Python test file, aim for 5 minutes or less. Stop it at 15 minutes or an earlier configured limit. These limits do not apply to other tests. The orchestrator stops a timed-out Python test and its own child processes. Report a timeout as a failure. Do not stop unrelated processes. If cleanup cannot be verified, report that gap. Investigate both the product behavior and the test for an infinite wait, invalid assumption, missing cleanup, or other defect; do not assume which one is at fault.
 When a test hangs, preserve its output. The coordinator can assign a focused temporary diagnostic test with extra logging. Keep secrets and personal data out of logs. Run the diagnostic test only when the owner requests a test run. Remove the temporary files when they are no longer needed.
 
 1. When a task passes its run limit, stop. Ask the owner: "Continue, simplify, or defer?" Give the runs so far and the reason for each.
@@ -149,6 +149,14 @@ A role agent sends a question to the coordinator. The coordinator answers it. On
 Before asking the owner for a factual value, inspect the approved and relevant sources that may already contain it: project documentation and configuration, package or build files, developer-tool settings, local metadata, environment variables, repository metadata, generated reports, and tool version or status commands.
 
 When the fact is available and authorized, record the value and source when they affect the work, then continue. Ask the owner only when the fact is missing, sources conflict, the value is ambiguous, access is unavailable or prohibited, the information is sensitive and needs approval, or the question is an owner decision rather than a lookup. Never guess at a missing or contradictory fact.
+
+### Surface meaningful decisions
+
+Routine implementation details that stay within the approved project direction may proceed without interrupting the owner, but record them when they affect traceability.
+
+Before implementation, surface a meaningful technical or interface decision when it affects user-visible behavior, data storage or migration, security or privacy, supported platforms, external dependencies, architecture, product-affecting performance, long-term maintenance, or a change that is difficult to reverse. Present real alternatives, the recommended option, the main tradeoffs, the effect on the product or users, whether the choice is easy to change, and the exact choice or confirmation needed from the owner.
+
+Record the decision in the task's developer-choice section or a decision record. Name the selected option, alternatives, rationale, decision-maker, and reversibility. Distinguish an owner decision from a supervisor decision. Surface the decision again when new information makes the earlier choice invalid.
 
 ### Current-state mismatch
 

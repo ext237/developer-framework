@@ -29,6 +29,10 @@ The author and the reviewer check the triggers above. A reason does not remove a
 7. Each choice that is hard to change also gets a decision record (ADR). Examples are a schema and a public API. The `docs-project` skill has the rules. The owner approves the design document when it has such a choice. When it has no such choice, the coordinator approves it. The approver writes **Status:** Approved and the **Approved by:** line.
 8. Task files tag their design choices with the design document as the source: `[src: JAMES-004-DESIGN]`. The task design check then reviews fewer `new` choices.
     Only an Approved or Done design document is a source. While it is Draft, `check_tasks.py` counts each choice that cites it as `new`, and the design check reviews the choice. **(script)**
+9. Link the design document from the **Related** section of the feature spec, with the type `Design`.
 10. For every value exposed by a contract, error, report, screen message, API response, file, or event, identify its source in **Data**, **Actors**, an approved input or output definition, or a documented derivation rule. Do not invent a runtime value to make a message sound complete.
 
-9. Link the design document from the **Related** section of the feature spec, with the type `Design`.
+
+## Concurrency checkpoint
+
+Every design must briefly answer whether two processes, threads, agents, or background tasks can access the same mutable state. If no, state that no specialized concurrency work is needed. If yes or uncertain, identify each shared state item and every reader and writer, choose the owner of the state, define protection and reload-before-save behavior, document conflicts and crash recovery, and add concurrency-specific acceptance tests. Do not require this detailed process for a demonstrably single-process feature with no shared mutable state.
