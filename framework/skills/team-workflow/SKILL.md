@@ -77,7 +77,8 @@ A milestone merge into `main` is different. It needs the code review, the QA run
     - `security`: when the change touches a `[security]` requirement, permissions, input, personal data, files, secrets, or external services. When it reports findings, start `security-validator` on them before step 6.
 2. Each reviewer reports only the findings in its own area. See the table below.
     For a problem in a different area, the reviewer writes one line under "For other reviewers". It does not write a finding.
-3. Copy each finding into one findings file: `.agents/runs/<task ID>/findings.md`. Use [assets/findings-template.md](assets/findings-template.md). This file is the raw output of the review.
+3. Before acting on a finding from an outside LLM, automated review tool, previous review, or a reviewer whose claim conflicts with an approved design, use "Triage external or conflicting findings" in `references/coordinator.md`. This focused check classifies the finding and records its evidence; it does not create a second full review. A normal reviewer validates its own findings, and security findings continue through the security-validator process.
+    Copy each finding into one findings file: `.agents/runs/<task ID>/findings.md`. Use [assets/findings-template.md](assets/findings-template.md). This file is the raw output of the review.
     Write each Blocking and Major finding as a defect record, with the `defects` skill. A security defect goes to the place on the **Security defects:** line of `AGENTS.md`, not to the DEFECTS file. Write a one-line pointer in the DEFECTS file: the defect ID and where the details are. Write its defect ID in the findings file.
 4. When two findings have the same file, the same line, and the same cause, keep one. Keep the higher severity, and record both reviewers.
 5. Give each "For other reviewers" line to the owner of that area. When that reviewer has handed back, start it again for the line only.
