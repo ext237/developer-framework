@@ -32,13 +32,14 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
     - **Contract:** a public API, a stored data format, a behavior that the user sees, or a security control. The task fixes each one.
     - **Local:** a private name, a helper, an internal type, or defensive handling of bad input. The developer makes it with the language skill and standard practice. Do not write it in the task.
 
-Surface a meaningful technical or interface choice before implementation when it can affect user-visible behavior, data or storage, security or privacy, platform support, dependencies, architecture, product-affecting performance, maintenance, or reversibility. Give real options, a recommendation, tradeoffs, impact, reversibility, and the exact owner choice needed. Routine details within the approved direction may proceed without interruption and should be recorded for traceability.
-
     End each list item in **Changes** and **Errors** with its source tag: `[src: JAMES-004-R01, new]`.
     A source is a feature spec or QA ID, or a task ID. It can be a decision ID such as `JAMES-ADR-004`, or a design document ID such as `JAMES-004-DESIGN`. It can also be a file in the repository, `new`, or `local`.
     `new` means that you made a contract choice, with no source in the project. The design check in [ready.md](ready.md) reviews each `new` choice. `local` marks a local choice that you must name, such as a file that a test needs. The design check does not review it.
     Bad or impossible input gets the safe result: refuse it, skip it, or send it to review. Examples are a NaN size and a damaged file. Write the rule once. Do not list each case.
     A task file is about as long as the code that it expects, or shorter.
+
+Surface a meaningful technical or interface choice before implementation when it can affect user-visible behavior, data or storage, security or privacy, platform support, dependencies, architecture, product-affecting performance, maintenance, or reversibility. Give real options, a recommendation, tradeoffs, impact, reversibility, and the exact owner choice needed. Routine details within the approved direction may proceed without interruption and should be recorded for traceability.
+
 5. Use the names from the tasks that this task depends on. Read their code when they are Done.
     An earlier Advisory finding or idea not proved is not a requirement. Do not design for it, unless the owner made it a requirement.
 6. Give each acceptance test exact values. "It works" and "is recorded" are not values.
