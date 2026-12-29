@@ -61,6 +61,21 @@ A mechanical fix is a fix that a review names exactly: the file, the line, and t
 3. The reviewer that found it checks only the fix commit, with `git show <commit>`. A full review run is not needed.
 4. Each other fix goes to the developer, as "Merge review stage" in `SKILL.md` says.
 
+## Minor repair after a model attempt
+
+Assign a reasonably scoped task to the local or smaller model first.
+A small task does not by itself authorize the coordinator to take over the task.
+
+After that model attempts the task, the coordinator may make a direct minor repair when the repair is bounded, understood, and more economical than documenting and reassigning it.
+Both conditions are required: the assigned model attempted the task, and the direct repair is more economical.
+
+First identify the actual omission or failure against the task and requirements.
+Keep product, security, privacy, approval, validation, and review rules in force.
+Do not split tasks artificially to create this exception.
+Record the original attempt and the coordinator's repair accurately.
+A repair does not make the original attempt fully successful.
+Use normal escalation when the repair needs investigation, a design decision, or broader work.
+
 ## Run limit
 
 Each task has a run limit: 3 agent runs for `t0` to `t2`, and 5 for `t3` and `t4`. Each author, reader, developer, and reviewer start is one run. The parts of a split task count as one developer run. The run limit counts agent starts, not money or time. It is not the milestone size in `PROJECT.md`.
