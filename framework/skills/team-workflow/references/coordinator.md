@@ -22,8 +22,19 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
     Set the task status to Done and add its **Done record:** line. Give the date, commit, line counts, and hand-back. Sync the map before the next handoff. Then freeze the task file.
     Record work that also completes other tasks. Update their remaining work or status. The `docs-tasks` skill's `references/plan.md` gives the rules.
     A size flag is more than 400 changed lines of code in a task. When a feature has two size flags, record a Specification lesson: the plan made the tasks too large. See [lessons.md](lessons.md).
-9. At the end of the milestone, the coordinator uses the `definition-of-done` skill, and reports to the owner. The report includes each Advisory finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
+9. At the end of the milestone, after implementation and required focused tests exist, the coordinator reviews the affected feature paths before acceptance. The coordinator uses separate feature-acceptance, code-review, and security-review checklists in one coordinated review window. The coordinator then uses the `definition-of-done` skill and reports to the owner. The report includes each Advisory finding, each checklist finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
     After each Done task, check if the owner has something new to try. See "Try-outs for the owner" below.
+
+## Planning check before scheduling
+
+Before scheduling a task or the next batch, compare the task map and task files with the current completion records. This is a lightweight planning check, not a full codebase reread. Confirm:
+
+1. Every requirement is covered, intentional overlap is recorded, and no completed coverage has created duplicate work.
+2. Each dependency is real, its status is current, the order is valid, and no dependency cycle exists.
+3. Each Done task has a completion record naming the date, commit or change, and acceptance evidence. Acceptance evidence may say **NOT RUN** when tests are deferred.
+4. The map and task-file headers agree, and the planned task still has remaining work.
+
+Use the task checker for its mechanical checks before handoff. Schedule only uncovered, remaining work. If records conflict or cannot explain whether work is complete, stop scheduling and reconcile only the affected task, map, completion record, source or test files, and direct dependents. Do not launch a duplicate task or perform a routine repository-wide review.
 
 ## Batches
 
@@ -60,6 +71,21 @@ A mechanical fix is a fix that a review names exactly: the file, the line, and t
 2. Run the task's tests when the owner requests them. Record the diff and any results in the hand-back of the task.
 3. The reviewer that found it checks only the fix commit, with `git show <commit>`. A full review run is not needed.
 4. Each other fix goes to the developer, as "Merge review stage" in `SKILL.md` says.
+
+## Minor repair after a model attempt
+
+Assign a reasonably scoped task to the local or smaller model first.
+A small task does not by itself authorize the coordinator to take over the task.
+
+After that model attempts the task, the coordinator may make a direct minor repair when the repair is bounded, understood, and more economical than documenting and reassigning it.
+Both conditions are required: the assigned model attempted the task, and the direct repair is more economical.
+
+First identify the actual omission or failure against the task and requirements.
+Keep product, security, privacy, approval, validation, and review rules in force.
+Do not split tasks artificially to create this exception.
+Record the original attempt and the coordinator's repair accurately.
+A repair does not make the original attempt fully successful.
+Use normal escalation when the repair needs investigation, a design decision, or broader work.
 
 ## Run limit
 
@@ -117,6 +143,22 @@ The owner can also ask for a change to an agent, skill, hook, or test file. Make
 ## Questions from agents
 
 A role agent sends a question to the coordinator. The coordinator answers it. Only a decision that is the owner's goes to the owner: product behavior, money, security, or a choice that is hard to change.
+
+### Find available project facts first
+
+Before asking the owner for a factual value, inspect the approved and relevant sources that may already contain it: project documentation and configuration, package or build files, developer-tool settings, local metadata, environment variables, repository metadata, generated reports, and tool version or status commands.
+
+When the fact is available and authorized, record the value and source when they affect the work, then continue. Ask the owner only when the fact is missing, sources conflict, the value is ambiguous, access is unavailable or prohibited, the information is sensitive and needs approval, or the question is an owner decision rather than a lookup. Never guess at a missing or contradictory fact.
+
+### Current-state mismatch
+
+When a developer or runner reports that a named file, type, function, helper, field, or other current-state fact cannot be found or does not match the task, stop the current handoff. Do not retry the unchanged task.
+
+Give the stronger model the failed task, the exact missing or mismatched reference, and the affected files, symbols, records, and direct dependencies. The stronger model performs a targeted reconciliation, determines the actual current state, and records what it checked.
+
+Update the task, specification, or completion record with the verified state, or record the real implementation gap. Give the corrected task one new handoff. Escalate to the owner or a broader investigation only when the targeted search cannot establish the state or shows a wider contradiction.
+
+Do not perform this reconciliation before every task. Consistent task records remain the normal source of current-state information.
 
 When code and a test disagree, compare both with the task and approved feature requirements. Requirements control the expected behavior. Send a wrong test to its owner, or a wrong implementation to the developer. When the requirements do not settle the behavior, use the scope-gap procedure. Do not change a test merely to make code pass.
 

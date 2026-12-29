@@ -27,6 +27,8 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 
 1. Say each thing in the names that the code uses. Put names, paths, and values in code spans.
 2. Copy the requirement text. A developer must not open three other files to know what to build.
+3. For every named value in the requirement, error, report, screen message, API response, file or event contract, and acceptance example, identify its source in **Actors**, **Data**, the approved design contract, or an explicit derivation rule. Do not invent a missing field or weaken the required output. If the source is absent, stop task writing and correct the feature spec or design first.
+2. Copy the requirement text. A developer must not open three other files to know what to build.
 3. Read each path in **Current state** in the code. Mark each new file `(new)` in **Changes**.
 4. Make the contract decisions. That is the purpose of the task. There are two classes of decision:
     - **Contract:** a public API, a stored data format, a behavior that the user sees, or a security control. The task fixes each one.
@@ -61,6 +63,7 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 15. A task that changes a screen names the pattern register entries that it uses on its **Patterns:** line, from `docs/project/patterns.md`. Use the IDs from the UX document. When no UX document exists, use the register entries directly. Never use a `Replaced` entry.
 16. When no pattern applies, write "None." and state why. Use the platform rules and the feature's accessibility requirements.
 17. In **Depends on**, use full task IDs from this or another feature map.
+18. Before handoff, self-review each example, pseudo-code fragment, and test value. Follow the project's formatting, naming, type, and data conventions. Mark intentionally non-literal pseudo-code. Do not present an illustrative code shape as required implementation.
 
 ## Task types
 
@@ -92,6 +95,8 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 ## Acceptance tests
 
 **Goal:** the developer never writes the tests that judge its own work.
+
+Before indexing, unwrapping, casting, or dereferencing a value in a test, establish a hard precondition or use a safe test-framework helper. Do not use a soft expectation and then continue as though it passed. Make fixtures and stubs provide the state that the test requires.
 
 1. The task author writes the acceptance test code, in the same pass as the task file. Write each test against the names, paths, and types in **Changes**, and the exact values in **Given**, **When**, and **Then**. The test must fail for the missing behavior.
    For a compiled target, follow the language skill. Add the smallest compiling signatures or fixture the tests need. Keep this scaffold editable by the developer. Run tests when the owner requests them and at the end of the milestone.

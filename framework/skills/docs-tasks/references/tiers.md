@@ -103,6 +103,25 @@ A developer never guesses on a gap in the task. A developer hands back one of th
 
 A free-text reason, such as "too complex", is not a claim.
 
+## Current-state mismatch
+
+### Find facts before asking
+
+Before turning a factual gap into a question for the owner, inspect the approved project sources that could already contain the answer: documentation, configuration, package or build files, developer-tool settings, local metadata, environment variables, repository metadata, generated reports, and tool version or status commands. Record the value and source when they affect the task.
+
+Ask the owner only when the fact is unavailable, contradictory, ambiguous, unauthorized, sensitive, or actually requires a product, business, authorization, or hard-to-change decision. Do not guess or expose protected information.
+
+The normal task path trusts consistent task records, design documents, feature context, and completion records.
+Do not search the entire codebase before every task.
+
+When a coder reports a missing or mismatched current-state reference, the coordinator stops the handoff and routes one targeted reconciliation to a stronger model.
+The reconciliation reads the failed task and searches only the affected files, symbols, modules, records, and direct dependencies.
+It records the actual state and updates the task, specification, or completion record before one corrected handoff.
+
+Do not retry an unchanged task.
+Do not escalate because a task is a follow-up task.
+Escalate to the owner or a broader investigation only when the targeted search cannot establish the state or reveals a wider contradiction.
+
 ### Check a question or a claim
 
 1. Run the hand-back checker. It uses no model calls.
@@ -160,6 +179,17 @@ Each test can fail at the same time, or the test run can stop at its time limit.
     - `Part 1 of 2 (t0): Done`
     - `Part 2 of 2 (t0): Failed: <the test that failed>. Raised to t1.`
 11. A split shows that the first try of the tier failed. The probation of the tier counts the task as not clean. See `usage_report.py --probation` in the `team-workflow` skill.
+
+## Minor repair after a model attempt
+
+The supervisor may directly repair a minor omission only after the assigned local or smaller model attempted the reasonably scoped task.
+The repair must be bounded, understood, and more economical than documenting and reassigning it.
+A small task alone does not route work to the supervisor.
+
+The supervisor must identify the omission against the task and requirements.
+The supervisor must preserve normal product, security, privacy, approval, validation, and review rules.
+The supervisor must record the original attempt and the repair.
+Use normal escalation when the repair needs investigation, a design decision, or broader work.
 
 ## Raise the tier
 

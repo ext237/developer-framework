@@ -30,6 +30,13 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
     Prefer one rule sentence to a table of cases. Write a table of cases only when a source gives the cases. **(reviewer)**
 19. Write the `**Goals:**` line: the goal or constraint IDs from `docs/project/PROJECT.md` that the feature serves. Maintenance work traces to the constraint that it keeps true. When no goal or constraint fits, add an open item. Do not invent a goal.
 20. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
+21. Before handoff, self-review each example, pseudo-code fragment, and test value. Follow the project's formatting, naming, type, and data conventions. Mark intentionally non-literal pseudo-code. Do not present an illustrative code shape as required implementation. **(reviewer)**
+
+## Contract-value consistency
+
+Every named value promised by a requirement, error message, report, log, screen message, API response, file or event contract, acceptance test, or example must come from the feature's **Actors**, **Data**, an approved design contract, or an explicit derivation rule. A fixed literal is valid when it does not claim to identify runtime data.
+
+Before approval, the reviewer identifies each promised value and its source. If a source is absent, correct the requirement or add the value to the design contract before task writing. A task writer or developer must not invent a missing field or silently weaken the required output.
 
 ## Source coverage
 

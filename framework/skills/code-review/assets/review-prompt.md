@@ -17,6 +17,12 @@ The change is the last part of this prompt: a branch and its base, or the uncomm
 
 ## What to look for
 
+- For each important requirement, identify and inspect the code path that implements it.
+- Confirm that required helpers and safeguards are used.
+- Check control-flow order and missing, empty, invalid, and boundary states.
+- Compare test assertions with the approved requirement.
+- Flag invented behavior, unstated tolerances, and shortcuts.
+- Keep security conclusions separate from feature acceptance and ordinary code review.
 - A rule that contradicts another rule that a role agent reads.
 - A step that the agent cannot do with its tools.
 - A path, function, flag, field, or name that does not exist.
