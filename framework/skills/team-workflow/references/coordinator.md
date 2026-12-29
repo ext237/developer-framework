@@ -144,6 +144,12 @@ The owner can also ask for a change to an agent, skill, hook, or test file. Make
 
 A role agent sends a question to the coordinator. The coordinator answers it. Only a decision that is the owner's goes to the owner: product behavior, money, security, or a choice that is hard to change.
 
+### Find available project facts first
+
+Before asking the owner for a factual value, inspect the approved and relevant sources that may already contain it: project documentation and configuration, package or build files, developer-tool settings, local metadata, environment variables, repository metadata, generated reports, and tool version or status commands.
+
+When the fact is available and authorized, record the value and source when they affect the work, then continue. Ask the owner only when the fact is missing, sources conflict, the value is ambiguous, access is unavailable or prohibited, the information is sensitive and needs approval, or the question is an owner decision rather than a lookup. Never guess at a missing or contradictory fact.
+
 ### Current-state mismatch
 
 When a developer or runner reports that a named file, type, function, helper, field, or other current-state fact cannot be found or does not match the task, stop the current handoff. Do not retry the unchanged task.
