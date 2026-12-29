@@ -32,6 +32,12 @@ Each rule has a mark: **(script)** means that `check_feature_docs.py` checks it.
 20. Before the feature spec becomes Approved, do the clarity check in [clarity.md](clarity.md). **(script)** for the **Clarity check:** line.
 21. Before handoff, self-review each example, pseudo-code fragment, and test value. Follow the project's formatting, naming, type, and data conventions. Mark intentionally non-literal pseudo-code. Do not present an illustrative code shape as required implementation. **(reviewer)**
 
+## Contract-value consistency
+
+Every named value promised by a requirement, error message, report, log, screen message, API response, file or event contract, acceptance test, or example must come from the feature's **Actors**, **Data**, an approved design contract, or an explicit derivation rule. A fixed literal is valid when it does not claim to identify runtime data.
+
+Before approval, the reviewer identifies each promised value and its source. If a source is absent, correct the requirement or add the value to the design contract before task writing. A task writer or developer must not invent a missing field or silently weaken the required output.
+
 ## Source coverage
 
 1. Before the clarity check, compare each product rule in the cited source sections with the requirements.
