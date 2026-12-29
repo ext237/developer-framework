@@ -39,6 +39,9 @@ Do not accept a manually generated finding list as a replacement for the authori
 5. Read [references/general.md](references/general.md). Apply the checks that fit the change.
 6. Run the `preflight` skill's script. When a required tool is missing, stop the checks that need it. Ask the project owner to install it. Do not install it yourself.
 7. Run the checks that each technology skill names: formatter, linter, static analyzer, structure checker, and tests. Record each command and exit code.
+When a scheduled build produces compiler warnings, capture and inspect the warning details with the build result. Compare them with a comparable baseline from the same build configuration when one exists. Identify new warnings by their details, not only by the total count, and investigate warnings caused by the change. Report unresolved warnings with their reason. If no comparable baseline exists, report that the comparison is unavailable; do not claim that warnings are new or unchanged.
+
+Do not add a clean build before and after every task solely to count warnings. Use existing scheduled build output and run an additional build only when the project's existing rules or the situation warrants it. Do not create a separate cleanup review for unrelated unrequested edits; review those edits through the normal diff review.
 8. Run `scripts/check_diff.py --base <base>`. Record the command and the exit code. Report each FAIL as a finding, and confirm each CHECK. [references/diff-checks.md](references/diff-checks.md) gives the rule for each check ID.
     Then run the secret scan with the command in the `team-workflow` skill's `references/ci.md`. A found secret, or CR16, is Blocking, with no exception. When Gitleaks is missing, the result is Not reviewed.
 9. Read each changed file. Apply the checks that need a person: the logic, the design, and the structure. Record each finding with its file and line.
