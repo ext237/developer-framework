@@ -25,6 +25,17 @@ The main session reads this file before it plans, assigns, or hands off work. Ro
 9. At the end of the milestone, after implementation and required focused tests exist, the coordinator reviews the affected feature paths before acceptance. The coordinator uses separate feature-acceptance, code-review, and security-review checklists in one coordinated review window. The coordinator then uses the `definition-of-done` skill and reports to the owner. The report includes each Advisory finding, each checklist finding, and each lesson that the coordinator recorded or sent. See [lessons.md](lessons.md).
     After each Done task, check if the owner has something new to try. See "Try-outs for the owner" below.
 
+## Planning check before scheduling
+
+Before scheduling a task or the next batch, compare the task map and task files with the current completion records. This is a lightweight planning check, not a full codebase reread. Confirm:
+
+1. Every requirement is covered, intentional overlap is recorded, and no completed coverage has created duplicate work.
+2. Each dependency is real, its status is current, the order is valid, and no dependency cycle exists.
+3. Each Done task has a completion record naming the date, commit or change, and acceptance evidence. Acceptance evidence may say **NOT RUN** when tests are deferred.
+4. The map and task-file headers agree, and the planned task still has remaining work.
+
+Use the task checker for its mechanical checks before handoff. Schedule only uncovered, remaining work. If records conflict or cannot explain whether work is complete, stop scheduling and reconcile only the affected task, map, completion record, source or test files, and direct dependents. Do not launch a duplicate task or perform a routine repository-wide review.
+
 ## Batches
 
 **Goal:** the coordinator and the developer work at the same time. A developer does not wait for the next task file.
