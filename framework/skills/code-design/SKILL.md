@@ -109,6 +109,12 @@ When a large file or function makes the assigned change hard to understand, cons
 4. When a utility file collects a second topic, split it.
 5. When a utility is no longer used in more than one place, move it back next to its user.
 
+## Newer language features
+
+Do not reject a newer language, compiler, SDK, or runtime feature merely because it is new. Use it when it gives a material benefit, such as safer behavior, stronger correctness, meaningful performance, or a necessary capability. When it gives no material benefit, use the simpler form that the project and coding model understand well.
+
+A specification that selects a newer feature must state its concrete benefit, the minimum toolchain version, exact type signatures and error behavior, any required annotations or syntax, a small exact usage example, and a compile check, stub, or integration harness that proves the call pattern. If the feature does not compile, repair the verified specification or choose a simpler equivalent. Do not silently remove error information or weaken the required behavior.
+
 ## Know the checks before you write code
 
 Read these checks before you write code.
