@@ -118,6 +118,16 @@ The owner can also ask for a change to an agent, skill, hook, or test file. Make
 
 A role agent sends a question to the coordinator. The coordinator answers it. Only a decision that is the owner's goes to the owner: product behavior, money, security, or a choice that is hard to change.
 
+### Current-state mismatch
+
+When a developer or runner reports that a named file, type, function, helper, field, or other current-state fact cannot be found or does not match the task, stop the current handoff. Do not retry the unchanged task.
+
+Give the stronger model the failed task, the exact missing or mismatched reference, and the affected files, symbols, records, and direct dependencies. The stronger model performs a targeted reconciliation, determines the actual current state, and records what it checked.
+
+Update the task, specification, or completion record with the verified state, or record the real implementation gap. Give the corrected task one new handoff. Escalate to the owner or a broader investigation only when the targeted search cannot establish the state or shows a wider contradiction.
+
+Do not perform this reconciliation before every task. Consistent task records remain the normal source of current-state information.
+
 When code and a test disagree, compare both with the task and approved feature requirements. Requirements control the expected behavior. Send a wrong test to its owner, or a wrong implementation to the developer. When the requirements do not settle the behavior, use the scope-gap procedure. Do not change a test merely to make code pass.
 
 1. When the question has a sensible default, decide it. Write the answer in the task file or the document. Continue.
