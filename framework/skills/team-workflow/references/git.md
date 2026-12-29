@@ -4,6 +4,12 @@
 
 The merge and release rules are in the `definition-of-done` skill. This file covers the branches, and the work before the merge into `main`.
 
+## Worktree environment readiness
+
+A separate worktree prevents cross-agent file contamination, but it does not prove that the agent can build or test there. Before a long parallel or outside-agent task, run one representative build and one representative test in that exact worktree and sandbox.
+
+Keep compiler, build, package-manager, test-runner, cache, and temporary paths agent-specific and inside approved writable locations. Record the worktree, sandbox or environment, commands, results, cache and temporary paths, and repairs. Stop the task on readiness failure. Repair paths or permissions before the real task begins, and never disable sandbox isolation by default.
+
 ## Branches and worktrees
 
 1. Never do the work on `main`, on a milestone branch, or on another protected branch.
