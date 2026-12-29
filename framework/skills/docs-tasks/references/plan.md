@@ -55,6 +55,17 @@ Copy [../assets/TASKS-template.md](../assets/TASKS-template.md) to `<feature ID>
 5. Ask a person to approve the map. Record the name and the date on the `**Approved by:**` line.
 6. After approval, write the task files. Use [write.md](write.md).
 
+## Check before scheduling
+
+Before assigning a task or batch, compare the current task map, task headers, and completion records. Use the task checker for the mechanical pass. Check:
+
+1. Requirement coverage, intentional overlap, and whether any completed task already supplies the planned result.
+2. Real dependencies, current dependency status, valid order, and absence of cycles.
+3. Done records with the commit or change and acceptance evidence. Record **PASS** or **NOT RUN** for each acceptance test; deferred tests do not create duplicate work.
+4. Agreement between the map and task-file headers, and a clear remaining result for the planned task.
+
+Schedule only work that is not already covered. When records conflict or do not explain completion, reconcile the affected task, map, completion record, source or test files, and direct dependents only. Do not reread the whole repository or launch an unchanged duplicate run.
+
 ## Keep the map in step
 
 The map row and the task file header both give **Status**, **Covers**, and **Tier**.
