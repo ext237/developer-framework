@@ -76,6 +76,19 @@ The `limit` value goes to the query without a range check.
 
 Blocking: 1. Major: 1. Minor: 0. Advisory: 0.
 
+## External or unvalidated findings
+
+The coordinator uses this triage only for findings from an outside LLM, automated review tool, previous review, or a reviewer whose claim conflicts with an approved design. A normal reviewer validates its own findings against the diff and requirements. Security findings continue through the security-validator process.
+
+Classify each externally supplied or disputed finding:
+
+- **Real:** the code violates a requirement, approved design, security rule, test expectation, or applicable technical rule. Record the evidence, create the fix, and verify it against the original finding.
+- **Not real:** the claimed problem is already handled by the code or evidence. Do not change code. Record the checked path and evidence.
+- **By design:** the behavior is intentional and supported by an approved requirement, design decision, project pattern, or owner decision. Do not change code merely to satisfy the finding. Record the supporting decision.
+- **Unconfirmed:** the available evidence cannot prove or disprove the claim. Do not make a speculative change. Record what was checked and escalate or keep it open when the risk warrants it.
+
+Use **Disposition** for this classification and **Status** separately for lifecycle, such as Open, Fixed, Accepted, or Task. Preserve Not real and By design findings in the review record.
+
 ## For other reviewers
 
 None.
