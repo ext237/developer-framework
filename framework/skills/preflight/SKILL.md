@@ -26,6 +26,12 @@ metadata:
 9. Record the commands that you ran, and the results.
 10. Also run it while you plan a feature, before the first handoff. Tell the owner about each missing tool then, in the approval sweep. Then the build run does not stop in the middle. The `team-workflow` skill's `references/coordinator.md` has the steps.
 
+## Sandbox readiness
+
+Normal preflight confirms that required tools exist and that the workspace checks pass. It does not prove that a compiler, build system, package manager, or test runner can write its caches and temporary files inside a particular agent worktree or sandbox.
+
+Before a long parallel or outside-agent task, run one representative build and one representative test inside the exact worktree and sandbox that will be used. Record the commands, results, writable cache and temporary paths, and any repair. Stop the task when either probe fails. Redirect paths into approved agent-specific locations before considering any exception to tool isolation. Reuse the result only while the agent, worktree, toolchain, sandbox, and relevant environment remain unchanged.
+
 ## Run it
 
 ```sh
