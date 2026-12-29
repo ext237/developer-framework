@@ -93,6 +93,12 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 8. A task with a `[security]` requirement lists at least one `S` ID in **Covers**.
 9. Each control that is not "None." has an acceptance test that shows it. A test that shows a refusal gives the exact refusal result.
 
+## Existing protected data in a new store
+
+When **Changes** creates a new store or output for existing protected data, list the source representation and each inherited rule in **Controls** or **Data**. Reuse the source's canonical filtering, redaction, masking, or transformation function when one exists. State and justify any intentional difference, including its fields, reason, access, remaining protections, and approval.
+
+Add acceptance tests that inspect the new destination itself. Test each applicable field allowlist, redaction, scope, access, length, retention, deletion, encryption, logging, export, and audit rule. A feature that creates unrelated new non-sensitive data does not need inherited cross-storage checks.
+
 ## Acceptance tests
 
 **Goal:** the developer never writes the tests that judge its own work.
