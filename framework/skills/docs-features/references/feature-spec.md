@@ -58,6 +58,10 @@ Before approval, the reviewer identifies each promised value and its source. If 
 3. Keep the contract definition in the register. Describe only the behavior that this feature owns.
 4. Check the producing and receiving requirements for each handoff. Add missing behavior to the feature that owns it.
 
+## Concurrency checkpoint
+
+Before approval, state whether two processes, threads, agents, or background tasks can access the same mutable state. If no, state that no specialized concurrency work is needed. If yes or uncertain, identify the shared state and every reader and writer, then define the ownership, protection, reload, conflict, recovery, and acceptance-test expectations in the design and tasks. Load detailed concurrency guidance only when this checkpoint finds concurrent actors or shared mutable state.
+
 ## Permission requirements
 
 1. Write a `[security]` requirement that states who can use the protected action and what the system refuses.
