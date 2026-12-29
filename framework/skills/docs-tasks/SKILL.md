@@ -34,6 +34,14 @@ docs/milestones/milestone-1/JAMES-004-field-history/
     A Done task is a frozen record. Nobody changes it. The code, the tests, and the feature spec are the current facts. A later change is a new task. Read a Done task only for its names and its **Work log**.
     Update the task status and map as soon as work is completed. Record completed work in each affected open task. See "Keep the map in step" in [references/plan.md](references/plan.md).
 
+## Task format contract
+
+The task template and `check_tasks.py` are the canonical task format. Every task uses the mandatory core sections for identity, purpose, scope, requirements, acceptance criteria, dependencies, decisions, documentation, testing, completion evidence, and hand-back status.
+
+Conditional sections are activated by the task's **Type**, the project's capabilities, and the files or requirements it changes. Examples include interface accessibility and patterns, security controls, compiled-language stubs, migrations, background processing, and deployment. A task must state `None.` with a reason when an applicable section has no content; it must not receive irrelevant technology-specific requirements.
+
+Run validation when the task is written, before Ready, before handoff, and during normal framework checks. The validator must report the exact missing, invalid, contradictory, unsupported, or unknown section. Do not hand a task to a coder while its format validation fails.
+
 ## Always apply
 
 Write each task map and task file with the `asd-ste100` skill. Load it before you write. Task files use its `agent` profile.
