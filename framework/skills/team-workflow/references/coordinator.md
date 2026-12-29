@@ -217,6 +217,23 @@ When code and a test disagree, compare both with the task and approved feature r
 7. When codex does not answer, report the review as NOT RUN. Do not run a frontier reviewer in its place unless the owner asks.
 8. For a frontier reviewer that the owner asked for, give the same inputs as step 2. Use the `reviewer-t2` or `reviewer-t3` agent, as the owner names, and run its runner from `models.json`.
 
+## Triage external or conflicting findings
+
+Use this procedure only for a finding from an outside LLM, automated review tool, previous review, or a reviewer whose claim conflicts with an approved design. The normal reviewer validates its own findings. Security findings continue through the security-validator process. This is not a second full code review.
+
+For each applicable finding:
+
+1. Read the named code path.
+2. Identify the exact behavior the finding claims is wrong or missing.
+3. Compare it with the relevant requirements, design documents, approved decisions, tests, and project rules.
+4. Classify it as **Real**, **Not real**, **By design**, or **Unconfirmed**.
+5. Record the disposition, the checked path, the supporting authority, the evidence, and the action in the findings file.
+6. Fix only a finding classified Real. Verify the fix against the original code path.
+7. Do not change code for Not real or By design findings. Keep their evidence in the record.
+8. Keep Unconfirmed findings open or escalate them when the risk warrants it. Do not make a speculative fix.
+
+Inspect only the named path and the documents that define its behavior. Do not require a repository-wide rereview for each finding.
+
 ## Model tiers
 
 **Goal:** low-risk work goes to a lower-cost model. High-risk work always goes to the strongest model.
