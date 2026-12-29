@@ -135,3 +135,5 @@ Each of these words means that the author did not write the fact. Replace the wo
 ## Test compilation
 
 When the language and test runner support it, compile acceptance tests against the approved interface stubs before handoff. Use the project test toolchain. Do not add a reference implementation only to compile tests. Compilation does not replace execution against the finished code or any required behavioral test.
+
+When a task uses a newer language, compiler, SDK, or runtime feature, state the material benefit, minimum toolchain version, exact signatures and error behavior, required annotations or syntax, and a small exact usage example. Add a compile check, stub, or integration harness before handoff. If the feature does not compile, correct the verified task or choose a simpler equivalent; do not silently remove required error information.
