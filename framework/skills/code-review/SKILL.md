@@ -24,6 +24,11 @@ metadata:
 7. Do not check by hand what a tool checks. Read the tool output. Use your review time on logic, design, structure, and requirements.
 8. Use only the credentials that the coordinator passes to this run, as environment variables. Never write a credential to a file or to the findings.
 
+## Authoritative checks
+
+When a task names a linter or mechanical checker as its completion authority, run that same tool, rule, version, configuration, command, and scope during review. Read its output instead of repeating the check by hand. Record the command, result, and any approved baseline or exclusion.
+
+Do not accept a manually generated finding list as a replacement for the authoritative check. If the tool, configuration, version, or scope changed, report that as a traceability problem and require the result to be re-run. When no existing tool can express the requirement, verify that the task uses one shared custom checker or clearly defined test rather than an informal repeatable search.
 ## Procedure
 
 1. Get the diff: `git diff <base>...HEAD`, or the pull request. List the changed files.
