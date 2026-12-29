@@ -174,6 +174,17 @@ Each test can fail at the same time, or the test run can stop at its time limit.
     - `Part 2 of 2 (t0): Failed: <the test that failed>. Raised to t1.`
 11. A split shows that the first try of the tier failed. The probation of the tier counts the task as not clean. See `usage_report.py --probation` in the `team-workflow` skill.
 
+## Minor repair after a model attempt
+
+The supervisor may directly repair a minor omission only after the assigned local or smaller model attempted the reasonably scoped task.
+The repair must be bounded, understood, and more economical than documenting and reassigning it.
+A small task alone does not route work to the supervisor.
+
+The supervisor must identify the omission against the task and requirements.
+The supervisor must preserve normal product, security, privacy, approval, validation, and review rules.
+The supervisor must record the original attempt and the repair.
+Use normal escalation when the repair needs investigation, a design decision, or broader work.
+
 ## Raise the tier
 
 1. An agent stops when the work is above its tier. The agent hands back an **Escalated** result with a claim. See "Questions and escalation claims".
