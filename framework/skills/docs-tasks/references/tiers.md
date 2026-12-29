@@ -103,6 +103,19 @@ A developer never guesses on a gap in the task. A developer hands back one of th
 
 A free-text reason, such as "too complex", is not a claim.
 
+## Current-state mismatch
+
+The normal task path trusts consistent task records, design documents, feature context, and completion records.
+Do not search the entire codebase before every task.
+
+When a coder reports a missing or mismatched current-state reference, the coordinator stops the handoff and routes one targeted reconciliation to a stronger model.
+The reconciliation reads the failed task and searches only the affected files, symbols, modules, records, and direct dependencies.
+It records the actual state and updates the task, specification, or completion record before one corrected handoff.
+
+Do not retry an unchanged task.
+Do not escalate because a task is a follow-up task.
+Escalate to the owner or a broader investigation only when the targeted search cannot establish the state or reveals a wider contradiction.
+
 ### Check a question or a claim
 
 1. Run the hand-back checker. It uses no model calls.
