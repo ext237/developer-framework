@@ -105,6 +105,23 @@ When **Changes** performs one-time setup, creates defaults, seeds data, installs
 
 Add acceptance tests that cover each applicable lifecycle state, including deletion of generated data and interrupted setup. The tests must verify the selected product behavior at the destination itself and must not silently undo intentional user actions.
 
+## Authoritative checks
+
+When an existing linter or mechanical checker can express the task's goal, make it the task's completion authority. Do not create a separate one-time supervisor search as the source of truth.
+
+Name all of the following in the task:
+
+- The exact tool and rule or rule set
+- The tool version and configuration
+- The files or directories in scope
+- The command that runs the check
+- The expected completion result
+- The initial findings from that command
+- Any approved exclusions or versioned baseline
+
+The supervisor, coder, runner, and reviewer use the same rule, version, configuration, command, and scope. Record the check output as task evidence. If any of those change, record the change and run the check again.
+
+Scope a rule to the task when that is sufficient. Do not enable a broad project-wide rule that creates unrelated work without the owner's decision. When no existing checker can express a recurring goal, define one shared mechanical checker or test and document why an existing tool was insufficient.
 ## Acceptance tests
 
 **Goal:** the developer never writes the tests that judge its own work.
