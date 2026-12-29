@@ -29,4 +29,6 @@ The author and the reviewer check the triggers above. A reason does not remove a
 7. Each choice that is hard to change also gets a decision record (ADR). Examples are a schema and a public API. The `docs-project` skill has the rules. The owner approves the design document when it has such a choice. When it has no such choice, the coordinator approves it. The approver writes **Status:** Approved and the **Approved by:** line.
 8. Task files tag their design choices with the design document as the source: `[src: JAMES-004-DESIGN]`. The task design check then reviews fewer `new` choices.
     Only an Approved or Done design document is a source. While it is Draft, `check_tasks.py` counts each choice that cites it as `new`, and the design check reviews the choice. **(script)**
+10. For every value exposed by a contract, error, report, screen message, API response, file, or event, identify its source in **Data**, **Actors**, an approved input or output definition, or a documented derivation rule. Do not invent a runtime value to make a message sound complete.
+
 9. Link the design document from the **Related** section of the feature spec, with the type `Design`.
