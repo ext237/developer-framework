@@ -105,6 +105,12 @@ A free-text reason, such as "too complex", is not a claim.
 
 ## Current-state mismatch
 
+### Find facts before asking
+
+Before turning a factual gap into a question for the owner, inspect the approved project sources that could already contain the answer: documentation, configuration, package or build files, developer-tool settings, local metadata, environment variables, repository metadata, generated reports, and tool version or status commands. Record the value and source when they affect the task.
+
+Ask the owner only when the fact is unavailable, contradictory, ambiguous, unauthorized, sensitive, or actually requires a product, business, authorization, or hard-to-change decision. Do not guess or expose protected information.
+
 The normal task path trusts consistent task records, design documents, feature context, and completion records.
 Do not search the entire codebase before every task.
 
