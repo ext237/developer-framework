@@ -58,6 +58,12 @@ Before approval, the reviewer identifies each promised value and its source. If 
 3. Keep the contract definition in the register. Describe only the behavior that this feature owns.
 4. Check the producing and receiving requirements for each handoff. Add missing behavior to the feature that owns it.
 
+## Initialization lifecycle checkpoint
+
+When a feature performs one-time initialization, creates defaults, seeds records, installs a first-use configuration, runs a repair step, or stores a completion marker, define its lifecycle before approval. State the behavior for the applicable cases: first launch, existing state, successful completion, repeated execution, partial or interrupted setup, user deletion, deletion of all generated items, explicit reset or restore, upgrade or migration, corrupt or inconsistent state, and backup restoration.
+
+State what is authoritative: current state, a completion marker, a versioned setup record, an explicit user action, or a defined combination. Give the meaning of an empty or incomplete state, such as uninitialized, intentionally empty, reset requested, incomplete, corrupt, or unknown. Do not prescribe automatic recreation for every empty state, and do not silently undo an intentional user action.
+
 ## Concurrency checkpoint
 
 Before approval, state whether two processes, threads, agents, or background tasks can access the same mutable state. If no, state that no specialized concurrency work is needed. If yes or uncertain, identify the shared state and every reader and writer, then define the ownership, protection, reload, conflict, recovery, and acceptance-test expectations in the design and tasks. Load detailed concurrency guidance only when this checkpoint finds concurrent actors or shared mutable state.

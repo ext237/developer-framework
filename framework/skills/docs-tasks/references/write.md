@@ -93,6 +93,18 @@ Write the **Type:** line. Each type adds the lines in this table. Put a refactor
 8. A task with a `[security]` requirement lists at least one `S` ID in **Covers**.
 9. Each control that is not "None." has an acceptance test that shows it. A test that shows a refusal gives the exact refusal result.
 
+## Existing protected data in a new store
+
+When **Changes** creates a new store or output for existing protected data, list the source representation and each inherited rule in **Controls** or **Data**. Reuse the source's canonical filtering, redaction, masking, or transformation function when one exists. State and justify any intentional difference, including its fields, reason, access, remaining protections, and approval.
+
+Add acceptance tests that inspect the new destination itself. Test each applicable field allowlist, redaction, scope, access, length, retention, deletion, encryption, logging, export, and audit rule. A feature that creates unrelated new non-sensitive data does not need inherited cross-storage checks.
+
+## Initialization lifecycle
+
+When **Changes** performs one-time setup, creates defaults, seeds data, installs first-use configuration, runs a repair step, or uses a completion marker, state the authoritative source and exact behavior for applicable empty, repeated, interrupted, deleted, reset, restored, migrated, corrupt, and inconsistent states. Define whether retry does nothing, creates missing required items, reconciles, resumes, replaces, fails safely, or requires explicit approval. Do not assume an empty state always means setup should run again.
+
+Add acceptance tests that cover each applicable lifecycle state, including deletion of generated data and interrupted setup. The tests must verify the selected product behavior at the destination itself and must not silently undo intentional user actions.
+
 ## Acceptance tests
 
 **Goal:** the developer never writes the tests that judge its own work.

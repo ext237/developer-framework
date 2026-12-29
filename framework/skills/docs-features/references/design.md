@@ -33,6 +33,18 @@ The author and the reviewer check the triggers above. A reason does not remove a
 10. For every value exposed by a contract, error, report, screen message, API response, file, or event, identify its source in **Data**, **Actors**, an approved input or output definition, or a documented derivation rule. Do not invent a runtime value to make a message sound complete.
 
 
+## Existing protected data in a new store
+
+When a feature copies, derives, persists, logs, exports, indexes, caches, reports, or otherwise exposes existing protected data in a new location, compare the source's data-handling rules with the new location before task writing. Check applicable field allowlists, redaction or masking, sensitivity, length limits, access controls, tenant or account scope, retention and deletion, encryption, logging, export, and audit rules.
+
+Reuse the source's canonical filtering, redaction, masking, or transformation function when one exists. If the new location intentionally differs, document the differing fields, reason, access, protections that still apply, and required owner or security approval. Add acceptance tests that inspect the new location itself. Do not apply this checkpoint to unrelated new non-sensitive data.
+
+## Initialization lifecycle
+
+When a feature performs one-time setup or stores a setup-completion state, define the lifecycle and authority before tasks are written. State the behavior for applicable first-use, existing-state, successful, repeated, interrupted, deleted, reset, restored, migrated, corrupt, and inconsistent states.
+
+Choose and document the authoritative information: current state, a completion marker, a versioned setup record, an explicit user action, or a defined combination. Define whether an empty state is uninitialized, intentionally empty, reset, incomplete, corrupt, or unknown. Define safe retry and idempotency behavior. Do not recreate defaults or silently reverse user deletion unless the approved product behavior explicitly requires it.
+
 ## Concurrency checkpoint
 
 Every design must briefly answer whether two processes, threads, agents, or background tasks can access the same mutable state. If no, state that no specialized concurrency work is needed. If yes or uncertain, identify each shared state item and every reader and writer, choose the owner of the state, define protection and reload-before-save behavior, document conflicts and crash recovery, and add concurrency-specific acceptance tests. Do not require this detailed process for a demonstrably single-process feature with no shared mutable state.

@@ -42,6 +42,17 @@ Apply each section that fits the change. List each section you skip in **Not tes
 - Remote URLs from users go only to permitted destinations. Redirects are checked again.
 - Logs, caches, and session files are outside public folders and outside version control.
 
+## Existing data in a new location
+
+When the change copies or derives existing protected data into a store or output, compare the source and destination for each applicable rule:
+
+- Field allowlists, redaction, masking, sensitivity, and length limits are preserved.
+- Access controls and tenant or account scoping are preserved.
+- Retention, deletion, encryption, logging, export, and audit rules are preserved.
+- The destination is tested directly; testing only the source transformation is not enough.
+- A destination that intentionally differs documents the fields, reason, access, remaining protections, and owner or security approval.
+- Unrelated new non-sensitive data is not forced through this cross-storage review.
+
 ## Secrets and data
 
 - No secret is in the source code, the browser code, a test fixture, or a log. A secret is always Blocking. Nobody can accept it.
