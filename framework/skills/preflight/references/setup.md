@@ -11,6 +11,19 @@
 5. Ask the owner about the missing tools that are RECOMMENDED. Use one message, in the format below.
 6. Run the script again after the owner installs tools. Record the result.
 
+## Sandbox readiness
+
+Tool installation checks do not prove that an agent can build or test in its own sandbox. Before a long parallel or outside-agent task:
+
+1. Use the exact agent worktree and sandbox.
+2. Run one representative build and one representative test.
+3. Confirm that compiler, build, package-manager, test-runner, cache, and temporary paths are writable in the approved scope.
+4. Redirect caches and temporary files to separate approved paths when needed.
+5. Re-run both probes after a repair.
+6. Stop and report the setup failure if either probe still fails.
+
+Do not disable a build tool's sandbox as the default repair. If that is necessary, obtain the owner's approval and record the reason and scope. Reuse a successful result only while the relevant environment is unchanged.
+
 ## Report and ask
 
 Use the `dependencies` skill's `references/report.md` for the checks, the report format, and the owner's choices.

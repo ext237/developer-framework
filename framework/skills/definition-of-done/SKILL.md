@@ -46,6 +46,11 @@ Task and feature merges into the milestone branch can precede milestone tests. R
 | The test run record exists, and the pull request has its summary | [references/test-records.md](references/test-records.md) |
 | For a milestone merge into `main`: the full test set passed, and each feature had the code review, QA, and security review. The owner did the try-outs | `team-workflow` `references/git.md` |
 
+## Authoritative check evidence
+
+When a linter or mechanical checker can express the task's goal, completion evidence must identify the tool and version, rule or rule set, configuration, scope, command, initial result, final result, and any approved exclusion or baseline. The reviewer must be able to run the same command and obtain a comparable result.
+
+A manual search may support investigation, but it does not replace the configured checker as the completion standard. If no existing checker can express a recurring goal, the project must use one shared custom checker or test and record why it was needed.
 ## Merge checks
 
 [scripts/merge_checks.py](scripts/merge_checks.py) runs the checks that apply to the change. They are the secret scan, the checker of each installed skill, and the lint checks of the Claude Code hooks. They also include each project test that has a test header. The script ends with one summary line: PASS, BLOCKED with each failed check, or STOPPED with each missing tool.
@@ -64,6 +69,9 @@ On Windows, verify a timed-out parent and child, a child that outlives its paren
 
 1. Run `scripts/merge_checks.py` when the owner requests it and at the end of a milestone. Report the summary line.
     A check can pass with warnings, such as a CHECK result for the reviewer or a checker that did not run. The script adds each new warning to `.agents/warnings.md`. When the summary gives a count of warnings, tell the owner one time in the session. Tell the owner that the warnings need a review before the release. Do not delete a warning yourself.
+When a scheduled build is part of the required checks, a successful build is not evidence that warnings were reviewed. Capture compiler warnings with the build result and compare their details with a comparable baseline from the same configuration when available. Surface new warnings, investigate those caused by the change, and record unresolved warnings with their reason. If no comparable baseline exists, record that the comparison is unavailable.
+
+Do not require an additional clean build before and after every task solely for warning comparison. Use existing scheduled build output and the project's normal build rules.
 2. The script finds each tool before any check runs. When a tool is missing, no check runs, and the script stops. Then stop all work, and ask the owner, as the project's `AGENTS.md` says.
 3. Setup can install [assets/pre-push-template.sh](assets/pre-push-template.sh) as `.git/hooks/pre-push`. Then the checks run before each push, also when the owner pushes without an agent.
 4. When you add a test, give it a test header. In its first 10 lines, in comments, name its tools and its command:

@@ -67,6 +67,20 @@ Size is not the test. A rename in 200 files can be `t0` with a script. A 10-line
 A `[security]` tag alone does not make a task `t4`. The tag sets the lowest tier to `t3`. Only the code that enforces the control is `t4`.
 When a task has a small `t4` part, make the `t4` part its own task. Then the rest of the work stays at a lower tier.
 
+## Size an outside-agent run
+
+The tier does not determine a file count. Before assigning code-changing work to an outside or parallel agent, size one coherent unit using:
+
+- The relationships among the files and any shared interface or contract
+- The agent's model and tool capability
+- The expected context and run limit
+- The build, focused-test, and setup cost
+- The sandbox and environment
+- How easily the work can be reviewed, recovered, or split
+
+A broad read-only review or repository inventory may cover the whole codebase when it fits the run limits. Editing work should be narrower. Keep tightly coupled files together when separating them would create an unbuildable or unreviewable intermediate state. Split independent changes when that reduces risk or context. Do not require one file per run when several files form one complete unit.
+
+Before a long code-changing run, use the sandbox-readiness check in [coordinator.md](../../team-workflow/references/coordinator.md). If the agent makes little progress, reaches a run limit, or reports an environment failure, preserve the worktree, record the failure, and change the scope or repair the cause before retrying. A stopped or partial run is not Done.
 ## Write the tier
 
 1. Write the tier in the **Tier** column of the task map.

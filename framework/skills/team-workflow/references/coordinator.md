@@ -48,6 +48,32 @@ Use the task checker for its mechanical checks before handoff. Schedule only unc
 6. While a chain runs, write the next task file each time a task of the chain is Done. The task author never changes a file that the chain changes. An author agent counts in the limit of 2 agents at the same time.
 7. A task can depend on a task that is not Done. Write its **Current state** from the task file of that task. Before its handoff, compare **Current state** with the merged code, and correct it.
 
+## Sandbox readiness before long parallel work
+
+Before assigning a long task to a parallel or outside agent, verify the exact worktree and sandbox that the agent will use:
+
+1. Run one representative build.
+2. Run one representative test.
+3. Confirm that compiler, build, package-manager, test-runner, cache, and temporary-file paths are writable in the approved scope.
+4. Record the agent, task ID, worktree, sandbox or environment, exact commands, results, cache or temporary paths, and any repair.
+5. Stop the long task when readiness fails. Repair approved paths, permissions, or environment settings, then repeat both probes.
+6. Keep each agent's caches and temporary paths separate. Do not disable a tool sandbox as the default repair; an exception needs the owner's approval with its reason and scope recorded.
+7. Reuse a successful readiness result only when the agent, worktree, toolchain, sandbox, and relevant environment are unchanged.
+
+Normal preflight confirms that tools exist. It does not replace this build-and-test readiness probe. Keep the probe focused; do not run the full test suite before every handoff.
+
+## Size outside-agent work
+
+Before handing code-changing work to an outside or parallel agent, choose a coherent, bounded unit:
+
+1. Identify the files and their relationships. Treat a broad read-only review or repository inventory separately from an editing run.
+2. Keep tightly coupled files together when separating them would break an interface, contract, build, test, or accurate review.
+3. Split independent changes when that reduces context, failure cost, review effort, or setup repetition. One file is appropriate only when it is a complete independent unit; the framework does not require one-file runs.
+4. Size the unit for the agent's model and tool capability, available context, run limit, build or test cost, sandbox, and ease of recovery.
+5. Before a long code-changing run, complete the sandbox-readiness probe above. Use a focused build or test for each bounded unit when applicable, and defer slow or full checks to the batch or feature boundary when appropriate.
+6. If the agent changes little, reports a setup failure, or reaches its run limit, preserve its worktree, record the exact result, and reassess the boundary, environment, agent, or capability. Do not mark a partial run Done or retry the same oversized task unchanged.
+
+Use the task map, dependencies, and completion records to choose what remains.
 ## Try-outs for the owner
 
 **Goal:** the owner tries each new result that a person can use by hand, and no other result.
