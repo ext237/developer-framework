@@ -62,6 +62,18 @@ Before assigning a long task to a parallel or outside agent, verify the exact wo
 
 Normal preflight confirms that tools exist. It does not replace this build-and-test readiness probe. Keep the probe focused; do not run the full test suite before every handoff.
 
+## Size outside-agent work
+
+Before handing code-changing work to an outside or parallel agent, choose a coherent, bounded unit:
+
+1. Identify the files and their relationships. Treat a broad read-only review or repository inventory separately from an editing run.
+2. Keep tightly coupled files together when separating them would break an interface, contract, build, test, or accurate review.
+3. Split independent changes when that reduces context, failure cost, review effort, or setup repetition. One file is appropriate only when it is a complete independent unit; the framework does not require one-file runs.
+4. Size the unit for the agent's model and tool capability, available context, run limit, build or test cost, sandbox, and ease of recovery.
+5. Before a long code-changing run, complete the sandbox-readiness probe above. Use a focused build or test for each bounded unit when applicable, and defer slow or full checks to the batch or feature boundary when appropriate.
+6. If the agent changes little, reports a setup failure, or reaches its run limit, preserve its worktree, record the exact result, and reassess the boundary, environment, agent, or capability. Do not mark a partial run Done or retry the same oversized task unchanged.
+
+Use the task map, dependencies, and completion records to choose what remains.
 ## Try-outs for the owner
 
 **Goal:** the owner tries each new result that a person can use by hand, and no other result.
