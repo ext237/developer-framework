@@ -150,6 +150,14 @@ Before asking the owner for a factual value, inspect the approved and relevant s
 
 When the fact is available and authorized, record the value and source when they affect the work, then continue. Ask the owner only when the fact is missing, sources conflict, the value is ambiguous, access is unavailable or prohibited, the information is sensitive and needs approval, or the question is an owner decision rather than a lookup. Never guess at a missing or contradictory fact.
 
+### Surface meaningful decisions
+
+Routine implementation details that stay within the approved project direction may proceed without interrupting the owner, but record them when they affect traceability.
+
+Before implementation, surface a meaningful technical or interface decision when it affects user-visible behavior, data storage or migration, security or privacy, supported platforms, external dependencies, architecture, product-affecting performance, long-term maintenance, or a change that is difficult to reverse. Present real alternatives, the recommended option, the main tradeoffs, the effect on the product or users, whether the choice is easy to change, and the exact choice or confirmation needed from the owner.
+
+Record the decision in the task's developer-choice section or a decision record. Name the selected option, alternatives, rationale, decision-maker, and reversibility. Distinguish an owner decision from a supervisor decision. Surface the decision again when new information makes the earlier choice invalid.
+
 ### Current-state mismatch
 
 When a developer or runner reports that a named file, type, function, helper, field, or other current-state fact cannot be found or does not match the task, stop the current handoff. Do not retry the unchanged task.
