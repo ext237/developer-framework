@@ -138,6 +138,12 @@ When a check is not clear, ask before you write the code, not after the review.
 6. Use separate test data for each test, so that tests do not change each other's results.
 7. Send bad values and the exact limits to each new or changed input. Make each condition true at least one time and false at least one time. The `code-review` skill's `references/general.md` gives the examples.
 
+## Active state, locks, and process watching
+
+When work can be active across processes or sessions, the real lock is the source of truth. A sidecar status or metadata file may describe the holder, but its existence must never decide whether the resource is held. Keep process watching separate from lock ownership.
+
+Use one framework-level process-watch abstraction. When the framework starts a child, retain its handle and use the runtime's portable `poll()` or `wait()` method. When watching by PID is required, setup must detect and record the strongest safe platform method available, using conservative polling only as a documented fallback. Acquire and hold the real lock through the protected operation, and report permission or I/O errors instead of treating them as an available lock.
+
 ## Errors and failures
 
 1. Decide what the code does for input that is wrong, missing, denied, out of date, or sent twice.
