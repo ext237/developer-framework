@@ -99,6 +99,12 @@ When **Changes** creates a new store or output for existing protected data, list
 
 Add acceptance tests that inspect the new destination itself. Test each applicable field allowlist, redaction, scope, access, length, retention, deletion, encryption, logging, export, and audit rule. A feature that creates unrelated new non-sensitive data does not need inherited cross-storage checks.
 
+## Initialization lifecycle
+
+When **Changes** performs one-time setup, creates defaults, seeds data, installs first-use configuration, runs a repair step, or uses a completion marker, state the authoritative source and exact behavior for applicable empty, repeated, interrupted, deleted, reset, restored, migrated, corrupt, and inconsistent states. Define whether retry does nothing, creates missing required items, reconciles, resumes, replaces, fails safely, or requires explicit approval. Do not assume an empty state always means setup should run again.
+
+Add acceptance tests that cover each applicable lifecycle state, including deletion of generated data and interrupted setup. The tests must verify the selected product behavior at the destination itself and must not silently undo intentional user actions.
+
 ## Acceptance tests
 
 **Goal:** the developer never writes the tests that judge its own work.
