@@ -46,6 +46,11 @@ Task and feature merges into the milestone branch can precede milestone tests. R
 | The test run record exists, and the pull request has its summary | [references/test-records.md](references/test-records.md) |
 | For a milestone merge into `main`: the full test set passed, and each feature had the code review, QA, and security review. The owner did the try-outs | `team-workflow` `references/git.md` |
 
+## Authoritative check evidence
+
+When a linter or mechanical checker can express the task's goal, completion evidence must identify the tool and version, rule or rule set, configuration, scope, command, initial result, final result, and any approved exclusion or baseline. The reviewer must be able to run the same command and obtain a comparable result.
+
+A manual search may support investigation, but it does not replace the configured checker as the completion standard. If no existing checker can express a recurring goal, the project must use one shared custom checker or test and record why it was needed.
 ## Merge checks
 
 [scripts/merge_checks.py](scripts/merge_checks.py) runs the checks that apply to the change. They are the secret scan, the checker of each installed skill, and the lint checks of the Claude Code hooks. They also include each project test that has a test header. The script ends with one summary line: PASS, BLOCKED with each failed check, or STOPPED with each missing tool.
