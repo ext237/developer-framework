@@ -27,12 +27,12 @@ Copy [../assets/task-template.md](../assets/task-template.md) to `tasks/<task ID
 
 1. Say each thing in the names that the code uses. Put names, paths, and values in code spans.
 2. Copy the requirement text. A developer must not open three other files to know what to build.
-3. For every named value in the requirement, error, report, screen message, API response, file or event contract, and acceptance example, identify its source in **Actors**, **Data**, the approved design contract, or an explicit derivation rule. Do not invent a missing field or weaken the required output. If the source is absent, stop task writing and correct the feature spec or design first.
-2. Copy the requirement text. A developer must not open three other files to know what to build.
 3. Read each path in **Current state** in the code. Mark each new file `(new)` in **Changes**.
 4. Make the contract decisions. That is the purpose of the task. There are two classes of decision:
     - **Contract:** a public API, a stored data format, a behavior that the user sees, or a security control. The task fixes each one.
     - **Local:** a private name, a helper, an internal type, or defensive handling of bad input. The developer makes it with the language skill and standard practice. Do not write it in the task.
+
+Surface a meaningful technical or interface choice before implementation when it can affect user-visible behavior, data or storage, security or privacy, platform support, dependencies, architecture, product-affecting performance, maintenance, or reversibility. Give real options, a recommendation, tradeoffs, impact, reversibility, and the exact owner choice needed. Routine details within the approved direction may proceed without interruption and should be recorded for traceability.
 
     End each list item in **Changes** and **Errors** with its source tag: `[src: JAMES-004-R01, new]`.
     A source is a feature spec or QA ID, or a task ID. It can be a decision ID such as `JAMES-ADR-004`, or a design document ID such as `JAMES-004-DESIGN`. It can also be a file in the repository, `new`, or `local`.
